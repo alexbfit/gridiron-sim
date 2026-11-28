@@ -31,8 +31,15 @@ The Stripe webhook is the only thing that writes `subscription_status`. After Ch
    isn't there) and set `is_owner` to true. Do this before the new site goes live or you will meet your own paywall.
 2. **Supabase, Authentication, URL configuration:** Site URL `https://gametimewin.com`; add
    `https://gametimewin.com/account.html` to the redirect list. Under Providers, Email must be on; Google is optional
-   (a "Continue with Google" button appears on its own once it is enabled). Set up custom SMTP: the built-in mailer
-   only sends a few emails an hour.
+   (a "Continue with Google" button appears on its own once it is enabled).
+   **Emails from your own address (required before real customers can use the emailed link):** Supabase's built-in
+   mailer only delivers to your own team's addresses, two an hour. Create an account with an email service (Resend,
+   Postmark, SendGrid, Brevo or Amazon SES), verify `gametimewin.com` there by adding the DNS records it gives you, then
+   in Supabase open Authentication, Emails, SMTP Settings: turn on custom SMTP and enter the host, port, username and
+   password from the email service, sender email `login@gametimewin.com`, sender name `GameTime Win`.
+   **Links that go to your site:** in Authentication, Emails, Templates, edit both "Magic Link" and "Confirm signup" so
+   the button links to `{{ .SiteURL }}/signup.html?token_hash={{ .TokenHash }}&type=email` (not `{{ .ConfirmationURL }}`).
+   `signup.html` finishes the log-in from that link.
 3. **Stripe (test mode first):** Products, Add product: "GameTime Win Membership", price **$99.00, recurring, monthly**.
    Copy the price id (`price_...`). Settings, Billing, Customer portal: turn it on, allow cancelling and updating the card.
 4. **Netlify, Site configuration, Environment variables:**

@@ -46,6 +46,22 @@
   if (!supa) { box.innerHTML = `<h1>Log-in is unavailable</h1><p class="lede">The log-in service didn't load. Check your connection and reload the page.</p>`; return; }
   if (qs.get("checkout") === "cancel") GS.toast("Checkout cancelled. Nothing was charged.");
 
+  // ---------------------------------------------------------------- arriving from the emailed link (a link to this site, not to Supabase)
+  // The email template links to signup.html?token_hash=...&type=email (see billing/README.md). The token is single-use.
+  const tokenHash = qs.get("token_hash");
+  if (tokenHash && !A.user) {
+    steps(0);
+    box.innerHTML = `<h1>Logging you in</h1><p class="lede">One moment.</p>`;
+    const type = ["email", "signup", "magiclink"].includes(qs.get("type")) ? qs.get("type") : "email";
+    let failed = true;
+    try { const { error } = await supa.auth.verifyOtp({ token_hash: tokenHash, type }); failed = !!error; } catch (e) { failed = true; }
+    if (!failed) { location.replace("account.html"); return; }
+    box.innerHTML = `<h1>That link didn't work</h1>
+      <p class="lede">Log-in links work once and expire after a while. Ask for a new one and use it on this device.</p>
+      <a class="btn btn-primary btn-block" style="margin-top:22px" href="signup.html?mode=signin">Send me a new link</a>`;
+    return;
+  }
+
   // ---------------------------------------------------------------- already logged in
   if (A.user) {
     if (A.active()) { location.replace(next || "home.html"); return; }
