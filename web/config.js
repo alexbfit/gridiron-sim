@@ -6,6 +6,8 @@ window.GRIDIRON_CONFIG = {
   // ---- access ----
   AUTH_ENABLED: true,           // every tool page needs a log-in
   AUTH_PROVIDERS: ["google", "apple", "discord", "facebook"],   // a button shows only once that provider is enabled in Supabase > Authentication > Providers. An emailed link is always offered.
+  BETA: true,                   // beta: nobody pays. Signing up puts you on the list; access is switched on per person (profiles.is_owner).
+                                // Set to false to start charging: the same step becomes the $99-a-month Stripe checkout.
   REQUIRE_SUBSCRIPTION: true,   // a log-in alone is not enough: the tools need an active membership (or profiles.is_owner)
 
   // ---- the one plan ----

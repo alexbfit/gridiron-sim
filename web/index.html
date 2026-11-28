@@ -24,7 +24,7 @@
     <h1>Play better lineups,<br>win bigger prizes.</h1>
     <p class="sub">DraftKings NFL lineups, ready every Sunday morning.</p>
     <div class="landing-cta" id="cta">
-      <a class="btn btn-primary btn-lg" href="signup.html">Sign up</a>
+      <a class="btn btn-primary btn-lg" href="signup.html" id="signupBtn">Sign up</a>
       <a class="btn btn-lg" href="signup.html?mode=signin">Log in</a>
     </div>
     <p class="price" id="price"></p>
@@ -42,14 +42,16 @@
 (async function () {
   const GS = window.GS, cfg = GS.cfg, plan = cfg.PLAN || {};
   document.getElementById("brand").innerHTML = GS.BRAND;
-  document.getElementById("price").textContent = `${plan.price || "$99"} a ${plan.interval || "month"}. Cancel any time.`;
+  const BETA = !!cfg.BETA;
+  document.getElementById("price").textContent = BETA ? "Beta coming soon. Sign up to get on the list." : `${plan.price || "$99"} a ${plan.interval || "month"}. Cancel any time.`;
+  if (BETA) document.getElementById("signupBtn").textContent = "Sign up for the beta";
   document.getElementById("foot").innerHTML = GS.FOOT_LINKS + `<div class="legal">${GS.LEGAL}</div>`;
   // someone who is already logged in goes straight to the tools (or to the payment step if they never finished signing up)
   await GS.Account.ready;
   const A = GS.Account;
   if (!A.user) return;
   if (A.active()) { location.replace("home.html"); return; }
-  document.getElementById("cta").innerHTML = `<a class="btn btn-primary btn-lg" href="signup.html?step=pay">Finish signing up</a>`;
+  document.getElementById("cta").innerHTML = BETA ? `<a class="btn btn-lg" href="signup.html?step=pay">You're on the beta list</a>` : `<a class="btn btn-primary btn-lg" href="signup.html?step=pay">Finish signing up</a>`;
   document.getElementById("topLogin").outerHTML = `<button class="btn btn-sm" type="button" data-logout>Log out</button>`;
   document.addEventListener("click", (e) => { if (e.target.closest("[data-logout]")) A.logout(); });
 })();

@@ -134,6 +134,8 @@
     const f = document.querySelector("[data-shell-footer]");
     if (f) { const kind = f.dataset.shellFooter || "site"; f.classList.add(kind === "app" ? "app-shell-footer" : "site-footer"); f.innerHTML = footer(kind); }
     document.querySelectorAll("[data-icon]").forEach(el => { el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon)); });
+    // copy that only applies while the beta is on (config BETA), or only once memberships are being charged
+    document.querySelectorAll(cfg.BETA ? "[data-paid-only]" : "[data-beta-only]").forEach(el => { el.hidden = true; });
     document.addEventListener("click", (e) => {
       const m = e.target.closest("#menuBtn");
       if (m) { const nav = document.getElementById("mainNav"); const open = !nav.classList.contains("open"); nav.classList.toggle("open", open); m.setAttribute("aria-expanded", open); }
@@ -252,7 +254,7 @@
       slot.innerHTML = `<button class="acct-btn" id="acctBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"><span class="av">${initial}</span><span class="nm">Account</span>${icon("chevron")}</button>
         <div class="acct-menu" id="acctMenu" hidden>
           <div class="who" title="${safe}">${safe}</div>
-          <a href="account.html">${icon("user")}Account and billing</a>
+          <a href="account.html">${icon("user")}${cfg.BETA ? "Account" : "Account and billing"}</a>
           ${this.owner() ? `<a href="status.html">${icon("clock")}System status</a>` : ""}
           <button type="button" data-theme-toggle>${icon(root.dataset.theme === "dark" ? "sun" : "moon")}<span></span></button>
           <button type="button" data-logout>${icon("logout")}Log out</button>

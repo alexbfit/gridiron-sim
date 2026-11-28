@@ -36,10 +36,11 @@
   const next = GS.MEMBER_PAGES.has(nextRaw) ? nextRaw : "";          // only pages inside the site, never an outside URL
   let mode = qs.get("mode") === "signin" ? "signin" : "signup";
   const price = `${plan.price || "$99"} a ${plan.interval || "month"}`;
+  const BETA = !!cfg.BETA;       // beta: no payment step; the second step is "you're on the list"
 
   const steps = (at) => { stepsEl.innerHTML = at ? `<div class="auth-steps" aria-label="Sign-up steps">
     <span class="${at > 1 ? "done" : ""}" ${at === 1 ? 'aria-current="step"' : ""}><b>${at > 1 ? "✓" : "1"}</b>Create your account</span><i></i>
-    <span ${at === 2 ? 'aria-current="step"' : ""}><b>2</b>Start your membership</span></div>` : ""; };
+    <span ${at === 2 ? 'aria-current="step"' : ""}><b>2</b>${BETA ? "Join the beta" : "Start your membership"}</span></div>` : ""; };
 
   await A.ready;
   const supa = A.getClient();
@@ -65,7 +66,7 @@
   // ---------------------------------------------------------------- already logged in
   if (A.user) {
     if (A.active()) { location.replace(next || "home.html"); return; }
-    return renderPay();
+    return BETA ? renderBeta() : renderPay();
   }
 
   // ---------------------------------------------------------------- step 1: create account / log in
@@ -82,7 +83,7 @@
     steps(up ? 1 : 0);
     document.title = (up ? "Sign up" : "Log in") + " · GameTime Win";
     box.innerHTML = `<h1>${up ? "Create your account" : "Log in"}</h1>
-      <p class="lede">${up ? `No password to remember. Payment is the next step: ${esc(price)}.` : "Welcome back."}</p>
+      <p class="lede">${up ? (BETA ? "No password to remember. Signing up puts you on the beta list." : `No password to remember. Payment is the next step: ${esc(price)}.`) : "Welcome back."}</p>
       ${shown.length ? `<div class="providers">${shown.map(p => `<button type="button" class="btn" data-provider="${p}"><span class="mark">${NAMES[p][0]}</span>Continue with ${NAMES[p]}</button>`).join("")}</div><div class="or">or</div>` : `<div style="height:20px"></div>`}
       <form id="emailForm" style="display:grid;gap:12px">
         <label class="field"><span>Email</span><input class="input" type="email" id="email" required autocomplete="email" inputmode="email" value="${esc(qs.get("email") || "")}"></label>
@@ -106,6 +107,18 @@
         <p class="lede">We sent a log-in link to <b>${esc(email)}</b>. Open it on this device. It can take a minute, and it sometimes lands in spam.</p>
         <a class="btn btn-block" style="margin-top:22px" href="signup.html${location.search}">Use a different email</a>`;
     });
+  }
+
+  // ---------------------------------------------------------------- step 2 during the beta: on the list, waiting for access
+  function renderBeta() {
+    steps(2);
+    document.title = "Beta coming soon · GameTime Win";
+    box.innerHTML = `<h1>Beta coming soon</h1>
+      <p class="lede">You're on the list as <b>${esc(A.user.email)}</b>.</p>
+      <p class="hint" style="margin-top:14px">Nothing to pay and nothing else to do. Once your access is switched on, log in here and you'll go straight to the tools.</p>
+      <button class="btn btn-block" style="margin-top:22px" id="againBtn" type="button">Check again</button>
+      <p class="auth-switch">Logged in as ${esc(A.user.email)}. <a class="link" href="#" data-logout>Log out</a></p>`;
+    document.getElementById("againBtn").addEventListener("click", () => location.reload());
   }
 
   // ---------------------------------------------------------------- step 2: pay

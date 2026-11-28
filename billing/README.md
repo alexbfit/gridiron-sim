@@ -15,6 +15,15 @@ the sim, the lineup jobs or the Sunday tasks.
 | Checkout / billing portal / webhook | `billing/functions/*.mjs`, deployed by `[functions]` in `netlify.toml` |
 | Tests | `node --test "billing/**/*.test.mjs"` (also run by the Python suite). Keep test files out of `billing/functions/`: Netlify treats every file at the top of that folder as a function |
 
+## Beta mode (on now)
+
+`BETA: true` in `web/config.js` turns the payment step into "Beta coming soon". Nobody is charged and Stripe is not
+needed. Signing up creates the account (a row in `profiles`, which is the beta list). To let someone in, set
+`is_owner = true` on their row in Supabase, Table editor, `profiles`. That gives them everything the owner sees:
+Quick build on the owner's settings, the owner-only columns on Results and Props, System status, and their builder
+downloads are recorded on the scoreboard. To give someone plain member access instead, type `active` into
+`subscription_status` on their row. Set `BETA: false` to bring the $99-a-month checkout back.
+
 ## How access is decided
 
 `GS.Account.active()` is true when the signed-in user's `profiles` row has `subscription_status` of `active` (or

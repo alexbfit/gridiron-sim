@@ -42,11 +42,12 @@
   const date = p.current_period_end ? new Date(p.current_period_end).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) : null;
   const price = `${plan.price || "$99"} a ${plan.interval || "month"}`;
   let title, line, action = "";
-  if (A.owner()) { title = "Owner access"; line = "Everything is open. No membership needed."; }
+  if (A.owner()) { title = cfg.BETA ? "Beta access" : "Owner access"; line = cfg.BETA ? "Everything is open to you. Nothing to pay." : "Everything is open. No membership needed."; }
   else if (A.subscribed() && p.cancel_at_period_end) { title = "Membership ending"; line = `You keep access until ${date || "the end of this billing month"}. It will not renew.`; action = `<button class="btn" id="portal">Manage billing</button>`; }
   else if (A.subscribed()) { title = "Membership active"; line = `${price}.${date ? ` Renews ${date}.` : ""}`; action = `<button class="btn" id="portal">Manage billing</button>`; }
   else if (status === "past_due" || status === "unpaid") { title = "Payment failed"; line = "Your last payment didn't go through. Update your card to keep access."; action = `<button class="btn btn-primary" id="portal">Update payment details</button>`; }
   else if (!A.gating()) { title = "Access open"; line = "Memberships aren't required right now."; }
+  else if (cfg.BETA) { title = "Beta coming soon"; line = "You're on the list. Once your access is switched on, logging in takes you straight to the tools."; }
   else { title = "No membership"; line = `The tools need a membership: ${price}.`; action = `<a class="btn btn-primary" href="signup.html?step=pay">Start membership</a>`; }
 
   document.getElementById("who").textContent = A.user.email;
