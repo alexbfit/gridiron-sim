@@ -475,7 +475,12 @@ table.data th[data-key]:hover { color: var(--text); }
 .landing-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .landing-cta .btn { min-width: 150px; }
 .landing .price { margin-top: 14px; color: var(--muted); font-size: 15px; }
-.field-strip { display: block; width: 100%; height: clamp(110px, 17vw, 190px); }
+/* the field drifts slowly to the left: four identical tiles, moved by exactly one tile, so the loop has no seam */
+.field-strip { width: 100%; height: clamp(110px, 17vw, 190px); overflow: hidden; background: var(--surface-3); }
+.field-track { display: flex; width: max-content; height: 100%; animation: field-drift 48s linear infinite; will-change: transform; }
+.field-track svg { display: block; flex: none; height: 100%; width: auto; aspect-ratio: 1200 / 190; }
+@keyframes field-drift { to { transform: translateX(-25%); } }
+@media (prefers-reduced-motion: reduce) { .field-track { animation: none; } }
 .landing-foot { max-width: 1120px; width: 100%; margin: 0 auto; padding: 16px 28px 22px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; color: var(--muted); }
 .landing-foot a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .landing-foot .legal { flex-basis: 100%; color: var(--faint); font-size: 12.5px; max-width: 860px; line-height: 1.6; }
