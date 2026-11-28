@@ -11,7 +11,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   const CSS = `
-.simrun { position: fixed; inset: 0; z-index: 400; background: var(--bg); color: var(--text); overflow: auto; opacity: 0; transition: opacity .25s ease; }
+.simrun { position: fixed; inset: 0; z-index: 400; background: var(--bg); color: var(--text); overflow: auto; overscroll-behavior: contain; opacity: 0; transition: opacity .25s ease; }
 .simrun.on { opacity: 1; }
 .simrun-in { max-width: 1040px; margin: 0 auto; padding: clamp(20px, 5vh, 56px) 24px 32px; min-height: 100%; display: flex; flex-direction: column; gap: 22px; }
 .sr-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
