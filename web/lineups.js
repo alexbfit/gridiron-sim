@@ -144,6 +144,36 @@ function restoreSettings() {
   } catch (e) { return false; }
 }
 
+// The last build for this slate is kept in this browser, so leaving the page and coming back does not lose the lineups.
+const buildKey = () => slate ? "gs_build_" + slate.slate_key : null;
+function saveBuild() {
+  const k = buildKey(); if (!k) return;
+  if (!lineups.length) { GS.store.set(k, null); return; }
+  const pool = candPool.length ? candPool : lineups;
+  try {     // drop builds kept for other slates
+    for (let i = localStorage.length - 1; i >= 0; i--) { const key = localStorage.key(i); if (key && key.startsWith("gs_build_") && key !== k) localStorage.removeItem(key); }
+  } catch (e) { /* storage unavailable */ }
+  GS.store.set(k, JSON.stringify({ at: Date.now(), mode: ownerMode ? "owner" : "member", opts: candOpts, contest: $("contest").value,
+    pool: pool.map(L => L.ids), kept: lineups.map(L => pool.indexOf(L)).filter(i => i >= 0) }));
+}
+function restoreBuild() {
+  try {
+    const s = JSON.parse(GS.store.get(buildKey()) || "null");
+    if (!s || !Array.isArray(s.pool) || s.mode !== (ownerMode ? "owner" : "member")) return false;
+    const ok = (ids) => Array.isArray(ids) && ids.length === 9 && ids.every(id => byId.has(id));
+    const pool = s.pool.map(ids => ok(ids) ? summarize(ids) : null);
+    const kept = (Array.isArray(s.kept) ? s.kept : []).map(i => pool[i]).filter(Boolean);
+    if (!kept.length) return false;
+    candPool = pool.filter(Boolean); lineups = kept;
+    candOpts = s.opts && typeof s.opts === "object" ? { contest: s.opts.contest === "cash" ? "cash" : "gpp", n: Math.max(1, +s.opts.n || kept.length), maxExp: Math.min(1, Math.max(0.01, +s.opts.maxExp || 1)) } : { contest: "gpp", n: kept.length, maxExp: 1 };
+    lastExposure = new Map(); lineups.forEach(L => L.ids.forEach(id => lastExposure.set(id, (lastExposure.get(id) || 0) + 1 / lineups.length)));
+    poolExposure = new Map(); candPool.forEach(L => L.ids.forEach(id => poolExposure.set(id, (poolExposure.get(id) || 0) + 1 / candPool.length)));
+    builtAt = +s.at || null;
+    return true;
+  } catch (e) { return false; }
+}
+let builtAt = null;
+
 // ---------------------------------------------------------------- data
 async function loadSlates() {
   const { data, error } = await supa.from("slates").select("*").order("imported_at", { ascending: false }).limit(50);
@@ -190,8 +220,10 @@ async function loadBoard() {
   estimateOwnership();
   $("poolWrap").classList.remove("loading");
   renderSlateMeta();
-  renderResults();
-  render();
+  builtAt = null;
+  const restored = restoreBuild();
+  $("exportBtn").disabled = !lineups.length;
+  if (restored) setView("lineups"); else { renderResults(); render(); }
   $("generate").disabled = false;
   loadSim().catch(e => { console.warn("sim matrix unavailable", e); renderSlateMeta(); render(); });
 }
@@ -219,6 +251,7 @@ async function loadSim() {
     const sorted = Float32Array.from(a).sort();
     p.q = Object.fromEntries(qs.map(q => ["q" + Math.round(q * 100), sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]]));
   });
+  if (candPool.length) { candPool.forEach(L => { L.sim = lineupSim(L.ids); }); if (view === "lineups" && !building) renderResults(); }
   renderSlateMeta();
   render();
 }
@@ -757,6 +790,7 @@ async function generate() {
     poolExposure = new Map();
     candPool.forEach(L => L.ids.forEach(id => poolExposure.set(id, (poolExposure.get(id) || 0) + 1 / candPool.length)));
     building = false; document.body.classList.remove("building");
+    builtAt = Date.now();
     selectFromPool();
     cs = null;
     if (sim && candPool.length && csCfg.auto !== false) await runContestSim();
@@ -817,6 +851,7 @@ function selectFromPool(quiet = false) {
   renderResults(); render();
   $("exportBtn").disabled = !lineups.length;
   $("luCount").textContent = lineups.length;
+  if (!building) saveBuild();
   if (short.length) GS.toast(`Couldn't reach your minimums: ${short.join(", ")}. Raise the candidate pool × (Fine-tune) and build again.`, "error");
 }
 
@@ -867,7 +902,8 @@ function renderResults() {
   lineups.forEach(L => L.ids.forEach(id => exposure.set(id, (exposure.get(id) || 0) + 1)));
   const hasSim = lineups.some(L => L.sim);
   const tiles = [
-    ["Lineups", N, candOpts ? `${candOpts.contest === "cash" ? "Cash" : "Tournament"}${candPool.length > N ? ` · best of ${candPool.length}` : ""}` : ""],
+    ["Lineups", N, [candOpts ? (candOpts.contest === "cash" ? "Cash" : "Tournament") + (candPool.length > N ? `, best of ${candPool.length}` : "") : "",
+      builtAt ? "built " + new Date(builtAt).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }) : ""].filter(Boolean).join(", ")],
     ["Avg projection", f1(avg(L => L.proj)), "fantasy points"],
     hasSim ? ["Avg sim median", f1(avg(L => L.sim?.p50 ?? L.proj)), "50th percentile"] : ["Avg floor", f1(avg(L => L.floor)), "sum of floors"],
     hasSim ? ["Avg sim ceiling", f1(avg(L => L.sim?.p90 ?? L.ceil)), "90th percentile"] : ["Avg ceiling", f1(avg(L => L.ceil)), "sum of 85th pct"],

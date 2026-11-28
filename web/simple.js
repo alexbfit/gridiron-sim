@@ -493,6 +493,7 @@ async function build() {
     });
     if (!lineups.length) throw new Error("No lineup fits those choices. Remove a few of your \"none\" players and try again.");
     assignEntries();
+    saveBuild();
     run.progress(1); await run.finish();
     showBinder();
   } catch (e) {
@@ -502,11 +503,46 @@ async function build() {
   }
 }
 
+// ============================================================ keep the last build in this browser
+// Leaving the page and coming back shows the same lineups (and the same entries file) until Start over or a new build.
+const KEEP = "gs_quick_build";
+function saveBuild() {
+  if (sport !== "NFL" || !lineups.length || !file || !slate?.slate_id) return;
+  const f = { kind: file.kind, name: file.name, ids: [...file.ids] };
+  if (file.kind === "entries") Object.assign(f, { H: file.H, slotCols: file.slotCols, lastCol: file.lastCol, contests: file.contests,
+    entries: file.entries.map(e => ({ row: e.row, entryId: e.entryId, contest: e.contest, contestId: e.contestId, fee: e.fee })) });
+  GS.store.set(KEEP, JSON.stringify({ at: Date.now(), slate_id: slate.slate_id, slate_key: slate.slate_key, n: nWanted, file: f,
+    likes: [...likes], fades: [...fades], lineups: lineups.map(L => ({ ids: L.ids, key: L.key, proj: L.proj, sim: L.sim || null })) }));
+}
+async function restoreBuild() {
+  let s = null;
+  try { s = JSON.parse(GS.store.get(KEEP) || "null"); } catch (e) { s = null; }
+  if (!s || !supa || !s.slate_id || !Array.isArray(s.lineups) || !s.lineups.length || !s.file) return false;
+  try {
+    const { data: sl } = await supa.from("slates").select("*").eq("slate_id", s.slate_id).maybeSingle();
+    if (!sl) throw new Error("slate gone");
+    const { data: latest } = await supa.from("slates").select("slate_id").order("imported_at", { ascending: false }).limit(1);
+    if (latest?.[0]?.slate_id && latest[0].slate_id !== sl.slate_id) throw new Error("a newer slate is up");
+    sport = "NFL";
+    file = { ...s.file, ids: new Set(s.file.ids || []) };
+    if (file.kind === "entries" && !(Array.isArray(file.entries) && Array.isArray(file.slotCols) && Array.isArray(file.H))) throw new Error("entries missing");
+    await loadSlate(sl);
+    likes = new Set((s.likes || []).filter(id => byId.has(id))); fades = new Set((s.fades || []).filter(id => byId.has(id)));
+    const raw = s.lineups.filter(L => Array.isArray(L.ids) && L.ids.length === 9 && L.ids.every(id => byId.has(id)));
+    if (raw.length !== s.lineups.length) throw new Error("players changed");      // someone is no longer on the slate: start fresh
+    nWanted = raw.length;
+    lineups = raw.map((L, i) => finishLineup({ ids: L.ids, key: +L.key || 0, proj: +L.proj || 0, sim: L.sim || null }, i, raw));
+    assignEntries();
+    showBinder(s.at);
+    return true;
+  } catch (e) { console.warn("saved build not restored", e); GS.store.set(KEEP, null); file = null; lineups = []; return false; }
+}
+
 // ============================================================ UI: results
-function showBinder() {
+function showBinder(builtAt) {
   step("reveal");
   const avgSal = lineups.reduce((s, L) => s + L.salary, 0) / lineups.length;
-  $("binderSub").textContent = `${lineups.length} lineup${lineups.length > 1 ? "s" : ""} for ${sport === "NFL" ? "Week " + slate.week : SP.SPORT_NAMES[sport]}, best first. Average salary ${money(avgSal)}.`;
+  $("binderSub").textContent = `${lineups.length} lineup${lineups.length > 1 ? "s" : ""} for ${sport === "NFL" ? "Week " + slate.week : SP.SPORT_NAMES[sport]}, best first. Average salary ${money(avgSal)}.${builtAt ? ` Built ${new Date(builtAt).toLocaleString([], { weekday: "long", hour: "numeric", minute: "2-digit" })}.` : ""}`;
   $("uploadNote").innerHTML = GS.icon("info") + (file.kind === "entries"
     ? `<div><b>How to upload.</b> On DraftKings go to My Contests, Upcoming, Edit Entries, choose Upload CSV and pick the file you download here. It fills all ${file.entries.length} of your entries${file.contests.length > 1 ? ", with your best lineups in every contest" : ""}. Lineups already in those entries are replaced.</div>`
     : `<div><b>How to upload.</b> Open your contest on DraftKings, choose Upload Lineups and pick the file you download here. Each row is one lineup, best first.</div>`);
@@ -558,12 +594,13 @@ function wire() {
   dropP.addEventListener("drop", (e) => handleProjFile(e.dataTransfer.files[0]));
 
   $("dlBtn").addEventListener("click", downloadCSV);
-  $("againBtn").addEventListener("click", () => { lineups = []; file = null; sport = "NFL"; $("uploadTitle").textContent = "Upload your DraftKings entries file"; resetUpload(); step("upload"); });
+  $("againBtn").addEventListener("click", () => { GS.store.set(KEEP, null); lineups = []; file = null; sport = "NFL"; $("uploadTitle").textContent = "Upload your DraftKings entries file"; resetUpload(); step("upload"); });
 }
 
 async function init() {
   wire();
   if (!FIXTURE && cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("YOUR-PROJECT")) supa = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+  restoreBuild();      // shows the last build again, if there is one
   try { glpk = await GLPK(); }
   catch (e) { console.error(e); const err = $("uploadError"); err.textContent = "The lineup builder didn't load. Check your connection and reload the page."; err.hidden = false; }
 }
