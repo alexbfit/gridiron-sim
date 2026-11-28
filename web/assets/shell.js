@@ -148,6 +148,7 @@
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const menu = document.getElementById("acctMenu"); if (menu) menu.hidden = true; hideTip(); } });
     wireTips();
+    wirePullRefresh();
     Account.init();
   }
   function paintSubnav() {
@@ -186,6 +187,58 @@
     document.addEventListener("scroll", hideTip, true);
     window.addEventListener("resize", hideTip);
   }
+  // ------------------------------------------------------------ pull down to refresh (touch screens)
+  // The phone layout keeps the page still (so it can't stretch or show its background), which also switches off the
+  // browser's own pull-to-refresh. This is our own: start a drag with everything scrolled to the top, pull down past
+  // the mark and let go. The page itself never moves; only a small marker slides out from under the header.
+  function wirePullRefresh() {
+    const NEED = 84, MAX = 132;
+    let startX = 0, startY = 0, armed = false, pulling = false, dist = 0, pill = null;
+    const scrolledAncestor = (el) => {
+      for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+        if (n.scrollTop > 0) { const oy = getComputedStyle(n).overflowY; if (oy === "auto" || oy === "scroll") return true; }
+      }
+      return (window.scrollY || 0) > 0;
+    };
+    const blocked = (t) => document.body.classList.contains("building") || !!document.querySelector(".simrun")
+      || !!(t.closest && t.closest("input, textarea, select, .modal, .acct-menu, #mainNav.open"));
+    function show() {
+      if (!pill) { pill = document.createElement("div"); pill.className = "ptr"; pill.setAttribute("aria-hidden", "true"); pill.innerHTML = `<i></i><span></span>`; document.body.appendChild(pill); }
+      const f = Math.min(1, dist / NEED), ready = dist >= NEED;
+      pill.style.transform = `translate(-50%, ${Math.round(Math.min(dist, MAX) * 0.9) - 48}px)`;
+      pill.style.opacity = String(Math.min(1, f * 1.4));
+      pill.classList.toggle("ready", ready);
+      pill.firstChild.style.transform = `rotate(${Math.round(f * 300)}deg)`;
+      pill.lastChild.textContent = ready ? "Let go to refresh" : "Pull to refresh";
+    }
+    function hide() { if (pill) { const p = pill; pill = null; p.style.transition = "transform .18s ease, opacity .18s ease"; p.style.opacity = "0"; p.style.transform = "translate(-50%, -48px)"; setTimeout(() => p.remove(), 200); } }
+    document.addEventListener("touchstart", (e) => {
+      armed = pulling = false; dist = 0;
+      if (e.touches.length !== 1 || blocked(e.target) || scrolledAncestor(e.target)) return;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; armed = true;
+    }, { passive: true });
+    document.addEventListener("touchmove", (e) => {
+      if (!armed) return;
+      const dx = e.touches[0].clientX - startX, dy = e.touches[0].clientY - startY;
+      if (!pulling) {
+        if (dy < -6 || Math.abs(dx) > Math.max(12, dy)) { armed = false; return; }       // scrolling down the page, or swiping a table sideways
+        if (dy < 14) return;
+        if (scrolledAncestor(e.target)) { armed = false; return; }
+        pulling = true;
+      }
+      dist = Math.max(0, dy - 14);
+      show();
+    }, { passive: true });
+    const end = () => {
+      if (!pulling) { armed = false; return; }
+      armed = pulling = false;
+      if (dist >= NEED && pill) { pill.classList.add("going"); pill.lastChild.textContent = "Refreshing"; setTimeout(() => location.reload(), 120); }
+      else hide();
+    };
+    document.addEventListener("touchend", end, { passive: true });
+    document.addEventListener("touchcancel", () => { armed = pulling = false; hide(); }, { passive: true });
+  }
+
   // scroll the page to its top, whichever element is doing the scrolling
   function scrollTop() { const ps = document.getElementById("pageScroll"); if (ps) ps.scrollTop = 0; window.scrollTo(0, 0); }
   function paintThemeLabel() { document.querySelectorAll("[data-theme-toggle] span").forEach(s => s.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode"); }
