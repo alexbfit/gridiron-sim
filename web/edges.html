@@ -21,7 +21,16 @@
     .eg-filters.open .field.eg-opt { width: calc(50% - 5px); }
     #meta { display: none; }
     .flag.low { display: none; }
-    #rows td, #rows th { padding-left: 8px; padding-right: 8px; }
+    /* owner note: a slim row under the list; opened, it takes the whole screen and scrolls on its own */
+    details.method { margin-top: 8px; flex: none; }
+    details.method[open] { position: fixed; inset: 0; z-index: 80; margin: 0; border: 0; border-radius: 0; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+    details.method[open] summary { position: sticky; top: 0; z-index: 1; background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 16px; font-size: 17px; }
+    details.method[open] summary::after { content: "Close"; margin-left: auto; padding: 6px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-size: 14px; }
+    details.method[open] .body { padding: 6px 16px 32px; font-size: 15px; max-width: none; }
+    details.method table { display: block; overflow-x: auto; }
+    #rows td, #rows th { padding-left: 7px; padding-right: 7px; }
+    #rows td:first-child { max-width: 52vw; overflow: hidden; text-overflow: ellipsis; }
+    #rows small.what { display: block; margin: 1px 0 0 2px; font-size: 12.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
   }
   .eg-filters .switch { height: 38px; gap: 8px; font-size: 13px; color: var(--text-2); font-weight: 600; }
   #meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
@@ -56,7 +65,7 @@
       <p>Where our numbers and the betting markets disagree about a player this week. A big gap usually means news we haven't caught yet, so use this as a list of things to look into.</p></div>
   </div>
   <p id="meta">Loading</p>
-  <div data-owner-only><div class="tiles" id="tiles"></div></div>
+  <div data-owner-only class="fit-hide"><div class="tiles" id="tiles"></div></div>
 
   <section class="section">
     <div class="eg-filters">

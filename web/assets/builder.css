@@ -166,7 +166,8 @@ td.dim { color: var(--faint); }
   .workspace { flex: 1 1 0; min-height: 0; }
   .ws-tabs { padding: 0 8px; overflow-x: auto; flex: none; }
   .ws-pane { padding: 10px 12px calc(78px + env(safe-area-inset-bottom)); }
-  .pool-wrap { border-radius: 10px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  .pool-wrap { border-radius: 10px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; min-height: min(46dvh, 420px); }
+  #poolPane { overflow-y: auto; overscroll-behavior: contain; }       /* if the list can't fit at that size, the pane scrolls to it */
   #lineupPane { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   #lineupPane > .results { flex: none; }
   .settings-toggle { display: inline-flex; }

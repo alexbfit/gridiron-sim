@@ -71,7 +71,11 @@
       const c = typeof x === "number" && typeof y === "number" ? x - y : String(x ?? "").localeCompare(String(y ?? ""));
       return sortAsc ? c : -c;
     });
-    const own = isOwner(), COLS = ALL_COLS.filter(c => own || !OWNER_COLS.has(c[0]));
+    // on a phone the numbers people came for sit right after the name, so they show without swiping sideways
+    const PHONE_ORDER = ["player", "edge", "our_p", "market_p", "market_label", "rung", "side", "team", "price", "ev", "kelly", "source"];
+    const narrow = matchMedia("(max-width: 700px)").matches;
+    const FOLDED = new Set(["market_label", "rung", "side"]);        // on a phone these sit under the player's name
+    const own = isOwner(), COLS = ALL_COLS.filter(c => (own || !OWNER_COLS.has(c[0])) && !(narrow && FOLDED.has(c[0]))).sort((a, b) => narrow ? PHONE_ORDER.indexOf(a[0]) - PHONE_ORDER.indexOf(b[0]) : 0);
     $("count").textContent = `Showing ${list.length.toLocaleString()} of ${rows.length.toLocaleString()}`;
     const thead = `<tr>${COLS.map(([k, l, cls]) => `<th class="sortable ${cls || ""}" data-k="${k}">${l}${sortKey === k ? (sortAsc ? " ▲" : " ▼") : ""}</th>`).join("")}</tr>`;
     const body = list.length ? list.map(r => {
@@ -82,10 +86,14 @@
       const price = r.source === "kalshi" ? (r.price * 100).toFixed(0) + "¢" : (r.price > 0 ? "+" : "") + r.price;
       const status = r.inputs?.status ? ` <span class="badge warn" title="Injury designation">${esc(r.inputs.status)}</span>` : "";
       const tip = `our mean ${r.inputs?.our_mean ?? "–"} (${esc(r.inputs?.mean_src ?? "")})${r.inputs?.cv ? ", CV " + r.inputs.cv : ""}${r.spread != null ? ", spread " + Math.round(r.spread * 100) + "¢" : ""}`;
-      return `<tr${own ? ` title="${esc(tip)}"` : ""}><td class="l"><span class="pos ${esc(r.pos)}" style="color:var(--pc);font-weight:700;font-size:11px;margin-right:6px">${esc(r.pos)}</span>${esc(r.player)}${status}${flags}</td>
-        <td class="l">${esc(r.team)}</td><td class="l">${esc(r.market_label)}</td><td class="l">${esc(r.rung)}</td><td class="l">${esc(r.side)}</td>
-        <td>${pct(r.our_p)}</td><td>${pct(r.market_p)}</td>${own ? `<td>${price}</td>` : ""}<td class="${r.edge > 0 ? "edge-pos" : ""}">${r.edge > 0 ? "+" : ""}${r.edge.toFixed(1)}</td>
-        ${own ? `<td class="${r.ev > 0 ? "ev-pos" : ""}">${r.ev > 0 ? "+" : ""}${(r.ev * 100).toFixed(1)}%</td><td>${(r.kelly * 100).toFixed(1)}%</td>` : ""}<td class="l">${src}</td></tr>`;
+      const cell = {
+        player: `<td class="l"><span class="pos ${esc(r.pos)}" style="color:var(--pc);font-weight:700;font-size:11px;margin-right:6px">${esc(r.pos)}</span>${esc(r.player)}${status}${flags}${narrow ? `<small class="what">${esc(r.market_label)}, ${esc(r.rung)} (${esc(r.side)})</small>` : ""}</td>`,
+        team: `<td class="l">${esc(r.team)}</td>`, market_label: `<td class="l">${esc(r.market_label)}</td>`, rung: `<td class="l">${esc(r.rung)}</td>`, side: `<td class="l">${esc(r.side)}</td>`,
+        our_p: `<td>${pct(r.our_p)}</td>`, market_p: `<td>${pct(r.market_p)}</td>`, price: `<td>${price}</td>`,
+        edge: `<td class="${r.edge > 0 ? "edge-pos" : ""}">${r.edge > 0 ? "+" : ""}${r.edge.toFixed(1)}</td>`,
+        ev: `<td class="${r.ev > 0 ? "ev-pos" : ""}">${r.ev > 0 ? "+" : ""}${(r.ev * 100).toFixed(1)}%</td>`, kelly: `<td>${(r.kelly * 100).toFixed(1)}%</td>`, source: `<td class="l">${src}</td>`,
+      };
+      return `<tr${own ? ` title="${esc(tip)}"` : ""}>${COLS.map(([k]) => cell[k]).join("")}</tr>`;
     }).join("") : `<tr><td colspan="${COLS.length}" class="l" style="text-align:center;color:var(--muted);padding:28px">Nothing matches these filters. Try a smaller gap or clear the search.</td></tr>`;
     $("rows").querySelector("thead").innerHTML = thead;
     $("rows").querySelector("tbody").innerHTML = body;
@@ -95,5 +103,6 @@
   ["market", "team", "pos", "minEdge", "search", "hideBig", "hiOnly"].forEach(id => $(id).addEventListener("input", render));
   $("egToggle").addEventListener("click", () => { const box = document.querySelector(".eg-filters"), open = box.classList.toggle("open"); $("egToggle").setAttribute("aria-expanded", String(open)); $("egToggle").textContent = open ? "Hide filters" : "Filters"; });
   render();
-  window.GS?.Account?.ready?.then(render);   // owner columns appear once the account check finishes
+  window.GS?.Account?.ready?.then(render);
+  matchMedia("(max-width: 700px)").addEventListener?.("change", render);   // owner columns appear once the account check finishes
 })();

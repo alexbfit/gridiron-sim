@@ -576,14 +576,15 @@ table.data th[data-key]:hover { color: var(--text); }
   /* tables inside a scrolling page flow with the page (no scroll-inside-a-scroll); they still slide sideways */
   .table-tall { max-height: none; }
   /* pages that are one list (Players, Props): the title and filters stay put and only the list scrolls */
-  body.fit .page-scroll { overflow: hidden; }
-  body.fit .page-scroll > main { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; padding-bottom: 10px; }
+  /* The list takes all the room that is left, and never less than most of the screen. If something extra is on the
+     page (owner panels, an open note) the page scrolls to it, so nothing can end up out of reach. */
+  body.fit .page-scroll > main { flex: 1 0 auto; min-height: 100%; display: flex; flex-direction: column; padding-bottom: 10px; }
   body.fit .page-scroll > footer, body.fit .fit-hide { display: none !important; }
   body.fit .page-head { margin-bottom: 10px; padding-bottom: 12px; flex: none; }
   body.fit .page-head h1 { font-size: 26px; }
   body.fit .page-head p { display: none; }
-  body.fit .section { margin-top: 0; display: flex; flex-direction: column; flex: 1 1 0; min-height: 0; }
-  body.fit .table-wrap.table-tall { flex: 1 1 0; min-height: 0; overscroll-behavior: contain; }
+  body.fit .section { margin-top: 0; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  body.fit .table-wrap.table-tall { flex: 1 1 0; min-height: min(50dvh, 480px); overscroll-behavior: contain; }
   body.fit .filters, body.fit .eg-filters { margin-bottom: 8px; flex: none; }
   body.fit .fit-note { display: block; }
   body.fit .filters { gap: 8px; } body.fit .filters .field { width: calc(33.333% - 6px); } body.fit .filters .field.wide { width: 100%; }
