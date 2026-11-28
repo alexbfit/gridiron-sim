@@ -2,6 +2,9 @@
 (async function () {
   const $ = (id) => document.getElementById(id);
   const tt = $("tt");
+  // the chart tooltip follows the pointer but never leaves the screen
+  const place = (e) => { const tt = document.getElementById("tt"), w = tt.offsetWidth, h = tt.offsetHeight;
+    tt.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX + 12)) + "px"; tt.style.top = Math.max(8, Math.min(innerHeight - h - 8, e.clientY + 12)) + "px"; };
   const MODELS = [["sim", "Ours", "--s-sim"], ["baseline", "Recent form", "--s-base"], ["naive", "Season average", "--s-naive"]];
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
@@ -64,7 +67,7 @@
     const r = hit.getBoundingClientRect(); const fx = L + (e.clientX - r.left) / r.width * (W - L - R);
     const w = weeks.reduce((a, b) => Math.abs(x(b) - fx) < Math.abs(x(a) - fx) ? b : a);
     xl.setAttribute("x1", x(w)); xl.setAttribute("x2", x(w)); xl.style.display = "";
-    tt.style.display = "block"; tt.style.left = e.clientX + 12 + "px"; tt.style.top = e.clientY + 12 + "px";
+    tt.style.display = "block"; place(e);
     tt.innerHTML = `<b>Week ${w}</b> · ${d.weeks[w].sim.n} players<br>` + MODELS.map(([k, n]) => `${n}: miss ${d.weeks[w][k].mae.toFixed(2)}`).join("<br>");
   });
   hit.addEventListener("mouseleave", () => { tt.style.display = "none"; xl.style.display = "none"; });
@@ -84,7 +87,7 @@
   ps += `</svg>`;
   $("pit").innerHTML = ps;
   document.querySelectorAll(".pbar").forEach(b => {
-    b.addEventListener("mousemove", (e) => { const i = +b.dataset.i; tt.style.display = "block"; tt.style.left = e.clientX + 12 + "px"; tt.style.top = e.clientY + 12 + "px";
+    b.addEventListener("mousemove", (e) => { const i = +b.dataset.i; tt.style.display = "block"; place(e);
       tt.innerHTML = `Actual fell in the ${i * 10}–${i * 10 + 10}th percentile of the sim<br><b>${hist[i]}</b> players (${(100 * hist[i] / n).toFixed(1)}%, expect 10%)`; });
     b.addEventListener("mouseleave", () => tt.style.display = "none");
   });

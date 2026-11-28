@@ -1318,6 +1318,7 @@ function wire() {
   $("exportBtn").addEventListener("click", exportCSV);
   $("settingsToggle").addEventListener("click", () => document.body.classList.contains("settings-open") ? closeSettings() : openSettings());
   $("mSettings").addEventListener("click", openSettings);
+  $("settingsDone").addEventListener("click", closeSettings);
   document.addEventListener("click", (e) => { if (document.body.classList.contains("settings-open") && !e.target.closest("#settings,#settingsToggle,#mSettings")) closeSettings(); });
 
   $("cardClose").addEventListener("click", closeCard);

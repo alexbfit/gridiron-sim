@@ -13,6 +13,16 @@
 <style>
   .eg-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 12px; }
   .eg-filters .field { width: 150px; } .eg-filters .field.wide { width: 230px; }
+  .eg-toggle { display: none; }
+  @media (max-width: 980px) {
+    .eg-filters .field.wide { flex: 1 1 0; width: auto; min-width: 0; }
+    .eg-toggle { display: inline-flex; flex: none; }
+    .eg-filters:not(.open) .eg-opt { display: none; }
+    .eg-filters.open .field.eg-opt { width: calc(50% - 5px); }
+    #meta { display: none; }
+    .flag.low { display: none; }
+    #rows td, #rows th { padding-left: 8px; padding-right: 8px; }
+  }
   .eg-filters .switch { height: 38px; gap: 8px; font-size: 13px; color: var(--text-2); font-weight: 600; }
   #meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
   td.edge-pos { color: var(--accent); font-weight: 600; }
@@ -33,12 +43,12 @@
   details.method td, details.method th { padding: 4px 10px 4px 0; text-align: left; color: var(--text-2); }
   .disclaimer { margin-top: 28px; }
   .count { color: var(--muted); font-size: 12px; margin-left: 8px; font-weight: 500; }
-  @media (max-width: 640px) { .eg-filters .field, .eg-filters .field.wide { width: calc(50% - 5px); } }
+
 </style>
 <script src="config.js"></script>
 <script src="assets/shell.js"></script>
 </head>
-<body>
+<body class="fit">
 <header data-shell-header></header>
 <main class="page">
   <div class="page-head">
@@ -50,20 +60,22 @@
 
   <section class="section">
     <div class="eg-filters">
-      <label class="field"><span>Stat</span><select id="market" class="input"><option value="ALL">All stats</option></select></label>
-      <label class="field"><span>Team</span><select id="team" class="input"><option value="ALL">All teams</option></select></label>
-      <label class="field"><span>Position</span><select id="pos" class="input"><option value="ALL">All</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option></select></label>
-      <label class="field"><span>Smallest gap to show</span><input id="minEdge" class="input" type="number" min="0" max="60" step="1" value="3"></label>
       <label class="field wide"><span>Search</span><input id="search" class="input input-search" type="search" placeholder="Player name"></label>
-      <label class="switch" title="Gaps this large are almost always news our numbers haven't caught"><input id="hideBig" type="checkbox" checked><span>Hide gaps of 25 or more</span></label>
-      <label class="switch"><input id="hiOnly" type="checkbox"><span>Only players with a sportsbook line</span></label>
+      <button class="btn eg-toggle" type="button" id="egToggle" aria-expanded="false" aria-controls="egMore">Filters</button>
+      <label class="field eg-opt"><span>Stat</span><select id="market" class="input"><option value="ALL">All stats</option></select></label>
+      <label class="field eg-opt"><span>Team</span><select id="team" class="input"><option value="ALL">All teams</option></select></label>
+      <label class="field eg-opt"><span>Position</span><select id="pos" class="input"><option value="ALL">All</option><option>QB</option><option>RB</option><option>WR</option><option>TE</option></select></label>
+      <label class="field eg-opt"><span>Smallest gap to show</span><input id="minEdge" class="input" type="number" min="0" max="60" step="1" value="3"></label>
+      <label class="switch eg-opt" title="Gaps this large are almost always news our numbers haven't caught"><input id="hideBig" type="checkbox" checked><span>Hide gaps of 25 or more</span></label>
+      <label class="switch eg-opt"><input id="hiOnly" type="checkbox"><span>Only players with a sportsbook line</span></label>
     </div>
     <p class="hint" id="count" style="margin-bottom:8px"></p>
     <div class="table-wrap table-tall"><table class="data" id="rows"><thead></thead><tbody></tbody></table></div>
-    <p class="hint" style="margin-top:12px;max-width:80ch"><b>Our chance</b> is how often we expect the player to clear that line. <b>Market's chance</b> is what the betting price implies. <b>Gap</b> is the difference, in percentage points. <span class="flag low">less certain</span> means no sportsbook line was available to check our number against. <span class="flag big">check the news</span> means the gap is 25 points or more.</p>
+    <p class="fit-note">Gap = our chance minus the market's, in points. For research, not betting advice.</p>
+    <p class="hint fit-hide" style="margin-top:12px;max-width:80ch"><b>Our chance</b> is how often we expect the player to clear that line. <b>Market's chance</b> is what the betting price implies. <b>Gap</b> is the difference, in percentage points. <span class="flag low">less certain</span> means no sportsbook line was available to check our number against. <span class="flag big">check the news</span> means the gap is 25 points or more.</p>
   </section>
 
-  <div class="callout warn disclaimer" role="note">
+  <div class="callout warn disclaimer fit-hide" role="note">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
     <div><b>For research, not betting advice.</b> Nothing here is a recommendation to bet or trade. The market is usually right, and prices move constantly: what you see is a snapshot from the last refresh. Availability varies by state.</div>
   </div>

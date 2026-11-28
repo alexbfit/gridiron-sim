@@ -124,6 +124,13 @@
   function mount() {
     const h = document.querySelector("[data-shell-header]");
     if (h) { h.classList.add("site-header"); h.innerHTML = header(); paintSubnav(); }
+    // On phones the page itself never scrolls (so nothing can be dragged off its background): the content and footer sit in
+    // this one scroll area under the fixed header. On wide screens the wrapper is invisible to layout (display: contents).
+    const main = document.querySelector("body > main"), foot = document.querySelector("body > [data-shell-footer]");
+    if (h && main && !document.getElementById("pageScroll")) {
+      const wrap = document.createElement("div"); wrap.className = "page-scroll"; wrap.id = "pageScroll";
+      main.before(wrap); wrap.append(main); if (foot) wrap.append(foot);
+    }
     const f = document.querySelector("[data-shell-footer]");
     if (f) { const kind = f.dataset.shellFooter || "site"; f.classList.add(kind === "app" ? "app-shell-footer" : "site-footer"); f.innerHTML = footer(kind); }
     document.querySelectorAll("[data-icon]").forEach(el => { el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon)); });
@@ -137,7 +144,8 @@
       if (e.target.closest("[data-theme-toggle]")) { applyTheme(root.dataset.theme === "dark" ? "light" : "dark"); paintThemeLabel(); }
       if (e.target.closest("[data-logout]")) Account.logout();
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const menu = document.getElementById("acctMenu"); if (menu) menu.hidden = true; } });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const menu = document.getElementById("acctMenu"); if (menu) menu.hidden = true; hideTip(); } });
+    wireTips();
     Account.init();
   }
   function paintSubnav() {
@@ -146,6 +154,38 @@
   }
   // owner status can change between visits: redraw the links that depend on it once the profile is known
   function paintNav() { const nav = document.getElementById("mainNav"); if (nav) nav.innerHTML = navLinks(); paintSubnav(); }
+  // ------------------------------------------------------------ help tips ("?" marks)
+  // One floating box, placed next to the mark and always kept inside the screen. Hover or focus with a mouse or keyboard;
+  // tap to open and tap again (or anywhere else) to close on a phone.
+  let tipEl = null, tipFor = null, tipAt = 0;
+  function showTip(t) {
+    if (tipFor === t) return;
+    hideTip();
+    tipEl = document.createElement("div"); tipEl.className = "gs-tip"; tipEl.setAttribute("role", "tooltip"); tipEl.textContent = t.dataset.tip || "";
+    document.body.appendChild(tipEl); tipFor = t; tipAt = performance.now();
+    const r = t.getBoundingClientRect(), w = tipEl.offsetWidth, hgt = tipEl.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const left = Math.max(8, Math.min(vw - w - 8, r.left + r.width / 2 - w / 2));
+    let top = r.top - hgt - 8; if (top < 8) top = Math.max(8, Math.min(vh - hgt - 8, r.bottom + 8));
+    tipEl.style.left = left + "px"; tipEl.style.top = top + "px";
+  }
+  function hideTip() { if (tipEl) tipEl.remove(); tipEl = null; tipFor = null; }
+  function wireTips() {
+    const mark = (e) => e.target && e.target.closest ? e.target.closest(".help[data-tip]") : null;
+    document.addEventListener("pointerover", (e) => { if (e.pointerType !== "mouse") return; const t = mark(e); if (t) showTip(t); else hideTip(); });
+    document.addEventListener("focusin", (e) => { const t = mark(e); if (t) showTip(t); });
+    document.addEventListener("focusout", (e) => { if (mark(e)) hideTip(); });
+    document.addEventListener("click", (e) => {
+      const t = mark(e);
+      if (!t) { hideTip(); return; }
+      e.preventDefault();                                   // a "?" inside a label must not focus the field (and open the keyboard)
+      // a tap focuses the mark first (which opens the tip), then clicks: only a later, second tap closes it
+      if (tipFor === t && e.pointerType !== "mouse" && performance.now() - tipAt > 400) hideTip(); else showTip(t);
+    });
+    document.addEventListener("scroll", hideTip, true);
+    window.addEventListener("resize", hideTip);
+  }
+  // scroll the page to its top, whichever element is doing the scrolling
+  function scrollTop() { const ps = document.getElementById("pageScroll"); if (ps) ps.scrollTop = 0; window.scrollTo(0, 0); }
   function paintThemeLabel() { document.querySelectorAll("[data-theme-toggle] span").forEach(s => s.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode"); }
 
   // ------------------------------------------------------------ toasts
@@ -254,6 +294,6 @@
   };
 
   Account.ready = new Promise(r => { Account._done = r; });
-  window.GS = { icon, toast, isOwner, store, Account, cfg, MEMBER_PAGES, BRAND, LEGAL, FOOT_LINKS };
+  window.GS = { icon, toast, isOwner, store, Account, cfg, MEMBER_PAGES, BRAND, LEGAL, FOOT_LINKS, scrollTop };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();

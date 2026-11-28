@@ -93,6 +93,7 @@
   }
 
   ["market", "team", "pos", "minEdge", "search", "hideBig", "hiOnly"].forEach(id => $(id).addEventListener("input", render));
+  $("egToggle").addEventListener("click", () => { const box = document.querySelector(".eg-filters"), open = box.classList.toggle("open"); $("egToggle").setAttribute("aria-expanded", String(open)); $("egToggle").textContent = open ? "Hide filters" : "Filters"; });
   render();
   window.GS?.Account?.ready?.then(render);   // owner columns appear once the account check finishes
 })();

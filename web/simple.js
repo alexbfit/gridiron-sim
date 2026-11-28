@@ -335,7 +335,7 @@ function step(name) {
   document.querySelectorAll(".sm-steps li").forEach(li => { const i = order.indexOf(li.dataset.step);
     li.removeAttribute("aria-current"); if (i === at) li.setAttribute("aria-current", "step"); li.classList.toggle("done", i < at); });
   ["Sport", "Upload", "Pick", "Reveal"].forEach(k => { $("scr" + k).hidden = k.toLowerCase() !== name; });
-  window.scrollTo({ top: 0, behavior: "auto" });
+  GS.scrollTop();
 }
 
 // ============================================================ UI: upload
