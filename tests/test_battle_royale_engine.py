@@ -130,3 +130,21 @@ def test_market_lean_and_reach_limit():
     assert adp[held.choose(avail, [[] for _ in range(6)], 0, 0)] <= 3
     late = adp.copy(); late[np.argmin(held.rank)] = 200.0              # our favourite sits far down the default rank
     assert eng.Engine(pool, DK, late, line, reach=6).choose(avail, [[] for _ in range(6)], 0, 0) != int(np.argmin(held.rank))
+
+
+def test_site_draft_board_is_owner_only_and_matches_the_engine():
+    root = Path(__file__).resolve().parents[1]
+    shell = (root / "web" / "assets" / "shell.js").read_text()
+    owner = shell[shell.index("const OWNER_PAGES"):].split("\n", 1)[0]
+    member = shell[shell.index("const MEMBER_PAGES"):].split("\n", 1)[0]
+    assert '"draft.html"' in owner and '"draft.html"' in member, "the draft board is the owner's own: signed in and owner only"
+    nav = [l for l in shell.split("\n") if '"draft.html", "Draft board"' in l]
+    assert len(nav) == 1 and "isOwner()" in nav[0]
+    page = (root / "web" / "draft.html").read_text()
+    assert 'content="noindex"' in page and "assets/draft-engine.js" in page and "data/draft_board.json" in (root / "web" / "draft.js").read_text()
+    for public in ("index.html", "signup.html", "terms.html", "privacy.html"):
+        assert "draft.html" not in (root / "web" / public).read_text(), public      # nothing public points into the tool
+    # one engine, two homes: the site script and the standalone board carry the same text
+    alone = (root / "jobs" / "battle_royale_board.html").read_text().split('<script id="engine">\n', 1)[1].split("</script>", 1)[0]
+    site = (root / "web" / "assets" / "draft-engine.js").read_text()
+    assert site.endswith(alone) and site.index(alone) < 400

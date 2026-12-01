@@ -6,7 +6,12 @@ somebody else is likely to draft too).
 
 The board runs the pick engine (jobs/battle_royale_engine.py) in the browser on these numbers.
 
+The same file feeds the owner-only page on the site (web/draft.html reads web/data/draft_board.json). Nothing
+rebuilds it on a schedule yet: run the first line below and commit the file (the refresh workflows could do it
+right after jobs/matchups.py).
+
 Read-only. Usage:
+  python jobs/battle_royale_board.py --latest --out web/data/draft_board.json          # the site (fetches DraftKings' Snake pool)
   python jobs/battle_royale_board.py --slate-key DK-2026-13-main --snake DKSnake_DK-2026-13-main.csv --out-dir board
 """
 from __future__ import annotations
@@ -16,6 +21,7 @@ import base64
 import datetime as dt
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -78,37 +84,52 @@ def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, log=la
     return {"meta": meta, "rooms": rooms_out, "players": players}
 
 
-def write(data, out_dir):
-    """data.json: one array, a record per line (meta, then rooms, then players)."""
+def write(data, out_dir, path=None):
+    """data.json (or `path`): one array, a record per line (meta, then rooms, then players)."""
     out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
+    target = Path(path) if path else out / "data.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
     recs = [{"kind": "meta", **data["meta"]}] + [{"kind": "room", **r} for r in data["rooms"]] + [{"kind": "player", **p} for p in data["players"]]
-    (out / "data.json").write_text("[\n" + ",\n".join(json.dumps(r, separators=(",", ":")) for r in recs) + "\n]\n", encoding="utf-8")
-    return out / "data.json"
+    target.write_text("[\n" + ",\n".join(json.dumps(r, separators=(",", ":")) for r in recs) + "\n]\n", encoding="utf-8")
+    return target
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Data file for the live Battle Royale draft board.")
-    ap.add_argument("--slate-key", required=True)
-    ap.add_argument("--snake", help="DraftKings Snake pool CSV (its Salary column is the default draft rank); salary order without it")
+    ap.add_argument("--slate-key")
+    ap.add_argument("--latest", action="store_true", help="the latest imported slate")
+    ap.add_argument("--out", help="write the data file here (e.g. web/data/draft_board.json) instead of <out-dir>/data.json")
+    ap.add_argument("--snake", help="DraftKings Snake pool CSV (its Salary column is the default draft rank). Without it the pool is "
+                                    "fetched from the public lobby, and salary order is used if that fails")
     ap.add_argument("--contest", choices=sorted(br.CONTESTS), default="opening-drive")
     ap.add_argument("--setup", default="auto")
     ap.add_argument("--out-dir", default="board")
     args = ap.parse_args(argv)
+    if not args.slate_key and not args.latest:
+        raise SystemExit("give --slate-key or --latest")
     log = lambda *a: print(*a, file=sys.stderr, flush=True)
     fmt = br.Format(6, br.FORMATS["dk"]["slots"], "dk")
     slate, rows, ext, _own, matrix = bl.load_board(bl.get_client(), args.slate_key)
     if not matrix:
-        raise SystemExit(f"{args.slate_key}: no sims stored")
+        raise SystemExit(f"{slate['slate_key']}: no sims stored")
+    work = Path(tempfile.mkdtemp(prefix="draft_board_")) if args.out else Path(args.out_dir)
+    work.mkdir(parents=True, exist_ok=True)
     raw = {r["site_player_id"]: r["mean"] for r in rows}
-    info = br.apply_setup(slate, rows, ext, matrix, args.setup, args.out_dir, log)
+    info = br.apply_setup(slate, rows, ext, matrix, args.setup, str(work), log)
     pool = br.make_pool(rows, matrix, fmt, raw)
-    adp = br.salary_order(pool)
-    if args.snake:
-        adp, _ = br.read_dk_rank(args.snake, pool, adp)
+    adp, rank_from = br.salary_order(pool), "salary order"
+    snake = args.snake
+    if not snake:
+        try:
+            snake = br.fetch_snake_csv("NFL", pool["name"], work / f"DKSnake_{slate['slate_key']}.csv", log)
+        except Exception as e:                                           # the lobby is a courtesy: salary order is the same list
+            log(f"Snake pool not fetched ({type(e).__name__}: {e}); using salary order")
+    if snake:
+        adp, matched = br.read_dk_rank(snake, pool, adp)
+        rank_from = f"DraftKings Snake pool ({matched} players matched)"
     data = build(slate, pool, adp, br.make_contest(args.contest), log=log)
-    data["meta"]["setup"] = info["setup"]
-    path = write(data, args.out_dir)
+    data["meta"]["setup"], data["meta"]["rank_from"] = info["setup"], rank_from
+    path = write(data, work, args.out)
     print(f"wrote {path} ({path.stat().st_size / 1e6:.2f} MB, {len(data['players'])} players, {data['meta']['sims']:,} sims)")
     return 0
 

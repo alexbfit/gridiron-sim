@@ -31,7 +31,7 @@ jobs/battle_royale.py                 Battle Royale (snake-draft tournaments ran
 jobs/battle_royale_check.py           the same boards scored on ACTUAL results for finished weeks (points per roster over the field, weeks ahead)
 jobs/battle_royale_lab.py             Battle Royale strategy lab: 24 drafting strategies (board, QB/TE timing, start, stacking, seventh pick) from every seat, week by week; top-3 rate, duplicates, and the same rosters on real results (--engine adds the pick engine)
 jobs/battle_royale_engine.py          Battle Royale pick engine: plays the rest of the draft out for each candidate and takes the one most likely to finish top 3; marks down a seven the field also drafts
-jobs/battle_royale_board.py           data file for the live draft board (jobs/battle_royale_board.html, published privately; never on the public site)
+jobs/battle_royale_board.py           data file for the live Battle Royale draft board -> web/data/draft_board.json (owner-only page web/draft.html, engine in web/assets/draft-engine.js); also feeds the standalone copy jobs/battle_royale_board.html
 jobs/sports/battle_royale_nba.py      DraftKings NBA Battle Royale (7-pick snake draft, 2 G / 2 F/C / 2 Util / 1 Bench, best six score): DK Classic + Snake pools -> props (season-average fallback) -> sit-out draws -> optimal-roster table, field simulator, bench and board tests under data/sports/nba/<date>/battle_royale/; docs/nba.md
 jobs/contest_backtest.py             replay past slates vs real contest standings (see data/contests/contest_backtest_2020.md)
 jobs/field_stats.py                  field structure stats from a DK standings export

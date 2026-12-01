@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("gs_theme")||"light";if(localStorage.getItem("gs_owner")==="1")document.documentElement.classList.add("owner")}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ui.css">
+<title>Draft board · GameTime Win</title>
+<meta name="robots" content="noindex">
+<style>
+  /* A scoreboard strip on top, advice and my roster on the left, the player pool on the right. One column on a phone,
+     where only the lists scroll. */
+  .db-setup { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .db-setup .field { width: 132px; }
+  .db-clock { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; padding: 12px 16px; margin-bottom: 12px; }
+  .db-clock .big { font: 700 24px/1.1 var(--font-display); }
+  .db-clock .when { color: var(--muted); font-size: 15px; }
+  .db-clock.mine { background: var(--gold-soft); border-color: var(--gold); }
+  .db-clock.mine .big { color: var(--gold); }
+  .db-seats { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+  .db-seat { font: 600 13px/1 var(--font-display); padding: 5px 8px; border-radius: var(--radius-sm); border: 1px solid var(--border); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .db-seat.me { border-color: var(--gold); color: var(--gold); }
+  .db-seat.on { background: var(--text); color: var(--surface); border-color: var(--text); }
+  .db-seat.me.on { background: var(--gold); border-color: var(--gold); color: var(--surface); }
+
+  .db-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .db-left { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .db-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .db-card > h2 { font: 600 17px var(--font-display); margin: 0; padding: 13px 16px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .db-card > h2 small { font: 400 13px var(--font); color: var(--muted); text-align: right; }
+  .db-scroll { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  #advList { max-height: 46vh; }
+  #poolList { max-height: calc(100vh - 318px); min-height: 320px; }
+
+  .db-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; width: 100%; text-align: left;
+            background: none; border: 0; border-top: 1px solid var(--border); padding: 8px 16px; font: inherit; color: inherit; }
+  button.db-row { cursor: pointer; }
+  button.db-row:hover { background: var(--surface-2); }
+  button.db-row:focus-visible { outline: none; box-shadow: inset var(--ring); }
+  .db-row .rk { color: var(--muted); font: 600 15px var(--font-display); font-variant-numeric: tabular-nums; }
+  .db-row .nm { font-weight: 600; overflow-wrap: anywhere; }
+  .db-row .val { font: 700 17px var(--font-display); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .db-row .meta { grid-column: 2 / 4; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; }
+  .db-row .bar { grid-column: 2 / 4; height: 5px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+  .db-row .bar i { display: block; height: 100%; background: var(--accent); }
+  .db-row.best { background: var(--gold-soft); }
+  .db-row.best .val { color: var(--gold); }
+  .db-row.best .bar i { background: var(--gold); }
+  .db-pos { font: 700 12px/1 var(--font-display); letter-spacing: .03em; padding: 2px 5px; border-radius: 4px; border: 1px solid currentColor; margin-left: 6px; vertical-align: 1px; }
+  .db-pos.QB { color: var(--pos-qb); } .db-pos.RB { color: var(--pos-rb); } .db-pos.WR { color: var(--pos-wr); } .db-pos.TE { color: var(--pos-te); }
+  .db-tag { font-size: 12px; border-radius: 999px; padding: 1px 8px; background: var(--accent-soft); color: var(--text-2); }
+  .db-tag.pick { background: var(--gold); color: var(--surface); font-weight: 600; }
+  .db-note { color: var(--muted); font-size: 13px; padding: 9px 16px; margin: 0; border-top: 1px solid var(--border); }
+
+  .db-slot { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: 10px; padding: 7px 16px; border-top: 1px solid var(--border); align-items: baseline; }
+  .db-slot .s { font: 600 14px var(--font-display); color: var(--muted); }
+  .db-slot .open, .db-slot small { color: var(--muted); }
+  .db-slot .pts { font-variant-numeric: tabular-nums; }
+  #verdict { padding: 10px 16px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--text-2); }
+  #verdict b { font: 700 18px var(--font-display); color: var(--text); }
+
+  .db-tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 11px; align-items: center; }
+  .db-tools .input { flex: 1 1 190px; min-width: 0; }
+  #foot { margin-top: 12px; font-size: 13px; }
+  @media (prefers-reduced-motion: no-preference) { .db-row .bar i { transition: width .2s; } }
+  @media (max-width: 980px) {
+    .db-grid { grid-template-columns: minmax(0, 1fr); flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    .db-left { display: contents; }                 /* phone order: advice, the pool, then my roster */
+    #advice { order: 1; } #pool { order: 2; } #mine { order: 3; }
+    .db-setup .field { width: calc(50% - 5px); }
+    .db-clock { flex: none; padding: 10px 12px; margin-bottom: 10px; }
+    .db-clock .big { font-size: 20px; }
+    .db-seats { margin-left: 0; }
+    #advList { max-height: 34dvh; }
+    #pool { flex: 1 1 0; min-height: min(62dvh, 520px); }
+    #poolList { max-height: none; min-height: 0; flex: 1 1 0; }
+    .db-row, .db-slot { padding-left: 12px; padding-right: 12px; }
+  }
+</style>
+<script src="config.js"></script>
+<script src="assets/shell.js"></script>
+</head>
+<body class="fit">
+<header data-shell-header></header>
+<main class="page" style="max-width:1400px">
+  <div class="page-head">
+    <div><h1>Draft board</h1>
+      <p>For DraftKings Battle Royale drafts. Mark each pick as it happens. When you are on the clock it ranks who to take.</p></div>
+    <div class="db-setup">
+      <label class="field"><span>Room size</span><select id="pod" class="input"></select></label>
+      <label class="field"><span>My draft spot</span><select id="seat" class="input"></select></label>
+      <button class="btn" id="undo" type="button">Undo last pick</button>
+      <button class="btn" id="reset" type="button">Start over</button>
+    </div>
+  </div>
+
+  <div class="card db-clock" id="clock"><span class="big" id="who">Loading the numbers</span><span class="when" id="when"></span><div class="db-seats" id="seats"></div></div>
+
+  <div class="db-grid" id="grid">
+    <div class="db-left">
+      <section class="card db-card" id="advice"><h2><span id="advTitle">Take now</span><small id="advSub"></small></h2><div class="db-scroll" id="advList"></div></section>
+      <section class="card db-card" id="mine"><h2><span>My roster</span><small id="mineSub"></small></h2><div id="slots"></div><div id="verdict"></div></section>
+    </div>
+    <section class="card db-card" id="pool">
+      <h2><span>Players left</span><small id="poolSub"></small></h2>
+      <div class="db-tools">
+        <input id="q" class="input input-search" type="search" placeholder="Type a name, press Enter to mark him picked" autocomplete="off">
+        <button class="chip" type="button" data-p="" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-p="QB" aria-pressed="false">QB</button>
+        <button class="chip" type="button" data-p="RB" aria-pressed="false">RB</button>
+        <button class="chip" type="button" data-p="WR" aria-pressed="false">WR</button>
+        <button class="chip" type="button" data-p="TE" aria-pressed="false">TE</button>
+        <button class="btn btn-sm" id="other" type="button">Pick was someone not listed</button>
+      </div>
+      <div class="db-scroll" id="poolList"></div>
+    </section>
+  </div>
+  <p id="foot" class="status-line"></p>
+</main>
+<footer data-shell-footer="app"></footer>
+<script src="assets/draft-engine.js"></script>
+<script src="draft.js"></script>
+</body>
+</html>
