@@ -1,7 +1,9 @@
 name: gameday-refresh
 
 # Extra refreshes close to kickoff: injury reports, depth charts and line moves land in the
-# projections before you build. Times are UTC (ET + 4 in September/October, +5 after Nov 1).
+# projections before you build. Supabase pg_cron (supabase/pending/014, 015, 019) starts these runs on time by
+# workflow_dispatch; the schedules below are GitHub's own, kept as a backup, and often fire hours late.
+# Times are UTC (ET + 4 in September/October, +5 after the first Sunday of November).
 on:
   schedule:
     - cron: "30 22 * * 4"     # Thu 6:30 PM ET
@@ -12,9 +14,14 @@ on:
   workflow_dispatch:
     inputs:
       props:
-        description: "also fetch sportsbook player props (costs ~84 Odds API credits)"
+        description: "sportsbook player props: true = pull if today's are missing (~84 Odds API credits), force = pull again even if they are in, false = Sunday-morning runs still check"
         required: false
         default: "false"
+
+# One refresh at a time: two runs that both find the props missing would both pay for them.
+concurrency:
+  group: gameday-refresh
+  cancel-in-progress: false
 
 permissions:
   contents: write          # web/data/edges.json is committed back after each refresh (same as nightly-ingest and backtest)
@@ -48,30 +55,28 @@ jobs:
           python jobs/project.py --latest || { echo "no slate"; echo project >> "$RUNNER_TEMP/failed_steps"; }
           python jobs/simulate.py --latest || { echo "no slate"; echo simulate >> "$RUNNER_TEMP/failed_steps"; }
           python jobs/edges.py --out web/data/edges.json || { echo "edges skipped"; echo edges >> "$RUNNER_TEMP/failed_steps"; }
-      - name: Sportsbook player props merged with Kalshi (Sunday 7 AM ET, or on request)
-        if: ${{ always() && (github.event.schedule == '0 11 * * 0' || github.event.inputs.props == 'true') }}
+          # weekly matchup board (owner-only page): picks up the injury report as it is posted
+          python jobs/matchups.py --latest --out web/data/matchups.json || { echo "matchups skipped"; echo matchups >> "$RUNNER_TEMP/failed_steps"; }
+      - name: Sportsbook player props merged with Kalshi (every Sunday-morning run until kickoff, or on request)
+        if: ${{ always() }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          PROPS_INPUT: ${{ github.event.inputs.props }}
         run: |
-          # Supabase pg_cron (supabase/pending/014_cron_dispatch.sql) dispatches this run on time; GitHub's own
-          # schedule is only a backup and is often hours late. Never pay for sportsbook props twice in a morning:
-          # skip if >= 150 sportsbook-sourced rows for the latest slate were written in the last 3 hours.
-          if python - <<'PY'
-          import json, os, sys, urllib.request, datetime as dt
-          U, K = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_ROLE_KEY"]
-          h = {"apikey": K}
-          get = lambda q: json.load(urllib.request.urlopen(urllib.request.Request(f"{U}/rest/v1/{q}", headers=h)))
-          slate = get("slates?select=slate_id&order=imported_at.desc&limit=1")[0]["slate_id"]
-          since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
-          rows = get(f"slate_projections?select=components&slate_id=eq.{slate}&method=eq.props&updated_at=gte.{since}")
-          n = sum("odds" in ((r.get("components") or {}).get("src") or []) for r in rows)
-          print(f"sportsbook props written in the last 3 h: {n}")
-          sys.exit(0 if n >= 150 else 1)
-          PY
-          then echo "fresh sportsbook props already landed - skipping the paid pull"
-          else python jobs/props.py --source both --force || { echo "props skipped"; echo props >> "$RUNNER_TEMP/failed_steps"; }; fi
+          # props.py --ensure pays for the sportsbook pull only when today's rows are missing or short, retries a pull
+          # that errored, never replaces stored sportsbook rows with a worse pull, and never pulls after kickoff
+          # (GitHub's late backup run used to re-buy them at 2 PM and store in-game lines). So every Sunday-morning
+          # refresh (7:00, 9:00, 10:00, 11:36) is a free check when the 7 AM pull worked and a retry when it did not.
+          DOW=$(TZ=America/New_York date +%u); HOUR=$(TZ=America/New_York date +%H)
+          if [ "$PROPS_INPUT" = "force" ]; then
+            python jobs/props.py --source both --force || { echo "props pull failed"; echo props >> "$RUNNER_TEMP/failed_steps"; }
+          elif [ "$PROPS_INPUT" = "true" ] || { [ "$DOW" = "7" ] && [ "$HOUR" -ge 6 ]; }; then
+            python jobs/props.py --source both --ensure || { echo "sportsbook props missing or short"; echo props >> "$RUNNER_TEMP/failed_steps"; }
+          else
+            echo "not a Sunday-morning run and props not requested - sportsbook props untouched"; exit 0
+          fi
           # re-screen with the sportsbook lines behind the model (rows flip from sim-only to book-backed)
           python jobs/edges.py --out web/data/edges.json || { echo "edges skipped"; echo edges >> "$RUNNER_TEMP/failed_steps"; }
       - name: Pre-lock checklist (Sunday 7 AM run) — fails this job loudly if the 9:30 build's inputs are missing
@@ -82,13 +87,14 @@ jobs:
         run: |
           if [ "$(TZ=America/New_York date +%u)" != "7" ]; then echo "not Sunday - checklist skipped"; exit 0; fi
           python jobs/preflight.py --mode sun --skip news --skip tasks --log preflight-7am
-      - name: Publish the edge screen (web/data/edges.json, same path backtest.yml uses for backtest.json)
+      - name: Publish the edge screen and the matchup board (web/data/edges.json, web/data/matchups.json)
         if: ${{ always() }}
         run: |
           git config user.name "gridiron-bot"
           git config user.email "actions@users.noreply.github.com"
           git add web/data/edges.json
-          if git diff --cached --quiet; then echo "edges.json unchanged"; exit 0; fi
+          git add web/data/matchups.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "edges.json and matchups.json unchanged"; exit 0; fi
           git commit -m "edges: $(python -c 'import json;d=json.load(open("web/data/edges.json"));print(d["slate"], len(d["rows"]), "sides")')"
           git pull --rebase --autostash || true
           git push || { echo "edges push failed - the file is still in the run"; echo edges-publish >> "$RUNNER_TEMP/failed_steps"; }

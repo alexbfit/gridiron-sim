@@ -25,7 +25,8 @@ tests/                               smoke tests on every push (.github/workflow
 jobs/flashback.py                    Contest Flashback: recorded lineups vs the REAL field (standings export lineups) across the sims -> expected ROI, model and consensus views; runs from the slate-pipeline on a standings push
 jobs/sports/nba_daily.py             NBA slate day in one command: DK main-slate salaries (fetch_dk_salaries.py --sport NBA) -> props (Odds API + Kalshi, props_nba.py) -> correlated per-stat MC projections -> 20 DK lineups under data/sports/nba/<date>/; workflow nba-daily (cron commented out until the season); docs/nba.md
 jobs/kalshi.py                       Kalshi player ladders (free, no key) -> prop-style lines, merged by props.py; runs every refresh
-jobs/props.py                        sportsbook player props -> slate_projections method 'props' (Sun 7 AM ET; build_lineups --props blends them in)
+jobs/props.py                        sportsbook player props -> slate_projections method 'props' (paid once, Sun 7 AM ET; every later Sunday-morning refresh runs --ensure, which pulls only if today's rows are missing; never after kickoff)
+jobs/matchups.py                     weekly matchup board -> web/data/matchups.json (owner-only page web/matchups.html): offense vs defense by unit, points allowed by position, coverage by defender, missing regulars. Information only; nothing feeds the builder
 jobs/contest_backtest.py             replay past slates vs real contest standings (see data/contests/contest_backtest_2020.md)
 jobs/field_stats.py                  field structure stats from a DK standings export
 jobs/build_lineups.py                command-line lineup builder (same rules as the site) → DK/FD CSV

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("gs_theme")||"light";if(localStorage.getItem("gs_owner")==="1")document.documentElement.classList.add("owner")}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ui.css">
+<title>Matchups · GameTime Win</title>
+<meta name="robots" content="noindex">
+<style>
+  #meta { color: var(--muted); font-size: 14px; margin: -8px 0 18px; }
+  .mm-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .mm-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+  .spot { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .spot-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .spot-top h3 { font-size: 20px; }
+  .spot-top h3 small { font: 500 14px var(--font); color: var(--muted); margin-left: 6px; }
+  .score { font: 700 22px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .score.up { color: var(--accent); } .score.down { color: var(--danger); }
+  /* one meter per part: the bar grows right of the centre line when it favours the offense, left when it does not */
+  .parts { display: grid; grid-template-columns: max-content minmax(60px, 1fr) max-content; gap: 6px 10px; align-items: center; font-size: 14px; }
+  .parts .lbl { color: var(--text-2); }
+  .parts .num { font-variant-numeric: tabular-nums; color: var(--text-2); text-align: right; min-width: 2.6em; }
+  .meter { position: relative; height: 8px; border-radius: 4px; background: var(--surface-3); }
+  .meter::before { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--border-strong); }
+  .meter i { position: absolute; top: 0; bottom: 0; border-radius: 4px; }
+  .meter i.up { left: 50%; background: var(--accent); } .meter i.down { right: 50%; background: var(--danger); }
+  .who, .gone { display: flex; flex-wrap: wrap; gap: 6px; }
+  .gone .badge { height: auto; min-height: 24px; padding: 3px 9px; white-space: normal; }
+  .who .badge b { font-weight: 600; color: var(--text); }
+  .sub { font: 600 13px var(--font); color: var(--muted); margin-bottom: 5px; }
+  .more { margin-top: 12px; }
+  .game { margin-top: 12px; }
+  .game > summary { cursor: pointer; list-style: none; padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 18px var(--font-display); }
+  .game > summary::-webkit-details-marker { display: none; }
+  .game > summary span { font: 500 14px var(--font); color: var(--muted); }
+  .game-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border-top: 1px solid var(--border); }
+  .side { padding: 16px 18px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .side + .side { border-left: 1px solid var(--border); }
+  .side h4 { font-size: 17px; }
+  .cover { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cover td, .cover th { padding: 4px 8px 4px 0; text-align: left; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .cover th { font-weight: 600; color: var(--muted); font-size: 13px; }
+  .section + .section { margin-top: 34px; }
+  .section > h2 { font-size: 24px; margin-bottom: 4px; }
+  .section > p.hint { margin-bottom: 14px; max-width: 72ch; }
+  @media (max-width: 720px) { .mm-list { grid-template-columns: 1fr; } .side + .side { border-left: 0; border-top: 1px solid var(--border); } }
+</style>
+<script src="config.js"></script>
+<script src="assets/shell.js"></script>
+</head>
+<body>
+<header data-shell-header></header>
+<main class="page">
+  <div class="page-head">
+    <div><h1>Matchups</h1>
+      <p>Where an offense's strength meets a defense's weakness this week, and which regular defenders are missing. This is context for your own read. It does not change the lineups.</p></div>
+  </div>
+  <p id="meta">Loading</p>
+
+  <div class="callout" role="note" id="tested">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+    <div><b>What testing says so far.</b> Over weeks 4 to 12 this season the best spots on this board did not beat their projections, and the popular picks already lean toward them. The worst quarter of spots ran about 2 points under projection. Nine weeks is a small sample.</div>
+  </div>
+
+  <section class="section" id="spotsSec">
+    <h2>Biggest mismatches</h2>
+    <p class="hint">Each bar is how far that part sits from the league average over the last <span id="lb">6</span> games. Right of the line favours the offense.</p>
+    <div class="mm-bar" role="group" aria-label="Kind of matchup">
+      <button class="chip" type="button" data-kind="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-kind="pass" aria-pressed="false">Passing</button>
+      <button class="chip" type="button" data-kind="run" aria-pressed="false">Running</button>
+      <button class="chip" type="button" data-kind="te" aria-pressed="false">Tight end</button>
+    </div>
+    <div class="mm-list" id="best"></div>
+    <button class="btn more" type="button" id="moreBest" hidden>Show more</button>
+  </section>
+
+  <section class="section">
+    <h2>Toughest matchups</h2>
+    <p class="hint">The spots where the defense has the advantage.</p>
+    <div class="mm-list" id="worst"></div>
+  </section>
+
+  <section class="section">
+    <h2>Game by game</h2>
+    <p class="hint">Open a game for each side's units, the defenders giving up the most in coverage, and who is missing.</p>
+    <div id="games"></div>
+  </section>
+</main>
+<footer data-shell-footer="app"></footer>
+<script src="matchups.js"></script>
+</body>
+</html>

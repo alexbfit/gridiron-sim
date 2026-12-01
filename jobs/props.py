@@ -9,10 +9,12 @@ variance and correlation structure.
 
 Source: The Odds API (same ODDS_API_KEY as jobs/odds.py). Player props are per-event requests and
 cost (markets x regions) credits each: 6 markets x 1 region x ~14 games = ~84 credits per pull on the
-500/month free tier, so this runs ONCE per week (Sunday 10 AM ET in gameday-refresh).
+500/month free tier, so it is PAID FOR once per week: the Sunday 7 AM ET gameday-refresh. Every later Sunday-morning
+refresh runs `--ensure`, which pulls again only when today's sportsbook rows are missing or short.
 
   python jobs/props.py                 # latest slate, live API
   python jobs/props.py --dry-run       # fetch + match, no writes
+  python jobs/props.py --source both --ensure   # Sunday: pull only if today's sportsbook rows are missing; exit 1 if still short
   python jobs/props.py --file props.csv --week 5 --slate-key DK-2024-05-main   # archive CSV (backtests)
 
 Projection = calibrated( pass_yds*0.04 + pass_tds*4 - ints + rush_yds*0.1 + receptions + rec_yds*0.1 + P(anytime TD)*6 )
@@ -28,6 +30,8 @@ import gzip
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
@@ -107,20 +111,47 @@ def calibrated(pos: str, raw: float) -> float:
 
 
 # ------------------------------------------------------------------ sources
+# One Odds API request is retried on a timeout, a dropped connection, 429 or 5xx. A bad key (401) or a bad request
+# is not: asking again cannot fix it. Waits are module-level so the tests can zero them.
+RETRY_WAITS = (4, 12)
+RETRY_HTTP = (429, 500, 502, 503, 504)
+
+
+def why(e) -> str:
+    """Short reason for a failed request. Never the URL: it carries the API key and Actions logs are public."""
+    if isinstance(e, urllib.error.HTTPError):
+        return f"HTTP {e.code}"
+    return type(e).__name__ + (f": {e.reason}" if getattr(e, "reason", None) else "")
+
+
 def api_get(path, params, as_of: str | None = None):
     """Live call, or the historical snapshot nearest BEFORE `as_of` (ISO 8601 UTC, e.g. 2026-09-27T11:00:00Z)."""
     if as_of:
         params = {**params, "date": as_of}
     q = urllib.parse.urlencode(params)
-    with urllib.request.urlopen(f"{API_HIST if as_of else API}/{path}?{q}", timeout=60) as r:
-        data = json.load(r)
-        if as_of and isinstance(data, dict) and "data" in data:
-            snap = data.get("timestamp")
-            if snap and api_get.snap != snap:
-                print(f"  historical snapshot {snap} (asked {as_of})")
-                api_get.snap = snap
-            data = data["data"]
-        return data, r.headers.get("x-requests-remaining"), r.headers.get("x-requests-used")
+    url = f"{API_HIST if as_of else API}/{path}?{q}"
+    last = None
+    for attempt in range(len(RETRY_WAITS) + 1):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as r:
+                data = json.load(r)
+                if as_of and isinstance(data, dict) and "data" in data:
+                    snap = data.get("timestamp")
+                    if snap and api_get.snap != snap:
+                        print(f"  historical snapshot {snap} (asked {as_of})")
+                        api_get.snap = snap
+                    data = data["data"]
+                return data, r.headers.get("x-requests-remaining"), r.headers.get("x-requests-used")
+        except urllib.error.HTTPError as e:
+            if e.code not in RETRY_HTTP:
+                raise
+            last = e
+        except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as e:
+            last = e
+        if attempt < len(RETRY_WAITS):
+            print(f"  Odds API request failed ({why(last)}) - try {attempt + 2} of {len(RETRY_WAITS) + 1} in {RETRY_WAITS[attempt]}s")
+            time.sleep(RETRY_WAITS[attempt])
+    raise last
 api_get.snap = None
 
 
@@ -186,6 +217,16 @@ def collect(outcomes_iter):
     return out
 
 
+def started_event(ev: dict, now: dt.datetime) -> bool:
+    t = ev.get("commence_time")
+    if not t:
+        return False
+    try:
+        return dt.datetime.fromisoformat(str(t).replace("Z", "+00:00")) <= now
+    except ValueError:
+        return False
+
+
 def from_api(key: str, slate_games: list[dict], as_of: str | None = None):
     """Per-event player props for the slate's games. Returns ({norm_name: (lines, td_prob)}, {norm_name: team}).
     as_of = ISO UTC time: read The Odds API's historical snapshot instead of live lines (restores a lost pull)."""
@@ -202,9 +243,23 @@ def from_api(key: str, slate_games: list[dict], as_of: str | None = None):
         raise SystemExit(f"not enough Odds API credits left ({remaining}) for {len(picked)} events x {len(MARKETS)} markets"
                          + (" at historical rates (~10x)" if as_of else ""))
     outcomes, team_of = [], {}
+    from_api.failed = []
+    now = dt.datetime.now(dt.timezone.utc)
+    done = 0
     for ev, h, a in picked:
-        data, remaining, used = api_get(f"events/{ev['id']}/odds",
-                                        {"apiKey": key, "regions": "us", "markets": ",".join(MARKETS), "oddsFormat": "american"}, as_of)
+        if not as_of and started_event(ev, now):
+            # live lines for a game in progress are in-game lines, not a projection (same rule as jobs/odds.py)
+            print(f"  {a}@{h}: already kicked off - skipped")
+            continue
+        try:
+            data, remaining, used = api_get(f"events/{ev['id']}/odds",
+                                            {"apiKey": key, "regions": "us", "markets": ",".join(MARKETS), "oddsFormat": "american"}, as_of)
+        except Exception as e:
+            # one game's request failing used to throw away every game already fetched
+            from_api.failed.append(f"{a}@{h}")
+            print(f"  {a}@{h}: FAILED ({why(e)})")
+            continue
+        done += 1
         n_out = 0
         for book in data.get("bookmakers", []):
             for m in book.get("markets", []):
@@ -212,7 +267,10 @@ def from_api(key: str, slate_games: list[dict], as_of: str | None = None):
                     outcomes.append((o.get("description", ""), m["key"], o.get("name"), o.get("price"), o.get("point"), book.get("key")))
                     n_out += 1
         print(f"  {a}@{h}: {n_out} outcomes from {len(data.get('bookmakers', []))} books · remaining {remaining}")
+    if from_api.failed and not done:
+        raise RuntimeError(f"every game request failed ({len(from_api.failed)})")
     return collect(outcomes), team_of
+from_api.failed = []
 
 
 def from_file(path: str, week: int | None):
@@ -255,6 +313,25 @@ def merge_kalshi(props: dict, games: list[dict]) -> dict:
 
 
 # ------------------------------------------------------------------ main
+THIN_SHARE = 0.6        # --ensure: today's sportsbook rows at or above this share of the threshold = a pull that worked but was thin
+THIN_WAIT_MIN = 100     # ... and is not bought again for this long (7:00 thin -> the 9:00 run retries, the 10:00 run does not)
+
+
+def min_book_props(n_games: int) -> int:
+    """The Sunday build's sportsbook-rows threshold (jobs/preflight.py owns the rule)."""
+    try:
+        from preflight import min_book_props as f
+        return f(n_games)
+    except Exception:
+        return int(-(-12.5 * n_games // 1)) if n_games else 150
+
+
+def et_midnight(now: dt.datetime) -> dt.datetime:
+    from zoneinfo import ZoneInfo
+    et = now.astimezone(ZoneInfo("America/New_York"))
+    return et.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slate-key")
@@ -270,6 +347,12 @@ def main():
                     help="odds = The Odds API sportsbooks (needs ODDS_API_KEY, ~84 credits); kalshi = Kalshi player ladders "
                          "(free, no key); both = average the two where both exist. The workflows call --source kalshi on every "
                          "refresh and --source both on Sunday 7 AM.")
+    ap.add_argument("--ensure", action="store_true",
+                    help="Sunday mornings: make sure today's sportsbook props are in. Does nothing (0 credits) when today's "
+                         "sportsbook rows already meet the build's threshold; otherwise pulls, retrying a failed pull. "
+                         "Exit code 1 if the slate is still short afterwards.")
+    ap.add_argument("--retries", type=int, default=2, help="with --ensure: extra tries of a sportsbook pull that errored (default 2)")
+    ap.add_argument("--retry-wait", type=int, default=180, help="with --ensure: seconds between those tries (default 180)")
     args = ap.parse_args()
     if args.as_of:
         args.force = True
@@ -290,23 +373,45 @@ def main():
                     .eq("slate_id", slate["slate_id"]), order="site_player_id")
     slate_games = fetch_all(client.table("games").select("game_id,season,week,home_team,away_team,gameday,spread_line,total_line,roof,forecast_wind")
                             .in_("game_id", list(slate.get("game_ids") or [])), order="game_id")
+    need = old_books = 0
     if not args.file:
         # Once the slate has kicked off, lines move on in-game action and settled Kalshi ladders parse to nothing:
         # a refresh then wiped the 7 AM sportsbook props (week 3, 9/27). Props are frozen from the first kickoff.
-        if slate_started(client, slate) and not args.force:
-            print(f"{slate['slate_key']} has started — props frozen (use --force to override)")
-            return
+        # --force no longer lifts this for a LIVE pull: GitHub's own schedule re-ran the 7 AM job 5-7 hours late with
+        # --force and replaced the pregame props with in-game lines (11/29, 2:05 PM ET), paying for them again.
+        # Only --as-of (a pregame snapshot from history) may write to a started slate.
+        if slate_started(client, slate) and not args.as_of:
+            print(f"{slate['slate_key']} has started — props frozen (a live pull would store in-game lines; "
+                  f"use --as-of <pregame time> to restore a snapshot)")
+            return 0
         existing = client.table("slate_projections").select("updated_at,components").eq("slate_id", slate["slate_id"]).eq("method", "props").execute().data
-        if existing and not args.force:
-            newest = max(dt.datetime.fromisoformat(r["updated_at"].replace("Z", "+00:00")) for r in existing)
+        stamp = lambda r: dt.datetime.fromisoformat(r["updated_at"].replace("Z", "+00:00"))
+        is_book = lambda r: "odds" in ((r.get("components") or {}).get("src") or [])
+        old_books = sum(is_book(r) for r in existing)
+        need = min_book_props(len(slate_games))
+        if args.ensure:
+            if args.source == "odds":
+                args.source = "both"
+            now = dt.datetime.now(dt.timezone.utc)
+            today = [stamp(r) for r in existing if is_book(r) and stamp(r) >= et_midnight(now)]
+            if len(today) >= need:
+                print(f"{len(today)} sportsbook props from today already stored for {slate['slate_key']} (need {need}) — nothing to pull")
+                return 0
+            # A pull that worked but came back thin (books post some lines late) is not bought again straight away.
+            if len(today) >= THIN_SHARE * need and now - max(today) < dt.timedelta(minutes=THIN_WAIT_MIN):
+                print(f"{len(today)} sportsbook props from {int((now - max(today)).total_seconds() // 60)} min ago, short of {need} — "
+                      f"not buying the same thin market again within {THIN_WAIT_MIN} min")
+                return 1
+            print(f"{len(today)} sportsbook props from today for {slate['slate_key']}, need {need} — pulling")
+        elif existing and not args.force:
+            newest = max(stamp(r) for r in existing)
             age = dt.datetime.now(dt.timezone.utc) - newest
             if age < dt.timedelta(hours=6):
                 print(f"props for {slate['slate_key']} are {age.seconds // 60} min old — skipping (use --force)")
-                return
-            n_odds = sum("odds" in ((r.get("components") or {}).get("src") or []) for r in existing)
-            if args.source == "kalshi" and n_odds:
-                print(f"{n_odds} sportsbook props already stored for {slate['slate_key']} — a Kalshi-only refresh would replace them; skipping (use --force)")
-                return
+                return 0
+            if args.source == "kalshi" and old_books:
+                print(f"{old_books} sportsbook props already stored for {slate['slate_key']} — a Kalshi-only refresh would replace them; skipping (use --force)")
+                return 0
         games = slate_games
         props = {}
         if args.source in ("odds", "both"):
@@ -314,12 +419,28 @@ def main():
             if not key:
                 print("ODDS_API_KEY not set — no sportsbook props")
             else:
-                try:
-                    props, _ = from_api(key, games, args.as_of)
-                except SystemExit as e:
-                    print(f"  sportsbook props skipped: {e}")
-                except Exception as e:
-                    print(f"  sportsbook props failed: {e}")
+                tries = 1 + (max(0, args.retries) if args.ensure else 0)
+                for t in range(tries):
+                    got, err, again = {}, None, True
+                    try:
+                        got, _ = from_api(key, games, args.as_of)
+                        if from_api.failed:
+                            err = f"{len(from_api.failed)} game(s) failed: {', '.join(from_api.failed)}"
+                    except SystemExit as e:
+                        err, again = str(e), False            # out of credits: asking again cannot help
+                    except urllib.error.HTTPError as e:
+                        err, again = why(e), e.code in RETRY_HTTP   # 401 = bad or empty key
+                    except Exception as e:
+                        err = why(e)
+                    if len(got) > len(props):
+                        props = got
+                    if not err:
+                        break
+                    print(f"  sportsbook pull {t + 1} of {tries}: {err}")
+                    if not again or t == tries - 1:
+                        break
+                    print(f"  trying the sportsbook pull again in {args.retry_wait}s")
+                    time.sleep(args.retry_wait)
         odds_names = set(props)
         kal_names = set()
         if args.source in ("kalshi", "both"):
@@ -327,7 +448,7 @@ def main():
             kal_names = set(getattr(merge_kalshi, "last", set()))
         if not props:
             print("no props from any source")
-            return
+            return 1 if args.ensure else 0
     else:
         props, _ = from_file(args.file, args.week)
         odds_names, kal_names = set(props), set()
@@ -384,17 +505,27 @@ def main():
     for r in top:
         gtxt = f", gap {r['components']['qb_gap']:+.2f}" if "qb_gap" in r["components"] else ""
         print(f"   {r['position']:3} {r['player_name']:<24} ${r['salary']:<6} props {r['mean']:5.1f}  (raw {r['median']:5.1f}, TD {r['components']['td_prob']:.2f}{gtxt})")
+    new_books = sum("odds" in r["components"]["src"] for r in out)
     if args.dry_run:
         print("dry run — no writes")
-        return
+        return 0
     if not out:
         print("nothing to write — keeping the stored props")
-        return
+        return 1 if args.ensure else 0
+    # A sportsbook pull that failed still returns Kalshi rows. Writing them used to replace good sportsbook props with
+    # Kalshi-only rows (11/15 and 11/22: the 8:27 / 9:34 AM pulls were overwritten by the late backup run).
+    if not args.file and not args.as_of and not args.force and args.source in ("odds", "both") and new_books < old_books:
+        print(f"this pull has {new_books} sportsbook rows, {old_books} are stored — keeping the stored props")
+        return 1
     client.table("slate_projections").delete().eq("slate_id", slate["slate_id"]).eq("method", "props").execute()
     for batch in chunked(out):
         client.table("slate_projections").insert(batch).execute()
-    print(f"done — {len(out)} props projections for {slate['slate_key']}")
+    print(f"done — {len(out)} props projections for {slate['slate_key']} ({new_books} sportsbook-sourced)")
+    if args.ensure and new_books < need:
+        print(f"STILL SHORT: {new_books} sportsbook rows, the Sunday build needs {need}")
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)
