@@ -27,6 +27,9 @@ jobs/sports/nba_daily.py             NBA slate day in one command: DK main-slate
 jobs/kalshi.py                       Kalshi player ladders (free, no key) -> prop-style lines, merged by props.py; runs every refresh
 jobs/props.py                        sportsbook player props -> slate_projections method 'props' (paid once, Sun 7 AM ET; every later Sunday-morning refresh runs --ensure, which pulls only if today's rows are missing; never after kickoff)
 jobs/matchups.py                     weekly matchup board -> web/data/matchups.json (owner-only page web/matchups.html): offense vs defense by unit, points allowed by position, coverage by defender, missing regulars. Information only; nothing feeds the builder
+jobs/battle_royale.py                 Battle Royale (snake-draft tournaments ranked against the whole contest): optimal-roster table, field simulator (rooms drafted from DraftKings' default rank or an ADP file), bench and board tests; DraftKings NFL rules by default (QB RB WR WR TE FLEX + Bench, best six score; `--adp-source dk`), `--format underdog` for Underdog; also the shared core for the NBA job; read-only, writes a .md + .csv
+jobs/battle_royale_check.py           the same boards scored on ACTUAL results for finished weeks (points per roster over the field, weeks ahead)
+jobs/sports/battle_royale_nba.py      DraftKings NBA Battle Royale (7-pick snake draft, 2 G / 2 F/C / 2 Util / 1 Bench, best six score): DK Classic + Snake pools -> props (season-average fallback) -> sit-out draws -> optimal-roster table, field simulator, bench and board tests under data/sports/nba/<date>/battle_royale/; docs/nba.md
 jobs/contest_backtest.py             replay past slates vs real contest standings (see data/contests/contest_backtest_2020.md)
 jobs/field_stats.py                  field structure stats from a DK standings export
 jobs/build_lineups.py                command-line lineup builder (same rules as the site) → DK/FD CSV

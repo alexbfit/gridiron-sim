@@ -1,0 +1,444 @@
+"""Battle Royale job: optimal-roster table, room drafts and the field simulator.
+
+Small hand-built pools for the maths, then the whole job against the frozen week-3 slate (offline)."""
+import csv
+import json
+from collections import Counter
+
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from conftest import run_main
+
+import battle_royale as br
+
+UD = br.Format(6, ["QB", "RB", "WR", "WR", "TE", "FLEX"], "half")
+
+
+def tiny_pool(scores, pos, team=None, opp=None):
+    """Pool from a {name: [draws]} dict."""
+    names = list(scores)
+    X = np.array([scores[n] for n in names], dtype=np.float32)
+    team = team or {n: "AAA" for n in names}
+    opp = opp or {n: "BBB" for n in names}
+    teams = sorted(set(team.values()) | set(opp.values()))
+    return {"id": names, "name": names, "pos": np.array([pos[n] for n in names]), "team": np.array([team[n] for n in names]),
+            "opp": np.array([opp[n] for n in names]), "team_code": np.array([teams.index(team[n]) for n in names]),
+            "n_teams": len(teams), "proj": X.mean(1).astype(np.float64), "p90": np.percentile(X, 90, axis=1), "X": X,
+            "status": ["" for _ in names], "salary": np.round(X.mean(1) * 400 + 2500, -2).astype(np.float64)}
+
+
+def random_pool(seed=1, sims=300, teams=8):
+    rng = np.random.default_rng(seed)
+    scores, pos, team, opp = {}, {}, {}, {}
+    for t in range(teams):
+        tn, on = f"T{t}", f"T{t ^ 1}"
+        for p, n, mu in (("QB", 2, 17), ("RB", 4, 10), ("WR", 6, 9), ("TE", 3, 6)):
+            for k in range(n):
+                name = f"{tn}-{p}{k}"
+                scores[name] = np.maximum(rng.normal(mu / (1 + 0.5 * k), 5, sims), 0)
+                pos[name], team[name], opp[name] = p, tn, on
+    return tiny_pool(scores, pos, team, opp)
+
+
+# ------------------------------------------------------------------ format
+def test_format_counts_slots():
+    assert UD.req == {"QB": 1, "RB": 1, "WR": 2, "TE": 1} and UD.n_flex == 1 and UD.rounds == 6
+    assert UD.flex_pos == ("RB", "WR", "TE")
+    sf = br.Format(12, ["QB", "RB", "RB", "WR", "WR", "TE", "SFLEX"], "dk")
+    assert "QB" in sf.flex_pos and sf.rounds == 7
+    with pytest.raises(SystemExit):
+        br.Format(6, ["QB", "FLEX", "SFLEX"], "dk")
+
+
+# ------------------------------------------------------------------ optimal rosters
+def test_optimal_roster_picks_the_right_flex():
+    pos = {"Q1": "QB", "Q2": "QB", "R1": "RB", "R2": "RB", "W1": "WR", "W2": "WR", "W3": "WR", "T1": "TE", "T2": "TE"}
+    #        sim 0: RB2 is the flex   sim 1: WR3 is the flex   sim 2: TE2 is the flex
+    scores = {"Q1": [20, 5, 20], "Q2": [10, 30, 10], "R1": [15, 15, 15], "R2": [14, 1, 1], "W1": [12, 12, 12],
+              "W2": [11, 11, 11], "W3": [3, 10, 2], "T1": [9, 9, 9], "T2": [1, 1, 8]}
+    pool = tiny_pool(scores, pos)
+    opt, best = br.optimal_rosters(pool, UD)
+    on = lambda s: {pool["name"][i] for i in np.flatnonzero(opt[:, s])}
+    assert on(0) == {"Q1", "R1", "R2", "W1", "W2", "T1"}
+    assert on(1) == {"Q2", "R1", "W1", "W2", "W3", "T1"}
+    assert on(2) == {"Q1", "R1", "W1", "W2", "T1", "T2"}
+    assert best.tolist() == [81.0, 87.0, 75.0]
+
+
+def test_optimal_rosters_are_always_legal_and_best():
+    pool = random_pool()
+    opt, best = br.optimal_rosters(pool, UD)
+    assert (opt.sum(0) == 6).all()
+    for p, lo in (("QB", 1), ("RB", 1), ("WR", 2), ("TE", 1)):
+        n = opt[pool["pos"] == p].sum(0)
+        assert (n >= lo).all() and (n <= lo + (0 if p == "QB" else 1)).all()
+    # no drafted roster can beat the best roster in any sim
+    rosters = br.draft_rooms(pool, br.vorp_board(pool, UD), UD, 50, np.random.default_rng(3))
+    tot = br.roster_totals(rosters.reshape(-1, 6), pool["X"])
+    assert (tot <= best[None, :] + 1e-3).all()
+    tab = br.optimal_table(pool, opt)
+    assert abs(sum(t["opt"] for t in tab) - 6.0) < 1e-6
+    assert all(t["opt_own_qb"] is None and t["opt_opp_qb"] is None for t, p in zip(tab, pool["pos"]) if p == "QB")
+    assert all(0 <= t["top5"] <= 1 for t in tab)
+
+
+def test_stack_partner_rate_rises_when_his_qb_hits():
+    rng = np.random.default_rng(5)
+    g = rng.normal(0, 1, 2000)                                   # shared game factor
+    mk = lambda mu, w: np.maximum(mu + 6 * (w * g + (1 - w ** 2) ** 0.5 * rng.normal(0, 1, 2000)), 0)
+    pos = {"Q1": "QB", "Q2": "QB", "W1": "WR", "W2": "WR", "W3": "WR", "W4": "WR", "R1": "RB", "R2": "RB", "T1": "TE", "T2": "TE"}
+    team = {n: "AAA" for n in pos}
+    team.update({"Q2": "BBB", "W3": "BBB", "W4": "BBB"})
+    opp = {n: ("BBB" if team[n] == "AAA" else "AAA") for n in pos}
+    scores = {"Q1": mk(18, 0.8), "Q2": mk(18, 0.0), "W1": mk(10, 0.8), "W2": mk(10, 0.0), "W3": mk(10, 0.0), "W4": mk(10, 0.0),
+              "R1": mk(10, 0), "R2": mk(9, 0), "T1": mk(7, 0), "T2": mk(6, 0)}
+    pool = tiny_pool(scores, pos, team, opp)
+    opt, _ = br.optimal_rosters(pool, UD)
+    tab = dict(zip(pool["name"], br.optimal_table(pool, opt)))
+    assert tab["W1"]["opt_own_qb"] > tab["W1"]["opt"] + 0.05
+
+
+# ------------------------------------------------------------------ ADP
+def test_vorp_board_ranks_within_position_by_projection():
+    pool = random_pool()
+    board = br.vorp_board(pool, UD)
+    assert sorted(board.tolist()) == list(range(1, len(board) + 1))
+    for p in ("QB", "RB", "WR", "TE"):
+        idx = np.flatnonzero(pool["pos"] == p)
+        by_board, by_proj = idx[np.argsort(board[idx])], idx[np.argsort(-pool["proj"][idx], kind="stable")]
+        assert by_board.tolist() == by_proj.tolist()
+
+
+def test_salary_points_follow_salary_not_our_opinion():
+    pool = random_pool()
+    wr = np.flatnonzero(pool["pos"] == "WR")
+    cheap, dear = wr[np.argmin(pool["salary"][wr])], wr[np.argmax(pool["salary"][wr])]
+    pool["proj"][cheap] = pool["proj"][dear] + 5              # we love a cheap player; the market does not
+    pts = br.salary_points(pool)
+    assert pts[dear] > pts[cheap]
+    assert (pts >= 0).all() and len(pts) == len(pool["name"])
+    pool["salary_pts"] = pts
+    board = br.vorp_board(pool, UD, "salary_pts")
+    assert board[dear] < board[cheap]
+
+
+def test_field_rarely_flexes_a_tight_end():
+    pool = random_pool(teams=10)
+    te = np.flatnonzero(pool["pos"] == "TE")
+    pool["proj"][te] += 6                                      # tight ends rank high enough to tempt a second one
+    adp = br.vorp_board(pool, UD)
+    two_te = lambda pen: np.mean([(pool["pos"][ro] == "TE").sum() >= 2 for ro in
+                                  br.draft_rooms(pool, adp, UD, 200, np.random.default_rng(6), te_flex=pen).reshape(-1, 6)])
+    assert two_te(0.0) > 0.10 and two_te(40.0) < 0.5 * two_te(0.0)
+    hero = br.draft_rooms(pool, adp, UD, 50, np.random.default_rng(6), te_flex=40.0, hero={"seat": 0, "board": adp, "stack_pull": 0})
+    check_rosters(hero, pool, UD)
+
+
+def test_read_adp_file(tmp_path):
+    pool = random_pool()
+    f = tmp_path / "adp.csv"
+    with open(f, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["firstName", "lastName", "adp", "slotName"])
+        w.writerow(["T3-WR0", "", "1.4", "WR"])
+        w.writerow(["T0-QB0", "", "2.2", "QB"])
+        w.writerow(["T1-RB0", "", "-", "RB"])            # undrafted
+        w.writerow(["Nobody", "Here", "3.0", "WR"])
+    adp, matched = br.read_adp_file(str(f), pool, br.vorp_board(pool, UD))
+    assert matched == 2
+    order = [pool["name"][i] for i in np.argsort(adp)]
+    assert order[:2] == ["T3-WR0", "T0-QB0"]
+    assert np.isfinite(adp).all() and len(set(adp.tolist())) == len(adp)
+    bad = tmp_path / "bad.csv"
+    bad.write_text("who,when\nx,1\n")
+    with pytest.raises(SystemExit):
+        br.read_adp_file(str(bad), pool, br.vorp_board(pool, UD))
+
+
+# ------------------------------------------------------------------ drafts
+def check_rosters(rosters, pool, fmt):
+    R, T, n = rosters.shape
+    assert T == fmt.teams and n == fmt.rounds
+    for r in range(R):
+        room = rosters[r].ravel()
+        assert len(set(room.tolist())) == len(room), "a player was drafted twice in one room"
+        for t in range(T):
+            c = Counter(pool["pos"][rosters[r, t]].tolist())
+            assert c["QB"] == 1 and c["RB"] >= 1 and c["WR"] >= 2 and c["TE"] >= 1 and sum(c.values()) == 6
+
+
+def test_draft_rooms_fill_legal_rosters_and_are_repeatable():
+    pool = random_pool()
+    adp = br.vorp_board(pool, UD)
+    a = br.draft_rooms(pool, adp, UD, 200, np.random.default_rng(11))
+    b = br.draft_rooms(pool, adp, UD, 200, np.random.default_rng(11))
+    assert (a == b).all()
+    check_rosters(a, pool, UD)
+    # with no noise and no stack lean the first pick is always the top of the board
+    c = br.draft_rooms(pool, adp, UD, 20, np.random.default_rng(1), noise=0.0, stack_pull=0.0)
+    assert (c[:, 0, 0] == int(np.argmin(adp))).all()
+    assert (c == c[0]).all()
+
+
+def test_snake_order():
+    pool = random_pool()
+    adp = br.vorp_board(pool, UD)
+    c = br.draft_rooms(pool, adp, UD, 1, np.random.default_rng(1), noise=0.0, stack_pull=0.0)[0]
+    # round 1 goes seat 1..6 down the board, round 2 comes back: seat 6 picks before seat 1
+    assert adp[c[:, 0]].tolist() == sorted(adp[c[:, 0]].tolist())
+    assert adp[c[5, 1]] < adp[c[0, 1]]
+
+
+def test_stack_pull_makes_more_stacks():
+    pool = random_pool(teams=10)
+    adp = br.vorp_board(pool, UD)
+    rate = lambda pull: np.mean([(br.structure(ro, pool)[0] or 0) >= 1 for ro in
+                                 br.draft_rooms(pool, adp, UD, 300, np.random.default_rng(2), stack_pull=pull).reshape(-1, 6)])
+    assert rate(12.0) > rate(0.0) + 0.05
+
+
+def test_hero_seat_follows_his_own_board():
+    pool = random_pool()
+    adp = br.vorp_board(pool, UD)
+    hero_board = adp.max() + 1 - adp                             # the field's board upside down
+    worst = int(np.argmax(adp))
+    ro = br.draft_rooms(pool, adp, UD, 40, np.random.default_rng(4), hero={"seat": 2, "board": hero_board, "stack_pull": 0})
+    assert (ro[:, 2, 0] == worst).all()
+    check_rosters(ro, pool, UD)
+
+
+def test_structure():
+    pos = {"Q": "QB", "W": "WR", "T": "TE", "R": "RB", "X": "WR", "Y": "WR"}
+    team = {"Q": "AAA", "W": "AAA", "T": "AAA", "R": "AAA", "X": "BBB", "Y": "CCC"}
+    opp = {"Q": "BBB", "W": "BBB", "T": "BBB", "R": "BBB", "X": "AAA", "Y": "DDD"}
+    pool = tiny_pool({n: [1.0] for n in pos}, pos, team, opp)
+    i = {n: k for k, n in enumerate(pool["name"])}
+    assert br.structure([i["Q"], i["W"], i["T"], i["R"], i["Y"]], pool) == (2, False)      # the RB is not a stack piece
+    assert br.structure([i["Q"], i["X"], i["Y"]], pool) == (0, True)
+    assert br.structure([i["W"], i["X"]], pool) == (None, False)
+
+
+# ------------------------------------------------------------------ field
+def test_field_lines_and_rates():
+    pool = random_pool(sims=400)
+    rosters = br.draft_rooms(pool, br.vorp_board(pool, UD), UD, 400, np.random.default_rng(9))
+    rep = br.field_report(pool, rosters, UD)
+    assert rep["n_rosters"] == 2400
+    assert abs(np.mean([s["top1"] for s in rep["seats"]]) - 0.01) < 0.002
+    assert abs(np.mean([s["top01"] for s in rep["seats"]]) - 0.001) < 0.0006
+    assert abs(sum(s["room_win"] for s in rep["seats"]) - 1.0) < 0.01
+    assert abs(sum(s["share"] for s in rep["structures"]) - 1.0) < 1e-9
+    assert rep["players"]["drafted"].max() <= 1 / 6 + 1e-9
+    assert abs(rep["players"]["drafted"].sum() - 6.0) < 1e-9
+    assert rep["avg_line01"] > rep["avg_line1"] > rep["avg_total"]
+    # the best possible roster in a sim always clears that sim's top-0.1% line
+    opt, best = br.optimal_rosters(pool, UD)
+    assert (best >= rep["lines"][1] - 1e-3).all()
+
+
+def test_half_factor():
+    wr = {"position": "WR", "method": "sim", "components": {"stats": {"receptions": 6, "receiving_yards": 70, "receiving_tds": 0.5}}}
+    qb = {"position": "QB", "method": "sim", "components": {"stats": {"passing_yards": 250, "passing_tds": 1.8, "interceptions": 0.6, "rushing_yards": 20}}}
+    assert br.half_factor(wr, 16.5) == pytest.approx(13.0 / 16.5)
+    assert br.half_factor(qb, 18.9) > 0.95
+    assert br.half_factor({"position": "WR", "method": "baseline", "components": None}, 10) == br.HALF_DEFAULT["WR"]
+    assert 0.4 <= br.half_factor(wr, 100) <= 1.0 and br.half_factor(wr, 5) == 1.0
+
+
+def test_find_roster_checks_the_shape():
+    pool = random_pool()
+    good = ["T0-QB0", "T0-RB0", "T0-WR0", "T1-WR0", "T2-TE0", "T3-RB0"]
+    assert len(br.find_roster(good, pool, UD)) == 6
+    for bad in (good[:5], good[:5] + ["T1-QB0"], good[:5] + ["Nobody"], good[:5] + ["T0-QB0"]):
+        with pytest.raises(SystemExit):
+            br.find_roster(bad, pool, UD)
+
+
+# ------------------------------------------------------------------ the whole job, week 3
+def test_main_on_week3(db, monkeypatch, tmp_path):
+    out = tmp_path / "br"
+    js = tmp_path / "br.json"
+    rc = run_main("battle_royale", ["--slate-key", "DK-2026-03-main", "--format", "underdog", "--rooms", "300", "--hero", "--hero-rooms", "60", "--seed", "3",
+                                    "--out-dir", str(out), "--json", str(js)], monkeypatch)
+    assert rc == 0
+    rows = list(csv.DictReader(open(out / "battle_royale_DK-2026-03-main_underdog_players.csv", encoding="utf-8")))
+    assert len(rows) > 150 and {"player", "adp", "drafted", "optimal", "optimal_if_own_qb", "top1_when_rostered"} <= set(rows[0])
+    assert abs(sum(float(r["optimal"]) for r in rows) - 6.0) < 0.01
+    assert abs(sum(float(r["drafted"]) for r in rows) - 6.0) < 0.01
+    assert max(float(r["drafted"]) for r in rows) <= 1 / 6 + 1e-3
+    assert not any(r["pos"] == "DST" for r in rows)
+    d = json.load(open(js))
+    assert d["format"] == {"teams": 6, "slots": ["QB", "RB", "WR", "WR", "TE", "FLEX"], "scoring": "half"}
+    assert len(d["hero"]) == 6 and len(d["field"]["seats"]) == 6
+    assert "DraftKings salaries" in d["meta"]["adp_line"]
+    md = (out / "battle_royale_DK-2026-03-main_underdog.md").read_text(encoding="utf-8")
+    assert "Optimal-roster table" in md and "Board tests" in md and "stand-in" in md
+
+
+def test_main_dk_format_roster_and_adp_file(db, monkeypatch, tmp_path):
+    board = [r for r in db.rows("slate_board") if r["position"] in ("QB", "RB", "WR", "TE") and (r["mean"] or 0) > 0]
+    top = lambda pos, n: [r["player_name"] for r in sorted([b for b in board if b["position"] == pos], key=lambda r: -float(r["mean"]))[:n]]
+    roster = top("QB", 1) + top("RB", 2) + top("WR", 2) + top("TE", 1)
+    adp = tmp_path / "adp.csv"
+    with open(adp, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["Player", "ADP"])
+        for k, r in enumerate(sorted(board, key=lambda r: -float(r["mean"]))[:80]):
+            w.writerow([r["player_name"], k + 1])
+    js = tmp_path / "dk.json"
+    rc = run_main("battle_royale", ["--slate-key", "DK-2026-03-main", "--format", "underdog", "--scoring", "dk", "--rooms", "300", "--seed", "3", "--adp-file", str(adp),
+                                    "--roster", ", ".join(roster), "--out-dir", str(tmp_path), "--json", str(js)], monkeypatch)
+    assert rc == 0
+    d = json.load(open(js))
+    assert d["format"]["scoring"] == "dk" and d["hero"] is None
+    assert d["roster"]["names"] == roster and 0 <= d["roster"]["top01"] <= d["roster"]["top1"] <= 1
+    assert d["roster"]["top1"] > 0.01                 # the best projected player at every slot beats the field average
+    assert "adp.csv" in d["meta"]["adp_line"]
+
+
+def test_main_custom_format_and_bad_roster(db, monkeypatch, tmp_path):
+    rc = run_main("battle_royale", ["--slate-key", "DK-2026-03-main", "--teams", "12", "--slots", "QB,RB,RB,WR,WR,TE,FLEX", "--scoring", "dk",
+                                    "--rooms", "100", "--seed", "1", "--out-dir", str(tmp_path)], monkeypatch)
+    assert rc == 0
+    rc = run_main("battle_royale", ["--slate-key", "DK-2026-03-main", "--format", "underdog", "--adp-source", "proj", "--corr", "on", "--rooms", "100", "--seed", "1",
+                                    "--out-dir", str(tmp_path / "p")], monkeypatch)
+    assert rc == 0
+    md = (tmp_path / "p" / "battle_royale_DK-2026-03-main_underdog.md").read_text(encoding="utf-8")
+    assert "our own projection" in md and "Correlations calibrated" in md
+    rows = list(csv.DictReader(open(tmp_path / "battle_royale_DK-2026-03-main_custom_pod12_players.csv", encoding="utf-8")))
+    assert "our own projection" not in (tmp_path / "battle_royale_DK-2026-03-main_custom_pod12.md").read_text(encoding="utf-8")
+    assert max(float(r["drafted"]) for r in rows) <= 1 / 12 + 1e-3
+    assert abs(sum(float(r["optimal"]) for r in rows) - 7.0) < 0.01
+    rc = run_main("battle_royale", ["--slate-key", "DK-2026-03-main", "--format", "underdog", "--rooms", "50", "--roster", "Josh Allen", "--out-dir", str(tmp_path)], monkeypatch)
+    assert rc == 1
+
+
+# ------------------------------------------------------------------ boards on actual results
+def test_check_on_week3(db, monkeypatch, tmp_path, capsys):
+    import battle_royale_check as chk
+    # the frozen slate has no graded results: give every player his sim mean as the "actual"
+    sid = db.rows("slates")[0]["slate_id"]
+    db.tables["slate_results"] = [{"slate_id": sid, "site_player_id": r["site_player_id"], "actual": r["mean"] or 0.0}
+                                  for r in db.rows("slate_board")]
+    js = tmp_path / "chk.json"
+    rc = run_main("battle_royale_check", ["--season", "2026", "--weeks", "2-3", "--rooms", "200", "--hero-rooms", "30", "--out-dir", str(tmp_path),
+                                          "--json", str(js)], monkeypatch)
+    assert rc == 0
+    d = json.load(open(js))
+    assert [w["slate"] for w in d["weeks"]] == ["DK-2026-03-main"]            # week 2 is not in the fixture: skipped, not fatal
+    by = {s["board"]: s for s in d["summary"]}
+    assert set(by) == set(chk.BOARDS) and all(s["weeks"] == 1 for s in by.values())
+    # when the "actual" IS our projection, drafting from our projection must beat drafting from salary
+    assert by["Our projection"]["pts_vs_field"] > by["ADP exactly"]["pts_vs_field"]
+    assert by["Our projection"]["pct"] > 0.5
+
+
+# ------------------------------------------------------------------ DraftKings NFL: FLEX + a bench that takes any position
+DK = br.Format(6, br.FORMATS["dk"]["slots"], "dk")
+
+
+def test_dk_format_has_a_bench():
+    assert DK.req == {"QB": 1, "RB": 1, "WR": 2, "TE": 1} and DK.n_flex == 1 and DK.n_bench == 1 and DK.rounds == 7
+    assert DK.flex_pos == ("RB", "WR", "TE") and DK.positions == ["QB", "RB", "TE", "WR"]
+    assert br.FORMATS["underdog"]["slots"] == ["QB", "RB", "WR", "WR", "TE", "FLEX"]
+
+
+def test_dk_bench_two_quarterbacks_one_must_sit():
+    pos = {"Q1": "QB", "Q2": "QB", "R1": "RB", "R2": "RB", "W1": "WR", "W2": "WR", "W3": "WR", "T1": "TE"}
+    scores = {"Q1": [20, 5], "Q2": [10, 30], "R1": [15, 15], "R2": [2, 2], "W1": [12, 12], "W2": [11, 11], "W3": [1, 40], "T1": [9, 9]}
+    pool = tiny_pool(scores, pos)
+    i = {n: k for k, n in enumerate(pool["name"])}
+    two_qb = [i[n] for n in ("Q1", "Q2", "R1", "W1", "W2", "W3", "T1")]
+    ok = br.can_sit(np.array([two_qb]), pool, DK)[0]
+    assert ok.tolist() == [True, True, False, False, False, False, False]                 # only a quarterback may sit
+    # the better quarterback starts in each sim; W3's 1 point still counts in sim 0 (he is the flex)
+    assert br.roster_scores(np.array([two_qb]), pool, DK)[0].tolist() == [68.0, 117.0]
+    one_qb = [i[n] for n in ("Q1", "R1", "R2", "W1", "W2", "W3", "T1")]
+    ok = br.can_sit(np.array([one_qb]), pool, DK)[0]
+    assert ok.tolist() == [False, True, True, True, True, True, False]                    # not the QB, not the only TE
+    assert br.roster_scores(np.array([one_qb]), pool, DK)[0].tolist() == [69.0, 92.0]      # W3 sits, then R2 sits
+    assert br.find_roster(["Q1", "Q2", "R1", "W1", "W2", "W3", "T1"], pool, DK) and br.find_roster(["Q1", "R1", "R2", "W1", "W2", "W3", "T1"], pool, DK)
+    with pytest.raises(SystemExit):                                                       # two QBs and two extras: eight players' worth
+        br.find_roster(["Q1", "Q2", "R1", "R2", "W1", "W2", "W3"], pool, DK)
+
+
+def check_dk_rosters(rosters, pool):
+    for room in rosters:
+        assert len(set(room.ravel().tolist())) == room.size
+        for r in room:
+            c = Counter(pool["pos"][r].tolist())
+            assert sum(c.values()) == 7 and c["QB"] in (1, 2) and c["RB"] >= 1 and c["WR"] >= 2 and c["TE"] >= 1
+            assert br.can_sit(np.array([r]), pool, DK).any()                              # a legal six always exists
+
+
+def test_dk_rooms_draft_legal_rosters_and_bench_tests():
+    pool = random_pool(teams=10)
+    adp = br.vorp_board(pool, DK)
+    ro = br.draft_rooms(pool, adp, DK, 150, np.random.default_rng(8))
+    check_dk_rosters(ro, pool)
+    sc = br.roster_scores(ro, pool, DK)
+    _, best = br.optimal_rosters(pool, DK)
+    assert (sc <= best[None, :] + 1e-3).all() and (sc <= br.roster_totals(ro.reshape(-1, 7), pool["X"]) + 1e-3).all()
+    b = br.bench_value(pool, DK, ro)
+    assert b["gain"] > 0 and 0 < b["swapped"] < 1 and 0 <= b["two_qb"] < 0.5
+    # a hero who holds his bench and spends the last pick on a quarterback always ends with exactly two
+    qb_first = np.argsort(np.argsort(-(pool["proj"] + 1000.0 * (pool["pos"] == "QB")))) + 1.0
+    hero = br.draft_rooms(pool, adp, DK, 60, np.random.default_rng(8), hero={"seat": 3, "board": adp, "stack_pull": 0, "last_board": qb_first, "hold_bench": True})
+    assert all((pool["pos"][r] == "QB").sum() == 2 and pool["pos"][r[6]] == "QB" for r in hero[:, 3])
+    check_dk_rosters(hero, pool)
+    rep = br.field_report(pool, ro, DK)
+    tests = br.hero_tests(pool, adp, DK, rep, np.ones(len(adp)) / len(adp), np.random.default_rng(1), 10, 1.0, 3.0)
+    assert len(tests) == 10 and sum("seventh pick" in t["test"] for t in tests) == 4
+
+
+def test_read_dk_rank_and_fetch_snake(tmp_path, monkeypatch):
+    import fetch_dk_salaries as fds
+    pool = random_pool()
+    names = pool["name"]
+    def snake_csv(rows):
+        return "Position,Name + ID,Name,ID,Roster Position,Salary,Game Info,TeamAbbrev,AvgPointsPerGame\n" + "".join(
+            f"{p},{n} (1),{n},1,X,{k},G,T,1\n" for n, p, k in rows)
+    main = snake_csv([(names[5], "WR", 1), (names[0], "QB", 2), ("Somebody Else", "WR", 3), (names[9], "RB", 7)])
+    week = snake_csv([(n, "WR", k + 1) for k, n in enumerate(names)] + [(f"Stranger {k}", "WR", 900 + k) for k in range(40)])
+    f = tmp_path / "snake.csv"
+    f.write_text(main)
+    adp, matched = br.read_dk_rank(str(f), pool, br.vorp_board(pool, DK))
+    assert matched == 3 and adp[5] == 1 and adp[0] == 2 and adp[9] == 3                    # re-ranked among the pool
+    assert sorted(adp.tolist()) == list(range(1, len(names) + 1))
+    lobby = {"GameTypes": [{"GameTypeId": 1, "Name": "Classic"}, {"GameTypeId": 189, "Name": "Snake"}, {"GameTypeId": 192, "Name": "Snake Showdown"}],
+             "DraftGroups": [{"DraftGroupId": 1, "GameTypeId": 1}, {"DraftGroupId": 20, "GameTypeId": 189}, {"DraftGroupId": 21, "GameTypeId": 189},
+                             {"DraftGroupId": 22, "GameTypeId": 192}]}
+    files = {20: week, 21: snake_csv([(n, "WR", k + 1) for k, n in enumerate(names)])}
+    monkeypatch.setattr(fds, "lobby", lambda sport="NFL": lobby)
+    monkeypatch.setattr(fds, "fetch", lambda url, timeout=60: files[int(url.rsplit("=", 1)[1])].encode())
+    got = br.fetch_snake_csv("NFL", names, tmp_path / "out.csv")
+    assert got and Path(got).read_text() == files[21]                                     # same players, fewer strangers
+    files[21] = snake_csv([("Nobody", "WR", 1)]); files[20] = snake_csv([("Nobody Two", "WR", 1)])
+    assert br.fetch_snake_csv("NFL", names, tmp_path / "out2.csv") is None
+
+
+def test_main_dk_format_on_week3(db, monkeypatch, tmp_path):
+    board = sorted([r for r in db.rows("slate_board") if r["position"] in ("QB", "RB", "WR", "TE") and (r["mean"] or 0) > 0], key=lambda r: -float(r["salary"] or 0))
+    snake = tmp_path / "DKSnake.csv"
+    with open(snake, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["Position", "Name + ID", "Name", "ID", "Roster Position", "Salary", "Game Info", "TeamAbbrev", "AvgPointsPerGame"])
+        for k, r in enumerate(board):
+            w.writerow([r["position"], r["player_name"], r["player_name"], k, "X", k + 1, "G", r["team"], 1])
+    js = tmp_path / "dk.json"
+    rc = run_main("battle_royale", ["--slate-key", "DK-2026-03-main", "--adp-source", "dk", "--snake", str(snake), "--pod", "12", "--rooms", "150",
+                                    "--hero", "--hero-rooms", "20", "--seed", "3", "--out-dir", str(tmp_path), "--json", str(js)], monkeypatch)
+    assert rc == 0
+    d = json.load(open(js))
+    assert d["format"] == {"teams": 12, "slots": ["QB", "RB", "WR", "WR", "TE", "FLEX", "BENCH"], "scoring": "dk"}
+    assert "default draft rank" in d["meta"]["adp_line"] and len(d["hero"]) == 10 and d["field"]["bench"]["gain"] > 0
+    rows = list(csv.DictReader(open(tmp_path / "battle_royale_DK-2026-03-main_dk_pod12_players.csv", encoding="utf-8")))
+    assert abs(sum(float(r["optimal"]) for r in rows) - 6.0) < 0.01 and abs(sum(float(r["drafted"]) for r in rows) - 7.0) < 0.01
+    assert max(float(r["drafted"]) for r in rows) <= 1 / 12 + 1e-3
+    top = min(rows, key=lambda r: float(r["adp"]))
+    assert top["player"] == board[0]["player_name"]                                       # ADP follows the Snake file's rank
+    md = (tmp_path / "battle_royale_DK-2026-03-main_dk_pod12.md").read_text(encoding="utf-8")
+    assert "## The bench" in md and "seventh pick = a second quarterback" in md

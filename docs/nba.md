@@ -115,3 +115,26 @@ p25…p99, source, updated_at)` with anon read. `nba_daily.py` upserts the day's
 DK file + 2,084 prop outcomes): CSV format and name matching, the 28/8/8 ≈ 50-point check with DD probability, 20 valid DK
 lineups through `nba_daily.py` (slots, cap, 2-game rule, 3-stack, exposure, uniqueness), and the slate-picking rule.
 `tests/test_cli.py` compiles `jobs/sports/*.py` and parses the exact workflow command.
+
+## Battle Royale (DraftKings, launched 2026-11-30)
+`python jobs/sports/battle_royale_nba.py [--date YYYY-MM-DD] [--pod 6] [--hero]` writes
+`data/sports/nba/<date>/battle_royale/battle_royale_NBA_<date>_pod<N>.md` and `_players.csv`.
+
+- **Format** (https://www.draftkings.com/help/rules/nba/battle-royale): live snake draft of 7, 30 seconds a pick; 2 G, 2 F/C,
+  2 Util, 1 Bench; the best legal six score; no swaps (a player who sits scores zero); every lineup ranked against the whole
+  tournament. Room size and payouts are on the tournament's details page only: `--pod` is an assumption until read there.
+- **Pools**: the Classic file (names, injury status, season average) plus the Snake file of the same `GameSetKey`
+  (`GameTypeId` 188): its `Roster Position` is `G/UTIL/BENCH` or `UTIL/F/C/BENCH` and its `Salary` column is DraftKings'
+  default draft rank (1 = first). The field is modelled as that rank plus noise. The Battle Royale tournament itself is not in
+  the public lobby JSON (no pod size, fee or payout there).
+- **Projections**: `props_nba.py`; players without a points prop fall back to the DraftKings season average
+  (`--fallback none` to drop them). Kalshi posts NBA props on game day only, so a night-before run is all fallback and the
+  report says "Preliminary".
+- **Sit-outs**: Out removed; Doubtful 80 %, Questionable 40 %, Probable 8 %, no tag 2 % (`--sit "Q=0.5"`, `--sit-player
+  "Name=0.7"`). Fixed by tag, not read from the news; a teammate sitting does not lift anyone else.
+- **Output**: optimal-roster table (share of sims in the best six), draft rate, top-1 % rate when rostered, late picks,
+  questionable players, what the bench is worth, board tests (one seat drafts differently), draft seat.
+- **Core**: `jobs/battle_royale.py` (`Format` with UTIL and BENCH slots, `roster_scores`, `draft_rooms`, `field_report`).
+- **Tests**: `tests/test_battle_royale_nba.py` (bench rule by hand, legal rooms for 6 and 12, sit-out rates, Snake-pool pairing,
+  the whole job offline on `tests/fixtures/nba/`).
+- **Not done**: no check against real NBA results, no real draft data (ADP), no live draft board.
