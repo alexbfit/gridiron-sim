@@ -104,6 +104,26 @@ def test_build_gpp_props_only_is_valid(db, monkeypatch, tmp_path):
     assert saves and saves[-1]["p_contest"] == "gpp" and len(saves[-1]["p_lineups"]) == 50
 
 
+def test_build_gpp_rank_k3_orders_by_the_smoothed_top_end(db, monkeypatch, tmp_path):
+    """--rank k3 (mean + 3 sd of the simulated total) changes only the order candidates are taken in: the lineups are
+    still valid Sunday lineups, every one carries k3, and they come out highest k3 first. The default stays p90."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    js = tmp_path / "k3.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(js)], monkeypatch) == 0
+    lineups = json.load(open(js))["lineups"]
+    assert len(lineups) == 50
+    b = board(db)
+    for L in lineups:
+        check_lineup(L["ids"], b, stack=2, max_te=1)
+        assert L["k3"] > L["p90"]
+    k3 = [L["k3"] for L in lineups]
+    assert k3 == sorted(k3, reverse=True)
+    use = Counter(i for L in lineups for i in L["ids"])
+    assert max(use.values()) <= 18
+    # a different order from the default p90 ranking, or the flag did nothing
+    assert [L["p90"] for L in lineups] != sorted((L["p90"] for L in lineups), reverse=True)
+
+
 def _ledger_counts(lineups, b):
     """(lineups with the QB's own RB, lineups whose DST faces one of their own players)"""
     qb_rb = dst_vs = 0

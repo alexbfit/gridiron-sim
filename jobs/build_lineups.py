@@ -463,6 +463,9 @@ def lineup_stats(ids, byid, proj, own, matrix):
             tot += a if a is not None else proj(p)
         q = np.percentile(tot, [10, 50, 90, 98])
         out.update({"p10": round(float(q[0]), 1), "p50": round(float(q[1]), 1), "p90": round(float(q[2]), 1), "p98": round(float(q[3]), 1)})
+        # k3 = mean + 3 standard deviations of the simulated total: a smoother read of the far top end than a raw percentile
+        # of 2,000 draws (the top-3 re-score, 2026-12-01)
+        out["k3"] = round(float(tot.mean()) + 3.0 * float(tot.std()), 1)
     return out
 
 
@@ -505,8 +508,9 @@ def parse_args(argv=None):
     ap.add_argument("--ceil-weight", type=float, default=0.4, help="gpp score = (1-w)*proj + w*ceiling (default 0.4)")
     ap.add_argument("--ceil-q", default="p85", choices=["p85", "p95"], help="gpp: which percentile is the ceiling in the score")
     ap.add_argument("--rb-dst", action="store_true", help="gpp: pair the DST with one of its own team's RBs")
-    ap.add_argument("--rank", choices=["p90", "p98", "proj"], default="p90",
-                    help="gpp candidate ranking key from the sim: p90 (default), p98 (fatter tail — tournament-winner hunting), proj")
+    ap.add_argument("--rank", choices=["p90", "p98", "k3", "proj"], default="p90",
+                    help="gpp candidate ranking key from the sim: p90 (default), p98 (fatter tail), k3 (mean + 3 sd: the smoothed "
+                         "top end, for top-3 hunting), proj")
     ap.add_argument("--objective", choices=["default", "ev"], default="default",
                     help="ev: rank candidates by expected payout vs a simulated field (gpp only)")
     ap.add_argument("--entries", type=int, default=200000, help="contest size for --objective ev")
