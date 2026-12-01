@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battle Royale Draft Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout idea: a scoreboard strip on top, advice on the left, the player pool on the right; stacks to one column in a narrow window. */
+:root {
+  --bg: #eef1f4; --panel: #ffffff; --ink: #17212c; --muted: #5d6b7a; --line: #d5dce3;
+  --accent: #0b6e69; --accent-ink: #ffffff; --you: #b86a00; --you-soft: #fff1da;
+  --qb: #b3261e; --rb: #1f7a3d; --wr: #1d5fb0; --te: #a8590a; --bar: #cfe6e4;
+  --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; --body: "Barlow", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f151b; --panel: #18212b; --ink: #e8edf2; --muted: #93a1af; --line: #2b3743;
+    --accent: #39b3ab; --accent-ink: #06201f; --you: #f2a93b; --you-soft: #3a2a10;
+    --qb: #ff8a80; --rb: #6fd08c; --wr: #7db4f5; --te: #f0a860; --bar: #1f4744;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f151b; --panel: #18212b; --ink: #e8edf2; --muted: #93a1af; --line: #2b3743;
+  --accent: #39b3ab; --accent-ink: #06201f; --you: #f2a93b; --you-soft: #3a2a10;
+  --qb: #ff8a80; --rb: #6fd08c; --wr: #7db4f5; --te: #f0a860; --bar: #1f4744;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.35 var(--body); display: flex; flex-direction: column; }
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--you); outline-offset: 1px; }
+.num { font-variant-numeric: tabular-nums; }
+
+header { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { font: 700 22px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; margin: 0 auto 0 0; }
+header label { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+select, .btn { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; }
+.btn:hover { border-color: var(--muted); }
+.btn.warn { border-color: var(--qb); color: var(--qb); }
+
+#clock { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; padding: 9px 16px; border-bottom: 1px solid var(--line); background: var(--panel); }
+#clock.mine { background: var(--you-soft); border-bottom-color: var(--you); }
+#clock .big { font: 700 24px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+#clock.mine .big { color: var(--you); }
+#clock .sub { color: var(--muted); }
+#seats { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.seat { font: 600 13px/1 var(--display); padding: 4px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); }
+.seat.me { border-color: var(--you); color: var(--you); }
+.seat.on { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.seat.me.on { background: var(--you); border-color: var(--you); color: var(--panel); }
+
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 12px 16px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+section > h2 { font: 600 15px/1 var(--display); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0; padding: 11px 12px 8px; display: flex; justify-content: space-between; gap: 8px; }
+.scroll { overflow-y: auto; min-height: 0; flex: 1; }
+#left { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
+#advice { flex: 1.5; }
+#mine { flex: 1; }
+
+.row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 7px 12px; }
+button.row:hover { background: var(--bg); }
+.row .rk { color: var(--muted); font: 600 15px/1 var(--display); }
+.row .nm { font-weight: 600; overflow-wrap: anywhere; }
+.row .meta { grid-column: 2 / 4; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; }
+.row .val { font: 600 17px/1 var(--display); text-align: right; white-space: nowrap; }
+.row.best { background: var(--you-soft); }
+.row.best .val { color: var(--you); }
+.chip { font: 700 12px/1 var(--display); letter-spacing: .04em; padding: 2px 5px; border-radius: 3px; border: 1px solid currentColor; margin-left: 6px; vertical-align: 1px; }
+.QB { color: var(--qb); } .RB { color: var(--rb); } .WR { color: var(--wr); } .TE { color: var(--te); }
+.tag { font-size: 12px; border-radius: 10px; padding: 1px 8px; background: var(--bar); color: var(--ink); }
+.tag.pick { background: var(--you); color: var(--panel); font-weight: 600; }
+.meter { grid-column: 2 / 4; height: 5px; border-radius: 3px; background: var(--bg); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.row.best .meter i { background: var(--you); }
+.note { color: var(--muted); font-size: 13px; padding: 8px 12px; margin: 0; border-top: 1px solid var(--line); }
+
+.slot { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 10px; padding: 6px 12px; border-top: 1px solid var(--line); align-items: baseline; }
+.slot .s { font: 600 14px/1 var(--display); color: var(--muted); letter-spacing: .05em; }
+.slot .empty { color: var(--muted); }
+#verdict { padding: 9px 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+#verdict b { font: 700 19px/1 var(--display); }
+
+#tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 9px; align-items: center; }
+#q { flex: 1 1 150px; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; }
+.pf { background: none; border: 1px solid var(--line); border-radius: 14px; padding: 3px 10px; font: 600 13px/1.2 var(--display); letter-spacing: .04em; }
+.pf[aria-pressed="true"] { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+footer { color: var(--muted); font-size: 12.5px; padding: 0 16px 10px; }
+@media (max-width: 760px) {
+  body { display: block; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .scroll { max-height: 60vh; }
+  #seats { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { .meter i { transition: width .2s; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Battle Royale Draft Board</h1>
+  <label for="pod">Room size <select id="pod"></select></label>
+  <label for="seat">My draft spot <select id="seat"></select></label>
+  <button class="btn" id="undo" type="button">Undo last pick</button>
+  <button class="btn" id="reset" type="button">Start over</button>
+</header>
+<div id="clock"><span class="big" id="who">Loading the numbers</span><span class="sub" id="when"></span><div id="seats"></div></div>
+<main>
+  <div id="left">
+    <section id="advice"><h2><span id="advTitle">Take now</span><span id="advSub"></span></h2><div class="scroll" id="advList"></div></section>
+    <section id="mine"><h2><span>My roster</span><span id="mineSub"></span></h2><div class="scroll"><div id="slots"></div><div id="verdict"></div></div></section>
+  </div>
+  <section id="pool">
+    <h2><span>Players left</span><span id="poolSub"></span></h2>
+    <div id="tools">
+      <input id="q" type="search" placeholder="Type a name, press Enter to mark him picked" autocomplete="off">
+      <button class="pf" type="button" data-p="" aria-pressed="true">All</button><button class="pf" type="button" data-p="QB" aria-pressed="false">QB</button><button class="pf" type="button" data-p="RB" aria-pressed="false">RB</button><button class="pf" type="button" data-p="WR" aria-pressed="false">WR</button><button class="pf" type="button" data-p="TE" aria-pressed="false">TE</button>
+      <button class="btn" id="other" type="button">Pick was someone not listed</button>
+    </div>
+    <div class="scroll" id="poolList"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script id="engine">
+/* The pick engine. Mirrors jobs/battle_royale_engine.py: keep the two in step. */
+var POS = ["QB", "RB", "WR", "TE"];
+function b64bytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+function BRData(recs) {
+  var meta = recs.filter(function (r) { return r.kind === "meta"; })[0];
+  var players = recs.filter(function (r) { return r.kind === "player"; }).map(function (p) {
+    return { n: p.n, p: p.p, t: p.t, o: p.o, adp: p.adp, proj: p.proj, p90: p.p90, x: b64bytes(p.x), pc: POS.indexOf(p.p) };
+  });
+  var u16 = function (s) { var b = b64bytes(s), a = new Float32Array(b.length / 2); for (var i = 0; i < a.length; i++) a[i] = (b[2 * i] | (b[2 * i + 1] << 8)) / 10; return a; };
+  var rooms = recs.filter(function (r) { return r.kind === "room"; }).map(function (r) {
+    var sv = b64bytes(r.sevens), h = new Uint32Array(sv.length / 4);
+    for (var i = 0; i < h.length; i++) h[i] = (sv[4 * i] | (sv[4 * i + 1] << 8) | (sv[4 * i + 2] << 16) | (sv[4 * i + 3] << 24)) >>> 0;
+    return { teams: r.teams, field: r.field, rank: r.rank, line3: u16(r.line3), line01: u16(r.line01), line1: u16(r.line1), sevens: h, field_dup: r.field_dup };
+  });
+  return { meta: meta, players: players, rooms: rooms };
+}
+function BREngine(D, room, seed) {
+  var P = D.players, n = P.length, S = D.meta.sims, step = D.meta.step, E = D.meta.engine;
+  var T = room.teams, R = D.meta.slots.length, BASE = [1, 1, 2, 1], FLEXABLE = [false, true, true, true], NF = 1, NB = 1;
+  var pos = P.map(function (p) { return p.pc; }), adp = P.map(function (p) { return p.adp; }), rank = room.rank;
+  var st = (seed >>> 0) || 1;
+  function rnd() { st = (st + 0x6D2B79F5) | 0; var t = Math.imul(st ^ (st >>> 15), 1 | st); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+  function gauss() { var u = 0; while (u === 0) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); }
+  function seatAt(k) { var r = Math.floor(k / T), j = k % T; return r % 2 === 0 ? j : T - 1 - j; }
+  function fits(c, p) {
+    var rigid = 0, total = 0;
+    for (var q = 0; q < 4; q++) { var o = c[q] - BASE[q] + (q === p ? 1 : 0); if (o > 0) { total += o; if (!FLEXABLE[q]) rigid += o; } }
+    return rigid <= NB && total <= NF + NB;
+  }
+  function allowed(c) { return [0, 1, 2, 3].map(function (p) { return fits(c, p); }); }
+  function legalSits(ro) {
+    var cnt = [0, 0, 0, 0], any = false;
+    ro.forEach(function (i) { cnt[pos[i]]++; });
+    var out = ro.map(function (i) {
+      var c = cnt.slice(), ok = true, rigid = 0, total = 0;
+      c[pos[i]]--;
+      for (var q = 0; q < 4; q++) { if (c[q] < BASE[q]) ok = false; var o = c[q] - BASE[q]; if (o > 0) { total += o; if (!FLEXABLE[q]) rigid += o; } }
+      ok = ok && rigid === 0 && total <= NF;
+      any = any || ok;
+      return ok;
+    });
+    return any ? out : ro.map(function () { return true; });
+  }
+  /* Smoothed share of sims in which the roster's best legal six clears the line. */
+  function chance(ro, line) {
+    var full = ro.length >= R, legal = full ? legalSits(ro) : null, xs = ro.map(function (i) { return P[i].x; }), acc = 0, h = E.h;
+    for (var s = 0; s < S; s++) {
+      var sum = 0, mn = 1e9;
+      for (var j = 0; j < xs.length; j++) { var v = xs[j][s]; sum += v; if (full && legal[j] && v < mn) mn = v; }
+      if (!full) mn = 0;
+      acc += 1 / (1 + Math.exp(-(((sum - mn) * step - line[s]) / h)));
+    }
+    return acc / S;
+  }
+  /* Identical sevens expected in the contest, from the simulated field. */
+  function twins(ro) {
+    if (ro.length < R) return 0;
+    var b = ro.slice().sort(function (a, c) { return a - c; }), h = 2166136261;
+    for (var i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 16777619) >>> 0; }
+    var a = room.sevens, lo = 0, hi = a.length;
+    while (lo < hi) { var m = (lo + hi) >> 1; if (a[m] < h) lo = m + 1; else hi = m; }
+    var c = 0; while (lo + c < a.length && a[lo + c] === h) c++;
+    return c * D.meta.entries / room.field;
+  }
+  /* Our board with stacking pulled up; a second quarterback or tight end waits for the last pick. */
+  function pulled(cntMe, picks) {
+    var sc = rank.slice(), i, qb = picks.filter(function (x) { return pos[x] === 0; })[0];
+    if (qb !== undefined) { for (i = 0; i < n; i++) if (P[i].t === P[qb].t && pos[i] !== 0) sc[i] -= E.pull; }
+    else {
+      var held = {}; picks.forEach(function (x) { if (pos[x] === 2 || pos[x] === 3) held[P[x].t] = 1; });
+      for (i = 0; i < n; i++) if (pos[i] === 0 && held[P[i].t]) sc[i] -= E.pull;
+    }
+    [0, 3].forEach(function (p) { if (cntMe[p] >= BASE[p] && picks.length < R - 1) for (var j = 0; j < n; j++) if (pos[j] === p) sc[j] += E.te_flex; });
+    return sc;
+  }
+  function countsOf(bySeat) { return bySeat.map(function (l) { var c = [0, 0, 0, 0]; l.forEach(function (i) { if (i >= 0) c[pos[i]]++; }); return c; }); }
+  function noisyOrder(avail) {
+    var live = [], key = new Float64Array(n);
+    for (var i = 0; i < n; i++) if (avail[i]) { live.push(i); key[i] = adp[i] + E.noise * (1 + E.adp_sd * adp[i]) * gauss(); }
+    return live.sort(function (a, b) { return key[a] - key[b]; });
+  }
+  function oppPick(order, gone, cs, finalRound) {
+    var okp = allowed(cs), i;
+    if (!finalRound) { okp[0] = okp[0] && cs[0] < BASE[0]; okp[3] = okp[3] && cs[3] < BASE[3]; }
+    for (i = 0; i < order.length; i++) if (!gone[order[i]] && okp[pos[order[i]]]) return order[i];
+    for (i = 0; i < order.length; i++) if (!gone[order[i]]) return order[i];
+    return -1;
+  }
+  /* Share of play-outs in which each player is still there at my next turn. */
+  function survive(avail, bySeat, k, seat, runs) {
+    var nPicks = T * R, start = seatAt(k) === seat ? k + 1 : k, end = -1, kk;
+    for (kk = start; kk < nPicks; kk++) if (seatAt(kk) === seat) { end = kk; break; }
+    if (end < 0) return null;
+    var left = new Float32Array(n), counts = countsOf(bySeat);
+    runs = runs || 60;
+    for (var r = 0; r < runs; r++) {
+      var order = noisyOrder(avail), gone = new Uint8Array(n), cnt = counts.map(function (c) { return c.slice(); });
+      for (kk = start; kk < end; kk++) { var s = seatAt(kk), pk = oppPick(order, gone, cnt[s], Math.floor(kk / T) === R - 1); if (pk >= 0) { gone[pk] = 1; cnt[s][pos[pk]]++; } }
+      for (var i = 0; i < n; i++) if (avail[i] && !gone[i]) left[i] += 1 / runs;
+    }
+    return { gap: end - start, at: end, p: left };
+  }
+  /* What to take now. Returns { best, ranked: [{ i, u }], last }. u is the smoothed chance of clearing the line. */
+  function choose(avail, bySeat, k, seat, opt) {
+    opt = opt || {};
+    var rolls = opt.rolls || 10, nc = opt.cands || 12, line = opt.line || room[E.line || "line3"], nPicks = T * R;
+    var counts = countsOf(bySeat), mine = bySeat[seat].filter(function (i) { return i >= 0; }), myN = bySeat[seat].length, last = myN === R - 1;
+    var okp = allowed(counts[seat]), el = [], i;
+    for (i = 0; i < n; i++) if (avail[i] && okp[pos[i]]) el.push(i);
+    if (E.reach_rounds != null) {                                    /* never far ahead of the default rank */
+      var near = el.filter(function (x) { return adp[x] <= k + 1 + E.reach_rounds * T; });
+      if (near.length) el = near;
+    }
+    if (!el.length) return { best: -1, ranked: [], last: last };
+    var sc = pulled(counts[seat], mine), byBoard = el.slice().sort(function (a, b) { return sc[a] - sc[b]; });
+    if (last) {
+      var fin = byBoard.slice(0, 60).map(function (c) { var ro = mine.concat([c]), tw = twins(ro), u = chance(ro, line); return { i: c, u: u / (1 + tw), raw: u, twins: tw }; });
+      fin.sort(function (a, b) { return b.u - a.u; });
+      return { best: fin[0].i, ranked: fin, last: true };
+    }
+    var cand = byBoard.slice(0, nc);
+    el.slice().sort(function (a, b) { return adp[a] - adp[b]; }).slice(0, 3).forEach(function (c) { if (cand.indexOf(c) < 0) cand.push(c); });
+    var orders = []; for (var r = 0; r < rolls; r++) orders.push(noisyOrder(avail));
+    function play(c, order, then) {
+      var gone = new Uint8Array(n), cnt = counts.map(function (x) { return x.slice(); }), me = mine.concat([c]);
+      gone[c] = 1; cnt[seat][pos[c]]++;
+      for (var kk = k + 1; kk < nPicks; kk++) {
+        var s = seatAt(kk), pick = -1;
+        if (s === seat) {
+          var ok2 = allowed(cnt[seat]);
+          if (then >= 0 && !gone[then] && ok2[pos[then]]) pick = then;
+          else { var scm = pulled(cnt[seat], me), bv = 1e18; for (var a = 0; a < order.length; a++) { var x = order[a]; if (!gone[x] && ok2[pos[x]] && scm[x] < bv) { pick = x; bv = scm[x]; } } }
+          then = -1;
+          if (pick >= 0) me.push(pick);
+        } else pick = oppPick(order, gone, cnt[s], Math.floor(kk / T) === R - 1);
+        if (pick >= 0) { gone[pick] = 1; cnt[s][pos[pick]]++; }
+      }
+      return me;
+    }
+    function avg(c, then) { var tot = 0; orders.forEach(function (o) { tot += chance(play(c, o, then), line); }); return tot / orders.length; }
+    var ranked = cand.map(function (c) { return { i: c, u: avg(c, -1) }; });
+    ranked.sort(function (a, b) { return b.u - a.u; });
+    /* A player we like who will still be there next turn: someone else now and him then can beat taking him now. */
+    var nPlans = E.plans || 3, top = ranked.slice(0, nPlans + 1);
+    top.slice(0, nPlans).forEach(function (b) { top.forEach(function (c) { if (c.i !== b.i && adp[c.i] < adp[b.i]) { var v = avg(c.i, b.i); if (v > c.u) { c.u = v; c.then = b.i; } } }); });
+    ranked.sort(function (a, b) { return b.u - a.u; });
+    var best = ranked[0];
+    ranked.forEach(function (x) { if (x.u >= E.tie * ranked[0].u && adp[x.i] < adp[best.i]) best = x; });   /* as good as the best: take the one who will not last */
+    return { best: best.i, ranked: ranked, last: false };
+  }
+  return { T: T, R: R, seatAt: seatAt, fits: fits, allowed: allowed, countsOf: countsOf, pulled: pulled, chance: chance, twins: twins, survive: survive, choose: choose };
+}
+if (typeof module !== "undefined") module.exports = { BRData: BRData, BREngine: BREngine };
+</script>
+
+<script>
+(function () {
+  var D, eng, room, state = { pod: 6, seat: 0, picks: [] }, filter = "", armed = false, KEY = "br-board";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ slate: D.meta.slate, s: state })); } catch (e) { /* storage is optional */ } }
+  function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && v.slate === D.meta.slate && v.s && Array.isArray(v.s.picks)) state = v.s; } catch (e) { /* start fresh */ } }
+  function setRoom() {
+    room = D.rooms.filter(function (r) { return r.teams === state.pod; })[0] || D.rooms[0];
+    state.pod = room.teams;
+    if (state.seat >= room.teams) state.seat = 0;
+    state.picks = state.picks.slice(0, room.teams * D.meta.slots.length);
+    eng = BREngine(D, room, 20261206);
+    $("seat").innerHTML = Array.apply(null, Array(room.teams)).map(function (_, i) { return '<option value="' + i + '">' + (i + 1) + "</option>"; }).join("");
+    $("seat").value = state.seat; $("pod").value = state.pod;
+  }
+  function derive() {
+    var T = room.teams, n = D.players.length, avail = new Uint8Array(n).fill(1), bySeat = [];
+    for (var s = 0; s < T; s++) bySeat.push([]);
+    state.picks.forEach(function (p, k) { bySeat[eng.seatAt(k)].push(p); if (p >= 0) avail[p] = 0; });
+    var k = state.picks.length, total = T * eng.R;
+    return { avail: avail, bySeat: bySeat, k: k, total: total, done: k >= total, onSeat: k < total ? eng.seatAt(k) : -1 };
+  }
+  function label(i) { var p = D.players[i]; return esc(p.n) + '<span class="chip ' + p.p + '">' + p.p + "</span>"; }
+  function times(u) { return (u / (D.meta.podium / D.meta.entries)).toFixed(u > 0.01 ? 0 : 1) + "× field"; }
+  function pct(v) { return Math.round(100 * v) + "%"; }
+  function tagsFor(i, mine) {
+    var p = D.players[i], out = [], qb = mine.filter(function (x) { return D.players[x].p === "QB"; })[0];
+    if (qb !== undefined && p.p !== "QB") {
+      if (D.players[qb].t === p.t) out.push("stacks with " + D.players[qb].n);
+      else if (D.players[qb].t === p.o) out.push("plays against " + D.players[qb].n);
+    }
+    if (p.p === "QB") { var m = mine.filter(function (x) { return D.players[x].t === p.t && D.players[x].p !== "QB"; }); if (m.length) out.push("throws to " + m.map(function (x) { return D.players[x].n; }).join(", ")); }
+    return out.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+  }
+  function pick(i) { var d = derive(); if (d.done || (i >= 0 && !d.avail[i])) return; state.picks.push(i); $("q").value = ""; filter = ""; save(); render(); $("q").focus(); }
+
+  function renderClock(d) {
+    var T = room.teams, mineTurn = d.onSeat === state.seat, c = $("clock");
+    c.className = mineTurn ? "mine" : "";
+    if (d.done) { $("who").textContent = "Draft complete"; $("when").textContent = ""; }
+    else {
+      $("who").textContent = mineTurn ? "You are on the clock" : "Spot " + (d.onSeat + 1) + " is picking";
+      var nxt = -1; for (var kk = d.k + (mineTurn ? 1 : 0); kk < d.total; kk++) if (eng.seatAt(kk) === state.seat) { nxt = kk; break; }
+      $("when").textContent = "Pick " + (d.k + 1) + " of " + d.total + ", round " + (Math.floor(d.k / T) + 1) +
+        (nxt < 0 ? "" : mineTurn ? ". Your next pick after this one is " + (nxt - d.k - 1) + " picks away." : ". You pick in " + (nxt - d.k) + (nxt - d.k === 1 ? " pick." : " picks."));
+    }
+    $("seats").innerHTML = d.bySeat.map(function (l, s) { return '<span class="seat' + (s === state.seat ? " me" : "") + (s === d.onSeat ? " on" : "") + '">' + (s === state.seat ? "YOU" : s + 1) + " · " + l.length + "</span>"; }).join("");
+  }
+  function renderMine(d) {
+    var slots = D.meta.slots, mine = d.bySeat[state.seat], fill = slots.map(function () { return null; });
+    mine.forEach(function (i) {
+      var p = i >= 0 ? D.players[i].p : "?", j = -1;
+      slots.forEach(function (s, a) { if (j < 0 && fill[a] === null && s === p) j = a; });
+      if (j < 0 && p !== "QB") j = slots.indexOf("FLEX") >= 0 && fill[slots.indexOf("FLEX")] === null ? slots.indexOf("FLEX") : -1;
+      if (j < 0) j = fill.lastIndexOf(null);
+      if (j >= 0) fill[j] = i;
+    });
+    $("slots").innerHTML = slots.map(function (s, a) {
+      var i = fill[a];
+      return '<div class="slot"><span class="s">' + s + "</span>" + (i === null ? '<span class="empty">open</span><span></span>' : i < 0 ? "<span>Not listed</span><span></span>" :
+        "<span>" + label(i) + ' <span class="sub" style="color:var(--muted)">' + esc(D.players[i].t) + '</span></span><span class="num">' + D.players[i].proj.toFixed(1) + "</span>") + "</div>";
+    }).join("");
+    var listed = mine.filter(function (i) { return i >= 0; });
+    $("mineSub").textContent = mine.length + " of " + slots.length;
+    if (mine.length === slots.length && listed.length) {
+      var u = eng.chance(listed, room.line3), u1 = eng.chance(listed, room.line1), tw = eng.twins(listed);
+      $("verdict").innerHTML = "<span>Top 1%: <b>" + (100 * u1).toFixed(1) + "%</b></span><span>Top 3: <b>" + times(u) + "</b></span><span>Same seven elsewhere: <b>" +
+        (tw === 0 ? "none seen" : "about " + tw.toFixed(1)) + "</b></span>";
+    } else $("verdict").innerHTML = '<span style="color:var(--muted)">Top-1% chance, top-3 read and duplicate check appear when the roster is full.</span>';
+  }
+  function renderPool(d) {
+    var q = filter.toLowerCase(), pf = document.querySelector('.pf[aria-pressed="true"]').dataset.p, rows = [], shown = 0;
+    D.players.forEach(function (p, i) {
+      if (!d.avail[i] || (pf && p.p !== pf) || (q && p.n.toLowerCase().indexOf(q) < 0)) return;
+      shown++;
+      rows.push('<button class="row" type="button" data-i="' + i + '"><span class="rk num">' + Math.round(p.adp) + '</span><span class="nm">' + label(i) +
+        '</span><span class="val num">' + p.proj.toFixed(1) + '</span><span class="meta">' + esc(p.t) + " v " + esc(p.o) + " · best case " + p.p90.toFixed(0) + " · our rank " + Math.round(room.rank[i]) + "</span></button>");
+    });
+    $("poolList").innerHTML = rows.join("") || '<p class="note">Nobody left matches. Clear the search, or use "Pick was someone not listed".</p>';
+    $("poolSub").textContent = d.done ? "" : "tap a player when " + (d.onSeat === state.seat ? "you take him" : "spot " + (d.onSeat + 1) + " takes him");
+  }
+  function renderAdvice(d) {
+    var mineTurn = d.onSeat === state.seat, mine = d.bySeat[state.seat].filter(function (i) { return i >= 0; }), list = $("advList");
+    if (d.done || d.bySeat[state.seat].length >= eng.R) { $("advTitle").textContent = "Your draft is done"; $("advSub").textContent = ""; list.innerHTML = '<p class="note">Your seven are set. The numbers under My roster are the read on this lineup.</p>'; return; }
+    var sv = eng.survive(d.avail, d.bySeat, d.k, state.seat, 80), html = "";
+    if (mineTurn) {
+      var res = eng.choose(d.avail, d.bySeat, d.k, state.seat), top = res.ranked.length ? res.ranked[0].u : 1;
+      $("advTitle").textContent = res.last ? "Last pick: every finisher scored" : "Take now";
+      $("advSub").textContent = "chance of a top-1% finish";
+      var rows = res.ranked.slice(0, 8), bi = rows.map(function (r) { return r.i; }).indexOf(res.best);
+      if (bi > 0) rows.unshift(rows.splice(bi, 1)[0]); else if (bi < 0) { var b = res.ranked.filter(function (r) { return r.i === res.best; })[0]; if (b) rows.unshift(b); }
+      html = rows.map(function (r) {
+        var p = D.players[r.i], isBest = r.i === res.best;
+        return '<button class="row' + (isBest ? " best" : "") + '" type="button" data-i="' + r.i + '"><span class="rk num">' + Math.round(p.adp) + '</span><span class="nm">' + label(r.i) +
+          '</span><span class="val num">' + (100 * r.u).toFixed(1) + '%</span><span class="meter"><i style="width:' + Math.max(3, Math.round(100 * r.u / top)) + '%"></i></span><span class="meta">' +
+          (isBest ? '<span class="tag pick">Engine pick</span>' : "") + tagsFor(r.i, mine) + "<span>" + esc(p.t) + " v " + esc(p.o) + "</span>" +
+          (r.then >= 0 ? "<span>then " + esc(D.players[r.then].n) + " next turn</span>" : "") + (sv ? "<span>still there at your next pick: " + pct(sv.p[r.i]) + "</span>" : "") + (r.twins ? "<span>same seven elsewhere: about " + r.twins.toFixed(1) + "</span>" : "") + "</span></button>";
+      }).join("") + '<p class="note">Tap a row to take him. Each chance plays the rest of the draft out. The engine aims at the top 1%, stays within half a round of DraftKings\' rank, and leans its sims half way toward that rank: the setup that held up best on real results. Read the numbers as a ranking.</p>';
+    } else {
+      var counts = eng.countsOf(d.bySeat)[state.seat], ok = eng.allowed(counts), sc = eng.pulled(counts, mine), el = [];
+      for (var i = 0; i < D.players.length; i++) if (d.avail[i] && ok[D.players[i].pc]) el.push(i);
+      el.sort(function (a, b) { return sc[a] - sc[b]; });
+      var likely = el.filter(function (i) { return !sv || sv.p[i] >= 0.1; });       /* leave out players who will be gone */
+      if (likely.length >= 5) el = likely;
+      $("advTitle").textContent = "Targets for your next pick"; $("advSub").textContent = "chance he is still there";
+      html = el.slice(0, 10).map(function (i) {
+        var p = D.players[i], v = sv ? sv.p[i] : 0;
+        return '<div class="row"><span class="rk num">' + Math.round(p.adp) + '</span><span class="nm">' + label(i) + '</span><span class="val num">' + pct(v) +
+          '</span><span class="meter"><i style="width:' + Math.max(3, Math.round(100 * v)) + '%"></i></span><span class="meta">' + tagsFor(i, mine) + "<span>" + esc(p.t) + " v " + esc(p.o) + " · projected " + p.proj.toFixed(1) + "</span></span></div>";
+      }).join("") + '<p class="note">In our order, with teammates of your quarterback moved up. The full read runs when you are on the clock.</p>';
+    }
+    list.innerHTML = html;
+  }
+  function render() {
+    var d = derive();
+    renderClock(d); renderMine(d); renderPool(d);
+    $("advList").style.opacity = ".5";
+    setTimeout(function () { renderAdvice(d); $("advList").style.opacity = "1"; }, 0);
+  }
+  function start(recs) {
+    D = BRData(recs);
+    $("pod").innerHTML = D.rooms.map(function (r) { return '<option value="' + r.teams + '">' + r.teams + " drafters</option>"; }).join("");
+    load(); setRoom();
+    $("foot").textContent = D.meta.slate + " Sunday games, " + D.players.length + " players, " + D.meta.sims.toLocaleString() + " sims, built " + D.meta.made +
+      ". The rank shown is DraftKings' default draft rank and the points are our projection. Lines come from a simulated " + D.meta.entries.toLocaleString() + "-entry field for the " + D.meta.contest + ".";
+    $("pod").onchange = function () { state.pod = +this.value; state.picks = []; setRoom(); save(); render(); };
+    $("seat").onchange = function () { state.seat = +this.value; save(); render(); };
+    $("undo").onclick = function () { state.picks.pop(); save(); render(); };
+    $("reset").onclick = function () {
+      if (!armed) { armed = true; this.textContent = "Tap again to clear the draft"; this.classList.add("warn"); var b = this; setTimeout(function () { armed = false; b.textContent = "Start over"; b.classList.remove("warn"); }, 3000); return; }
+      armed = false; this.textContent = "Start over"; this.classList.remove("warn"); state.picks = []; save(); render();
+    };
+    $("other").onclick = function () { pick(-1); };
+    $("q").oninput = function () { filter = this.value.trim(); renderPool(derive()); };
+    $("q").onkeydown = function (e) { if (e.key === "Enter") { var first = $("poolList").querySelector("button.row"); if (first && filter) pick(+first.dataset.i); } };
+    document.querySelectorAll(".pf").forEach(function (b) { b.onclick = function () { document.querySelectorAll(".pf").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); renderPool(derive()); }; });
+    $("poolList").onclick = $("advList").onclick = function (e) { var r = e.target.closest("button.row"); if (r) pick(+r.dataset.i); };
+    document.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "z") { e.preventDefault(); $("undo").click(); } else if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); } });
+    render();
+  }
+  fetch("data.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(start).catch(function (e) {
+    $("who").textContent = "The numbers did not load"; $("when").textContent = "Reload the page. If it keeps failing, the data file is missing (" + e.message + ").";
+  });
+})();
+</script>
+</body>
+</html>

@@ -50,6 +50,7 @@ import argparse
 import csv
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -64,6 +65,13 @@ FORMATS = {
     "underdog": {"teams": 6, "slots": ["QB", "RB", "WR", "WR", "TE", "FLEX"], "scoring": "half"},
     "dk": {"teams": 6, "slots": ["QB", "RB", "WR", "WR", "TE", "FLEX", "BENCH"], "scoring": "dk"},
 }
+# Known tournaments: fee, size and prize table as shown on the contest's details page ("first-last:prize").
+CONTESTS = {
+    "opening-drive": {"name": "Battle Royale $200K Opening Drive (NFL, week 13 2026)", "fee": 20.0, "entries": 11800, "max_entries": 150,
+                      "payouts": "1:50000,2:20000,3:10000,4:7000,5:4000,6-7:2000,8-9:1000,10-11:750,12-13:500,14-15:400,16-18:300,"
+                                 "19-21:200,22-26:150,27-36:100,37-56:75,57-96:60,97-171:50,172-371:45,372-766:40,767-1566:35,1567-2766:30"},
+}
+PODIUM = 3               # success is a first, second or third place finish
 FLEX_SLOTS = {"FLEX": ("RB", "WR", "TE"), "SFLEX": ("QB", "RB", "WR", "TE"), "UTIL": None}   # None = any position
 BENCH = "BENCH"          # a drafted player whose points do not count: the best legal starting lineup scores
 FLEX_SHARE = {"QB": 0.0, "RB": 0.4, "WR": 0.5, "TE": 0.1}      # who usually fills a FLEX (for the ADP stand-in)
@@ -258,6 +266,14 @@ def salary_points(pool):
     return out
 
 
+def salary_order(pool):
+    """DraftKings' default draft rank is its Classic salary order (checked on week 13 of 2026: rank correlation
+    1.000 over the top 80). The stand-in for past weeks, where no Snake pool was saved."""
+    board = np.empty(len(pool["name"]))
+    board[np.lexsort((-np.asarray(pool["proj"]), -np.asarray(pool["salary"])))] = np.arange(1, len(board) + 1)
+    return board
+
+
 def read_adp_file(path, pool, fallback):
     """ADP per pool player from a CSV (player-name column, or firstName + lastName, and an ADP column).
     Players not in the file go after everyone who is, in `fallback` order. Returns (adp, matched)."""
@@ -362,12 +378,17 @@ def draft_rooms(pool, adp, fmt, n_rooms, rng, noise=1.0, stack_pull=3.0, hero=No
     hero = {"seat": 0-based seat, "board": order over the pool (lower = earlier), "stack_pull": picks,
     "te_flex": picks (default 0), "last_board": optional order used for that seat's final pick only,
     "hold_bench": keep the bench slot open until the final pick}: that seat drafts from the given board with
-    no noise; the other seats are the field."""
+    no noise; the other seats are the field. More hero keys, all optional: "bring_pull" (picks a player from his
+    quarterback's opponent moves up), "not_before" / "force_by" ({position: 0-based round}), "reach" (never take
+    a player more than that many picks ahead of his ADP), and "fn" (a pick engine: fn(ctx, available, eligible,
+    my_picks) returns the index, within ctx["D"], of the player to take; ctx["room"] holds every seat's picks so
+    far as indices within ctx["D"], valid for the first ctx["k"] picks of the snake)."""
     T, rounds, R = fmt.teams, fmt.rounds, int(n_rooms)
     P = len(pool["name"])
     hboard = None if hero is None else np.asarray(hero["board"], dtype=np.float64)
     hlast = None if hero is None or hero.get("last_board") is None else np.asarray(hero["last_board"], dtype=np.float64)
     hold_bench = bool(hero and hero.get("hold_bench") and fmt.n_bench)
+    BIG = 1.0e6                              # a soft "no": still taken when nothing else fits
     # draftable set: deep enough that no room runs dry at any position
     keep = np.zeros(P, dtype=bool)
     depth = T * rounds * 3
@@ -403,6 +424,9 @@ def draft_rooms(pool, adp, fmt, n_rooms, rng, noise=1.0, stack_pull=3.0, hero=No
     open_bench = np.full((R, T), fmt.n_bench)
     qb_code = pos_names.index("QB") if "QB" in pos_names else -1
     qb_team = np.full((R, T), -1)
+    qb_opp = np.full((R, T), -2)
+    code_of = dict(zip(pool["team"].tolist(), pool["team_code"].tolist()))
+    opp = np.array([code_of.get(o, -1) for o in pool["opp"][D]])
     has_pc = np.zeros((R, T, pool["n_teams"]), dtype=bool)
     rosters = np.zeros((R, T, rounds), dtype=np.int64)
     rows = np.arange(R)
@@ -423,6 +447,19 @@ def draft_rooms(pool, adp, fmt, n_rooms, rng, noise=1.0, stack_pull=3.0, hero=No
             sc += te_pen[seat] * (is_te[None, :] & (open_pos[:, seat, te_code] == 0)[:, None])
         if te_pen[seat] and qb_code >= 0 and fmt.n_bench and fmt.req.get("QB", 0):      # nor a second quarterback
             sc += te_pen[seat] * (is_qb[None, :] & (open_pos[:, seat, qb_code] == 0)[:, None])
+        is_hero = hero is not None and seat == hero["seat"]
+        if is_hero:
+            if hero.get("bring_pull"):                                                  # someone from his quarterback's opponent
+                sc -= float(hero["bring_pull"]) * ((team[None, :] == qb_opp[:, seat][:, None]) & ~is_qb[None, :])
+            for p, r0 in (hero.get("not_before") or {}).items():                        # no such position before round r0 (0-based)
+                if p in pos_names and rnd < r0:
+                    sc += BIG * (pcode == pos_names.index(p))[None, :]
+            for p, r1 in (hero.get("force_by") or {}).items():                          # that position by round r1 at the latest
+                if p in pos_names and rnd >= r1:
+                    c0 = pos_names.index(p)
+                    sc += BIG * ((open_pos[:, seat, c0] > 0)[:, None] & (pcode != c0)[None, :])
+            if hero.get("reach") is not None:                                           # never more than `reach` picks ahead of ADP
+                sc += BIG * (a > (k + 1 + float(hero["reach"])))[None, :]
         elig = (open_pos[:, seat, :][:, pcode] > 0) | ((open_flex[:, seat] > 0)[:, None] & flexok[None, :])
         if not (hold_bench and seat == hero["seat"] and rnd < rounds - 1):
             elig = elig | (open_bench[:, seat] > 0)[:, None]
@@ -431,6 +468,9 @@ def draft_rooms(pool, adp, fmt, n_rooms, rng, noise=1.0, stack_pull=3.0, hero=No
             raise SystemExit("draft ran out of players for an open slot; the slate is too thin for this format")
         sc[~ok] = np.inf
         pick = sc.argmin(1)
+        if is_hero and hero.get("fn"):                                                  # a pick engine decides, room by room
+            ctx = {"D": D, "rnd": rnd, "k": k, "seat": seat, "teams": T, "rounds": rounds, "adp": a}
+            pick = np.array([hero["fn"]({**ctx, "room": rosters[r]}, avail[r], ok[r], rosters[r, seat, :rnd]) for r in rows], dtype=np.int64)
         rosters[:, seat, rnd] = pick
         avail[rows, pick] = False
         pc = pcode[pick]
@@ -441,6 +481,7 @@ def draft_rooms(pool, adp, fmt, n_rooms, rng, noise=1.0, stack_pull=3.0, hero=No
         open_bench[:, seat] -= ~specific & ~to_flex
         q = is_qb[pick]
         qb_team[rows[q], seat] = team[pick[q]]
+        qb_opp[rows[q], seat] = opp[pick[q]]
         c = is_pc[pick]
         has_pc[rows[c], seat, team[pick[c]]] = True
     return D[rosters]
@@ -485,12 +526,94 @@ def can_sit(flat, pool, fmt):
     return ok
 
 
-def field_lines(F):
+def field_lines(F, presorted=False):
     """Per-sim score needed to be in the top 1% and the top 0.1% of the simulated field."""
     N = F.shape[0]
     k1, k01 = min(N - 1, int(np.ceil(0.99 * N))), min(N - 1, int(np.ceil(0.999 * N)))
-    part = np.partition(F, sorted({k1, k01}), axis=0)
+    part = F if presorted else np.partition(F, sorted({k1, k01}), axis=0)
     return part[k1], part[k01]
+
+
+def payout_vector(entries, table):
+    """Prize by finishing place (index 0 = first) for a contest of `entries`, from "1:50000,2:20000,6-7:2000,..."."""
+    pay = np.zeros(int(entries))
+    for part in str(table).replace(" ", "").split(","):
+        if not part:
+            continue
+        places, prize = part.split(":")
+        lo, _, hi = places.partition("-")
+        lo, hi = int(lo), int(hi or lo)
+        if lo < 1 or hi < lo:
+            raise SystemExit(f"payouts: bad places {places!r}")
+        pay[lo - 1:min(hi, len(pay))] = float(prize.replace("$", ""))
+    return pay
+
+
+def make_contest(name=None, fee=None, entries=None, payouts=None):
+    """Contest settings from a known name and/or explicit numbers. None when no prize table is given."""
+    c = dict(CONTESTS[name]) if name else {}
+    if name is None and not payouts:
+        return None
+    c.update({k: v for k, v in (("fee", fee), ("entries", entries), ("payouts", payouts)) if v})
+    if not c.get("payouts") or not c.get("entries") or not c.get("fee"):
+        raise SystemExit("a contest needs --fee, --entries and --payouts (or --contest NAME)")
+    c.setdefault("name", "custom contest")
+    c["pay"] = payout_vector(c["entries"], c["payouts"])
+    c["pod"] = payout_vector(c["entries"], f"1-{PODIUM}:1")          # 1 for a top-three finish: the success measure
+    c["prizes"] = float(c["pay"].sum())
+    c["paid"] = int((c["pay"] > 0).sum())
+    return c
+
+
+def resample_pay(pay, m):
+    """The prize table at the simulated field's size: the roster at simulated place r stands for contest places
+    r*N/m up to (r+1)*N/m and gets their average prize. The field's average prize stays exactly prizes / entries."""
+    n = len(pay)
+    cum = np.concatenate([[0.0], np.cumsum(pay)])
+    edge = np.arange(m + 1) * (n / m)
+    return np.diff(np.interp(edge, np.arange(n + 1), cum)) * (m / n)
+
+
+def payouts_multi(tot, sorted_field, pays):
+    """For each row of simulated totals, the average of each table in `pays` (a prize table, or 1s for the top
+    three places) over the sims: in every sim the roster's place in the simulated field is looked up in the
+    table resampled to the field's size; rosters level on points split the places they cover, as DraftKings
+    does. `sorted_field` is the field's totals sorted ascending within each sim. Returns one array per table."""
+    M, S = sorted_field.shape
+    cums = [np.concatenate([[0.0], np.cumsum(resample_pay(p, M))]) for p in pays]
+    out = [np.zeros(tot.shape[0]) for _ in pays]
+    for s in range(S):
+        col = sorted_field[:, s]
+        lo = np.minimum(M - np.searchsorted(col, tot[:, s], side="right"), M - 1)      # rosters strictly ahead
+        hi = np.minimum(np.maximum(M - np.searchsorted(col, tot[:, s], side="left"), lo + 1), M)
+        for o, cum in zip(out, cums):
+            o += (cum[hi] - cum[lo]) / (hi - lo)                                        # tied rosters split their places
+    return [o / S for o in out]
+
+
+def payouts_for(tot, sorted_field, pay):
+    """Average prize for each row of simulated totals (see payouts_multi)."""
+    return payouts_multi(tot, sorted_field, [pay])[0]
+
+
+def roster_keys(flat):
+    """One hashable key per roster: its players, whatever the pick order."""
+    return [r.tobytes() for r in np.sort(np.asarray(flat, dtype=np.int64), axis=1)]
+
+
+def duplicate_stats(flat, entries, field_keys=None):
+    """How often a roster's exact seven players show up again. With no field_keys the rosters ARE the field:
+    each one's twins among the others, scaled to a contest of `entries`. With field_keys (a Counter of the
+    field's roster_keys and the field's size) the rosters are outside drafters. Returns the average number of
+    identical entries expected in the contest and the share of rosters expected to have at least one."""
+    keys = roster_keys(flat)
+    if field_keys is None:
+        cnt = Counter(keys)
+        lam = np.array([cnt[k] - 1 for k in keys]) * (entries - 1) / max(1, len(keys) - 1)
+    else:
+        cnt, m = field_keys
+        lam = np.array([cnt.get(k, 0) for k in keys]) * entries / max(1, m)
+    return {"twins": float(lam.mean()), "share": float((1.0 - np.exp(-lam)).mean())}
 
 
 def rates(tot, line1, line01):
@@ -509,42 +632,53 @@ def structure(roster, pool):
     return stack, back
 
 
-def field_report(pool, rosters, fmt):
-    """Score the drafted field. Returns the per-sim lines plus tables by player, seat and structure."""
-    X = pool["X"]
+def field_report(pool, rosters, fmt, contest=None):
+    """Score the drafted field. Returns the per-sim lines plus tables by player, seat and structure. With a
+    contest (make_contest) every table also carries the average prize per entry."""
     R, T, n = rosters.shape
     flat = rosters.reshape(-1, n)
     F = roster_scores(flat, pool, fmt)
-    line1, line01 = field_lines(F)
+    Fs = np.sort(F, axis=0) if contest else None
+    line1, line01 = field_lines(Fs, presorted=True) if contest else field_lines(F)
     t1, t01 = rates(F, line1, line01)
+    nan = np.full(flat.shape[0], np.nan)
+    ev, pod = payouts_multi(F, Fs, [contest["pay"], contest["pod"]]) if contest else (nan, nan)
     N, P = flat.shape[0], len(pool["name"])
-    cnt, s1, s01 = np.zeros(P), np.zeros(P), np.zeros(P)
+    cnt, s1, s01, sp, s3 = np.zeros(P), np.zeros(P), np.zeros(P), np.zeros(P), np.zeros(P)
     for j in range(n):
         np.add.at(cnt, flat[:, j], 1.0)
         np.add.at(s1, flat[:, j], t1)
         np.add.at(s01, flat[:, j], t01)
+        np.add.at(sp, flat[:, j], ev)
+        np.add.at(s3, flat[:, j], pod)
     with np.errstate(invalid="ignore", divide="ignore"):
-        players = {"drafted": cnt / N, "top1": np.where(cnt >= 30, s1 / cnt, np.nan), "top01": np.where(cnt >= 30, s01 / cnt, np.nan)}
+        players = {"drafted": cnt / N, "top1": np.where(cnt >= 30, s1 / cnt, np.nan), "top01": np.where(cnt >= 30, s01 / cnt, np.nan),
+                   "payout": np.where(cnt >= 30, sp / cnt, np.nan), "podium": np.where(cnt >= 30, s3 / cnt, np.nan)}
     Fr = F.reshape(R, T, -1)
     room_win = (Fr >= Fr.max(1, keepdims=True)).mean((0, 2))
+    money = lambda v: None if contest is None else float(v)
     seats = [{"seat": s + 1, "top1": float(t1.reshape(R, T)[:, s].mean()), "top01": float(t01.reshape(R, T)[:, s].mean()),
-              "room_win": float(room_win[s])} for s in range(T)]
+              "room_win": float(room_win[s]), "payout": money(ev.reshape(R, T)[:, s].mean()),
+              "podium": money(pod.reshape(R, T)[:, s].mean())} for s in range(T)]
     groups = {}
     for i, ro in enumerate(flat):
         st, back = structure(ro, pool)
         if st is None:
             continue
         key = (min(st, 2), back)
-        g = groups.setdefault(key, [0, 0.0, 0.0, 0.0])
-        g[0] += 1; g[1] += t1[i]; g[2] += t01[i]; g[3] += float(pool["proj"][ro].sum())
-    structs = [{"stack": k[0], "bringback": k[1], "share": g[0] / N, "top1": g[1] / g[0], "top01": g[2] / g[0], "proj": g[3] / g[0]}
-               for k, g in sorted(groups.items())]
-    return {"lines": (line1, line01), "players": players, "seats": seats, "structures": structs, "n_rosters": N,
-            "avg_total": float(F.mean()), "avg_line1": float(line1.mean()), "avg_line01": float(line01.mean())}
+        g = groups.setdefault(key, [0, 0.0, 0.0, 0.0, 0.0, 0.0])
+        g[0] += 1; g[1] += t1[i]; g[2] += t01[i]; g[3] += float(pool["proj"][ro].sum()); g[4] += ev[i]; g[5] += pod[i]
+    structs = [{"stack": k[0], "bringback": k[1], "share": g[0] / N, "top1": g[1] / g[0], "top01": g[2] / g[0], "proj": g[3] / g[0],
+                "payout": money(g[4] / g[0]), "podium": money(g[5] / g[0])} for k, g in sorted(groups.items())]
+    keys = Counter(roster_keys(flat))
+    return {"lines": (line1, line01), "sorted": Fs, "keys": (keys, N), "players": players, "seats": seats, "structures": structs,
+            "n_rosters": N, "avg_total": float(F.mean()), "avg_line1": float(line1.mean()), "avg_line01": float(line01.mean()),
+            "avg_payout": money(np.mean(ev)), "avg_podium": money(np.mean(pod)),
+            "dup": duplicate_stats(flat, contest["entries"]) if contest else None}
 
 
 # ------------------------------------------------------------------ 3. board tests
-def hero_tests(pool, adp, fmt, field, opt_rate, rng, n_rooms, noise, stack_pull, te_flex=TE_FLEX_PENALTY):
+def hero_tests(pool, adp, fmt, field, opt_rate, rng, n_rooms, noise, stack_pull, te_flex=TE_FLEX_PENALTY, contest=None):
     """One seat drafts differently; everyone else is the field. Rates are against the field's own lines."""
     line1, line01 = field["lines"]
     opt_board = np.empty(len(opt_rate))
@@ -577,10 +711,17 @@ def hero_tests(pool, adp, fmt, field, opt_rate, rng, n_rooms, noise, stack_pull,
                 if pull >= 1000.0:       # stack only with the last pick: the field's lean before it
                     h.update(stack_pull=stack_pull, last_pull=pull)
             ro = draft_rooms(pool, adp, fmt, n_rooms, rng, noise, stack_pull, te_flex=te_flex, hero=h)
-            t1, t01 = rates(roster_scores(ro[:, seat, :], pool, fmt), line1, line01)
-            by_seat.append((float(t1.mean()), float(t01.mean())))
+            sc = roster_scores(ro[:, seat, :], pool, fmt)
+            t1, t01 = rates(sc, line1, line01)
+            ev = pod = dup = None
+            if contest:
+                e, p3 = payouts_multi(sc, field["sorted"], [contest["pay"], contest["pod"]])
+                ev, pod = float(e.mean()), float(p3.mean())
+                dup = duplicate_stats(ro[:, seat, :], contest["entries"], field["keys"])["share"]
+            by_seat.append((float(t1.mean()), float(t01.mean()), ev, pod, dup))
+        avg = lambda j: float(np.mean([b[j] for b in by_seat])) if contest else None
         out.append({"test": label, "top1": float(np.mean([b[0] for b in by_seat])), "top01": float(np.mean([b[1] for b in by_seat])),
-                    "by_seat_top1": [round(b[0], 4) for b in by_seat]})
+                    "by_seat_top1": [round(b[0], 4) for b in by_seat], "payout": avg(2), "podium": avg(3), "dup": avg(4)})
     return out
 
 
@@ -625,7 +766,9 @@ def player_rows(pool, adp, opt_tab, field):
                      "adp": round(float(adp[i]), 1), "drafted": float(fp["drafted"][i]), "optimal": o["opt"],
                      "optimal_if_own_qb": o["opt_own_qb"], "optimal_if_opp_qb": o["opt_opp_qb"], "top5_at_pos": o["top5"],
                      "top1_when_rostered": None if np.isnan(fp["top1"][i]) else float(fp["top1"][i]),
-                     "top01_when_rostered": None if np.isnan(fp["top01"][i]) else float(fp["top01"][i])})
+                     "top01_when_rostered": None if np.isnan(fp["top01"][i]) else float(fp["top01"][i]),
+                     "payout_when_rostered": None if np.isnan(fp["payout"][i]) else round(float(fp["payout"][i]), 2),
+                     "podium_when_rostered": None if np.isnan(fp["podium"][i]) else float(fp["podium"][i])})
     return rows
 
 
@@ -644,22 +787,44 @@ def md_table(head, body):
 
 def write_md(path, slate, fmt, rows, field, hero, roster_res, meta):
     base = 1.0 / fmt.teams
+    c = meta.get("contest")
+    usd = lambda v: "" if v is None else f"${v:,.2f}"
+    roi = lambda v: "" if v is None or not c else f"{100 * (v / c['fee'] - 1):+.0f}%"
+    base3 = PODIUM / c["entries"] if c else None
+    one_in = lambda p: "" if p is None else ("never" if p <= 0 else f"1 in {1 / p:,.0f}")
+    xf = lambda p: "" if p is None or not c else f"{p / base3:.1f}x"
+    top3 = lambda d: [one_in(d.get("podium")), xf(d.get("podium")), usd(d.get("payout"))] if c else []
+    top3_head = ["Top-3 finish", "vs field", "Avg prize"] if c else []
     L = [f"# Battle Royale read: {slate['slate_key']}", "",
          f"Format: {fmt.describe()}. {meta['setup_line']}",
          f"ADP: {meta['adp_line']}",
          f"Field: {field['n_rosters']:,} rosters drafted in {field['n_rosters'] // fmt.teams:,} rooms, scored in {meta['sims']:,} sims. "
          f"Average roster {field['avg_total']:.1f} pts; top 1% needs {field['avg_line1']:.1f}, top 0.1% needs {field['avg_line01']:.1f} on average.", ""]
+    if c:
+        L += [f"Contest: {c['name']}. ${c['fee']:,.0f} entry, {c['entries']:,} entries, ${c['prizes']:,.0f} in prizes, ${c['first']:,.0f} to first, "
+              f"{c['paid']:,} places paid ({pct(c['paid'] / c['entries'])}), smallest prize ${c['min_cash']:,.0f}"
+              + (f", {c['max_entries']} entries per person at most" if c.get("max_entries") else "") + ". "
+              f"The average entry gets back {usd(c['prizes'] / c['entries'])} of its ${c['fee']:,.0f} ({roi(c['prizes'] / c['entries'])}): that gap is DraftKings' cut, and every payout below is measured against it. "
+              f"Simulated field average: {usd(field['avg_payout'])}.", "",
+              f"**Success measure: a first, second or third place.** For an average entry that is {one_in(base3)} "
+              f"(simulated field: {one_in(field['avg_podium'])}). \"vs field\" is how many times more often than that.",
+              f"Duplicates: {pct(field['dup']['share'])} of simulated field entries have at least one identical seven somewhere in the contest "
+              f"({field['dup']['twins']:.2f} twins on average). An identical lineup splits its prize.", ""]
     if roster_res:
         L += ["## Your roster", "", ", ".join(roster_res["names"]), "",
               f"Projected {roster_res['proj']:.1f}, best case (p90) {roster_res['p90']:.1f}. "
-              f"Top 1%: {pct(roster_res['top1'], 2)} (field 1.00%). Top 0.1%: {pct(roster_res['top01'], 2)} (field 0.10%).", ""]
+              f"Top 1%: {pct(roster_res['top1'], 2)} (field 1.00%). Top 0.1%: {pct(roster_res['top01'], 2)} (field 0.10%)."
+              + (f" Top-3 finish: {one_in(roster_res['podium'])} ({xf(roster_res['podium'])} the field; coarse, it rests on {meta['sims']:,} sims). "
+                 f"Average prize {usd(roster_res['payout'])}. Identical lineups expected in the contest: {roster_res['twins']:.2f}." if c else ""), ""]
     L += ["## Optimal-roster table (top 40)", "",
           "Optimal = share of sims the player is on the best possible roster. Drafted = share of field rosters with him "
           f"(the most it can be is {pct(base)}). Top 1% when rostered = how often a field roster with him finished in the top 1% (field average 1.0%).", ""]
     top = sorted(rows, key=lambda r: -r["optimal"])[:40]
-    L.append(md_table(["Player", "Pos", "Team", "Proj", "ADP", "Drafted", "Optimal", "If own QB hits", "If opp QB hits", "Top 5 at pos", "Top 1% when rostered"],
+    L.append(md_table(["Player", "Pos", "Team", "Proj", "ADP", "Drafted", "Optimal", "If own QB hits", "If opp QB hits", "Top 5 at pos", "Top 1% when rostered"]
+                      + (["Top-3 finish when rostered"] if c else []),
                       [[r["player"], r["pos"], r["team"], f"{r['proj']:.1f}", f"{r['adp']:.0f}", pct(r["drafted"]), pct(r["optimal"]),
-                        pct(r["optimal_if_own_qb"]), pct(r["optimal_if_opp_qb"]), pct(r["top5_at_pos"], 0), pct(r["top1_when_rostered"], 2)] for r in top]))
+                        pct(r["optimal_if_own_qb"]), pct(r["optimal_if_opp_qb"]), pct(r["top5_at_pos"], 0), pct(r["top1_when_rostered"], 2)]
+                       + ([xf(r["podium_when_rostered"])] if c else []) for r in top]))
     late = sorted([r for r in rows if r["drafted"] < 0.5 * base and r["optimal"] >= 0.01], key=lambda r: -r["optimal"])[:15]
     if late:
         L += ["", "## Mostly undrafted, still on the optimal roster", "",
@@ -669,12 +834,12 @@ def write_md(path, slate, fmt, rows, field, hero, roster_res, meta):
     L += ["", "## Roster structure in the simulated field", "",
           "Pass catchers on the QB's own team, and whether anyone from the QB's opponent is on the roster. "
           "Field rosters only, so the groups also differ in who they hold: a first read, not a controlled test.", "",
-          md_table(["QB stack", "Bring-back", "Share of field", "Projected", "Top 1%", "Top 0.1%"],
+          md_table(["QB stack", "Bring-back", "Share of field", "Projected", "Top 1%", "Top 0.1%"] + top3_head,
                    [[("QB alone", "QB + 1", "QB + 2 or more")[s["stack"]], "yes" if s["bringback"] else "no", pct(s["share"]),
-                     f"{s['proj']:.1f}", pct(s["top1"], 2), pct(s["top01"], 3)] for s in field["structures"]]),
+                     f"{s['proj']:.1f}", pct(s["top1"], 2), pct(s["top01"], 3)] + top3(s) for s in field["structures"]]),
           "", "## Draft seat", "",
-          md_table(["Seat", "Wins the room", "Top 1%", "Top 0.1%"],
-                   [[s["seat"], pct(s["room_win"]), pct(s["top1"], 2), pct(s["top01"], 3)] for s in field["seats"]])]
+          md_table(["Seat", "Wins the room", "Top 1%", "Top 0.1%"] + top3_head,
+                   [[s["seat"], pct(s["room_win"]), pct(s["top1"], 2), pct(s["top01"], 3)] + top3(s) for s in field["seats"]])]
     if field.get("bench"):
         b = field["bench"]
         L += ["", "## The bench", "",
@@ -685,7 +850,11 @@ def write_md(path, slate, fmt, rows, field, hero, roster_res, meta):
               "One seat drafts as described, the other seats draft like the field. Averaged over every seat. Field average is 1.00% / 0.100%. "
               "The rows that use our numbers assume our projections are right wherever they disagree with the field's ADP, so they overstate the real gap; "
               "the ADP rows (same board, different stacking or a different seventh pick) are the fair comparisons.", "",
-              md_table(["Drafter", "Top 1%", "Top 0.1%"], [[h["test"], pct(h["top1"], 2), pct(h["top01"], 3)] for h in hero])]
+              md_table(["Drafter", "Top 1%", "Top 0.1%"] + top3_head + (["Duplicated"] if c else []),
+                       [[h["test"] + ("" if h["test"].startswith("ADP exactly") else " *"), pct(h["top1"], 2), pct(h["top01"], 3)]
+                        + top3(h) + ([pct(h["dup"])] if c else []) for h in hero]),
+              "", "\\* Uses our own numbers against a field that does not have them: not an expected return. "
+              "Rows that pick the seventh player a set way also use our projection for that one pick, so compare them only with each other."]
     L += ["", "## Limits", "",
           "- Every rate here is measured inside our own sims. It says what is best if the sims are right, not how right they are.",
           "- " + meta["adp_limit"],
@@ -713,6 +882,10 @@ def parse_args(argv=None):
     ap.add_argument("--stack-pull", type=float, default=3.0, help="picks a field drafter moves a teammate of his QB up his board")
     ap.add_argument("--exclude", action="append", default=[], help="player name to remove (repeatable)")
     ap.add_argument("--roster", help="comma-separated player names: report that roster's top-finish odds")
+    ap.add_argument("--contest", choices=sorted(CONTESTS), help="a known tournament: adds the average prize and ROI per entry to every table")
+    ap.add_argument("--fee", type=float, help="entry fee, for a contest not in the list (with --entries and --payouts)")
+    ap.add_argument("--entries", type=int, help="contest size in entries")
+    ap.add_argument("--payouts", help='prize table, e.g. "1:50000,2:20000,3:10000,6-7:2000,..."')
     ap.add_argument("--hero", action="store_true", help="run the board tests (one seat drafts differently)")
     ap.add_argument("--hero-rooms", type=int, default=500)
     ap.add_argument("--seed", type=int, default=None)
@@ -738,7 +911,7 @@ def run(args, slate, rows, ext, matrix, log=lambda *a: None):
     if src == "dk" and not snake and not args.adp_file:
         snake = fetch_snake_csv("NFL", pool["name"], Path(args.out_dir) / f"DKSnake_{slate['slate_key']}.csv", log)
         if not snake:
-            log("no DraftKings Snake pool matches this slate; falling back to the salary stand-in")
+            log("no DraftKings Snake pool matches this slate; using salary order, which the default rank follows")
     if (src in ("salary", "dk")) and not (pool["salary"] > 0).any():
         src = "proj"
     pool["salary_pts"] = salary_points(pool) if src in ("salary", "dk") else pool["proj"]
@@ -753,6 +926,11 @@ def run(args, slate, rows, ext, matrix, log=lambda *a: None):
         adp_line = f"DraftKings' default draft rank from its Snake pool ({matched} of {len(pool['name'])} players matched), plus noise."
         adp_limit = ("The field is modelled as DraftKings' default draft rank plus noise, with a lean toward stacking. "
                      "No real draft data exists yet, so draft rates and the board tests are rough.")
+    elif src == "dk" and (pool["salary"] > 0).any():
+        adp = salary_order(pool)
+        adp_line = "DraftKings salary order (its default draft rank follows it; no Snake pool was available), plus noise."
+        adp_limit = ("The field is modelled as DraftKings' default draft rank plus noise, with a lean toward stacking. "
+                     "No real draft data exists yet, so draft rates and the board tests are rough.")
     else:
         adp = proxy
         if src in ("salary", "dk"):
@@ -763,20 +941,26 @@ def run(args, slate, rows, ext, matrix, log=lambda *a: None):
             adp_line = "stand-in built from our own projection (points over a replacement player). No ADP file was given."
             adp_limit = ("ADP is a stand-in from our own projection, so the simulated field drafts off our numbers. "
                          "Draft rates and the board tests are rough until a real ADP file is passed with --adp-file.")
+    contest = make_contest(getattr(args, "contest", None), getattr(args, "fee", None), getattr(args, "entries", None), getattr(args, "payouts", None))
     rosters = draft_rooms(pool, adp, fmt, args.rooms, rng, args.adp_noise, args.stack_pull, te_flex=te_flex)
-    field = field_report(pool, rosters, fmt)
+    field = field_report(pool, rosters, fmt, contest)
     field["bench"] = bench_value(pool, fmt, rosters, seed=args.seed or 0) if fmt.n_bench else None
-    hero = hero_tests(pool, adp, fmt, field, np.array([o["opt"] for o in opt_tab]), rng, args.hero_rooms, args.adp_noise, args.stack_pull, te_flex) if args.hero else None
+    hero = hero_tests(pool, adp, fmt, field, np.array([o["opt"] for o in opt_tab]), rng, args.hero_rooms, args.adp_noise, args.stack_pull, te_flex, contest) if args.hero else None
     roster_res = None
     if args.roster:
         ids = find_roster([n.strip() for n in args.roster.split(",") if n.strip()], pool, fmt)
         tot = roster_scores(np.array([ids]), pool, fmt)
         t1, t01 = rates(tot, *field["lines"])
         roster_res = {"names": [pool["name"][i] for i in ids], "proj": float(pool["proj"][ids].sum()), "p90": float(np.percentile(tot, 90)),
-                      "top1": float(t1[0]), "top01": float(t01[0])}
+                      "top1": float(t1[0]), "top01": float(t01[0]), "payout": None, "podium": None, "twins": None}
+        if contest:
+            e, p3 = payouts_multi(tot, field["sorted"], [contest["pay"], contest["pod"]])
+            roster_res.update(payout=float(e[0]), podium=float(p3[0]),
+                              twins=duplicate_stats(np.array([ids]), contest["entries"], field["keys"])["twins"])
     setup_name = {"sabersim": "SaberSim projections", "props": "props-only setup (the Sunday build's)", "none": "props + sim defaults (no sportsbook props)"}[info["setup"]]
     meta = {"sims": int(pool["X"].shape[1]), "setup": info["setup"], "setup_line": f"Projections: {setup_name}." + (" Correlations calibrated to 2024-25 outcomes." if getattr(args, "corr", "off") != "off" else ""), "adp_line": adp_line,
             "adp_limit": adp_limit, "best_roster_avg": float(best.mean()),
+            "contest": None if contest is None else {k: contest[k] for k in ("name", "fee", "entries", "prizes", "paid") if k in contest} | {"max_entries": contest.get("max_entries"), "first": float(contest["pay"][0]), "min_cash": float(contest["pay"][contest["paid"] - 1])},
             "scoring_limit": ("Half-PPR points are converted from DraftKings points with one factor per player (his simulated catches and no yardage bonuses), not re-scored sim by sim."
                               if fmt.scoring == "half" else "Scoring is DraftKings points, exactly as simulated.")}
     return fmt, player_rows(pool, adp, opt_tab, field), field, hero, roster_res, meta
@@ -797,7 +981,7 @@ def main(argv=None):
     write_csv(out / f"{stem}_players.csv", prow)
     write_md(out / f"{stem}.md", slate, fmt, prow, field, hero, roster_res, meta)
     if args.json:
-        fld = {k: v for k, v in field.items() if k not in ("lines", "players")}
+        fld = {k: v for k, v in field.items() if k not in ("lines", "players", "sorted", "keys")}
         json.dump({"slate": slate["slate_key"], "format": {"teams": fmt.teams, "slots": fmt.slots, "scoring": fmt.scoring},
                    "meta": meta, "players": prow, "field": fld, "hero": hero, "roster": roster_res}, open(args.json, "w"), indent=1)
     top = sorted(prow, key=lambda r: -r["optimal"])[:12]

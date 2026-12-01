@@ -1,0 +1,132 @@
+"""Pick engine and strategy lab for Battle Royale: jobs/battle_royale_engine.py and jobs/battle_royale_lab.py."""
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import battle_royale as br              # noqa: E402
+import battle_royale_engine as eng      # noqa: E402
+import battle_royale_lab as lab         # noqa: E402
+from test_battle_royale import DK, random_pool   # noqa: E402
+
+
+def setup(rooms=120):
+    pool = random_pool(teams=10, sims=200)
+    adp = br.vorp_board(pool, DK)
+    contest = br.make_contest("opening-drive")
+    field = br.field_report(pool, br.draft_rooms(pool, adp, DK, rooms, np.random.default_rng(2)), DK, contest)
+    return pool, adp, contest, field
+
+
+def test_engine_scores_match_the_core_and_fits_follows_the_slots():
+    pool, adp, contest, field = setup()
+    e = eng.Engine(pool, DK, adp, eng.lines(field["sorted"], contest["entries"], 3))
+    ro = br.draft_rooms(pool, adp, DK, 30, np.random.default_rng(5)).reshape(-1, 7)
+    assert np.allclose(e.scores(ro), br.roster_scores(ro.reshape(30, 6, 7), pool, DK), atol=1e-3)
+    #            QB RB WR TE
+    assert e.fits([1, 1, 2, 1], 0) and e.fits([1, 1, 2, 1], 1)          # flex and bench both open
+    assert not e.fits([2, 1, 2, 1], 0)                                  # a third quarterback has nowhere to go
+    assert e.fits([2, 1, 2, 1], 3) and not e.fits([2, 2, 2, 1], 1)      # QB on the bench: one flex left, then full
+    assert e.fits([0, 2, 3, 1], 0) and not e.fits([0, 2, 3, 1], 2)      # flex and bench used: only the missing QB fits
+    line = eng.lines(field["sorted"], contest["entries"], 3)
+    assert line.shape == (200,) and (line >= np.median(field["sorted"], axis=0)).all()
+
+
+def test_engine_drafts_legal_rooms_and_beats_the_default_rank_in_its_own_sims():
+    pool, adp, contest, field = setup(rooms=400)
+    rows = eng.lab_rows(pool, DK, adp, field, contest, rooms=8, which=[0, 1, 2])
+    assert [r[0] for r in rows] == ["Pick engine"] * 3 and all(callable(r[2]["fn"]) for r in rows)
+    assert len(eng.lab_rows(pool, DK, adp, field, contest, rooms=8)) == len(eng.VARIANTS)
+    hero = {k: v for k, v in rows[1][2].items() if k != "rooms"}
+    got, base = [], []
+    for seat in (0, 3, 5):
+        ro = br.draft_rooms(pool, adp, DK, 8, np.random.default_rng(seat), hero={**hero, "seat": seat})
+        assert all(len(set(room.ravel().tolist())) == 42 for room in ro)
+        assert br.can_sit(ro.reshape(-1, 7), pool, DK).any(1).all()     # every roster is a legal seven
+        got.append(br.payouts_multi(br.roster_scores(ro[:, [seat], :], pool, DK), field["sorted"], [br.payout_vector(11800, "1-118:1")])[0].mean())
+        ref = br.draft_rooms(pool, adp, DK, 8, np.random.default_rng(seat), hero={"board": adp, "seat": seat})
+        base.append(br.payouts_multi(br.roster_scores(ref[:, [seat], :], pool, DK), field["sorted"], [br.payout_vector(11800, "1-118:1")])[0].mean())
+    assert np.mean(got) > np.mean(base)
+
+
+def test_engine_last_pick_avoids_a_seven_the_field_already_has():
+    pool, adp, contest, field = setup()
+    order = np.argsort(adp)
+    pos = pool["pos"]
+    take = lambda p, n: [int(i) for i in order if pos[i] == p][:n]
+    mine = take("QB", 1) + take("RB", 2) + take("WR", 2) + take("TE", 1)
+    avail = np.ones(len(pos), dtype=bool)
+    avail[mine] = False
+    plain = eng.Engine(pool, DK, adp, eng.lines(field["sorted"], contest["entries"], 3))
+    first, ranked = plain.choose(avail, [mine] + [[] for _ in range(5)], 36, 0, explain=True)
+    assert len(ranked) >= 2 and ranked[0][1] == first
+    from collections import Counter
+    twin = Counter(br.roster_keys(np.array([mine + [first]])))
+    wary = eng.Engine(pool, DK, adp, eng.lines(field["sorted"], contest["entries"], 3), keys=(twin, 1000), entries=11800)
+    assert wary.choose(avail, [mine] + [[] for _ in range(5)], 36, 0) != first
+
+
+def test_lab_runs_a_week_and_summarizes(tmp_path):
+    pool, adp, contest, field = setup()
+    act = pool["X"][:, 7].astype(np.float64)                             # one sim plays the part of the real results
+    rows, fld = lab.run_week(pool, adp, act, DK, contest, rooms=150, hero_rooms=12, seed=3)
+    assert len(rows) == 24 and {"Control", "Board", "Quarterback", "Tight end", "Start", "Stacking", "Seventh pick"} == {r["group"] for r in rows.values()}
+    ctl = rows["Default rank, exactly"]
+    assert 0 <= ctl["pod"] <= 1 and 0 <= ctl["dup"] <= 1 and ctl["a_pts"] is not None
+    rows2, _ = lab.run_week(pool, adp, None, DK, contest, rooms=150, hero_rooms=12, seed=4)
+    assert rows2["Default rank, exactly"]["a_pts"] is None
+    summ = lab.summarize([{"slate": "DK-2026-04-main", "rows": rows}, {"slate": "DK-2026-05-main", "rows": rows2}], contest)
+    s = {x["strategy"]: x for x in summ}["Default rank, exactly"]
+    assert s["weeks"] == 2 and s["graded"] == 1 and s["podium_se"] is not None and "actual_pts" in s
+    args = lab.parse_args(["--season", "2026", "--weeks", "4-5", "--hero-rooms", "12"])
+    lab.write_md(tmp_path / "lab.md", summ, [{"slate": "DK-2026-04-main"}, {"slate": "DK-2026-05-main"}], contest, DK, args)
+    md = (tmp_path / "lab.md").read_text()
+    assert "Success measure" in md and "## Seventh pick" in md and "1 time in 3,933" in md
+
+
+def test_board_data_file(tmp_path):
+    import base64, json
+    import battle_royale_board as bb
+    pool, adp, contest, field = setup()
+    data = bb.build({"slate_key": "DK-2026-13-main"}, pool, adp, contest, field_size=600, pods=(6, 12))
+    assert len(data["players"]) <= 255 and [r["teams"] for r in data["rooms"]] == [6, 12]
+    first = data["players"][0]
+    x = np.frombuffer(base64.b64decode(first["x"]), dtype=np.uint8)
+    i = list(pool["name"]).index(first["n"])
+    assert first["adp"] == 1.0 and len(x) == 200 and np.abs(x * bb.STEP - pool["X"][i]).max() <= bb.STEP / 2 + 1e-6
+    room = data["rooms"][0]
+    line = np.frombuffer(base64.b64decode(room["line3"]), dtype=np.uint16) / 10.0
+    assert len(line) == 200 and len(room["rank"]) == len(data["players"])
+    sevens = np.frombuffer(base64.b64decode(room["sevens"]), dtype=np.uint32)
+    assert 0 < len(sevens) <= room["field"] and (np.diff(sevens.astype(np.int64)) >= 0).all()
+    h = 2166136261                                                     # the browser's hash, byte by byte
+    for b in (1, 2, 3):
+        h = ((h ^ b) * 16777619) & 0xFFFFFFFF
+    assert int(bb.fnv(np.array([[1, 2, 3]], dtype=np.uint8))[0]) == h
+    path = bb.write(data, tmp_path)
+    recs = json.loads(path.read_text())
+    assert recs[0]["kind"] == "meta" and recs[0]["podium"] == 3 and sum(r["kind"] == "player" for r in recs) == len(data["players"])
+    assert len(path.read_text().splitlines()) == len(recs) + 2          # one record per line
+
+
+def test_market_lean_and_reach_limit():
+    pool, adp, contest, field = setup()
+    mk = eng.market_points(pool, adp)
+    for p in ("QB", "RB", "WR", "TE"):
+        idx = np.flatnonzero(pool["pos"] == p)
+        idx = idx[np.argsort(adp[idx])]
+        assert (np.diff(mk[idx]) <= 1e-9).all()                       # never rises as the rank falls
+        assert abs(mk[idx].sum() - pool["proj"][idx].sum()) < 1e-6    # same total, re-spread
+    half = eng.shrink_pool(pool, adp, 0.5)
+    want = np.clip((0.5 * np.maximum(pool["proj"], 0.1) + 0.5 * mk) / np.maximum(pool["proj"], 0.1), 0.5, 2.0) * pool["proj"]
+    assert np.allclose(half["proj"], want) and np.allclose(half["X"].mean(1), pool["X"].mean(1) * want / np.maximum(pool["proj"], 1e-9), rtol=1e-3, atol=1e-3)
+    assert eng.shrink_pool(pool, adp, 0.0) is pool
+    line = eng.lines(field["sorted"], contest["entries"], 118)
+    avail = np.ones(len(adp), dtype=bool)
+    held = eng.Engine(pool, DK, adp, line, reach=2)
+    assert adp[held.choose(avail, [[] for _ in range(6)], 0, 0)] <= 3
+    late = adp.copy(); late[np.argmin(held.rank)] = 200.0              # our favourite sits far down the default rank
+    assert eng.Engine(pool, DK, late, line, reach=6).choose(avail, [[] for _ in range(6)], 0, 0) != int(np.argmin(held.rank))

@@ -442,3 +442,119 @@ def test_main_dk_format_on_week3(db, monkeypatch, tmp_path):
     assert top["player"] == board[0]["player_name"]                                       # ADP follows the Snake file's rank
     md = (tmp_path / "battle_royale_DK-2026-03-main_dk_pod12.md").read_text(encoding="utf-8")
     assert "## The bench" in md and "seventh pick = a second quarterback" in md
+
+
+# ------------------------------------------------------------------ contest prizes
+def test_payout_vector_matches_the_opening_drive_table():
+    c = br.make_contest("opening-drive")
+    pay = c["pay"]
+    assert len(pay) == 11800 and pay.sum() == 200000 and c["prizes"] == 200000 and c["paid"] == 2766
+    assert pay[0] == 50000 and pay[4] == 4000 and pay[5] == pay[6] == 2000 and pay[2765] == 30 and pay[2766] == 0
+    assert br.payout_vector(10, "1:5, 2-3:2").tolist() == [5, 2, 2, 0, 0, 0, 0, 0, 0, 0]
+    assert br.payout_vector(2, "1:5,2-9:1").tolist() == [5, 1]                 # places beyond the contest are dropped
+    assert br.make_contest() is None
+    custom = br.make_contest(fee=5, entries=100, payouts="1:200,2-10:20")
+    assert custom["prizes"] == 380 and custom["paid"] == 10
+    for bad in (dict(fee=5, payouts="1:10"), dict(entries=10, payouts="1:10")):
+        with pytest.raises(SystemExit):
+            br.make_contest(**bad)
+    with pytest.raises(SystemExit):
+        br.payout_vector(10, "3-1:5")
+
+
+def test_payouts_for_places_and_scaling():
+    # same size field and contest: each place gets its own prize, and the field gets back exactly the prize pool
+    field = np.sort(np.array([[10.0], [20.0], [30.0], [40.0]], dtype=np.float32), axis=0)
+    pay4 = np.array([8.0, 4.0, 2.0, 0.0])
+    own = br.payouts_for(field, field, pay4)
+    assert own.tolist() == [0.0, 2.0, 4.0, 8.0] and own.sum() == pay4.sum()
+    got = br.payouts_for(np.array([[45.0], [40.0], [35.0], [25.0], [5.0]], dtype=np.float32), field, pay4)
+    assert got.tolist() == [8.0, 8.0, 4.0, 2.0, 0.0]
+    # rosters level on points split the places they cover
+    tied = np.sort(np.array([[10.0], [30.0], [30.0], [40.0]], dtype=np.float32), axis=0)
+    assert br.payouts_for(tied, tied, pay4).tolist() == [0.0, 3.0, 3.0, 8.0]
+    assert br.payouts_for(np.array([[30.0]], dtype=np.float32), tied, pay4).tolist() == [3.0]
+    # a 4-roster field standing in for an 8-entry contest: each simulated place is two contest places, averaged
+    pay8 = np.array([100.0, 60.0, 20.0, 10.0, 6.0, 4.0, 0.0, 0.0])
+    assert br.resample_pay(pay8, 4).tolist() == [80.0, 15.0, 5.0, 0.0]
+    assert br.payouts_for(field, field, pay8).mean() == pytest.approx(pay8.sum() / 8)
+    # a bigger field than the contest: still the same average prize per entry
+    for m in (3, 5, 16, 1000):
+        assert br.resample_pay(pay8, m).mean() == pytest.approx(pay8.sum() / 8)
+    assert br.resample_pay(br.make_contest("opening-drive")["pay"], 15000)[0] == pytest.approx(50000.0)
+
+
+def test_field_report_with_a_contest_pays_out_the_prize_pool():
+    pool = random_pool(teams=10)
+    c = br.make_contest("opening-drive")
+    ro = br.draft_rooms(pool, br.vorp_board(pool, DK), DK, 400, np.random.default_rng(8))
+    rep = br.field_report(pool, ro, DK, c)
+    fair = c["prizes"] / c["entries"]
+    assert abs(rep["avg_payout"] - fair) / fair < 0.01                      # the simulated field gets back the prize pool
+    assert abs(np.mean([s["payout"] for s in rep["seats"]]) - fair) / fair < 0.01
+    assert rep["sorted"].shape == (2400, pool["X"].shape[1]) and (np.diff(rep["sorted"], axis=0) >= 0).all()
+    assert np.nanmax(rep["players"]["payout"]) > fair > np.nanmin(rep["players"]["payout"])
+    _, best = br.optimal_rosters(pool, DK)
+    top = br.payouts_for(best[None, :] + 1.0, rep["sorted"], c["pay"])[0]     # beating everyone every time: the top block of places
+    assert top == pytest.approx(br.resample_pay(c["pay"], 2400)[0]) and 15000 < top < 50000
+    none = br.field_report(pool, ro, DK)
+    assert none["avg_payout"] is None and none["sorted"] is None and none["seats"][0]["payout"] is None
+    assert np.allclose(none["lines"][0], rep["lines"][0])                   # the lines do not depend on the contest
+    tests = br.hero_tests(pool, br.vorp_board(pool, DK), DK, rep, np.ones(len(pool["name"])), np.random.default_rng(1), 10, 1.0, 3.0, contest=c)
+    assert all(t["payout"] is not None and t["payout"] >= 0 for t in tests)
+
+
+def test_main_with_the_opening_drive_contest(db, monkeypatch, tmp_path):
+    board = [r for r in db.rows("slate_board") if r["position"] in ("QB", "RB", "WR", "TE") and (r["mean"] or 0) > 0]
+    top = lambda pos, n: [r["player_name"] for r in sorted([b for b in board if b["position"] == pos], key=lambda r: -float(r["mean"]))[:n]]
+    roster = top("QB", 1) + top("RB", 2) + top("WR", 3) + top("TE", 1)
+    js = tmp_path / "c.json"
+    rc = run_main("battle_royale", ["--slate-key", "DK-2026-03-main", "--contest", "opening-drive", "--rooms", "200", "--hero", "--hero-rooms", "15",
+                                    "--roster", ", ".join(roster), "--seed", "3", "--out-dir", str(tmp_path), "--json", str(js)], monkeypatch)
+    assert rc == 0
+    d = json.load(open(js))
+    assert d["meta"]["contest"]["fee"] == 20 and d["meta"]["contest"]["first"] == 50000 and d["meta"]["contest"]["min_cash"] == 30
+    assert abs(d["field"]["avg_payout"] - 200000 / 11800) < 1.0
+    assert d["roster"]["payout"] > 200000 / 11800                              # the best projected player at every spot
+    assert all(h["payout"] is not None for h in d["hero"]) and all(s["payout"] is not None for s in d["field"]["seats"])
+    rows = list(csv.DictReader(open(tmp_path / "battle_royale_DK-2026-03-main_dk_players.csv", encoding="utf-8")))
+    assert "payout_when_rostered" in rows[0] and any(r["payout_when_rostered"] for r in rows)
+    md = (tmp_path / "battle_royale_DK-2026-03-main_dk.md").read_text(encoding="utf-8")
+    assert "Opening Drive" in md and "Avg prize" in md and "DraftKings' cut" in md and "$16.95" in md
+    assert "Success measure" in md and "1 in 3,933" in md and "Top-3 finish" in md and "Duplicated" in md
+    assert abs(d["field"]["avg_podium"] - 3 / 11800) < 2e-5 and 0 <= d["field"]["dup"]["share"] <= 1
+    assert all(h["podium"] is not None and 0 <= h["dup"] <= 1 for h in d["hero"]) and d["roster"]["twins"] >= 0
+    rc = run_main("battle_royale", ["--slate-key", "DK-2026-03-main", "--fee", "5", "--entries", "1000", "--payouts", "1:1000,2-100:20", "--rooms", "100",
+                                    "--seed", "3", "--out-dir", str(tmp_path / "x")], monkeypatch)
+    assert rc == 0 and "custom contest" in (tmp_path / "x" / "battle_royale_DK-2026-03-main_dk.md").read_text(encoding="utf-8")
+
+
+def test_duplicates_and_hero_controls():
+    pool = random_pool(teams=10)
+    adp = br.vorp_board(pool, DK)
+    same = np.array([[0, 1, 2, 3, 4, 5, 6], [6, 5, 4, 3, 2, 1, 0], [0, 1, 2, 3, 4, 5, 7]])
+    d = br.duplicate_stats(same, entries=3)
+    assert d["twins"] == pytest.approx(2 / 3) and 0 < d["share"] < 1          # two of three are the same seven
+    cnt = (Counter(br.roster_keys(same)), 3)
+    assert br.duplicate_stats(np.array([[3, 2, 1, 0, 6, 5, 4]]), 300, cnt)["twins"] == pytest.approx(200.0)
+    assert br.duplicate_stats(np.array([[9, 2, 1, 0, 6, 5, 4]]), 300, cnt)["twins"] == 0.0
+    rng = lambda: np.random.default_rng(4)
+    pos = pool["pos"]
+    qb_r1 = br.draft_rooms(pool, adp, DK, 40, rng(), hero={"seat": 2, "board": adp, "stack_pull": 0, "force_by": {"QB": 0}})[:, 2, :]
+    assert (pos[qb_r1[:, 0]] == "QB").all()
+    qb_late = br.draft_rooms(pool, adp, DK, 40, rng(), hero={"seat": 2, "board": adp, "stack_pull": 0, "not_before": {"QB": 5}})[:, 2, :]
+    assert (pos[qb_late[:, :5]] != "QB").all() and (pos[qb_late] == "QB").any(1).all()
+    worst_first = adp.max() + 1 - adp
+    free = br.draft_rooms(pool, adp, DK, 40, rng(), hero={"seat": 2, "board": worst_first, "stack_pull": 0})[:, 2, :]
+    held = br.draft_rooms(pool, adp, DK, 40, rng(), hero={"seat": 2, "board": worst_first, "stack_pull": 0, "reach": 5})[:, 2, :]
+    assert adp[free[:, 0]].min() > 60 and (adp[held[:, 0]] <= 3 + 5).all()      # seat 3 picks third: nobody past ADP 8
+    back = br.draft_rooms(pool, adp, DK, 150, rng(), hero={"seat": 2, "board": adp, "stack_pull": 0, "bring_pull": 40.0})[:, 2, :]
+    none = br.draft_rooms(pool, adp, DK, 150, rng(), hero={"seat": 2, "board": adp, "stack_pull": 0})[:, 2, :]
+    share = lambda ro: np.mean([br.structure(r, pool)[1] for r in ro])
+    assert share(back) > share(none) + 0.2
+    seen = []
+    def fn(ctx, avail, ok, mine):
+        seen.append((ctx["rnd"], len(mine), int(ok.sum())))
+        return int(np.flatnonzero(ok)[-1])                                     # the last eligible player
+    eng = br.draft_rooms(pool, adp, DK, 5, rng(), hero={"seat": 0, "board": adp, "fn": fn})
+    assert len(seen) == 35 and all(r == n for r, n, _ in seen) and all(len(set(room.ravel().tolist())) == 42 for room in eng)

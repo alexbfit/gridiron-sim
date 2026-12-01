@@ -390,7 +390,7 @@ def main(argv=None):
     write_md(out / f"{stem}.md", date, fmt, rows, field, bench, tests, roster_res, meta)
     if a.json:
         json.dump({"date": date, "pod": fmt.teams, "meta": meta, "players": rows, "bench": bench, "tests": tests, "roster": roster_res,
-                   "field": {k: v for k, v in field.items() if k not in ("lines", "players")}}, open(a.json, "w"), indent=1)
+                   "field": {k: v for k, v in field.items() if k not in ("lines", "players", "sorted", "keys")}}, open(a.json, "w"), indent=1)
     print(f"NBA {date} · {fmt.teams}-person rooms · {meta['props']} props / {meta['fallback']} season-average projections")
     for r in sorted(rows, key=lambda r: -r["optimal"])[:12]:
         print(f"  {r['pos']:3} {r['team']:4} {r['player']:<26} {r['status'] or '-':3} proj {r['proj']:5.1f}  rank {str(r['dk_rank'] or ''):>3}  drafted {br.pct(r['drafted']):>6}  optimal {br.pct(r['optimal']):>6}")
