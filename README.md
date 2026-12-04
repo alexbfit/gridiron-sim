@@ -35,6 +35,7 @@ jobs/battle_royale_engine.py          Battle Royale pick engine: plays the rest 
 jobs/battle_royale_board.py           data file for the live Battle Royale draft board -> web/data/draft_board.json (owner-only page web/draft.html, engine in web/assets/draft-engine.js); also feeds the standalone copy jobs/battle_royale_board.html
 jobs/sports/battle_royale_nba.py      DraftKings NBA Battle Royale (7-pick snake draft, 2 G / 2 F/C / 2 Util / 1 Bench, best six score): DK Classic + Snake pools -> props (season-average fallback) -> sit-out draws -> optimal-roster table, field simulator, bench and board tests under data/sports/nba/<date>/battle_royale/; docs/nba.md
 jobs/contest_backtest.py             replay past slates vs real contest standings (see data/contests/contest_backtest_2020.md)
+backtests/                           replay scripts, contest fields and saved runs for every test since 2026-11-29; start with backtests/README.md. Nothing in jobs/, the workflows or the site reads it
 jobs/field_stats.py                  field structure stats from a DK standings export
 jobs/build_lineups.py                command-line lineup builder (same rules as the site) → DK/FD CSV
 jobs/import_projections.py           third-party projection CSV → slate_projections (method=external)

@@ -11,3 +11,6 @@ data/archive/
 
 # multi-sport backtest outputs (jsonl per sport; the summary is kept in data/sports_backtest/)
 bt/
+
+# backtests: working files of the replays (the saved copy is backtests/packed/; restore with `python backtests/cache.py unpack`)
+backtests/cache/
