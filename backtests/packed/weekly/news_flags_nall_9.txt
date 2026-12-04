@@ -1,0 +1,19 @@
+49ers 6.0 -> 6.6 (scale 1.1, conf 0.85, scored 7.0)
+Breece Hall 8.7 -> 10.9 (scale 1.25, conf 0.7, scored 11.7)
+Adonai Mitchell 11.4 -> 13.7 (scale 1.2, conf 0.8, scored 0.0)
+Mason Taylor 8.6 -> 9.5 (scale 1.1, conf 0.75, scored 2.1)
+exclude Cam Skattebo
+Devin Singletary 13.4 -> 16.7 (scale 1.25, conf 0.7, scored 5.9)
+exclude Jake Haener
+Rhamondre Stevenson 16.8 -> 18.5 (scale 1.1, conf 0.9, scored 15.8)
+DeMario Douglas 11.1 -> 12.2 (scale 1.1, conf 0.8, scored 18.2)
+Bryce Young 16.5 -> 14.0 (scale 0.85, conf 0.7, scored 23.34)
+Panthers 4.3 -> 3.6 (scale 0.85, conf 0.8, scored 3.0)
+Tyler Allgeier 12.9 -> 14.8 (scale 1.15, conf 0.85, scored 6.6)
+exclude Deshaun Watson
+exclude Taylen Green
+exclude Kendre Miller
+Alvin Kamara 12.5 -> 14.4 (scale 1.15, conf 0.7, scored 7.9)
+Woody Marks 14.1 -> 15.5 (scale 1.1, conf 0.85, scored 8.4)
+Stefon Diggs 12.8 -> 14.7 (scale 1.15, conf 0.8, scored 8.1)
+Antonio Williams 10.8 -> 12.4 (scale 1.15, conf 0.7, scored 5.5)

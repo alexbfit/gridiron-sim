@@ -98,6 +98,30 @@ jobs:
           git commit -m "edges: $(python -c 'import json;d=json.load(open("web/data/edges.json"));print(d["slate"], len(d["rows"]), "sides")')"
           git pull --rebase --autostash || true
           git push || { echo "edges push failed - the file is still in the run"; echo edges-publish >> "$RUNNER_TEMP/failed_steps"; }
+      - name: Watch pool (1,000 extra lineups to look back on; built in the run-up to kickoff, never after it)
+        if: ${{ always() }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          # shadow build: the Sunday 50 rebuilt on this board (stored draws, every draw, with news), next to a copy of the 9:30
+          # lineups, to measure what a later build is worth. Only in the last 75 minutes before kickoff (the 12:05 refresh).
+          # Nothing is entered from it and it writes no lineup rows. It runs first: it is the shorter job and the one with a deadline.
+          timeout 25m python jobs/shadow_build.py build --latest --if-due --hold || { echo "shadow build skipped"; echo shadow_build >> "$RUNNER_TEMP/failed_steps"; }
+          # watch_pool decides for itself whether it is due (inside the last 2.5 hours before the first kickoff: the
+          # 11:36 and 12:05 refreshes), so every other run passes straight through. Nothing reads the pool on game day:
+          # it does not feed the build, the swaps or any entry, and the nightly run grades it.
+          timeout 20m python jobs/watch_pool.py build --latest --if-due --hold || { echo "watch pool skipped"; echo watch_pool >> "$RUNNER_TEMP/failed_steps"; }
+          # This repository is public. Both files are written sealed (--hold) while the contest is still open; the first
+          # run after kickoff (the 3:20 PM refresh, or the nightly run) opens them here.
+          python jobs/held.py release data/pools data/shadow || { echo "held files not opened"; echo held >> "$RUNNER_TEMP/failed_steps"; }
+          git config user.name "gridiron-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data/pools data/shadow 2>/dev/null || true
+          if git diff --cached --quiet; then echo "no new pool"; exit 0; fi
+          git commit -m "watch pool: $(date -u +%Y-%m-%d) [skip ci]"
+          git pull --rebase --autostash || true
+          git push || { echo "watch pool push failed - the file is still in the run"; echo watch-pool-publish >> "$RUNNER_TEMP/failed_steps"; }
       - name: Run log (finish)
         if: ${{ always() }}
         env:

@@ -1,0 +1,6 @@
+exclude Breece Hall
+Rams 5.8 -> 5.0 (scale 0.85, conf 0.75, scored 2.0)
+Colts 5.2 -> 4.4 (scale 0.85, conf 0.85, scored 4.0)
+Aaron Jones Sr. 16.4 -> 13.1 (scale 0.8, conf 0.8, scored 3.6)
+Panthers 7.1 -> 6.1 (scale 0.85, conf 0.7, scored -4.0)
+exclude Jake Haener

@@ -1,0 +1,8 @@
+exclude Kendre Miller
+Josh Johnson 1.9 -> 0.5 (set 0.5, conf 0.95, scored 0.0)
+Emmett Johnson 14.4 -> 14.0 (set 14.0, conf 0.9, scored 38.1)
+Shedeur Sanders 2.0 -> 0.5 (set 0.5, conf 0.9, scored 0.0)
+Texans 7.7 -> 6.5 (scale 0.85, conf 0.8, scored 6.0)
+Brady Cook 1.7 -> 0.5 (set 0.5, conf 0.9, scored 0.0)
+Tyler Shough 20.4 -> 17.3 (scale 0.85, conf 0.8, scored 11.98)
+Haynes King 0.6 -> 0.3 (set 0.3, conf 0.8, scored 0.0)

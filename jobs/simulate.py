@@ -15,7 +15,8 @@ a QB's big day is his receivers' big day, a blowout feeds the favourite's RB, et
 
 Outputs:
   * slate_projections rows with method = 'sim' (the board prefers these over baseline)
-  * a gzip JSON player x sim matrix (STORE_SIMS columns) in the public 'sims' storage
+  * a gzip JSON player x sim matrix (STORE_SIMS columns) in the public 'sims' storage, and a second file with every
+    draw (<slate>_full.json.gz, sim_meta.url_full) that only the lineup builder reads
     bucket, which the lineup builder uses to score whole lineups
   * slates.sim_meta
 
@@ -341,8 +342,13 @@ def clipnorm(mean, sd, lo=0.0):
 
 
 # ------------------------------------------------------------------ the simulation
-def simulate(slate, salaries, ctx, n_sims):
-    np.random.seed(int(dt.datetime.now().timestamp()) % 2 ** 31)
+LAST_SEED = None     # the seed of the most recent simulate() call; main() records it in sim_meta so a run can be replayed
+
+
+def simulate(slate, salaries, ctx, n_sims, seed=None):
+    global LAST_SEED
+    LAST_SEED = int(seed) % 2 ** 31 if seed is not None else int(dt.datetime.now().timestamp()) % 2 ** 31
+    np.random.seed(LAST_SEED)
     season, week, site = slate["season"], slate["week"], slate["site"]
     tp, gkey = team_params(ctx["team"], season)
     pp = player_params(ctx["logs"], gkey, season, {s["player_id"]: s["team"] for s in salaries if s["player_id"]},
@@ -589,12 +595,39 @@ def summarize(slate, salaries, scores):
     return rows
 
 
-def matrix_blob(slate, scores, n_store):
+def matrix_blob(slate, scores, n_store, extra=None):
     ids = sorted(scores)
     mat = np.stack([scores[i][:n_store] for i in ids]).round(1)
     payload = {"slate_key": slate["slate_key"], "n": int(mat.shape[1]), "players": ids, "scores": mat.tolist(),
-               "generated_at": dt.datetime.now(dt.timezone.utc).isoformat()}
+               "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(), **(extra or {})}
     return gzip.compress(json.dumps(payload, separators=(",", ":")).encode())
+
+
+KEEP_RUN_HOURS = 36      # runs this close to the first kickoff are kept, so the build of that weekend can be replayed
+
+
+def run_path(slate_key, run_at):
+    """Storage path of one kept run: runs/<slate>/<UTC minute>.json.gz. A later run never overwrites an earlier one."""
+    t = dt.datetime.fromisoformat(str(run_at).replace("Z", "+00:00"))
+    if t.tzinfo is None:
+        t = t.replace(tzinfo=dt.timezone.utc)
+    return f"runs/{slate_key}/{t.astimezone(dt.timezone.utc):%Y%m%dT%H%MZ}.json.gz"
+
+
+def keep_run(games, now, hours=KEEP_RUN_HOURS):
+    """True when the slate's first unplayed game kicks off within `hours` (and has not kicked off yet).
+    games: rows with gameday, gametime (ET) and home_score; now: an aware datetime."""
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
+    ks = []
+    for g in games or []:
+        if g.get("home_score") is None and g.get("gameday"):
+            h, m = ((g.get("gametime") or "13:00").split(":") + ["0"])[:2]
+            ks.append(dt.datetime.combine(dt.date.fromisoformat(g["gameday"]), dt.time(int(h), int(m)), et))
+    if not ks:
+        return False
+    left = (min(ks) - now).total_seconds() / 3600
+    return 0 < left <= hours
 
 
 def main():
@@ -603,6 +636,7 @@ def main():
     ap.add_argument("--latest", action="store_true")
     ap.add_argument("--force", action="store_true", help="re-run even if the slate's games have started")
     ap.add_argument("--sims", type=int, default=N_SIMS)
+    ap.add_argument("--seed", type=int, help="replay a run: the seed recorded in sim_meta (default: taken from the clock)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -616,9 +650,10 @@ def main():
     ctx = load_context(client, slate["season"], slate["week"], pids)
     global COMPONENTS
     COMPONENTS = {}                    # per-player mean stat lines -> slate_projections.components.stats (player card / Stats columns)
-    scores, dk, fd = simulate(slate, salaries, ctx, args.sims)
+    scores, dk, fd = simulate(slate, salaries, ctx, args.sims, seed=args.seed)
     rows = summarize(slate, salaries, scores)
     blob = matrix_blob(slate, scores, STORE_SIMS)
+    print(f"  seed {LAST_SEED}")
 
     for r in sorted(rows, key=lambda r: -r["mean"])[:15]:
         print(f"  {r['position']:3} {r['team']:4} {r['player_name']:<24} ${r['salary']:<5} "
@@ -629,6 +664,10 @@ def main():
         json.dump(DIAG, open(f"diag_{slate['slate_key']}.json", "w"), indent=1, default=str)
         json.dump(rows, open(f"sim_{slate['slate_key']}.json", "w"), indent=1)
         open(f"sim_{slate['slate_key']}.json.gz", "wb").write(blob)
+        if args.sims > STORE_SIMS:
+            full = matrix_blob(slate, scores, args.sims)
+            open(f"sim_{slate['slate_key']}_full.json.gz", "wb").write(full)
+            print(f"  full matrix ({args.sims} draws) {len(full) / 1e6:.2f} MB gz")
         print("dry run — wrote local files")
         return
 
@@ -638,8 +677,36 @@ def main():
     client.storage.from_("sims").upload(path, blob, {"content-type": "application/gzip", "upsert": "true",
                                                       "cache-control": "300"})
     url = client.storage.from_("sims").get_public_url(path)
-    client.table("slates").update({"sim_meta": {"n_sims": args.sims, "stored": STORE_SIMS, "url": url,
-                                                "players": len(rows), "run_at": rows[0]["updated_at"]}}) \
+    # Every draw, as a second file for the lineup builder (build_lineups.py --matrix full). The browser file above is
+    # unchanged. Soft: if this upload fails the run still succeeds and the builder keeps the STORE_SIMS-draw file.
+    full_meta = {}
+    if args.sims > STORE_SIMS:
+        try:
+            full = matrix_blob(slate, scores, args.sims)
+            path_full = f"{slate['slate_key']}_full.json.gz"
+            client.storage.from_("sims").upload(path_full, full, {"content-type": "application/gzip", "upsert": "true",
+                                                                   "cache-control": "300"})
+            full_meta = {"url_full": client.storage.from_("sims").get_public_url(path_full), "stored_full": int(args.sims)}
+            print(f"  full matrix ({args.sims} draws) {len(full) / 1e6:.2f} MB gz")
+        except Exception as e:                     # never print the exception text: it can carry request details
+            print(f"  full matrix not stored ({type(e).__name__})")
+    # Close to kickoff, also keep this run under its own name: the stored file above is overwritten by the next refresh,
+    # and without the draws a build made from it cannot be replayed. Soft, like the full file.
+    run_meta = {}
+    try:
+        gids = slate.get("game_ids") or []
+        games = fetch_all(client.table("games").select("game_id,gameday,gametime,home_score").in_("game_id", gids), order="game_id") if gids else []
+        if keep_run(games, dt.datetime.now(dt.timezone.utc)):
+            means = {r["site_player_id"]: r["mean"] for r in rows}
+            kept = matrix_blob(slate, scores, STORE_SIMS, extra={"seed": LAST_SEED, "n_sims": int(args.sims), "run_at": rows[0]["updated_at"], "means": means})
+            path_run = run_path(slate["slate_key"], rows[0]["updated_at"])
+            client.storage.from_("sims").upload(path_run, kept, {"content-type": "application/gzip", "upsert": "true"})
+            run_meta = {"url_run": client.storage.from_("sims").get_public_url(path_run)}
+            print(f"  run kept as {path_run}")
+    except Exception as e:
+        print(f"  run not kept ({type(e).__name__})")
+    client.table("slates").update({"sim_meta": {"n_sims": args.sims, "stored": STORE_SIMS, "url": url, "seed": LAST_SEED,
+                                                "players": len(rows), "run_at": rows[0]["updated_at"], **full_meta, **run_meta}}) \
         .eq("slate_id", slate["slate_id"]).execute()
     print(f"done — {len(rows)} sim projections written, matrix at {url}")
 

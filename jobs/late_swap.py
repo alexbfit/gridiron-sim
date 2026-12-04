@@ -164,6 +164,17 @@ def main():
     next_ko = min((kickoff_et(g) for g in games.values() if g["game_id"] not in started), default=None)
     def locked(r):
         return r.get("game_id") in started
+    def fixed_slots(L):
+        """{slot: player} for the players of a recorded lineup whose games have started. DraftKings locks a player INTO
+        HIS SLOT at kickoff, so every swap below has to leave these where they were entered (the builder's slot order)."""
+        ps0 = [byid[i] for i in L["player_ids"] if i in byid]
+        if len(ps0) != 9:
+            return {}
+        try:
+            s0 = bl.assign_slots(ps0, site)
+        except (StopIteration, IndexError):
+            return {}
+        return {k: p for k, p in s0.items() if locked(p)}
     excludes = {find(n)["site_player_id"] for n in args.exclude}
     out_status = {r["site_player_id"] for r in rows if bl.eff_status(r) in bl.OUT_STATUSES}
     dead = excludes | out_status
@@ -211,6 +222,14 @@ def main():
             cands = [r for r in rows if r["position"] in allowed and r["site_player_id"] not in ids and r["site_player_id"] not in dead
                      and not locked(r) and r["salary"] <= cap_room
                      and teams.get(r["team"], 0) + 1 <= min(args.max_team, site["max_team"]) and proj(r) > 0]
+            fixed = fixed_slots(L)
+            if fixed:                                       # a replacement must fit a slot that is still open
+                fit_ok = {}
+                def fits(r):
+                    if r["position"] not in fit_ok:
+                        fit_ok[r["position"]] = bl.fit_slots([c for c in cur if c["site_player_id"] != p["site_player_id"]] + [r], site, fixed) is not None
+                    return fit_ok[r["position"]]
+                cands = [r for r in cands if fits(r)]
             if not cands:
                 swaps.append({"out": p["player_name"], "in": None, "reason": "no eligible replacement under the cap"}); continue
             best = max(cands, key=lambda r: (round(proj(r), 1), p90(r)))
@@ -285,6 +304,10 @@ def main():
             opts = SimpleNamespace(min_salary=0, max_team=args.max_team, contest=contest, stack=args.stack, stack_rb=False,
                                    bringback=args.bringback, max_own=0, min_uniq=9 - n_open + m_uniq,
                                    max_te=max(args.max_te, sum(byid[i]["position"] == "TE" for i in locks if i in byid)))
+            fixed = fixed_slots(L)
+            if fixed:
+                opts.pos_bounds = bl.slot_bounds(fixed, site)
+                opts.max_te = max(opts.max_te, opts.pos_bounds["TE"][0])
             prior_open = lambda: [[i for i in f if i not in locks] for f in finals]
             blocked = {i for i, u in usage.items() if u >= cap_exp}
             base_key = lineup_key(ids, matrix, proj, byid, contest)
@@ -299,6 +322,8 @@ def main():
                 sol = bl.solve(pool, score, site, opts, prior_open() + [[i for i in x if i not in locks] for x in cands], blocked, set(locks))
                 if not sol:
                     break
+                if fixed and bl.fit_slots([byid[i] for i in sol], site, fixed) is None:
+                    continue                                # would need a locked player to change slot
                 cands.append(sol)
             best, best_key = ids, base_key
             for sol in cands:
@@ -346,6 +371,15 @@ def main():
     print(f"{n_total_changed}/{len(new_sets)} lineups differ from the recorded set", file=sys.stderr)
 
     keys = ["QB", "RB1", "RB2", "WR1", "WR2", "WR3", "TE", "FLEX", site["def"]]
+    unenterable = []
+    def slots_for(L, ids):
+        ps = [byid[i] for i in ids]
+        got = bl.fit_slots(ps, site, fixed_slots(L))
+        if got is None:                                     # only possible for lineups entered before the slot fix, or edited by hand
+            unenterable.append(L["idx"])
+            print(f"  WARNING #{L['idx']} {L['contest']}: cannot be entered as written - a locked player would have to change slot. Keep the entry as it is on the site.", file=sys.stderr)
+            got = bl.assign_slots(ps, site)
+        return got
     if args.out:
         with open(args.out, "w", newline="") as f:
             w = csv.writer(f)
@@ -373,7 +407,7 @@ def main():
                         continue
                     L, ids = gpp_sets[k]
                     fills[cid] = fills.get(cid, 0) + 1
-                    s = bl.assign_slots([byid[i] for i in ids], site)
+                    s = slots_for(L, ids)
                     cells = row[:slots_from] + [f"{s[k2]['player_name']} ({s[k2]['site_player_id']})" for k2 in keys]
                     w.writerow(cells)
                 for cid, n in per_contest.items():
@@ -383,12 +417,12 @@ def main():
             else:
                 w.writerow(site["slots"])
                 for L, ids in new_sets:
-                    s = bl.assign_slots([byid[i] for i in ids], site)
+                    s = slots_for(L, ids)
                     w.writerow([s[k]["site_player_id"] for k in keys])
         print(f"wrote {args.out}", file=sys.stderr)
     if args.json:
         json.dump({"slate": slate["slate_key"], "now": now.isoformat(), "started_games": sorted(started), "excluded": sorted(args.exclude),
-                   "full": bool(args.full), "changed": n_total_changed,
+                   "full": bool(args.full), "changed": n_total_changed, "unenterable": sorted(set(unenterable)),
                    "lineups": [{"contest": L["contest"], "idx": L["idx"], "ids": ids, "original_ids": list(L["player_ids"]),
                                 "players": [byid[i]["player_name"] for i in ids], "proj": round(sum(proj(byid[i]) for i in ids), 1)} for L, ids in new_sets],
                    "swaps": report, "full_swaps": full_report}, open(args.json, "w"), indent=1)

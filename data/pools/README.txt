@@ -8,3 +8,6 @@ lineup would have finished. "graded" is the summary.
 Weeks 3-12 of 2026 carry "backfill": true: they were replayed on 2026-12-01 from each week's stored pre-kickoff sim and
 last pre-kickoff sportsbook lines (week 3 on that week's SaberSim file), so they show what the pool would have held.
 From week 13 on the pool is built by the game-day refresh before kickoff.
+
+Before kickoff the file is written sealed (<slate>.json.hold) because this repository is public; the first run after
+kickoff opens it (jobs/held.py).

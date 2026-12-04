@@ -1,0 +1,7 @@
+exclude Cam Skattebo
+exclude Jake Haener
+Bryce Young 16.5 -> 14.0 (scale 0.85, conf 0.7, scored 23.34)
+Panthers 4.3 -> 3.6 (scale 0.85, conf 0.8, scored 3.0)
+exclude Deshaun Watson
+exclude Taylen Green
+exclude Kendre Miller

@@ -1,0 +1,119 @@
+week-seeds: 30 seeds [7, 11, 13]
+
+arm                                       avg         Δavg   best        Δbest top1%/wk            Δ top.1% top3   gap3         Δgap3 wks any top1%   proj uniq  ovl
+Live: every other of the 50            135.05  +0.00±0.00  182.01  +0.00±0.00      1.14  +0.00±0.00       3    1  -40.2   +0.0± 0.0 0/7      57%       134.3   46  2.5
+Top 20 by rank (no lock)               137.25  +2.20±3.59  173.97  -8.04±3.27      1.48  +0.33±0.36       4    0  -47.4   -7.2± 4.5 2/7      48%       137.3   40  3.8
+Lock the build's 3 favourites          137.00  +1.94±5.46  169.97 -12.04±6.51      1.00  -0.14±0.59       3    0  -55.1  -14.9± 8.2 3/7      38%       134.9   45  4.1
+Lock the build's 4 favourites          135.36  +0.30±5.63  160.92 -21.09±5.90      0.76  -0.38±0.68       1    0  -64.2  -24.0± 7.8 1/7      24%       133.8   46  4.8
+Lock the #1 lineup's QB + 2 catchers   137.30  +2.25±5.36  171.21 -10.80±5.72      1.33  +0.19±0.68       6    0  -56.6  -16.4± 6.8 2/7      33%       133.3   38  4.3
+…plus its bring-back                   138.89  +3.83±5.57  170.10 -11.91±6.27      1.24  +0.10±0.58       3    0  -58.2  -18.0± 6.8 1/7      29%       134.2   37  5.0
+Lock the 3 most popular (projected)    124.90 -10.15±6.39  155.74 -26.27±7.64      0.62  -0.52±0.69       3    0  -70.1  -29.9±10.1 1/7      19%       131.6   49  4.0
+Lock the 3 best values (pts per $)     117.15 -17.91±6.31  149.88 -32.13±8.01      0.14  -1.00±0.48       0    0  -78.1  -37.9±10.9 0/7      14%       125.6   38  4.3
+Hindsight: lock the 3 biggest booms    187.33 +52.56±3.63  219.28 +37.22±5.58      9.29  +8.43±1.77      18    2   -9.4  +31.0± 6.4 7/7     100%       125.0   43  4.2
+
+by week, average points of the 20 (seeds averaged):
+arm                                         3      4      5      6      7      8      9     10     11     12   sd across weeks
+Live: every other of the 50             143.2  110.5  146.1  138.2  114.1  160.9  115.9  165.4  141.6  114.6    20.2
+Top 20 by rank (no lock)                144.5  102.8  142.4  134.1  108.7  179.0  113.2  173.8  166.7  107.4    28.9
+Lock the build's 3 favourites           165.7   96.6  156.2  116.9  110.9  164.3  140.1  166.1  160.9   92.3    29.9
+Lock the build's 4 favourites           170.5   96.0  148.5  118.9  109.6  165.6  130.6  162.3  164.2   87.4    31.1
+Lock the #1 lineup's QB + 2 catchers    130.4   97.0  137.5  121.1  115.8  197.4  124.5  164.1  162.8  122.4    29.4
+…plus its bring-back                    129.9   91.0  147.3  121.4  116.1  196.2  120.5  170.7  164.8  131.0    31.0
+Lock the 3 most popular (projected)     170.2   93.7  154.3  101.6  117.7  131.5  104.3  140.8  145.8   89.1    27.7
+Lock the 3 best values (pts per $)      161.0  109.3  135.6   99.3  107.0  127.5  107.1  116.1  113.2   95.5    19.6
+Hindsight: lock the 3 biggest booms     181.5  182.5  202.9  177.4  180.8  197.4  171.6  222.6  182.6  174.0    15.8
+
+by week, best lineup minus 3rd place (field weeks):
+Live: every other of the 50             -36.6  -80.7  -49.0  -11.9    nan  -21.3    nan  -57.2  -24.7    nan
+Top 20 by rank (no lock)                -36.5  -97.4  -66.5  -34.3    nan  -25.7    nan  -57.2  -14.3    nan
+Lock the build's 3 favourites           -29.4  -92.1  -48.4  -65.1    nan  -56.0    nan  -70.7  -24.0    nan
+Lock the build's 4 favourites           -36.0 -100.4  -71.1  -69.7    nan  -59.8    nan  -86.9  -25.3    nan
+Lock the #1 lineup's QB + 2 catchers    -67.9 -104.2  -74.4  -50.9    nan  -18.4    nan  -65.3  -15.4    nan
+…plus its bring-back                    -72.7 -104.1  -60.9  -57.3    nan  -23.9    nan  -67.8  -20.4    nan
+Lock the 3 most popular (projected)     -29.7 -111.9  -50.0  -69.2    nan  -85.4    nan  -97.3  -47.3    nan
+Lock the 3 best values (pts per $)      -44.9  -81.7  -76.2  -88.2    nan  -91.3    nan  -92.8  -71.8    nan
+Hindsight: lock the 3 biggest booms     -30.3  -19.2  -10.4    7.2    nan  -14.2    nan  -15.9   16.8    nan
+
+top-1% lineups per week (of 20):
+Live: every other of the 50               1.7    0.0    0.3    1.3    nan    3.7    nan    0.0    1.0    nan
+Top 20 by rank (no lock)                  2.3    0.0    0.0    0.3    nan    5.0    nan    0.0    2.7    nan
+Lock the build's 3 favourites             4.0    0.0    0.3    0.0    nan    1.0    nan    0.0    1.7    nan
+Lock the build's 4 favourites             4.3    0.0    0.0    0.0    nan    0.3    nan    0.0    0.7    nan
+Lock the #1 lineup's QB + 2 catchers      0.3    0.0    0.0    0.0    nan    7.7    nan    0.0    1.3    nan
+…plus its bring-back                      0.7    0.0    0.0    0.0    nan    7.0    nan    0.0    1.0    nan
+Lock the 3 most popular (projected)       4.0    0.0    0.3    0.0    nan    0.0    nan    0.0    0.0    nan
+Lock the 3 best values (pts per $)        1.0    0.0    0.0    0.0    nan    0.0    nan    0.0    0.0    nan
+Hindsight: lock the 3 biggest booms       8.0   11.0   16.0   12.0    nan    6.0    nan    8.0    4.0    nan
+
+cores: projected vs real points of the locked players (seed 7)
+  wk 3 model3      proj  67.9 real  92.4 (+24.5)  $22,500  Jahmyr Gibbs, Kenneth Walker III, Garrett Wilson
+  wk 3 model4      proj  83.9 real 116.0 (+32.1)  $28,200  Jahmyr Gibbs, Kenneth Walker III, Garrett Wilson, Jaylen Warren
+  wk 3 stack3      proj  40.4 real  24.3 (-16.1)  $15,200  Justin Herbert, Ladd McConkey, Oronde Gadsden II
+  wk 3 chalk3      proj  71.7 real 101.1 (+29.3)  $24,800  Jahmyr Gibbs, Jaxon Smith-Njigba, Kenneth Walker III
+  wk 3 value3      proj  60.5 real  74.2 (+13.7)  $18,400  Tyler Shough, Jahmyr Gibbs, Dalton Schultz
+  wk 3 hindsight3  proj  49.5 real 101.6 (+52.2)  $20,600  Brock Bowers, Jaxon Smith-Njigba, Sam Darnold
+  wk 4 model3      proj  60.4 real  27.4 (-33.0)  $22,600  Christian McCaffrey, Garrett Wilson, Ja'Marr Chase
+  wk 4 model4      proj  77.3 real  44.2 (-33.1)  $28,600  Christian McCaffrey, Garrett Wilson, Ja'Marr Chase, Aaron Jones Sr.
+  wk 4 stack3      proj  47.6 real  14.5 (-33.2)  $16,000  Geno Smith, Garrett Wilson, Kenyon Sadiq
+  wk 4 chalk3      proj  63.9 real  34.3 (-29.6)  $23,600  Jaxon Smith-Njigba, Christian McCaffrey, Garrett Wilson
+  wk 4 value3      proj  42.5 real  46.1 ( +3.7)  $12,600  Jacoby Brissett, T.J. Hockenson, Dontayvion Wicks
+  wk 4 hindsight3  proj  43.5 real 114.8 (+71.3)  $20,900  CeeDee Lamb, Kyren Williams, Nico Collins
+  wk 5 model3      proj  68.1 real  88.6 (+20.5)  $22,000  Jahmyr Gibbs, Trey McBride, Jacoby Brissett
+  wk 5 model4      proj  87.2 real 101.5 (+14.2)  $29,900  Jahmyr Gibbs, Trey McBride, Jacoby Brissett, Amon-Ra St. Brown
+  wk 5 stack3      proj  58.3 real  55.2 ( -3.2)  $18,400  Jacoby Brissett, Trey McBride, Michael Wilson
+  wk 5 chalk3      proj  70.4 real  88.1 (+17.7)  $25,300  Jahmyr Gibbs, Jaxon Smith-Njigba, Trey McBride
+  wk 5 value3      proj  58.7 real  60.8 ( +2.1)  $17,500  Malik Willis, D'Andre Swift, Trey McBride
+  wk 5 hindsight3  proj  51.1 real 117.6 (+66.4)  $19,400  Drake Maye, Christian Watson, Jaylen Warren
+  wk 6 model3      proj  64.3 real  40.6 (-23.7)  $21,300  Matthew Stafford, Puka Nacua, Kyren Williams
+  wk 6 model4      proj  82.5 real  63.6 (-18.9)  $28,000  Matthew Stafford, Puka Nacua, Kyren Williams, D'Andre Swift
+  wk 6 stack3      proj  58.8 real  37.8 (-21.0)  $21,100  Matthew Stafford, Puka Nacua, Davante Adams
+  wk 6 chalk3      proj  61.8 real  33.5 (-28.3)  $23,800  Puka Nacua, Bijan Robinson, Drake London
+  wk 6 value3      proj  53.5 real  43.1 (-10.5)  $16,500  Deshaun Watson, Isaiah Likely, Kyren Williams
+  wk 6 hindsight3  proj  35.8 real  83.9 (+48.1)  $15,200  Malik Nabers, Tre Tucker, Germie Bernard
+  wk 7 model3      proj  70.0 real  57.2 (-12.8)  $22,100  Christian McCaffrey, Bijan Robinson, Jordan Love
+  wk 7 model4      proj  90.4 real  76.3 (-14.1)  $29,100  Christian McCaffrey, Bijan Robinson, Jordan Love, Kyren Williams
+  wk 7 stack3      proj  40.0 real  36.0 ( -4.1)  $15,200  Jordan Love, Matthew Golden, Savion Williams
+  wk 7 chalk3      proj  73.3 real  59.1 (-14.2)  $23,100  Jahmyr Gibbs, Christian McCaffrey, George Kittle
+  wk 7 value3      proj  58.3 real  41.9 (-16.3)  $16,800  C.J. Stroud, Tyler Higbee, Christian McCaffrey
+  wk 7 hindsight3  proj  37.3 real  96.4 (+59.1)  $16,600  Tony Pollard, KC Concepcion Jr., Zay Flowers
+  wk 8 model3      proj  61.7 real  92.4 (+30.7)  $22,800  Joe Burrow, CeeDee Lamb, Ja'Marr Chase
+  wk 8 model4      proj  79.6 real 109.5 (+29.8)  $29,100  Joe Burrow, CeeDee Lamb, Ja'Marr Chase, Chase Brown
+  wk 8 stack3      proj  57.6 real 120.1 (+62.5)  $21,400  Joe Burrow, Ja'Marr Chase, Tee Higgins
+  wk 8 chalk3      proj  66.2 real  73.0 ( +6.8)  $25,500  Puka Nacua, Jahmyr Gibbs, Trey McBride
+  wk 8 value3      proj  52.3 real  48.5 ( -3.8)  $16,100  Dak Prescott, Rhamondre Stevenson, Wan'Dale Robinson
+  wk 8 hindsight3  proj  48.1 real 113.4 (+65.3)  $17,900  Tee Higgins, Joe Burrow, Harold Fannin Jr.
+  wk 9 model3      proj  68.0 real  70.0 ( +2.0)  $22,300  Christian McCaffrey, CeeDee Lamb, George Kittle
+  wk 9 model4      proj  86.9 real  74.8 (-12.0)  $27,400  Christian McCaffrey, CeeDee Lamb, George Kittle, Malik Willis
+  wk 9 stack3      proj  53.7 real  69.3 (+15.6)  $19,600  Dak Prescott, CeeDee Lamb, Ryan Flournoy
+  wk 9 chalk3      proj  73.4 real  64.5 ( -8.9)  $28,100  Jahmyr Gibbs, Puka Nacua, Jaxon Smith-Njigba
+  wk 9 value3      proj  61.4 real  45.1 (-16.3)  $18,000  Drew Lock, George Kittle, Christian McCaffrey
+  wk 9 hindsight3  proj  45.7 real 107.7 (+62.0)  $20,800  Jordan Love, Matthew Golden, Christian Watson
+  wk10 model3      proj  65.9 real  87.2 (+21.3)  $25,500  CeeDee Lamb, Christian McCaffrey, Bijan Robinson
+  wk10 model4      proj  86.9 real 103.6 (+16.7)  $32,300  CeeDee Lamb, Christian McCaffrey, Bijan Robinson, Justin Jefferson
+  wk10 stack3      proj  49.6 real  62.2 (+12.6)  $18,400  Dak Prescott, CeeDee Lamb, Brevyn Spann-Ford
+  wk10 chalk3      proj  64.9 real  54.3 (-10.6)  $23,800  Justin Jefferson, CeeDee Lamb, Bijan Robinson
+  wk10 value3      proj  56.2 real  30.8 (-25.4)  $16,800  Tyler Shough, Tyler Warren, Justin Jefferson
+  wk10 hindsight3  proj  47.4 real 133.9 (+86.5)  $19,500  George Pickens, Christian McCaffrey, Emmett Johnson
+  wk11 model3      proj  65.6 real  89.3 (+23.7)  $23,400  Dak Prescott, James Cook III, CeeDee Lamb
+  wk11 model4      proj  84.9 real 116.6 (+31.7)  $29,400  Dak Prescott, James Cook III, CeeDee Lamb, Emmett Johnson
+  wk11 stack3      proj  60.4 real  98.9 (+38.5)  $22,300  Dak Prescott, CeeDee Lamb, George Pickens
+  wk11 chalk3      proj  64.2 real  75.7 (+11.5)  $27,000  CeeDee Lamb, Jahmyr Gibbs, Amon-Ra St. Brown
+  wk11 value3      proj  54.7 real  47.6 ( -7.1)  $17,200  Joe Milton III, Emmett Johnson, Tony Pollard
+  wk11 hindsight3  proj  47.7 real 102.2 (+54.5)  $17,700  Jonah Coleman, Travis Kelce, Dak Prescott
+  wk12 model3      proj  65.2 real  22.9 (-42.3)  $22,000  Trevor Lawrence, Ja'Marr Chase, Chase Brown
+  wk12 model4      proj  83.0 real  38.3 (-44.7)  $29,800  Trevor Lawrence, Ja'Marr Chase, Chase Brown, Justin Jefferson
+  wk12 stack3      proj  47.9 real  39.2 ( -8.7)  $14,600  Trevor Lawrence, Jakobi Meyers, Josh Cameron
+  wk12 chalk3      proj  58.4 real  25.2 (-33.2)  $21,900  Ja'Marr Chase, Chase Brown, Trey McBride
+  wk12 value3      proj  55.8 real  24.1 (-31.7)  $16,900  Jayden Daniels, Jakobi Meyers, Chase Brown
+  wk12 hindsight3  proj  42.3 real 106.0 (+63.7)  $18,500  Rhamondre Stevenson, Jonathan Taylor, Carnell Tate
+
+top-3 chance per week by field size (from the best of the 20's real finish; field as strong as the Play-Action):
+  Live: every other of the 50            Play-Action 4.518% | Front Four (8,917) 9.63% | 2,000-entry 21.3%
+  Top 20 by rank (no lock)               Play-Action 0.000% | Front Four (8,917) 3.89% | 2,000-entry 19.8%
+  Lock the build's 3 favourites          Play-Action 0.000% | Front Four (8,917) 1.33% | 2,000-entry 12.7%
+  Lock the build's 4 favourites          Play-Action 0.000% | Front Four (8,917) 1.33% | 2,000-entry 7.1%
+  Lock the #1 lineup's QB + 2 catchers   Play-Action 0.000% | Front Four (8,917) 6.01% | 2,000-entry 24.3%
+  …plus its bring-back                   Play-Action 0.000% | Front Four (8,917) 1.78% | 2,000-entry 13.9%
+  Lock the 3 most popular (projected)    Play-Action 0.000% | Front Four (8,917) 1.21% | 2,000-entry 9.0%
+  Lock the 3 best values (pts per $)     Play-Action 0.000% | Front Four (8,917) 0.00% | 2,000-entry 0.0%
+  Hindsight: lock the 3 biggest booms    Play-Action 26.699% | Front Four (8,917) 67.44% | 2,000-entry 94.7%

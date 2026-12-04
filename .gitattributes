@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Sealed pre-kickoff files (jobs/held.py) are binary
+*.hold binary

@@ -1,0 +1,2 @@
+Dohnte Meyers 2.0 -> 1.5 (scale 0.75, conf 0.7, scored 2.3)
+Joey Aguilar 0.6 -> 0.5 (set 0.5, conf 0.85, scored 0.0)

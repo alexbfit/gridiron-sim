@@ -1,0 +1,5 @@
+Germie Bernard 2.6 -> 2.2 (scale 0.85, conf 0.7, scored 2.4)
+Kenneth Walker III 22.5 -> 19.8 (scale 0.88, conf 0.8, scored 21.3)
+Michael Mayer 6.2 -> 3.4 (scale 0.55, conf 0.8, scored 12.2)
+Hendon Hooker 0.9 -> 0.5 (set 0.5, conf 0.7, scored 0.0)
+Jake Haener 0.8 -> 0.5 (set 0.5, conf 0.9, scored 0.0)

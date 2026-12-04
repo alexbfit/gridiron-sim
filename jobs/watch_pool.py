@@ -47,6 +47,7 @@ import numpy as np
 
 import build_lineups as bl
 import ext_projections as xp
+import held
 from common import fetch_all
 
 ET = ZoneInfo("America/New_York")
@@ -183,16 +184,14 @@ def cmd_build(args):
     slate, rows, ext, own_model, matrix = bl.load_board(client, None if args.latest and not args.slate_key else args.slate_key)
     key = slate["slate_key"]
     path = pool_path(key, args.out_dir)
-    now = dt.datetime.now(dt.timezone.utc)
+    now = dt.datetime.fromisoformat(args.now).astimezone(dt.timezone.utc) if getattr(args, "now", None) else dt.datetime.now(dt.timezone.utc)
     kickoff = first_kickoff(client, slate)
+    hold = bool(getattr(args, "hold", False)) and bool(kickoff and now < kickoff)     # after kickoff there is nothing left to hide
+    if hold and not held.secret():
+        log(f"watch pool {key}: not built - asked to hold the file until kickoff but there is no key to seal it with")
+        return 1
     if args.if_due:
-        built = None
-        if path.exists():
-            try:
-                built = dt.datetime.fromisoformat(json.load(open(path))["built_at"])
-            except Exception:
-                built = None
-        due, why = is_due(now, kickoff, built)
+        due, why = is_due(now, kickoff, held.built_at(path))
         if not due:
             log(f"watch pool {key}: not building — {why}")
             return 0
@@ -207,7 +206,13 @@ def cmd_build(args):
            "setup": info.get("setup"), "flags": SUNDAY_FLAGS + (" " + flags if flags else ""), "rank_key": "k3", "n": len(lineups), "arms": arms,
            "players": used_players(players, lineups), "lineups": lineups, "graded": None}
     path.parent.mkdir(parents=True, exist_ok=True)
-    json.dump(doc, open(path, "w"), separators=(",", ":"))
+    text = json.dumps(doc, separators=(",", ":"))
+    if hold:                                            # the repository is public: sealed until the first kickoff
+        path = held.write(path, text.encode(), key, doc["built_at"], doc["kickoff"])
+    else:
+        if held.hold_path(path).exists():
+            held.hold_path(path).unlink()
+        open(path, "w").write(text)
     shapes = {}
     for L in lineups:
         shapes[shape_label(L["stack"], L["back"])] = shapes.get(shape_label(L["stack"], L["back"]), 0) + 1
@@ -327,6 +332,7 @@ def report(doc):
 
 def cmd_grade(args):
     client = bl.get_client()
+    held.release([args.out_dir or POOL_DIR], log=log)          # open files that were sealed until kickoff
     paths = [pool_path(args.slate_key, args.out_dir)] if args.slate_key else sorted(Path(args.out_dir or POOL_DIR).glob("*.json"))
     done = 0
     for path in paths:
@@ -371,6 +377,8 @@ def main(argv=None):
     b.add_argument("--n", type=int, default=1000)
     b.add_argument("--seed", type=int, default=7)
     b.add_argument("--if-due", action="store_true", help="build only in the last 2.5 hours before the first kickoff (the game-day refresh calls it every run)")
+    b.add_argument("--now", help="pretend it is this time (ISO, with offset): for tests and replays")
+    b.add_argument("--hold", action="store_true", help="before kickoff, write the file sealed (<name>.json.hold); held.py opens it after kickoff")
     b.add_argument("--out-dir")
     g = sub.add_parser("grade")
     g.add_argument("--slate-key")

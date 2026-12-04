@@ -1,0 +1,2 @@
+Miller Moss 1.0 -> 0.5 (set 0.5, conf 0.75, scored 0.0)
+Zach Ertz 6.1 -> 4.3 (scale 0.7, conf 0.7, scored 3.3)

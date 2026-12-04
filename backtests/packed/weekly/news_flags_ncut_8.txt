@@ -1,0 +1,2 @@
+exclude Joe Fagnano
+exclude Carson Beck

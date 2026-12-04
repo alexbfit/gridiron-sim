@@ -876,6 +876,14 @@ function assignSlots(ps) {
   take("WR", 3).forEach((p, i) => put("WR" + (i + 1), p));
   put("TE", take("TE", 1)[0]);
   put("FLEX", ps.find(p => !used.has(p.site_player_id) && ["RB","WR","TE"].includes(p.position)));
+  // The site locks a player into his slot at kickoff: the FLEX goes to the latest-kickoff player of the position with the
+  // spare, so a late swap can still put any RB/WR/TE there. Same nine players.
+  const ko = (p) => { const m = /(\d{2})\/(\d{2})\/(\d{4}) (\d{1,2}):(\d{2})([AP])M/.exec(p.game_info || ""); return m ? Date.UTC(+m[3], +m[1] - 1, +m[2], (+m[4] % 12) + (m[6] === "P" ? 12 : 0), +m[5]) : -Infinity; };
+  const flex = out.FLEX;
+  if (flex) {
+    const late = ps.filter(p => p.position === flex.position).sort((a, b) => (ko(b) - ko(a)) || (a.salary - b.salary))[0];
+    if (late && late !== flex && ko(late) > ko(flex)) { const k = Object.keys(out).find(s => out[s] === late); out[k] = flex; out.FLEX = late; }
+  }
   return out;
 }
 

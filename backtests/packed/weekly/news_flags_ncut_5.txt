@@ -1,0 +1,6 @@
+Kenyon Sadiq 10.0 -> 7.5 (scale 0.75, conf 0.75, scored 1.3)
+exclude Ladd McConkey
+Justin Herbert 15.7 -> 13.3 (scale 0.85, conf 0.8, scored 12.24)
+exclude Mark Gronowski
+Will Howard 1.0 -> 0.3 (set 0.3, conf 0.7, scored 0.0)
+Carson Beck 1.1 -> 0.5 (set 0.5, conf 0.7, scored 0.0)

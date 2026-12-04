@@ -1,0 +1,5 @@
+Justin Herbert 14.2 -> 12.0 (scale 0.85, conf 0.8, scored 9.76)
+Chargers 4.7 -> 3.5 (scale 0.75, conf 0.85, scored 4.0)
+Romeo Doubs 8.5 -> 7.2 (scale 0.85, conf 0.7, scored 11.2)
+exclude Carson Beck
+Cody White 4.5 -> 3.2 (scale 0.7, conf 0.7, scored 0.0)

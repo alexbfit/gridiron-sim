@@ -28,10 +28,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime as dt
 import gzip
 import json
 import os
 import random
+import re
 import sys
 import urllib.request
 
@@ -50,7 +52,7 @@ INJ_MAP = {"Out": "OUT", "Doubtful": "D", "Questionable": "Q"}
 
 
 # ------------------------------------------------------------------ data
-def load_board(client, slate_key=None):
+def load_board(client, slate_key=None, full=False):
     q = client.table("slates").select("*")
     q = q.eq("slate_key", slate_key) if slate_key else q.order("imported_at", desc=True).limit(1)
     slates = q.execute().data
@@ -87,9 +89,10 @@ def load_board(client, slate_key=None):
     except Exception:
         pass
     matrix = None
-    url = (slate.get("sim_meta") or {}).get("url")
+    sm = slate.get("sim_meta") or {}
+    url = (sm.get("url_full") if full else None) or sm.get("url")     # the full-draws file only when asked, else the stored one
     if url:
-        raw = urllib.request.urlopen(url, timeout=60).read()
+        raw = urllib.request.urlopen(url, timeout=120 if full else 60).read()
         d = json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
         matrix = {pid: np.array(s, dtype=np.float32) for pid, s in zip(d["players"], d["scores"])}
     return slate, rows, ext, own_model, matrix
@@ -403,6 +406,9 @@ def solve(pool, score, site, opts, prior, blocked, locks, own_map=None):
     prob += pulp.lpSum(by(lambda p: p["position"] == "TE")) >= 1
     prob += pulp.lpSum(by(lambda p: p["position"] == "TE")) <= min(2, getattr(opts, "max_te", 2))   # --max-te 1 = no TE in the FLEX
     prob += pulp.lpSum(by(lambda p: p["position"] in ("RB", "WR", "TE"))) == 7
+    for pos, (lo, hi) in (getattr(opts, "pos_bounds", None) or {}).items():   # late swap: locked players keep their slots
+        prob += pulp.lpSum(by(lambda p, pos=pos: p["position"] == pos)) >= lo
+        prob += pulp.lpSum(by(lambda p, pos=pos: p["position"] == pos)) <= hi
     for t in {p["team"] for p in pool}:
         prob += pulp.lpSum(by(lambda p, t=t: p["team"] == t)) <= min(opts.max_team, site["max_team"])
     for g in {p["game_id"] for p in pool if p.get("game_id")}:
@@ -469,6 +475,15 @@ def lineup_stats(ids, byid, proj, own, matrix):
     return out
 
 
+def _kickoff(p):
+    """Kickoff from the DraftKings game string ('BUF@NE 12/06/2026 04:25PM ET'); unknown sorts earliest (no change)."""
+    m = re.search(r"(\d{2}/\d{2}/\d{4}) (\d{2}:\d{2}[AP]M)", p.get("game_info") or "")
+    return dt.datetime.strptime(" ".join(m.groups()), "%m/%d/%Y %I:%M%p") if m else dt.datetime.min
+
+
+SLOT_POS = {"RB": ("RB1", "RB2"), "WR": ("WR1", "WR2", "WR3"), "TE": ("TE",)}
+
+
 def assign_slots(ps, site):
     take = lambda pos, n: sorted([p for p in ps if p["position"] == pos], key=lambda p: -p["salary"])[:n]
     used, slots = set(), {}
@@ -478,7 +493,63 @@ def assign_slots(ps, site):
     for i, p in enumerate(take("WR", 3)): put(f"WR{i+1}", p)
     put("TE", take("TE", 1)[0])
     put("FLEX", next(p for p in ps if p["site_player_id"] not in used and p["position"] in ("RB", "WR", "TE")))
+    # DraftKings locks a player INTO HIS SLOT at kickoff. Give the FLEX to the latest-kickoff player of the position that
+    # has the spare (3rd RB / 4th WR / 2nd TE): a late swap can then bring any RB/WR/TE in there. Same nine players.
+    flex = slots["FLEX"]
+    late = max((p for p in ps if p["position"] == flex["position"]), key=lambda p: (_kickoff(p), -p["salary"]))
+    if late is not flex and _kickoff(late) > _kickoff(flex):
+        k = next(k for k, v in slots.items() if v is late)
+        slots[k], slots["FLEX"] = flex, late
     return slots
+
+
+def fit_slots(ps, site, fixed):
+    """Slots for nine players when some of them are locked into the slot they were entered in (late swap).
+    fixed = {slot: player} for the locked players. Returns {slot: player}, or None when the open players cannot fill
+    the free slots, i.e. the lineup could only be entered by moving a locked player, which DraftKings does not allow."""
+    if not fixed:
+        return assign_slots(ps, site)
+    keys = ["QB", "RB1", "RB2", "WR1", "WR2", "WR3", "TE", "FLEX", site["def"]]
+    held = {p["site_player_id"] for p in fixed.values()}
+    if len(ps) != 9 or any(k not in keys for k in fixed) or not held <= {p["site_player_id"] for p in ps}:
+        return None
+    slots = dict(fixed)
+    free = [k for k in keys if k not in slots]
+    open_ps = [p for p in ps if p["site_player_id"] not in held]
+    for pos, key in (("QB", "QB"), ("DST", site["def"])):
+        mine = [p for p in open_ps if p["position"] == pos]
+        if len(mine) != (1 if key in free else 0):
+            return None
+        if mine:
+            slots[key] = mine[0]
+    spare = []
+    for pos, pos_keys in SLOT_POS.items():
+        want = [k for k in pos_keys if k in free]
+        mine = sorted([p for p in open_ps if p["position"] == pos], key=lambda p: -p["salary"])
+        if len(mine) < len(want):
+            return None                                    # a position slot would stay empty
+        if len(mine) > len(want):                          # one too many: the latest kickoff goes to the FLEX
+            if len(mine) > len(want) + 1:
+                return None
+            f = max(mine, key=lambda p: (_kickoff(p), -p["salary"]))
+            spare.append(f); mine = [p for p in mine if p is not f]
+        for k, p in zip(want, mine):
+            slots[k] = p
+    if len(spare) != (1 if "FLEX" in free else 0):
+        return None
+    if spare:
+        slots["FLEX"] = spare[0]
+    return slots if len(slots) == 9 and len({p["site_player_id"] for p in slots.values()}) == 9 else None
+
+
+def slot_bounds(fixed, site):
+    """Position counts a lineup must have so that the locked players can stay in their slots: {pos: (lo, hi)}."""
+    out = {}
+    flex = fixed.get("FLEX")
+    for pos, pos_keys in SLOT_POS.items():
+        lo = len(pos_keys) + (1 if flex is not None and flex["position"] == pos else 0)
+        out[pos] = (lo, lo if flex is not None else lo + 1)
+    return out
 
 
 # ------------------------------------------------------------------ main
@@ -554,6 +625,8 @@ def parse_args(argv=None):
                          'A stand: the player is forced into at least that share of lineups. Use 0 to fade entirely.')
     ap.add_argument("--leverage", type=int, default=12, help="rows to show in the leverage table (exposure - projected ownership)")
     ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--matrix", choices=["stored", "full"], default="stored",
+                    help="sim draws to rank on: stored = the file the site uses (2,000 draws); full = every draw the sim made, when simulate.py stored it (falls back to stored)")
     ap.add_argument("--out", help="DK/FD upload CSV path")
     ap.add_argument("--json", help="lineup details JSON path")
     ap.add_argument("--save", action="store_true", help="record the lineups in the DB (slate_lineups) so Monday's scoring grades them")
@@ -790,7 +863,7 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
 def main():
     args = parse_args()
     client = get_client()
-    slate, rows, ext, own_model, matrix = load_board(client, args.slate_key)
+    slate, rows, ext, own_model, matrix = load_board(client, args.slate_key, full=(getattr(args, "matrix", "stored") == "full"))
     site = SITES[slate["site"]]
     byid = {r["site_player_id"]: r for r in rows}
     lineups, lev, proj, own_map = build(args, slate, rows, ext, own_model, matrix)

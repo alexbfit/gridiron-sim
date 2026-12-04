@@ -1,0 +1,13 @@
+exclude Breece Hall
+Braelon Allen 12.5 -> 15.6 (scale 1.25, conf 0.7, scored 22.4)
+Adonai Mitchell 5.6 -> 6.7 (scale 1.2, conf 0.8, scored 0.0)
+Caleb Douglas 6.4 -> 7.3 (scale 1.15, conf 0.8, scored 21.0)
+Josh Jacobs 9.7 -> 12.5 (set 12.5, conf 0.75, scored 20.1)
+Jahmyr Gibbs 28.6 -> 31.4 (scale 1.1, conf 0.7, scored 21.3)
+Quinshon Judkins 9.3 -> 11.0 (set 11.0, conf 0.8, scored 23.4)
+Rams 5.8 -> 5.0 (scale 0.85, conf 0.75, scored 2.0)
+Bijan Robinson 24.4 -> 26.9 (scale 1.1, conf 0.85, scored 17.2)
+Colts 5.2 -> 4.4 (scale 0.85, conf 0.85, scored 4.0)
+Aaron Jones Sr. 16.4 -> 13.1 (scale 0.8, conf 0.8, scored 3.6)
+Panthers 7.1 -> 6.1 (scale 0.85, conf 0.7, scored -4.0)
+exclude Jake Haener

@@ -1,0 +1,3 @@
+wk4: setup props books 179 (pregame batch 2026-10-04T15:45 from slate_projections) | games 12 late 4 | sims 2000
+   field sample: Counter({'ahead97': 250, 'ahead90': 250, 'mid50': 250, 'behind': 250, 'ahead99': 171})
+   lineups 50 | late players/lineup 2.7 | behind<90: 47  behind<50: 24  ahead>=90: 3  >=97: 0  >=99: 0

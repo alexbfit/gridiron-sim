@@ -1,0 +1,1386 @@
+{
+ "3": {
+  "entries": 297265,
+  "first": 239.79999,
+  "third": 233.09999,
+  "r20": 223.07999,
+  "r100": 209.79999,
+  "top01": 202.8,
+  "top1": 185.26001,
+  "top10": 158.42,
+  "median": 124.6,
+  "top": [
+   {
+    "rank": 1,
+    "user": "180DegreesMiami",
+    "pts": 239.79999,
+    "lineup": [
+     "Vikings",
+     "Juwan Johnson",
+     "Geno Smith",
+     "Jahmyr Gibbs",
+     "Jaylen Warren",
+     "Kenyon Sadiq",
+     "Jaxon Smith-Njigba",
+     "Garrett Wilson",
+     "Jameson Williams"
+    ]
+   },
+   {
+    "rank": 2,
+    "user": "eafern",
+    "pts": 233.09999,
+    "lineup": [
+     "Raiders",
+     "George Kittle",
+     "Geno Smith",
+     "Jaylen Warren",
+     "Jeremiyah Love",
+     "Kenyon Sadiq",
+     "Jaxon Smith-Njigba",
+     "Ja'Marr Chase",
+     "Garrett Wilson"
+    ]
+   },
+   {
+    "rank": 2,
+    "user": "eafern",
+    "pts": 233.09999,
+    "lineup": [
+     "Raiders",
+     "George Kittle",
+     "Geno Smith",
+     "Jaylen Warren",
+     "Jeremiyah Love",
+     "Kenyon Sadiq",
+     "Jaxon Smith-Njigba",
+     "Ja'Marr Chase",
+     "Garrett Wilson"
+    ]
+   },
+   {
+    "rank": 4,
+    "user": "Einstagator",
+    "pts": 232.84,
+    "lineup": [
+     "Titans",
+     "George Kittle",
+     "Geno Smith",
+     "Jahmyr Gibbs",
+     "James Cook III",
+     "Kenyon Sadiq",
+     "Chris Olave",
+     "Garrett Wilson",
+     "Michael Wilson"
+    ]
+   },
+   {
+    "rank": 5,
+    "user": "asalinas1022",
+    "pts": 232.71999,
+    "lineup": [
+     "Titans",
+     "George Kittle",
+     "Sam Darnold",
+     "Jahmyr Gibbs",
+     "Chuba Hubbard",
+     "Kenyon Sadiq",
+     "Jaxon Smith-Njigba",
+     "Michael Wilson",
+     "Terry McLaurin"
+    ]
+   },
+   {
+    "rank": 6,
+    "user": "atlgator",
+    "pts": 229.70001,
+    "lineup": [
+     "Titans",
+     "Juwan Johnson",
+     "Geno Smith",
+     "Jahmyr Gibbs",
+     "Kenneth Walker III",
+     "Kenyon Sadiq",
+     "Jaxon Smith-Njigba",
+     "Garrett Wilson",
+     "Malik Washington"
+    ]
+   },
+   {
+    "rank": 7,
+    "user": "hardcastle081",
+    "pts": 229.26001,
+    "lineup": [
+     "Vikings",
+     "Juwan Johnson",
+     "Tyler Shough",
+     "Jahmyr Gibbs",
+     "Jaylen Warren",
+     "Harold Fannin Jr.",
+     "Jaxon Smith-Njigba",
+     "Garrett Wilson",
+     "Xavier Worthy"
+    ]
+   },
+   {
+    "rank": 8,
+    "user": "mongidig",
+    "pts": 227.34,
+    "lineup": [
+     "Jaguars",
+     "Juwan Johnson",
+     "Geno Smith",
+     "Jahmyr Gibbs",
+     "Kenneth Walker III",
+     "Kenyon Sadiq",
+     "Chris Olave",
+     "Garrett Wilson",
+     "Deebo Samuel Sr."
+    ]
+   },
+   {
+    "rank": 9,
+    "user": "999void",
+    "pts": 227.2,
+    "lineup": [
+     "Raiders",
+     "Michael Wilson",
+     "Geno Smith",
+     "Jahmyr Gibbs",
+     "Ashton Jeanty",
+     "Kenyon Sadiq",
+     "Jaxon Smith-Njigba",
+     "Garrett Wilson",
+     "Ted Hurst III"
+    ]
+   },
+   {
+    "rank": 10,
+    "user": "sirhixalot",
+    "pts": 225.5,
+    "lineup": [
+     "Titans",
+     "Kenyon Sadiq",
+     "Geno Smith",
+     "Jahmyr Gibbs",
+     "Kenneth Walker III",
+     "Juwan Johnson",
+     "Jaxon Smith-Njigba",
+     "Garrett Wilson",
+     "Devaughn Vele"
+    ]
+   }
+  ]
+ },
+ "4": {
+  "entries": 277447,
+  "first": 244.78001,
+  "third": 234.58,
+  "r20": 223.98,
+  "r100": 211.72,
+  "top01": 203.09999,
+  "top1": 181.85999,
+  "top10": 150.62001,
+  "median": 116.02,
+  "top": [
+   {
+    "rank": 1,
+    "user": "dexfab",
+    "pts": 244.78001,
+    "lineup": [
+     "Dolphins",
+     "Kyle Monangai",
+     "C.J. Stroud",
+     "Kenneth Walker III",
+     "Kyren Williams",
+     "Dalton Schultz",
+     "CeeDee Lamb",
+     "Nico Collins",
+     "Tyquan Thornton"
+    ]
+   },
+   {
+    "rank": 2,
+    "user": "neiltho",
+    "pts": 240.18,
+    "lineup": [
+     "Rams",
+     "Emanuel Wilson",
+     "C.J. Stroud",
+     "Kyren Williams",
+     "Braelon Allen",
+     "T.J. Hockenson",
+     "CeeDee Lamb",
+     "Puka Nacua",
+     "Nico Collins"
+    ]
+   },
+   {
+    "rank": 3,
+    "user": "JoshSHOCKZ",
+    "pts": 234.58,
+    "lineup": [
+     "Seahawks",
+     "Emanuel Wilson",
+     "C.J. Stroud",
+     "Aaron Jones Sr.",
+     "Kyren Williams",
+     "Tyler Higbee",
+     "CeeDee Lamb",
+     "Nico Collins",
+     "Malik Nabers"
+    ]
+   },
+   {
+    "rank": 4,
+    "user": "mreskeni",
+    "pts": 234.28,
+    "lineup": [
+     "Cardinals",
+     "Tre' Harris",
+     "C.J. Stroud",
+     "Aaron Jones Sr.",
+     "Kyren Williams",
+     "T.J. Hockenson",
+     "CeeDee Lamb",
+     "Puka Nacua",
+     "Nico Collins"
+    ]
+   },
+   {
+    "rank": 5,
+    "user": "ellis3535",
+    "pts": 234.18,
+    "lineup": [
+     "Bears",
+     "Malik Nabers",
+     "C.J. Stroud",
+     "D'Andre Swift",
+     "Kyren Williams",
+     "T.J. Hockenson",
+     "CeeDee Lamb",
+     "Nico Collins",
+     "Romeo Doubs"
+    ]
+   },
+   {
+    "rank": 6,
+    "user": "dtbolt",
+    "pts": 230.18001,
+    "lineup": [
+     "Bears",
+     "Tee Higgins",
+     "C.J. Stroud",
+     "Javonte Williams",
+     "Kyren Williams",
+     "Brenton Strange",
+     "CeeDee Lamb",
+     "Nico Collins",
+     "Dontayvion Wicks"
+    ]
+   },
+   {
+    "rank": 7,
+    "user": "AHabas",
+    "pts": 229.58,
+    "lineup": [
+     "Seahawks",
+     "George Kittle",
+     "C.J. Stroud",
+     "Christian McCaffrey",
+     "Emanuel Wilson",
+     "T.J. Hockenson",
+     "CeeDee Lamb",
+     "Nico Collins",
+     "Carnell Tate"
+    ]
+   },
+   {
+    "rank": 8,
+    "user": "hittinmiddle",
+    "pts": 228.48,
+    "lineup": [
+     "Rams",
+     "CeeDee Lamb",
+     "C.J. Stroud",
+     "Aaron Jones Sr.",
+     "Kyren Williams",
+     "T.J. Hockenson",
+     "Nico Collins",
+     "Malik Nabers",
+     "Matthew Golden"
+    ]
+   },
+   {
+    "rank": 9,
+    "user": "bootcampfan",
+    "pts": 227.40001,
+    "lineup": [
+     "Vikings",
+     "Aaron Jones Sr.",
+     "Dak Prescott",
+     "Chase Brown",
+     "Kyren Williams",
+     "Brenton Strange",
+     "CeeDee Lamb",
+     "Nico Collins",
+     "Tyquan Thornton"
+    ]
+   },
+   {
+    "rank": 10,
+    "user": "taconf2012",
+    "pts": 226.48,
+    "lineup": [
+     "Bengals",
+     "Tee Higgins",
+     "C.J. Stroud",
+     "James Cook III",
+     "Kyren Williams",
+     "T.J. Hockenson",
+     "CeeDee Lamb",
+     "Nico Collins",
+     "Ryan Flournoy"
+    ]
+   }
+  ]
+ },
+ "5": {
+  "entries": 259115,
+  "first": 243.64001,
+  "third": 241.35999,
+  "r20": 229.34,
+  "r100": 219.22,
+  "top01": 211.94,
+  "top1": 192.66,
+  "top10": 164.12001,
+  "median": 129.56,
+  "top": [
+   {
+    "rank": 1,
+    "user": "7Figs",
+    "pts": 243.64001,
+    "lineup": [
+     "Vikings",
+     "Jaylen Warren",
+     "Jameis Winston",
+     "Aaron Jones Sr.",
+     "D'Andre Swift",
+     "Isaiah Likely",
+     "Christian Watson",
+     "Malik Nabers",
+     "Matthew Golden"
+    ]
+   },
+   {
+    "rank": 2,
+    "user": "cip2cool",
+    "pts": 241.56,
+    "lineup": [
+     "Jets",
+     "Jaylen Warren",
+     "Drake Maye",
+     "D'Andre Swift",
+     "Braelon Allen",
+     "Isaiah Likely",
+     "Jaxon Smith-Njigba",
+     "Christian Watson",
+     "Efton Chism III"
+    ]
+   },
+   {
+    "rank": 3,
+    "user": "jessejdog",
+    "pts": 241.35999,
+    "lineup": [
+     "Texans",
+     "Hunter Henry",
+     "Drake Maye",
+     "Jaylen Warren",
+     "Aaron Jones Sr.",
+     "Brock Bowers",
+     "Garrett Wilson",
+     "Malik Nabers",
+     "DeMario Douglas"
+    ]
+   },
+   {
+    "rank": 4,
+    "user": "gittoj",
+    "pts": 238.64001,
+    "lineup": [
+     "Jets",
+     "Trey McBride",
+     "Jameis Winston",
+     "Jaylen Warren",
+     "D'Andre Swift",
+     "Isaiah Likely",
+     "Garrett Wilson",
+     "Malik Nabers",
+     "Matthew Golden"
+    ]
+   },
+   {
+    "rank": 5,
+    "user": "deepocean18",
+    "pts": 237.95999,
+    "lineup": [
+     "Jets",
+     "Garrett Wilson",
+     "Jayden Daniels",
+     "Jaylen Warren",
+     "D'Andre Swift",
+     "Isaiah Likely",
+     "Christian Watson",
+     "Matthew Golden",
+     "Terry McLaurin"
+    ]
+   },
+   {
+    "rank": 6,
+    "user": "TrexHatesPushups",
+    "pts": 236.13998,
+    "lineup": [
+     "Texans",
+     "Braelon Allen",
+     "Jameis Winston",
+     "Jahmyr Gibbs",
+     "D'Andre Swift",
+     "Isaiah Likely",
+     "Christian Watson",
+     "Malik Nabers",
+     "Kendrick Bourne"
+    ]
+   },
+   {
+    "rank": 7,
+    "user": "wayne8000",
+    "pts": 235.23999,
+    "lineup": [
+     "49ers",
+     "Brock Bowers",
+     "Jameis Winston",
+     "Jaylen Warren",
+     "Jeremiyah Love",
+     "Isaiah Likely",
+     "Christian Watson",
+     "Malik Nabers",
+     "Jameson Williams"
+    ]
+   },
+   {
+    "rank": 8,
+    "user": "STANSBAGGERS",
+    "pts": 234.84003,
+    "lineup": [
+     "Jets",
+     "Jahmyr Gibbs",
+     "Drake Maye",
+     "Jaylen Warren",
+     "Braelon Allen",
+     "Isaiah Likely",
+     "Michael Wilson",
+     "Malik Washington",
+     "DeMario Douglas"
+    ]
+   },
+   {
+    "rank": 9,
+    "user": "weedmanstl",
+    "pts": 234.74002,
+    "lineup": [
+     "Seahawks",
+     "Jahmyr Gibbs",
+     "Jameis Winston",
+     "Jaylen Warren",
+     "Braelon Allen",
+     "Isaiah Likely",
+     "Malik Nabers",
+     "Matthew Golden",
+     "Antonio Williams"
+    ]
+   },
+   {
+    "rank": 10,
+    "user": "hallitg",
+    "pts": 234.38,
+    "lineup": [
+     "Vikings",
+     "Tucker Kraft",
+     "Jordan Love",
+     "Jahmyr Gibbs",
+     "Jaylen Warren",
+     "Isaiah Likely",
+     "Christian Watson",
+     "Matthew Golden",
+     "Kendrick Bourne"
+    ]
+   }
+  ]
+ },
+ "6": {
+  "entries": 237812,
+  "first": 207.7,
+  "third": 204.9,
+  "r20": 198.72,
+  "r100": 192.01999,
+  "top01": 187.12,
+  "top1": 172.59999,
+  "top10": 150.7,
+  "median": 122.88,
+  "top": [
+   {
+    "rank": 1,
+    "user": "hacx5nine",
+    "pts": 207.7,
+    "lineup": [
+     "Chiefs",
+     "Jalen Coker",
+     "Michael Penix Jr.",
+     "Kenneth Walker III",
+     "James Cook III",
+     "Kyle Pitts Sr.",
+     "Malik Nabers",
+     "Luther Burden III",
+     "Germie Bernard"
+    ]
+   },
+   {
+    "rank": 2,
+    "user": "tat89",
+    "pts": 206.56,
+    "lineup": [
+     "Titans",
+     "Germie Bernard",
+     "Tyler Shough",
+     "Kenneth Walker III",
+     "James Cook III",
+     "Tyler Higbee",
+     "Chris Olave",
+     "Malik Nabers",
+     "Tre Tucker"
+    ]
+   },
+   {
+    "rank": 3,
+    "user": "stausk06",
+    "pts": 204.9,
+    "lineup": [
+     "Titans",
+     "Jalen Coker",
+     "Josh Allen",
+     "Kenneth Walker III",
+     "D'Andre Swift",
+     "Dallas Goedert",
+     "Malik Nabers",
+     "Tre Tucker",
+     "Germie Bernard"
+    ]
+   },
+   {
+    "rank": 4,
+    "user": "UniversalFriend",
+    "pts": 204.41998,
+    "lineup": [
+     "Steelers",
+     "Isaiah Likely",
+     "Aaron Rodgers",
+     "Kenneth Walker III",
+     "Jonathan Taylor",
+     "Kyle Pitts Sr.",
+     "Malik Nabers",
+     "DK Metcalf",
+     "Germie Bernard"
+    ]
+   },
+   {
+    "rank": 5,
+    "user": "JoshShep50",
+    "pts": 203.62,
+    "lineup": [
+     "Titans",
+     "Tre Tucker",
+     "Aaron Rodgers",
+     "Kenneth Walker III",
+     "James Cook III",
+     "Darnell Washington",
+     "Puka Nacua",
+     "Malik Nabers",
+     "Germie Bernard"
+    ]
+   },
+   {
+    "rank": 6,
+    "user": "Saubvaj20",
+    "pts": 203.2,
+    "lineup": [
+     "Titans",
+     "Germie Bernard",
+     "Drake Maye",
+     "Kenneth Walker III",
+     "D'Andre Swift",
+     "Dallas Goedert",
+     "Tetairoa McMillan",
+     "Malik Nabers",
+     "DeMario Douglas"
+    ]
+   },
+   {
+    "rank": 7,
+    "user": "11jclem",
+    "pts": 203.15999,
+    "lineup": [
+     "Patriots",
+     "Germie Bernard",
+     "Tyler Shough",
+     "Kenneth Walker III",
+     "Ashton Jeanty",
+     "Isaiah Likely",
+     "Malik Nabers",
+     "Jalen Coker",
+     "Tre Tucker"
+    ]
+   },
+   {
+    "rank": 8,
+    "user": "HakeemIDreamOfGreens",
+    "pts": 202.41998,
+    "lineup": [
+     "Steelers",
+     "Tre Tucker",
+     "Kirk Cousins",
+     "Jonathan Taylor",
+     "James Cook III",
+     "Isaiah Likely",
+     "Malik Nabers",
+     "Jalen Coker",
+     "Germie Bernard"
+    ]
+   },
+   {
+    "rank": 9,
+    "user": "Aburke9580",
+    "pts": 202.01999,
+    "lineup": [
+     "Titans",
+     "Brock Bowers",
+     "Kirk Cousins",
+     "James Cook III",
+     "Chuba Hubbard",
+     "Isaiah Likely",
+     "Malik Nabers",
+     "Carnell Tate",
+     "Tre Tucker"
+    ]
+   },
+   {
+    "rank": 10,
+    "user": "moneyball873",
+    "pts": 201.15999,
+    "lineup": [
+     "Chiefs",
+     "Germie Bernard",
+     "Tyler Shough",
+     "Jonathan Taylor",
+     "Dameon Pierce",
+     "Isaiah Likely",
+     "Chris Olave",
+     "Malik Nabers",
+     "Tre Tucker"
+    ]
+   }
+  ]
+ },
+ "8": {
+  "entries": 198176,
+  "first": 254.58,
+  "third": 251.58,
+  "r20": 241.78,
+  "r100": 233.57999,
+  "top01": 227.38002,
+  "top1": 203.58,
+  "top10": 159.96,
+  "median": 118.899994,
+  "top": [
+   {
+    "rank": 1,
+    "user": "psycho123",
+    "pts": 254.58,
+    "lineup": [
+     "Jaguars",
+     "Jonah Coleman",
+     "Joe Burrow",
+     "Chase Brown",
+     "Bhayshul Tuten",
+     "Harold Fannin Jr.",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Wan'Dale Robinson"
+    ]
+   },
+   {
+    "rank": 2,
+    "user": "jayo2l3",
+    "pts": 251.68001,
+    "lineup": [
+     "Steelers",
+     "Jonah Coleman",
+     "Joe Burrow",
+     "Bucky Irving",
+     "Bhayshul Tuten",
+     "Mike Gesicki",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Wan'Dale Robinson"
+    ]
+   },
+   {
+    "rank": 3,
+    "user": "tulley1977",
+    "pts": 251.58,
+    "lineup": [
+     "Buccaneers",
+     "Jaylen Warren",
+     "Joe Burrow",
+     "Bucky Irving",
+     "Bhayshul Tuten",
+     "Gunnar Helm",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Wan'Dale Robinson"
+    ]
+   },
+   {
+    "rank": 4,
+    "user": "KatharineSalas",
+    "pts": 250.37999,
+    "lineup": [
+     "Buccaneers",
+     "Rhamondre Stevenson",
+     "Joe Burrow",
+     "Bhayshul Tuten",
+     "Tony Pollard",
+     "Harold Fannin Jr.",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Caleb Douglas"
+    ]
+   },
+   {
+    "rank": 5,
+    "user": "jpjk1lla",
+    "pts": 248.88,
+    "lineup": [
+     "Buccaneers",
+     "Jonah Coleman",
+     "Joe Burrow",
+     "Bucky Irving",
+     "Bhayshul Tuten",
+     "T.J. Hockenson",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Wan'Dale Robinson"
+    ]
+   },
+   {
+    "rank": 6,
+    "user": "haustins",
+    "pts": 248.68,
+    "lineup": [
+     "Steelers",
+     "Bucky Irving",
+     "Joe Burrow",
+     "Tony Pollard",
+     "Jonah Coleman",
+     "T.J. Hockenson",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Wan'Dale Robinson"
+    ]
+   },
+   {
+    "rank": 6,
+    "user": "Hedzup01",
+    "pts": 248.68,
+    "lineup": [
+     "Steelers",
+     "Bucky Irving",
+     "Joe Burrow",
+     "Tony Pollard",
+     "Jonah Coleman",
+     "T.J. Hockenson",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Wan'Dale Robinson"
+    ]
+   },
+   {
+    "rank": 8,
+    "user": "hotchilipants",
+    "pts": 248.38,
+    "lineup": [
+     "Buccaneers",
+     "Braelon Allen",
+     "Joe Burrow",
+     "Bhayshul Tuten",
+     "Tony Pollard",
+     "Mark Andrews",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Malik Washington"
+    ]
+   },
+   {
+    "rank": 9,
+    "user": "DJKD",
+    "pts": 246.98001,
+    "lineup": [
+     "Buccaneers",
+     "Bhayshul Tuten",
+     "Joe Burrow",
+     "Braelon Allen",
+     "Tony Pollard",
+     "Mason Taylor",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Ryan Flournoy"
+    ]
+   },
+   {
+    "rank": 10,
+    "user": "bkbohn21",
+    "pts": 245.58,
+    "lineup": [
+     "Rams",
+     "Bhayshul Tuten",
+     "Joe Burrow",
+     "Bucky Irving",
+     "Braelon Allen",
+     "Gunnar Helm",
+     "Ja'Marr Chase",
+     "Tee Higgins",
+     "Wan'Dale Robinson"
+    ]
+   }
+  ]
+ },
+ "10": {
+  "entries": 198176,
+  "first": 279.52,
+  "third": 270.26,
+  "r20": 260.42,
+  "r100": 251.91998,
+  "top01": 246.92,
+  "top1": 227.06,
+  "top10": 193.69998,
+  "median": 152.3,
+  "top": [
+   {
+    "rank": 1,
+    "user": "sbeam",
+    "pts": 279.52,
+    "lineup": [
+     "Vikings",
+     "George Pickens",
+     "Patrick Mahomes",
+     "Christian McCaffrey",
+     "Emmett Johnson",
+     "Tyler Higbee",
+     "Parker Washington",
+     "DJ Moore",
+     "Deebo Samuel Sr."
+    ]
+   },
+   {
+    "rank": 2,
+    "user": "ochoarud",
+    "pts": 273.21997,
+    "lineup": [
+     "Vikings",
+     "DJ Moore",
+     "Dak Prescott",
+     "Christian McCaffrey",
+     "Emmett Johnson",
+     "Darren Waller",
+     "George Pickens",
+     "Parker Washington",
+     "Deebo Samuel Sr."
+    ]
+   },
+   {
+    "rank": 3,
+    "user": "mgm11",
+    "pts": 270.26,
+    "lineup": [
+     "Seahawks",
+     "Christian McCaffrey",
+     "Brock Purdy",
+     "Chuba Hubbard",
+     "Emmett Johnson",
+     "Gavin Bartholomew",
+     "George Pickens",
+     "Deebo Samuel Sr.",
+     "Jordyn Tyson"
+    ]
+   },
+   {
+    "rank": 4,
+    "user": "coopjo13",
+    "pts": 269.72,
+    "lineup": [
+     "Cardinals",
+     "Chuba Hubbard",
+     "Dak Prescott",
+     "Christian McCaffrey",
+     "Emmett Johnson",
+     "Colby Parkinson",
+     "George Pickens",
+     "Parker Washington",
+     "Deebo Samuel Sr."
+    ]
+   },
+   {
+    "rank": 5,
+    "user": "rmccarthy1",
+    "pts": 268.82,
+    "lineup": [
+     "Vikings",
+     "Elic Ayomanor",
+     "Dak Prescott",
+     "Christian McCaffrey",
+     "Emmett Johnson",
+     "Brevyn Spann-Ford",
+     "Jaxon Smith-Njigba",
+     "George Pickens",
+     "Deebo Samuel Sr."
+    ]
+   },
+   {
+    "rank": 6,
+    "user": "HotSnacks77",
+    "pts": 267.41998,
+    "lineup": [
+     "Vikings",
+     "Blake Corum",
+     "Dak Prescott",
+     "Christian McCaffrey",
+     "Emmett Johnson",
+     "Brevyn Spann-Ford",
+     "Justin Jefferson",
+     "George Pickens",
+     "Parker Washington"
+    ]
+   },
+   {
+    "rank": 7,
+    "user": "ryansineway",
+    "pts": 266.21997,
+    "lineup": [
+     "Chiefs",
+     "Emmett Johnson",
+     "Dak Prescott",
+     "Christian McCaffrey",
+     "Chuba Hubbard",
+     "Michael Mayer",
+     "George Pickens",
+     "Deebo Samuel Sr.",
+     "Jordyn Tyson"
+    ]
+   },
+   {
+    "rank": 8,
+    "user": "tworedducks",
+    "pts": 265.52,
+    "lineup": [
+     "Rams",
+     "Blake Corum",
+     "Dak Prescott",
+     "Christian McCaffrey",
+     "Emmett Johnson",
+     "Kyle Pitts Sr.",
+     "George Pickens",
+     "DJ Moore",
+     "Deebo Samuel Sr."
+    ]
+   },
+   {
+    "rank": 9,
+    "user": "plmmr",
+    "pts": 264.82,
+    "lineup": [
+     "Dolphins",
+     "Christian McCaffrey",
+     "Dak Prescott",
+     "Bhayshul Tuten",
+     "Emmett Johnson",
+     "Colby Parkinson",
+     "George Pickens",
+     "Parker Washington",
+     "Deebo Samuel Sr."
+    ]
+   },
+   {
+    "rank": 10,
+    "user": "farell89",
+    "pts": 264.76,
+    "lineup": [
+     "Vikings",
+     "Christian McCaffrey",
+     "Brock Purdy",
+     "Ollie Gordon II",
+     "Emmett Johnson",
+     "Brevyn Spann-Ford",
+     "George Pickens",
+     "Parker Washington",
+     "Deebo Samuel Sr."
+    ]
+   }
+  ]
+ },
+ "11": {
+  "entries": 198176,
+  "first": 225.70001,
+  "third": 217.3,
+  "r20": 213.22,
+  "r100": 206.29999,
+  "top01": 203.0,
+  "top1": 190.90001,
+  "top10": 168.19998,
+  "median": 135.12,
+  "top": [
+   {
+    "rank": 1,
+    "user": "bgeezas400",
+    "pts": 225.70001,
+    "lineup": [
+     "Giants",
+     "Jonah Coleman",
+     "Dak Prescott",
+     "Chuba Hubbard",
+     "Emmett Johnson",
+     "Charlie Kolar",
+     "CeeDee Lamb",
+     "George Pickens",
+     "Jack Bech"
+    ]
+   },
+   {
+    "rank": 2,
+    "user": "TheGoat1993502",
+    "pts": 222.2,
+    "lineup": [
+     "Bears",
+     "Mark Andrews",
+     "Dak Prescott",
+     "Jonah Coleman",
+     "Emmett Johnson",
+     "Travis Kelce",
+     "CeeDee Lamb",
+     "George Pickens",
+     "Chimere Dike"
+    ]
+   },
+   {
+    "rank": 3,
+    "user": "JRog2x",
+    "pts": 217.3,
+    "lineup": [
+     "Jets",
+     "Rome Odunze",
+     "Dak Prescott",
+     "Jonah Coleman",
+     "Emmett Johnson",
+     "Travis Kelce",
+     "CeeDee Lamb",
+     "George Pickens",
+     "Chimere Dike"
+    ]
+   },
+   {
+    "rank": 4,
+    "user": "tronburger",
+    "pts": 217.1,
+    "lineup": [
+     "Broncos",
+     "Jack Bech",
+     "Dak Prescott",
+     "Jonah Coleman",
+     "Emmett Johnson",
+     "Gunnar Helm",
+     "CeeDee Lamb",
+     "George Pickens",
+     "Carnell Tate"
+    ]
+   },
+   {
+    "rank": 5,
+    "user": "browndog2626",
+    "pts": 216.90001,
+    "lineup": [
+     "Bears",
+     "Dawson Knox",
+     "Dak Prescott",
+     "Jonah Coleman",
+     "Emmett Johnson",
+     "Travis Kelce",
+     "CeeDee Lamb",
+     "DJ Moore",
+     "Germie Bernard"
+    ]
+   },
+   {
+    "rank": 6,
+    "user": "BWD21",
+    "pts": 216.5,
+    "lineup": [
+     "Broncos",
+     "Jonah Coleman",
+     "Dak Prescott",
+     "Chuba Hubbard",
+     "Emmett Johnson",
+     "Sam LaPorta",
+     "CeeDee Lamb",
+     "Chimere Dike",
+     "Rashod Bateman"
+    ]
+   },
+   {
+    "rank": 7,
+    "user": "neverwin100",
+    "pts": 216.40001,
+    "lineup": [
+     "Giants",
+     "Travis Kelce",
+     "Dak Prescott",
+     "Jonah Coleman",
+     "Emmett Johnson",
+     "Dawson Knox",
+     "CeeDee Lamb",
+     "George Pickens",
+     "Carnell Tate"
+    ]
+   },
+   {
+    "rank": 7,
+    "user": "PurplePeopleEater1",
+    "pts": 216.40001,
+    "lineup": [
+     "Giants",
+     "Travis Kelce",
+     "Dak Prescott",
+     "Jonah Coleman",
+     "Emmett Johnson",
+     "Dawson Knox",
+     "CeeDee Lamb",
+     "George Pickens",
+     "Carnell Tate"
+    ]
+   },
+   {
+    "rank": 9,
+    "user": "gpretko",
+    "pts": 215.8,
+    "lineup": [
+     "Giants",
+     "Adonai Mitchell",
+     "Dak Prescott",
+     "Jonah Coleman",
+     "Emmett Johnson",
+     "Travis Kelce",
+     "CeeDee Lamb",
+     "George Pickens",
+     "Chimere Dike"
+    ]
+   },
+   {
+    "rank": 10,
+    "user": "mogin",
+    "pts": 215.70001,
+    "lineup": [
+     "Bears",
+     "Jonah Coleman",
+     "Dak Prescott",
+     "Chuba Hubbard",
+     "Emmett Johnson",
+     "Mark Andrews",
+     "George Pickens",
+     "DJ Moore",
+     "Chimere Dike"
+    ]
+   }
+  ]
+ },
+ "12": {
+  "entries": 198176,
+  "first": 215.64001,
+  "third": 209.84001,
+  "r20": 203.73999,
+  "r100": 194.92,
+  "top01": 190.2,
+  "top1": 172.54001,
+  "top10": 147.2,
+  "median": 117.14,
+  "top": [
+   {
+    "rank": 1,
+    "user": "murugc",
+    "pts": 215.64001,
+    "lineup": [
+     "Patriots",
+     "Rhamondre Stevenson",
+     "C.J. Stroud",
+     "Bijan Robinson",
+     "Jonathan Taylor",
+     "Brenton Strange",
+     "Nico Collins",
+     "Carnell Tate",
+     "Josh Cameron"
+    ]
+   },
+   {
+    "rank": 2,
+    "user": "Wafflemouse",
+    "pts": 214.24,
+    "lineup": [
+     "Commanders",
+     "Josh Cameron",
+     "C.J. Stroud",
+     "Jonathan Taylor",
+     "Rhamondre Stevenson",
+     "Trey McBride",
+     "Nico Collins",
+     "Carnell Tate",
+     "Jakobi Meyers"
+    ]
+   },
+   {
+    "rank": 3,
+    "user": "docsbubbas",
+    "pts": 209.84001,
+    "lineup": [
+     "Commanders",
+     "Jonathan Taylor",
+     "C.J. Stroud",
+     "Rhamondre Stevenson",
+     "Ollie Gordon II",
+     "T.J. Hockenson",
+     "Nico Collins",
+     "Stefon Diggs",
+     "Jakobi Meyers"
+    ]
+   },
+   {
+    "rank": 4,
+    "user": "mitgleichner",
+    "pts": 209.54001,
+    "lineup": [
+     "Patriots",
+     "Carnell Tate",
+     "C.J. Stroud",
+     "Rhamondre Stevenson",
+     "Chris Rodriguez Jr.",
+     "T.J. Hockenson",
+     "Jaxon Smith-Njigba",
+     "Nico Collins",
+     "Josh Cameron"
+    ]
+   },
+   {
+    "rank": 5,
+    "user": "seminole70",
+    "pts": 208.42001,
+    "lineup": [
+     "Patriots",
+     "Rhamondre Stevenson",
+     "J.J. McCarthy",
+     "Jonathan Taylor",
+     "Chris Rodriguez Jr.",
+     "Dalton Schultz",
+     "Jaxon Smith-Njigba",
+     "Malik Nabers",
+     "Malachi Fields"
+    ]
+   },
+   {
+    "rank": 6,
+    "user": "ellis3535",
+    "pts": 208.34,
+    "lineup": [
+     "Commanders",
+     "Jonathan Taylor",
+     "C.J. Stroud",
+     "Rhamondre Stevenson",
+     "Jacory Croskey-Merritt",
+     "T.J. Hockenson",
+     "Zay Flowers",
+     "Nico Collins",
+     "Brian Thomas Jr."
+    ]
+   },
+   {
+    "rank": 7,
+    "user": "klillestol",
+    "pts": 206.84001,
+    "lineup": [
+     "Patriots",
+     "Jonathan Taylor",
+     "C.J. Stroud",
+     "Rhamondre Stevenson",
+     "Chris Rodriguez Jr.",
+     "T.J. Hockenson",
+     "Zay Flowers",
+     "Nico Collins",
+     "Xavier Hutchinson"
+    ]
+   },
+   {
+    "rank": 8,
+    "user": "flphenom",
+    "pts": 206.72,
+    "lineup": [
+     "Commanders",
+     "Rhamondre Stevenson",
+     "Trevor Lawrence",
+     "Jonathan Taylor",
+     "Tony Pollard",
+     "T.J. Hockenson",
+     "Drake London",
+     "Carnell Tate",
+     "Jakobi Meyers"
+    ]
+   },
+   {
+    "rank": 8,
+    "user": "Cobradnf",
+    "pts": 206.72,
+    "lineup": [
+     "Vikings",
+     "Rhamondre Stevenson",
+     "J.J. McCarthy",
+     "Jonathan Taylor",
+     "Chris Rodriguez Jr.",
+     "Brenton Strange",
+     "Malik Nabers",
+     "Chris Olave",
+     "Malachi Fields"
+    ]
+   },
+   {
+    "rank": 10,
+    "user": "rolledupkings",
+    "pts": 206.42001,
+    "lineup": [
+     "Vikings",
+     "Trey McBride",
+     "Cam Ward",
+     "Rhamondre Stevenson",
+     "Chris Rodriguez Jr.",
+     "Dalton Schultz",
+     "Jaxon Smith-Njigba",
+     "Carnell Tate",
+     "Jakobi Meyers"
+    ]
+   }
+  ]
+ }
+}
