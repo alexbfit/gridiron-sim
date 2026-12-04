@@ -457,6 +457,9 @@ def solve(pool, score, site, opts, prior, blocked, locks, own_map=None):
     return [i for i, v in x.items() if v.value() is not None and v.value() > 0.5]
 
 
+LAST_CAND_DRAWS = None      # --cand-draw: the sim draw columns each candidate of the last build() used (n_cand x draws), else None
+
+
 def lineup_stats(ids, byid, proj, own, matrix):
     ps = [byid[i] for i in ids]
     out = {"ids": ids, "salary": sum(p["salary"] for p in ps), "proj": round(sum(proj(p) for p in ps), 1),
@@ -559,6 +562,12 @@ def parse_args(argv=None):
     ap.add_argument("--contest", choices=["cash", "gpp"], default="cash")
     ap.add_argument("--n", type=int, default=1)
     ap.add_argument("--candidates", type=float, default=2.0, help="build n x this, keep best by sim")
+    ap.add_argument("--cand-draw", type=float, default=0.0,
+                    help="gpp, test option (off by default): weight of ONE simulated outcome in each candidate's score. 0 = today's "
+                         "projection-and-ceiling score; 0.5 = half that, half the players' points in a randomly chosen sim draw; "
+                         "1 = each candidate is the best lineup for its draw")
+    ap.add_argument("--cand-draw-n", type=int, default=1, help="with --cand-draw: average this many draws per candidate instead of one")
+    ap.add_argument("--cand-draw-from", type=int, default=0, help="with --cand-draw: only use draw columns from this index on (keeps the earlier columns unseen for a held-out ranking test)")
     ap.add_argument("--stack", type=int, default=1)
     ap.add_argument("--bringback", action="store_true")
     ap.add_argument("--max-team", type=int, default=4)
@@ -755,6 +764,16 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     cand_mult = max(args.candidates, 6.0) if use_ev else args.candidates
     n_cand = int(min(600, max(args.n, round(args.n * (cand_mult if matrix else 1)))))
     lineups, usage, blocked = [], {}, set()
+    # Test option --cand-draw: mix one simulated outcome into each candidate's score. Off (0) nothing below changes and no
+    # random number is drawn for it. It uses its own generator, so the jitter stream is the same with or without it.
+    global LAST_CAND_DRAWS
+    LAST_CAND_DRAWS = None
+    cd_w = float(getattr(args, "cand_draw", 0) or 0) if (args.contest == "gpp" and matrix) else 0.0
+    if cd_w > 0:
+        n_draws = len(next(iter(matrix.values())))
+        lo = min(max(0, int(getattr(args, "cand_draw_from", 0) or 0)), n_draws - 1)
+        LAST_CAND_DRAWS = np.random.default_rng((args.seed or 0) + 7919).integers(lo, n_draws, size=(n_cand, max(1, int(getattr(args, "cand_draw_n", 1) or 1))))
+        log(f"candidates: {cd_w:g} of each score from {LAST_CAND_DRAWS.shape[1]} sim draw(s) per candidate (columns {lo}-{n_draws - 1})")
     for k in range(n_cand):
         score = {}
         # in EV mode sweep fade (0 .. 2x) and use heavier jitter so candidates span chalk -> contrarian
@@ -766,6 +785,10 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
             base = 0.8 * m + 0.2 * (p["floor"] or 0) if args.contest == "cash" else (1 - cw) * m + cw * ((p.get(cq) or p["p85"] or m) * (m / max(p["mean"] or 0.1, 0.1)))
             jit = 1 + (rand_k * random.gauss(0, 1) * ((p["stdev"] or 5) / max(m, 1)) if args.contest == "gpp" else 0)
             score[p["site_player_id"]] = base * jit - (fade_k * 0.06 * own_map[p["site_player_id"]] if args.contest == "gpp" else 0)
+            if cd_w > 0:
+                a = matrix.get(p["site_player_id"])
+                dv = float(a[LAST_CAND_DRAWS[k]].mean()) if a is not None else m
+                score[p["site_player_id"]] = (1 - cd_w) * score[p["site_player_id"]] + cd_w * dv
         ids = solve(pool, score, site, args, [L["ids"] for L in lineups], blocked, locks, own_map)
         if not ids:
             log(f"stopped at {k} candidates — no feasible lineup left")

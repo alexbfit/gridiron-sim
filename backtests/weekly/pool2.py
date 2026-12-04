@@ -27,6 +27,7 @@ out = dict(week=W, seed=SEED, tag=TAG, extra=EXTRA, flags=flags, setup=info.get(
            cands=[[str(i) for i in c] for c in cands[:n_cand]], fill=[[str(i) for i in c] for c in cands[n_cand:]],
            kept=[[str(i) for i in L["ids"]] for L in kept], opts=dict(no_qb_rb=getattr(args, "no_qb_rb", None), no_dst_vs=getattr(args, "no_dst_vs", None),
            max_te=args.max_te, min_uniq=args.min_uniq, max_exp=args.max_exp))
+if getattr(bl, "LAST_CAND_DRAWS", None) is not None: out["cand_draws"] = np.asarray(bl.LAST_CAND_DRAWS)[:len(out["cands"])]
 if False:
     act = {str(r['site_player_id']): float(r['actual'] or 0) for r in hx.allrows(f"slate_results?select=site_player_id,actual&slate_id=eq.{slate['slate_id']}")}
     G = {x['game_id']: x for x in hx.g("games?select=game_id,gametime,gameday&game_id=in.(" + ",".join(slate['game_ids']) + ")")}
