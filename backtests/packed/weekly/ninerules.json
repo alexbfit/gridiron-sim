@@ -1,0 +1,338 @@
+[
+{
+"rule": "1 QB under 10% owned (real)",
+"field": 0.6059772596662532,
+"top1": 1.1510984534176338,
+"top1_weeks": "7/8",
+"top01": 1.2103441543823528,
+"top01_weeks": "7/8"
+},
+{
+"rule": "  QB under 3% (real)",
+"field": 0.16917218525261965,
+"top1": 0.5528790099614096,
+"top1_weeks": "1/8",
+"top01": 0.42336093139641867,
+"top01_weeks": "1/8"
+},
+{
+"rule": "  QB 3-10% (real)",
+"field": 0.4368050744136335,
+"top1": 1.3827855295028852,
+"top1_weeks": "7/8",
+"top01": 1.515138396455665,
+"top01_weeks": "7/8"
+},
+{
+"rule": "  QB 10-20% (real)",
+"field": 0.336708398455333,
+"top1": 0.5705633238320768,
+"top1_weeks": "0/8",
+"top01": 0.46700012698559423,
+"top01_weeks": "0/8"
+},
+{
+"rule": "  QB 20%+ (real)",
+"field": 0.05731434187841387,
+"top1": 1.9252956064846596,
+"top1_weeks": "1/2",
+"top01": 1.9073079731153333,
+"top01_weeks": "1/2"
+},
+{
+"rule": "1 QB under 10% owned (proj)",
+"field": 0.9787672741139379,
+"top1": 1.004677919571008,
+"top1_weeks": "1/8",
+"top01": 1.0024368634785028,
+"top01_weeks": "1/8"
+},
+{
+"rule": "  QB under 3% (proj)",
+"field": 0.051121709660613676,
+"top1": 0.5769355034549999,
+"top1_weeks": "1/8",
+"top01": 0.4002822417906077,
+"top01_weeks": "1/8"
+},
+{
+"rule": "  QB 3-10% (proj)",
+"field": 0.9276455644533244,
+"top1": 1.0282504179951217,
+"top1_weeks": "7/8",
+"top01": 1.0356210611077623,
+"top01_weeks": "7/8"
+},
+{
+"rule": "  QB 10-20% (proj)",
+"field": 0.021232725886062013,
+"top1": 0.7843614328367824,
+"top1_weeks": "0/1",
+"top01": 0.8876676392357348,
+"top01_weeks": "0/1"
+},
+{
+"rule": "  QB 20%+ (proj)",
+"field": 0.0,
+"top1": NaN,
+"top1_weeks": "0/0",
+"top01": NaN,
+"top01_weeks": "0/0"
+},
+{
+"rule": "2 QB + two teammates",
+"field": 0.3077442813485222,
+"top1": 1.6273441146277237,
+"top1_weeks": "6/8",
+"top01": 1.7130924326491281,
+"top01_weeks": "6/8"
+},
+{
+"rule": "3 No QB with his own RB",
+"field": 0.7933186171041253,
+"top1": 1.0759924136119667,
+"top1_weeks": "7/8",
+"top01": 1.1125496557193542,
+"top01_weeks": "7/8"
+},
+{
+"rule": "4 A bring-back",
+"field": 0.43344665904000773,
+"top1": 1.453736239528782,
+"top1_weeks": "8/8",
+"top01": 1.581542402118764,
+"top01_weeks": "7/8"
+},
+{
+"rule": "5 At most one player under 3% outside the stack (real)",
+"field": 0.8131441707082588,
+"top1": 1.0806782009848022,
+"top1_weeks": "8/8",
+"top01": 1.075490474397337,
+"top01_weeks": "6/8"
+},
+{
+"rule": "  ... under 5% (real)",
+"field": 0.6037875492107482,
+"top1": 1.2164000255502565,
+"top1_weeks": "8/8",
+"top01": 1.2263279913547902,
+"top01_weeks": "7/8"
+},
+{
+"rule": "  none under 3% outside the stack (real)",
+"field": 0.48062076707002027,
+"top1": 1.1218076849689023,
+"top1_weeks": "7/8",
+"top01": 1.0599288185911733,
+"top01_weeks": "6/8"
+},
+{
+"rule": "  two or more under 3% (real)",
+"field": 0.1868558292917412,
+"top1": 0.6489110932065486,
+"top1_weeks": "0/8",
+"top01": 0.6714866245657511,
+"top01_weeks": "2/8"
+},
+{
+"rule": "6 Total ownership 100%+ (real)",
+"field": 0.739646810499009,
+"top1": 1.0897177144922818,
+"top1_weeks": "6/8",
+"top01": 1.0695116096032153,
+"top01_weeks": "5/8"
+},
+{
+"rule": "  under 100% (real)",
+"field": 0.26035318950099096,
+"top1": 0.7451176937887122,
+"top1_weeks": "2/8",
+"top01": 0.8025219493787886,
+"top01_weeks": "3/8"
+},
+{
+"rule": "  100-140% (real)",
+"field": 0.3761763584314863,
+"top1": 0.971987628474048,
+"top1_weeks": "4/8",
+"top01": 1.023534863456932,
+"top01_weeks": "4/8"
+},
+{
+"rule": "  140%+ (real)",
+"field": 0.36347045206752276,
+"top1": 1.21156331372668,
+"top1_weeks": "4/8",
+"top01": 1.1170955736901362,
+"top01_weeks": "3/8"
+},
+{
+"rule": "5 At most one player under 3% outside the stack (proj)",
+"field": 0.7576247791222898,
+"top1": 1.0839268522945373,
+"top1_weeks": "7/8",
+"top01": 1.0626129847195196,
+"top01_weeks": "6/8"
+},
+{
+"rule": "  ... under 5% (proj)",
+"field": 0.2869320958810671,
+"top1": 1.2763637279453035,
+"top1_weeks": "5/8",
+"top01": 1.2780742281088289,
+"top01_weeks": "5/8"
+},
+{
+"rule": "  none under 3% outside the stack (proj)",
+"field": 0.3759019061276445,
+"top1": 1.0867455503804797,
+"top1_weeks": "5/8",
+"top01": 1.0386077881392477,
+"top01_weeks": "4/8"
+},
+{
+"rule": "  two or more under 3% (proj)",
+"field": 0.2423752208777103,
+"top1": 0.737658566326136,
+"top1_weeks": "1/8",
+"top01": 0.8042821846782444,
+"top01_weeks": "2/8"
+},
+{
+"rule": "6 Total ownership 100%+ (proj)",
+"field": 0.07858949776839663,
+"top1": 0.7423788700457876,
+"top1_weeks": "0/7",
+"top01": 0.5550199599393543,
+"top01_weeks": "0/7"
+},
+{
+"rule": "  under 100% (proj)",
+"field": 0.9214105022316034,
+"top1": 1.0219731760909965,
+"top1_weeks": "7/8",
+"top01": 1.0379535047415132,
+"top01_weeks": "7/8"
+},
+{
+"rule": "  100-140% (proj)",
+"field": 0.07613553969353722,
+"top1": 0.7663068100076883,
+"top1_weeks": "0/7",
+"top01": 0.5729090524431136,
+"top01_weeks": "0/7"
+},
+{
+"rule": "  140%+ (proj)",
+"field": 0.002453958074859417,
+"top1": 0.0,
+"top1_weeks": "0/1",
+"top01": 0.0,
+"top01_weeks": "0/1"
+},
+{
+"rule": "7 QB team implied total 21+ (stand-in for \"not an avoided offense\")",
+"field": 1.0,
+"top1": 1.0,
+"top1_weeks": "0/8",
+"top01": 1.0,
+"top01_weeks": "0/8"
+},
+{
+"rule": "  QB team implied under 21",
+"field": 0.0,
+"top1": NaN,
+"top1_weeks": "0/0",
+"top01": NaN,
+"top01_weeks": "0/0"
+},
+{
+"rule": "8 No defense against his own QB",
+"field": 0.994025425777033,
+"top1": 1.0029839136015926,
+"top1_weeks": "8/8",
+"top01": 1.0033017861807407,
+"top01_weeks": "7/8"
+},
+{
+"rule": "  no defense against ANY of our players (our rule)",
+"field": 0.8949438473808872,
+"top1": 1.0343077556312197,
+"top1_weeks": "8/8",
+"top01": 1.0391653260616,
+"top01_weeks": "8/8"
+},
+{
+"rule": "9 Under $1,000 unspent",
+"field": 0.9883231555032789,
+"top1": 1.006161600107223,
+"top1_weeks": "8/8",
+"top01": 1.008000747245804,
+"top01_weeks": "7/8"
+},
+{
+"rule": "  $1,000 or more unspent",
+"field": 0.011676844496721074,
+"top1": 0.4784847856259391,
+"top1_weeks": "0/8",
+"top01": 0.3228201534603404,
+"top01_weeks": "1/8"
+},
+{
+"rule": "ALL NINE (real)",
+"field": 0.05207557911584465,
+"top1": 3.469389417453926,
+"top1_weeks": "6/8",
+"top01": 4.136318565509287,
+"top01_weeks": "5/8"
+},
+{
+"rule": "all but the QB-ownership rule (real)",
+"field": 0.10751225904860115,
+"top1": 2.4699770246021475,
+"top1_weeks": "7/8",
+"top01": 2.7798610728213453,
+"top01_weeks": "7/8"
+},
+{
+"rule": "  the other eight, QB 10%+ (real)",
+"field": 0.0554366799327565,
+"top1": 1.5311585528531562,
+"top1_weeks": "4/8",
+"top01": 1.5056449840614508,
+"top01_weeks": "3/8"
+},
+{
+"rule": "ALL NINE (proj)",
+"field": 0.012163446820166604,
+"top1": 0.9010186846601701,
+"top1_weeks": "2/6",
+"top01": 0.35417787061704853,
+"top01_weeks": "1/6"
+},
+{
+"rule": "all but the QB-ownership rule (proj)",
+"field": 0.013246217553131495,
+"top1": 0.9328165504023136,
+"top1_weeks": "2/6",
+"top01": 0.4471867199575643,
+"top01_weeks": "1/6"
+},
+{
+"rule": "  the other eight, QB 10%+ (proj)",
+"field": 0.0010827707329648904,
+"top1": 1.2900220392229096,
+"top1_weeks": "1/1",
+"top01": 1.4920138087545198,
+"top01_weeks": "1/1"
+},
+{
+"rule": "OUR BUILD RULES (QB+2, bring-back, no QB+RB, no DST vs own, <$800 left)",
+"field": 0.1348774632228542,
+"top1": 2.3109929773638567,
+"top1_weeks": "8/8",
+"top01": 2.682983366235414,
+"top01_weeks": "6/8"
+}
+]

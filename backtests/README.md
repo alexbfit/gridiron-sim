@@ -93,6 +93,7 @@ Weekly replays (run in this order for a new week or seed):
 | `weekly/ceiling.py` | Where real scores fell in each player's simulated distribution, by player type. | seconds |
 | `weekly/dupes.py` | Exact copies of our lineups in the real fields. | 5 min |
 | `weekly/simcands.py` | Sim-driven candidates (`pool2.py <week> <seed> d50 --cand-draw 0.5 --cand-draw-from 1600`, also d30, d100, d100n5) against the live candidates, ranked on held-out draws. | 1 min after the builds |
+| `weekly/ninerules.py`, `weekly/qbown.py` | An outside checker's nine build rules on every real entry (lift in the top 1%); quarterback-ownership rules on our own candidates. | 2 min |
 | `weekly/fieldbars.py` | Score every real entry of each field in every sim draw; keep the 3rd-place, top-0.1% and top-1% line per draw. | 2 min |
 | `weekly/fieldfit.py` | Modelled fields (sampler on projected ownership, on real ownership, and re-weighted to look like the other weeks' real fields), reduced to the same lines. | 8 min |
 | `weekly/fieldrank.py` | Rank the saved candidates against those lines (real field and each model) and grade against k3. | seconds |
