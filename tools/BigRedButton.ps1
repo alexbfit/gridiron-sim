@@ -115,7 +115,7 @@ $work = {
         Say "> pulling the latest code from GitHub"
         if ((G @('pull', '--rebase', '--autostash')) -ne 0) { throw "pull failed - open GitHub Desktop to see why" }
         Say "> scanning for new or changed files"
-        [void](G @('add', '-A', '--', '.', ':!_standings', ':!*.zip'))
+        [void](G @('add', '-A', '--', '.', ':(exclude)_standings', ':(exclude)*.zip'))
         $staged = & $git -C $repo diff --cached --name-only --diff-filter=AM
         foreach ($f in $staged) {
             $p = Join-Path $repo $f
