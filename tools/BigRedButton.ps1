@@ -2,7 +2,7 @@
 # One press: pull the latest code, commit everything new in D:\gridiron-sim (except _standings\ and .zip files,
 # and anything over GitHub's 100 MB limit), and push it to GitHub.
 # The falling characters are decoration. The green log at the bottom shows the real steps.
-# Launch with BigRedButton.bat (same folder).
+# Launch with BigRedButton.bat (same folder) or the Desktop launcher. Every step is also written to tools\BigRedButton.log.
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase
 
@@ -98,7 +98,11 @@ $q = New-Object 'System.Collections.Concurrent.ConcurrentQueue[string]'
 $state = [hashtable]::Synchronized(@{ running = $false; done = $false; ok = $true })
 $work = {
     param($repo, $git, $q, $state)
-    function Say($m) { $q.Enqueue($m) }
+    $logFile = Join-Path $repo 'tools\BigRedButton.log'
+    function Say($m) {
+        $q.Enqueue($m)
+        try { Add-Content -Path $logFile -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + '  ' + $m) -Encoding UTF8 } catch {}
+    }
     function G([string[]]$a) {
         $out = & $git -C $repo @a 2>&1 | ForEach-Object { "$_" }
         $code = $LASTEXITCODE
@@ -190,6 +194,7 @@ $timer.Add_Tick({
 })
 $timer.Start()
 
+try { Add-Content -Path (Join-Path $repo 'tools\BigRedButton.log') -Value ((Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + "  window opened (git: $git)") -Encoding UTF8 } catch {}
 if (-not $git) { $log.Text = "!! git not found - install GitHub Desktop, then reopen this window`n" }
 else { $log.Text = "> standing by. repository: $repo`n" }
 [void]$win.ShowDialog()

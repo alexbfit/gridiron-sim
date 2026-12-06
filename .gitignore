@@ -14,3 +14,6 @@ bt/
 
 # backtests: working files of the replays (the saved copy is backtests/packed/; restore with `python backtests/cache.py unpack`)
 backtests/cache/
+
+# Big Red Button run logs (local only)
+tools/BigRedButton*.log
