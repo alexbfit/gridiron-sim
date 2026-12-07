@@ -20,7 +20,8 @@ from conftest import JOBS, ROOT, run_main
 
 WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
 SAMPLE = {"github.event.inputs.seasons": "2025", "github.event.inputs.reproject": "DK-2026-03-main",
-          "steps.changed.outputs.files": "data/slates/DKSalaries_2026_wk03_main.csv"}
+          "steps.changed.outputs.files": "data/slates/DKSalaries_2026_wk03_main.csv",
+          "github.event.inputs.n": "5", "github.event.inputs.field": "1111"}
 
 
 @pytest.mark.parametrize("path", sorted(JOBS.glob("*.py")) + sorted((JOBS / "sports").glob("*.py")) + sorted((ROOT / "tests").glob("*.py")), ids=lambda p: p.name)
