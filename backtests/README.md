@@ -62,6 +62,11 @@ House rules that came out of earlier rounds:
 | 11 | Nov 22 | Play-Action (198,176) | `backtests/fields/DK-2026-11-main_playaction_standings.csv.gz` |
 | 12 | Nov 29 | Play-Action (198,176) | `backtests/fields/DK-2026-12-main_playaction_standings.csv.gz` |
 | 12 | Nov 29 | Pocket Cup Qualifier (129,601) | `backtests/fields/DK-2026-12-main_pocketcup_standings_198189356.csv.gz` |
+| 13 | Dec 6 | Play-Action (196,671) | `backtests/fields/DK-2026-13-main_playaction_standings.csv.gz` |
+| 13 | Dec 6 | Front Four (8,917) | `backtests/fields/DK-2026-13-main_frontfour_standings_198394909.csv.gz` |
+| 13 | Dec 6 | First Down (111,873) | `backtests/fields/DK-2026-13-main_firstdown_standings_198386146.csv.gz` |
+| 13 | Dec 6 | $2K T-Mobile freeroll (43,634) | `backtests/fields/DK-2026-13-main_tmobilefreeroll_standings_198390202.csv.gz` |
+| 13 | Dec 6 | Battle Royale $200K Special, drafts (11,760) | `backtests/fields/DK-2026-13-battleroyale_standings_198401073.csv.gz` |
 | – | Dec 3 | Thursday Showdown KC @ LAR (70,024) | `backtests/fields/showdown/2026-12-03_KC-LAR_standings_198416490.csv.gz` |
 
 Why two places: a `.csv` pushed to `data/ownership/` is imported by the slate pipeline and feeds the nightly ownership
