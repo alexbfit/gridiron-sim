@@ -1,13 +1,19 @@
 """
 DraftKings NFL Showdown (Captain Mode) builder for any single game.
 
-  python jobs/showdown.py --group 157416 --n 5 --field 1111 [--date 2026-12-07] [--out out/showdown]
+  python jobs/showdown.py --group 157416 --n 5 --field 1111 --slate-key DK-2026-13-sddalsea   # full pipeline (the workflow)
+  python jobs/showdown.py --group 157416 --n 5 --field 1111 --books                           # quick: market lines only
+
+With --slate-key (what .github/workflows/showdown.yml runs), projections and draws come from the full pipeline for the
+imported FLEX rows: slate_board means + simulate.py's player x sim matrix, pulled toward props (0.85) with the
+market-missing discount, exactly as the Sunday build does; kickers are added (the engine has none). Steps 3-4 below are
+the quick build, used only without --slate-key (the workflow's fallback if the pipeline fails).
 
 Steps
  1. Salaries: DraftKings' public CSV for the draft group (contestTypeId 96 = Showdown). Or --sal-file.
  2. Line: the `games` row for the two teams on --date (spread_line is + when the home team is favoured).
     Override with --spread/--total (home spread, + = home favoured).
- 3. Projections: Kalshi player ladders -> props.raw_points -> props.calibrated (same as the 12/3 build).
+ 3. Projections: Kalshi player ladders (with --books, averaged with sportsbook props from The Odds API) -> props.raw_points -> props.calibrated (same as the 12/3 build).
     Kickers 0.33 x team implied + 0.7, DST from the opponent's implied total. Players with no Kalshi market
     get 0.7 x their DK season average (a fallback, flagged in players.csv). --set "Name=12.5" overrides.
  4. Sim: correlated draws (Gaussian copula, gamma marginals by rank re-ordering, same-game correlation rules).
@@ -76,6 +82,32 @@ def game_line(teams: list[str], date: dt.date) -> tuple[str, float, float] | Non
     return inv.get(r["home_team"], r["home_team"]), float(r["spread_line"]), float(r["total_line"])
 
 
+def merge_books(kal: dict, home: str, away: str) -> dict:
+    """Add sportsbook player props (The Odds API, ~6 credits for one game). Per market: mean of the book median and
+    the Kalshi median where both exist (same rule as props.merge_kalshi), else whichever exists."""
+    key = os.environ.get("ODDS_API_KEY")
+    if not key:
+        print("  sportsbook props: no ODDS_API_KEY - Kalshi only")
+        return kal
+    import props as pr
+    try:
+        books, _ = pr.from_api(key, [{"home_team": NFLVERSE.get(home, home), "away_team": NFLVERSE.get(away, away)}])
+    except (Exception, SystemExit) as e:
+        print(f"  sportsbook props failed ({e}) - Kalshi only")
+        return kal
+    out = {n: dict(lines=dict(r.get("lines") or {}), td=r.get("td"), src="kalshi") for n, r in kal.items()}
+    for n, (lines, td) in books.items():
+        rec = out.setdefault(n, dict(lines={}, td=None, src="books"))
+        for m, v in lines.items():
+            rec["lines"][m] = (rec["lines"][m] + v) / 2 if m in rec["lines"] else v
+        if td:
+            rec["td"] = (rec["td"] + td) / 2 if rec["td"] is not None else td
+        if rec["src"] == "kalshi":
+            rec["src"] = "books+kalshi"
+    print(f"  sportsbook props: {len(books)} players ({sum(1 for n in books if n in kal)} also on Kalshi)")
+    return out
+
+
 def load_kalshi(date: dt.date, path: str | None) -> dict:
     if path:
         return json.load(open(path))
@@ -106,7 +138,7 @@ def project(rows, kal, implied, overrides):
             proj = pr.calibrated(pos, pr.raw_points(lines, k.get("td") or 0.0))
             if not k.get("lines"):
                 proj = min(proj, 2.0)
-            src = "kalshi"
+            src = k.get("src", "kalshi")
         elif pos == "K":
             proj, src = 0.33 * implied[team] + 0.7, "implied"
         elif pos == "DST":
@@ -165,6 +197,88 @@ def simulate(P, names, S, rng):
     return X
 
 
+# ------------------------------------------------------------------ full pipeline
+def kicker_draws(mu, ref, S, rng, rho_=0.35):
+    """Gamma kicker points whose ranks follow his team's QB draws with correlation ~rho_ (the engine has no kickers)."""
+    cv = CV["K"]; k = 1 / cv ** 2
+    g = np.sort(rng.gamma(k, mu / k, size=S)).astype(np.float32)
+    if ref is None:
+        return rng.permutation(g)
+    r = (np.argsort(np.argsort(ref)) + 0.5) / len(ref)
+    zr = np.sqrt(2) * _erfinv(2 * r - 1)
+    z = rho_ * zr + np.sqrt(1 - rho_ ** 2) * rng.standard_normal(S)
+    out = np.empty(S, np.float32); out[np.argsort(z)] = g
+    return out
+
+
+def _erfinv(y):
+    # Giles' single-precision approximation; enough for ranks
+    w = -np.log((1.0 - y) * (1.0 + y))
+    w1 = w - 2.5; w2 = np.sqrt(np.maximum(w, 5.0)) - 3.0
+    p1 = 2.81022636e-08
+    for c in (3.43273939e-07, -3.5233877e-06, -4.39150654e-06, 0.00021858087, -0.00125372503, -0.00417768164, 0.246640727, 1.50140941):
+        p1 = c + p1 * w1
+    p2 = -0.000200214257
+    for c in (0.000100950558, 0.00134934322, -0.00367342844, 0.00573950773, -0.0076224613, 0.00943887047, 1.00167406, 2.83297682):
+        p2 = c + p2 * w2
+    return np.where(w < 5.0, p1, p2) * y
+
+
+def from_pipeline(rows, board, matrix, implied, overrides, props_w, S, rng):
+    """The main pipeline's numbers for a Showdown: slate_board means + the simulate.py player x sim matrix (same game
+    draws, so correlations come from the game engine), pulled toward props like the Sunday build (apply_props,
+    apply_missing). Kickers are added from the implied team total, correlated with the team's QB."""
+    import build_lineups as bl
+    if matrix is None:
+        raise SystemExit("the slate has no sim matrix: run simulate.py first")
+    have_props = {r["site_player_id"] for r in board if r.get("props") is not None}
+    n_p = bl.apply_props(board, matrix, props_w, ())
+    books = {r["site_player_id"] for r in board if r.get("props") is not None and "odds" in (r.get("props_src") or [])}
+    n_m = bl.apply_missing(board, matrix, books, bl.MISSING_DEFAULT, ()) if len(books) >= 10 else 0
+    print(f"  pipeline: {len(board)} board rows, props on {len(have_props)} (pulled {n_p}), {len(books)} with sportsbook lines,"
+          f" market-missing discount on {n_m}")
+    byid = {str(r["site_player_id"]): r for r in board}
+    flex = [r for r in rows if r["Roster Position"] == "FLEX"]
+    cpt = {r["Name"]: r for r in rows if r["Roster Position"] == "CPT"}
+    P, cols = {}, []
+    lens = {len(v) for v in matrix.values()}
+    S = min(S, min(lens)) if lens else S
+    qb_draw = {}
+    for r in flex:
+        b = byid.get(str(r["ID"]))
+        if not b or r["Name"] not in cpt or r["Position"] == "K":
+            continue
+        if bl.eff_status(b) in bl.OUT_STATUSES or (r.get("Status") or "").upper() in ("O", "OUT", "IR"):
+            continue
+        m = matrix.get(b["site_player_id"])
+        if m is None or b["mean"] is None:
+            continue
+        x = np.asarray(m[:S], dtype=np.float32)
+        mu = float(b["mean"])
+        if r["Name"] in overrides:
+            f = overrides[r["Name"]] / mu if mu > 0.5 else 1.0
+            x, mu = x * np.float32(f), overrides[r["Name"]]
+        if mu < 1.0:
+            continue
+        P[r["Name"]] = dict(pos=r["Position"], team=r["TeamAbbrev"], sal=int(r["Salary"]), csal=int(cpt[r["Name"]]["Salary"]),
+                            proj=mu, src="pipeline" + ("+props" if b.get("props") is not None else ""),
+                            id=r["Name + ID"], cid=cpt[r["Name"]]["Name + ID"])
+        cols.append(x)
+        if r["Position"] == "QB" and (r["TeamAbbrev"] not in qb_draw or mu > qb_draw[r["TeamAbbrev"]][0]):
+            qb_draw[r["TeamAbbrev"]] = (mu, x)
+    for r in flex:
+        if r["Position"] != "K" or r["Name"] not in cpt or (r.get("Status") or "").upper() in ("O", "OUT", "IR"):
+            continue
+        mu = overrides.get(r["Name"], 0.33 * implied[r["TeamAbbrev"]] + 0.7)
+        P[r["Name"]] = dict(pos="K", team=r["TeamAbbrev"], sal=int(r["Salary"]), csal=int(cpt[r["Name"]]["Salary"]),
+                            proj=float(mu), src="implied", id=r["Name + ID"], cid=cpt[r["Name"]]["Name + ID"])
+        cols.append(kicker_draws(mu, qb_draw.get(r["TeamAbbrev"], (0, None))[1], S, rng))
+    names = list(P)
+    X = np.stack(cols, axis=1)
+    order = sorted(range(len(names)), key=lambda j: -P[names[j]]["proj"])
+    return P, [names[j] for j in order], X[:, order]
+
+
 # ------------------------------------------------------------------ lineups
 def enumerate_lineups(P, names, min_sal):
     idx = {nm: i for i, nm in enumerate(names)}
@@ -193,13 +307,16 @@ def scores(X, L):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--group", type=int)
+    ap.add_argument("--group", type=int, default=int(os.environ["GROUP"]) if os.environ.get("GROUP", "").isdigit() else None)
     ap.add_argument("--sal-file")
     ap.add_argument("--kalshi-file")
-    ap.add_argument("--date", help="game date (ET), default today")
+    ap.add_argument("--date", default="", help="game date (ET), default (or empty) today")
     ap.add_argument("--spread", type=float, help="home spread, + = home favoured")
     ap.add_argument("--total", type=float)
     ap.add_argument("--set", action="append", default=[], help='"Name=points" projection override')
+    ap.add_argument("--slate-key", help="use the full pipeline's board + sim matrix for this imported slate")
+    ap.add_argument("--props", type=float, default=0.85, help="with --slate-key: props pull weight (Sunday build default)")
+    ap.add_argument("--books", action="store_true", help="also use sportsbook props (Odds API, ~6 credits)")
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--field", type=int, default=1111, help="contest size (entries)")
     ap.add_argument("--cash-pct", type=float, default=0.22, help="share of the field that cashes")
@@ -239,19 +356,30 @@ def main(argv=None):
     implied = {home: (total + spread) / 2, away: (total - spread) / 2}
     print(f"{away} @ {home}  {home} {-spread:+g}, total {total:g}  implied {home} {implied[home]:.2f}, {away} {implied[away]:.2f}")
 
-    kal = load_kalshi(date, a.kalshi_file)
-    with open(os.path.join(a.out, "kalshi.json"), "w") as f:
-        json.dump(kal, f, indent=1)
     overrides = {s.split("=")[0].strip(): float(s.split("=")[1]) for s in a.set}
-    P = project(rows, kal, implied, overrides)
-    n_k = sum(p["src"] == "kalshi" for p in P.values())
-    if n_k < 6:
-        raise SystemExit(f"only {n_k} players matched Kalshi markets for {date}: check --date or pass --kalshi-file")
-    names = sorted(P, key=lambda n: -P[n]["proj"])
+    if a.slate_key:
+        import build_lineups as bl
+        from common import get_client
+        _, board, _, _, matrix = bl.load_board(get_client(), a.slate_key, full=True)
+        P, names, X = from_pipeline(rows, board, matrix, implied, overrides, a.props, a.sims, rng)
+        mode = f"full pipeline (slate {a.slate_key}: odds, weather, props, project.py, simulate.py)"
+    else:
+        kal = load_kalshi(date, a.kalshi_file)
+        with open(os.path.join(a.out, "kalshi.json"), "w") as f:
+            json.dump(kal, f, indent=1)
+        if a.books:
+            kal = merge_books(kal, home, away)
+        P = project(rows, kal, implied, overrides)
+        n_k = sum(p["src"] in ("kalshi", "books", "books+kalshi") for p in P.values())
+        if n_k < 6:
+            raise SystemExit(f"only {n_k} players matched Kalshi/sportsbook markets for {date}: check --date or pass --kalshi-file")
+        names = sorted(P, key=lambda n: -P[n]["proj"])
+        X = simulate(P, names, a.sims, rng)
+        mode = "quick (market lines + stand-alone copula; NOT the full pipeline)"
+    print(f"mode: {mode}")
     for nm in names:
         p = P[nm]; print(f"  {nm:24} {p['pos']:3} {p['team']:3} ${p['sal']:>6} {p['proj']:5.1f}  {p['src']}")
-
-    X = simulate(P, names, a.sims, rng)
+    a.sims = X.shape[0]
     L, means, sals = enumerate_lineups(P, names, a.min_sal)
     print(f"{len(L):,} legal lineups")
 
@@ -285,7 +413,7 @@ def main(argv=None):
 
     out, md = [], []
     md.append(f"# Showdown {away} @ {home} ({date}), field {a.field:,}, cash line top {a.cash_pct:.0%}\n")
-    md.append(f"Line: {home} {-spread:+g}, total {total:g}. Sims {a.sims:,}. Lineups in pick order.\n")
+    md.append(f"Line: {home} {-spread:+g}, total {total:g}. Sims {a.sims:,}. Projections: {mode}. Lineups in pick order.\n")
     md.append("| # | CPT | FLEX | Salary | Mean | Win % | Cash % | Est. copies |")
     md.append("|---|---|---|---|---|---|---|---|")
     for r, j in enumerate(picks, 1):
@@ -310,7 +438,7 @@ def main(argv=None):
         for nm in names:
             p = P[nm]; w.writerow([nm, p["pos"], p["team"], p["sal"], p["csal"], round(p["proj"], 2), p["src"]])
     with open(os.path.join(a.out, "build.json"), "w") as f:
-        json.dump(dict(date=str(date), group=a.group, line=dict(home=home, spread=spread, total=total), field=a.field,
+        json.dump(dict(date=str(date), group=a.group, mode=mode, line=dict(home=home, spread=spread, total=total), field=a.field,
                        args=vars(a), lineups=out, set_win=set_win), f, indent=1)
     print("\n".join(md))
     return out

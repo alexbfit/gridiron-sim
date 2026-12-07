@@ -41,3 +41,34 @@ def test_build_is_legal(tmp_path):
         assert key not in seen; seen.add(key)
     rows = list(csv.reader(open(tmp_path / "o" / "dk_upload.csv")))
     assert rows[0] == ["CPT", "FLEX", "FLEX", "FLEX", "FLEX", "FLEX"] and len(rows) == 5
+
+
+def test_pipeline_mode(tmp_path, monkeypatch):
+    """--slate-key: board means + simulate.py matrix (faked here), kickers added, props pull applied."""
+    import numpy as np
+    import build_lineups as bl
+    import common
+    sal, _ = _files(tmp_path)
+    rows = list(csv.DictReader(open(sal)))
+    rng = np.random.default_rng(1)
+    board, matrix = [], {}
+    for r in rows:
+        if r["Roster Position"] != "FLEX" or r["Position"] == "K":
+            continue
+        mu = 4.0 + (int(r["Salary"]) / 1000.0)
+        pid = r["ID"]
+        board.append({"site_player_id": pid, "player_name": r["Name"], "position": r["Position"], "team": r["TeamAbbrev"],
+                      "salary": float(r["Salary"]), "mean": mu, "status": "O" if r["Name"] == "WR B2" else None,
+                      "injury_status": None, "props": (mu + 3 if r["Name"] == "QB A" else None), "props_src": ["kalshi"]})
+        matrix[pid] = rng.gamma(4, mu / 4, size=3000).astype(np.float32)
+    monkeypatch.setattr(bl, "load_board", lambda client, key, full=False: ({"slate_key": key}, board, {}, {}, matrix))
+    monkeypatch.setattr(common, "get_client", lambda *a, **k: None)
+    out = showdown.main(["--sal-file", sal, "--slate-key", "DK-2026-13-sd", "--spread", "3", "--total", "47",
+                         "--date", "2026-12-07", "--n", "3", "--field", "200", "--out", str(tmp_path / "p")])
+    assert len(out) == 3
+    used = {n for lu in out for n in [lu["cpt"]] + lu["flex"]}
+    assert "WR B2" not in used                                 # OUT on the board
+    players = {r["name"]: r for r in csv.DictReader(open(tmp_path / "p" / "players.csv"))}
+    assert players["K A"]["source"] == "implied" and players["QB A"]["source"] == "pipeline+props"
+    assert abs(float(players["QB A"]["proj"]) - (0.15 * 14.8 + 0.85 * 17.8)) < 0.05   # apply_props at 0.85
+    assert json.load(open(tmp_path / "p" / "build.json"))["mode"].startswith("full pipeline")
