@@ -57,6 +57,8 @@ jobs:
           python jobs/edges.py --out web/data/edges.json || { echo "edges skipped"; echo edges >> "$RUNNER_TEMP/failed_steps"; }
           # weekly matchup board (owner-only page): picks up the injury report as it is posted
           python jobs/matchups.py --latest --out web/data/matchups.json || { echo "matchups skipped"; echo matchups >> "$RUNNER_TEMP/failed_steps"; }
+          # Battle Royale draft board (owner-only page): picks up injuries, inactives and props as they post
+          python jobs/battle_royale_board.py --latest --out web/data/draft_board.json || { echo "draft board skipped"; echo draft_board >> "$RUNNER_TEMP/failed_steps"; }
       - name: Sportsbook player props merged with Kalshi (every Sunday-morning run until kickoff, or on request)
         if: ${{ always() }}
         env:
@@ -93,7 +95,7 @@ jobs:
           git config user.name "gridiron-bot"
           git config user.email "actions@users.noreply.github.com"
           git add web/data/edges.json
-          git add web/data/matchups.json 2>/dev/null || true
+          git add web/data/matchups.json web/data/draft_board.json data/battle_royale 2>/dev/null || true
           if git diff --cached --quiet; then echo "edges.json and matchups.json unchanged"; exit 0; fi
           git commit -m "edges: $(python -c 'import json;d=json.load(open("web/data/edges.json"));print(d["slate"], len(d["rows"]), "sides")')"
           git pull --rebase --autostash || true
