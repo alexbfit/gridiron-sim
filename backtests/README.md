@@ -62,6 +62,7 @@ House rules that came out of earlier rounds:
 | 11 | Nov 22 | Play-Action (198,176) | `backtests/fields/DK-2026-11-main_playaction_standings.csv.gz` |
 | 12 | Nov 29 | Play-Action (198,176) | `backtests/fields/DK-2026-12-main_playaction_standings.csv.gz` |
 | 12 | Nov 29 | Pocket Cup Qualifier (129,601) | `backtests/fields/DK-2026-12-main_pocketcup_standings_198189356.csv.gz` |
+| – | Nov 26 | Thanksgiving $2.5M Millionaire, 3-game slate (594,530) | `backtests/fields/DK-2026-thanksgiving_millionaire_standings_197897298.csv.gz` |
 | 13 | Dec 6 | Play-Action (196,671) | `backtests/fields/DK-2026-13-main_playaction_standings.csv.gz` |
 | 13 | Dec 6 | Front Four (8,917) | `backtests/fields/DK-2026-13-main_frontfour_standings_198394909.csv.gz` |
 | 13 | Dec 6 | First Down (111,873) | `backtests/fields/DK-2026-13-main_firstdown_standings_198386146.csv.gz` |
