@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-07",
+ "games": 4,
+ "sources": [
+  "odds api 3 games / 24 credits (40 players)",
+  "kalshi (55 players)"
+ ],
+ "odds_api": {
+  "events": 3,
+  "credits": 24,
+  "remaining": "18697"
+ },
+ "players": 59,
+ "full": 0,
+ "partial": 59,
+ "fallback": 0,
+ "dk_rows": 140,
+ "unmatched_props": 0,
+ "dd_check": {
+  "n": 46,
+  "mean_abs_diff": 0.023
+ }
+}
