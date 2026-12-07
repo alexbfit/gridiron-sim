@@ -7,7 +7,7 @@ Steps
  1. Salaries: DraftKings' public CSV for the draft group (contestTypeId 96 = Showdown). Or --sal-file.
  2. Line: the `games` row for the two teams on --date (spread_line is + when the home team is favoured).
     Override with --spread/--total (home spread, + = home favoured).
- 3. Projections: Kalshi player ladders -> props.raw_points -> props.calibrated (same as the 12/3 build).
+ 3. Projections: Kalshi player ladders (with --books, averaged with sportsbook props from The Odds API) -> props.raw_points -> props.calibrated (same as the 12/3 build).
     Kickers 0.33 x team implied + 0.7, DST from the opponent's implied total. Players with no Kalshi market
     get 0.7 x their DK season average (a fallback, flagged in players.csv). --set "Name=12.5" overrides.
  4. Sim: correlated draws (Gaussian copula, gamma marginals by rank re-ordering, same-game correlation rules).
@@ -76,6 +76,32 @@ def game_line(teams: list[str], date: dt.date) -> tuple[str, float, float] | Non
     return inv.get(r["home_team"], r["home_team"]), float(r["spread_line"]), float(r["total_line"])
 
 
+def merge_books(kal: dict, home: str, away: str) -> dict:
+    """Add sportsbook player props (The Odds API, ~6 credits for one game). Per market: mean of the book median and
+    the Kalshi median where both exist (same rule as props.merge_kalshi), else whichever exists."""
+    key = os.environ.get("ODDS_API_KEY")
+    if not key:
+        print("  sportsbook props: no ODDS_API_KEY - Kalshi only")
+        return kal
+    import props as pr
+    try:
+        books, _ = pr.from_api(key, [{"home_team": NFLVERSE.get(home, home), "away_team": NFLVERSE.get(away, away)}])
+    except (Exception, SystemExit) as e:
+        print(f"  sportsbook props failed ({e}) - Kalshi only")
+        return kal
+    out = {n: dict(lines=dict(r.get("lines") or {}), td=r.get("td"), src="kalshi") for n, r in kal.items()}
+    for n, (lines, td) in books.items():
+        rec = out.setdefault(n, dict(lines={}, td=None, src="books"))
+        for m, v in lines.items():
+            rec["lines"][m] = (rec["lines"][m] + v) / 2 if m in rec["lines"] else v
+        if td:
+            rec["td"] = (rec["td"] + td) / 2 if rec["td"] is not None else td
+        if rec["src"] == "kalshi":
+            rec["src"] = "books+kalshi"
+    print(f"  sportsbook props: {len(books)} players ({sum(1 for n in books if n in kal)} also on Kalshi)")
+    return out
+
+
 def load_kalshi(date: dt.date, path: str | None) -> dict:
     if path:
         return json.load(open(path))
@@ -106,7 +132,7 @@ def project(rows, kal, implied, overrides):
             proj = pr.calibrated(pos, pr.raw_points(lines, k.get("td") or 0.0))
             if not k.get("lines"):
                 proj = min(proj, 2.0)
-            src = "kalshi"
+            src = k.get("src", "kalshi")
         elif pos == "K":
             proj, src = 0.33 * implied[team] + 0.7, "implied"
         elif pos == "DST":
@@ -200,6 +226,7 @@ def main(argv=None):
     ap.add_argument("--spread", type=float, help="home spread, + = home favoured")
     ap.add_argument("--total", type=float)
     ap.add_argument("--set", action="append", default=[], help='"Name=points" projection override')
+    ap.add_argument("--books", action="store_true", help="also use sportsbook props (Odds API, ~6 credits)")
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--field", type=int, default=1111, help="contest size (entries)")
     ap.add_argument("--cash-pct", type=float, default=0.22, help="share of the field that cashes")
@@ -242,11 +269,13 @@ def main(argv=None):
     kal = load_kalshi(date, a.kalshi_file)
     with open(os.path.join(a.out, "kalshi.json"), "w") as f:
         json.dump(kal, f, indent=1)
+    if a.books:
+        kal = merge_books(kal, home, away)
     overrides = {s.split("=")[0].strip(): float(s.split("=")[1]) for s in a.set}
     P = project(rows, kal, implied, overrides)
-    n_k = sum(p["src"] == "kalshi" for p in P.values())
+    n_k = sum(p["src"] in ("kalshi", "books", "books+kalshi") for p in P.values())
     if n_k < 6:
-        raise SystemExit(f"only {n_k} players matched Kalshi markets for {date}: check --date or pass --kalshi-file")
+        raise SystemExit(f"only {n_k} players matched Kalshi/sportsbook markets for {date}: check --date or pass --kalshi-file")
     names = sorted(P, key=lambda n: -P[n]["proj"])
     for nm in names:
         p = P[nm]; print(f"  {nm:24} {p['pos']:3} {p['team']:3} ${p['sal']:>6} {p['proj']:5.1f}  {p['src']}")

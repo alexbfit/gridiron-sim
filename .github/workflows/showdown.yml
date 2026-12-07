@@ -8,7 +8,8 @@ name: showdown
 #   n      = lineups to build (in pick order: entering fewer = take from the top)
 #   field  = contest size, for the simulated win / cash rates
 #
-# Read-only on the database (reads the games line). Writes nothing to Supabase and never touches the main slate.
+# Projections: Kalshi ladders averaged with sportsbook props (~6 Odds API credits per run), the games-table
+# spread/total for kickers and DST. Read-only on the database (reads the games line). Writes nothing to Supabase and never touches the main slate.
 # Output: the run summary shows the lineups with win % and cash %; the "showdown-<group>" artifact holds
 # dk_upload.csv (DraftKings bulk upload), lineups.md, players.csv, salaries.csv, kalshi.json and build.json.
 
@@ -44,6 +45,7 @@ jobs:
     env:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       GROUP: ${{ github.event.inputs.group }}
       GDATE: ${{ github.event.inputs.date }}
       N: ${{ github.event.inputs.n }}
@@ -62,7 +64,7 @@ jobs:
           echo "$N$FIELD" | grep -Eq '^[0-9]+$' || { echo "n and field must be numbers"; exit 1; }
       - name: Build
         run: |
-          ARGS=(--group "$GROUP" --n "$N" --field "$FIELD" --out out/showdown)
+          ARGS=(--group "$GROUP" --books --n "$N" --field "$FIELD" --out out/showdown)
           [ -n "$GDATE" ] && ARGS+=(--date "$GDATE")
           python jobs/showdown.py "${ARGS[@]}" --extra "$EXTRA"
           cat out/showdown/lineups.md >> "$GITHUB_STEP_SUMMARY"
