@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "built_at": "2026-11-30T10:01:36.349823+00:00",
+ "built_at": "2026-12-07T10:02:15.531660+00:00",
  "source": "claude/gpp",
  "weeks": [
   {
@@ -1463,12 +1463,138 @@
     ]
    },
    "recap": "recap_2026_wk12.md"
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "slate_key": "DK-2026-13-main",
+   "site": "DK",
+   "scored_at": "2026-12-07T10:01:46.319427+00:00",
+   "lineups": {
+    "n": 50,
+    "avg_pts": 120.0,
+    "best_pts": 169.4,
+    "avg_proj": 127.2,
+    "beat_pct": null,
+    "best_beat_pct": null,
+    "sim_pct": 0.419,
+    "best_rank": null,
+    "entries": null,
+    "field_median_pts": null,
+    "top1_lineups": null,
+    "cash_pct": null,
+    "real_roi": null,
+    "avg_vs_field_median": null
+   },
+   "flashback": {
+    "present": false,
+    "consensus_roi": null,
+    "field_mean_roi": null,
+    "field_median_roi": null,
+    "field_p90_roi": null,
+    "beats_pct": null,
+    "consensus_cash": null,
+    "consensus_top1": null,
+    "model_roi": null,
+    "model_beats_pct": null,
+    "model_top1": null,
+    "fee": null,
+    "payout": null,
+    "sims": null
+   },
+   "dupes": null,
+   "real_money": null,
+   "accuracy": {
+    "n": 118,
+    "r": 0.535,
+    "mae": 5.74,
+    "bias": -0.9,
+    "coverage": {
+     "p10": 0.093,
+     "p90": 0.864
+    },
+    "actual_source": "stats"
+   },
+   "news": {
+    "graded": 38,
+    "helped": 20,
+    "helped_pct": 0.5263,
+    "hi_conf_graded": 25,
+    "hi_conf_helped_pct": 0.44,
+    "notes_filed": 190
+   },
+   "what_won": {
+    "game_id": "2026_13_SF_NYG",
+    "matchup": "NYG vs SF",
+    "qb": "J.J. McCarthy",
+    "qb_team": "NYG",
+    "qb_actual": 16.02,
+    "top_lineups": 10,
+    "lineups_in_game": 5,
+    "lineups_with_qb": 5,
+    "line": "J.J. McCarthy (NYG) was in 5 of our top 10 lineups and scored 16.0"
+   },
+   "misses": {
+    "over": [
+     {
+      "player": "Jayden Daniels",
+      "pos": "QB",
+      "team": "WAS",
+      "proj": 19.12,
+      "actual": 0.4,
+      "diff": -18.72
+     },
+     {
+      "player": "Chris Olave",
+      "pos": "WR",
+      "team": "NO",
+      "proj": 14.09,
+      "actual": 1.9,
+      "diff": -12.19
+     },
+     {
+      "player": "Bijan Robinson",
+      "pos": "RB",
+      "team": "ATL",
+      "proj": 24.04,
+      "actual": 15.2,
+      "diff": -8.84
+     }
+    ],
+    "under": [
+     {
+      "player": "Justin Jefferson",
+      "pos": "WR",
+      "team": "MIN",
+      "proj": 14.23,
+      "actual": 43.9,
+      "diff": 29.67
+     },
+     {
+      "player": "Rome Odunze",
+      "pos": "WR",
+      "team": "CHI",
+      "proj": 11.51,
+      "actual": 32.9,
+      "diff": 21.39
+     },
+     {
+      "player": "Carnell Tate",
+      "pos": "WR",
+      "team": "TEN",
+      "proj": 15.02,
+      "actual": 33.7,
+      "diff": 18.68
+     }
+    ]
+   },
+   "recap": "recap_2026_wk13.md"
   }
  ],
  "totals": {
-  "weeks": 11,
+  "weeks": 12,
   "weeks_with_flashback": 6,
-  "lineups": 520,
+  "lineups": 570,
   "consensus_roi": 0.1138,
   "field_mean_roi": -0.216,
   "consensus_roi_vs_field": 0.3297,
