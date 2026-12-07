@@ -73,7 +73,7 @@ jobs:
         run: |
           F="$RUNNER_TEMP/DKSalaries_sd_${GROUP}.csv"
           curl -sSf -A "Mozilla/5.0" "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=96&draftGroupId=${GROUP}" -o "$F"
-          head -1 "$F" | grep -q '^Position,' || { echo "unexpected CSV header:"; head -2 "$F"; exit 1; }
+          head -1 "$F" | sed 's/^\xEF\xBB\xBF//' | grep -q '^Position,' || { echo "unexpected CSV header:"; head -2 "$F"; exit 1; }
           grep -q ',CPT,' "$F" || { echo "no CPT rows: not a Showdown draft group (use side-slate)"; exit 1; }
           python - "$F" "$RUNNER_TEMP/flex.csv" <<'PY'
           import csv, sys
@@ -87,7 +87,7 @@ jobs:
           PY
           python - "$RUNNER_TEMP/flex.csv" >> "$GITHUB_ENV" <<'PY'
           import csv, sys
-          rows = list(csv.DictReader(open(sys.argv[1])))
+          rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")))
           gi = rows[0].get("Game Info", "")
           away, home = gi.split("@")[0], gi.split("@")[1].split()[0]
           print(f"STYPE=sd{away.lower()}{home.lower()}")
