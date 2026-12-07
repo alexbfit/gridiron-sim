@@ -1,0 +1,320 @@
+"""
+DraftKings NFL Showdown (Captain Mode) builder for any single game.
+
+  python jobs/showdown.py --group 157416 --n 5 --field 1111 [--date 2026-12-07] [--out out/showdown]
+
+Steps
+ 1. Salaries: DraftKings' public CSV for the draft group (contestTypeId 96 = Showdown). Or --sal-file.
+ 2. Line: the `games` row for the two teams on --date (spread_line is + when the home team is favoured).
+    Override with --spread/--total (home spread, + = home favoured).
+ 3. Projections: Kalshi player ladders -> props.raw_points -> props.calibrated (same as the 12/3 build).
+    Kickers 0.33 x team implied + 0.7, DST from the opponent's implied total. Players with no Kalshi market
+    get 0.7 x their DK season average (a fallback, flagged in players.csv). --set "Name=12.5" overrides.
+ 4. Sim: correlated draws (Gaussian copula, gamma marginals by rank re-ordering, same-game correlation rules).
+ 5. Every legal lineup ($50K cap, both teams, CPT 1.5x salary and points) scored on its mean; the best
+    --pool by mean are scored in every sim.
+ 6. Field: --field - 1 rival lineups drawn from the legal lineups, weighted by exp((mean - best) / T) with a
+    penalty for unspent salary. A stand-in for the public, not fitted to this contest.
+ 7. Portfolio: greedy, each pick adds the most sims where the set wins outright; --cpt-cap per captain;
+    --max-copies drops lineups the field model expects to be duplicated.
+ 8. Each lineup's win rate (beats every rival; ties split) and cash rate (at or above the field's
+    --cash-pct line) in the sim. Output: DK upload CSV, lineups.md, players.csv, build.json.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import io
+import itertools
+import json
+import os
+import sys
+import urllib.request
+from collections import Counter
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import norm_name  # noqa: E402
+
+CAP = 50000
+CSV_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=96&draftGroupId={dg}"
+CV = {"QB": 0.38, "RB": 0.62, "WR": 0.72, "TE": 0.78, "K": 0.55, "DST": 0.85}
+NFLVERSE = {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}   # DK abbrev -> games table abbrev
+
+
+# ------------------------------------------------------------------ inputs
+def load_salaries(group: int | None, path: str | None) -> list[dict]:
+    if path:
+        text = open(path, encoding="utf-8-sig").read()
+    else:
+        req = urllib.request.Request(CSV_URL.format(dg=group), headers={"User-Agent": "Mozilla/5.0"})
+        text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8-sig")
+    rows = list(csv.DictReader(io.StringIO(text)))
+    if not rows or "Roster Position" not in rows[0]:
+        raise SystemExit(f"unexpected salary file: {text[:200]!r}")
+    if not any(r["Roster Position"] == "CPT" for r in rows):
+        raise SystemExit("no CPT rows: this is not a Showdown draft group")
+    return rows
+
+
+def game_line(teams: list[str], date: dt.date) -> tuple[str, float, float] | None:
+    """(home team DK abbrev, home spread (+ = home favoured), total) from Supabase `games`, or None."""
+    U, K = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    if not (U and K):
+        return None
+    inv = {v: k for k, v in NFLVERSE.items()}
+    t = [NFLVERSE.get(x, x) for x in teams]
+    q = (f"{U}/rest/v1/games?select=home_team,away_team,spread_line,total_line&gameday=eq.{date.isoformat()}"
+         f"&home_team=in.({','.join(t)})&away_team=in.({','.join(t)})")
+    req = urllib.request.Request(q, headers={"apikey": K, "Authorization": f"Bearer {K}"})
+    rows = json.load(urllib.request.urlopen(req, timeout=30))
+    if not rows or rows[0]["spread_line"] is None or rows[0]["total_line"] is None:
+        return None
+    r = rows[0]
+    return inv.get(r["home_team"], r["home_team"]), float(r["spread_line"]), float(r["total_line"])
+
+
+def load_kalshi(date: dt.date, path: str | None) -> dict:
+    if path:
+        return json.load(open(path))
+    import kalshi
+    return kalshi.kalshi_lines(date, verbose=True)
+
+
+# ------------------------------------------------------------------ projections
+def project(rows, kal, implied, overrides):
+    import props as pr
+    flex = [r for r in rows if r["Roster Position"] == "FLEX"]
+    cpt = {r["Name"]: r for r in rows if r["Roster Position"] == "CPT"}
+    teams = sorted({r["TeamAbbrev"] for r in flex})
+    opp = {teams[0]: teams[1], teams[1]: teams[0]}
+    P = {}
+    for r in flex:
+        name, pos, team = r["Name"], r["Position"], r["TeamAbbrev"]
+        if (r.get("Status") or "").upper() in ("IR", "O", "OUT", "SUSP", "PUP"):
+            continue
+        src, proj = None, None
+        k = kal.get(norm_name(name))
+        if name in overrides:
+            proj, src = overrides[name], "set"
+        elif pos in ("QB", "RB", "WR", "TE") and k and (k.get("lines") or k.get("td")):
+            lines = dict(k.get("lines") or {})
+            if "player_receptions" in lines and "player_reception_yds" not in lines:
+                lines["player_reception_yds"] = lines["player_receptions"] * {"RB": 7.0, "WR": 11.5, "TE": 10.0}.get(pos, 9.0)
+            proj = pr.calibrated(pos, pr.raw_points(lines, k.get("td") or 0.0))
+            if not k.get("lines"):
+                proj = min(proj, 2.0)
+            src = "kalshi"
+        elif pos == "K":
+            proj, src = 0.33 * implied[team] + 0.7, "implied"
+        elif pos == "DST":
+            proj, src = max(1.5, 11 - 0.3 * implied[opp[team]]) + 1.5, "implied"
+        else:
+            avg = float(r.get("AvgPointsPerGame") or 0)
+            if avg >= 2.0:
+                proj, src = 0.7 * avg, "dk-avg"
+        if proj is None or proj < 1.0 or name not in cpt:
+            continue
+        P[name] = dict(pos=pos, team=team, sal=int(r["Salary"]), csal=int(cpt[name]["Salary"]), proj=float(proj),
+                       src=src, id=r["Name + ID"], cid=cpt[name]["Name + ID"])
+    return P
+
+
+def rho(A, B):
+    same = A["team"] == B["team"]; pa, pb = A["pos"], B["pos"]; pair = {pa, pb}; rec = {"WR", "TE"}
+    if same:
+        if "QB" in pair and pair & rec: return 0.38
+        if pair == {"QB", "RB"}: return 0.10
+        if pa in rec and pb in rec: return -0.08
+        if pair == {"RB"}: return -0.30
+        if "RB" in pair and pair & rec: return -0.05
+        if pair == {"K", "QB"}: return 0.15
+        if "K" in pair: return 0.03
+        if pair == {"DST", "RB"}: return 0.18
+        if "DST" in pair: return 0.02
+    else:
+        if pair == {"QB"}: return 0.18
+        if pair == {"DST", "QB"}: return -0.38
+        if "DST" in pair and pair & rec: return -0.22
+        if pair == {"DST", "RB"}: return -0.18
+        if pair == {"DST", "K"}: return -0.20
+        if pair == {"DST"}: return 0.10
+        if "QB" in pair and pair & rec: return 0.10
+        if pa in rec and pb in rec: return 0.06
+    return 0.0
+
+
+def simulate(P, names, S, rng):
+    n = len(names)
+    C = np.eye(n)
+    for i, j in itertools.combinations(range(n), 2):
+        C[i, j] = C[j, i] = rho(P[names[i]], P[names[j]])
+    w, V = np.linalg.eigh(C)
+    C = (V * np.clip(w, 1e-3, None)) @ V.T
+    d = np.sqrt(np.diag(C)); C = C / d[:, None] / d[None, :]
+    Z = rng.multivariate_normal(np.zeros(n), C, size=S)
+    X = np.zeros((S, n), dtype=np.float32)
+    for j, nm in enumerate(names):
+        mu = P[nm]["proj"]; cv = CV[P[nm]["pos"]] * (1.0 if mu >= 8 else 1.0 + (8 - mu) * 0.08); k = 1 / cv ** 2
+        g = np.sort(rng.gamma(k, mu / k, size=S))
+        X[np.argsort(Z[:, j]), j] = g          # gamma marginal, copula ranks
+        if P[nm]["pos"] == "DST":
+            X[:, j] -= 1.0
+    return X
+
+
+# ------------------------------------------------------------------ lineups
+def enumerate_lineups(P, names, min_sal):
+    idx = {nm: i for i, nm in enumerate(names)}
+    team = np.array([P[n]["team"] for n in names]); sal = np.array([P[n]["sal"] for n in names])
+    csal = np.array([P[n]["csal"] for n in names]); mu = np.array([P[n]["proj"] for n in names])
+    t0 = team[0]
+    combos = np.array(list(itertools.combinations(range(len(names)), 5)), dtype=np.int16)
+    fs = sal[combos].sum(1); fm = mu[combos].sum(1); fa = (team[combos] == t0).sum(1)
+    out = []
+    for c in range(len(names)):
+        ok = ~(combos == c).any(1)
+        tot = fs + csal[c]
+        n_t0 = fa + (team[c] == t0)
+        ok &= (tot <= CAP) & (tot >= min_sal) & (n_t0 >= 1) & (n_t0 <= 5)
+        for k in np.nonzero(ok)[0]:
+            out.append((c, k))
+    L = np.array([(c,) + tuple(combos[k]) for c, k in out], dtype=np.int16)
+    means = 1.5 * mu[L[:, 0]] + mu[L[:, 1:]].sum(1)
+    sals = csal[L[:, 0]] + sal[L[:, 1:]].sum(1)
+    return L, means, sals
+
+
+def scores(X, L):
+    return 1.5 * X[:, L[:, 0]] + X[:, L[:, 1]] + X[:, L[:, 2]] + X[:, L[:, 3]] + X[:, L[:, 4]] + X[:, L[:, 5]]
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--group", type=int)
+    ap.add_argument("--sal-file")
+    ap.add_argument("--kalshi-file")
+    ap.add_argument("--date", help="game date (ET), default today")
+    ap.add_argument("--spread", type=float, help="home spread, + = home favoured")
+    ap.add_argument("--total", type=float)
+    ap.add_argument("--set", action="append", default=[], help='"Name=points" projection override')
+    ap.add_argument("--n", type=int, default=5)
+    ap.add_argument("--field", type=int, default=1111, help="contest size (entries)")
+    ap.add_argument("--cash-pct", type=float, default=0.22, help="share of the field that cashes")
+    ap.add_argument("--cpt-cap", type=int, default=2)
+    ap.add_argument("--max-copies", type=float, default=3.0)
+    ap.add_argument("--temp", type=float, default=4.0, help="field softness (points)")
+    ap.add_argument("--sims", type=int, default=10000)
+    ap.add_argument("--pool", type=int, default=4000)
+    ap.add_argument("--min-sal", type=int, default=44000)
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--out", default="out/showdown")
+    ap.add_argument("--extra", default="", help="more flags as one string (the workflow's free-text input)")
+    a = ap.parse_args(argv)
+    if a.extra.strip():
+        import shlex
+        a = ap.parse_args((argv if argv is not None else sys.argv[1:]) + shlex.split(a.extra))
+    if not (a.group or a.sal_file):
+        ap.error("--group or --sal-file")
+    date = dt.date.fromisoformat(a.date) if a.date else (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()
+    os.makedirs(a.out, exist_ok=True)
+    rng = np.random.default_rng(a.seed)
+
+    rows = load_salaries(a.group, a.sal_file)
+    with open(os.path.join(a.out, "salaries.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    teams = sorted({r["TeamAbbrev"] for r in rows})
+    gi = rows[0].get("Game Info", "")
+    home = gi.split("@")[1].split()[0] if "@" in gi else teams[1]
+    if a.spread is not None and a.total is not None:
+        line = (home, a.spread, a.total)
+    else:
+        line = game_line(teams, date)
+        if not line:
+            raise SystemExit("no line in the games table: pass --spread and --total")
+    home, spread, total = line
+    away = [t for t in teams if t != home][0]
+    implied = {home: (total + spread) / 2, away: (total - spread) / 2}
+    print(f"{away} @ {home}  {home} {-spread:+g}, total {total:g}  implied {home} {implied[home]:.2f}, {away} {implied[away]:.2f}")
+
+    kal = load_kalshi(date, a.kalshi_file)
+    with open(os.path.join(a.out, "kalshi.json"), "w") as f:
+        json.dump(kal, f, indent=1)
+    overrides = {s.split("=")[0].strip(): float(s.split("=")[1]) for s in a.set}
+    P = project(rows, kal, implied, overrides)
+    n_k = sum(p["src"] == "kalshi" for p in P.values())
+    if n_k < 6:
+        raise SystemExit(f"only {n_k} players matched Kalshi markets for {date}: check --date or pass --kalshi-file")
+    names = sorted(P, key=lambda n: -P[n]["proj"])
+    for nm in names:
+        p = P[nm]; print(f"  {nm:24} {p['pos']:3} {p['team']:3} ${p['sal']:>6} {p['proj']:5.1f}  {p['src']}")
+
+    X = simulate(P, names, a.sims, rng)
+    L, means, sals = enumerate_lineups(P, names, a.min_sal)
+    print(f"{len(L):,} legal lineups")
+
+    # field: softmax over every legal lineup, with an unspent-salary penalty
+    logit = (means - means.max()) / a.temp - (CAP - sals) / 1000 * 0.25
+    pf = np.exp(logit - logit.max()); pf /= pf.sum()
+    rivals = a.field - 1
+    copies = pf * rivals
+    fidx = rng.choice(len(L), size=rivals, p=pf)
+    FS = scores(X, L[fidx])                                  # sims x rivals
+    fmax = FS.max(1)
+    cash_rank = max(1, int(round(a.cash_pct * a.field)))
+    cash_line = np.partition(FS, rivals - cash_rank, axis=1)[:, rivals - cash_rank]   # rival at that rank
+
+    order = np.argsort(-means)[: a.pool]
+    CS = scores(X, L[order])                                 # sims x pool
+    win = (CS > fmax[:, None]).astype(np.float32) + 0.5 * (CS == fmax[:, None])
+    cash = CS >= cash_line[:, None]
+
+    picks, covered, cpt_n = [], np.zeros(a.sims, bool), Counter()
+    for _ in range(a.n):
+        gain = ((win > 0) & ~covered[:, None]).sum(0).astype(float) + 1e-3 * win.mean(0)
+        for j in range(len(order)):
+            c = L[order[j], 0]
+            if j in picks or cpt_n[c] >= a.cpt_cap or copies[order[j]] > a.max_copies:
+                gain[j] = -1
+        j = int(np.argmax(gain))
+        if gain[j] < 0:
+            break
+        picks.append(j); covered |= win[:, j] > 0; cpt_n[L[order[j], 0]] += 1
+
+    out, md = [], []
+    md.append(f"# Showdown {away} @ {home} ({date}), field {a.field:,}, cash line top {a.cash_pct:.0%}\n")
+    md.append(f"Line: {home} {-spread:+g}, total {total:g}. Sims {a.sims:,}. Lineups in pick order.\n")
+    md.append("| # | CPT | FLEX | Salary | Mean | Win % | Cash % | Est. copies |")
+    md.append("|---|---|---|---|---|---|---|---|")
+    for r, j in enumerate(picks, 1):
+        li = L[order[j]]; nm = [names[i] for i in li]
+        wr, cr = float(win[:, j].mean()), float(cash[:, j].mean())
+        out.append(dict(rank=r, cpt=nm[0], flex=nm[1:], salary=int(sals[order[j]]), mean=round(float(means[order[j]]), 1),
+                        win=wr, cash=cr, copies=round(float(copies[order[j]]), 2),
+                        ids=[P[nm[0]]["cid"]] + [P[x]["id"] for x in nm[1:]]))
+        md.append(f"| {r} | {nm[0]} | {', '.join(nm[1:])} | ${int(sals[order[j]]):,} | {means[order[j]]:.1f} | "
+                  f"{wr:.2%} | {cr:.1%} | {copies[order[j]]:.1f} |")
+    set_win = float(covered.mean())
+    md.append(f"\nChance one of these {len(picks)} wins: {set_win:.2%} (one random entry: {1 / a.field:.2%}).")
+    md.append("Field and correlations are models, not fitted to this contest; treat rates as rough.")
+    with open(os.path.join(a.out, "lineups.md"), "w") as f:
+        f.write("\n".join(md) + "\n")
+    with open(os.path.join(a.out, "dk_upload.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["CPT", "FLEX", "FLEX", "FLEX", "FLEX", "FLEX"])
+        for o in out:
+            w.writerow(o["ids"])
+    with open(os.path.join(a.out, "players.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["name", "pos", "team", "salary", "cpt_salary", "proj", "source"])
+        for nm in names:
+            p = P[nm]; w.writerow([nm, p["pos"], p["team"], p["sal"], p["csal"], round(p["proj"], 2), p["src"]])
+    with open(os.path.join(a.out, "build.json"), "w") as f:
+        json.dump(dict(date=str(date), group=a.group, line=dict(home=home, spread=spread, total=total), field=a.field,
+                       args=vars(a), lineups=out, set_win=set_win), f, indent=1)
+    print("\n".join(md))
+    return out
+
+
+if __name__ == "__main__":
+    main()

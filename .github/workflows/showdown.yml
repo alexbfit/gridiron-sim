@@ -1,0 +1,73 @@
+name: showdown
+
+# DraftKings NFL Showdown (Captain Mode) lineups for any single game. Run it from the Actions tab:
+# "showdown" -> Run workflow. GitHub can reach DraftKings and Kalshi, so nothing has to be downloaded by hand.
+#
+#   group  = DraftKings DraftGroupId of the Showdown (lobby: GameType Showdown, contestTypeId 96), e.g. 157416
+#   date   = game date in ET (YYYY-MM-DD); blank = today. Picks the Kalshi markets and the games-table line.
+#   n      = lineups to build (in pick order: entering fewer = take from the top)
+#   field  = contest size, for the simulated win / cash rates
+#
+# Read-only on the database (reads the games line). Writes nothing to Supabase and never touches the main slate.
+# Output: the run summary shows the lineups with win % and cash %; the "showdown-<group>" artifact holds
+# dk_upload.csv (DraftKings bulk upload), lineups.md, players.csv, salaries.csv, kalshi.json and build.json.
+
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: "DraftKings DraftGroupId (Showdown)"
+        required: true
+      date:
+        description: "game date ET, YYYY-MM-DD (blank = today)"
+        required: false
+        default: ""
+      n:
+        description: "lineups"
+        required: false
+        default: "5"
+      field:
+        description: "contest entries (for win / cash rates)"
+        required: false
+        default: "1111"
+      extra:
+        description: 'extra flags, e.g. --spread 6.5 --total 51.5 --set "Kendre Miller=6"'
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  showdown:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      GROUP: ${{ github.event.inputs.group }}
+      GDATE: ${{ github.event.inputs.date }}
+      N: ${{ github.event.inputs.n }}
+      FIELD: ${{ github.event.inputs.field }}
+      EXTRA: ${{ github.event.inputs.extra }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Check inputs
+        run: |
+          echo "$GROUP" | grep -Eq '^[0-9]{5,8}$' || { echo "group must be a DraftGroupId number"; exit 1; }
+          [ -z "$GDATE" ] || echo "$GDATE" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' || { echo "date must be YYYY-MM-DD"; exit 1; }
+          echo "$N$FIELD" | grep -Eq '^[0-9]+$' || { echo "n and field must be numbers"; exit 1; }
+      - name: Build
+        run: |
+          ARGS=(--group "$GROUP" --n "$N" --field "$FIELD" --out out/showdown)
+          [ -n "$GDATE" ] && ARGS+=(--date "$GDATE")
+          python jobs/showdown.py "${ARGS[@]}" --extra "$EXTRA"
+          cat out/showdown/lineups.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: showdown-${{ github.event.inputs.group }}
+          path: out/showdown/
