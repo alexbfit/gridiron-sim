@@ -23,7 +23,10 @@
     var k = state.picks.length, total = T * eng.R;
     return { avail: avail, bySeat: bySeat, k: k, total: total, done: k >= total, onSeat: k < total ? eng.seatAt(k) : -1 };
   }
-  function label(i) { var p = D.players[i]; return esc(p.n) + '<span class="db-pos ' + p.p + '">' + p.p + "</span>"; }
+  function label(i) {
+    var p = D.players[i];
+    return esc(p.n) + '<span class="db-pos ' + p.p + '">' + p.p + "</span>" + (p.s ? '<span class="db-stat">' + esc(p.s) + "</span>" : "");
+  }
   function times(u) { return (u / (D.meta.podium / D.meta.entries)).toFixed(u > 0.01 ? 0 : 1) + "× field"; }
   function pct(v) { return Math.round(100 * v) + "%"; }
   function tagsFor(i, mine) {
@@ -80,7 +83,8 @@
     D.players.forEach(function (p, i) {
       if (!d.avail[i] || (pf && p.p !== pf) || (q && p.n.toLowerCase().indexOf(q) < 0)) return;
       rows.push('<button class="db-row" type="button" data-i="' + i + '"><span class="rk">' + Math.round(p.adp) + '</span><span class="nm">' + label(i) +
-        '</span><span class="val">' + p.proj.toFixed(1) + '</span><span class="meta">' + esc(p.t) + " v " + esc(p.o) + " · best case " + p.p90.toFixed(0) + " · our rank " + Math.round(room.rank[i]) + "</span></button>");
+        '</span><span class="val">' + (p.nos ? "–" : p.proj.toFixed(1)) + '</span><span class="meta">' + esc(p.t) + " v " + esc(p.o) +
+        (p.nos ? " · no numbers yet: our data had him out when this was built" : " · best case " + p.p90.toFixed(0) + " · our rank " + Math.round(room.rank[i])) + "</span></button>");
     });
     $("poolList").innerHTML = rows.join("") || '<p class="db-note">Nobody left matches. Clear the search, or use "Pick was someone not listed".</p>';
     $("poolSub").textContent = d.done ? "" : "tap a player when " + (d.onSeat === state.seat ? "you take him" : "spot " + (d.onSeat + 1) + " takes him");

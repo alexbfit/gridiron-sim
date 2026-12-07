@@ -6,7 +6,7 @@ function b64bytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i
 function BRData(recs) {
   var meta = recs.filter(function (r) { return r.kind === "meta"; })[0];
   var players = recs.filter(function (r) { return r.kind === "player"; }).map(function (p) {
-    return { n: p.n, p: p.p, t: p.t, o: p.o, adp: p.adp, proj: p.proj, p90: p.p90, x: b64bytes(p.x), pc: POS.indexOf(p.p) };
+    return { n: p.n, p: p.p, t: p.t, o: p.o, adp: p.adp, proj: p.proj, p90: p.p90, x: b64bytes(p.x), pc: POS.indexOf(p.p), s: p.s || "", nos: !!p.nos };
   });
   var u16 = function (s) { var b = b64bytes(s), a = new Float32Array(b.length / 2); for (var i = 0; i < a.length; i++) a[i] = (b[2 * i] | (b[2 * i + 1] << 8)) / 10; return a; };
   var rooms = recs.filter(function (r) { return r.kind === "room"; }).map(function (r) {
@@ -58,7 +58,10 @@ function BREngine(D, room, seed) {
   function twins(ro) {
     if (ro.length < R) return 0;
     var b = ro.slice().sort(function (a, c) { return a - c; }), h = 2166136261;
-    for (var i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 16777619) >>> 0; }
+    for (var i = 0; i < b.length; i++) {                            /* two bytes per player, low byte first */
+      h ^= b[i] & 255; h = Math.imul(h, 16777619) >>> 0;
+      h ^= (b[i] >>> 8) & 255; h = Math.imul(h, 16777619) >>> 0;
+    }
     var a = room.sevens, lo = 0, hi = a.length;
     while (lo < hi) { var m = (lo + hi) >> 1; if (a[m] < h) lo = m + 1; else hi = m; }
     var c = 0; while (lo + c < a.length && a[lo + c] === h) c++;
@@ -76,9 +79,11 @@ function BREngine(D, room, seed) {
     return sc;
   }
   function countsOf(bySeat) { return bySeat.map(function (l) { var c = [0, 0, 0, 0]; l.forEach(function (i) { if (i >= 0) c[pos[i]]++; }); return c; }); }
+  /* Players listed out with no numbers of ours: real drafters pass on them, so simulated drafters do too. */
+  var OUTISH = /^(OUT|O|IR|D|PUP|SUSP|NA|NFI|DND)$/i, skip = P.map(function (p) { return p.nos && OUTISH.test(p.s || ""); });
   function noisyOrder(avail) {
     var live = [], key = new Float64Array(n);
-    for (var i = 0; i < n; i++) if (avail[i]) { live.push(i); key[i] = adp[i] + E.noise * (1 + E.adp_sd * adp[i]) * gauss(); }
+    for (var i = 0; i < n; i++) if (avail[i] && !skip[i]) { live.push(i); key[i] = adp[i] + E.noise * (1 + E.adp_sd * adp[i]) * gauss(); }
     return live.sort(function (a, b) { return key[a] - key[b]; });
   }
   function oppPick(order, gone, cs, finalRound) {

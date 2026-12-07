@@ -102,10 +102,10 @@ def test_board_data_file(tmp_path):
     assert len(line) == 200 and len(room["rank"]) == len(data["players"])
     sevens = np.frombuffer(base64.b64decode(room["sevens"]), dtype=np.uint32)
     assert 0 < len(sevens) <= room["field"] and (np.diff(sevens.astype(np.int64)) >= 0).all()
-    h = 2166136261                                                     # the browser's hash, byte by byte
-    for b in (1, 2, 3):
+    h = 2166136261                                                     # the browser's hash: two bytes per player, low first
+    for b in (1, 0, 2, 0, 300 & 255, 300 >> 8):
         h = ((h ^ b) * 16777619) & 0xFFFFFFFF
-    assert int(bb.fnv(np.array([[1, 2, 3]], dtype=np.uint8))[0]) == h
+    assert int(bb.fnv(np.array([[1, 2, 300]], dtype=np.uint16))[0]) == h
     path = bb.write(data, tmp_path)
     recs = json.loads(path.read_text())
     assert recs[0]["kind"] == "meta" and recs[0]["podium"] == 3 and sum(r["kind"] == "player" for r in recs) == len(data["players"])
@@ -148,3 +148,37 @@ def test_site_draft_board_is_owner_only_and_matches_the_engine():
     alone = (root / "jobs" / "battle_royale_board.html").read_text().split('<script id="engine">\n', 1)[1].split("</script>", 1)[0]
     site = (root / "web" / "assets" / "draft-engine.js").read_text()
     assert site.endswith(alone) and site.index(alone) < 400
+
+
+def test_board_lists_every_draftkings_player(tmp_path):
+    """A player DraftKings lets you draft must be on the board even when our numbers drop him (e.g. listed out on
+    Tuesday, active on Sunday), so his pick can be marked; and a pool bigger than 255 players must work."""
+    import base64, csv
+    import battle_royale_board as bb
+    pool, adp, contest, field = setup()
+    order = np.argsort(adp)
+    path = tmp_path / "snake.csv"
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["Position", "Name + ID", "Name", "ID", "Roster Position", "Salary", "Game Info", "TeamAbbrev", "AvgPointsPerGame", "Status"])
+        for k, i in enumerate(order):
+            t, o = pool["team"][i], pool["opp"][i]
+            w.writerow([pool["pos"][i], "", pool["name"][i], k, "", k + 2, f"{t}@{o} 12/06/2026 01:00PM ET", t, 0, ""])
+        w.writerow(["WR", "", "Christian Watson", 999, "", 1, "GB@NO 12/06/2026 01:00PM ET", "GB", 19.4, "Q"])   # ranked first, no numbers
+        for k in range(300):                                                                          # a long tail
+            w.writerow(["TE", "", f"Depth Player {k}", 1000 + k, "", 500 + k, "GB@NO 12/06/2026 01:00PM ET", "NO", 0, "O" if k % 2 else ""])
+        w.writerow(["K", "", "A Kicker", 5000, "", 3, "GB@NO 12/06/2026 01:00PM ET", "GB", 7, ""])        # not a Battle Royale position
+    snake = bb.read_snake(path)
+    assert len(snake) == len(adp) + 301 and {r["pos"] for r in snake} <= {"QB", "RB", "WR", "TE"}
+    w = next(r for r in snake if r["name"] == "Christian Watson")
+    assert (w["team"], w["opp"], w["status"]) == ("GB", "NO", "Q")
+    data = bb.build({"slate_key": "DK-2026-13-main"}, pool, adp, contest, field_size=600, pods=(6,), snake=snake)
+    P = data["players"]
+    assert len(P) == len(snake) > 255 and [p["adp"] for p in P] == list(range(1, len(P) + 1))
+    assert P[0]["n"] == "Christian Watson" and P[0]["nos"] == 1 and P[0]["proj"] == 0 and P[0]["s"] == "Q"
+    assert not any(np.frombuffer(base64.b64decode(P[0]["x"]), dtype=np.uint8))
+    assert sum(1 for p in P if not p.get("nos")) == len(adp)                # everyone we have numbers for kept them
+    room = data["rooms"][0]
+    assert room["rank"][0] == 999.0 and len(room["rank"]) == len(P)
+    sev = np.frombuffer(base64.b64decode(room["sevens"]), dtype=np.uint32)
+    assert len(sev) > 0                                                     # field sevens map onto the longer list

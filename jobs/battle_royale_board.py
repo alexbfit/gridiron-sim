@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import csv
 import datetime as dt
 import json
 import sys
@@ -39,45 +40,97 @@ def b64(a):
 
 
 def fnv(rows):
-    """32-bit FNV-1a of each row of bytes (the board computes the same in the browser)."""
+    """32-bit FNV-1a of each row of player indices, two bytes each, low byte first (the board computes the same in
+    the browser)."""
+    rows = np.ascontiguousarray(np.asarray(rows, dtype="<u2")).view(np.uint8).reshape(len(rows), -1)
     h = np.full(rows.shape[0], 2166136261, dtype=np.uint64)
     for j in range(rows.shape[1]):
         h = ((h ^ rows[:, j].astype(np.uint64)) * np.uint64(16777619)) & np.uint64(0xFFFFFFFF)
     return h.astype(np.uint32)
 
 
-def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, log=lambda *a: None):
+def read_snake(path):
+    """Every player in a DraftKings Snake pool CSV: name, position, team, opponent, default rank, status."""
+    out = []
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            pos = (r.get("Position") or "").strip()
+            try:
+                rank = float(r.get("Salary") or "")
+            except ValueError:
+                continue
+            if pos not in POS:
+                continue
+            team = (r.get("TeamAbbrev") or "").strip()
+            a, _, b = ((r.get("Game Info") or "").split() or [""])[0].partition("@")
+            out.append({"name": (r.get("Name") or "").strip(), "pos": pos, "team": team, "opp": b if team == a else a if team == b else "",
+                        "rank": rank, "status": (r.get("Status") or "").strip()})
+    return out
+
+
+def board_players(pool, adp, snake=None):
+    """Who the board lists, in default-rank order: (pool index or -1, name, pos, team, opp, status), and each one's
+    rank on the board (1 = first). With DraftKings' Snake pool, that is EVERY player DraftKings lets you draft: a
+    player our numbers drop (listed out, no sims) still shows, marked, so his pick can be tracked. Without it, the
+    players we have numbers for."""
+    if not snake:
+        order = np.argsort(adp, kind="stable")
+        keep = [int(i) for i in order if pool["proj"][i] > 0.5 or adp[i] <= 100]
+        return ([(i, str(pool["name"][i]), str(pool["pos"][i]), str(pool["team"][i]), str(pool["opp"][i]), str(pool["status"][i] or ""))
+                 for i in keep], np.arange(1, len(keep) + 1, dtype=np.float64))
+    by_name = {}
+    for i, n in enumerate(pool["name"]):
+        by_name.setdefault((br.norm_name(n), str(pool["pos"][i])), i)
+    rows = sorted(snake, key=lambda r: r["rank"])
+    out, seen = [], set()
+    for r in rows:
+        i = by_name.get((br.norm_name(r["name"]), r["pos"]), -1)
+        if i in seen:
+            i = -1
+        seen.add(i)
+        out.append((i, r["name"], r["pos"], r["team"], r["opp"], r["status"]))
+    return out, np.arange(1, len(out) + 1, dtype=np.float64)
+
+
+POS = ("QB", "RB", "WR", "TE")
+
+
+def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=None, log=lambda *a: None):
     P = len(pool["name"])
     lean = eng.shrink_pool(pool, adp, eng.BOARD["lean"])              # the engine's sims lean toward the market
-    adp_rank = np.argsort(np.argsort(adp, kind="stable"))
-    keep = adp_rank < 150
-    ranks = {}
-    for T in pods:
-        fmt = br.Format(T, br.FORMATS["dk"]["slots"], "dk")
-        ranks[T] = br.vorp_board(lean, fmt, "p90")
-        keep |= np.argsort(np.argsort(ranks[T], kind="stable")) < 110
-    keep &= (pool["proj"] > 0.5) | (adp_rank < 100)
-    ids = np.flatnonzero(keep)
-    ids = ids[np.argsort(adp[ids], kind="stable")][:255]
+    ranks = {T: br.vorp_board(lean, br.Format(T, br.FORMATS["dk"]["slots"], "dk"), "p90") for T in pods}
+    listed, shown_rank = board_players(pool, adp, snake)
+    ids = np.array([e[0] for e in listed])
     local = np.full(P, -1)
-    local[ids] = np.arange(len(ids))
-    X = np.asarray(lean["X"], dtype=np.float32)[ids]
-    players = [{"n": str(pool["name"][i]), "p": str(pool["pos"][i]), "t": str(pool["team"][i]), "o": str(pool["opp"][i]),
-                "adp": round(float(adp[i]), 1), "proj": round(float(pool["proj"][i]), 1), "p90": round(float(pool["p90"][i]), 1),
-                "x": b64(np.clip(np.round(X[j] / STEP), 0, 255).astype(np.uint8))} for j, i in enumerate(ids)]
+    local[ids[ids >= 0]] = np.flatnonzero(ids >= 0)
+    S = np.asarray(lean["X"]).shape[1]
+    zero = b64(np.zeros(S, dtype=np.uint8))
+    players = []
+    for j, (i, name, pos, team, opp, status) in enumerate(listed):
+        rec = {"n": name, "p": pos, "t": team, "o": opp, "adp": float(shown_rank[j]), "s": status}
+        if i >= 0:
+            x = np.clip(np.round(np.asarray(lean["X"][i], dtype=np.float32) / STEP), 0, 255).astype(np.uint8)
+            rec.update(proj=round(float(pool["proj"][i]), 1), p90=round(float(pool["p90"][i]), 1), x=b64(x))
+        else:                                                          # draftable, but our numbers have nothing for him
+            rec.update(proj=0.0, p90=0.0, x=zero, nos=1)
+        players.append(rec)
+    missing = [e[1] for e in listed if e[0] < 0]
+    if snake:
+        log(f"  board lists all {len(listed)} DraftKings players; {len(missing)} without our numbers"
+            + (f": {', '.join(missing[:12])}{' ...' if len(missing) > 12 else ''}" if missing else ""))
     rooms_out = []
     for T in pods:
         fmt = br.Format(T, br.FORMATS["dk"]["slots"], "dk")
         ro = br.draft_rooms(pool, adp, fmt, int(np.ceil(field_size / T)), np.random.default_rng(seed + T))
         field = br.field_report(pool, ro, fmt, contest)
         flat = np.sort(local[ro.reshape(-1, fmt.rounds)], axis=1)
-        flat = flat[(flat >= 0).all(1)].astype(np.uint8)
+        flat = flat[(flat >= 0).all(1)].astype(np.uint16)
         line = lambda places: b64(np.round(eng.lines(field["sorted"], contest["entries"], places) * 10).astype(np.uint16))
-        rooms_out.append({"teams": T, "field": int(ro.shape[0] * T), "rank": [round(float(ranks[T][i]), 1) for i in ids],
+        rooms_out.append({"teams": T, "field": int(ro.shape[0] * T), "rank": [round(float(ranks[T][i]), 1) if i >= 0 else 999.0 for i in ids],
                           "line3": line(br.PODIUM), "line01": line(contest["entries"] / 1000.0), "line1": line(contest["entries"] / 100.0),
                           "sevens": b64(np.sort(fnv(flat))), "field_dup": round(field["dup"]["share"], 4)})
         log(f"  {T}-person rooms: {ro.shape[0] * T:,} field rosters, {100 * field['dup']['share']:.1f}% duplicated")
-    meta = {"slate": slate["slate_key"], "made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "sims": int(X.shape[1]),
+    meta = {"slate": slate["slate_key"], "made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "sims": int(S),
             "step": STEP, "contest": contest["name"], "entries": contest["entries"], "podium": br.PODIUM, "slots": fmt.slots,
             "engine": {"h": 5.0, "pull": 4.0, "noise": 1.0, "adp_sd": eng.ADP_SD, "te_flex": br.TE_FLEX_PENALTY, "tie": 0.97, "plans": 3,
                        "line": "line1", "reach_rounds": eng.BOARD["reach_rounds"], "lean": eng.BOARD["lean"]}}
@@ -117,7 +170,7 @@ def main(argv=None):
     raw = {r["site_player_id"]: r["mean"] for r in rows}
     info = br.apply_setup(slate, rows, ext, matrix, args.setup, str(work), log)
     pool = br.make_pool(rows, matrix, fmt, raw)
-    adp, rank_from = br.salary_order(pool), "salary order"
+    adp, rank_from, listed = br.salary_order(pool), "salary order", None
     snake = args.snake
     if not snake:
         try:
@@ -126,8 +179,9 @@ def main(argv=None):
             log(f"Snake pool not fetched ({type(e).__name__}: {e}); using salary order")
     if snake:
         adp, matched = br.read_dk_rank(snake, pool, adp)
-        rank_from = f"DraftKings Snake pool ({matched} players matched)"
-    data = build(slate, pool, adp, br.make_contest(args.contest), log=log)
+        listed = read_snake(snake)
+        rank_from = f"DraftKings Snake pool ({len(listed)} players, {matched} with our numbers)"
+    data = build(slate, pool, adp, br.make_contest(args.contest), snake=listed, log=log)
     data["meta"]["setup"], data["meta"]["rank_from"] = info["setup"], rank_from
     path = write(data, work, args.out)
     print(f"wrote {path} ({path.stat().st_size / 1e6:.2f} MB, {len(data['players'])} players, {data['meta']['sims']:,} sims)")
