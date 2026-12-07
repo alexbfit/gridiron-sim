@@ -60,7 +60,7 @@ jobs:
           F="$RUNNER_TEMP/side/DKSalaries_${STYPE}_${GROUP}.csv"
           curl -sSf -A "Mozilla/5.0" "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=21&draftGroupId=${GROUP}" -o "$F"
           head -1 "$F" | grep -q '^Position,' || { echo "unexpected CSV header:"; head -2 "$F"; exit 1; }
-          if grep -q ',CPT,' "$F"; then echo "this is a Showdown (captain) slate - not supported yet"; exit 1; fi
+          if grep -q ',CPT,' "$F"; then echo "this is a Showdown (captain) slate - use the showdown workflow instead"; exit 1; fi
           echo "players: $(($(wc -l < "$F") - 1))"
           echo "CSV=$F" >> "$GITHUB_ENV"
       - name: Import as a side slate and back-date it (keeps the main slate 'latest')
