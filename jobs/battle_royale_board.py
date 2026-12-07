@@ -93,6 +93,15 @@ def board_players(pool, adp, snake=None):
 
 
 POS = ("QB", "RB", "WR", "TE")
+SNAKE_DIR = Path(__file__).resolve().parents[1] / "data" / "battle_royale" / "snake"
+CONTEST_FILE = SNAKE_DIR.parent / "contest_id.txt"
+
+
+def line_key(share, contest):
+    """Which stored line the browser engine aims at: the one closest to the variant's target."""
+    if share is None or share * contest["entries"] <= 3 * br.PODIUM:
+        return "line3"
+    return "line01" if share < 0.005 else "line1"
 
 
 def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=None, log=lambda *a: None):
@@ -121,7 +130,8 @@ def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=
     rooms_out = []
     for T in pods:
         fmt = br.Format(T, br.FORMATS["dk"]["slots"], "dk")
-        ro = br.draft_rooms(pool, adp, fmt, int(np.ceil(field_size / T)), np.random.default_rng(seed + T))
+        ro = br.draft_rooms(pool, adp, fmt, int(np.ceil(field_size / T)), np.random.default_rng(seed + T),
+                            noise=eng.FIELD["noise"], stack_pull=eng.FIELD["stack_pull"])
         field = br.field_report(pool, ro, fmt, contest)
         flat = np.sort(local[ro.reshape(-1, fmt.rounds)], axis=1)
         flat = flat[(flat >= 0).all(1)].astype(np.uint16)
@@ -132,8 +142,10 @@ def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=
         log(f"  {T}-person rooms: {ro.shape[0] * T:,} field rosters, {100 * field['dup']['share']:.1f}% duplicated")
     meta = {"slate": slate["slate_key"], "made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "sims": int(S),
             "step": STEP, "contest": contest["name"], "entries": contest["entries"], "podium": br.PODIUM, "slots": fmt.slots,
-            "engine": {"h": 5.0, "pull": 4.0, "noise": 1.0, "adp_sd": eng.ADP_SD, "te_flex": br.TE_FLEX_PENALTY, "tie": 0.97, "plans": 3,
-                       "line": "line1", "reach_rounds": eng.BOARD["reach_rounds"], "lean": eng.BOARD["lean"]}}
+            "engine": {"h": 5.0, "pull": 4.0, "noise": eng.FIELD["noise"], "adp_sd": eng.ADP_SD, "te_flex": br.TE_FLEX_PENALTY, "tie": 0.97,
+                       "plans": 3, "line": line_key(eng.BOARD["share"], contest), "reach_rounds": eng.BOARD["reach_rounds"],
+                       "lean": eng.BOARD["lean"], "variant": eng.BOARD.get("variant")},
+            "pod": int(eng.FIELD.get("pod") or 6)}
     return {"meta": meta, "rooms": rooms_out, "players": players}
 
 
@@ -157,6 +169,9 @@ def main(argv=None):
     ap.add_argument("--contest", choices=sorted(br.CONTESTS), default="opening-drive")
     ap.add_argument("--setup", default="auto")
     ap.add_argument("--out-dir", default="board")
+    ap.add_argument("--no-keep", action="store_true", help="do not save the Snake pool to data/battle_royale/snake/")
+    ap.add_argument("--contest-id", help="a Battle Royale contest id: its own draft group's pool and ranks are used "
+                                         "(default: the first id in data/battle_royale/contest_id.txt; else the Snake pool)")
     args = ap.parse_args(argv)
     if not args.slate_key and not args.latest:
         raise SystemExit("give --slate-key or --latest")
@@ -172,11 +187,24 @@ def main(argv=None):
     pool = br.make_pool(rows, matrix, fmt, raw)
     adp, rank_from, listed = br.salary_order(pool), "salary order", None
     snake = args.snake
+    cid = args.contest_id or next((l.strip() for l in (CONTEST_FILE.read_text().splitlines() if CONTEST_FILE.exists() else [])
+                                   if l.strip().isdigit()), None)
+    if not snake and cid:                                                # the Battle Royale contest's own pool and ranks
+        try:
+            snake = br.fetch_contest_csv(cid, work / f"DKSnake_{slate['slate_key']}.csv", log)
+        except Exception as e:
+            log(f"contest {cid} pool not fetched ({type(e).__name__}: {e})")
     if not snake:
         try:
             snake = br.fetch_snake_csv("NFL", pool["name"], work / f"DKSnake_{slate['slate_key']}.csv", log)
         except Exception as e:                                           # the lobby is a courtesy: salary order is the same list
             log(f"Snake pool not fetched ({type(e).__name__}: {e}); using salary order")
+        if snake and args.out and not args.no_keep:                      # kept for the weekly update (field fit, lab)
+            SNAKE_DIR.mkdir(parents=True, exist_ok=True)
+            Path(SNAKE_DIR / f"DKSnake_{slate['slate_key']}.csv").write_bytes(Path(snake).read_bytes())
+        if not snake and (SNAKE_DIR / f"DKSnake_{slate['slate_key']}.csv").exists():
+            snake = str(SNAKE_DIR / f"DKSnake_{slate['slate_key']}.csv")  # after lock the lobby drops the pool: use the kept copy
+            log("using the kept Snake pool")
     if snake:
         adp, matched = br.read_dk_rank(snake, pool, adp)
         listed = read_snake(snake)

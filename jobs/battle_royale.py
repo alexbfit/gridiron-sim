@@ -331,6 +331,27 @@ def fetch_snake_csv(sport, names, out_path, log=lambda *a: None):
     return out_path
 
 
+CONTEST_API = "https://api.draftkings.com/contests/v1/contests/{cid}?format=json"
+
+
+def fetch_contest_csv(contest_id, out_path, log=lambda *a: None):
+    """The player pool of a contest's own draft group (Battle Royale is game type 381, not the Snake pool). Returns
+    the path, or None when the pool carries no ranks (after lock DraftKings blanks them)."""
+    import json as _json
+    from fetch_dk_salaries import CSV, fetch
+    det = _json.loads(fetch(CONTEST_API.format(cid=int(contest_id)))).get("contestDetail") or {}
+    dg, gt = det.get("draftGroupId"), det.get("gameTypeId")
+    if not dg or not gt:
+        return None
+    text = fetch(CSV.format(ct=gt, dg=dg)).decode("utf-8-sig")
+    ranked = sum(1 for r in csv.DictReader(text.splitlines()) if (r.get("Salary") or "").strip())
+    log(f"contest {contest_id} ({det.get('name')}): draft group {dg}, game type {gt}, {ranked} ranked players")
+    if ranked < 20:
+        return None
+    Path(out_path).write_text(text, encoding="utf-8")
+    return out_path
+
+
 def read_dk_rank(path, pool, fallback):
     """ADP (1 = first, re-ranked among the pool) from a DraftKings Snake pool CSV. Players it lacks go last, in
     `fallback` order. Returns (adp, matched)."""

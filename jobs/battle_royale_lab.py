@@ -97,11 +97,13 @@ def load_week(client, key, fmt, out_dir, snake_dir=None):
     return slate, pool, adp, act, info
 
 
-def run_week(pool, adp, act, fmt, contest, rooms, hero_rooms, seed, extra=None, log=lambda *a: None, only=None):
-    """One week. Returns {strategy name: metrics}. `extra(pool, fmt, adp, field)` may add (group, name, hero) rows."""
+def run_week(pool, adp, act, fmt, contest, rooms, hero_rooms, seed, extra=None, log=lambda *a: None, only=None, field_model=None):
+    """One week. Returns {strategy name: metrics}. `extra(pool, fmt, adp, field)` may add (group, name, hero) rows.
+    `field_model`: {"noise", "stack_pull"} for how the other drafters pick (default: draft_rooms' defaults)."""
+    fm = {k: v for k, v in (field_model or {}).items() if k in ("noise", "stack_pull")}
     rng = np.random.default_rng(seed)
     opt, _ = br.optimal_rosters(pool, fmt)
-    field_ro = br.draft_rooms(pool, adp, fmt, rooms, rng)
+    field_ro = br.draft_rooms(pool, adp, fmt, rooms, rng, **fm)
     field = br.field_report(pool, field_ro, fmt, contest)
     tables = [contest["pay"], contest["pod"], br.payout_vector(contest["entries"], f"1-{max(1, contest['entries'] // 1000)}:1"),
               br.payout_vector(contest["entries"], f"1-{max(1, contest['entries'] // 100)}:1")]
@@ -119,7 +121,7 @@ def run_week(pool, adp, act, fmt, contest, rooms, hero_rooms, seed, extra=None, 
         n_rooms = hero.pop("rooms", hero_rooms)
         acc = {k: [] for k in ("pay", "pod", "t01", "t1", "dup", "proj", "a_pts", "a_pay", "a_pod", "a_t01", "a_t1")}
         for seat in range(fmt.teams):
-            ro = br.draft_rooms(pool, adp, fmt, n_rooms, np.random.default_rng(seed * 1000 + seat), hero={**hero, "seat": seat})[:, seat, :]
+            ro = br.draft_rooms(pool, adp, fmt, n_rooms, np.random.default_rng(seed * 1000 + seat), hero={**hero, "seat": seat}, **fm)[:, seat, :]
             pay, pod, t01, t1 = br.payouts_multi(br.roster_scores(ro, pool, fmt), field["sorted"], tables)
             for k, v in (("pay", pay), ("pod", pod), ("t01", t01), ("t1", t1)):
                 acc[k].append(float(v.mean()))

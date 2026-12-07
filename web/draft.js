@@ -99,7 +99,7 @@
     if (mineTurn) {
       var res = eng.choose(d.avail, d.bySeat, d.k, state.seat), top = res.ranked.length ? res.ranked[0].u : 1;
       $("advTitle").textContent = res.last ? "Last pick: every finisher scored" : "Take now";
-      $("advSub").textContent = "chance of a top-1% finish";
+      $("advSub").textContent = "chance of a " + ({ line1: "top-1%", line01: "top-0.1%", line3: "top-3" }[D.meta.engine.line] || "top-1%") + " finish";
       var rows = res.ranked.slice(0, 8), bi = rows.map(function (r) { return r.i; }).indexOf(res.best);
       if (bi > 0) rows.unshift(rows.splice(bi, 1)[0]); else if (bi < 0) { var b = res.ranked.filter(function (r) { return r.i === res.best; })[0]; if (b) rows.unshift(b); }
       html = rows.map(function (r) {
@@ -135,6 +135,7 @@
   function start(recs) {
     D = BRData(recs);
     $("pod").innerHTML = D.rooms.map(function (r) { return '<option value="' + r.teams + '">' + r.teams + " drafters</option>"; }).join("");
+    if (!state.picks.length && D.meta.pod) state.pod = D.meta.pod;     // the room size real standings point to
     load(); setRoom();
     var m = /^DK-(\d{4})-(\d+)-/.exec(D.meta.slate), wk = m ? "Week " + (+m[2]) + " Sunday games" : D.meta.slate;
     $("foot").textContent = wk + ". " + D.players.length + " players, " + D.meta.sims.toLocaleString() + " sims, built " + D.meta.made +

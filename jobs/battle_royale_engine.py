@@ -19,6 +19,9 @@ Used by jobs/battle_royale_lab.py (--engine), which benchmarks it against the fi
 """
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import numpy as np
 
 import battle_royale as br
@@ -259,18 +262,51 @@ VARIANTS = (                                   # name, places (None = top 3), le
 )
 
 
-# What the live draft board runs: the variant that held up best on real results (weeks 4-12 of 2026, 6-person rooms).
-BOARD = {"share": 0.01, "lean": 0.5, "reach_rounds": 0.5}
+# What the live draft board runs, and how the field drafts. jobs/battle_royale_weekly.py rewrites the settings file
+# each week from the graded results (engine variant) and from real DraftKings standings (field model); these are the
+# defaults when it is missing: the variant that held up best on real results over weeks 4-12 of 2026, 6-person rooms.
+SETTINGS = Path(__file__).resolve().parents[1] / "data" / "battle_royale" / "settings.json"
+DEFAULTS = {"engine": {"variant": VARIANTS[7][0], "share": 0.01, "lean": 0.5, "reach_rounds": 0.5},
+            "field": {"noise": 1.0, "stack_pull": 3.0, "pod": 6}}
+
+
+def load_settings(path=None):
+    """Settings with defaults filled in. A missing or unreadable file gives the defaults."""
+    out = {k: dict(v) for k, v in DEFAULTS.items()}
+    try:
+        got = json.loads(Path(path or SETTINGS).read_text())
+        for k in out:
+            out[k].update({kk: vv for kk, vv in (got.get(k) or {}).items() if vv is not None})
+        out.update({k: v for k, v in got.items() if k not in out})
+    except (OSError, ValueError):
+        pass
+    return out
+
+
+def variant_params(name):
+    """(share, lean, reach_rounds) of a named variant."""
+    for n, share, lean, rounds in VARIANTS:
+        if n == name:
+            return share, lean, rounds
+    raise KeyError(name)
+
+
+_S = load_settings()
+BOARD = _S["engine"]
+FIELD = _S["field"]
 
 
 def board_engine(pool, fmt, adp, field, contest, **kw):
     """The engine as the live board runs it."""
-    return Engine(shrink_pool(pool, adp, BOARD["lean"]), fmt, adp, lines(field["sorted"], contest["entries"], contest["entries"] * BOARD["share"]),
-                  keys=field["keys"], entries=contest["entries"], reach=BOARD["reach_rounds"] * fmt.teams, **kw)
+    share = BOARD["share"] if BOARD["share"] is not None else br.PODIUM / contest["entries"]
+    return Engine(shrink_pool(pool, adp, BOARD["lean"]), fmt, adp, lines(field["sorted"], contest["entries"], contest["entries"] * share),
+                  keys=field["keys"], entries=contest["entries"], noise=FIELD["noise"],
+                  reach=None if BOARD["reach_rounds"] is None else BOARD["reach_rounds"] * fmt.teams, **kw)
 
 
-def lab_rows(pool, fmt, adp, field, contest, rooms, which=None):
-    """Engine rows for the strategy lab. `which`: positions in VARIANTS to run (default: all)."""
+def lab_rows(pool, fmt, adp, field, contest, rooms, which=None, noise=None):
+    """Engine rows for the strategy lab. `which`: positions in VARIANTS to run (default: all). `noise`: how far the
+    engine assumes drafters stray from the default rank (default: the field model in the settings)."""
     ours = br.vorp_board(pool, fmt, "proj")
     out = []
     for j, (name, share, lam, rounds) in enumerate(VARIANTS):
@@ -278,6 +314,7 @@ def lab_rows(pool, fmt, adp, field, contest, rooms, which=None):
             continue
         places = br.PODIUM if share is None else contest["entries"] * share
         e = Engine(shrink_pool(pool, adp, lam), fmt, adp, lines(field["sorted"], contest["entries"], places), keys=field["keys"],
-                   entries=contest["entries"], reach=None if rounds is None else rounds * fmt.teams)
+                   entries=contest["entries"], reach=None if rounds is None else rounds * fmt.teams,
+                   noise=FIELD["noise"] if noise is None else noise)
         out.append(("Pick engine", name, {"board": ours, "stack_pull": 0.0, "fn": e.pick_fn, "rooms": rooms}))
     return out
