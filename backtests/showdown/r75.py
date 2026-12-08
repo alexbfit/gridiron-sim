@@ -16,6 +16,7 @@ CUM = np.concatenate([[0], np.cumsum(PAY)])
 G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_{os.environ.get('PSET', 'synth')}_{SEASON}.pkl"), "rb")); res = {}
 for g, v in sorted(G.items()):
     pls = v["pl"]; order = sorted(range(len(pls)), key=lambda k: -pls[k]["proj"]); so = {k: LADDER[min(r, 19)] for r, k in enumerate(order)}
+    if os.environ.get('PRICE') == 'fit': import price_fit; so = price_fit.price(pls, __import__("zlib").crc32(g.encode()))
     pl = [dict(name=p["name"], pos=p["pos"], team=p["team"], sal=so[k], csal=int(1.5 * so[k]), proj=p["proj"]) for k, p in enumerate(pls)]
     L, sal = replay.enumerate_lineups(pl, 0); keep = sal >= min(42000, sal.max() - 8000); L, sal = L[keep], sal[keep]
     mu = np.array([p["proj"] for p in pl], np.float32); act = np.array([p["act"] for p in pls], np.float32)
@@ -31,4 +32,4 @@ for g, v in sorted(G.items()):
     res[g] = {k: (int(ar[p].min()), float(prize[p].sum())) for k, p in sel.items()}; print(g, flush=True)
 for k in next(iter(res.values())):
     r = np.array([res[g][k][0] for g in res]); pz = np.array([res[g][k][1] for g in res])
-    print(f"NF {NF} {SEASON} h{HALF} {k:16} games {len(r)} optimum {int((r == 1).sum()):3} top10 {int((r <= 10).sum()):3} | prize mean ${pz.mean():,.0f} median ${np.median(pz):,.0f} (fee $3,000)")
+    print(f"PRICE {os.environ.get('PRICE','ladder')} NF {NF} {SEASON} h{HALF} {k:16} games {len(r)} optimum {int((r == 1).sum()):3} top10 {int((r <= 10).sum()):3} | prize mean ${pz.mean():,.0f} median ${np.median(pz):,.0f} (fee $3,000)")
