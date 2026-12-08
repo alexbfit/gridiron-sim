@@ -9,7 +9,7 @@ import replay
 from select_lab import pick
 from synth import LADDER
 from near28 import near_multi
-SEASON, HALF = int(sys.argv[1]), int(sys.argv[2]); NF = 65000
+SEASON, HALF = int(sys.argv[1]), int(sys.argv[2]); NF = int(os.environ.get("NF", 65000))
 T3 = json.load(open(os.path.join(paths.cache("showdown/2026-12-03"), "payouts.json"))); PAY = np.zeros(int(NF * 1.2)); ps = NF / 65666
 for a_, b_, v_ in T3: PAY[int(round((a_ - 1) * ps)):int(round(b_ * ps))] = v_
 CUM = np.concatenate([[0], np.cumsum(PAY)])
@@ -31,4 +31,4 @@ for g, v in sorted(G.items()):
     res[g] = {k: (int(ar[p].min()), float(prize[p].sum())) for k, p in sel.items()}; print(g, flush=True)
 for k in next(iter(res.values())):
     r = np.array([res[g][k][0] for g in res]); pz = np.array([res[g][k][1] for g in res])
-    print(f"{SEASON} h{HALF} {k:16} games {len(r)} optimum {int((r == 1).sum()):3} top10 {int((r <= 10).sum()):3} | prize mean ${pz.mean():,.0f} median ${np.median(pz):,.0f} (fee $3,000)")
+    print(f"NF {NF} {SEASON} h{HALF} {k:16} games {len(r)} optimum {int((r == 1).sum()):3} top10 {int((r <= 10).sum()):3} | prize mean ${pz.mean():,.0f} median ${np.median(pz):,.0f} (fee $3,000)")

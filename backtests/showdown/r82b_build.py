@@ -34,7 +34,7 @@ tmx = tm.set_index(["week", "team"])
 def pa_pts(p): return 10 if p == 0 else 7 if p <= 6 else 4 if p <= 13 else 1 if p <= 20 else 0 if p <= 27 else -1 if p <= 34 else -4
 kk = st[st.position == "K"].copy(); kk["kdk"] = g0("pat_made").loc[kk.index] if False else 0
 kpts = lambda r: (r.get("pat_made", 0) or 0) + 3 * ((r.get("fg_made_0_19", 0) or 0) + (r.get("fg_made_20_29", 0) or 0) + (r.get("fg_made_30_39", 0) or 0)) + 4 * (r.get("fg_made_40_49", 0) or 0) + 5 * ((r.get("fg_made_50_59", 0) or 0) + (r.get("fg_made_60_", 0) or 0))
-CV = {"QB": .45, "RB": .6, "WR": .7, "TE": .75, "K": .55, "DST": .9}; rng = np.random.default_rng(74); S = 2000; out = {}
+CV = {"QB": .45, "RB": .6, "WR": .7, "TE": .75, "K": .55, "DST": .9}; rng = np.random.default_rng(74); S = int(os.environ.get("S", 2000)); out = {}
 idx = sorted(set(over.index.droplevel(["k"])) | set(td.index.droplevel(["k"])))
 for (wk, gid) in idx:
     ks = set(over.loc[(wk, gid)].index) if (wk, gid) in over.index.droplevel("k") else set()
@@ -101,5 +101,5 @@ for (wk, gid) in idx:
         cv = CV[p["pos"]]; m = (1.0 if p["pos"] in ("K", "DST") else 1.08) * p["proj"]; k_ = 1 / cv ** 2
         X[:, j] = np.maximum(-4, m + cv * m * Z[:, j]) if p["pos"] == "DST" else stats.gamma.ppf(stats.norm.cdf(Z[:, j]), k_, scale=m / k_)
     out[f"{SEASON}_{wk:02d}_{gid[:8]}"] = dict(pl=pl, X=X)
-pickle.dump(out, open(os.path.join(paths.cache("showdown"), f"props_synthk2_{SEASON}.pkl"), "wb"))
+pickle.dump(out, open(os.path.join(paths.cache("showdown"), f"props_synthk2{os.environ.get('SUF', '')}_{SEASON}.pkl"), "wb"))
 print(SEASON, "games", len(out), "players/game", np.mean([len(v["pl"]) for v in out.values()]).round(1))
