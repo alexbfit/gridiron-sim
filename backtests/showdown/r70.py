@@ -15,13 +15,14 @@ def q24(o, z, m):
         if s6 in seen: continue
         seen.add(s6); q.append(int(j))
     return q
-for tag in ("2026-12-03", "2026-12-07"):
-    z = R.load(tag); pl, X = replay.load_inputs(tag); X = X[:10000]; mc = z["model_copies"]; sal = z["sal"]; agg = {}
-    for lab, XX in [("full", X)] + [(f"b{k + 1}", X[k * 2500:(k + 1) * 2500]) for k in range(4)]:
-        nr, p99 = near_multi(XX, z["L"], fracs=(.97,)); orders = {"near97": np.lexsort((-z["mean"], -nr[.97].astype(float))), "p99": np.argsort(-p99)}
-        for on, o in orders.items():
-            for mn, m in (("none", None), ("cap5", mc <= 5), ("cap5+49K", (mc <= 5) & (sal <= 49000))):
-                for qn in ("off", "q24"):
-                    p = pick(o, z, None, 150, min_uniq=1, mask=m) if qn == "off" else q24(o, z, m)
-                    agg.setdefault((on, mn, qn), []).append(int(z["rank"][p].min()))
-    for k, v in agg.items(): print(tag, *k, v, "median", int(np.median(v)), flush=True)
+if __name__ == "__main__":
+  for tag in ("2026-12-03", "2026-12-07"):
+        z = R.load(tag); pl, X = replay.load_inputs(tag); X = X[:10000]; mc = z["model_copies"]; sal = z["sal"]; agg = {}
+        for lab, XX in [("full", X)] + [(f"b{k + 1}", X[k * 2500:(k + 1) * 2500]) for k in range(4)]:
+            nr, p99 = near_multi(XX, z["L"], fracs=(.97,)); orders = {"near97": np.lexsort((-z["mean"], -nr[.97].astype(float))), "p99": np.argsort(-p99)}
+            for on, o in orders.items():
+                for mn, m in (("none", None), ("cap5", mc <= 5), ("cap5+49K", (mc <= 5) & (sal <= 49000))):
+                    for qn in ("off", "q24"):
+                        p = pick(o, z, None, 150, min_uniq=1, mask=m) if qn == "off" else q24(o, z, m)
+                        agg.setdefault((on, mn, qn), []).append(int(z["rank"][p].min()))
+        for k, v in agg.items(): print(tag, *k, v, "median", int(np.median(v)), flush=True)
