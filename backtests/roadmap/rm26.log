@@ -1,0 +1,12 @@
+150   g=0.00 tune -37.7+/-3.3 top01  5 wk+ 0 wk- 0 | hold -39.6+/-1.1 top01  8 wk+ 0 wk- 0
+150   g=0.15 tune -39.1+/-4.8 top01  5 wk+ 1 wk- 1 | hold -40.0+/-1.0 top01  8 wk+ 0 wk- 1
+150   g=0.26 tune -40.4+/-3.0 top01  4 wk+ 1 wk- 2 | hold -39.5+/-0.9 top01  8 wk+ 1 wk- 1
+150   g=0.40 tune -40.4+/-3.0 top01  4 wk+ 1 wk- 2 | hold -38.9+/-1.4 top01  6 wk+ 1 wk- 2
+50    g=0.00 tune -41.5+/-3.8 top01  2 wk+ 0 wk- 0 | hold -40.6+/-1.7 top01  6 wk+ 0 wk- 0
+50    g=0.15 tune -48.3+/-0.6 top01  0 wk+ 1 wk- 2 | hold -41.9+/-2.0 top01  6 wk+ 0 wk- 2
+50    g=0.26 tune -44.9+/-3.2 top01  1 wk+ 2 wk- 1 | hold -41.9+/-2.0 top01  6 wk+ 0 wk- 2
+50    g=0.40 tune -44.9+/-3.2 top01  1 wk+ 1 wk- 1 | hold -41.5+/-2.3 top01  4 wk+ 0 wk- 2
+sun20 g=0.00 tune -50.0+/-0.5 top01  1 wk+ 0 wk- 0 | hold -48.3+/-4.5 top01  2 wk+ 0 wk- 0
+sun20 g=0.15 tune -51.2+/-1.5 top01  0 wk+ 2 wk- 2 | hold -45.8+/-1.5 top01  4 wk+ 2 wk- 2
+sun20 g=0.26 tune -54.1+/-6.8 top01  1 wk+ 1 wk- 3 | hold -45.9+/-0.8 top01  2 wk+ 2 wk- 1
+sun20 g=0.40 tune -51.0+/-3.5 top01  1 wk+ 1 wk- 2 | hold -48.8+/-2.3 top01  2 wk+ 2 wk- 1
