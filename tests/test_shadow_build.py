@@ -94,7 +94,7 @@ def test_builder_reads_the_full_file_only_when_asked(db, tmp_path):
     _s, _r, _e, _o, again = bl.load_board(bl.get_client(), KEY)
     _s, _r, _e, _o, full = bl.load_board(bl.get_client(), KEY, full=True)
     assert len(next(iter(again.values()))) == n0 and len(next(iter(full.values()))) == n_full == 3 * n0
-    assert bl.parse_args(["--matrix", "full"]).matrix == "full" and bl.parse_args([]).matrix == "stored"
+    assert bl.parse_args(["--matrix", "full"]).matrix == "full" and bl.parse_args([]).matrix == "full" and bl.parse_args(["--matrix", "stored"]).matrix == "stored"
 
 
 def test_is_due_only_at_the_last_refresh_before_kickoff():
