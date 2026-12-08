@@ -120,3 +120,44 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
   mixed (tune worse in 2 of 3 versions; one week-seed, week 6 seed 11, where live already beat 1st, drives the tune mean).
   Clean three-way rerun in T3-17.
 
+## T3-02 (13:12-13:50Z): optimizer "randomness" pool (track3/t302.py)
+- Candidate = MILP optimum (builder rules) of mean + lam x (draw - mean), lam 0.35 / 0.6 / 1.0 (1.0 = R53's per-draw
+  optimum); 400 draws per week-seed (seed 7 = draws 0-399, 11 = 400-799, 13 = 800-1199). k3 + 35% on all 2,000 draws.
+- n 150 tune | hold: c35 -37.7 | -39.6 (top01 5 | 8); pools alone: m0.35 -39.3 | -41.8, m0.6 -42.0 | -43.1, m1.0 -44.1 |
+  -41.0 (top01 0-2 on hold). Live 400 + pool: u0.35 -39.6 | -37.7 (9 hold), u0.6 -37.3 | -38.6, u1.0 -36.9 | -39.4.
+  n 50: c35 -41.5 | -40.6; m pools -46.7 to -57.7 | -46.4 to -47.7; u0.35 -45.4 | -38.3; u0.6 -42.3 | -40.6.
+- Verdict: rejected. Partial-noise pools are worse than the live 400 alone; mixing them in flips sign between tune and hold.
+
+## T3-16 (~13:45Z): hill-climb with relaxed rules (track3/t316.py, split protocol of T3-15)
+- te2 = climb may put a 2nd TE in FLEX; qbrb = climb may add the QB's own RB. hcx = sort on all 2,000 (true baseline
+  c35 -37.7 | -39.6, n 50 -41.5 | -40.6; plain hcx -36.7 | -35.1, n 50 -45.8 | -38.8).
+- te2 hcx: n 150 -33.6 | -36.5 (top01 12 | 12); n 50 -43.7 | -41.0. qbrb hcx: n 150 -37.5 | -38.9 (11 | 9), 2 tune
+  week-seeds with 1st; n 50 -43.3 | -40.8.
+- Verdict: TE FLEX climbing helps tune at n 150 (+4.1, mostly week 3, when TE FLEX was still allowed live) but not hold vs
+  plain hcx. QB + own RB adds nothing on hold. Neither fixes n 50. Plain hcx stays the lead version.
+
+## T3-20 (~13:55Z): the 20-entry plan (queue Q38, track3/t320.py)
+- From the live 400 (k3 + 35%): odd20 = #1,3..39 of the n-50 set (live plan); top20 = first 20 of it; cap20 = k3 + 35% at n
+  20; top20of150 = first 20 of the n-150 set. Play-Action, paired per week-seed vs odd20.
+- tune | hold gap: odd20 -50.0 | -48.3; top20 -64.1 | -48.6 (tune paired -14.1, t -3.2); cap20 -51.3 | -53.8 (hold -5.6,
+  t -3.2); top20of150 -66.7 | -48.7. top20 has more average points on hold (+10.5, t +2.6) but fewer on tune (-3.6, t -3.0).
+- Verdict: keep the live plan (every other of the 50). Neither alternative wins on both splits.
+
+## T3-21 (~14:00Z): QB-stack partner rank audit (queue Q43, track3/t321.py)
+- Partner = QB's own-team WR/TE, ranked by projection among the team's pass-catchers. Averages of weekly shares, real 1st
+  (8 lineups) | real top-0.1% | field sample | our live 150:
+  stack holds the #1: 75% | 69% | 57% | 85%; stack without the #1: 12.5% | 22% | 24% | 15%; mean partner rank 1.8 | 1.8 |
+  1.9 (ours). Stack sizes 0/1/2/3: top-0.1% 8% / 38% / 49% / 4%; ours 0 / 0 / 99% / 1% (rules force 2).
+- Verdict: a modest gap (we lean on the #1 target a bit more than winners). Tested as a reserved share in T3-22.
+
+## T3-17 (~14:05Z): clean hill-climb comparison, all sorts on the full 2,000 draws (track3/t317.py)
+- hcF = live 400 + every live candidate climbed on all 2,000 draws; hcA = live 400 + climbed on draws 0-999 only.
+- n 150 tune | hold: c35 -37.7 | -39.6 (top01 5 | 8); hcF -38.9 | -35.7 (4 | 16); hcA -36.7 | -35.1 (7 | 15).
+  Paired per week-seed, hcA: tune +1.1 (4 wins / 1 loss), hold +4.5 (t +2.7, 7 / 2), top-0.1% hold +0.58 (t +2.2, 4 / 0),
+  all 24 week-seeds +2.8 (t +2.2, 11 / 3).
+- n 50: c35 -41.5 | -40.6; hcF -48.7 | -40.4; hcA -45.8 | -38.8 (paired tune -4.4, t -1.3; hold +1.9, t +0.9).
+- Verdict: LEAD for 150-max contests. hcA is the first change in this track that is better on tune AND hold at n 150 with
+  a paired t above 2 on hold, and it doubles held-out top-0.1% hits (8 -> 15). Climbing on half the draws beats climbing
+  on all of them (less noise-fitting). Still 0 held-out weeks with a 1st-place score. Not for n 50 yet: T3-23 tries
+  cross-fitted scores so climbed lineups are ranked on draws they were not climbed on.
+

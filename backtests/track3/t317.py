@@ -30,7 +30,7 @@ for W in TUNE + HOLD:
         t0 = time.time(); L = live(W, s, M); T = tot(L, M); k3 = T.mean(0) + 3 * T.std(0); A = act(L, P); Ls = set(tuple(sorted(c)) for c in L)
         pools = {}
         for tag, D, n in (("hcF", DF, 2000), ("hcA", DA, 1000)):
-            proj = {i: np.full(n, P[i]["proj"]) for c in L for i in c}
+            proj = {i: np.full(n, P[i]["proj"]) for i in P}
             cl = {climb(list(L[j]), T[:n, j].copy(), D, P, bypos, proj) for j in range(len(L))}
             U = L + [c for c in cl if c not in Ls]; TU = tot(U, M); pools[tag] = (U, TU.mean(0) + 3 * TU.std(0), act(U, P))
         for N in (150, 50):
