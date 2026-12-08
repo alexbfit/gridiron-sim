@@ -27,7 +27,7 @@ for W in (3, 4, 5, 6, 8, 10, 11, 12, 13):
     for cn, con in cons.items():
         pool = set()
         for d in range(1000):
-            r = milp(-X[d], constraints=con, integrality=np.ones(n), bounds=Bounds(0, 1))
+            r = milp(-X[(d + int(os.environ.get("OFF", 0))) % S0], constraints=con, integrality=np.ones(n), bounds=Bounds(0, 1))
             if r.x is not None: pool.add(tuple(sorted(np.nonzero(r.x > .5)[0])))
         pool = list(pool); A = np.array([sum(P[ids[k]]["act"] or 0 for k in lu) for lu in pool]); T = np.stack([X[:, list(lu)].sum(1) for lu in pool], 1); k3 = T.mean(0) + 3 * T.std(0)
         for N in (150, 50):
@@ -40,7 +40,7 @@ for W in (3, 4, 5, 6, 8, 10, 11, 12, 13):
             a = A[kept]; res[(W, cn, N)] = [(a.max() - f["first"], int((a >= f["top01"]).sum()), int((a >= f["first"] - .005).sum())) for f in fields[W]]
         res[(W, cn, "pool")] = A.max() - bars[W]["first"]
     print(W, {k[1:]: round(v[0][0] if isinstance(v, list) else v, 1) for k, v in res.items() if k[0] == W}, flush=True)
-json.dump({f"{k[0]}|{k[1]}|{k[2]}": v for k, v in res.items()}, open(f"{C}/relax23_{V}.json", "w"))
+json.dump({f"{k[0]}|{k[1]}|{k[2]}": v for k, v in res.items()}, open(f"{C}/relax23_{V}_{os.environ.get('OFF', 0)}.json", "w"))
 for cn in (V,):
     for N in (150, 50):
         t = [res[(W, cn, N)][0][0] for W in (3, 4, 5, 6)]; h = [res[(W, cn, N)][0][0] for W in (8, 10, 11, 12, 13)]; hf = [x for W in (8, 10, 11, 12, 13) for x in res[(W, cn, N)]]
