@@ -12,7 +12,7 @@ from synth import LADDER
 from near28 import near_multi
 from r70 import q24
 SEASON, HALF = int(sys.argv[1]), int(sys.argv[2])
-G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_synth_{SEASON}.pkl"), "rb")); res = {}
+G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_{os.environ.get('PSET', 'synth')}_{SEASON}.pkl"), "rb")); res = {}
 for g, v in sorted(G.items()):
     pls = v["pl"]; order = sorted(range(len(pls)), key=lambda k: -pls[k]["proj"]); so = {k: LADDER[min(r, 19)] for r, k in enumerate(order)}
     pl = [dict(name=p["name"], pos=p["pos"], team=p["team"], sal=so[k], csal=int(1.5 * so[k]), proj=p["proj"]) for k, p in enumerate(pls)]

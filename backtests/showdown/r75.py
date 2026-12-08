@@ -13,7 +13,7 @@ SEASON, HALF = int(sys.argv[1]), int(sys.argv[2]); NF = 65000
 T3 = json.load(open(os.path.join(paths.cache("showdown/2026-12-03"), "payouts.json"))); PAY = np.zeros(int(NF * 1.2)); ps = NF / 65666
 for a_, b_, v_ in T3: PAY[int(round((a_ - 1) * ps)):int(round(b_ * ps))] = v_
 CUM = np.concatenate([[0], np.cumsum(PAY)])
-G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_synth_{SEASON}.pkl"), "rb")); res = {}
+G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_{os.environ.get('PSET', 'synth')}_{SEASON}.pkl"), "rb")); res = {}
 for g, v in sorted(G.items()):
     pls = v["pl"]; order = sorted(range(len(pls)), key=lambda k: -pls[k]["proj"]); so = {k: LADDER[min(r, 19)] for r, k in enumerate(order)}
     pl = [dict(name=p["name"], pos=p["pos"], team=p["team"], sal=so[k], csal=int(1.5 * so[k]), proj=p["proj"]) for k, p in enumerate(pls)]
