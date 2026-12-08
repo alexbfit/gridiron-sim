@@ -13,6 +13,7 @@ import pytest
 from conftest import run_main
 
 import battle_royale as br
+import build_lineups as bl
 
 UD = br.Format(6, ["QB", "RB", "WR", "WR", "TE", "FLEX"], "half")
 
@@ -558,3 +559,104 @@ def test_duplicates_and_hero_controls():
         return int(np.flatnonzero(ok)[-1])                                     # the last eligible player
     eng = br.draft_rooms(pool, adp, DK, 5, rng(), hero={"seat": 0, "board": adp, "fn": fn})
     assert len(seen) == 35 and all(r == n for r, n, _ in seen) and all(len(set(room.ravel().tolist())) == 42 for room in eng)
+
+
+# ------------------------------------------------------------------ questionable players
+def inj_row(pid, name, pos="WR", status="Q", report=None, practice=None, mean=10.0, props=None):
+    return {"site_player_id": pid, "player_name": name, "position": pos, "team": "AAA", "opponent": "BBB", "status": status,
+            "injury_report": report, "practice_status": practice, "mean": mean, "salary": 5000, "props": props}
+
+
+def test_play_chance_by_tag_and_practice():
+    assert br.play_chance("Q", "Full Participation in Practice") == 0.91
+    assert br.play_chance("Q", "Limited Participation in Practice") == 0.68
+    assert br.play_chance("Q", "Did Not Participate In Practice") == 0.53
+    assert br.play_chance("Q", "") == 0.70 and br.play_chance("D") == 0.02
+    assert br.play_chance("O") == 0.0 and br.play_chance("IR") == 0.0 and br.play_chance("") == 1.0
+    assert br.play_chance("Q", "Full Participation in Practice", {"Q": 0.5}) == 0.5          # --play wins over practice
+    assert br.worst("Q", "OUT") == "OUT" and br.worst("", "Q") == "Q" and br.worst("D", "Q") == "D" and br.worst() == ""
+    assert br.status_of({"status": "Q", "injury_report": "Out"}) == "OUT"                     # DraftKings lags the report
+    assert br.parse_play("Q=0.6, D=0") == {"Q": 0.6, "D": 0.0}
+    assert br.parse_play_players("Mike Evans=0.95; Brock Bowers=0") == {br.norm_name("Mike Evans"): 0.95, br.norm_name("Brock Bowers"): 0.0}
+
+
+def test_if_plays_removes_the_stored_sit_outs_once():
+    rng = np.random.default_rng(0)
+    played = rng.uniform(5, 25, 2000).astype(np.float32)
+    x = played.copy()
+    x[:300] = 0                                                       # simulate.py sat him in 15% (Q, limited practice)
+    rows = [inj_row("q", "Hurt Guy", practice="Limited Participation in Practice", mean=float(x.mean())),
+            inj_row("h", "Healthy Guy", status=None, mean=12.0)]
+    m = {"q": x.copy(), "h": np.full(2000, 12.0, dtype=np.float32)}
+    done = br.if_plays(rows, m)
+    assert done == {"q"} and (m["q"] == 0).sum() == 0
+    assert rows[0]["_sat_up"].sum() == 300 and rows[0]["_sat_up"][:300].all()
+    assert abs(rows[0]["mean"] - played.mean()) < 0.6 and rows[1]["_sat_up"] is None
+    before = m["q"].copy()
+    br.if_plays(rows, m)                                              # second call: untouched
+    assert (m["q"] == before).all()
+
+
+def test_props_blend_no_longer_lifts_a_questionable_player():
+    """A prop is an if-he-plays number. Before, a Q player's sit-out zeros made his mean look low against it and the
+    blend scaled his played draws up; now the blend compares like with like and the sit-outs go back afterwards."""
+    played = np.full(1000, 15.0, dtype=np.float32)
+    x = played.copy(); x[:150] = 0                                    # stored mean 12.75
+    rows = [inj_row("q", "Hurt Guy", practice="Limited Participation in Practice", mean=float(x.mean()), props=15.0)]
+    m = {"q": x}
+    br.if_plays(rows, m)
+    bl.apply_props(rows, m, 0.6)
+    assert abs(rows[0]["mean"] - 15.0) < 1e-4 and abs(float(m["q"].max()) - 15.0) < 1e-4
+    pool = br.make_pool(rows, m, br.Format(6, br.FORMATS["dk"]["slots"], "dk"))
+    assert pool["play"][0] == 0.68 and abs(pool["proj"][0] - 15.0 * br.ROLE_IF_PLAYS * 0.68) < 1e-6
+    assert abs((pool["X"][0] == 0).mean() - 0.32) < 0.04 and abs(pool["proj_play"][0] - 15.0 * br.ROLE_IF_PLAYS) < 1e-6
+
+
+def test_apply_injuries_sits_him_in_the_stored_sit_outs_first_and_takes_draftkings_tags():
+    S = 4000
+    x = np.full(S, 10.0, dtype=np.float32); x[:S // 10] = 0            # simulate.py: 90% (generic Q)
+    rows = [inj_row("q", "Hurt Guy", mean=float(x.mean())), inj_row("h", "Healthy Guy", status=None, mean=8.0)]
+    m = {"q": x, "h": np.full(S, 8.0, dtype=np.float32)}
+    br.if_plays(rows, m)
+    fmt = br.Format(6, br.FORMATS["dk"]["slots"], "dk")
+    pool = br.make_pool(rows, m, fmt)
+    sit = pool["X"][0] == 0
+    assert sit[:S // 10].all() and abs(sit.mean() - 0.30) < 0.03      # all of the stored sit-outs, then more at random
+    assert (pool["X"][1] == 8.0).all() and pool["play"][1] == 1.0
+    again = br.apply_injuries(dict(pool))                              # idempotent
+    assert (again["X"] == pool["X"]).all()
+    late = br.apply_injuries(pool, {(br.norm_name("Hurt Guy"), "WR"): "O", (br.norm_name("Healthy Guy"), "WR"): "Q"})
+    assert (late["X"][0] == 0).all() and late["proj"][0] == 0 and late["status"][0] == "O"
+    assert late["status"][1] == "Q" and abs(late["play"][1] - 0.70) < 1e-9
+    named = br.make_pool(rows, m, fmt, play_players={br.norm_name("Hurt Guy"): 1.0})
+    assert (named["X"][0] == 10.0).all() and named["play"][0] == 1.0  # news says he plays: full value
+    rows2 = [dict(r) for r in rows]
+    up = br.make_pool(rows2, m, fmt, play={"Q": 0.95})
+    sit = up["X"][0] == 0
+    assert abs(sit.mean() - 0.05) < 0.02 and sit[:S // 10].sum() == sit.sum()   # fewer sit-outs: only stored ones
+
+
+def test_snake_status(tmp_path):
+    p = tmp_path / "snake.csv"
+    p.write_text("Position,Name + ID,Name,ID,Roster Position,Salary,Game Info,TeamAbbrev,AvgPointsPerGame,Status\n"
+                 "WR,A (1),Christian Watson,1,FLEX/WR/TE/BENCH,11,GB@CHI 12/06/2026 01:00PM ET,GB,10,Q\n"
+                 "RB,B (2),Some Back,2,FLEX/RB/BENCH,40,GB@CHI 12/06/2026 01:00PM ET,CHI,8,O\n"
+                 "TE,C (3),Fine Guy,3,FLEX/WR/TE/BENCH,50,GB@CHI 12/06/2026 01:00PM ET,CHI,8,\n", encoding="utf-8")
+    st = br.snake_status(str(p))
+    assert st[(br.norm_name("Christian Watson"), "WR")] == "Q" and st[(br.norm_name("Some Back"), "RB")] == "O"
+    assert st[(br.norm_name("Fine Guy"), "TE")] == "" and br.snake_status(None) == {}
+
+
+def test_main_reports_questionable_players_on_week3(db, monkeypatch, tmp_path):
+    out = tmp_path / "br"
+    rc = run_main("battle_royale", ["--slate-key", "DK-2026-03-main", "--rooms", "200", "--seed", "3", "--out-dir", str(out),
+                                    "--play-player", "Malik Nabers=1"], monkeypatch)
+    assert rc == 0
+    rows = {r["player"]: r for r in csv.DictReader(open(out / "battle_royale_DK-2026-03-main_dk_players.csv", encoding="utf-8"))}
+    w = rows["Jaylen Warren"]                                        # Q, limited practice
+    assert w["status"] == "Q" and float(w["play"]) == 0.68
+    assert abs(float(w["proj"]) - 0.68 * float(w["proj_if_plays"])) < 0.05
+    assert float(rows["Malik Nabers"]["play"]) == 1.0                # named from the news
+    assert "Daniels" not in " ".join(rows)                           # doubtful + ruled out: never in the pool
+    md = (out / "battle_royale_DK-2026-03-main_dk.md").read_text(encoding="utf-8")
+    assert "## Questionable and doubtful players" in md and "| Jaylen Warren | RB | PIT | Q | 68% |" in md

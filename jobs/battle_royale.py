@@ -31,6 +31,13 @@ games, fetched from the public lobby, or --snake FILE): the list every drafter s
 from DraftKings salaries (salary-implied points over a replacement player; --adp-source proj uses our own
 projection). Treat draft rates and the board tests as rough until real draft data exists.
 
+Injuries: no lineup changes are allowed, so a questionable player is a bet on his status. Each injury-tagged player
+plays with a chance fitted on 2023-25 injury reports (questionable: 91% / 68% / 53% after a full / limited / no
+practice, 70% without a practice line; doubtful 2%) and scores zero in the sims he sits; when he plays he keeps
+ROLE_IF_PLAYS of his output. His tag is the most severe of ours and DraftKings' (the Snake pool, fetched at build
+time, so a rebuild after inactives settles it). Override with --play "Q=0.6" or, from the news, --play-player
+"Name=0.9". The bench (best six of seven score) is the hedge, and the sims price it.
+
 Scoring: the stored sims are DraftKings points. --scoring dk uses them as they are. --scoring half converts
 each player's draws with one factor from his simulated mean stat line (half a point per catch, no yardage
 bonuses); it is an approximation, good for ranking, not exact per sim.
@@ -57,6 +64,7 @@ import numpy as np
 
 import build_lineups as bl
 import ext_projections
+import simulate as sim
 from common import norm_name
 
 # Room size, roster and scoring per site. DraftKings does not publish its room size in the rules: 6 is an
@@ -114,18 +122,26 @@ def apply_setup(slate, rows, ext, matrix, setup="auto", out_dir="/tmp", log=lamb
     discount. The flags come from ext_projections.choose(), so this follows the Sunday build automatically."""
     flags, info = ext_projections.choose(ext_projections.Rest(), slate["slate_key"], setup, out_dir)
     args = bl.parse_args(["--contest", "gpp"] + flags.split())
+    # Injury-tagged players: one deliberate difference from the Sunday build. Their stored draws already hold
+    # simulate.py's sit-outs, but sportsbook props are "if he plays" numbers (books void a prop when the player
+    # sits), so blending the two would pull a questionable player up toward his healthy line. Their draws become
+    # "if he plays" draws first (if_plays), and make_pool puts the sit-outs back at Battle Royale's own rates.
+    # A missing market is not held against them either: books often hold a questionable player's props until his
+    # status is known, and his sit-out chance already carries that risk.
+    tagged = if_plays(rows, matrix)
     n_p = bl.apply_props(rows, matrix, args.props)
     if n_p:
         have = {r["site_player_id"] for r in rows
                 if r.get("props") is not None and (r.get("props_src") is None or "odds" in (r.get("props_src") or []))}
         if len(have) >= 100:
-            bl.apply_missing(rows, matrix, have, args.props_missing)
+            bl.apply_missing(rows, matrix, have, args.props_missing, overrides=tagged)
     if args.ext_file:
         ext = dict(ext)
         ext.update(bl.read_ext_file(args.ext_file, rows))
     n_e = bl.apply_ext(rows, matrix, ext, args.ext_sim)
     if n_e and args.ext_missing:
-        bl.apply_missing(rows, matrix, set(ext), args.ext_missing)
+        bl.apply_missing(rows, matrix, set(ext), args.ext_missing, overrides=tagged)
+    info["tagged"] = len(tagged)
     if corr != "off":
         n_c = bl.apply_corr(rows, matrix, None if corr == "on" else json.load(open(corr)))
         info["corr_games"] = n_c
@@ -145,11 +161,13 @@ def half_factor(row, raw_mean):
     return float(min(1.0, max(0.4, half / raw_mean)))
 
 
-def make_pool(rows, matrix, fmt, raw_means=None, exclude=()):
-    """Players the format can roster, with their sim draws. Returns a dict of parallel arrays."""
+def make_pool(rows, matrix, fmt, raw_means=None, exclude=(), dk_status=None, play_players=None, play=None):
+    """Players the format can roster, with their sim draws. Returns a dict of parallel arrays. Injury-tagged
+    players get their sit-out chance applied (apply_injuries); pass DraftKings' current tags as `dk_status`
+    ({(name, pos): tag}, see snake_status) or apply them later with apply_injuries(pool, dk_status)."""
     ex = {norm_name(n) for n in exclude}
     keep = [r for r in rows if r["position"] in fmt.positions and r["site_player_id"] in matrix
-            and (r["mean"] or 0) > 0 and bl.eff_status(r) not in bl.OUT_STATUSES and norm_name(r["player_name"]) not in ex]
+            and (r["mean"] or 0) > 0 and status_of(r) not in bl.OUT_STATUSES and norm_name(r["player_name"]) not in ex]
     if not keep:
         raise SystemExit("no players with sims for this format")
     fac = np.ones(len(keep), dtype=np.float32)
@@ -159,15 +177,199 @@ def make_pool(rows, matrix, fmt, raw_means=None, exclude=()):
     X = np.stack([np.asarray(matrix[r["site_player_id"]], dtype=np.float32) for r in keep]) * fac[:, None]
     teams = sorted({r["team"] for r in keep} | {r.get("opponent") for r in keep if r.get("opponent")})
     tcode = {t: i for i, t in enumerate(teams)}
-    return {
+    pool = {
         "id": [r["site_player_id"] for r in keep], "name": [r["player_name"] for r in keep],
         "pos": np.array([r["position"] for r in keep]), "team": np.array([r["team"] for r in keep]),
         "opp": np.array([r.get("opponent") or "" for r in keep]),
         "team_code": np.array([tcode[r["team"]] for r in keep]), "n_teams": len(teams),
         "proj": np.array([r["mean"] for r in keep], dtype=np.float64) * fac,
-        "p90": np.percentile(X, 90, axis=1), "X": X, "status": [bl.eff_status(r) for r in keep],
+        "p90": np.percentile(X, 90, axis=1), "X": X, "status": [status_of(r) for r in keep],
         "salary": np.array([float(r.get("salary") or 0.0) for r in keep]),
+        # injuries: the tag in our data, Friday practice, the sims simulate.py sat him in, and his if-he-plays draws
+        "status_base": [status_of(r) for r in keep], "practice": [r.get("practice_status") or "" for r in keep],
+        "sat_up": [r.get("_sat_up") for r in keep], "X_if": X.copy(),
+        "proj_if": np.array([r["mean"] for r in keep], dtype=np.float64) * fac,
     }
+    apply_injuries(pool, dk_status, play_players, play)
+    return pool
+
+
+# ------------------------------------------------------------------ injuries: questionable players
+# Chance a QB/RB/WR/TE plays, by his injury tag and his last practice of the week. Fitted on the 2023-25 regular
+# seasons (nflverse injury reports x snap counts, fantasy regulars only: 50%+ of snaps over their last three games):
+#   Questionable 70% (585 player-weeks): full practice 91% (100), limited 68% (364), did not practice 53% (103)
+#   Doubtful 1% (80)
+# simulate.py plays them more often (Q 90%, D 50%; 100/85/55% by practice), so the Battle Royale sits them more.
+# A questionable player who does play averages 90% of his usual snaps (median 96%): ROLE_IF_PLAYS.
+PLAY = {"Q": 0.70, "D": 0.02}
+PLAY_PRACTICE = {"full": 0.91, "limited": 0.68, "did not": 0.53}
+ROLE_IF_PLAYS = 0.93
+SEVERITY = {"OUT": 3, "O": 3, "IR": 3, "PUP": 3, "SUSP": 3, "NA": 3, "NFI": 3, "DND": 3, "D": 2, "Q": 1}
+TAGGED = ("Q", "D")
+
+
+def tag(s):
+    s = (s or "").strip().upper()
+    return {"OUT": "OUT", "O": "O", "QUESTIONABLE": "Q", "DOUBTFUL": "D", "GTD": "Q"}.get(s, s)
+
+
+def worst(*tags):
+    """The most severe of several injury tags ("" = none)."""
+    tags = [tag(t) for t in tags if t]
+    return max(tags, key=lambda t: SEVERITY.get(t, 0), default="") if tags else ""
+
+
+def status_of(r):
+    """A board row's tag: the most severe of DraftKings' tag and the official report, like simulate.py (DraftKings
+    often still shows Q for a player the team ruled out on Friday)."""
+    return worst(r.get("status"), sim.INJURY_MAP.get(r.get("injury_report") or "", ""))
+
+
+def play_chance(status, practice="", override=None):
+    """Chance he plays, from his tag and his last practice of the week (Full / Limited / Did Not Participate).
+    `override` ({tag: chance}, from --play) replaces the numbers for a tag, practice included."""
+    st = tag(status)
+    if override and st in override:
+        return float(override[st])
+    if SEVERITY.get(st, 0) >= 3:
+        return 0.0
+    if st == "Q":
+        pr = (practice or "").strip().lower()
+        return next((v for k, v in PLAY_PRACTICE.items() if pr.startswith(k)), PLAY["Q"])
+    return float(PLAY.get(st, 1.0))
+
+
+def _upstream_play(r):
+    """The play chance simulate.py used for this row (its sit-outs are baked into the stored draws)."""
+    st = status_of(r)
+    p = sim.ACTIVE_PROB.get(st, 1.0)
+    if st == "Q" and r.get("practice_status") in sim.PRACTICE_PROB:
+        p = sim.PRACTICE_PROB[r["practice_status"]]
+    return p
+
+
+def if_plays(rows, matrix, seed=0):
+    """Replace the sit-outs simulate.py drew for each injury-tagged player with his own played draws, so his draws
+    and board mean read "if he plays". Marks the sims he sat in (row["_sat_up"]): his teammates' draws there carry
+    his missing targets, so apply_injuries sits him in those sims first. Runs once per row. Returns the ids changed."""
+    rng = np.random.default_rng(seed)
+    done = set()
+    for r in rows:
+        pid = r["site_player_id"]
+        if "_sat_up" in r or matrix is None or pid not in matrix:
+            continue
+        r["_sat_up"] = None
+        p_up = _upstream_play(r)
+        if status_of(r) not in TAGGED or not (r.get("mean") or 0) > 0:
+            continue
+        done.add(pid)
+        if p_up >= 1.0:
+            continue
+        x = np.asarray(matrix[pid], dtype=np.float32).copy()
+        zeros = np.flatnonzero(x == 0)
+        k = min(len(zeros), int(round((1 - p_up) * len(x))))       # a zero can also be a quiet game: count only the sit-outs
+        if k == 0 or k >= len(x):
+            continue
+        sat = rng.choice(zeros, k, replace=False)
+        played = np.setdiff1d(np.arange(len(x)), sat)
+        old = float(x.mean())
+        x[sat] = x[rng.choice(played, k)]
+        f = float(x.mean()) / old if old > 0 else 1.0
+        for key in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):
+            if r.get(key) is not None:
+                r[key] = r[key] * f
+        matrix[pid] = x
+        mask = np.zeros(len(x), dtype=bool)
+        mask[sat] = True
+        r["_sat_up"] = mask
+    return done
+
+
+def snake_status(path):
+    """{(normalized name, position): tag} from a DraftKings Snake pool CSV: DraftKings' tags at the time it was
+    fetched, usually fresher than our data (inactives, Saturday downgrades)."""
+    out = {}
+    if not path:
+        return out
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            out[(norm_name(r.get("Name") or ""), (r.get("Position") or "").strip().upper())] = tag(r.get("Status"))
+    return out
+
+
+def parse_play(spec):
+    """'Q=0.6,D=0' -> {"Q": 0.6, "D": 0.0}: play chances that replace the fitted ones for those tags."""
+    out = {}
+    for part in (spec or "").split(","):
+        if "=" in part:
+            k, v = part.split("=", 1)
+            out[tag(k)] = float(v)
+    return out
+
+
+def parse_play_players(spec):
+    """'Mike Evans=0.9; Brock Bowers=0' -> {normalized name: play chance} (news you trust over the tag)."""
+    out = {}
+    for part in (spec or "").replace(";", ",").split(","):
+        if "=" in part:
+            k, v = part.rsplit("=", 1)
+            out[norm_name(k)] = float(v)
+    return out
+
+
+def apply_injuries(pool, dk_status=None, play_players=None, play=None, seed=0):
+    """Sit-outs for injury-tagged players, re-drawn from their if-he-plays draws (idempotent: call again when
+    DraftKings' tags arrive). Each player's tag is the most severe of ours and DraftKings'; his play chance comes
+    from the tag and his practice (play_chance) unless `play_players` names him. When he plays he keeps
+    ROLE_IF_PLAYS of his usual output. The sims he sits in are the ones simulate.py sat him in first (his
+    teammates' draws there already absorb his share), then others at random. Writes pool["play"] too."""
+    play_players = pool.get("play_players") if play_players is None else play_players
+    play = pool.get("play_override") if play is None else play
+    pool["play_players"], pool["play_override"] = play_players or {}, play or {}
+    dk_status, play_players = dk_status or {}, play_players or {}
+    P, S = pool["X_if"].shape
+    X = pool["X_if"].copy()
+    proj = pool["proj_if"].copy()
+    playv = np.ones(P)
+    status = list(pool["status_base"])
+    for i in range(P):
+        key = (norm_name(pool["name"][i]), str(pool["pos"][i]))
+        st = worst(pool["status_base"][i], dk_status.get(key, ""))
+        status[i] = st
+        named = norm_name(pool["name"][i]) in play_players
+        if named:
+            p = float(play_players[norm_name(pool["name"][i])])
+        elif st in TAGGED or SEVERITY.get(st, 0) >= 3:
+            p = play_chance(st, pool["practice"][i], play)
+        else:
+            continue
+        role = ROLE_IF_PLAYS if (st in TAGGED and not named) else 1.0
+        q = 1.0 - min(max(p, 0.0), 1.0)
+        u = np.random.default_rng([seed, i]).random(S)
+        up = pool["sat_up"][i]
+        s_up = float(up.mean()) if up is not None and len(up) == S else 0.0
+        if s_up <= 0:
+            sit = u < q
+        elif q >= s_up:
+            sit = up | (~up & (u < (q - s_up) / (1 - s_up)))
+        else:
+            sit = up & (u < q / s_up)
+        X[i] = np.where(sit, 0.0, X[i] * role)
+        proj[i] = proj[i] * role * (1.0 - q)
+        playv[i] = 1.0 - q
+    pool["X"], pool["proj"], pool["play"], pool["status"] = X.astype(np.float32), proj, playv, status
+    pool["proj_play"] = np.where(playv > 0, proj / np.maximum(playv, 1e-9), pool["proj_if"])      # his projection when he plays
+    pool["p90"] = np.percentile(pool["X"], 90, axis=1)
+    return pool
+
+
+def injury_rows(pool):
+    """The injury-tagged players still in the pool, best if-he-plays projection first."""
+    out = [{"player": pool["name"][i], "pos": str(pool["pos"][i]), "team": str(pool["team"][i]), "status": pool["status"][i],
+            "practice": pool["practice"][i], "play": float(pool["play"][i]), "proj_if_plays": float(pool["proj_play"][i]),
+            "proj": float(pool["proj"][i])}
+           for i in range(len(pool["name"])) if pool["play"][i] < 1.0 or pool["status"][i] in TAGGED]
+    return sorted(out, key=lambda r: -r["proj_if_plays"])
 
 
 # ------------------------------------------------------------------ 1. optimal rosters
@@ -783,7 +985,9 @@ def player_rows(pool, adp, opt_tab, field):
     for i in range(len(pool["name"])):
         o = opt_tab[i]
         rows.append({"player": pool["name"][i], "pos": pool["pos"][i], "team": pool["team"][i], "opp": pool["opp"][i],
-                     "status": pool["status"][i], "proj": round(float(pool["proj"][i]), 2), "p90": round(float(pool["p90"][i]), 1),
+                     "status": pool["status"][i], "play": round(float(pool["play"][i]), 2) if "play" in pool else 1.0,
+                     "proj_if_plays": round(float(pool["proj_play"][i] if "proj_play" in pool else pool["proj"][i]), 2),
+                     "proj": round(float(pool["proj"][i]), 2), "p90": round(float(pool["p90"][i]), 1),
                      "adp": round(float(adp[i]), 1), "drafted": float(fp["drafted"][i]), "optimal": o["opt"],
                      "optimal_if_own_qb": o["opt_own_qb"], "optimal_if_opp_qb": o["opt_opp_qb"], "top5_at_pos": o["top5"],
                      "top1_when_rostered": None if np.isnan(fp["top1"][i]) else float(fp["top1"][i]),
@@ -852,6 +1056,18 @@ def write_md(path, slate, fmt, rows, field, hero, roster_res, meta):
               f"Players on fewer than {pct(0.5 * base)} of rosters who make the best roster in at least 1% of sims.", "",
               md_table(["Player", "Pos", "Team", "Proj", "Best case", "ADP", "Drafted", "Optimal"],
                        [[r["player"], r["pos"], r["team"], f"{r['proj']:.1f}", f"{r['p90']:.1f}", f"{r['adp']:.0f}", pct(r["drafted"]), pct(r["optimal"])] for r in late])]
+    inj = sorted([r for r in rows if r.get("play", 1.0) < 1.0 and r["proj_if_plays"] >= 3], key=lambda r: -r["proj_if_plays"])[:25]
+    if inj:
+        L += ["", "## Questionable and doubtful players", "",
+              "There is no late swap in a Battle Royale, so a questionable player is drafted as a gamble on his status: in the sims "
+              "he scores zero whenever he sits, and his teammates absorb his share in those sims. Plays = his chance to play, from his "
+              "tag and his last practice (2023-25: questionable 91% after a full practice, 68% limited, 53% did not practice; doubtful 1%). "
+              f"If he plays he keeps {ROLE_IF_PLAYS:.0%} of his usual output. The bench is the hedge: only the best six score, so a questionable "
+              "pick with a healthy backup at his position loses little when he sits. Check the news before drafting one; once inactives "
+              "are out (about 90 minutes before kickoff) rebuild, and the tags settle.", "",
+              md_table(["Player", "Pos", "Team", "Tag", "Plays", "Proj if he plays", "Proj", "ADP", "Drafted", "Optimal"],
+                       [[r["player"], r["pos"], r["team"], r["status"], pct(r["play"], 0), f"{r['proj_if_plays']:.1f}", f"{r['proj']:.1f}",
+                         f"{r['adp']:.0f}", pct(r["drafted"]), pct(r["optimal"])] for r in inj])]
     L += ["", "## Roster structure in the simulated field", "",
           "Pass catchers on the QB's own team, and whether anyone from the QB's opponent is on the roster. "
           "Field rosters only, so the groups also differ in who they hold: a first read, not a controlled test.", "",
@@ -879,7 +1095,9 @@ def write_md(path, slate, fmt, rows, field, hero, roster_res, meta):
     L += ["", "## Limits", "",
           "- Every rate here is measured inside our own sims. It says what is best if the sims are right, not how right they are.",
           "- " + meta["adp_limit"],
-          "- " + meta["scoring_limit"], ""]
+          "- " + meta["scoring_limit"],
+          "- Injury tags are the most severe of our data and DraftKings' at build time; a news report that a player will or will not play "
+          "is not read automatically (pass it with --play-player).", ""]
     Path(path).write_text("\n".join(L), encoding="utf-8")
 
 
@@ -902,6 +1120,9 @@ def parse_args(argv=None):
     ap.add_argument("--adp-noise", type=float, default=1.0, help="how far drafters stray from ADP (1 = about 2 picks at ADP 10)")
     ap.add_argument("--stack-pull", type=float, default=3.0, help="picks a field drafter moves a teammate of his QB up his board")
     ap.add_argument("--exclude", action="append", default=[], help="player name to remove (repeatable)")
+    ap.add_argument("--play", default="", help='play chance by injury tag, replacing the fitted ones, e.g. "Q=0.6,D=0" '
+                                               '(default: Q 91/68/53%% by full/limited/no practice, 70%% unknown; D 2%%)')
+    ap.add_argument("--play-player", default="", help='play chance for named players from the news, e.g. "Mike Evans=0.95; Brock Bowers=0"')
     ap.add_argument("--roster", help="comma-separated player names: report that roster's top-finish odds")
     ap.add_argument("--contest", choices=sorted(CONTESTS), help="a known tournament: adds the average prize and ROI per entry to every table")
     ap.add_argument("--fee", type=float, help="entry fee, for a contest not in the list (with --entries and --payouts)")
@@ -921,18 +1142,24 @@ def run(args, slate, rows, ext, matrix, log=lambda *a: None):
     fmt = Format(args.teams or base["teams"], args.slots.split(",") if args.slots else base["slots"], args.scoring or base["scoring"])
     raw_means = {r["site_player_id"]: r["mean"] for r in rows}
     info = apply_setup(slate, rows, ext, matrix, args.setup, args.out_dir, log, getattr(args, "corr", "off"))
-    pool = make_pool(rows, matrix, fmt, raw_means, args.exclude)
+    pool = make_pool(rows, matrix, fmt, raw_means, args.exclude, play_players=parse_play_players(getattr(args, "play_player", "")),
+                     play=parse_play(getattr(args, "play", "")))
     rng = np.random.default_rng(args.seed)
     log(f"{slate['slate_key']}: {fmt.describe()}; {len(pool['name'])} players, {pool['X'].shape[1]} sims")
 
-    opt, best = optimal_rosters(pool, fmt)
-    opt_tab = optimal_table(pool, opt)
     src = getattr(args, "adp_source", "salary")
     snake = getattr(args, "snake", None)
     if src == "dk" and not snake and not args.adp_file:
         snake = fetch_snake_csv("NFL", pool["name"], Path(args.out_dir) / f"DKSnake_{slate['slate_key']}.csv", log)
         if not snake:
             log("no DraftKings Snake pool matches this slate; using salary order, which the default rank follows")
+    if snake:                                                        # DraftKings' tags as of now (fresher than ours)
+        apply_injuries(pool, snake_status(snake))
+    inj = injury_rows(pool)
+    if inj:
+        log(f"injury-tagged: {len(inj)} players, e.g. " + ", ".join(f"{r['player']} {r['status']} {pct(r['play'], 0)}" for r in inj[:6]))
+    opt, best = optimal_rosters(pool, fmt)
+    opt_tab = optimal_table(pool, opt)
     if (src in ("salary", "dk")) and not (pool["salary"] > 0).any():
         src = "proj"
     pool["salary_pts"] = salary_points(pool) if src in ("salary", "dk") else pool["proj"]

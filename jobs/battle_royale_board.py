@@ -120,6 +120,8 @@ def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=
         if i >= 0:
             x = np.clip(np.round(np.asarray(lean["X"][i], dtype=np.float32) / STEP), 0, 255).astype(np.uint8)
             rec.update(proj=round(float(pool["proj"][i]), 1), p90=round(float(pool["p90"][i]), 1), x=b64(x))
+            if "play" in pool and pool["play"][i] < 1.0:                # questionable: his play chance and his number if he plays
+                rec.update(pl=round(float(pool["play"][i]), 2), pi=round(float(pool["proj_play"][i]), 1))
         else:                                                          # draftable, but our numbers have nothing for him
             rec.update(proj=0.0, p90=0.0, x=zero, nos=1)
         players.append(rec)
@@ -205,7 +207,8 @@ def main(argv=None):
         if not snake and (SNAKE_DIR / f"DKSnake_{slate['slate_key']}.csv").exists():
             snake = str(SNAKE_DIR / f"DKSnake_{slate['slate_key']}.csv")  # after lock the lobby drops the pool: use the kept copy
             log("using the kept Snake pool")
-    if snake:
+    if snake:                                                            # DraftKings' injury tags as of now
+        br.apply_injuries(pool, br.snake_status(snake))
         adp, matched = br.read_dk_rank(snake, pool, adp)
         listed = read_snake(snake)
         rank_from = f"DraftKings Snake pool ({len(listed)} players, {matched} with our numbers)"
