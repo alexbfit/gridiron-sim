@@ -56,9 +56,22 @@ for z in Z:
         a = next((z["act_ss"][i] for i in ids if i in z["act_ss"]), p["act"]); act.append(a)
         sp = [float(ss[i]["proj"]) for i in rows if ss[i]["proj"]]; sp = min(sp) if sp else p["proj"]
         tgt = {"ours": p["proj"], "blend": 0.5 * (p["proj"] + sp), "ss": sp}[next((t for t in MODE.split("+") if t in ("ours", "blend", "ss")), "ours")]
-        pl.append(dict(name=p["name"], pos=p["pos"], team=p["team"], sal=sal, csal=int(1.5 * sal), proj=tgt))
+        qr = [i for i in rows if ss[i]["p50"]]; qs = [float(ss[qr[0]][c]) for c in ("p25", "p50", "p75", "p85", "p95", "p99")] if qr else None
+        pl.append(dict(name=p["name"], pos=p["pos"], team=p["team"], sal=sal, csal=int(1.5 * sal), proj=tgt, ssq=qs))
     key = z["g"]; X = v["X"][:, keepk] * (np.array([p["proj"] for p in pl]) / np.maximum(v["X"][:, keepk].mean(0), 0.1))[None, :]
     T = MODE.split("+")
+    for t in T:
+        if t.startswith("sd"):
+            sc = float(t[2:]); mu0 = X.mean(0, keepdims=True); X = np.maximum(mu0 + sc * (X - mu0), 0); X = X * (mu0 / np.maximum(X.mean(0, keepdims=True), 1e-6))
+    if "ssq" in T:
+        from scipy import stats as _st
+        U = (_st.rankdata(X, axis=0) - 0.5) / X.shape[0]; Y = X.copy()
+        for j, p in enumerate(pl):
+            q = p.get("ssq")
+            if not q: continue
+            xs = [0.0, 0.25, 0.5, 0.75, 0.85, 0.95, 0.99, 1.0]; ys = [min(0.0, q[0]), *q, q[5] * 1.25]
+            Y[:, j] = np.interp(U[:, j], xs, ys)
+        X = Y * (np.array([p["proj"] for p in pl]) / np.maximum(Y.mean(0), 0.1))[None, :]
     if "a" in T: X = X[:1000]
     for qi in range(4):
         if f"q{qi}" in T: X = X[500 * qi:500 * (qi + 1)]
@@ -82,7 +95,7 @@ for z in Z:
     m1 = pf * NF <= 1
     sets.update({"3 top3": pick(o97, zz, None, 3, min_uniq=1), "3 top3 cap1": pick(o97, zz, None, 3, min_uniq=1, mask=m1),
                  "3 script3": script3(X, L, zz, pl), "3 script3 cap1": script3(X, L, zz, pl, m1),
-                 "1 top1": pick(o97, zz, None, 1, min_uniq=1), "150 1cpt": pick1cpt(o97, zz, 150), "150 mean": pick(np.argsort(-zz["mean"]), zz, None, 150, min_uniq=1), "150 near99": pick(o99, zz, None, 150, min_uniq=1), "150 near90": pick(o90, zz, None, 150, min_uniq=1), "150 near97 u2": pick(o97, zz, None, 150, min_uniq=2), "150 near97 u3": pick(o97, zz, None, 150, min_uniq=3), "150 u2 cap5": pick(o97, zz, None, 150, min_uniq=2, mask=pf * NF <= 5), "20 u2": pick(o97, zz, None, 20, min_uniq=2), "20 u3": pick(o97, zz, None, 20, min_uniq=3), "3 top3 u2": pick(o97, zz, None, 3, min_uniq=2), "3 top3 u3": pick(o97, zz, None, 3, min_uniq=3), "150 p95": pick(op95, zz, None, 150, min_uniq=1), "3 cpt3 mean": cpt3(np.argsort(-zz["mean"]), zz), "3 cpt3 near99": cpt3(o99, zz), "20 1cpt": pick1cpt(o97, zz, 20), "3 cpt3": cpt3(o97, zz), "3 script3 total": script3t(X, L, zz, pl), "1 top1 cap1": pick(o97, zz, None, 1, min_uniq=1, mask=m1)})
+                 "1 top1": pick(o97, zz, None, 1, min_uniq=1), "150 1cpt": pick1cpt(o97, zz, 150), "150 cptcap25": pick(o97, zz, None, 150, min_uniq=1, cpt_cap=25), "150 cptcap40": pick(o97, zz, None, 150, min_uniq=1, cpt_cap=40), "150 u2 cptcap40": pick(o97, zz, None, 150, min_uniq=2, cpt_cap=40), "150 mean": pick(np.argsort(-zz["mean"]), zz, None, 150, min_uniq=1), "150 near99": pick(o99, zz, None, 150, min_uniq=1), "150 near90": pick(o90, zz, None, 150, min_uniq=1), "150 near97 u2": pick(o97, zz, None, 150, min_uniq=2), "150 near97 u3": pick(o97, zz, None, 150, min_uniq=3), "150 u2 cap5": pick(o97, zz, None, 150, min_uniq=2, mask=pf * NF <= 5), "20 u2": pick(o97, zz, None, 20, min_uniq=2), "20 u3": pick(o97, zz, None, 20, min_uniq=3), "3 top3 u2": pick(o97, zz, None, 3, min_uniq=2), "3 top3 u3": pick(o97, zz, None, 3, min_uniq=3), "150 p95": pick(op95, zz, None, 150, min_uniq=1), "3 cpt3 mean": cpt3(np.argsort(-zz["mean"]), zz), "3 cpt3 near99": cpt3(o99, zz), "20 1cpt": pick1cpt(o97, zz, 20), "3 cpt3": cpt3(o97, zz), "3 script3 total": script3t(X, L, zz, pl), "1 top1 cap1": pick(o97, zz, None, 1, min_uniq=1, mask=m1)})
     fA = z["pts"]; pay = np.concatenate([z["pay"], np.zeros(200)]); cp = np.concatenate([[0], np.cumsum(pay)]); fee = FEE.get(z["cid"], 0)
     for k, p in sets.items():
         Ap = A[np.asarray(p)]; above = np.searchsorted(-fA, -Ap - 0.005, side="right"); tie = np.searchsorted(-fA, -Ap + 0.005, side="right") - above
