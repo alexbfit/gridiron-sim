@@ -182,3 +182,19 @@ def test_board_lists_every_draftkings_player(tmp_path):
     assert room["rank"][0] == 999.0 and len(room["rank"]) == len(P)
     sev = np.frombuffer(base64.b64decode(room["sevens"]), dtype=np.uint32)
     assert len(sev) > 0                                                     # field sevens map onto the longer list
+
+
+def test_board_shows_a_questionable_players_play_chance():
+    import battle_royale_board as bb
+    pool, adp, contest, field = setup()
+    pool = dict(pool)
+    i = int(np.argmin(adp))
+    pool["play"] = np.ones(len(adp)); pool["play"][i] = 0.68
+    pool["proj_play"] = pool["proj"] / pool["play"]
+    data = bb.build({"slate_key": "DK-2026-13-main"}, pool, adp, contest, field_size=300, pods=(6,))
+    rec = next(r for r in data["players"] if r["n"] == pool["name"][i])
+    assert rec["pl"] == 0.68 and rec["pi"] == round(float(pool["proj_play"][i]), 1)
+    assert sum("pl" in r for r in data["players"]) == 1
+    root = Path(__file__).resolve().parents[1]
+    for f in ("web/draft.js", "jobs/battle_royale_board.html"):
+        assert '" if he does"' in (root / f).read_text()

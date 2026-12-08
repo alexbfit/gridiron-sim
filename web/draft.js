@@ -84,7 +84,7 @@
       if (!d.avail[i] || (pf && p.p !== pf) || (q && p.n.toLowerCase().indexOf(q) < 0)) return;
       rows.push('<button class="db-row" type="button" data-i="' + i + '"><span class="rk">' + Math.round(p.adp) + '</span><span class="nm">' + label(i) +
         '</span><span class="val">' + (p.nos ? "–" : p.proj.toFixed(1)) + '</span><span class="meta">' + esc(p.t) + " v " + esc(p.o) +
-        (p.nos ? " · no numbers yet: our data had him out when this was built" : " · best case " + p.p90.toFixed(0) + " · our rank " + Math.round(room.rank[i])) + "</span></button>");
+        (p.nos ? " · no numbers yet: our data had him out when this was built" : (p.pl != null ? " · plays " + Math.round(100 * p.pl) + "%, " + p.pi.toFixed(1) + " if he does" : "") + " · best case " + p.p90.toFixed(0) + " · our rank " + Math.round(room.rank[i])) + "</span></button>");
     });
     $("poolList").innerHTML = rows.join("") || '<p class="db-note">Nobody left matches. Clear the search, or use "Pick was someone not listed".</p>';
     $("poolSub").textContent = d.done ? "" : "tap a player when " + (d.onSeat === state.seat ? "you take him" : "spot " + (d.onSeat + 1) + " takes him");
