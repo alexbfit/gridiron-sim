@@ -26,7 +26,8 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import norm_name  # noqa: E402
 
-UA = {"User-Agent": "Mozilla/5.0"}
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36",
+      "Accept": "application/json, text/plain, */*"}     # DK's API answers 403 to a bare "Mozilla/5.0"
 ESPN_BOARD = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={d}"
 ESPN_SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={eid}"
 DK_CONTEST = "https://api.draftkings.com/contests/v1/contests/{cid}?format=json"
@@ -161,7 +162,11 @@ def main(argv=None):
             return pts[k2]
         return 0.0
 
-    det = get_json(DK_CONTEST.format(cid=a.contest)).get("contestDetail") or {}
+    try:
+        det = get_json(DK_CONTEST.format(cid=a.contest)).get("contestDetail") or {}
+    except Exception as e:                       # grade points anyway; places / prizes need the contest
+        print(f"DK contest API: no answer ({e})")
+        det = {}
     table = payout_table(det)
     n_ent, fee = int(det.get("entries") or det.get("maximumEntries") or 0), float(det.get("entryFee") or 0)
     print(f"contest {a.contest}: {det.get('name')} · {n_ent:,} entries · ${fee:g} · {len(table)} payout tiers · "
