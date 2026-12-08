@@ -9,6 +9,11 @@ on:
     branches: ["claude/**"]
     paths: [".github/workflows/replay-inputs.yml"]
   workflow_dispatch:
+    inputs:
+      group: {description: "DraftKings DraftGroupId of the Showdown", default: "157416"}
+      date: {description: "game date ET, YYYY-MM-DD", default: "2026-12-07"}
+      slate_key: {description: "imported side slate, e.g. DK-2026-13-sddalsea", default: "DK-2026-13-sddalsea"}
+      tag: {description: "folder name under backtests/packed/showdown/", default: "2026-12-07"}
 
 permissions:
   contents: write
@@ -25,8 +30,16 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
-      - name: 12/7 DAL@SEA (6:53 PM ET pipeline run)
-        run: python backtests/showdown/dump_inputs.py --group 157416 --date 2026-12-07 --slate-key DK-2026-13-sddalsea --tag 2026-12-07
+      - name: Dump pre-lock inputs (default 12/7 DAL@SEA, the 6:53 PM ET pipeline run)
+        env:
+          G: ${{ github.event.inputs.group || '157416' }}
+          D: ${{ github.event.inputs.date || '2026-12-07' }}
+          K: ${{ github.event.inputs.slate_key || 'DK-2026-13-sddalsea' }}
+          T: ${{ github.event.inputs.tag || '2026-12-07' }}
+        run: |
+          echo "$G" | grep -Eq '^[0-9]{5,8}$' && echo "$D" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' \
+            && echo "$K" | grep -Eq '^DK-[0-9]{4}-[0-9]{2}-sd[a-z]+$' && echo "$T" | grep -Eq '^[0-9a-z-]{1,20}$' || { echo "bad inputs"; exit 1; }
+          python backtests/showdown/dump_inputs.py --group "$G" --date "$D" --slate-key "$K" --tag "$T"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"

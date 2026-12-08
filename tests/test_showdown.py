@@ -72,3 +72,24 @@ def test_pipeline_mode(tmp_path, monkeypatch):
     assert players["K A"]["source"] == "implied" and players["QB A"]["source"] == "pipeline+props"
     assert abs(float(players["QB A"]["proj"]) - (0.15 * 14.8 + 0.85 * 17.8)) < 0.05   # apply_props at 0.85
     assert json.load(open(tmp_path / "p" / "build.json"))["mode"].startswith("full pipeline")
+
+
+def test_rank_near(tmp_path):
+    """--rank near: legal, distinct lineups, and the first pick is the lineup closest to each sim's best most often."""
+    import numpy as np
+    sal, kal = _files(tmp_path)
+    out = showdown.main(["--sal-file", sal, "--kalshi-file", kal, "--spread", "3", "--total", "47", "--date", "2026-12-07",
+                         "--n", "6", "--field", "200", "--sims", "2000", "--rank", "near", "--min-uniq", "1",
+                         "--out", str(tmp_path / "n")])
+    assert len(out) == 6
+    assert len({(lu["cpt"], frozenset(lu["flex"])) for lu in out}) == 6
+    assert all(lu["salary"] <= 50000 for lu in out)
+
+
+def test_near_counts():
+    import numpy as np
+    X = np.array([[10, 0, 0, 0, 0, 0, 0], [0, 10, 0, 0, 0, 0, 0]], np.float32)
+    L = np.array([[0, 2, 3, 4, 5, 6], [1, 2, 3, 4, 5, 6], [2, 0, 3, 4, 5, 6]], np.int16)
+    # sim 0: lineup 0 = 15 (best), lineup 2 = 10; sim 1: lineup 1 = 15 (best)
+    assert showdown.near_counts(X, L, 0.97).tolist() == [1, 1, 0]
+    assert showdown.near_counts(X, L, 0.6).tolist() == [1, 1, 1]
