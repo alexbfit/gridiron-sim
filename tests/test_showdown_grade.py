@@ -54,3 +54,21 @@ def test_grade(tmp_path, monkeypatch):
     res = sg.main(["--build", str(f), "--contest", "1", "--played", "Sam Darnold|Jaxon Smith-Njigba|Jason Myers|Seahawks|Cowboys|Nobody"])
     assert res[0]["points"] == 97.4 and res[0]["place"] == 4 and res[0]["prize"] == 0   # 45 + 22.4 + 11 + 13 + 6
     assert (tmp_path / "grade.md").exists()
+
+
+def test_grade_without_dk(tmp_path, monkeypatch):
+    """DraftKings refusing both APIs still gives every lineup's points."""
+    import urllib.error
+    build = {"date": "2026-12-07", "line": {"home": "SEA"},
+             "lineups": [{"rank": 1, "cpt": "Sam Darnold", "flex": ["Jaxon Smith-Njigba", "Jason Myers", "Javonte Williams", "Seahawks", "Cowboys"]}]}
+    f = tmp_path / "build.json"; f.write_text(json.dumps(build))
+
+    def fake(url, timeout=60):
+        if "draftkings" in url:
+            raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+        if "scoreboard" in url:
+            return {"events": [{"id": "1", "name": "DAL at SEA", "competitions": [{"competitors": [{"team": {"abbreviation": "SEA"}}, {"team": {"abbreviation": "DAL"}}], "status": {"type": {"completed": True}}}]}]}
+        return SUMMARY
+    monkeypatch.setattr(sg, "get_json", fake)
+    res = sg.main(["--build", str(f), "--contest", "1"])
+    assert res[0]["points"] == round(1.5 * 22.4 + 30 + 11 + 13 + 6 + 0, 2) and res[0]["place"] is None
