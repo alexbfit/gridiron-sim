@@ -513,9 +513,84 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
   -33.4): 7/11/13 are lucky on tune and unlucky on hold. So T3-55 (z 0.30: tune -5.4 / hold +2.9), T3-56 (gf: hold-only +) and
   T3-61 (ensemble: tune - / hold +) carry that pattern and need 5 seeds per arm. Re-running T3-55 / T3-56 on seeds 17/19 (T3-65).
 
-## T3-65 (~20:15-21:00Z): T3-55 / T3-56 re-read on 5 seeds per arm (track3/genz_s5.py, gengf_s5.py, t365.py)
+## T3-65 (~20:00-20:30Z): T3-55 / T3-56 re-read on 5 seeds per arm (track3/genz_s5.py, gengf_s5.py, t365.py)
 - Seeds 7/11/13/17/19, base = copy z 0.15 at the same 5 seeds; real 2026 fields; paired vs base, tune | hold.
 - z 0.30: n 150 -1.2 | -1.0; n 50 -1.3 | -1.7; n 20 -1.2 | -2.1 (all |t| < 1). gf/gf: +1.2 | -1.4; 0.0 | -0.7; -0.9 | -5.5
   (t -2.5). gf/base: +1.4 | -0.1; +0.7 | -0.5; -1.4 | -1.5. Base seed spread at n 150: tune sd 6.8, hold 4.5.
 - Verdict: both stay REJECTED, and the 3-seed hold pluses of T3-55 / T3-56 were seed noise, as RM38 warned. From here on,
   generation-level arms use 5 seeds per arm with the same 5 for the base.
+
+## T3-66 (~20:35Z): SaberSim's own calibration, every archived Millionaire main slate 2024-26 (track3/t366.py)
+- 51 main slates, players with proj >= 3. Share of actuals above SS p50 / p85 / p95 / p99 (nominal .50 / .15 / .05 / .01):
+  2024 .478 / .155 / .057 / .013; 2025 .486 / .157 / .060 / .019; 2026 .483 / .151 / .056 / .013. Corr(proj, actual) .596 /
+  .610 / .586. QB p99 exceeded 1.7-2.5% (thin), RB 2024 under-hit (bias -1.4). Overall SaberSim marginals are well calibrated,
+  p99 slightly thin.
+
+## T3-67 (~20:40Z): our 2026 sim vs SaberSim on the same players, weeks 3-13 (track3/t367.py; cache ss_means.pkl)
+- 1,885 matched player-weeks (name + team). Corr with actual: ours .581, SS .595, 50/50 average .591; SS better in 10 of 11
+  weeks; MAE 5.30 / 5.27 / 5.27. By position SS ahead on RB / WR / TE, equal on QB / DST. Our sd is ~1.04x SS's (DST 0.84x).
+  Coverage above p50 / p85 / p95 / p99: ours .511 / .161 / .050 / .010 (our medians a bit low, tails fine), SS .476 / .150 /
+  .051 / .012. Our QB p99 never hit (0 / 228).
+
+## T3-68a (~20:45Z): re-rank on draws rescaled to SaberSim means, 2026 real fields, 5 seeds (track3/t368.py)
+- Base copy pools (z 0.15, seeds 7/11/13/17/19) ranked by k3 on our matrix vs on the matrix rescaled per player to the SS mean
+  (rr-ss) or the 50/50 average (rr-avg). Paired gap to 1st, tune | hold (20 week-seeds each):
+  rr-ss n 150 +0.1 | +6.1 (t 3.0, 8 / 0); n 50 -3.5 | +7.2 (t 2.3); n 20 -7.9 (t -3.2) | +2.3.
+  rr-avg n 150 +0.8 | +5.5 (t 2.7, 7 / 1); n 50 -1.6 | +2.6; n 20 +2.9 | -2.2.
+- Generation on the rescaled matrix (gen-ss, gen-avg, 80 pools) running.
+
+## T3-69 (~20:55Z): SaberSim means on the 2024-25 synthetic slates (track3/t369.py)
+- Saved synthv pools (seeds 7/11/13) re-ranked on draws rescaled to SS means / 50-50 average; gap to the hindsight optimum.
+  Projection corr with actual: 2024 props .549, SS .545, avg .552; 2025 .559 / .564 / .566.
+- 2024 (45 week-seeds): ss n 150 +2.4 (t 1.3), n 50 +2.4, n 20 +3.9; avg +2.6 (t 1.9) / +2.1 / +0.4.
+  2025 (54): ss +2.6 (t 1.7) / +5.0 (t 3.1) / +4.1 (t 2.2); avg +2.9 (t 2.1) / +4.3 (t 2.8) / +3.1 (t 1.8).
+- Read so far: blending SaberSim means into the ranking (50/50) is positive at every size in both synthetic seasons and at
+  n 150 on 2026 (hold +5.5, tune +0.8); n 20 mixed on 2026. The most consistent lead track 3 has found. Caveat: live use needs
+  SaberSim projections every week (subscription ends ~12/15).
+
+## T3-70 (~21:08Z, Q159): distil SaberSim's mean from data we already have (track3/t370.py; cache dist_means.pkl)
+- 2026 matched players (T3-67). Per position, OLS of the SS mean on our blend, props (blend if missing) + has-props flag,
+  salary ($K), pool ownership, our sim sd. Fit weeks 3-8 -> test 9-13: corr with actual ours .621, SS .636, distilled .636.
+  Fit 9-13 -> test 3-8: .552 / .564 / .557. corr(distilled, SS) .97-.99.
+- Coefficients (all weeks): SS leans more on props (~.43-.58) and salary (+.22 to +.49 per $1K) than our blend, plus a little
+  ownership for RB / WR (+.11 / +.13 per % owned). I.e. most of SaberSim's edge over our blend is "trust the market more"
+  (props lines, DK salary, ownership), which we have every week without SaberSim.
+
+## T3-71 (~21:12Z, Q159): re-rank on the distilled mean, 2026 real fields, 5 seeds (track3/t371.py)
+- Cross-fitted distilled means (weeks 3-8 from a 9-13 fit and vice versa); draws rescaled; copy pools z 0.15; paired vs base.
+- rr-dist n 150 -1.2 | +5.0 (t 2.6, 8 / 1); n 50 +0.3 | +5.1 (t 2.0); n 20 -3.0 | +6.2 (t 1.7). rr-davg (50/50 ours +
+  distilled) -0.4 | +2.4; +0.9 | +4.2 (t 2.1); -3.7 | +2.3. Reference rr-avg (real SS): +0.8 | +5.5; -1.6 | +2.6; +2.9 | -2.2.
+- Read: the distilled mean gets about the same gain as real SaberSim on hold, flat on tune. A projection-blend change (more
+  weight on props + salary) may carry the SaberSim gain without the subscription. Next: refit on 2024-25 SS slates (props +
+  salary + SS ownership, no our-blend) and test on 2026; generation on the shifted sim (running).
+
+## T3-72 (~21:16Z, Q158/Q159 on 2024-25): what beats props without SaberSim? (track3/t372.py)
+- 4,389 player-weeks (synthv props projection joined to the SS slates; real DK salary; SS pre-lock ownership). Per position
+  OLS of actual on props (+ salary, + ownership), fit 2024, test 2025: corr props .559, SS .564, fitted props .557, + salary
+  .556, + salary + own .559, avg(props, SS) .566.
+- Read: on 2024-25, 7am props alone are about as accurate as SaberSim; salary and ownership add nothing. SaberSim's 2026
+  edge over our blend (T3-67) is mostly that our blend moves away from props.
+
+## T3-73 (~21:19Z): re-rank on props-only means, 2026 real fields, 5 seeds (track3/t373.py)
+- Draws rescaled to props (blend where no props; ~80% of players have props) or the 50/50 props + blend; copy pools z 0.15.
+- rr-props n 150 -1.6 | +5.7 (t 3.0, 8 / 0); n 50 -3.0 | +5.7 (t 2.1); n 20 -3.9 | +1.7. rr-pavg -1.5 | +2.4; -1.5 | +2.5;
+  -3.4 | +3.5. Props vs blend corr with actual: wk 4 .486 vs .465, wk 8 .515 vs .515, wk 12 .655 vs .556.
+- Read: props-only gives the same tune-flat / hold +5-6 pattern as SaberSim and the distilled mean, without any subscription.
+  Caveat (R103): the live blend flags were tuned on weeks 3-12, so tune weeks favour the blend in-sample; hold is the fair read.
+  The SaberSim lead is really a "trust the props more" lead. Generation arms on the shifted sim still running.
+
+## T3-68b (~21:45Z): generation on the 50/50 (ours + SaberSim) shifted sim, 5 seeds (track3/genss.py, t368.py)
+- 40 copy pools generated AND ranked on the rescaled matrix (gen-avg) vs base copy z 0.15, 2026 real fields, paired:
+  n 150 -0.2 | +7.0 (t 2.2); n 50 -4.1 | +6.7 (t 2.1); n 20 -4.3 | +3.7 (tune | hold). Same tune-flat / hold-up shape as the
+  re-rank. (gen-ss pools stopped at 9; not graded.)
+
+## T3-74 (~21:50Z): the market-shift re-rank on the LIVE pools, all 2026 weeks 3-13, gap to the hindsight optimum (track3/t374.py)
+- Live 400 (seeds 7/11/13; wk 13 copy for 11/13), paired vs live ranking. Weeks 3-6 | 7-12 | 13 | all 11:
+  rr-avg n 150 -2.9 | +2.5 (t 2.2) | +0.1 | +0.3; n 50 -3.9 | -1.8 | +9.8 | -1.5; n 20 -9.7 | -1.6 | -9.7 | -5.3 (t -1.8).
+  rr-props n 150 +0.6 | +3.2 (t 2.4) | +0.1 | +2.0 (t 1.6); n 50 -9.7 | -2.1 | +9.8 | -3.8; n 20 -10.8 | -3.9 | +17.8 | -4.4.
+  rr-ss and rr-pavg similar or flatter. Most of the hold gain comes from week 10 (+8.5 to +10.4 in every arm).
+- Verdict: the SaberSim / props shift is NOT robust. On the copy pools with 5 seeds it looked like hold +5-7, but on the live
+  pools across 11 weeks it is a small n-150 plus (props +2.0, t 1.6; SS 50/50 +0.3) and negative at n 50 / 20. Pool-set and
+  week-10 noise drove T3-68a / 69 / 71 / 73. Kept as a weak n-150 lead next to the QB-game floor; nothing to ship. The
+  synthetic 2024-25 gain (T3-69) is the strongest part of it and needs a real-field check on the 2024-25 Milly boards once the
+  main track's replay caches exist.
