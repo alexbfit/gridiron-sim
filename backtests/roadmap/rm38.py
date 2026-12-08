@@ -23,12 +23,12 @@ def run(W, s, V):
         res[lab] = (a.max() - bars[W]["first"], sum(int((a >= f_["top01"]).sum()) for f_ in fields[W]), a.mean(), g5)
     return res
 if __name__ == "__main__":
-    out = {(W, s, V): run(W, s, V) for W in (3, 4, 5, 6, 8, 10, 11, 12) for s in (7, 11, 13) for V in VS}
+    out = {(W, s, V): run(W, s, V) for W in (3, 4, 5, 6, 8, 10, 11, 12) for s in (7, 11, 13, 17, 19) for V in VS}
     for lab in ("150", "50", "sun20"):
         for V in VS:
             r = []
             for sp, ws in (("tune", (3, 4, 5, 6)), ("hold", (8, 10, 11, 12))):
-                ok = [(W, s) for W in ws for s in (7, 11, 13) if out[(W, s, V)] and out[(W, s, "base")]]
+                ok = [(W, s) for W in ws for s in (7, 11, 13, 17, 19) if out[(W, s, V)] and out[(W, s, "base")]]
                 if not ok: r.append(f"{sp} n/a"); continue
                 g = np.mean([out[(W, s, V)][lab][0] for W, s in ok]); d = np.array([out[(W, s, V)][lab][2] - out[(W, s, "base")][lab][2] for W, s in ok])
                 dg = np.array([out[(W, s, V)][lab][0] - out[(W, s, "base")][lab][0] for W, s in ok])
