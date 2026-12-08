@@ -25,8 +25,9 @@ for z in Z:
     v = G[z["g"]]; ss = z["ss"]
     pidlast = {}
     for i, r in enumerate(ss): pidlast[r["pid"]] = i
-    pl, act = [], []
-    for k, p in enumerate(v["pl"]):
+    pl, act = [], []; keepk = [k for k in range(len(v["pl"])) if k in z["map"]]
+    for k in keepk:
+        p = v["pl"][k]
         nm = ss[z["map"][k]]["name"]; rows = [i for i, r in enumerate(ss) if r["name"] == nm and r["team"] == ss[z["map"][k]]["team"]]
         sal = min(int(ss[i]["salary"]) for i in rows); ids = {pidlast[ss[i]["pid"]] for i in rows}
         a = next((z["act_ss"][i] for i in ids if i in z["act_ss"]), p["act"]); act.append(a)
@@ -36,8 +37,8 @@ for z in Z:
         L, sal = replay.enumerate_lineups(pl, 0); keep = sal >= min(42000, sal.max() - 8000); L, sal = L[keep], sal[keep]
         mu = np.array([p["proj"] for p in pl], np.float32); zz = dict(L=L, sal=sal, mean=1.5 * mu[L[:, 0]] + mu[L[:, 1:]].sum(1))
         lg = (zz["mean"] - zz["mean"].max()) / 4.0 - (50000 - sal) / 1000 * 1.0; pf = np.exp(lg - lg.max()); pf /= pf.sum()
-        nr, _ = near_multi(v["X"], L, fracs=(.97,)); o97 = np.lexsort((-zz["mean"], -nr[.97].astype(float)))
-        W = wnear(v["X"], L, pf * 65000); ow = np.lexsort((-zz["mean"], -W[.5])); cachez[key] = (L, zz, pf, o97, ow)
+        nr, _ = near_multi(v["X"][:, keepk], L, fracs=(.97,)); o97 = np.lexsort((-zz["mean"], -nr[.97].astype(float)))
+        W = wnear(v["X"][:, keepk], L, pf * 65000); ow = np.lexsort((-zz["mean"], -W[.5])); cachez[key] = (L, zz, pf, o97, ow)
     L, zz, pf, o97, ow = cachez[key]; ac = np.array(act, np.float32); A = 1.5 * ac[L[:, 0]] + ac[L[:, 1:]].sum(1); NF = z["NF"]
     sets = {"150 near97": pick(o97, zz, None, 150, min_uniq=1), "150 w0.5": pick(ow, zz, None, 150, min_uniq=1),
             "150 w0.5 cap1": pick(ow, zz, None, 150, min_uniq=1, mask=pf * NF <= 1)}
@@ -45,7 +46,7 @@ for z in Z:
     for c in (None, 1, 5): sets[f"20 {'near97' if c is None else 'cap' + str(c)}"] = pick(o97, zz, None, 20, min_uniq=1, mask=None if c is None else pf * NF <= c)
     m1 = pf * NF <= 1
     sets.update({"3 top3": pick(o97, zz, None, 3, min_uniq=1), "3 top3 cap1": pick(o97, zz, None, 3, min_uniq=1, mask=m1),
-                 "3 script3": script3(v["X"], L, zz, pl), "3 script3 cap1": script3(v["X"], L, zz, pl, m1),
+                 "3 script3": script3(v["X"][:, keepk], L, zz, pl), "3 script3 cap1": script3(v["X"][:, keepk], L, zz, pl, m1),
                  "1 top1": pick(o97, zz, None, 1, min_uniq=1), "1 top1 cap1": pick(o97, zz, None, 1, min_uniq=1, mask=m1)})
     fA = z["pts"]; pay = np.concatenate([z["pay"], np.zeros(200)]); cp = np.concatenate([[0], np.cumsum(pay)]); fee = FEE.get(z["cid"], 0)
     for k, p in sets.items():

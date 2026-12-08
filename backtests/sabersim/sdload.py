@@ -14,7 +14,7 @@ def load():
     for f in os.listdir(P):
         if "showdown" not in f: continue
         rows = list(csv.DictReader(gzip.open(os.path.join(P, f), "rt"))); slates[f] = rows
-        for i, r in enumerate(rows): pid2slate[r["pid"]] = f
+        for i, r in enumerate(rows): pid2slate.setdefault(r["pid"], set()).add(f)
     G = pickle.load(open(os.path.join(os.path.dirname(CACHE), "showdown", "props_synthk2_2024.pkl"), "rb"))
     idx = {r["contest_id"] for r in csv.DictReader(open(os.path.join(ROOT, "contests_index.csv")))}
     out = []
@@ -22,8 +22,12 @@ def load():
         cid = f.split("_")[1].split(".")[0]
         if cid in idx: continue
         d = json.load(gzip.open(os.path.join(LB, f))); L = d["lineups"]
-        s = collections.Counter(pid2slate.get(p.replace("CPT", "")) for p in L[0]["pids"]).most_common(1)[0][0]
-        if s is None: continue
+        cnt = collections.Counter()
+        for l in L[:300]:
+            for p in (l["pids"] or []):
+                if p: cnt.update(pid2slate.get(p.replace("CPT", ""), ()))
+        if not cnt: continue
+        s = cnt.most_common(1)[0][0]
         rows = slates[s]; pix = {r["pid"]: i for i, r in enumerate(rows)}
         lu, pts, pay = [], [], []
         for l in L:
