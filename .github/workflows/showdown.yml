@@ -39,6 +39,14 @@ on:
         description: "rebuild from an already-imported slate (no pipeline re-run, e.g. after lock): DK-2026-13-sddalsea"
         required: false
         default: ""
+      grade_contest:
+        description: "after the game: DraftKings contest id to grade the lineups against (final points, payouts, leaderboard)"
+        required: false
+        default: ""
+      played:
+        description: 'lineups actually entered, to compare: "CPT|F1|F2|F3|F4|F5;CPT|..."'
+        required: false
+        default: ""
       extra:
         description: 'extra flags for showdown.py, e.g. --set "Kendre Miller=6"'
         required: false
@@ -60,6 +68,8 @@ jobs:
       FIELD: ${{ github.event.inputs.field }}
       EXTRA: ${{ github.event.inputs.extra }}
       SLATE_KEY: ${{ github.event.inputs.slate_key }}
+      GRADE: ${{ github.event.inputs.grade_contest }}
+      PLAYED: ${{ github.event.inputs.played }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -85,17 +95,20 @@ jobs:
           import csv, sys
           rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")))
           keep = [r for r in rows if r["Roster Position"] == "FLEX" and r["Position"] != "K"]
-          w = csv.DictWriter(open(sys.argv[2], "w", newline=""), fieldnames=list(rows[0])); w.writeheader(); w.writerows(keep)
+          with open(sys.argv[2], "w", newline="", encoding="utf-8") as fh:
+              w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(keep)
           teams = sorted({r["TeamAbbrev"] for r in rows})
-          gi = rows[0].get("Game Info", "")
+          gi = next((r.get("Game Info", "") for r in rows if "@" in (r.get("Game Info") or "")), "")
           away, home = (gi.split("@")[0], gi.split("@")[1].split()[0]) if "@" in gi else (teams[0], teams[1])
           print(f"{len(keep)} FLEX rows (no kickers) for import; {away}@{home}")
           PY
           python - "$RUNNER_TEMP/flex.csv" >> "$GITHUB_ENV" <<'PY'
           import csv, sys
-          rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")))
-          gi = rows[0].get("Game Info", "")
-          away, home = gi.split("@")[0], gi.split("@")[1].split()[0]
+          with open(sys.argv[1], encoding="utf-8-sig") as fh:
+              rows = list(csv.DictReader(fh))
+          gi = next((r.get("Game Info", "") for r in rows if "@" in (r.get("Game Info") or "")), "")   # after lock DK may show a status instead
+          teams = sorted({r["TeamAbbrev"] for r in rows})
+          away, home = (gi.split("@")[0], gi.split("@")[1].split()[0]) if gi else (teams[0], teams[1])
           print(f"STYPE=sd{away.lower()}{home.lower()}")
           PY
           echo "CSV=$F" >> "$GITHUB_ENV"
@@ -142,6 +155,12 @@ jobs:
             python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "${{ github.event.inputs.n }}" --field "${{ github.event.inputs.field }}" --out out/showdown --books --extra "$EXTRA"
           fi
           cat out/showdown/lineups.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Grade against the real result
+        if: ${{ github.event.inputs.grade_contest != '' }}
+        run: |
+          echo "$GRADE" | grep -Eq '^[0-9]{6,12}$' || { echo "grade_contest must be a contest id"; exit 1; }
+          python jobs/showdown_grade.py --build out/showdown/build.json --contest "$GRADE" --top 25
+          cat out/showdown/grade.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
