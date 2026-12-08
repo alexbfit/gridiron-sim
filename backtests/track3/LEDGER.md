@@ -594,3 +594,14 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
   week-10 noise drove T3-68a / 69 / 71 / 73. Kept as a weak n-150 lead next to the QB-game floor; nothing to ship. The
   synthetic 2024-25 gain (T3-69) is the strongest part of it and needs a real-field check on the 2024-25 Milly boards once the
   main track's replay caches exist.
+
+## Note (~22:00Z): T3-66 used SaberSim's raw `actual` column, which misses bonuses and some players (main track's ssload
+   gotcha). Its coverage numbers are biased low in the upper tail; redo with ssload's solved actuals before relying on them.
+   T3-67 / T3-69..74 used our own actuals (2026 pools, nflverse for 2024-25) and are unaffected.
+
+## T3-75 build (~22:00Z): real-field classic lab on the SaberSim Millionaires (track3/t375_build.py, genlab.py, t375.py)
+- 32 Sunday main slates 2024-25 (biggest Milly per date; 2024-12-01 uses a 5K Milly), cache/sabersim/lab_<cid>.pkl.
+  Players: SS-projected QB/RB/WR/TE/DST; actuals solved by ssload from lineup totals. Draws (2,000): each player's own SS
+  quantile ladder (p25..p99, tails extended) on a Gaussian copula with R76 role correlations + DST rules. Three means on the
+  same draws: ss, props (7am props from synthv, SS where missing; ~50% of players have props), avg.
+- Pools: offline builder copy (live rules, min-uniq 3, TE 1, 35% usage block) on the avg means, 400 per slate-seed.
