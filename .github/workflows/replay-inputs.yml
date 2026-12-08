@@ -1,0 +1,34 @@
+name: replay-inputs
+
+# Saves a Showdown build's pre-lock inputs (players, salaries, full-pipeline sim matrix) into backtests/packed/showdown/<tag>/
+# and commits them to the branch that triggered it, so cloud replays (which cannot reach Supabase or DraftKings) can read them.
+# Runs on a push to a claude/* branch that changes this file, or by hand.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/replay-inputs.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: 12/7 DAL@SEA (6:53 PM ET pipeline run)
+        run: python backtests/showdown/dump_inputs.py --group 157416 --date 2026-12-07 --slate-key DK-2026-13-sddalsea --tag 2026-12-07
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add backtests/packed/showdown
+          git diff --cached --quiet || { git commit -m "replay inputs: Showdown pre-lock slates [skip ci]"; git push; }
