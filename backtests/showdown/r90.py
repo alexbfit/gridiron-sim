@@ -29,26 +29,27 @@ def sel(on, z, qb2, rb1x2, wrnoqb, v):
         cand = sorted(set(q) | set(rest), key=lambda j: rank_of[j]); return res + cand[:150 - len(res)]
     rest = [j for j in pick(on, z, None, 150, min_uniq=1) if j not in res]; return res + rest[:150 - len(res)]
 VS = ("base", "qbcap", "rb1res", "wrres", "all3")
-if sys.argv[1] == "lab":
-    import rules as R
-    tag = sys.argv[2]; z = R.load(tag); pl, X = replay.load_inputs(tag); X = X[:10000]; N = z["real_copies"].sum(); fs = feat(z["L"], pl); agg = {}
-    print(tag, "shares base pool: qb2 %.2f rb1x2 %.2f wrnoqb %.2f" % tuple(f.mean() for f in fs), flush=True)
-    for XX in [X] + [X[k * 2500:(k + 1) * 2500] for k in range(4)]:
-        nr, _ = near_multi(XX, z["L"], fracs=(.97,)); on = np.lexsort((-z["mean"], -nr[.97].astype(float))); rank_of = np.empty(len(on), int); rank_of[on] = np.arange(len(on))
-        for v in VS:
-            r = np.sort(z["rank"][np.asarray(sel(on, z, *fs, v))]); agg.setdefault(v, []).append((int((r <= .01 * N).sum()), int((r <= .001 * N).sum()), int(r[0]), int(r[1])))
-    for k, v in agg.items():
-        a = np.array(v); print(f"{tag} {k:7} top1% {a[:,0].tolist()} mean {a[:,0].mean():.1f} | top0.1% {a[:,1].mean():.1f} | best med {int(np.median(a[:,2]))} | 2nd med {int(np.median(a[:,3]))}", flush=True)
-    sys.exit()
-SEASON = int(sys.argv[1]); G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_synthk2_{SEASON}.pkl"), "rb")); res = {}
-for g, v in sorted(G.items()):
-    pls = v["pl"]; order = sorted(range(len(pls)), key=lambda k: -pls[k]["proj"]); so = {k: LADDER[min(r, 19)] for r, k in enumerate(order)}
-    pl = [dict(name=p["name"], pos=p["pos"], team=p["team"], sal=so[k], csal=int(1.5 * so[k]), proj=p["proj"]) for k, p in enumerate(pls)]
-    L, sal = replay.enumerate_lineups(pl, 0); keep = sal >= min(42000, sal.max() - 8000); L, sal = L[keep], sal[keep]
-    mu = np.array([p["proj"] for p in pl], np.float32); act = np.array([p["act"] for p in pls], np.float32)
-    z = dict(L=L, sal=sal, mean=1.5 * mu[L[:, 0]] + mu[L[:, 1:]].sum(1)); A = 1.5 * act[L[:, 0]] + act[L[:, 1:]].sum(1)
-    ar = np.empty(len(L), int); ar[np.argsort(-A, kind="stable")] = np.arange(1, len(L) + 1); ar[A >= A.max() - .005] = 1
-    fs = feat(L, pl); nr, _ = near_multi(v["X"], L, fracs=(.97,)); on = np.lexsort((-z["mean"], -nr[.97].astype(float))); rank_of = np.empty(len(on), int); rank_of[on] = np.arange(len(on))
-    res[g] = {k: int(ar[np.asarray(sel(on, z, *fs, k))].min()) for k in VS}; print(g, flush=True)
-for k in VS:
-    r = np.array([res[g][k] for g in res]); print(f"{SEASON} {k:7} games {len(r)} optimum {int((r == 1).sum()):3} top10 {int((r <= 10).sum()):3} top100 {int((r <= 100).sum()):3} median {int(np.median(r))}", flush=True)
+if __name__ == "__main__":
+    if sys.argv[1] == "lab":
+        import rules as R
+        tag = sys.argv[2]; z = R.load(tag); pl, X = replay.load_inputs(tag); X = X[:10000]; N = z["real_copies"].sum(); fs = feat(z["L"], pl); agg = {}
+        print(tag, "shares base pool: qb2 %.2f rb1x2 %.2f wrnoqb %.2f" % tuple(f.mean() for f in fs), flush=True)
+        for XX in [X] + [X[k * 2500:(k + 1) * 2500] for k in range(4)]:
+            nr, _ = near_multi(XX, z["L"], fracs=(.97,)); on = np.lexsort((-z["mean"], -nr[.97].astype(float))); rank_of = np.empty(len(on), int); rank_of[on] = np.arange(len(on))
+            for v in VS:
+                r = np.sort(z["rank"][np.asarray(sel(on, z, *fs, v))]); agg.setdefault(v, []).append((int((r <= .01 * N).sum()), int((r <= .001 * N).sum()), int(r[0]), int(r[1])))
+        for k, v in agg.items():
+            a = np.array(v); print(f"{tag} {k:7} top1% {a[:,0].tolist()} mean {a[:,0].mean():.1f} | top0.1% {a[:,1].mean():.1f} | best med {int(np.median(a[:,2]))} | 2nd med {int(np.median(a[:,3]))}", flush=True)
+        sys.exit()
+    SEASON = int(sys.argv[1]); G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_synthk2_{SEASON}.pkl"), "rb")); res = {}
+    for g, v in sorted(G.items()):
+        pls = v["pl"]; order = sorted(range(len(pls)), key=lambda k: -pls[k]["proj"]); so = {k: LADDER[min(r, 19)] for r, k in enumerate(order)}
+        pl = [dict(name=p["name"], pos=p["pos"], team=p["team"], sal=so[k], csal=int(1.5 * so[k]), proj=p["proj"]) for k, p in enumerate(pls)]
+        L, sal = replay.enumerate_lineups(pl, 0); keep = sal >= min(42000, sal.max() - 8000); L, sal = L[keep], sal[keep]
+        mu = np.array([p["proj"] for p in pl], np.float32); act = np.array([p["act"] for p in pls], np.float32)
+        z = dict(L=L, sal=sal, mean=1.5 * mu[L[:, 0]] + mu[L[:, 1:]].sum(1)); A = 1.5 * act[L[:, 0]] + act[L[:, 1:]].sum(1)
+        ar = np.empty(len(L), int); ar[np.argsort(-A, kind="stable")] = np.arange(1, len(L) + 1); ar[A >= A.max() - .005] = 1
+        fs = feat(L, pl); nr, _ = near_multi(v["X"], L, fracs=(.97,)); on = np.lexsort((-z["mean"], -nr[.97].astype(float))); rank_of = np.empty(len(on), int); rank_of[on] = np.arange(len(on))
+        res[g] = {k: int(ar[np.asarray(sel(on, z, *fs, k))].min()) for k in VS}; print(g, flush=True)
+    for k in VS:
+        r = np.array([res[g][k] for g in res]); print(f"{SEASON} {k:7} games {len(r)} optimum {int((r == 1).sum()):3} top10 {int((r <= 10).sum()):3} top100 {int((r <= 100).sum()):3} median {int(np.median(r))}", flush=True)
