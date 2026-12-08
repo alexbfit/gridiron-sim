@@ -1,0 +1,16 @@
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+base   tune optimum  2 top10 11 logr 1.42 | hold optimum  7 top10 23 logr 1.31  (n 46/61)
+no51   tune optimum  3 top10 11 logr 1.45 | hold optimum  9 top10 20 logr 1.32  (n 46/61)
+c51    tune optimum  3 top10 11 logr 1.47 | hold optimum  8 top10 19 logr 1.33  (n 46/61)
+m33    tune optimum  2 top10 11 logr 1.45 | hold optimum  4 top10 22 logr 1.33  (n 46/61)
+dst40  tune optimum  3 top10 12 logr 1.42 | hold optimum  5 top10 22 logr 1.35  (n 46/61)
+combo  tune optimum  3 top10 11 logr 1.46 | hold optimum  5 top10 17 logr 1.41  (n 46/61)

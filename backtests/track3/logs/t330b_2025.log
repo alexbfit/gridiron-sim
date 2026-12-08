@@ -1,0 +1,22 @@
+/home/user/gridiron-sim/backtests/track3/t330_build.py:51: PerformanceWarning: indexing past lexsort depth may impact performance.
+  if (wk, k) not in stx.index: continue
+/home/user/gridiron-sim/backtests/track3/t330_build.py:52: PerformanceWarning: indexing past lexsort depth may impact performance.
+  r = stx.loc[(wk, k)]; r = r.iloc[0] if isinstance(r, pd.DataFrame) else r
+2025 1 12 games 158 players
+2025 2 10 games 131 players
+2025 3 13 games 161 players
+2025 4 11 games 144 players
+2025 5 9 games 120 players
+2025 6 8 games 113 players
+2025 7 10 games 136 players
+2025 8 9 games 121 players
+2025 9 11 games 155 players
+2025 10 10 games 140 players
+2025 11 11 games 152 players
+2025 12 10 games 131 players
+2025 13 10 games 133 players
+2025 14 11 games 155 players
+2025 15 13 games 177 players
+2025 16 11 games 148 players
+2025 17 9 games 118 players
+2025 18 9 games 85 players

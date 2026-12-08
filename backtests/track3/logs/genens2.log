@@ -1,0 +1,48 @@
+gen wk13 seed 7 n 134: 134 cands in 35s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+gen wk9 seed 7 n 134: 134 cands in 40s
+gen wk7 seed 11 n 134: 134 cands in 45s
+gen wk7 seed 7 n 134: 134 cands in 47s
+gen wk9 seed 11 n 134: 134 cands in 44s
+gen wk13 seed 11 n 134: 134 cands in 41s
+gen wk7 seed 13 n 134: 134 cands in 45s
+gen wk9 seed 13 n 134: 134 cands in 45s
+gen wk7 seed 7 n 134: 134 cands in 25s
+gen wk13 seed 13 n 134: 134 cands in 33s
+gen wk13 seed 7 n 134: 134 cands in 21s
+gen wk9 seed 7 n 134: 134 cands in 34s
+gen wk7 seed 11 n 134: 134 cands in 25s
+gen wk13 seed 11 n 134: 134 cands in 29s
+gen wk7 seed 13 n 134: 134 cands in 26s
+gen wk9 seed 11 n 134: 134 cands in 39s
+gen wk13 seed 13 n 134: 134 cands in 24s
+gen wk9 seed 13 n 134: 134 cands in 37s
+gen wk7 seed 7 n 134: 134 cands in 24s
+gen wk9 seed 7 n 134: 134 cands in 36s
+gen wk7 seed 11 n 134: 134 cands in 22s
+gen wk13 seed 7 n 134: 134 cands in 26s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+gen wk9 seed 11 n 134: 134 cands in 39s
+gen wk13 seed 11 n 134: 134 cands in 28s
+gen wk7 seed 13 n 134: 134 cands in 29s
+gen wk9 seed 13 n 134: 134 cands in 30s
+gen wk13 seed 13 n 134: 134 cands in 27s
+  wk13 seed 7 n 400: 250 at 136s
+gen wk13 seed 7 n 400: 400 cands in 189s
+  wk9 seed 7 n 400: 250 at 212s
+  wk7 seed 11 n 400: 250 at 203s
+  wk7 seed 7 n 400: 250 at 251s
+gen wk9 seed 7 n 400: 400 cands in 255s
+gen wk7 seed 11 n 400: 400 cands in 289s
+gen wk7 seed 7 n 400: 400 cands in 346s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+  wk9 seed 11 n 400: 250 at 196s
+  wk13 seed 11 n 400: 250 at 141s
+gen wk13 seed 11 n 400: 400 cands in 177s
+gen wk9 seed 11 n 400: 400 cands in 257s
+  wk7 seed 13 n 400: 250 at 196s
+  wk9 seed 13 n 400: 250 at 185s
+  wk13 seed 13 n 400: 250 at 110s
+gen wk7 seed 13 n 400: 400 cands in 242s
+gen wk13 seed 13 n 400: 400 cands in 146s
+gen wk9 seed 13 n 400: 400 cands in 241s

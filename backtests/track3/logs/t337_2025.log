@@ -1,0 +1,133 @@
+2025 1 7 {'c35': -50.8, 'hcA': -57.6, 'hcS': -57.6, 'Hu2': -57.6, 'F': -55.0} {'c35': -57.6, 'hcA': -76.0, 'hcS': -76.0, 'Hu2': -76.0, 'F': -55.0} 170s
+2025 1 11 {'c35': -54.7, 'hcA': -60.1, 'hcS': -60.1, 'Hu2': -60.1, 'F': -53.4} {'c35': -60.1, 'hcA': -67.7, 'hcS': -67.7, 'Hu2': -67.7, 'F': -56.8} 171s
+2025 1 13 {'c35': -63.9, 'hcA': -64.9, 'hcS': -60.8, 'Hu2': -60.8, 'F': -52.7} {'c35': -64.9, 'hcA': -65.3, 'hcS': -65.3, 'Hu2': -65.3, 'F': -53.4} 177s
+2025 2 7 {'c35': -80.4, 'hcA': -60.0, 'hcS': -60.0, 'Hu2': -60.0, 'F': -80.4} {'c35': -80.4, 'hcA': -72.9, 'hcS': -72.9, 'Hu2': -72.9, 'F': -80.4} 115s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 2 11 {'c35': -67.5, 'hcA': -60.0, 'hcS': -63.3, 'Hu2': -60.0, 'F': -67.5} {'c35': -83.8, 'hcA': -72.9, 'hcS': -72.9, 'Hu2': -72.9, 'F': -67.5} 134s
+2025 2 13 {'c35': -67.7, 'hcA': -53.2, 'hcS': -53.2, 'Hu2': -53.2, 'F': -62.6} {'c35': -67.7, 'hcA': -63.1, 'hcS': -63.1, 'Hu2': -63.1, 'F': -67.7} 135s
+2025 3 7 {'c35': -76.6, 'hcA': -84.3, 'hcS': -84.3, 'Hu2': -84.3, 'F': -76.6} {'c35': -84.3, 'hcA': -84.3, 'hcS': -84.3, 'Hu2': -84.3, 'F': -84.3} 111s
+2025 3 11 {'c35': -86.7, 'hcA': -86.7, 'hcS': -84.3, 'Hu2': -86.7, 'F': -86.7} {'c35': -86.7, 'hcA': -86.7, 'hcS': -84.3, 'Hu2': -86.7, 'F': -86.7} 128s
+2025 3 13 {'c35': -94.9, 'hcA': -92.6, 'hcS': -92.6, 'Hu2': -92.6, 'F': -94.9} {'c35': -101.7, 'hcA': -92.9, 'hcS': -92.9, 'Hu2': -92.9, 'F': -101.7} 113s
+2025 4 7 {'c35': -61.3, 'hcA': -61.5, 'hcS': -61.5, 'Hu2': -61.5, 'F': -61.3} {'c35': -88.7, 'hcA': -86.8, 'hcS': -85.0, 'Hu2': -86.8, 'F': -66.8} 125s
+2025 4 11 {'c35': -64.4, 'hcA': -61.5, 'hcS': -61.5, 'Hu2': -61.5, 'F': -64.7} {'c35': -64.7, 'hcA': -85.0, 'hcS': -85.0, 'Hu2': -85.0, 'F': -74.1} 130s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 4 13 {'c35': -75.8, 'hcA': -61.5, 'hcS': -61.5, 'Hu2': -61.5, 'F': -68.6} {'c35': -75.8, 'hcA': -82.6, 'hcS': -82.6, 'Hu2': -61.5, 'F': -84.6} 142s
+2025 5 7 {'c35': -73.4, 'hcA': -65.4, 'hcS': -65.4, 'Hu2': -65.4, 'F': -56.0} {'c35': -74.0, 'hcA': -65.4, 'hcS': -65.4, 'Hu2': -65.4, 'F': -63.9} 200s
+2025 5 11 {'c35': -69.8, 'hcA': -64.2, 'hcS': -64.2, 'Hu2': -64.2, 'F': -63.2} {'c35': -71.1, 'hcA': -65.4, 'hcS': -65.4, 'Hu2': -65.4, 'F': -63.2} 219s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 5 13 {'c35': -64.7, 'hcA': -64.2, 'hcS': -64.7, 'Hu2': -64.2, 'F': -58.5} {'c35': -64.7, 'hcA': -65.4, 'hcS': -65.4, 'Hu2': -65.4, 'F': -58.5} 178s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 6 7 {'c35': -93.1, 'hcA': -81.4, 'hcS': -81.4, 'Hu2': -81.4, 'F': -93.3} {'c35': -93.3, 'hcA': -70.6, 'hcS': -70.6, 'Hu2': -70.6, 'F': -93.3} 122s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 6 11 {'c35': -84.3, 'hcA': -82.3, 'hcS': -82.3, 'Hu2': -82.3, 'F': -72.7} {'c35': -84.3, 'hcA': -82.3, 'hcS': -82.3, 'Hu2': -103.2, 'F': -78.1} 106s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 6 13 {'c35': -82.3, 'hcA': -82.3, 'hcS': -82.3, 'Hu2': -82.3, 'F': -79.8} {'c35': -82.3, 'hcA': -102.0, 'hcS': -102.0, 'Hu2': -102.0, 'F': -86.1} 116s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 7 7 {'c35': -46.4, 'hcA': -46.4, 'hcS': -46.4, 'Hu2': -46.4, 'F': -72.8} {'c35': -72.8, 'hcA': -46.4, 'hcS': -46.4, 'Hu2': -83.7, 'F': -83.7} 169s
+2025 7 11 {'c35': -66.3, 'hcA': -62.7, 'hcS': -62.7, 'Hu2': -62.7, 'F': -81.3} {'c35': -81.3, 'hcA': -62.7, 'hcS': -62.7, 'Hu2': -62.7, 'F': -86.7} 148s
+2025 7 13 {'c35': -61.1, 'hcA': -61.1, 'hcS': -61.1, 'Hu2': -61.1, 'F': -61.1} {'c35': -61.1, 'hcA': -61.1, 'hcS': -61.1, 'Hu2': -61.1, 'F': -61.1} 99s
+2025 8 7 {'c35': -60.3, 'hcA': -69.9, 'hcS': -69.9, 'Hu2': -69.9, 'F': -60.3} {'c35': -79.9, 'hcA': -71.0, 'hcS': -71.0, 'Hu2': -71.0, 'F': -79.9} 64s
+2025 8 11 {'c35': -57.5, 'hcA': -57.5, 'hcS': -57.5, 'Hu2': -57.5, 'F': -57.5} {'c35': -57.5, 'hcA': -70.4, 'hcS': -70.4, 'Hu2': -70.4, 'F': -57.5} 60s
+2025 8 13 {'c35': -56.6, 'hcA': -66.0, 'hcS': -66.0, 'Hu2': -66.0, 'F': -61.6} {'c35': -65.4, 'hcA': -76.4, 'hcS': -76.4, 'Hu2': -76.4, 'F': -76.7} 55s
+2025 9 7 {'c35': -78.2, 'hcA': -66.5, 'hcS': -66.5, 'Hu2': -66.5, 'F': -78.2} {'c35': -82.0, 'hcA': -66.5, 'hcS': -66.5, 'Hu2': -66.5, 'F': -82.0} 79s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 9 11 {'c35': -48.0, 'hcA': -64.6, 'hcS': -64.6, 'Hu2': -64.6, 'F': -48.0} {'c35': -78.5, 'hcA': -66.5, 'hcS': -66.5, 'Hu2': -66.5, 'F': -81.4} 89s
+2025 9 13 {'c35': -64.4, 'hcA': -70.4, 'hcS': -70.4, 'Hu2': -70.4, 'F': -64.4} {'c35': -75.6, 'hcA': -70.4, 'hcS': -70.4, 'Hu2': -70.4, 'F': -75.6} 83s
+2025 10 7 {'c35': -74.5, 'hcA': -70.1, 'hcS': -70.1, 'Hu2': -70.1, 'F': -74.5} {'c35': -74.5, 'hcA': -74.1, 'hcS': -74.1, 'Hu2': -74.1, 'F': -74.5} 86s
+2025 10 11 {'c35': -76.3, 'hcA': -74.1, 'hcS': -74.1, 'Hu2': -74.1, 'F': -69.9} {'c35': -80.7, 'hcA': -74.1, 'hcS': -74.1, 'Hu2': -74.1, 'F': -88.0} 87s
+2025 10 13 {'c35': -70.1, 'hcA': -70.1, 'hcS': -70.1, 'Hu2': -70.1, 'F': -70.1} {'c35': -70.1, 'hcA': -75.7, 'hcS': -75.7, 'Hu2': -75.7, 'F': -72.1} 78s
+2025 11 7 {'c35': -93.2, 'hcA': -81.6, 'hcS': -81.6, 'Hu2': -81.6, 'F': -93.2} {'c35': -93.2, 'hcA': -81.6, 'hcS': -81.6, 'Hu2': -81.6, 'F': -93.2} 108s
+2025 11 11 {'c35': -46.5, 'hcA': -84.6, 'hcS': -84.6, 'Hu2': -84.6, 'F': -83.3} {'c35': -96.7, 'hcA': -99.3, 'hcS': -90.8, 'Hu2': -90.8, 'F': -92.1} 106s
+2025 11 13 {'c35': -79.2, 'hcA': -80.8, 'hcS': -80.8, 'Hu2': -80.8, 'F': -95.3} {'c35': -95.3, 'hcA': -109.5, 'hcS': -85.4, 'Hu2': -109.5, 'F': -103.8} 98s
+2025 12 7 {'c35': -77.8, 'hcA': -77.8, 'hcS': -77.8, 'Hu2': -77.8, 'F': -77.8} {'c35': -77.8, 'hcA': -87.5, 'hcS': -87.5, 'Hu2': -87.5, 'F': -79.1} 98s
+2025 12 11 {'c35': -73.1, 'hcA': -88.3, 'hcS': -88.3, 'Hu2': -88.3, 'F': -64.6} {'c35': -88.9, 'hcA': -88.3, 'hcS': -88.3, 'Hu2': -88.3, 'F': -79.5} 88s
+2025 12 13 {'c35': -78.2, 'hcA': -90.5, 'hcS': -89.9, 'Hu2': -90.5, 'F': -54.2} {'c35': -99.5, 'hcA': -90.5, 'hcS': -96.7, 'Hu2': -90.5, 'F': -78.2} 93s
+2025 13 7 {'c35': -59.3, 'hcA': -62.4, 'hcS': -62.4, 'Hu2': -62.4, 'F': -65.1} {'c35': -65.9, 'hcA': -65.9, 'hcS': -65.9, 'Hu2': -65.9, 'F': -65.9} 119s
+2025 13 11 {'c35': -48.0, 'hcA': -52.3, 'hcS': -52.3, 'Hu2': -52.3, 'F': -69.1} {'c35': -62.0, 'hcA': -66.6, 'hcS': -66.6, 'Hu2': -66.6, 'F': -62.0} 102s
+2025 13 13 {'c35': -58.6, 'hcA': -55.2, 'hcS': -55.2, 'Hu2': -55.2, 'F': -58.6} {'c35': -58.6, 'hcA': -62.0, 'hcS': -62.0, 'Hu2': -62.0, 'F': -58.6} 98s
+2025 14 7 {'c35': -86.0, 'hcA': -89.2, 'hcS': -89.2, 'Hu2': -89.2, 'F': -86.0} {'c35': -90.6, 'hcA': -89.2, 'hcS': -89.2, 'Hu2': -89.2, 'F': -94.4} 133s
+2025 14 11 {'c35': -85.3, 'hcA': -85.3, 'hcS': -85.3, 'Hu2': -85.3, 'F': -85.3} {'c35': -93.4, 'hcA': -93.4, 'hcS': -93.4, 'Hu2': -93.4, 'F': -85.3} 126s
+2025 14 13 {'c35': -93.1, 'hcA': -96.5, 'hcS': -96.5, 'Hu2': -96.5, 'F': -106.2} {'c35': -106.2, 'hcA': -102.7, 'hcS': -102.7, 'Hu2': -102.7, 'F': -116.7} 115s
+2025 15 7 {'c35': -62.2, 'hcA': -60.8, 'hcS': -60.8, 'Hu2': -60.8, 'F': -62.2} {'c35': -62.2, 'hcA': -60.8, 'hcS': -60.8, 'Hu2': -60.8, 'F': -63.3} 139s
+2025 15 11 {'c35': -52.5, 'hcA': -52.5, 'hcS': -52.5, 'Hu2': -52.5, 'F': -53.0} {'c35': -53.0, 'hcA': -68.8, 'hcS': -64.8, 'Hu2': -68.8, 'F': -68.8} 140s
+2025 15 13 {'c35': -51.4, 'hcA': -51.4, 'hcS': -51.4, 'Hu2': -51.4, 'F': -51.4} {'c35': -51.4, 'hcA': -51.4, 'hcS': -51.4, 'Hu2': -51.4, 'F': -51.4} 148s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 16 7 {'c35': -86.2, 'hcA': -86.2, 'hcS': -86.2, 'Hu2': -86.2, 'F': -86.2} {'c35': -86.2, 'hcA': -86.2, 'hcS': -109.6, 'Hu2': -86.2, 'F': -92.8} 130s
+2025 16 11 {'c35': -79.4, 'hcA': -93.9, 'hcS': -93.9, 'Hu2': -99.3, 'F': -72.5} {'c35': -93.9, 'hcA': -113.4, 'hcS': -113.4, 'Hu2': -113.4, 'F': -93.9} 149s
+2025 16 13 {'c35': -100.8, 'hcA': -100.8, 'hcS': -100.8, 'Hu2': -86.2, 'F': -97.0} {'c35': -100.8, 'hcA': -111.8, 'hcS': -111.8, 'Hu2': -111.8, 'F': -100.8} 151s
+2025 17 7 {'c35': -58.4, 'hcA': -73.5, 'hcS': -73.5, 'Hu2': -73.5, 'F': -58.4} {'c35': -73.5, 'hcA': -82.8, 'hcS': -82.8, 'Hu2': -82.8, 'F': -88.3} 85s
+2025 17 11 {'c35': -70.0, 'hcA': -69.4, 'hcS': -69.4, 'Hu2': -69.4, 'F': -70.0} {'c35': -70.0, 'hcA': -74.8, 'hcS': -74.8, 'Hu2': -74.8, 'F': -81.1} 72s
+2025 17 13 {'c35': -72.7, 'hcA': -71.3, 'hcS': -73.7, 'Hu2': -71.3, 'F': -73.2} {'c35': -83.3, 'hcA': -82.9, 'hcS': -82.9, 'Hu2': -82.9, 'F': -73.2} 67s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 18 7 {'c35': -40.5, 'hcA': -40.5, 'hcS': -40.5, 'Hu2': -40.5, 'F': -40.5} {'c35': -40.5, 'hcA': -49.9, 'hcS': -51.2, 'Hu2': -49.9, 'F': -52.5} 269s
+2025 18 11 {'c35': -45.3, 'hcA': -45.3, 'hcS': -45.3, 'Hu2': -45.3, 'F': -44.2} {'c35': -45.3, 'hcA': -45.3, 'hcS': -45.3, 'Hu2': -45.3, 'F': -52.8} 273s
+2025 18 13 {'c35': -37.3, 'hcA': -49.0, 'hcS': -49.0, 'Hu2': -49.0, 'F': -37.3} {'c35': -49.0, 'hcA': -56.3, 'hcS': -56.3, 'Hu2': -56.3, 'F': -47.9} 299s
+2025 n 150 hcA vs c35: -1.02 t -0.8 w20/l20
+2025 n 150 hcS vs c35: -1.00 t -0.8 w20/l20
+2025 n 150 Hu2 vs c35: -0.77 t -0.6 w22/l19
+2025 n 150 F vs c35: -0.46 t -0.4 w15/l13
+2025 n 50 hcA vs c35: -0.38 t -0.3 w24/l22
+2025 n 50 hcS vs c35: -0.20 t -0.1 w27/l21
+2025 n 50 Hu2 vs c35: -0.91 t -0.7 w24/l22
+2025 n 50 F vs c35: -0.26 t -0.2 w15/l20

@@ -1,0 +1,6 @@
+synth 2024 n 150 floor 0.4 vs c35: +0.27 t +0.4 w6/l5 (n 51)
+synth 2024 n 150 floor 0.8 vs c35: -0.02 t -0.0 w15/l13 (n 51)
+synth 2024 n 150 floor 1.2 vs c35: -0.50 t -0.4 w16/l14 (n 51)
+synth 2024 n 50 floor 0.4 vs c35: +0.15 t +0.1 w10/l9 (n 51)
+synth 2024 n 50 floor 0.8 vs c35: +1.98 t +1.3 w14/l15 (n 51)
+synth 2024 n 50 floor 1.2 vs c35: +2.63 t +1.2 w18/l18 (n 51)

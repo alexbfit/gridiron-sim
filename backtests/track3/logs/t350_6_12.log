@@ -1,0 +1,4 @@
+wk 6 dk: real opt 233.1 | sim opt p10 239 p50 269 p90 300 max 346 | real pct 0.05 | 1st 207.7 pct 0.00 13s
+wk 6 rules: real opt 223.6 | sim opt p10 224 p50 252 p90 286 max 337 | real pct 0.10 | 1st 207.7 pct 0.01 32s
+wk 12 dk: real opt 246.6 | sim opt p10 226 p50 256 p90 287 max 342 | real pct 0.36 | 1st 215.6 pct 0.04 11s
+wk 12 rules: real opt 231.6 | sim opt p10 213 p50 240 p90 271 max 326 | real pct 0.35 | 1st 215.6 pct 0.13 26s

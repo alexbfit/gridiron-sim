@@ -1,0 +1,58 @@
+2025 1 {150: {1000: -50.8, 2000: -50.8, 10000: -48.4}, 50: {1000: -63.5, 2000: -68.8, 10000: -58.1}, 20: {1000: -68.8, 2000: -69.7, 10000: -71.8}} 143s
+2025 2 {150: {1000: -56.1, 2000: -61.4, 10000: -61.4}, 50: {1000: -80.4, 2000: -61.4, 10000: -76.5}, 20: {1000: -96.7, 2000: -80.4, 10000: -80.4}} 106s
+2025 3 {150: {1000: -84.3, 2000: -84.3, 10000: -84.3}, 50: {1000: -84.3, 2000: -84.3, 10000: -84.3}, 20: {1000: -85.9, 2000: -84.3, 10000: -84.3}} 86s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 4 {150: {1000: -61.3, 2000: -61.3, 10000: -61.3}, 50: {1000: -62.0, 2000: -62.0, 10000: -62.0}, 20: {1000: -62.0, 2000: -62.0, 10000: -62.0}} 97s
+2025 5 {150: {1000: -72.5, 2000: -64.7, 10000: -72.5}, 50: {1000: -74.0, 2000: -74.0, 10000: -74.0}, 20: {1000: -87.4, 2000: -74.0, 10000: -80.4}} 207s
+2025 6 {150: {1000: -84.6, 2000: -89.4, 10000: -92.6}, 50: {1000: -92.6, 2000: -92.6, 10000: -97.3}, 20: {1000: -114.9, 2000: -114.9, 10000: -98.1}} 170s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 7 {150: {1000: -46.4, 2000: -72.8, 10000: -46.4}, 50: {1000: -84.7, 2000: -90.7, 10000: -77.2}, 20: {1000: -91.4, 2000: -91.4, 10000: -77.2}} 124s
+2025 8 {150: {1000: -60.1, 2000: -60.1, 10000: -58.3}, 50: {1000: -60.1, 2000: -60.1, 10000: -80.1}, 20: {1000: -60.1, 2000: -86.6, 10000: -87.9}} 80s
+2025 9 {150: {1000: -76.3, 2000: -76.3, 10000: -76.3}, 50: {1000: -76.3, 2000: -76.3, 10000: -76.3}, 20: {1000: -98.7, 2000: -76.3, 10000: -101.9}} 100s
+2025 10 {150: {1000: -49.2, 2000: -49.2, 10000: -76.1}, 50: {1000: -83.1, 2000: -88.0, 10000: -88.0}, 20: {1000: -88.0, 2000: -88.0, 10000: -92.2}} 108s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 11 {150: {1000: -90.3, 2000: -90.3, 10000: -90.3}, 50: {1000: -90.3, 2000: -93.2, 10000: -93.2}, 20: {1000: -90.3, 2000: -136.2, 10000: -135.7}} 107s
+2025 12 {150: {1000: -74.0, 2000: -77.5, 10000: -77.5}, 50: {1000: -97.1, 2000: -77.8, 10000: -77.8}, 20: {1000: -103.6, 2000: -77.8, 10000: -77.8}} 99s
+2025 13 {150: {1000: -55.9, 2000: -50.5, 10000: -55.9}, 50: {1000: -57.3, 2000: -57.3, 10000: -63.6}, 20: {1000: -82.8, 2000: -81.8, 10000: -65.9}} 110s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 14 {150: {1000: -83.6, 2000: -70.9, 10000: -70.9}, 50: {1000: -89.8, 2000: -83.6, 10000: -89.8}, 20: {1000: -97.3, 2000: -95.0, 10000: -89.8}} 136s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 15 {150: {1000: -64.7, 2000: -64.7, 10000: -64.7}, 50: {1000: -64.7, 2000: -64.7, 10000: -64.7}, 20: {1000: -64.7, 2000: -64.9, 10000: -64.9}} 154s
+2025 16 {150: {1000: -86.2, 2000: -86.2, 10000: -86.2}, 50: {1000: -86.2, 2000: -86.2, 10000: -86.2}, 20: {1000: -92.8, 2000: -86.2, 10000: -86.2}} 125s
+2025 17 {150: {1000: -68.4, 2000: -68.4, 10000: -77.0}, 50: {1000: -83.3, 2000: -83.3, 10000: -77.0}, 20: {1000: -83.3, 2000: -83.3, 10000: -77.0}} 86s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+2025 18 {150: {1000: -34.9, 2000: -34.9, 10000: -34.9}, 50: {1000: -52.9, 2000: -40.9, 10000: -37.8}, 20: {1000: -68.4, 2000: -53.1, 10000: -40.2}} 438s
+2025 n 150 draws 1000 vs 2000: gap +0.79 t +0.4 w4/l3 | within-10 +0.00 | avg pts +0.47 t +1.0
+2025 n 150 draws 10000 vs 2000: gap -1.17 t -0.5 w3/l5 | within-10 +0.00 | avg pts +0.18 t +0.5
+2025 n 50 draws 1000 vs 2000: gap -2.08 t -1.2 w4/l4 | within-10 +0.00 | avg pts +0.06 t +0.1
+2025 n 50 draws 10000 vs 2000: gap -1.04 t -0.6 w4/l5 | within-10 +0.00 | avg pts +0.28 t +0.4
+2025 n 20 draws 1000 vs 2000: gap -1.74 t -0.4 w4/l9 | within-10 +0.00 | avg pts -0.34 t -0.4
+2025 n 20 draws 10000 vs 2000: gap +1.79 t +0.8 w7/l5 | within-10 +0.00 | avg pts +0.34 t +0.3

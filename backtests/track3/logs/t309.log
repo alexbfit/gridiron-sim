@@ -1,0 +1,20 @@
+3
+4
+5
+6
+8
+10
+11
+12
+n 150 half-draw k3: mean overlap 0.64, best-lineup diff sd 7.9
+n 50 half-draw k3: mean overlap 0.41, best-lineup diff sd 12.1
+n 150 cap25  gap -1.76 t -2.1 | lrank -0.09 t -1.9 | top1 -1.29 t -3.2 | top01 -0.17 t -2.1 | avg -0.12 t -0.4
+n 150 cap50  gap -0.19 t -0.1 | lrank -0.00 t -0.0 | top1 +0.50 t +1.1 | top01 +0.12 t +1.1 | avg +3.10 t +2.5
+n 150 k2     gap -0.96 t -1.3 | lrank -0.04 t -1.3 | top1 -0.21 t -1.1 | top01 -0.04 t -1.0 | avg +0.01 t +0.0
+n 150 k4     gap -0.36 t -1.2 | lrank -0.02 t -1.3 | top1 +0.04 t +0.4 | top01 +0.00 t +0.0 | avg +0.07 t +0.7
+n 150 mean   gap -0.71 t -0.5 | lrank -0.02 t -0.4 | top1 -0.50 t -1.0 | top01 -0.08 t -0.6 | avg -0.54 t -1.1
+n 50 cap25  gap -4.46 t -2.5 | lrank -0.27 t -2.2 | top1 -0.29 t -2.3 | top01 -0.08 t -1.4 | avg -1.16 t -2.2
+n 50 cap50  gap -5.62 t -2.4 | lrank -0.30 t -2.2 | top1 +0.25 t +0.9 | top01 -0.08 t -1.4 | avg +2.91 t +2.3
+n 50 k2     gap -1.89 t -1.4 | lrank -0.09 t -1.5 | top1 +0.17 t +1.1 | top01 -0.04 t -1.0 | avg -0.30 t -0.8
+n 50 k4     gap -3.59 t -1.9 | lrank -0.21 t -1.7 | top1 -0.12 t -1.1 | top01 -0.04 t -1.0 | avg -0.06 t -0.2
+n 50 mean   gap -8.17 t -3.3 | lrank -0.44 t -2.9 | top1 -0.25 t -0.8 | top01 -0.29 t -2.1 | avg -1.74 t -2.5

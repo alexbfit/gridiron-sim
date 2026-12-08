@@ -1,0 +1,32 @@
+3 7 new 307 k3 gain mean 12.8 {'c35': -40.9, 'hc': -12.6, 'hc_only': -12.6, 'hcx': -12.6} 26s
+3 11 new 311 k3 gain mean 12.6 {'c35': -47.6, 'hc': -39.2, 'hc_only': -39.2, 'hcx': -39.2} 27s
+3 13 new 298 k3 gain mean 13.0 {'c35': -41.0, 'hc': -12.6, 'hc_only': -12.6, 'hcx': -12.6} 25s
+4 7 new 273 k3 gain mean 4.7 {'c35': -57.0, 'hc': -57.0, 'hc_only': -93.0, 'hcx': -74.7} 18s
+4 11 new 286 k3 gain mean 4.9 {'c35': -65.5, 'hc': -65.5, 'hc_only': -97.4, 'hcx': -73.0} 20s
+4 13 new 271 k3 gain mean 5.1 {'c35': -47.0, 'hc': -47.0, 'hc_only': -92.2, 'hcx': -47.0} 19s
+5 7 new 264 k3 gain mean 9.4 {'c35': -52.3, 'hc': -52.3, 'hc_only': -54.3, 'hcx': -52.3} 22s
+5 11 new 269 k3 gain mean 9.8 {'c35': -44.6, 'hc': -44.6, 'hc_only': -53.4, 'hcx': -44.6} 23s
+5 13 new 251 k3 gain mean 9.5 {'c35': -38.2, 'hc': -38.2, 'hc_only': -54.3, 'hcx': -38.2} 23s
+6 7 new 275 k3 gain mean 4.7 {'c35': -18.5, 'hc': -3.5, 'hc_only': -3.5, 'hcx': -3.5} 16s
+6 11 new 269 k3 gain mean 4.8 {'c35': 8.4, 'hc': 8.4, 'hc_only': 8.4, 'hcx': 8.4} 17s
+6 13 new 272 k3 gain mean 5.1 {'c35': -22.4, 'hc': -13.7, 'hc_only': 8.4, 'hcx': -13.7} 16s
+8 7 new 270 k3 gain mean 4.6 {'c35': -25.6, 'hc': -30.3, 'hc_only': -30.3, 'hcx': -30.3} 20s
+8 11 new 273 k3 gain mean 4.6 {'c35': -9.0, 'hc': -9.0, 'hc_only': -19.9, 'hcx': -9.0} 18s
+8 13 new 257 k3 gain mean 4.4 {'c35': -32.6, 'hc': -33.1, 'hc_only': -33.1, 'hcx': -33.1} 17s
+10 7 new 234 k3 gain mean 5.9 {'c35': -58.8, 'hc': -61.8, 'hc_only': -61.8, 'hcx': -61.8} 13s
+10 11 new 221 k3 gain mean 5.9 {'c35': -62.1, 'hc': -61.8, 'hc_only': -61.8, 'hcx': -61.8} 13s
+10 13 new 200 k3 gain mean 5.6 {'c35': -67.9, 'hc': -60.4, 'hc_only': -60.4, 'hcx': -61.8} 13s
+11 7 new 269 k3 gain mean 8.3 {'c35': -17.0, 'hc': -15.4, 'hc_only': -15.4, 'hcx': -15.4} 21s
+11 11 new 276 k3 gain mean 8.2 {'c35': -32.7, 'hc': -20.5, 'hc_only': -20.5, 'hcx': -20.5} 19s
+11 13 new 273 k3 gain mean 8.5 {'c35': -18.4, 'hc': -18.4, 'hc_only': -20.5, 'hcx': -18.4} 20s
+12 7 new 181 k3 gain mean 7.8 {'c35': -48.8, 'hc': -48.8, 'hc_only': -44.3, 'hcx': -48.8} 21s
+12 11 new 186 k3 gain mean 7.9 {'c35': -35.5, 'hc': -41.5, 'hc_only': -30.4, 'hcx': -41.5} 22s
+12 13 new 188 k3 gain mean 7.9 {'c35': -35.8, 'hc': -35.8, 'hc_only': -56.9, 'hcx': -35.8} 25s
+n 150 c35        tune -38.9+/-2.3 top01 3 first 1 | hold -37.0+/-1.6 top01 8 first 0
+n 150 hc         tune -31.5+/-3.0 top01 10 first 1 | hold -36.4+/-2.4 top01 11 first 0
+n 150 hc_only    tune -41.3+/-3.2 top01 12 first 2 | hold -38.0+/-3.9 top01 8 first 0
+n 150 hcx        tune -33.6+/-4.1 top01 12 first 1 | hold -36.5+/-2.5 top01 12 first 0
+n  50 c35        tune -44.9+/-5.0 top01 1 first 0 | hold -46.0+/-1.0 top01 4 first 0
+n  50 hc         tune -49.2+/-1.1 top01 0 first 0 | hold -45.2+/-2.2 top01 5 first 0
+n  50 hc_only    tune -55.3+/-3.2 top01 1 first 0 | hold -50.9+/-3.6 top01 5 first 0
+n  50 hcx        tune -43.7+/-4.6 top01 3 first 1 | hold -41.0+/-2.6 top01 5 first 0

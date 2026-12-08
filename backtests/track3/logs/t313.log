@@ -1,0 +1,30 @@
+3 7 new 45 k3 gain mean 2.6 {'c35': -40.9, 'hc': -40.9, 'hc_only': -40.9} 2s
+3 11 new 40 k3 gain mean 3.0 {'c35': -47.6, 'hc': -37.1, 'hc_only': -37.1} 2s
+3 13 new 39 k3 gain mean 2.5 {'c35': -23.3, 'hc': -27.6, 'hc_only': -27.6} 2s
+4 7 new 70 k3 gain mean 1.5 {'c35': -57.0, 'hc': -57.0, 'hc_only': -89.5} 2s
+4 11 new 71 k3 gain mean 1.5 {'c35': -73.0, 'hc': -73.0, 'hc_only': -87.1} 2s
+4 13 new 67 k3 gain mean 1.5 {'c35': -47.0, 'hc': -47.0, 'hc_only': -89.5} 2s
+5 7 new 61 k3 gain mean 3.3 {'c35': -46.9, 'hc': -45.5, 'hc_only': -54.3} 2s
+5 11 new 62 k3 gain mean 3.2 {'c35': -44.6, 'hc': -44.6, 'hc_only': -53.8} 3s
+5 13 new 61 k3 gain mean 3.7 {'c35': -38.2, 'hc': -38.2, 'hc_only': -54.3} 3s
+6 7 new 70 k3 gain mean 1.3 {'c35': -18.5, 'hc': -24.1, 'hc_only': -24.1} 2s
+6 11 new 71 k3 gain mean 1.7 {'c35': 8.4, 'hc': 8.4, 'hc_only': -25.5} 2s
+6 13 new 63 k3 gain mean 1.4 {'c35': -24.1, 'hc': -22.4, 'hc_only': -24.1} 2s
+8 7 new 74 k3 gain mean 1.8 {'c35': -25.6, 'hc': -30.6, 'hc_only': -38.6} 2s
+8 11 new 75 k3 gain mean 1.9 {'c35': -9.0, 'hc': -9.0, 'hc_only': -19.9} 2s
+8 13 new 72 k3 gain mean 1.9 {'c35': -32.6, 'hc': -29.5, 'hc_only': -29.5} 2s
+10 7 new 66 k3 gain mean 1.5 {'c35': -73.1, 'hc': -71.3, 'hc_only': -71.3} 2s
+10 11 new 65 k3 gain mean 1.4 {'c35': -71.3, 'hc': -64.3, 'hc_only': -64.3} 2s
+10 13 new 64 k3 gain mean 1.5 {'c35': -67.9, 'hc': -67.9, 'hc_only': -71.3} 2s
+11 7 new 73 k3 gain mean 2.6 {'c35': -17.0, 'hc': -15.4, 'hc_only': -15.4} 2s
+11 11 new 71 k3 gain mean 2.7 {'c35': -32.7, 'hc': -20.5, 'hc_only': -20.5} 2s
+11 13 new 68 k3 gain mean 2.8 {'c35': -18.4, 'hc': -13.5, 'hc_only': -13.5} 2s
+12 7 new 58 k3 gain mean 3.3 {'c35': -48.8, 'hc': -35.2, 'hc_only': -68.2} 2s
+12 11 new 51 k3 gain mean 3.8 {'c35': -42.7, 'hc': -45.4, 'hc_only': -71.5} 2s
+12 13 new 60 k3 gain mean 3.4 {'c35': -35.8, 'hc': -35.8, 'hc_only': -68.2} 2s
+n 150 c35        tune -37.7+/-3.3 top01 5 first 1 | hold -39.6+/-1.1 top01 8 first 0
+n 150 hc         tune -37.4+/-3.4 top01 2 first 1 | hold -36.5+/-1.4 top01 14 first 0
+n 150 hc_only    tune -50.6+/-1.4 top01 1 first 0 | hold -46.0+/-1.8 top01 9 first 0
+n  50 c35        tune -41.5+/-3.8 top01 2 first 1 | hold -40.6+/-1.7 top01 6 first 0
+n  50 hc         tune -45.4+/-5.0 top01 1 first 0 | hold -40.6+/-2.8 top01 4 first 0
+n  50 hc_only    tune -63.7+/-2.2 top01 1 first 0 | hold -50.0+/-2.4 top01 6 first 0
