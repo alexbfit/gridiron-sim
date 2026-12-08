@@ -250,3 +250,70 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
 - Verdict: the corrected correlations don't improve the climb (hold 2.5 worse, tune equal). The climb's gain does not come
   from the mis-set role correlations. Keep the original matrix for hcA.
 
+## T3-34 (~15:05Z): are climbed lineups near-duplicates? min-uniq in the final selection (track3/t334.py)
+- Closest-other-lineup overlap in the kept set: live c35 5.75 / 9 players at n 150 (5.59 at n 50), hcA 6.55 (6.30). The
+  climbed set does hold nearer copies.
+- Selection with "new pick differs from every kept lineup by >= u players", k3 + 35%. n 150 tune | hold (top01):
+  c35 -37.7 | -39.6 (5 | 8); c35 u4 -37.8 | -40.8 (4 | 1); H -36.7 | -35.1 (7 | 15); H u2 -34.1 | -36.5 (9 | 12, 2 tune
+  1sts); H u3 -35.5 | -39.1; H u4 -42.2 | -38.3. Paired vs c35, H u2: tune +3.7, hold +3.1 (t +2.1), all +3.4 (t +1.9, 10 / 4).
+- n 50: H u2 -47.9 | -39.0; H u3 -46.2 | -39.9; H u4 -44.8 | -48.9 (c35 -41.5 | -40.6).
+- Verdict: u2 gives the most balanced n 150 version so far (about +3.5 on both splits), at the cost of some held-out
+  top-0.1% hits (12 vs 15). Diversity is not the cause of the n 50 loss (no u level fixes it). Carry H and H u2 forward.
+
+## T3-33 (~15:30Z): 2,000 vs 10,000 sim draws for the final sort, on 2024-25 synthetic slates (track3/t333.py)
+- Synthetic slates rebuilt with 10,000 draws (t330b.py); live-like 400 per week (t331 gen recipe, built on the first 2,000
+  draws, seed 7); k3 + 35% on 1,000 / 2,000 / 10,000 draws. Graded by gap of best-of-n to the hindsight optimum (no field).
+- Paired vs 2,000 draws (17 + 18 weeks): 2024 n 150 10K +1.3 (t +0.5), n 50 +0.6 (t +0.2), 20-entry plan -3.1 (t -0.9);
+  2025 n 150 -1.2 (t -0.5), n 50 -1.0 (t -0.6), 20-entry +1.8 (t +0.8). 1,000 draws vs 2,000: -2.2 / +2.2 / -1.7 (2024),
+  +0.8 / -2.1 / -1.7 (2025). Average points per lineup move by less than 1.
+- Verdict: no gain from 10,000 draws on 35 weeks. T3-12's slope below 2,000 in the 2026 lab does not extend past 2,000
+  here. Downgrade the --matrix full lead to "no evidence either way"; not worth a live change on this basis.
+- Note: "lineups within 10 points of the hindsight optimum" is always 0 here; the unconstrained optimum is too strict a
+  bar, so gap-to-optimum is the only usable synthetic metric.
+
+## T3-35 / T3-36 (~15:40Z): which part of the climb matters (track3/t335.py, t336.py)
+- hcS = climb only the non-stack slots (QB, his WR/TE stack mates and the bring-back stay fixed). hc1 = one swap only.
+- n 150 tune | hold (top01): c35 -37.7 | -39.6 (5 | 8); hcA -36.7 | -35.1 (7 | 15); hcS -36.7 | -34.5 (6 | 14); hc1 -38.6 |
+  -36.9 (3 | 8). n 50: hcS -45.8 | -37.8; hc1 -45.5 | -38.5 (c35 -41.5 | -40.6).
+- Verdict: the climb's gain comes from the non-stack slots (value plays, FLEX, second RB/WR), not from re-picking the
+  stack; one swap is not enough. hcS is as good as hcA and keeps the builder's stack mix intact.
+
+## T3-38 (~16:15Z): re-fill the non-stack slots by MILP at generation time (queue Q75, track3/t338.py)
+- For each live candidate: keep QB, stack mates, bring-back players and DST; on draws 0-999 find the draws where that core
+  is in its own top 10%; re-fill the rest by MILP (builder rules) on the players' mean over those draws. hcS here also keeps
+  the DST fixed (T3-35 did not).
+- n 150 tune | hold (top01): c35 -37.7 | -39.6 (5 | 8); hcS -35.5 | -36.5 (9 | 12); refill -38.5 | -38.1 (1 | 11);
+  refill + hcS -34.8 | -35.3 (11 | 14). n 50: c35 -41.5 | -40.6; hcS -46.3 | -42.1; refill -44.9 | -44.9; both -44.8 |
+  -42.9. Entered 20: c35 -50.0 | -48.3; hcS -61.3 | -52.8; refill -56.8 | -52.7; both -48.1 | -51.7.
+- Verdict: the generation-level refill does not fix n 50 or the entered 20 (both worse than live). Combined with hcS it gives
+  the best n 150 balance in the 2026 lab (+2.9 tune, +4.3 hold), but see T3-31: on 2024 synthetic slates the climb loses.
+
+## T3-39 (~16:25Z): what the climb swaps in (diagnostic, track3/t339.py)
+- Swapped-out vs swapped-in players (mean). 2026 lab: projection 13.17 -> 13.22, cv (sim sd / mean) 0.66 -> 0.72, p99 minus
+  mean 24.4 -> 26.5, actual minus projection +0.23 -> -0.23. Synthetic 2024: projection 11.59 -> 11.60, cv 0.67 -> 0.67,
+  p99 tail 26.8 -> 27.1, actual minus projection +1.65 -> +1.01. Synthetic 2025: cv equal, residual 1.06 -> 1.14.
+- Verdict: in the real sim the climb buys player-specific upside (higher cv, longer p99 tail) at equal projection. The
+  synthetic sims give every player of a position the same cv, so there the climb can only chase draw noise and
+  correlation; that makes T3-31/37 a weak test of this particular lead (it tests "climb on noise", which loses in 2024).
+  A fair out-of-sample test needs player-level variance in the synthetic sim (e.g. SaberSim percentiles or props
+  alt-line ladders, Q16).
+
+## T3-31 (14:15-16:25Z): hill-climb re-test on 2024-25 synthetic classic slates (queue Q47, track3/t330_build.py, t331.py)
+- Build: 34 main slates (2024 wk 1-17, 2025 wk 1-18 minus small ones) from 7am props + nflverse actuals, 8-man lineups (no
+  DST), salaries by projection rank from a real 2026 DK ladder, gamma marginals with position cv, R76 real role copula,
+  2,000 draws. Live-like 400 from the roadmap gen.py recipe, seeds 7/11/13. Metric: best-of-n gap to the hindsight optimum.
+- Paired hcA vs c35 (51 / 54 week-seeds): 2024 n 150 -3.9 (t -3.5, 12 wins / 30 losses), n 50 -3.0 (t -1.7); 2025 n 150 -1.0
+  (t -0.8, 20 / 20), n 50 -0.4 (t -0.3).
+- Verdict: the climb does not carry over to the synthetic seasons (2024 clearly worse). With T3-39: the synthetic sim has
+  no player-level variance, so this tests the climb chasing noise, not chasing real upside. The 2026 lead stands only as
+  "real-sim specific"; it needs a synthetic set with player-level variance before any live change (T3-40).
+
+## T3-40 (~16:45Z): synthetic slates with player-level variance from alt-line ladders (T3h, track3/t340_build.py)
+- Each player's cv = position cv x (his ladder spread / position median), clipped 0.6-1.6; spread = (y10 - y50) / y50 of his
+  main yards ladder (QB pass, RB rush, WR/TE receiving), P(over) from price x 0.93. Ladders found for 88% (2024) / 94%
+  (2025) of players; cv now varies across players (sd 0.19 / 0.24).
+- Side finding: the books' ladder spread predicts real booms. Share scoring over 2x projection, above vs below the median
+  spread: 2024 QB 5.0% vs 2.2%, RB 13.8 vs 10.3, WR 17.2 vs 12.5, TE 19.9 vs 9.2; 2025 QB 4.3 vs 3.7, RB 16.9 vs 11.2, WR 14.9
+  vs 9.5, TE 16.4 vs 11.6. (Partly confounded with low projections; worth a proper test as a live sim input: Q16-style.)
+- Next: T3-41 re-runs c35 vs hcA / hcS / Hu2 / F on this set.
+
