@@ -1,0 +1,56 @@
+"""jobs/showdown_grade.py on a made-up ESPN summary, contest and leaderboard (no network)."""
+import json
+
+import showdown_grade as sg
+
+SUMMARY = {
+    "header": {"competitions": [{"competitors": [{"team": {"abbreviation": "SEA"}, "score": "27"},
+                                                 {"team": {"abbreviation": "DAL"}, "score": "20"}]}]},
+    "boxscore": {"players": [
+        {"team": {"abbreviation": "SEA", "name": "Seahawks"}, "statistics": [
+            {"name": "passing", "keys": ["completions/passingAttempts", "passingYards", "passingTouchdowns", "interceptions"],
+             "athletes": [{"athlete": {"displayName": "Sam Darnold"}, "stats": ["22/30", "310", "2", "1"]}]},
+            {"name": "receiving", "keys": ["receptions", "receivingYards", "receivingTouchdowns"],
+             "athletes": [{"athlete": {"displayName": "Jaxon Smith-Njigba"}, "stats": ["9", "120", "1"]}]},
+            {"name": "kicking", "keys": ["fieldGoalsMade/fieldGoalAttempts", "extraPointsMade/extraPointAttempts"],
+             "athletes": [{"athlete": {"displayName": "Jason Myers"}, "stats": ["2/2", "3/3"]}]},
+            {"name": "defensive", "keys": ["sacks"], "athletes": [{"athlete": {"displayName": "Def Guy"}, "stats": ["3"]}]}]},
+        {"team": {"abbreviation": "DAL", "name": "Cowboys"}, "statistics": [
+            {"name": "rushing", "keys": ["rushingAttempts", "rushingYards", "rushingTouchdowns"],
+             "athletes": [{"athlete": {"displayName": "Javonte Williams"}, "stats": ["18", "80", "1"]}]},
+            {"name": "fumbles", "keys": ["fumbles", "fumblesLost"],
+             "athletes": [{"athlete": {"displayName": "Javonte Williams"}, "stats": ["1", "1"]}]}]}]},
+    "scoringPlays": [{"text": "Jason Myers 52 Yd Field Goal"}, {"text": "Jason Myers 33 Yd Field Goal"}],
+}
+
+
+def test_points():
+    p = sg.dk_points_from_summary(SUMMARY)
+    assert abs(p["sam darnold"] - (12.4 + 8 - 1 + 3)) < 1e-6
+    assert abs(p["jaxon smith njigba"] - (9 + 12 + 6 + 3)) < 1e-6
+    assert abs(p["jason myers"] - (3 + 5 + 3)) < 1e-6
+    assert abs(p["javonte williams"] - (8 + 6 - 1)) < 1e-6
+    assert p["seahawks"] == 1 + 3 + 2          # allowed 20 (14-20 = 1), 3 sacks, 1 fumble recovered
+    assert p["cowboys"] == 0                   # allowed 27 -> 0
+
+
+def test_grade(tmp_path, monkeypatch):
+    build = {"date": "2026-12-07", "line": {"home": "SEA", "spread": 6, "total": 51},
+             "lineups": [{"rank": 1, "cpt": "Jaxon Smith-Njigba", "flex": ["Sam Darnold", "Jason Myers", "Javonte Williams", "Seahawks", "Nobody"]},
+                         {"rank": 2, "cpt": "Javonte Williams", "flex": ["Sam Darnold", "Jason Myers", "Cowboys", "Seahawks", "Nobody"]}]}
+    f = tmp_path / "build.json"; f.write_text(json.dumps(build))
+
+    def fake(url, timeout=60):
+        if "scoreboard" in url:
+            return {"events": [{"id": "1", "name": "DAL at SEA", "competitions": [{"competitors": [{"team": {"abbreviation": "SEA"}}, {"team": {"abbreviation": "DAL"}}], "status": {"type": {"completed": True, "description": "Final"}}}]}]}
+        if "summary" in url:
+            return SUMMARY
+        if "contests/v1" in url:
+            return {"contestDetail": {"name": "T", "entries": 5, "entryFee": 20,
+                                      "payoutSummary": [{"minPosition": 1, "maxPosition": 1, "payoutDescriptions": [{"value": 50}]},
+                                                        {"minPosition": 2, "maxPosition": 2, "payoutDescriptions": [{"value": 30}]}]}}
+        return {"leaderBoard": [{"fantasyPoints": x} for x in (200, 150, 100, 80, 60)]}
+    monkeypatch.setattr(sg, "get_json", fake)
+    res = sg.main(["--build", str(f), "--contest", "1", "--played", "Sam Darnold|Jaxon Smith-Njigba|Jason Myers|Seahawks|Cowboys|Nobody"])
+    assert res[0]["points"] == 97.4 and res[0]["place"] == 4 and res[0]["prize"] == 0   # 45 + 22.4 + 11 + 13 + 6
+    assert (tmp_path / "grade.md").exists()

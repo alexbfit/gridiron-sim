@@ -347,7 +347,7 @@ def main(argv=None):
     with open(os.path.join(a.out, "salaries.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     teams = sorted({r["TeamAbbrev"] for r in rows})
-    gi = rows[0].get("Game Info", "")
+    gi = next((r.get("Game Info", "") for r in rows if "@" in (r.get("Game Info") or "")), "")   # post-lock: status text
     home = gi.split("@")[1].split()[0] if "@" in gi else teams[1]
     if a.spread is not None and a.total is not None:
         line = (home, a.spread, a.total)
