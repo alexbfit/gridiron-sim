@@ -1,0 +1,39 @@
+"""T3-13: optimise k3 directly. The builder makes candidates by MILP on draws/projections and only then sorts by k3, so
+its candidates are not k3-optimal. Hill-climb the top 120 live candidates: best single-player swap (same position, salary
+<= 50K, builder stacking rules, TE 1) that raises k3 on the seed-7 matrix, repeat until no gain (max 6). Pool = live 400 +
+climbed lineups; k3 + 35%. Also 'hc_only' = climbed lineups alone."""
+import os, sys, pickle, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from t3lib import *  # noqa
+from lib import rules
+def k3v(t): return t.mean() + 3 * t.std()
+VS = ("c35", "hc", "hc_only"); out = {}; gain = []
+for W in TUNE + HOLD:
+    b, P, M = week(W)
+    ok_ids = [i for i in M if (P[i].get("status") or "").upper() not in ("O", "OUT", "IR") and P[i]["salary"] and P[i]["proj"] >= 0.5]
+    D = {i: np.asarray(M[i], np.float64) for i in ok_ids}; bypos = {}
+    for i in ok_ids: bypos.setdefault(P[i]["pos"], []).append(i)
+    for s in SEEDS:
+        t0 = time.time(); L = live(W, s, M); T = tot(L, M); k3 = T.mean(0) + 3 * T.std(0); A = act(L, P); climbed = set()
+        for j in np.argsort(-k3)[:120]:
+            c = list(L[j]); t = T[:, j].copy(); cur = k3v(t); start = cur
+            for it in range(6):
+                best = (cur, None)
+                sal = sum(P[i]["salary"] for i in c)
+                for k, i in enumerate(c):
+                    for r in bypos.get(P[i]["pos"], []):
+                        if r in c or sal - P[i]["salary"] + P[r]["salary"] > 50000: continue
+                        v = k3v(t - D.get(i, P[i]["proj"]) + D[r])
+                        if v > best[0] + 1e-6:
+                            cc = c[:k] + [r] + c[k + 1:]
+                            if rules(cc, P)["ok"]: best = (v, (k, r))
+                if best[1] is None: break
+                k, r = best[1]; t = t - D.get(c[k], P[c[k]]["proj"]) + D[r]; c[k] = r; cur = best[0]
+            gain.append(cur - start); climbed.add(tuple(sorted(c)))
+        Hc = [x for x in climbed if x not in set(tuple(sorted(y)) for y in L)]; U = L + Hc
+        TU = tot(U, M); kU = TU.mean(0) + 3 * TU.std(0); AU = act(U, P)
+        TH = tot(list(climbed), M); kH = TH.mean(0) + 3 * TH.std(0); AH = act(list(climbed), P)
+        for N in (150, 50):
+            out[(W, s, N, "c35")] = grade(W, A[select(L, k3, N)]); out[(W, s, N, "hc")] = grade(W, AU[select(U, kU, N)])
+            out[(W, s, N, "hc_only")] = grade(W, AH[select(list(climbed), kH, N)])
+        print(W, s, "new", len(Hc), "k3 gain mean", round(np.mean(gain[-120:]), 1), {V: round(out[(W, s, 150, V)][0], 1) for V in VS}, f"{time.time()-t0:.0f}s", flush=True)
+pickle.dump(out, open(f"{C}/t313.pkl", "wb")); summary(out, VS)

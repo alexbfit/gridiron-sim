@@ -1,0 +1,122 @@
+# Research ledger, track 3 (thread "Run third backtest track in parallel")
+
+Same footing as ledger.md: baseline = the builder's real selection (live 400 per builder seed 7/11/13, k3 sort on the
+seed-7 matrix, 35% cap); classic tune weeks 3-6, hold 8/10/11/12 (Play-Action fields); n 150 and n 50; numbers are mean
+gap of the best lineup to 1st (+/- sd across the 3 seeds), lineups >= top-0.1% summed over week-seeds, and "first" =
+week-seeds where the kept set holds a 1st-place score. Scripts: backtests/track3/ on branch claude/project-thread-dc3taf.
+Progress metric: held-out weeks where the max-entry (150) set contains a 1st-place score.
+
+## T3-01 (13:10-13:18Z): the modelled pre-lock field as the candidate pool (track3/t301.py)
+- Hypothesis: the builder's field sampler (20K lineups, projected ownership, rng seeds 7/11/13) holds lineups closer to
+  1st than our 400 (its pool best is often within 7-17 points), and the sim can pick them out.
+- n 150 tune | hold: c35 -37.7 | -39.6 (top01 5 | 8); field k3 -42.0 | -42.6; field win count -44.1 | -49.8; field top-0.1%
+  rate -46.0 | -39.3 (top01 2 | 3); rules-filtered versions -48.8 to -51.1 | -41.0 to -41.7; live 400 + rules-filtered
+  field by top-0.1% rate -37.5 | -39.3 (top01 5 | 6). n 50: every field variant 8-18 worse; union -42.0 | -49.3.
+- Verdict: rejected. The field pool does hold near-winners, but no sim score finds them; only 3% of it passes our rules.
+
+## T3-04 (13:13Z): audit for queue Q14 FLEX mix, Q15 DST + own RB, Q18 chalk RB (track3/t304.py)
+- Weeks 3-6, 8, 10-12, averages of weekly shares. Real top-0.1% | field sample | our live 150 (3 seeds):
+  FLEX RB 44.5% | 37.2% | 50.0%; WR 27.8% | 35.0% | 41.6%; TE 27.8% | 27.8% | 8.4% (0% since week 4: --max-te 1).
+  DST + own RB 23.7% | 18.5% | 10.8%. One of the 2 highest projected-owned RBs 60.3% | 44.8% | 46.5%.
+- Sim corr(DST, own RB1) 0.13; realized corr of (actual - proj) -0.00 (171 pairs).
+- Verdict: Q14 we already favour RB FLEX (no test). Q15 we hold DST + own RB at half the winners' rate, though the
+  realized correlation is ~0 (the sim's 0.13 is too high). Q18 winners hold a chalk RB more often (60% vs 47%), hold
+  weeks mixed. Q15 and Q18 tested as reserved shares in T3-05; TE FLEX in winners is noted (R23 tested max TE 2).
+
+## T3-03 (13:15-13:38Z): a ranker learned from real top-1% lineups (track3/t303.py)
+- Hypothesis: the real fields (8 weeks x ~200-300K entries) show which pre-lock lineup traits reach the top 1%; ranking the
+  live 400 by that beats k3. Gradient boosting on salary, projection, projected ownership (sum, log-product, QB), stack and
+  bring-back shape, punts, QB salary/proj and the sim's mean/sd/k3, z-scored on the week's modelled field. Trained on all
+  top-1% entries + 30K random entries per week. Tune weeks scored leave-one-week-out; hold scored by a model on all of 3-6.
+- n 150 tune | hold: c35 -37.7 | -39.6 (top01 5 | 8); ml -36.1 | -43.4 (7 | 1); ml + k3 rank average -36.4 | -44.2 (9 | 2).
+  n 50: c35 -41.5 | -40.6; ml -58.1 | -68.8; mix -49.1 | -54.8.
+- Verdict: rejected. A small tune gain at n 150 reverses on hold, and n 50 collapses. What reached the top 1% in past weeks
+  does not carry to new weeks beyond what k3 already captures.
+
+## T3-06 (13:20-13:38Z): reserved share of lighter stacks (queue Q11, track3/t306.py)
+- Extras: MILP optimum per sim draw (400 per week-seed) with QB + 1 own + bring-back (s1b1) or QB + 2 own and no
+  bring-back (s2b0). 15% / 30% of n reserved for extras by k3, rest live 400 by k3, joint 35% cap.
+- n 150 tune | hold: c35 -37.7 | -39.6; s1b1 15% -40.7 | -39.5, 30% -40.0 | -39.8; s2b0 15% -41.1 | -38.2, 30% -38.9 | -38.5
+  (top01 hold 8 for all). n 50: c35 -41.5 | -40.6; every variant worse on tune (-46.0 to -50.2) and on hold except s2b0 15%
+  hold -41.2.
+- Verdict: rejected. Lighter stacks lose on tune at both sizes; the +1 point on hold at n 150 is inside the seed sd.
+
+## T3-07 (13:38-13:42Z): game-level leverage quotas (queue Q10, track3/t307.py)
+- Per game: ptop = share of sim draws where the game's fantasy total is the slate's highest; fshare = the game's QBs'
+  projected ownership share. QB-game quotas in the n proportional to ptop, ptop/fshare (lev) or ptop/sqrt(fshare); live 400
+  by k3 + 35% inside the quotas, then filled by k3.
+- n 150 tune | hold: c35 -37.7 | -39.6 (top01 5 | 8); ptop -38.4 | -38.3 (4 | 9); lev -36.8 | -38.3 (5 | 9).
+  n 50: c35 -41.5 | -40.6; ptop -46.1 | -43.8; lev -46.1 | -47.7.
+- Verdict: rejected. lev at n 150 is +0.9 / +1.3 (inside the seed sd); at n 50 (the Sunday size) every quota loses 4-7.
+
+## T3-09 (~13:34Z): k3 stability and metric noise (queue Q19 + Q13, track3/t309.py)
+- Only one sim matrix exists, so (a) is a split-half check: k3 from draws 0-999 vs 1000-1999 on the live 400.
+  The two picks share 64% of the 150 and 41% of the 50; their best lineups differ by sd 7.9 (n 150) / 12.1 (n 50) points.
+  The top of the k3 ranking is nearly flat, so a large part of the "seed noise" is plain sim-draw noise in the selection.
+- (b) Paired differences vs c35 over 24 week-seeds (t = mean / se). Example, cap 25% at n 150: gap -1.8 (t -2.1), log10
+  rank of best -0.09 (t -1.9), top-1% count -1.3 (t -3.2), top-0.1% -0.17 (t -2.1). mean-sort at n 50: gap -8.2 (t -3.3),
+  log rank t -2.9, top-0.1% t -2.1, avg points t -2.5. cap 50%: gap ~0 but avg points +3.1 (t +2.5).
+- Verdict: use paired t over week-seeds as the standard read. The top-1% count separates rules at least as well as the gap
+  to 1st, and log rank tracks the gap. More draws for the final sort (live has 2,000 here) is a candidate live idea: the
+  half-draw picks disagree on a third of the 150.
+
+## T3-10 (~13:36Z): ownership only as a tie-break among near-equal k3 (track3/t310.py)
+- score = k3 - lam x summed projected ownership (lam 0.05 / 0.1 / 0.2), or k3 + mu x summed log ownership (mu 0.5 / 1).
+- n 150 tune | hold: c35 -37.7 | -39.6; all variants -37.7 to -39.2 | -38.9 to -39.9, top01 unchanged (5 | 8).
+  n 50: c35 -41.5 | -40.6; every variant worse on tune (-45.0 to -49.5) and hold (-41.2 to -43.6).
+- Verdict: rejected. Even a light ownership tilt costs at n 50; k3 alone stays.
+
+## T3-05 (13:16-13:50Z): reserved shares for DST + own RB and for a chalk RB (queue Q15 + Q18, track3/t305.py)
+- Extras: MILP optimum per sim draw (builder rules, 400 per week-seed) where the DST has an own-team RB (dstrb), or the
+  lineup holds one of the 2 highest projected-owned RBs (chalk). 15% / 30% of n reserved, rest live 400, joint 35% cap.
+- n 150 tune | hold: c35 -37.7 | -39.6 (top01 5 | 8); dstrb15 -40.3 | -38.1; dstrb30 -42.5 | -37.9; chalk15 -40.1 | -36.0
+  (4 | 9); chalk30 -38.4 | -35.9 (6 | 8). n 50: c35 -41.5 | -40.6; dstrb15 -43.0 | -43.1; dstrb30 -46.4 | -46.9;
+  chalk15 -47.9 | -40.1; chalk30 -45.2 | -41.1.
+- Verdict: rejected. DST + own RB loses on tune at both sizes (and its real correlation is ~0, T3-04). chalk30 is a weak
+  lead at n 150 only (tune -0.7, hold +3.7, outside the 1.1 seed sd) but loses 3.7 on tune and 0.5 on hold at n 50.
+
+## T3-08 (13:42-13:52Z): Showdown audit on the 107-game synthetic set (queue Q05-Q09, track3/t308.py)
+- Optimum lineup | 10 best lineups | near97 u1's 150. Spread/total proxied by summed team projections (tertiles).
+  Favored-team captain 60.7% | 61.8% | 68.8%. DST in lineup 39.3% | 41.0% | 51.3%. Pass-game captain with an opposing
+  pass-game player (or a non-pass captain) 95% for all three. 4+ players from the favorite 48.6% | 44.9% | 52.4%.
+- Team split (bigger side): close games 3-3 44% | 38% | 26%, 5-1 11% | 12% | 26%; mid spread 3-3 29% | 34% | 24%, 5-1 14% |
+  19% | 29%; lopsided 3-3 36% | 34% | 22%, 5-1 17% | 19% | 33%. near97 builds 5-1 onslaughts about twice as often as
+  they win, at every spread, and 3-3 splits too rarely.
+- Captain position by total: low total TE 19% | 18% | 8%; high total QB 28% | 22% | 19%, RB 17% | 25% | 34%.
+- Verdict: Q07 no gap (no test). Q09: the opposite of the hypothesis; lopsided games don't need more onslaughts, and we
+  already over-build them. Tests next (T3-11): cap 5-1 splits, a 3-3 minimum, a DST cap, then captain-position tweaks.
+
+## T3-12 (~13:38Z): does the final sort need more sim draws? (track3/t312.py)
+- Lab proxy (one 2,000-draw matrix): k3 on 250 / 500 / 1,000 draws (disjoint blocks, averaged) vs all 2,000. Live 400, 35%.
+- n 50 tune | hold: 250 -48.0 | -46.0; 500 -46.5 | -44.0; 1,000 -45.8 | -43.7; 2,000 -41.5 | -40.6 (top01 hold 2.8 / 4.0 /
+  5.0 / 6.0). Steady gain with draws on both splits. n 150: flat (-38.3 to -39.6 hold).
+- Verdict: lead for the live build. At n 50 (the Sunday size) the sort is still improving at 2,000 draws, which supports
+  ranking on the full 10,000 (`--matrix full`, already run in the shadow build since 12/6). Round 23 (2024-25, p90, n 150)
+  found +0.9 +/- 1.0; that matches the flat n 150 here. Check the shadow build's 12/6 and 12/13 results when graded.
+
+## T3-11 (~13:35-13:44Z): Showdown team-split and DST caps (from T3-08, track3/t311.py)
+- 107 synthetic games (synth13 salary map), near97 u1 order with quotas. Optimum / top-10 hits, tune 46 games | hold 61:
+  base 2 / 11 | 7 / 23; no 5-1 at all 3 / 11 | 9 / 20; 5-1 <= 15% 3 / 11 | 8 / 19; 3-3 >= 35% 2 / 11 | 4 / 22;
+  DST <= 40% 3 / 12 | 5 / 22; all three 3 / 11 | 5 / 17. Mean log10 best rank: base best or tied on both splits.
+- Verdict: rejected. Building fewer onslaughts moves the optimum count by 1-2 games (noise) and costs top-10 hits on hold.
+  The audit gap (we build 5-1 twice as often as it wins) does not cost us the optimum.
+
+## T3-13 (~13:40Z): optimise k3 directly by hill-climbing live candidates (track3/t313.py)
+- Hypothesis: the builder's candidates come from a MILP and are then sorted by k3, so they are not k3-optimal. Best
+  single-player swap (same position, salary <= 50K, builder rules, TE 1) that raises k3, repeated up to 6 times, on the
+  top 120 live candidates. Average k3 gain 1.4-3.0 points. Pool = live 400 + climbed; k3 + 35%.
+- n 150 tune | hold: c35 -37.7 | -39.6 (top01 5 | 8); hc -37.4 | -36.5 (top01 2 | 14). n 50: c35 -41.5 | -40.6; hc
+  -45.4 | -40.6 (1 | 4). Climbed lineups alone: much worse (-50.6 | -46.0).
+- Verdict: lead at n 150 (hold +3.1, outside the 1.1 seed sd, top-0.1% hits 8 -> 14), not at n 50 (tune -3.9).
+
+## T3-15 (~13:43Z): hill-climb split-draw check for noise-fitting (track3/t315.py)
+- Climb all 400 live candidates on draws 0-999. hc = sort on draws 1000-1999 (c35 also on 1000-1999 here, so both are
+  weaker than the full-draw baseline); hcx = sort on all 2,000.
+- Same-half read, n 150 tune | hold: c35(B) -38.9 | -37.0 (3 | 8); hc -40.3 | -35.9 (3 | 13). n 50: c35(B) -44.9 | -46.0;
+  hc -44.7 | -42.7. Paired over week-seeds, hold top-0.1% t +2.2 (4 wins, 0 losses) at n 150.
+- hcx against the true full-draw baseline (c35 -37.7 | -39.6, n 50 -41.5 | -40.6): n 150 -36.7 | -35.1 (top01 7 | 15),
+  n 50 -45.8 | -38.8.
+- Verdict: the n 150 gain survives selection on draws the climb never saw, so it is not just noise-fitting. n 50 stays
+  mixed (tune worse in 2 of 3 versions; one week-seed, week 6 seed 11, where live already beat 1st, drives the tune mean).
+  Clean three-way rerun in T3-17.
+
