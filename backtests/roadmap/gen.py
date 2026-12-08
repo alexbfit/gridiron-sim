@@ -12,10 +12,16 @@ from multiprocessing import Pool
 C = paths.cache("weekly"); OUTD = os.path.dirname(os.path.abspath(__file__)) + "/gen"; os.makedirs(OUTD, exist_ok=True)
 
 def gen(arg):
-    W, seed, n_cand = arg[:3]; arm = arg[3] if len(arg) > 3 else ""; f = f"{OUTD}/gen_{W}_{seed}_{n_cand}{'_news' + arm if arm else ''}.pkl"
+    W, seed, n_cand = arg[:3]; arm = arg[3] if len(arg) > 3 and arg[3] != "none" else ""; var = arg[4] if len(arg) > 4 else ""
+    # var (RM38): w<NN> = proj weight NN% (ceiling 100-NN%), p95 = ceiling p95 instead of p85, blk<NN>/blkX = usage block NN% / none, g4 = max 4 per game
+    f = f"{OUTD}/gen_{W}_{seed}_{n_cand}{'_news' + arm if arm else ''}{'_' + var if var else ''}.pkl"
+    wq = int(var[1:]) / 100 if var.startswith("w") else 0.6; cq = 95 if var == "p95" else 85
+    blk = (9.0 if var == "blkX" else int(var[3:]) / 100) if var.startswith("blk") else 0.35; gmax = 4 if var == "g4" else 8
     if os.path.exists(f): return f
     t0 = time.time(); b = pickle.load(open(f"{C}/pool_{W}_7.pkl", "rb")); P, M, o = b["players"], b["matrix"], b["opts"]
     ids = [i for i in M if (P[i].get("status") or "").upper() not in ("O", "OUT", "IR", "D") and P[i]["salary"] and (P[i]["proj"] >= 3 or P[i]["pos"] == "DST")]
+    if var.startswith("gf"):   # Q120: generate on the game-pace-corrected matrix
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from gfmat import corrected; M = corrected(W, int(var[2:]) / 100, P, M)
     X = np.stack([np.asarray(M[i], np.float32) for i in ids], 1).astype(float); n = len(ids)
     pos = np.array([P[i]["pos"] for i in ids]); sal = np.array([float(P[i]["salary"]) for i in ids]); team = np.array([P[i]["team"] for i in ids])
     opp = np.array([P[i]["opp"] for i in ids]); game = np.array([P[i]["game"] for i in ids]); proj = np.array([P[i]["proj"] for i in ids])
@@ -34,9 +40,9 @@ def gen(arg):
             if new > proj[k_] and arm == "half": new = proj[k_] + .5 * (new - proj[k_])
             m_ = X[:, k_].mean(); X[:, k_] *= new / m_ if m_ > 0 else 1; proj[k_] = new
         ids = [i_ for i_, kk in zip(ids, keep) if kk]; X, pos, sal, team, opp, game, proj = X[:, keep], pos[keep], sal[keep], team[keep], opp[keep], game[keep], proj[keep]; n = len(ids)
-    p85 = np.percentile(X, 85, 0); sd = X.std(0); base = 0.6 * proj + 0.4 * p85
+    p85 = np.percentile(X, cq, 0); sd = X.std(0); base = wq * proj + (1 - wq) * p85
     R = [np.ones(n), sal] + [(pos == p).astype(float) for p in ("QB", "RB", "WR", "TE", "DST")]; rl = [9, 0, 1, 2, 3, 1, 1]; rh = [9, 50000, 1, 3, 4, o.get("max_te", 2), 1]
-    for g in set(game): R.append((game == g).astype(float)); rl.append(0); rh.append(8)
+    for g in set(game): R.append((game == g).astype(float)); rl.append(0); rh.append(gmax)
     for q in np.nonzero(pos == "QB")[0]:
         e = (np.arange(n) == q).astype(float)
         R.append(-2.0 * e + ((team == team[q]) & np.isin(pos, ["WR", "TE"]))); rl.append(0); rh.append(np.inf)
@@ -46,7 +52,7 @@ def gen(arg):
         for d in np.nonzero(pos == "DST")[0]:
             R.append(1.0 * ((team == opp[d]) & (pos != "DST")) + 8.0 * (np.arange(n) == d)); rl.append(-np.inf); rh.append(8)
     A0 = csr_matrix(np.array(R)); rl, rh = np.array(rl, float), np.array(rh, float)
-    rng = np.random.default_rng(seed); mu = 9 - int(o.get("min_uniq", 4)); ucap = max(1, round(0.35 * n_cand))
+    rng = np.random.default_rng(seed); mu = 9 - int(o.get("min_uniq", 4)); ucap = max(1, round(blk * n_cand))
     prior, usage, ub = [], np.zeros(n), np.ones(n); out = []
     if os.path.exists(f + ".part"):   # resume from the checkpoint (new jitter stream from here on)
         pos = {i: k for k, i in enumerate(ids)}
