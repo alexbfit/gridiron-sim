@@ -486,14 +486,14 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
 - Verdict: REJECTED. The alternate projections swing results by +-10-20 points a week depending on which method happened to
   be right, with no sign across the season (worse early, better wk 8-12, worse again wk 13). The blend-only pool stays.
 
-## T3-62 (~20:12Z): QB-game floor on every 2026 week 3-13, graded by gap to the hindsight optimum (track3/t362.py)
+## T3-62 (~20:05Z): QB-game floor on every 2026 week 3-13, graded by gap to the hindsight optimum (track3/t362.py)
 - Adds weeks 7, 9, 13 (no stored field bars; week 13 seeds 11/13 from the offline copy). f 0.8 / 1.2 paired vs c35.
 - n 150: f 0.8 old weeks +3.0 (t 2.0) but new weeks 7/9/13 -4.3 (t -1.1; wk 7 -5.7, wk 13 -9.5); all 11 weeks +1.0 (t 0.6,
   11 / 6). f 1.2 all +1.3 (t 0.9, 13 / 4). n 50 all -1.3 / -1.2. n 20 all -0.7 / +0.3.
 - Verdict: the floor lead WEAKENS out of sample. It is a small, non-significant n-150 plus (+1, t < 1 across 11 weeks), still
   positive on synthv but not something to ship on its own. Downgraded from "best n-150 lead" to "weak lead".
 
-## T3-63 (~20:20Z, Q122): our entered 20 against every real classic field on disk (track3/t363.py)
+## T3-63 (~20:09Z, Q122): our entered 20 against every real classic field on disk (track3/t363.py)
 - Entered 20 (kept-50 every other, seeds 7/11/13) placed in each field (median over seeds of the best place; hits per 20):
   wk10 PA 198K best 8,225; wk11 PA 1,347 (top-1% 1.0 per 20, top-0.1% 0.33); wk12 PA 11,458; wk12 Pocket Cup 130K 9,545;
   wk13 First Down 112K 6,176; wk13 Front Four 8.9K 646; wk13 PA 197K 10,319; wk13 freeroll 44K 1,712. Top-3 and top-10: 0 in
@@ -502,8 +502,20 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
   so top-3 odds scale roughly with 1 / field size: the small Front Four (8.9K, $4) is the cheapest place to chase a top-3,
   in line with main R121 for Showdown. Too few fields for a per-$ ranking beyond that.
 
-## T3-64 (~20:25Z): k and cap grid on all 2026 weeks 3-13, gap to the hindsight optimum (track3/t364.py)
+## T3-64 (~20:10Z): k and cap grid on all 2026 weeks 3-13, gap to the hindsight optimum (track3/t364.py)
 - mean + k sd, k 2 / 3 / 4 / 5 x cap 25 / 35 / 45%, live 400 (wk 13 copy for seeds 11/13), paired vs k3 c35 (33 week-seeds).
 - Every one of the 11 alternatives is worse at n 150, n 50 and n 20 (n 150 -0.7 to -3.5; n 50 -1.2 to -5.4; n 20 -1.4 to
   -7.4; cap 45% worst, t -2 to -3.6).
 - Verdict: live k3 + 35% confirmed on the widest 2026 set (now incl. weeks 7, 9, 13).
+
+## Note (~20:15Z, from roadmap RM38): generation-level seed noise
+- Live-rule copy pools at seeds 7/11/13 vs 17/19 differ by 5-12 points of mean gap (tune n 150 -32.8 vs -44.4, hold -38.8 vs
+  -33.4): 7/11/13 are lucky on tune and unlucky on hold. So T3-55 (z 0.30: tune -5.4 / hold +2.9), T3-56 (gf: hold-only +) and
+  T3-61 (ensemble: tune - / hold +) carry that pattern and need 5 seeds per arm. Re-running T3-55 / T3-56 on seeds 17/19 (T3-65).
+
+## T3-65 (~20:15-21:00Z): T3-55 / T3-56 re-read on 5 seeds per arm (track3/genz_s5.py, gengf_s5.py, t365.py)
+- Seeds 7/11/13/17/19, base = copy z 0.15 at the same 5 seeds; real 2026 fields; paired vs base, tune | hold.
+- z 0.30: n 150 -1.2 | -1.0; n 50 -1.3 | -1.7; n 20 -1.2 | -2.1 (all |t| < 1). gf/gf: +1.2 | -1.4; 0.0 | -0.7; -0.9 | -5.5
+  (t -2.5). gf/base: +1.4 | -0.1; +0.7 | -0.5; -1.4 | -1.5. Base seed spread at n 150: tune sd 6.8, hold 4.5.
+- Verdict: both stay REJECTED, and the 3-seed hold pluses of T3-55 / T3-56 were seed noise, as RM38 warned. From here on,
+  generation-level arms use 5 seeds per arm with the same 5 for the base.

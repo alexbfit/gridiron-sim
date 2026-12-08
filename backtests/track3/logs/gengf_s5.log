@@ -1,0 +1,54 @@
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+  wk6 seed 17 n 400: 250 at 109s
+  wk4 seed 17 n 400: 250 at 140s
+gen wk6 seed 17 n 400: 400 cands in 179s
+gen wk4 seed 17 n 400: 400 cands in 190s
+  wk5 seed 17 n 400: 250 at 198s
+gen wk5 seed 17 n 400: 400 cands in 248s
+  wk8 seed 17 n 400: 250 at 95s
+  wk3 seed 17 n 400: 250 at 275s
+  wk11 seed 17 n 400: 250 at 82s
+gen wk8 seed 17 n 400: 400 cands in 154s
+  wk10 seed 17 n 400: 250 at 159s
+gen wk11 seed 17 n 400: 400 cands in 115s
+gen wk10 seed 17 n 400: 400 cands in 206s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+gen wk3 seed 17 n 400: 400 cands in 461s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+  wk4 seed 19 n 400: 250 at 142s
+  wk12 seed 17 n 400: 250 at 230s
+gen wk4 seed 19 n 400: 400 cands in 191s
+gen wk12 seed 17 n 400: 400 cands in 295s
+  wk5 seed 19 n 400: 250 at 212s
+  wk3 seed 19 n 400: 250 at 310s
+  wk6 seed 19 n 400: 250 at 99s
+gen wk5 seed 19 n 400: 400 cands in 255s
+  wk8 seed 19 n 400: 250 at 117s
+gen wk6 seed 19 n 400: 400 cands in 164s
+gen wk8 seed 19 n 400: 400 cands in 184s
+  wk11 seed 19 n 400: 250 at 72s
+  wk10 seed 19 n 400: 250 at 118s
+gen wk3 seed 19 n 400: 400 cands in 496s
+gen wk11 seed 19 n 400: 400 cands in 109s
+gen wk10 seed 19 n 400: 400 cands in 166s
+  wk12 seed 19 n 400: 250 at 177s
+gen wk12 seed 19 n 400: 400 cands in 240s
