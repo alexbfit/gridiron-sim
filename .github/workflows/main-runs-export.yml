@@ -1,0 +1,30 @@
+name: main-runs-export
+
+# Main backtest track (idea-queue Q67/Q78): exports week 13's 10 timestamped sim runs (public 'sims' bucket) for the players in
+# the cached replay pool, so the cloud lab can rank the same pool on each run. Commits to the branch that pushed it.
+# Runs only on a push to a claude/* branch that changes this file. No secrets are used.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/main-runs-export.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy
+      - name: Export week 13 runs
+        run: python backtests/weekly/export_runs.py 13 20261205T1001Z 20261205T1752Z 20261205T2331Z 20261206T0323Z 20261206T1001Z 20261206T1201Z 20261206T1500Z 20261206T1637Z 20261206T1705Z 20261206T1746Z
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add backtests/packed/weekly/runs_13.npz
+          git diff --cached --quiet || { git commit -m "main: week 13 timestamped sim runs for the lab [skip ci]"; git push; }
