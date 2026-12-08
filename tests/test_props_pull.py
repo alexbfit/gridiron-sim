@@ -194,6 +194,9 @@ def test_failed_sportsbook_pull_never_replaces_stored_books_with_kalshi_only(sun
 
 
 def test_thin_market_is_not_bought_twice_in_a_row_but_is_retried_later(sunday, monkeypatch):
+    # "today" starts at ET midnight; pin it 12 h back so the re-dated rows stay "today" when the suite runs just after
+    # midnight ET (it failed at 00:21 ET on 12/8: the rows stamped 50 min earlier fell on the previous day)
+    monkeypatch.setattr(props, "et_midnight", lambda now: now - dt.timedelta(hours=12))
     thin = int(NEED * 0.8)
     stamp(sunday, dt.datetime.now(UTC) - dt.timedelta(minutes=30), keep=thin)
     api(sunday, monkeypatch, sunday.full)
