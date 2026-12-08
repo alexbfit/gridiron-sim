@@ -93,3 +93,13 @@ def test_near_counts():
     # sim 0: lineup 0 = 15 (best), lineup 2 = 10; sim 1: lineup 1 = 15 (best)
     assert showdown.near_counts(X, L, 0.97).tolist() == [1, 1, 0]
     assert showdown.near_counts(X, L, 0.6).tolist() == [1, 1, 1]
+
+
+def test_one_cpt_per_set(tmp_path):
+    """--one-cpt-per-set: no two picks are the same six players under a different captain."""
+    sal, kal = _files(tmp_path)
+    out = showdown.main(["--sal-file", sal, "--kalshi-file", kal, "--spread", "3", "--total", "47", "--date", "2026-12-07",
+                         "--n", "12", "--field", "200", "--sims", "2000", "--rank", "near", "--min-uniq", "1", "--cpt-cap", "12",
+                         "--max-copies", "1000", "--one-cpt-per-set", "--out", str(tmp_path / "o")])
+    six = [frozenset([lu["cpt"]] + lu["flex"]) for lu in out]
+    assert len(out) == 12 and len(set(six)) == len(six)

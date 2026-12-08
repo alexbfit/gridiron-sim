@@ -339,6 +339,9 @@ def main(argv=None):
     ap.add_argument("--ceil-q", type=float, default=0.99, help="ceiling percentile for --rank ceiling")
     ap.add_argument("--min-uniq", type=int, default=2, help="--rank ceiling: players that must differ from every earlier pick")
     ap.add_argument("--cpt-cap", type=int, default=2)
+    ap.add_argument("--one-cpt-per-set", action="store_true",
+                    help="--rank ceiling/near: at most one captain choice per set of six players (backtest R66-R69: more top-10s on "
+                         "synthetic tune and hold, 12/7 median best finish 309th -> 81st, 12/3 unchanged)")
     ap.add_argument("--max-copies", type=float, default=3.0)
     ap.add_argument("--temp", type=float, default=4.0, help="field softness (points)")
     ap.add_argument("--sims", type=int, default=10000)
@@ -427,7 +430,7 @@ def main(argv=None):
     if a.rank in ("ceiling", "near"):
         # ceiling: highest potential outcome first (the lineup's --ceil-q score in the sim); field copies only break ties.
         # near: order already sorted by near-optimal count (mean breaks ties)
-        sets = []
+        sets, six = [], set()
         seq = np.lexsort((copies[order], -np.round(ceil, 1))) if a.rank == "ceiling" else range(len(order))
         for j in seq:
             if len(picks) >= a.n:
@@ -438,7 +441,10 @@ def main(argv=None):
             sj = set(L[order[j], 1:].tolist()) | {(-1, int(c))}
             if any(len(sj - sk) < a.min_uniq for sk in sets):
                 continue
-            picks.append(int(j)); sets.append(sj); cpt_n[c] += 1
+            s6 = frozenset(int(x) for x in L[order[j]])
+            if a.one_cpt_per_set and s6 in six:
+                continue
+            picks.append(int(j)); sets.append(sj); six.add(s6); cpt_n[c] += 1
     else:
         covered = np.zeros(a.sims, bool)
         for _ in range(a.n):
