@@ -69,6 +69,7 @@ House rules that came out of earlier rounds:
 | 13 | Dec 6 | $2K T-Mobile freeroll (43,634) | `backtests/fields/DK-2026-13-main_tmobilefreeroll_standings_198390202.csv.gz` |
 | 13 | Dec 6 | Battle Royale $200K Special, drafts (11,760) | `backtests/fields/DK-2026-13-battleroyale_standings_198401073.csv.gz` |
 | – | Dec 3 | Thursday Showdown KC @ LAR (70,024) | `backtests/fields/showdown/2026-12-03_KC-LAR_standings_198416490.csv.gz` |
+| – | Dec 7 | Sunday-night Showdown DAL @ SEA, $1.11M (65,359; exported with 11.5 min left) | `backtests/fields/showdown/2026-12-07_DAL-SEA_standings_198502097.csv.gz` |
 
 Why two places: a `.csv` pushed to `data/ownership/` is imported by the slate pipeline and feeds the nightly ownership
 fit. Files in `backtests/fields/` are read by the replays only. Moving weeks 10 to 12 into `data/ownership/` is a
@@ -76,6 +77,19 @@ change to the live ownership model and is a separate decision.
 
 To add a week: gzip the DraftKings export into `backtests/fields/` under the same naming, add it to `STANDINGS` in
 `harness/hx.py` and to `WEEKS` in `testbed.py`, then run `weekly/bars.py`.
+
+## Showdown replay lab (12/8)
+
+Every legal lineup of a Showdown, scored in the pre-lock sim and graded on the real field. Pre-lock inputs: 12/3 from the
+packed build files, 12/7 from `packed/showdown/2026-12-07/` (saved by the `replay-inputs` workflow, which reads Supabase
+and DraftKings from GitHub Actions).
+
+```
+python backtests/showdown/replay.py prep 2026-12-07     # enumerate + score (also 2026-12-03), ~2 min
+python backtests/showdown/select_lab.py 2026-12-03 2026-12-07   # 170 selection rules at 150 entries, graded
+python backtests/showdown/synth.py                      # hold-out: 107 main-slate games as synthetic Showdowns
+python backtests/weekly/simopt.py 10 2000; python backtests/weekly/simopt_grade.py   # classic: sim-optimal pools
+```
 
 ## One command per test
 
