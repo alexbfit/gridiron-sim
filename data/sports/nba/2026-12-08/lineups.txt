@@ -1,0 +1,26 @@
+#1   $50000  mean  268.2  p90  308.2  PG: Cam Spencer | SG: Derrick White | SF: Aaron Wiggins | PF: Jalen Johnson | C: Victor Wembanyama | G: Payton Pritchard | F: Isaiah Stewart | UTIL: Zach Edey
+#2   $49900  mean  264.5  p90  305.1  PG: De'Aaron Fox | SG: Derrick White | SF: Jayson Tatum | PF: Jalen Johnson | C: Neemias Queta | G: Cam Spencer | F: Aaron Wiggins | UTIL: Zach Edey
+#3   $50000  mean  266.6  p90  306.7  PG: De'Aaron Fox | SG: Cam Spencer | SF: Aaron Wiggins | PF: Jalen Johnson | C: Victor Wembanyama | G: Payton Pritchard | F: Corey Kispert | UTIL: Neemias Queta
+#4   $49900  mean  264.7  p90  304.6  PG: Payton Pritchard | SG: Cam Spencer | SF: Jaylen Wells | PF: Jayson Tatum | C: Victor Wembanyama | G: Aaron Wiggins | F: Isaiah Stewart | UTIL: Neemias Queta
+#5   $50000  mean  264.6  p90  304.8  PG: Payton Pritchard | SG: Cam Spencer | SF: Dylan Harper | PF: Jayson Tatum | C: Neemias Queta | G: Aaron Wiggins | F: Jalen Johnson | UTIL: Kingston Flemings
+#6   $49900  mean  261.2  p90  301.5  PG: De'Aaron Fox | SG: Derrick White | SF: Dyson Daniels | PF: Jalen Johnson | C: Neemias Queta | G: Cam Spencer | F: Dylan Harper | UTIL: Payton Pritchard
+#7   $49600  mean  263.4  p90  302.9  PG: Cam Spencer | SG: Derrick White | SF: Aaron Wiggins | PF: Jalen Johnson | C: Victor Wembanyama | G: Kingston Flemings | F: Jaylen Wells | UTIL: Neemias Queta
+#8   $50000  mean  257.4  p90  296.6  PG: Dylan Harper | SG: Payton Pritchard | SF: Aaron Wiggins | PF: Jalen Johnson | C: Victor Wembanyama | G: Keldon Johnson | F: Isaiah Stewart | UTIL: Neemias Queta
+#9   $50000  mean  252.7  p90  292.3  PG: De'Aaron Fox | SG: Payton Pritchard | SF: Jayson Tatum | PF: Isaiah Stewart | C: Victor Wembanyama | G: Kingston Flemings | F: Jaylen Wells | UTIL: Zach Edey
+#10  $49900  mean  248.0  p90  286.7  PG: De'Aaron Fox | SG: Dyson Daniels | SF: Dylan Harper | PF: Isaiah Stewart | C: Victor Wembanyama | G: Derrick White | F: Taylor Hendricks | UTIL: Kingston Flemings
+#11  $50000  mean  245.5  p90  285.5  PG: Dylan Harper | SG: Dyson Daniels | SF: Jayson Tatum | PF: Devin Vassell | C: Zach Edey | G: De'Aaron Fox | F: Isaiah Stewart | UTIL: Derrick White
+#12  $50000  mean  243.4  p90  281.6  PG: De'Aaron Fox | SG: Stephon Castle | SF: Jayson Tatum | PF: Paul George | C: Zach Edey | G: Derrick White | F: Jaylen Wells | UTIL: Isaiah Stewart
+#13  $49900  mean  239.5  p90  278.1  PG: Dylan Harper | SG: Dyson Daniels | SF: Paul George | PF: Jayson Tatum | C: Zach Edey | G: Kingston Flemings | F: Devin Vassell | UTIL: Taylor Hendricks
+#14  $49900  mean  234.3  p90  271.5  PG: Dylan Harper | SG: Stephon Castle | SF: Dyson Daniels | PF: Paul George | C: Onyeka Okongwu | G: Kingston Flemings | F: Devin Vassell | UTIL: Jaylen Wells
+#15  $49800  mean  231.1  p90  268.5  PG: Nickeil Alexander-Walker | SG: Stephon Castle | SF: Paul George | PF: Devin Vassell | C: Onyeka Okongwu | G: Dyson Daniels | F: Kris Murray | UTIL: Zach Edey
+#16  $48400  mean  222.3  p90  258.4  PG: Nickeil Alexander-Walker | SG: Stephon Castle | SF: Paul George | PF: Julian Champagnie | C: Onyeka Okongwu | G: Dyson Daniels | F: Taylor Hendricks | UTIL: Kingston Flemings
+#17  $46800  mean  210.7  p90  246.2  PG: Nickeil Alexander-Walker | SG: Stephon Castle | SF: Paul George | PF: Devin Vassell | C: Onyeka Okongwu | G: Keldon Johnson | F: Julian Champagnie | UTIL: Jaylen Wells
+#18  $45100  mean  204.4  p90  239.0  PG: Nickeil Alexander-Walker | SG: Stephon Castle | SF: Paul George | PF: Devin Vassell | C: Onyeka Okongwu | G: Corey Kispert | F: Taylor Hendricks | UTIL: Mitchell Robinson
+#19  $42700  mean  186.6  p90  219.7  PG: Nickeil Alexander-Walker | SG: Stephon Castle | SF: Taylor Hendricks | PF: Devin Vassell | C: Onyeka Okongwu | G: Jordan Walsh | F: Julian Champagnie | UTIL: Kris Murray
+#20  $37400  mean  163.4  p90  193.3  PG: Nickeil Alexander-Walker | SG: Keldon Johnson | SF: Jaylen Wells | PF: Julian Champagnie | C: Onyeka Okongwu | G: Corey Kispert | F: Kris Murray | UTIL: Taylor Hendricks
+
+--- stderr ---
+41 DK players without a projection (treated as 0): Cameron Boozer, Ty Jerome, Cedric Coward, CJ McCollum, Scotty Pippen Jr., Tobias Harris, Luguentz Dort, Jerami Grant, Javon Small, Jahmai Mashack, Luke Kornet, Olivier-Maxence Prosper ...
+NBA live: 80 candidates from 80 solves (pool 30)
+NBA live: 20 lineups (12 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-08/lineups.csv
