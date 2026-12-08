@@ -211,3 +211,42 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
 - Verdict: rejected for n 50. Even a 10% share loses on tune; the n 50 tune set (12 week-seeds) consistently prefers the
   untouched live order. The n 50 question moves to the 34-week synthetic set (T3-31 reports n 50 too).
 
+## T3-24 (~14:30Z): iterated local search (track3/t324.py)
+- hcA, then 4 kicks per lineup (2 random non-QB players replaced, re-climb on draws 0-999, keep if k3 on A improves).
+  ils = live + climbed + best kicked optimum; ilsall = also every kicked local optimum (pool ~1,000-1,350).
+- n 150 tune | hold (top01): c35 -37.7 | -39.6 (5 | 8); hcA -36.7 | -35.1 (7 | 15); ils -37.8 | -33.3 (4 | 17);
+  ilsall -38.0 | -35.0 (5 | 17). n 50: hcA -45.8 | -38.8; ils -49.3 | -37.7; ilsall -48.9 | -37.2.
+- Verdict: deeper search adds held-out top-0.1% hits (17) but gives back the tune gain; plain hcA is the steadier
+  version. Not adopted over hcA.
+
+## T3-28 (~14:37Z): zero-point mass of low-tier players (queue Q40, track3/t328.py)
+- Real share of players under 2 DK points vs the sim's share of draws under 2, 2026 weeks 3-12, by position-rank tier
+  (tune | hold): RB 25-48 0.32 / 0.33 | 0.53 / 0.44; RB 49+ 0.84 / 0.75 | 0.86 / 0.84; WR 25-48 0.14 / 0.19 | 0.20 / 0.23;
+  WR 49+ 0.63 / 0.68 | 0.75 / 0.73; TE 25-48 0.64 / 0.59 | 0.68 / 0.65; TE 1-12 0.21 / 0.07 | 0.08 / 0.10 (n 48, noise).
+- Re-drawing to the tune-week real zero mass: n 150 -37.6 | -39.8 (c35 -37.7 | -39.6); n 50 -45.0 | -41.2 (-41.5 | -40.6).
+- Verdict: rejected. The sim's zero mass is already close to reality (gaps of a few points with mixed sign); forcing it
+  changes nothing at n 150 and hurts n 50.
+
+## T3-27 (~14:45Z): climb from ~1,200 extra starts (all three T3-02 pools, track3/t327.py)
+- n 150 tune | hold (top01): hcA -36.7 | -35.1 (7 | 15); hc3 -40.7 | -34.1 (4 | 15); hc3raw -40.0 | -31.8 (4 | 16).
+  n 50: hc3 -47.9 | -38.8; hc3raw -49.1 | -38.8.
+- Verdict: past T3-25's single extra pool, more starts keep helping hold but now cost 3-4 points on tune. The pattern
+  across T3-24/25/27 (more search: hold up, tune down) says the extra gain is week-specific, not general. hcA, or hc2 at
+  most, is the version to carry forward.
+
+## T3-32 (~14:50Z): which pre-lock signal ranks the top fantasy game best (queue Q33, track3/t332.py)
+- Real top game = most DK points over the game's players. Mean rank of the real top game / top-1 / top-3 hit rate:
+  2026 wk 3-12 (10 weeks): sim P(top) 2.90 / 0.20 / 0.80; sim mean total 3.10 / 0.20 / 0.80; sim p90 total 2.90 / 0.20 /
+  0.80; top-16 projection sum 3.40 / 0.30 / 0.60. Sim P(top) log-loss 2.09 vs uniform 2.57.
+  2024 (17 weeks, synthetic slates): market total 3.76 / 0.24 / 0.47; props-implied points 3.00 / 0.35 / 0.65; sim P(top)
+  3.12 / 0.35 / 0.59. 2025 (18): market 3.00 / 0.39 / 0.61; props 2.72 / 0.39 / 0.67; sim 2.83 / 0.39 / 0.61.
+- Verdict: no better signal than the sim's P(top game) that Q21 already uses; the props-implied total ties it and the
+  market game total is worst. Close; no Q21 rerun needed.
+
+## T3-29 (~14:55Z): hill-climb on the re-correlated matrix (queue Q56, main R78's recorr, track3/t329.py)
+- n 150 tune | hold (top01): c35 orig -37.7 | -39.6 (5 | 8); c35 corrected -39.8 | -37.2 (4 | 8); hcA orig -36.7 | -35.1
+  (7 | 15); hcA corrected -36.6 | -37.6 (7 | 14). n 50: orig -41.5 | -40.6 vs corrected -42.6 | -41.8; hcA orig -45.8 |
+  -38.8 vs corrected -44.7 | -42.5.
+- Verdict: the corrected correlations don't improve the climb (hold 2.5 worse, tune equal). The climb's gain does not come
+  from the mis-set role correlations. Keep the original matrix for hcA.
+
