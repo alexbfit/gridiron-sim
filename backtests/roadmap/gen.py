@@ -12,13 +12,28 @@ from multiprocessing import Pool
 C = paths.cache("weekly"); OUTD = os.path.dirname(os.path.abspath(__file__)) + "/gen"; os.makedirs(OUTD, exist_ok=True)
 
 def gen(arg):
-    W, seed, n_cand = arg; f = f"{OUTD}/gen_{W}_{seed}_{n_cand}.pkl"
+    W, seed, n_cand = arg[:3]; arm = arg[3] if len(arg) > 3 else ""; f = f"{OUTD}/gen_{W}_{seed}_{n_cand}{'_news' + arm if arm else ''}.pkl"
     if os.path.exists(f): return f
     t0 = time.time(); b = pickle.load(open(f"{C}/pool_{W}_7.pkl", "rb")); P, M, o = b["players"], b["matrix"], b["opts"]
     ids = [i for i in M if (P[i].get("status") or "").upper() not in ("O", "OUT", "IR", "D") and P[i]["salary"] and (P[i]["proj"] >= 3 or P[i]["pos"] == "DST")]
     X = np.stack([np.asarray(M[i], np.float32) for i in ids], 1).astype(float); n = len(ids)
     pos = np.array([P[i]["pos"] for i in ids]); sal = np.array([float(P[i]["salary"]) for i in ids]); team = np.array([P[i]["team"] for i in ids])
     opp = np.array([P[i]["opp"] for i in ids]); game = np.array([P[i]["game"] for i in ids]); proj = np.array([P[i]["proj"] for i in ids])
+    if arm:   # RM30b: the Sunday news overrides (news_2026.txt) applied to proj and the draws; exclude / set <= 1 drop the player
+        nw = {}
+        for r in open(os.path.dirname(os.path.abspath(__file__)) + "/news_2026.txt").read().strip().split(";"):
+            w_, i_, a_, v_ = r.split("|")
+            if int(w_) == W: nw[i_] = (a_, float(v_) if v_ else None)
+        keep = np.ones(n, bool)
+        for k_, i_ in enumerate(ids):
+            if i_ not in nw: continue
+            a_, v_ = nw[i_]
+            if a_ == "exclude" or (a_ == "set" and v_ <= 1): keep[k_] = False; continue
+            new = proj[k_] * v_ if a_ == "scale" else v_
+            if new > proj[k_] and arm == "cut": continue
+            if new > proj[k_] and arm == "half": new = proj[k_] + .5 * (new - proj[k_])
+            m_ = X[:, k_].mean(); X[:, k_] *= new / m_ if m_ > 0 else 1; proj[k_] = new
+        ids = [i_ for i_, kk in zip(ids, keep) if kk]; X, pos, sal, team, opp, game, proj = X[:, keep], pos[keep], sal[keep], team[keep], opp[keep], game[keep], proj[keep]; n = len(ids)
     p85 = np.percentile(X, 85, 0); sd = X.std(0); base = 0.6 * proj + 0.4 * p85
     R = [np.ones(n), sal] + [(pos == p).astype(float) for p in ("QB", "RB", "WR", "TE", "DST")]; rl = [9, 0, 1, 2, 3, 1, 1]; rh = [9, 50000, 1, 3, 4, o.get("max_te", 2), 1]
     for g in set(game): R.append((game == g).astype(float)); rl.append(0); rh.append(8)
@@ -58,5 +73,5 @@ def gen(arg):
 WEEKS = (3, 4, 5, 6, 8, 10, 11, 12)
 JOBS = [(W, s, 400) for W in WEEKS for s in (7, 11, 13, 17, 19)] + [(W, 7, 2000) for W in WEEKS] + [(W, s, 2000) for W in WEEKS for s in (11, 13)]
 if __name__ == "__main__":
-    jobs = [tuple(int(x) for x in a.split(",")) for a in sys.argv[1:]] or JOBS
+    jobs = [tuple(int(x) if x.isdigit() else x for x in a.split(",")) for a in sys.argv[1:]] or JOBS
     with Pool(4) as pool: list(pool.imap_unordered(gen, jobs))
