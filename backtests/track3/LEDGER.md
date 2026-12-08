@@ -161,3 +161,53 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
   on all of them (less noise-fitting). Still 0 held-out weeks with a 1st-place score. Not for n 50 yet: T3-23 tries
   cross-fitted scores so climbed lineups are ranked on draws they were not climbed on.
 
+## T3-18 (~14:10Z): do the n-150 leads add up? (queue Q31, track3/t318.py)
+- F = QB-game floor (RM4 Q21, f 0.8), H = hill-climb hcA (T3-17), K = chalk30 (T3-05). All 8 combinations, one joint
+  35% cap; n50of150 = best 50 by k3 of the n-150 set.
+- n 150 tune | hold (top01): c35 -37.7 | -39.6 (5 | 8); F -36.6 | -34.8 (6 | 9); H -36.7 | -35.1 (7 | 15); K -38.4 | -35.9
+  (6 | 8); FH -35.9 | -36.1 (4 | 10, 2 tune firsts); FK -38.7 | -35.7; HK -36.8 | -36.5 (8 | 9); FHK -35.6 | -35.5 (7 | 7).
+- n 50: every variant worse than c35 on tune (-44.2 to -48.5 vs -41.5); hold c35 -40.6, H -38.8, others -40.0 to -45.1.
+  n50of150: all far worse on tune (-51.9 to -58.4).
+- Verdict: the leads overlap rather than add. H alone has the most held-out top-0.1% hits (15) and the smallest seed sd;
+  adding F or K raises the seed sd without moving the mean. Keep H as the single n-150 lead.
+
+## T3-19 (~14:10Z): hill-climb objectives (queue Q41, track3/t319.py, split protocol, sort k3 on all 2,000)
+- n 150 tune | hold (top01): c35 -37.7 | -39.6 (5 | 8); climb on k3 -36.7 | -35.1 (7 | 15); k5 -39.2 | -35.8 (4 | 13);
+  t01 (share above the fitted top-0.1% line) -38.0 | -37.9 (6 | 12); p99 -35.6 | -38.2 (8 | 11, 3 tune week-seeds with 1st).
+- n 50: c35 -41.5 | -40.6; k3 -45.8 | -38.8; k5 -49.2 | -39.6; t01 -46.2 | -40.2 (hold top01 9); p99 -48.8 | -41.3.
+- Verdict: k3 stays the climb objective (best hold, lowest sd). p99 finds more tune 1sts but loses hold; t01 and k5 trail.
+
+## T3-22 (~14:15Z): reserved stacks without the QB's #1 pass-catcher (queue Q43, track3/t322.py)
+- Extras: MILP optimum per sim draw with x_QB + x_(his #1 projected WR/TE) <= 1. 15% / 30% reserved, rest live 400.
+- n 150 tune | hold: c35 -37.7 | -39.6 (5 | 8); no1_15 -40.1 | -38.0 (4 | 8); no1_30 -39.9 | -34.7 (4 | 9, hold seed sd 5.2).
+  n 50: no1_15 -44.6 | -42.8; no1_30 -44.6 | -47.5.
+- Verdict: rejected. Worse on tune at both sizes; the n 150 hold gain at 30% comes with a 5-point seed sd.
+
+## T3-23 (~14:15Z): cross-fitted hill-climb, aimed at n 50 (track3/t323.py)
+- Climb on draws 0-999 (A) and separately on 1000-1999 (B); A-climbed lineups scored by k3 on B, B-climbed on A, live by
+  all 2,000. xfitA = live + A-climbed only; xfit = both. hcA repeated as reference (identical to T3-17).
+- n 150 tune | hold: hcA -36.7 | -35.1 (7 | 15); xfitA -38.6 | -36.8 (5 | 13); xfit -41.4 | -35.9 (2 | 12).
+  n 50: c35 -41.5 | -40.6; hcA -45.8 | -38.8; xfitA -44.6 | -40.1; xfit -43.6 | -40.0.
+- Verdict: rejected. Scoring climbed lineups out of sample removes most of the n 150 gain and does not fix n 50. The hcA
+  gain is not an artefact of in-sample scoring (it survives T3-15's split), but the n 50 tune loss is real: at 50 entries
+  the climbed lineups crowd out live ones that hit on tune.
+
+## T3-25 (~14:20Z): more starting points for the climb (track3/t325.py)
+- Starts = live 400 + T3-02's lam-0.35 MILP pool (400 partly-noised optima). hcA protocol (climb on draws 0-999, sort k3 on
+  all 2,000, 35% cap). hc2 = live + climbed live + climbed extra pool; hc2raw = hc2 + the unclimbed extra pool.
+- n 150 tune | hold (top01): c35 -37.7 | -39.6 (5 | 8); hcA -36.7 | -35.1 (7 | 15); hc2 -35.7 | -34.8 (8 | 15, hold seed sd
+  0.1); hc2raw -37.2 | -32.5 (8 | 16). Paired vs c35 over 24 week-seeds: hc2 +3.4 (t +2.2, 10 / 5); hc2raw +3.8 (t +2.4,
+  12 / 3), hold +7.1 (t +3.2, 8 / 1).
+- n 50: c35 -41.5 | -40.6; hc2 -48.4 | -38.8; hc2raw -46.6 | -36.6 (tune paired -5 to -7).
+- Verdict: n 150 lead strengthens: a bigger, climbed pool keeps improving the 150 on both splits (hold gap to 1st -39.6 ->
+  -32.5, top-0.1% 8 -> 16). n 50 still loses on tune. Next: re-test on 34 synthetic weeks (T3-31), and a reserved-share
+  version for n 50 (T3-26).
+
+## T3-26 (~14:22Z): climbed lineups as a reserved share, for n 50 (track3/t326.py)
+- r% of n from the climbed set (T3-18 cache), the rest live 400 by k3, joint 35% cap.
+- n 50 tune | hold: c35 -41.5 | -40.6; plain H -45.8 | -38.8; r10 -47.5 | -37.6 (hold top01 9); r20 -46.4 | -37.4; r30 -47.3 |
+  -38.3; r50 -47.4 | -38.3. Paired: tune -5 to -6 (t about -2) for every share, hold +2.3 to +3.3.
+- n 150: r10-r50 all between c35 and plain H (H is best).
+- Verdict: rejected for n 50. Even a 10% share loses on tune; the n 50 tune set (12 week-seeds) consistently prefers the
+  untouched live order. The n 50 question moves to the 34-week synthetic set (T3-31 reports n 50 too).
+
