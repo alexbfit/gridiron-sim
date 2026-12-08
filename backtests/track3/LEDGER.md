@@ -426,3 +426,62 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
   only slightly narrow (R100's 19% was Showdown/props). Widening below the median x1.3 / x1.6 or both tails x1.3: n 150
   -0.1 to -0.9, n 50 -0.4 to -2.1, n 20 worse in tune.
 - Verdict: REJECTED for classic; leave the DST draws alone.
+
+## T3-55 (~18:45-19:05Z): candidate randomness z 0.30 vs 0.15 on the real 2026 fields (track3/genz.py, t355.py)
+- Both pools regenerated with the offline builder copy (roadmap/gen.py, RM3) for weeks 3-6 / 8-12, seeds 7/11/13, 400
+  candidates; k3 + 35%. The copy at z 0.15 is within seed noise of the stored live 400 (n 150 tune -32.8 vs -37.7, hold -38.8
+  vs -39.6).
+- z 0.30 vs z 0.15, paired: n 150 tune -5.4 (t -3.0, 2 / 8) | hold +2.9 (t 1.0); n 50 -4.5 | -1.1; n 20 -6.0 | -3.6 (means).
+- Verdict: REJECTED. The small synthetic plus (T3-45) does not survive the real fields; live z 0.15 stays.
+
+## T3-57 (~19:18Z, Q115): cap QB + pass-catcher pairs on top of k3 + 35% (track3/t357.py)
+- No QB + same-team WR/TE pair in more than 10 / 15 / 20% of n; live 400, seeds 7/11/13, real 2026 fields; paired vs c35.
+- n 150: p10 -0.3 | +0.3; p15 -2.2 | +0.4; p20 -0.9 | -0.6 (tune | hold). n 50: -4.8 | -7.3 (t -3.3); -3.7 | -6.4; -4.2 |
+  -4.9. n 20 worse in every arm.
+- Verdict: REJECTED. Forcing different partners costs at 50 / 20 and is flat at 150.
+
+## T3-56 (~19:10-19:45Z, Q120): classic candidates generated on the game-pace-corrected sim (track3/t356_mat.py, gengf.py, t356.py)
+- Seed-7 matrix with main's shared per-game pace factor (showdown/gfactor.py, opponents' offense corr 0.05 -> 0.22, means
+  kept) = gfmat. 400 candidates per week-seed from the offline builder copy on gfmat (same seeds as the T3-55 z 0.15 copy
+  pools). Arms pool/rank: base/base, base/gf (R120 re-rank), gf/gf, gf/base; k3 + 35%.
+- Paired vs base/base, tune | hold: n 150 base/gf 0.0 | -0.3; gf/gf -0.3 | +0.8; gf/base +0.1 | +1.9 (t 1.1). n 50 base/gf
+  -2.3 | +1.4; gf/gf -0.3 | +3.3 (t 1.3); gf/base +0.1 | +3.4 (t 1.7). n 20 (means): gf/gf -1.0 | -3.9; gf/base -6.2 | +3.8.
+  Bring-back mix of the kept 50 moves only a little toward RBs (RB 434 -> 478 of ~1,270).
+- Verdict: NOT ADOPTED. Generating on the corrected sim changes the pools little; small hold-only pluses at 150/50, mixed at
+  20, nothing on tune. Shelved as a sim-calibration note (the pace factor is real, but it doesn't move classic picks).
+
+## T3-58 (~19:50Z, Q118): DST choice rules (track3/t358.py)
+- Audit (2026 wk 3-6, 8-12): DST projection rank / share in the slate's top 6, and opponent offense rank (sum of the opponent's
+  skill sim means) / share facing the 6 weakest: 1st-place lineups 5.6 / .62, 6.8 / .38 (n 8); top-0.1% 6.6 / .54, 6.4 / .58;
+  field 7.0 / .49, 6.8 / .53; our kept 50 7.0 / .48, 7.0 / .53. Winners' DSTs look like everyone's.
+- Arms (live 400, seeds 7/11/13): d6 = DST among the top 6 projected; o6 = DST faces a bottom-6 offense. Paired vs c35:
+  n 150 d6 +1.5 | +0.9; o6 -0.6 | +3.9 (t 2.3). n 50 d6 -0.6 | -5.5 (t -2.6); o6 -1.3 | -0.4. n 20 o6 -2.6 | +5.8 (means).
+- Verdict: REJECTED. No DST pattern separates winners, and the rules are hold-only or negative at 50.
+
+## T3-59 (~19:57Z, Q128): lineup-level calibration of our kept lineups' tails (track3/t359.py)
+- Actual score's PIT in its own sim distribution, every kept-150 lineup (2026 wk 3-6, 8-12, seeds 7/11/13, n 3,518):
+  mean .523; > p90 12.6% (nominal 10%), > p99 0.94% (1%), > p99.9 0 (0.1%, ~3.5 expected but lineups are heavily
+  correlated within a week), < p10 9.3%. k3 top 20: > p90 21.7%, > p99 1.5%. Double bring-back lineups (n 227, few weeks):
+  PIT .70, > p90 25%. 3-catcher stacks (n 37): .42. Synthv 2024: > p99 0.71%; synthv 2025: > p90 7.1%, > p99 0.17%.
+- Verdict: the sim is NOT optimistic about our 2026 lineups' tails (if anything slightly pessimistic at p90); 2025 synthetic
+  runs optimistic, 2024 about right. No change to k3's 3-sd weight from this. Double bring-back looked hot -> T3-60b.
+
+## T3-60 (~20:00Z, Q130 + Q131 + double bring-back reserve): (track3/t360.py)
+- (a) Q130 k3 on the draws where the whole slate is in its top 30%: n 150 +0.7 | +1.7 (t 1.2); n 50 -4.6 | -3.1 (t -2.1 all);
+  n 20 -5.9 | -2.9 (means). REJECTED.
+- (b) Reserve 10% / 20% of n for the best-k3 double bring-back lineups (7-75 such lineups per live 400): bb10 n 150 -1.9 |
+  0.0, n 50 -1.7 | -0.2; bb20 n 150 -4.1 | +1.4, n 50 -5.3 | +0.2. REJECTED (T3-59's hot PIT is a few weeks, not a rule).
+- (c) Q131 control: every-other-of-50's best score sits at the 60th percentile of 200 random 20-subsets of the same kept 50
+  (per week-seed 0.10-0.82). The k3 order inside the 50 adds a little at the margin; the 50 itself does the work.
+
+## T3-61 (~20:10-21:00Z, Q116): projection-ensemble candidate pool (track3/genens.py, t361.py, t361b.py)
+- Baseline-method means pulled from slate_projections_history (last snapshot before the sim run; cache/weekly/
+  baseline_means.pkl, weeks 4-13; MAE vs the blend ~1.8). Three 134-candidate sub-pools from the offline builder copy, each
+  on one projection (blend / baseline / props, p85 shifted with the mean); union ranked by the common k3 on the stored matrix,
+  35% cap. Vs the 400 blend-only copy pool, same seeds 7/11/13. "base+props" = the two non-blend sub-pools only (268).
+- Real fields (gap to 1st), tune 4-6 | hold 8-12: ens n 150 -14.1 (t -2.8) | +4.1; base+props n 150 -14.7 (t -2.8) | +10.4
+  (t 3.6); n 50 ens -7.6 | -1.3, base+props -11.0 | +6.8; n 20 about 0.
+- All weeks 4-13 by gap to the hindsight optimum: ens n 150 -2.7 (t -1.2), n 50 -3.4, n 20 -0.9; base+props -0.9 / -1.3 /
+  -0.8. Per week n 150 base+props: -10 -21 -13 +1 | +9 +2 +18 +9 +6 -9 (wk 4-7 | 8-13).
+- Verdict: REJECTED. The alternate projections swing results by +-10-20 points a week depending on which method happened to
+  be right, with no sign across the season (worse early, better wk 8-12, worse again wk 13). The blend-only pool stays.
