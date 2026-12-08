@@ -12,7 +12,13 @@ STANDINGS = {3: f"{REPO}/data/ownership/DK-2026-03-main_playaction_standings.csv
              5: f"{REPO}/data/ownership/DK-2026-05-main_playaction_standings.csv", 6: f"{REPO}/data/ownership/DK-2026-06-main_playaction_standings.csv",
              8: f"{REPO}/data/ownership/DK-2026-08-main_playaction_standings.csv", 10: paths.field("DK-2026-10-main_playaction_standings.csv.gz"),
              11: paths.field("DK-2026-11-main_playaction_standings.csv.gz"),
-             12: paths.field("DK-2026-12-main_playaction_standings.csv.gz")}
+             12: paths.field("DK-2026-12-main_playaction_standings.csv.gz"),
+             13: paths.field("DK-2026-13-main_playaction_standings.csv.gz")}
+# other week-13 fields, same slate (replays grade on them separately)
+EXTRA_FIELDS = {"13-frontfour": (13, paths.field("DK-2026-13-main_frontfour_standings_198394909.csv.gz")),
+                "13-firstdown": (13, paths.field("DK-2026-13-main_firstdown_standings_198386146.csv.gz")),
+                "13-freeroll": (13, paths.field("DK-2026-13-main_tmobilefreeroll_standings_198390202.csv.gz")),
+                "12-pocketcup": (12, paths.field("DK-2026-12-main_pocketcup_standings_198189356.csv.gz"))}
 
 
 def g(q):
