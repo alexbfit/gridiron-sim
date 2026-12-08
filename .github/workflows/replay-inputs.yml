@@ -14,6 +14,7 @@ on:
       date: {description: "game date ET, YYYY-MM-DD", default: "2026-12-07"}
       slate_key: {description: "imported side slate, e.g. DK-2026-13-sddalsea", default: "DK-2026-13-sddalsea"}
       tag: {description: "folder name under backtests/packed/showdown/", default: "2026-12-07"}
+      week: {description: "also save the classic main-slate replay pool for this 2026 week (blank = 13)", default: "13"}
 
 permissions:
   contents: write
@@ -40,8 +41,18 @@ jobs:
           echo "$G" | grep -Eq '^[0-9]{5,8}$' && echo "$D" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' \
             && echo "$K" | grep -Eq '^DK-[0-9]{4}-[0-9]{2}-sd[a-z]+$' && echo "$T" | grep -Eq '^[0-9a-z-]{1,20}$' || { echo "bad inputs"; exit 1; }
           python backtests/showdown/dump_inputs.py --group "$G" --date "$D" --slate-key "$K" --tag "$T"
+      - name: Classic main-slate replay pool (seed 7, players + pregame draws)
+        env:
+          WK: ${{ github.event.inputs.week || '13' }}
+        run: |
+          echo "$WK" | grep -Eq '^[0-9]{1,2}$' || { echo "bad week"; exit 1; }
+          pip install scipy pulp
+          export BT_CACHE="$RUNNER_TEMP/cache"
+          python backtests/weekly/pool.py "$WK" 7
+          mkdir -p backtests/packed/weekly
+          gzip -n -6 -c "$BT_CACHE/weekly/pool_${WK}_7.pkl" > "backtests/packed/weekly/pool_${WK}_7.pkl.gz"
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add backtests/packed/showdown
-          git diff --cached --quiet || { git commit -m "replay inputs: Showdown pre-lock slates [skip ci]"; git push; }
+          git add backtests/packed/showdown backtests/packed/weekly
+          git diff --cached --quiet || { git commit -m "replay inputs: pre-lock slates [skip ci]"; git push; }
