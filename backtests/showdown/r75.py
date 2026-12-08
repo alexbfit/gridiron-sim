@@ -9,7 +9,7 @@ import replay
 from select_lab import pick
 from synth import LADDER
 from near28 import near_multi
-SEASON, HALF = int(sys.argv[1]), int(sys.argv[2]); NF = int(os.environ.get("NF", 65000))
+SEASON, HALF = int(sys.argv[1]), int(sys.argv[2]); NF = int(os.environ.get("NF", 65000)); CAP = float(os.environ.get("CAP", 5))
 T3 = json.load(open(os.path.join(paths.cache("showdown/2026-12-03"), "payouts.json"))); PAY = np.zeros(int(NF * 1.2)); ps = NF / 65666
 for a_, b_, v_ in T3: PAY[int(round((a_ - 1) * ps)):int(round(b_ * ps))] = v_
 CUM = np.concatenate([[0], np.cumsum(PAY)])
@@ -27,7 +27,7 @@ for g, v in sorted(G.items()):
     prize = (CUM[np.minimum(above + tie + 1, len(CUM) - 1)] - CUM[np.minimum(above, len(CUM) - 1)]) / (tie + 1)
     X = v["X"][HALF * 1000:(HALF + 1) * 1000]; nr, _ = near_multi(X, L, fracs=(.95, .97, .99)); o = {f: np.lexsort((-z["mean"], -nr[f].astype(float))) for f in nr}
     top = sal.max(); sel = {"near95": pick(o[.95], z, None, 150, min_uniq=1), "near97": pick(o[.97], z, None, 150, min_uniq=1), "near99": pick(o[.99], z, None, 150, min_uniq=1),
-                            "n97 cap5": pick(o[.97], z, None, 150, min_uniq=1, mask=mc <= 5), "n97 cap5 sal-1K": pick(o[.97], z, None, 150, min_uniq=1, mask=(mc <= 5) & (sal <= top - 1000))}
+                            "n97 cap5": pick(o[.97], z, None, 150, min_uniq=1, mask=mc <= CAP), "n97 cap5 sal-1K": pick(o[.97], z, None, 150, min_uniq=1, mask=(mc <= CAP) & (sal <= top - 1000))}
     res[g] = {k: (int(ar[p].min()), float(prize[p].sum())) for k, p in sel.items()}; print(g, flush=True)
 for k in next(iter(res.values())):
     r = np.array([res[g][k][0] for g in res]); pz = np.array([res[g][k][1] for g in res])
