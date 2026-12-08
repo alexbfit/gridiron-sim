@@ -10,7 +10,7 @@ import replay
 from synth import LADDER
 from near28 import near_multi
 def picks(X, z):
-    L = z["L"]; nr, _ = near_multi(X, L, fracs=(.97,)); on = np.lexsort((-z["mean"], -nr[.97].astype(float)))
+    L = z["L"]; nr, _ = near_multi(X, L, fracs=(.97,), chunk=1500); on = np.lexsort((-z["mean"], -nr[.97].astype(float)))
     c, q = set(), []
     for j in on:
         if L[j, 0] in c: continue
