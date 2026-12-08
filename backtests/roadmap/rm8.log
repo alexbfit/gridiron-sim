@@ -1,0 +1,6 @@
+proj    near97        tune optimum   6 best<=10  21 top10 lineups   33 | hold optimum  12 best<=10  42 top10 lineups   69
+proj    near97 1/set  tune optimum   5 best<=10  24 top10 lineups   34 | hold optimum   9 best<=10  46 top10 lineups   73
+proj    near97 2/set  tune optimum   6 best<=10  21 top10 lineups   31 | hold optimum  12 best<=10  42 top10 lineups   69
+classic near97        tune optimum  14 best<=10  38 top10 lineups  110 | hold optimum   5 best<=10  52 top10 lineups  105
+classic near97 1/set  tune optimum  12 best<=10  44 top10 lineups   92 | hold optimum  13 best<=10  61 top10 lineups  107
+classic near97 2/set  tune optimum  14 best<=10  42 top10 lineups  107 | hold optimum   8 best<=10  53 top10 lineups  107
