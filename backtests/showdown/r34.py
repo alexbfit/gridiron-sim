@@ -20,7 +20,8 @@ def fieldstats(X, L, z, T, b, N, seed=7, chunk=4000):
         win[a:a + chunk] = ((Tm > fmax[:, None]) + (Tm == fmax[:, None]) / (ntop[:, None] + 1)).mean(0)
         t01[a:a + chunk] = (Tm >= q01[:, None]).mean(0)
     return win, t01, pf * N
-for tag in ("2026-12-03", "2026-12-07"):
+def main():
+  for tag in ("2026-12-03", "2026-12-07"):
     z = R.load(tag); pl, X = replay.load_inputs(tag); X = X[:10000]; rc = z["real_copies"]; N = int(rc.sum()); mc = z["model_copies"]; agg = {}
     for lab, XX in [("full", X)] + [(f"b{k + 1}", X[k * 2500:(k + 1) * 2500]) for k in range(4)]:
         nr, _ = near_multi(XX, z["L"], fracs=(.97,)); n97 = nr[.97].astype(float)
@@ -37,3 +38,6 @@ for tag in ("2026-12-03", "2026-12-07"):
         print(tag, lab, "done", flush=True)
     for k, v in agg.items():
         v = np.array(v); print(tag, f"{k:16} best {v[:, 0].astype(int).tolist()} median {int(np.median(v[:, 0]))} | copies/pick {v[:, 1].mean():.1f} | on best {v[:, 2].astype(int).tolist()}", flush=True)
+
+if __name__ == "__main__":
+    main()
