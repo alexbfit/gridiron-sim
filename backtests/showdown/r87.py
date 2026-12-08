@@ -17,9 +17,10 @@ def picks(X, z):
         c.add(L[j, 0]); q.append(int(j))
         if len(q) == 3: break
     return {"top1": [int(on[0])], "top3": [int(j) for j in on[:3]], "cpt3": q}
-SEASON = int(sys.argv[1]); G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_synthk2big_{SEASON}.pkl"), "rb"))
-Ns = (1000, 2500, 5000, 10000, 20000); res = {}
-for g, v in sorted(G.items()):
+SEASON = int(sys.argv[1]); SH, NSH = int(sys.argv[2]), int(sys.argv[3]); G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_synthk2big_{SEASON}.pkl"), "rb"))
+Ns = (1000, 2500, 5000, 10000); res = {}
+for gi, (g, v) in enumerate(sorted(G.items())):
+    if gi % NSH != SH or gi >= 48: continue
     pls = v["pl"]; order = sorted(range(len(pls)), key=lambda k: -pls[k]["proj"]); so = {k: LADDER[min(r, 19)] for r, k in enumerate(order)}
     pl = [dict(name=p["name"], pos=p["pos"], team=p["team"], sal=so[k], csal=int(1.5 * so[k]), proj=p["proj"]) for k, p in enumerate(pls)]
     L, sal = replay.enumerate_lineups(pl, 0); keep = sal >= min(42000, sal.max() - 8000); L, sal = L[keep], sal[keep]
@@ -31,9 +32,9 @@ for g, v in sorted(G.items()):
         a, b = picks(X[:N], z), picks(X[N:2 * N], z)
         for k in a:
             res.setdefault((N, k), []).append((len(set(a[k]) & set(b[k])) / len(a[k]), int(ar[a[k]].min()), int(ar[b[k]].min())))
-    f = picks(X, z)
-    for k in f: res.setdefault((40000, k), []).append((np.nan, int(ar[f[k]].min()), int(ar[f[k]].min())))
+    f = picks(X[:20000], z)
+    for k in f: res.setdefault((20000, k), []).append((np.nan, int(ar[f[k]].min()), int(ar[f[k]].min())))
     print(g, flush=True)
 for (N, k), v in sorted(res.items()):
     a = np.array(v, float); r = a[:, 1:].ravel()
-    print(f"{SEASON} N {N:6} {k:5} overlap {np.nanmean(a[:, 0]):.2f} | top10 per game {(r <= 10).mean():.3f} top100 {(r <= 100).mean():.3f} median {int(np.median(r))}", flush=True)
+    print(f"{SEASON} sh{SH} N {N:6} {k:5} overlap {np.nanmean(a[:, 0]):.2f} | top10 per game {(r <= 10).mean():.3f} top100 {(r <= 100).mean():.3f} median {int(np.median(r))}", flush=True)
