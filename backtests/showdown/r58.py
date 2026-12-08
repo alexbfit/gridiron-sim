@@ -10,7 +10,7 @@ import replay, rules as R
 from select_lab import pick
 from synth import LADDER
 T3 = json.load(open(os.path.join(paths.cache("showdown/2026-12-03"), "payouts.json"))); NF_ = int(sys.argv[3]); PAY = np.zeros(int(NF_ * 1.2) + 10); ps = NF_ / 65666
-for a_, b_, v_ in T3: PAY[int(round((a_ - 1) * ps)):int(round(b_ * ps))] = v_ * ps
+for a_, b_, v_ in T3: PAY[int(round((a_ - 1) * ps)):int(round(b_ * ps))] = v_
 CUM = np.concatenate([[0], np.cumsum(PAY)])
 CAP = 50000
 MAP = sys.argv[1] if len(sys.argv) > 1 else "proj"
