@@ -320,6 +320,10 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--field", type=int, default=1111, help="contest size (entries)")
     ap.add_argument("--cash-pct", type=float, default=0.22, help="share of the field that cashes")
+    ap.add_argument("--rank", choices=["cover", "ceiling"], default="cover",
+                    help="cover = each pick adds the most simulated wins; ceiling = highest --ceil-q score first, copies break ties")
+    ap.add_argument("--ceil-q", type=float, default=0.99, help="ceiling percentile for --rank ceiling")
+    ap.add_argument("--min-uniq", type=int, default=2, help="--rank ceiling: players that must differ from every earlier pick")
     ap.add_argument("--cpt-cap", type=int, default=2)
     ap.add_argument("--max-copies", type=float, default=3.0)
     ap.add_argument("--temp", type=float, default=4.0, help="field softness (points)")
@@ -396,36 +400,53 @@ def main(argv=None):
 
     order = np.argsort(-means)[: a.pool]
     CS = scores(X, L[order])                                 # sims x pool
-    win = (CS > fmax[:, None]).astype(np.float32) + 0.5 * (CS == fmax[:, None])
+    n_top = (FS == fmax[:, None]).sum(1)                     # rivals sharing the top score (duplicates)
+    win = (CS > fmax[:, None]).astype(np.float32) + (CS == fmax[:, None]) / (n_top[:, None] + 1.0)   # tie = split
     cash = CS >= cash_line[:, None]
+    ceil = np.quantile(CS, a.ceil_q, axis=0)
 
-    picks, covered, cpt_n = [], np.zeros(a.sims, bool), Counter()
-    for _ in range(a.n):
-        gain = ((win > 0) & ~covered[:, None]).sum(0).astype(float) + 1e-3 * win.mean(0)
-        for j in range(len(order)):
+    picks, cpt_n = [], Counter()
+    if a.rank == "ceiling":
+        # highest potential outcome first (the lineup's --ceil-q score in the sim); field copies only break ties
+        sets = []
+        for j in np.lexsort((copies[order], -np.round(ceil, 1))):
+            if len(picks) >= a.n:
+                break
             c = L[order[j], 0]
-            if j in picks or cpt_n[c] >= a.cpt_cap or copies[order[j]] > a.max_copies:
-                gain[j] = -1
-        j = int(np.argmax(gain))
-        if gain[j] < 0:
-            break
-        picks.append(j); covered |= win[:, j] > 0; cpt_n[L[order[j], 0]] += 1
+            if cpt_n[c] >= a.cpt_cap or copies[order[j]] > a.max_copies:
+                continue
+            sj = set(L[order[j], 1:].tolist()) | {(-1, int(c))}
+            if any(len(sj - sk) < a.min_uniq for sk in sets):
+                continue
+            picks.append(int(j)); sets.append(sj); cpt_n[c] += 1
+    else:
+        covered = np.zeros(a.sims, bool)
+        for _ in range(a.n):
+            gain = ((win > 0) & ~covered[:, None]).sum(0).astype(float) + 1e-3 * win.mean(0)
+            for j in range(len(order)):
+                c = L[order[j], 0]
+                if j in picks or cpt_n[c] >= a.cpt_cap or copies[order[j]] > a.max_copies:
+                    gain[j] = -1
+            j = int(np.argmax(gain))
+            if gain[j] < 0:
+                break
+            picks.append(j); covered |= win[:, j] > 0; cpt_n[L[order[j], 0]] += 1
 
     out, md = [], []
     md.append(f"# Showdown {away} @ {home} ({date}), field {a.field:,}, cash line top {a.cash_pct:.0%}\n")
     md.append(f"Line: {home} {-spread:+g}, total {total:g}. Sims {a.sims:,}. Projections: {mode}. Lineups in pick order.\n")
-    md.append("| # | CPT | FLEX | Salary | Mean | Win % | Cash % | Est. copies |")
-    md.append("|---|---|---|---|---|---|---|---|")
+    md.append(f"| # | CPT | FLEX | Salary | Mean | p{round(a.ceil_q * 100)} | Win % | Cash % | Est. copies |")
+    md.append("|---|---|---|---|---|---|---|---|---|")
     for r, j in enumerate(picks, 1):
         li = L[order[j]]; nm = [names[i] for i in li]
         wr, cr = float(win[:, j].mean()), float(cash[:, j].mean())
         out.append(dict(rank=r, cpt=nm[0], flex=nm[1:], salary=int(sals[order[j]]), mean=round(float(means[order[j]]), 1),
-                        win=wr, cash=cr, copies=round(float(copies[order[j]]), 2),
+                        win=wr, cash=cr, copies=round(float(copies[order[j]]), 2), ceiling=round(float(ceil[j]), 1),
                         ids=[P[nm[0]]["cid"]] + [P[x]["id"] for x in nm[1:]]))
-        md.append(f"| {r} | {nm[0]} | {', '.join(nm[1:])} | ${int(sals[order[j]]):,} | {means[order[j]]:.1f} | "
+        md.append(f"| {r} | {nm[0]} | {', '.join(nm[1:])} | ${int(sals[order[j]]):,} | {means[order[j]]:.1f} | {ceil[j]:.1f} | "
                   f"{wr:.2%} | {cr:.1%} | {copies[order[j]]:.1f} |")
-    set_win = float(covered.mean())
-    md.append(f"\nChance one of these {len(picks)} wins: {set_win:.2%} (one random entry: {1 / a.field:.2%}).")
+    set_win = float(win[:, picks].max(1).mean()) if picks else 0.0
+    md.append(f"\nChance one of these {len(picks)} wins (ties split): {set_win:.2%} (one random entry: {1 / a.field:.2%}).")
     md.append("Field and correlations are models, not fitted to this contest; treat rates as rough.")
     with open(os.path.join(a.out, "lineups.md"), "w") as f:
         f.write("\n".join(md) + "\n")
