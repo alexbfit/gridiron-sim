@@ -317,3 +317,112 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
   vs 9.5, TE 16.4 vs 11.6. (Partly confounded with low projections; worth a proper test as a live sim input: Q16-style.)
 - Next: T3-41 re-runs c35 vs hcA / hcS / Hu2 / F on this set.
 
+## T3-42 (~16:55Z): is the ladder-spread boom signal just low projections? (queue Q79a, track3/t342.py)
+- Logistic regression, fit 2024, scored 2025 (players with ladders). y = actual > 2x projection: base log proj + position
+  AUC 0.619 -> 0.619 with spread added, log-loss 0.3515 -> 0.3510; spread coefficient +0.06 (90% bootstrap -0.09 to +0.21),
+  2025-fit +0.04. y = actual >= 25: AUC 0.793 -> 0.792, coefficient +0.09 (-0.10 to +0.28), 2025-fit -0.01.
+- Verdict: the T3-40 side finding is the low-projection confound. Given projection and position, the ladder spread adds
+  no boom information. No case for an Odds API re-pull of 2026 ladders. (T3-41 still uses it only to vary cv.)
+
+## T3-37 / T3-43 (~17:40Z): climb variants and the QB-game floor on the 2024-25 synthetic slates (track3/t337.py, t343.py)
+- Paired vs c35 on best-of-n gap to the hindsight optimum (2024 51 week-seeds, 2025 54):
+  n 150: hcA 2024 -3.9 (t -3.5) / 2025 -1.0 (t -0.8); hcS -4.1 (t -3.8) / -1.0; Hu2 -2.9 (t -2.8) / -0.8; floor f 0.8 0.0 /
+  -0.5. n 50: hcA -3.0 / -0.4; hcS -2.8 / -0.2; Hu2 -3.4 / -0.9; floor f 0.8 +2.0 (t +1.3) / -0.3.
+  Floor sweep 2024: f 0.4 / 0.8 / 1.2 at n 150 +0.3 / 0.0 / -0.5; at n 50 +0.2 / +2.0 / +2.6 (all t <= 1.3).
+- Verdict: no climb variant survives the synthetic seasons; the QB-game floor is flat. Both n-150 leads from the 2026 lab
+  (hcA family, Q21 floor) look like 2026-specific fits unless the variance-aware set (T3-41) says otherwise.
+
+## T3-44 (~17:55Z): live settings re-checked on the 35 synthetic weeks (track3/t344.py, saved T3-37 pools)
+- Paired vs k3 + 35% (gap to hindsight optimum), 2024 | 2025. n 150: mean -0.4 | -0.2; k2 -0.5 | +0.4; k4 +0.1 | +0.4; p99
+  0.0 | +1.6; cap 25% -0.3 | +2.0 (t +2.5); cap 50% -0.2 | +1.0. n 50: mean +0.7 | +0.1; p99 +1.8 | -0.3; cap 25% +0.5 |
+  +1.2; cap 50% -1.4 | -2.2 (t -2.3). Entered 20: mean +4.2 (t +1.9) | -0.1; cap 25% +0.9 | +2.2.
+- Floor sweep 2025 (T3-43): f 0.4 / 0.8 / 1.2 at n 150 +0.1 / -0.5 / +1.2, n 50 +0.6 / -0.3 / -0.7 (all |t| < 1).
+- Verdict: k3 + 35% holds up; no sort beats it on both seasons. Cap 50% is worse at n 50 in both (supports the cap).
+  Cap 25% is slightly better in both seasons at every size (+0.3 to +2.2, one t 2.5) but R21/R38 found 25% worse on the
+  real 2026 fields, so no change; a weak note only.
+
+## T3-41 (~18:40Z): climb variants and the QB-game floor on the variance-aware synthetic set (track3/t341.py, t343.py)
+- Same as T3-37 on synthv (T3-40, per-player cv from alt ladders). Paired vs c35, 2024 (51 week-seeds) | 2025 (54):
+  n 150: hcA -2.2 (t -1.6) | +0.6 (t +0.4); hcS -2.2 | +0.2; Hu2 -1.2 | +0.1; floor f 0.8 +1.8 (t +1.3, 22 / 9) | +4.1
+  (t +2.3, 22 / 13). n 50: hcA -1.5 | -0.8; hcS -1.9 | -1.1; Hu2 -1.1 | -1.4; floor f 0.8 +1.2 | +4.2 (t +1.9).
+  Floor sweep 2024: f 0.4 / 0.8 / 1.2 at n 150 -0.7 / +1.8 / +3.1 (t +2.3, 26 / 6); at n 50 +0.2 / +1.2 / +3.8 (t +2.3, 28 / 7).
+- Verdict: the hill-climb lead is dead: even with player-level variance it is flat-to-negative on 2 synthetic seasons.
+  The QB-game floor (RM4 Q21, P(game is the slate's top fantasy game) x n x f) turns positive on both seasons once
+  players have their own variance, at n 150 AND n 50, and grows with f. 2025 sweep running (T3-46).
+
+## T3-47 (~18:05Z): QB-game floor strength on the real 2026 fields (track3/t347.py)
+- Paired vs c35 (12 week-seeds per split), tune | hold: n 150 f 0.8 +1.1 (t +0.8) | +4.8 (t +2.0, 6 / 2); f 1.2 +0.5 | +3.9;
+  f 1.6 -0.4 | +3.8. n 50: f 0.8 -2.7 | +0.6; f 1.2 -4.3 | +1.5; f 1.6 -3.9 | +0.7. Entered 20: f 0.8 -1.8 | -0.7; f 1.2 -3.6 |
+  +2.5; f 1.6 -8.8 | +1.9.
+- Verdict: at n 150 the floor f 0.8 is now positive on three independent sets (2026 real fields tune and hold, synthv 2024
+  +1.8, synthv 2025 +4.1) and flat on the plain synthetic set. That makes it the strongest n-150 candidate this track has
+  (better supported than the dead hill-climb). At n 50 / the entered 20 the 2026 tune weeks still say no. Still 0 held-out
+  weeks with a 1st-place score, so not a breakthrough by the progress metric.
+
+## T3-46 (~18:08Z): floor sweep on variance-aware 2025 (track3/t343.py synthv 2025)
+- Paired vs c35 (54 week-seeds): n 150 f 0.4 / 0.8 / 1.2 +3.1 (t +2.3) / +4.1 (t +2.3) / +3.3 (t +1.7); n 50 +3.5 (t +2.0) /
+  +4.2 (t +1.9) / +5.1 (t +2.2).
+- Summary of the QB-game floor across sets (paired gain, n 150 | n 50, f 0.8): 2026 real tune +1.1 | -2.7, hold +4.8 | +0.6;
+  synthv 2024 +1.8 | +1.2; synthv 2025 +4.1 | +4.2; plain synth 2024 0.0 | +2.0, 2025 -0.5 | -0.3.
+- Verdict: LEAD (n 150, f 0.8). Positive on every set with per-player variance, flat where the sim has none. n 50 is
+  positive on both synthv seasons but negative on the 12 real tune week-seeds; not yet for the Sunday 20.
+
+
+## T3-48 (~18:15Z, Q93): entered 20 concentrated on fewer QBs (track3/t348.py)
+- 2026 real fields, seeds 7/11/13. Base = kept-50 every other. Variants from the live 400 in k3 order: top 20 of the kept 50;
+  QB limited to the 1 / 2 / 3 QBs with the highest k3-weighted share of the kept 50 (QBs exempt from the cap); QBs of the sim's
+  top-2 games by P(top).
+- Mean gap to 1st, tune | hold: base -50.0 | -48.3 (top-0.1% hits 1 | 2, 1 first); top20 -64.1 | -48.6; q1 -80.7 | -61.5;
+  q2 -60.4 | -54.1; q3 -57.7 | -52.8; g2 -52.5 | -65.9.
+- Verdict: REJECTED. Every concentration is worse, the tighter the worse. The every-other 20 stays.
+
+## T3-49 (~18:18Z, Q101): how likely did the sim think the real winner was? (track3/t349.py)
+- Real 1st-place lineup scored on the seed-7 matrix vs the live 400: its k3 percentile is 0.50 / 0.00 / 0.14 / 0.03 | 0.77 /
+  0.04 / 0.79 / 0.23 (wk 3-6 | 8-12; median ~0.2). Sim P(total >= winning score): winner 0.000-0.0055, our k3 #1 lineup
+  0.000-0.0115; the k3 #1 is at least as likely as the real winner in 7 of 8 weeks. Top-10 real lineups look the same.
+- Verdict: the winners are not lineups the sim liked and we failed to rank; the sim gives them ~0.1-0.5% like our best.
+  No ranking fix is hiding here.
+
+## T3-50 (~18:20Z, Q101 follow-up): are the sim's slate-level tails too thin? (track3/t350.py)
+- Real hindsight optimum vs per-draw optimums of 300 sim draws (seed-7 matrix). Real optimum's percentile in the sim, DK
+  rules: .03 .56 .63 .05 | .80 .68 .22 .36 (mean .42); builder rules: .13 .54 .63 .10 | .92 .87 .34 .35. The real 1st-place
+  score sits at the sim optimum's p0-p37 (p62-83 only in week 10).
+- Verdict: the sim's joint tails are about right (if anything the sim optimum runs a little high). Together with T3-49 and
+  main R112 (team variance right): the classic miss is chance plus the projections' information, not tail width or ranking.
+
+## T3-51 (~18:25Z): rank by the sim's chance of beating a winning bar instead of k3 (track3/t351.py)
+- Score = mean over draws of sigmoid((total - bar) / 4), bar = quantile 0.05 / 0.10 / 0.25 of the sim per-draw optimum
+  (T3-50), or q0.10 - 25; 35% cap; seeds 7/11/13; paired vs k3.
+- n 150: q05 +0.5 | +1.8 (t 1.3); q10 0.0 | -0.1; q25 -1.7 | +0.6; q10m25 +0.2 | +1.6 (t 1.0). n 50: all worse, -2.0 to
+  -11.6, t down to -3.8 on hold. n 20: all worse.
+- Verdict: REJECTED. Bar-exceedance ranking is flat at 150 and clearly worse at 50/20 (too few draws clear the bar, so it
+  ranks on noise). k3 stays.
+
+## T3-45 (~17:50-18:30Z): candidate randomness z 0.15 (live) vs 0.30 vs 0.45 on the synthetic slates (track3/t345.py)
+- Synthetic 2024 / 2025 (plain synth), 400 candidates, seeds 7 and 11, k3 + 35%; paired vs z 0.15, gap to the optimum.
+- 2024: z 0.30 n150 +0.4 / n50 +1.6 / n20 +3.1 / pool +0.4 (all t <= 1.2); z 0.45 -0.3 / +2.8 / +3.4 / -0.7.
+  2025: z 0.30 +3.0 (t 1.5, 22 / 9) / +0.5 / +3.5 / +1.4; z 0.45 +2.1 / +1.5 / +1.2 / +0.6.
+- Verdict: z 0.30 is positive at every size in both seasons but never significant. Worth a real-2026 check with the offline
+  builder copy (T3-55, running).
+
+## T3-52 (~18:32Z, Q102): rushing QBs as a boom group (track3/t352.py, t352b.py)
+- QBs with proj >= 10, prior-4-week mean rushing yards (nflverse; 2026 file now in cache/ps2026w.csv). Boom = DK >= 1.5 x proj
+  and >= 28. Real vs sim boom rate by rush tercile: 2024 low .099/.078, mid .151/.116, high .146/.139 (sim synthv); 2025 .062/
+  .087, .100/.119, .098/.149; 2026 lab .098/.102, .121/.102, .067/.114 (30+: .067 real vs .110 sim in the high tercile).
+  Logit fit 2024 -> 2025: AUC .588 proj only vs .598 with rushing.
+- Verdict: REJECTED. Rushing QBs do not boom beyond their projection; the sim already gives the high-rush tercile MORE boom
+  than they deliver in 2025 and 2026. No tail widening.
+
+## T3-53 (~18:35Z): team-level floor on top of the QB-game floor (track3/t353.py)
+- Floors by QB game (g, Q21), by QB team (t, P(team is the slate's top fantasy team)), or both (gt); f 0.8 / 1.2.
+- 2026 real, n 150 paired vs c35, tune | hold: g0.8 +1.1 | +4.8 (t 2.0); t0.8 -0.4 | +3.3; gt0.8 +0.8 | +4.9 (t 2.0); n 50:
+  g0.8 -2.7 | +0.6; t0.8 -11.6 | -3.5 (t -3.0 all); gt0.8 -4.4 | +1.9. Synthv n 150: 2024 g0.8 +1.8 / t0.8 +2.8 / gt0.8 +3.7
+  (t 2.5); 2025 +4.1 / +4.7 / +4.5. n 50: 2024 g1.2 +3.8, t0.8 +2.3; 2025 g0.8 +4.2, t0.8 +5.3.
+- Verdict: the team floor adds nothing that holds on the real fields (t alone is badly worse at n 50 on 2026); gt ~ g. The
+  plain QB-game floor f 0.8 stays the n-150 lead.
+
+## T3-54 (~18:38Z, Q98 classic part): DST tails in the 2026 classic matrices (track3/t354.py)
+- 214 DSTs (weeks 3-12): 12.6% under the sim p10, 9.3% over p90 (skill players 8.5% / 8.9%). So the classic DST lower tail is
+  only slightly narrow (R100's 19% was Showdown/props). Widening below the median x1.3 / x1.6 or both tails x1.3: n 150
+  -0.1 to -0.9, n 50 -0.4 to -2.1, n 20 worse in tune.
+- Verdict: REJECTED for classic; leave the DST draws alone.
