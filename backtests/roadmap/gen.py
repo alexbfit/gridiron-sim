@@ -33,7 +33,12 @@ def gen(arg):
     A0 = csr_matrix(np.array(R)); rl, rh = np.array(rl, float), np.array(rh, float)
     rng = np.random.default_rng(seed); mu = 9 - int(o.get("min_uniq", 4)); ucap = max(1, round(0.35 * n_cand))
     prior, usage, ub = [], np.zeros(n), np.ones(n); out = []
-    for k in range(n_cand):
+    if os.path.exists(f + ".part"):   # resume from the checkpoint (new jitter stream from here on)
+        pos = {i: k for k, i in enumerate(ids)}
+        for c in pickle.load(open(f + ".part", "rb"))["cands"]:
+            x = np.zeros(n); x[[pos[i] for i in c if i in pos]] = 1; prior.append(x); usage += x; out.append(c)
+        ub[usage >= ucap] = 0; rng = np.random.default_rng(seed * 7919 + len(out)); print(f"  resume wk{W} seed {seed} n {n_cand} at {len(out)}", flush=True)
+    for k in range(len(out), n_cand):
         sc = base * (1 + 0.15 * rng.standard_normal(n) * sd / np.maximum(proj, 1))
         act = []
         while True:   # lazy min-uniq: add only the prior candidates the current solution overlaps too much
@@ -51,7 +56,7 @@ def gen(arg):
     print(f"gen wk{W} seed {seed} n {n_cand}: {len(out)} cands in {time.time()-t0:.0f}s", flush=True); return f
 
 WEEKS = (3, 4, 5, 6, 8, 10, 11, 12)
-JOBS = [(W, 7, 2000) for W in WEEKS] + [(W, s, 400) for W in WEEKS for s in (7, 11, 13, 17, 19)] + [(W, s, 2000) for W in WEEKS for s in (11, 13)]
+JOBS = [(W, s, 400) for W in WEEKS for s in (7, 11, 13, 17, 19)] + [(W, 7, 2000) for W in WEEKS] + [(W, s, 2000) for W in WEEKS for s in (11, 13)]
 if __name__ == "__main__":
     jobs = [tuple(int(x) for x in a.split(",")) for a in sys.argv[1:]] or JOBS
     with Pool(4) as pool: list(pool.imap_unordered(gen, jobs))
