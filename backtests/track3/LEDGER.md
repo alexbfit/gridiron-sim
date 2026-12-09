@@ -634,7 +634,7 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
 - Read: a noisier sim helps a little at n 150 in both seasons (like the QB-game floor: both spread the 150 wider) but hurts
   n 50 in the 2025 hold-out. Not a fix by itself; reliability-slope check of these matrices goes to the roadmap's q156 script.
 
-## T3-76/77 5-seed confirmation (12/9 ~01:10Z)
+## T3-76/77 5-seed confirmation (12/9 ~00:58Z)
 Same setup as T3-76/77, seeds 7/11/13/17/19 (n 85 per season = 17 labs x 5 seeds; avg means, live k3 + 35%, real Milly fields). Paired gap to 1st vs live:
 - n150: floor0.8 2024 +2.9 (t 3.1) / 2025 +0.8 (t 1.1); floor1.2 +1.7 (t 1.6) / +1.9 (t 2.3); k2 +1.2 / +0.4; k4 +0.8 / +0.4; cap25 -1.7 / -1.2 (worse); cap45 -0.9 / 0.0; props means -1.0 / -1.0.
 - n50: floor0.8 +1.7 / -0.8; floor1.2 +1.6 / -0.1; k2 +0.9 (t 2.1) / +0.8 (t 1.3); k4 +1.9 / -1.0.
@@ -642,7 +642,7 @@ Same setup as T3-76/77, seeds 7/11/13/17/19 (n 85 per season = 17 labs x 5 seeds
 - Noise arms (T3-77): g0.15 n150 +0.7 (t 1.9) / +1.2 (t 2.0), n50 +2.2 / -0.1, n20 +1.7 / +2.2; g0.3 and i0.2-0.5 fade or flip in 2025 at n50.
 Verdict: QB-game floor f 1.2 is the only rule that holds out at n150 (2025 +1.9, t 2.3, top-1% picks +8), still ~flat at n50/20. g0.15 (small per-game common factor on the draws) is a weak both-season lead. 35% cap confirmed again (25% clearly worse). Nothing at the breakthrough level; still 0 held-out 1st places.
 
-## T3-78 SaberSim solved actuals: QB/DST not identified (12/9 ~01:05Z) — DATA BUG
+## T3-78 SaberSim solved actuals: QB/DST not identified (12/9 ~01:00Z) — DATA BUG
 ssload solves each rostered player's actual from lineup totals. Every DK classic lineup has exactly 1 QB and 1 DST, so QB+c / DST-c fits every lineup total equally: the solved QB and DST actuals are off by a slate constant. Checked vs nflverse DK QB points (ps<yr>w.csv): the shift is an exact constant per slate (median-abs spread 0.00 on all 32 labs), c = 3.5 to 7.7 (QBs too LOW, DSTs too HIGH by c). Before the fix rostered QBs averaged 11.6 vs 16.9 proj; after, 17.7 vs 16.9 (2024).
 - Lineup totals and all lineup-level grading (gap to 1st, top-1% counts, T3-75..77, RM/R lab grading) are UNAFFECTED.
 - Player-level analyses of QB or DST actuals from the archive are biased: projection accuracy by position, calibration tables, winner-attribute QB/DST points, QB-stack correlation from actuals.
@@ -655,3 +655,55 @@ Main R157 lead. Re-ranked the 5-seed avg genlab pools on SS draws with: WR stret
 - n50: wr1.6 +2.9 (t 2.5) | +0.2; wr1.3 +1.5 | -0.3; posm -0.1 | -1.7.
 - n20: wr1.3 +1.9 | +2.7 (t 2.1); others mixed.
 Verdict: position mean refit rejected (hurts 2025). WR tail widening: small gap gains, but 2025 top-1% pick counts drop at n150, so not adopted from re-rank alone. Fair test is generation on the widened draws (pool composition changes); queued after genlab2 (stk3/g5), 3 seeds.
+
+## T3-83 (Q198) team-level shared shock: real vs sim team-total spread (12/9 ~01:17Z)
+t381.py. Per lab team (players with act_fix and proj >= 3, >= 3 players), z = (real sum - sim mean) / sim sd on the SS-ladder copula draws:
+- var(z) team 0.89 (2024) / 0.92 (2025); game 0.82 / 0.87; player 1.21 / 1.19. PIT above p90: team .091 / .081, game .079 / .081; above p97 .024 / .011.
+- avg-mean draws: team var(z) 0.99 / 0.99, mean z +0.15 / +0.12 (avg underprojects, as T3-78).
+Verdict: REJECTED. The ratio is below 1 (the bar was > 1.2): the lab's team and game totals are already as wide as reality or slightly wider, so a team shock would make it worse. The sim's player-level spread is about 10% too tight (var 1.2, both tails). So the T3-77 g0.15 gain is not a calibration fix; if it holds, it works as a ranking/diversification effect.
+
+## T3-82 (Q199) floor 1.2 + game factor g0.15 combined (12/9 ~01:20Z)
+t380.py, 5 seeds, real Milly fields, paired vs live, 2024 | 2025. Noise realization NS0 (= T3-77 draws) and NS1 (fresh draws):
+- n150: floor +1.7 | +1.9 (t 2.3); g NS0 +0.7 | +1.2, NS1 +0.1 | +0.6; both NS0 +1.4 | +2.2 (t 2.3), NS1 +0.6 | +2.0 (t 2.3). Top-1% picks: both +28/+25 | +2/-6 vs floor +28 | +8.
+- n50: both NS0 +1.6 | -0.7, NS1 +2.6 | -0.3 (floor alone +1.6 | -0.1).
+- n20: both +0.5 | -0.6, +1.2 | +0.9.
+Verdict: the gains do NOT add. The combination is no better than floor alone at n150 and slightly worse on 2025 top-1% picks. g0.15's own gain depends on the noise realization (NS1 about half of NS0), so g0.15 is dropped. The floor f 1.2 at n150 stays the only hold-out survivor. Next: check f 1.2 on the 2026 live pools (11 weeks), then decide on a PR card.
+- Cross-dataset tally for the floor f 1.2 at n150 (paired vs live): 2024 Milly +1.7 (t 1.6), 2025 Milly +1.9 (t 2.3), 2026 live weeks 3-13 +1.3 (t 0.9, T3-62). Positive in all three; pooled about +1.6. At n50 it is about 0 / -0.1 / -1.2, and the Sunday build is n50 (20 entered). So it matters only if 150-max is played; not PR-grade for the current build.
+
+## T3-84 how to choose the entered 20 from the n50 build (12/9 ~01:25Z)
+t382.py (real Milly fields, 5 seeds) and t382b.py (2026 weeks 3-13 live pools, gap to hindsight optimum, 3 seeds). Live = kept50[0:40:2].
+- Milly 2024 | 2025: top20 (first 20 of kept50) -0.3 | -0.4; sel20 (select 20 directly, 35% cap) +2.2 | +1.0; cap50 (20, 50% cap) +1.4 | +1.8; cap25 +0.3 | -0.2. None significant (t <= 1.8).
+- 2026: top20 -10.0 (t -3.8); sel20 -1.5; cap50 -3.2; cap25 -2.5.
+Verdict: REJECTED. The every-other pick from the kept 50 stays: it is clearly better than the first 20 on 2026, and the small Milly gains for sel20/cap50 flip sign on 2026.
+
+## T3-85 (roadmap Q157 at 5 seeds): real role-pair correlations in the lab sim (12/9 ~01:30Z)
+t385.py (copy of roadmap q157b: labs re-simmed with the 2024 real within-game role-pair residual correlations, same SS ladders; genlab avg pools, 5 seeds, k3 + 35%). Refit vs old, 2024 (fit) | 2025 (hold):
+- n150 gap +1.2 (t 1.8, w11/l3, top1% +11) | +1.0 (t 1.5, w12/l7, top1% +3)
+- n50 +0.6 | +0.6; n20 +0.2 | +1.9.
+Verdict: LEAD CONFIRMED (all 6 cells positive at 5 seeds, matching roadmap's 3-seed read; none significant alone). Main changes: same-team QB-WR .39 -> .27, QB-TE .27 -> .14, DST-own RB/WR/TE negative, DST-opp RB -.23, same-team RB-RB -.11. Next: measure the LIVE 2026 sim's table and test an Iman-Conover re-correlation of the live matrices on 2026 weeks 3-13.
+
+## T3-86/87 live 2026 sim's role-pair links vs real; re-correlating the live matrices (12/9 ~01:36Z)
+T3-86 (t386.py), copula-scale within-game pair correlations, live sim (weeks 3-13) vs real 2026 (PIT residuals) vs real 2024 / 2025 (roadmap Q157):
+- same QB-WR live .20 vs real .26 / .27 / .30 (live too LOW; the SS lab was too high at .39). same QB-TE .22 vs .27 / .14 / .26 (ok).
+- same QB-RB live .19 vs real .01 / .02 / .07 (too HIGH; moot for building since no_qb_rb blocks it). DST-own RB +.10 vs -.00 / -.04 / -.07; DST-own QB +.11 vs -.07 / -.03 / -.14 (too high).
+- DST-own WR/TE -.02 vs -.07..-.16; DST-opp WR -.05 vs -.06 / -.20 / -.17; same RB-RB +.02 vs -.10 / -.11 / -.17; opp QB-QB -.01 vs +.27 / +.03 / +.17.
+T3-87 (t387.py): reorder each live matrix's draws through a Gaussian copula (marginals kept). Control ic0 = copula with the live sim's own correlation matrix; refit = live correlations shifted by (real 24/25 mean - live category mean) for same-game pairs. 2026 weeks 3-13, 3 seeds, gap to hindsight optimum:
+- ic0 vs live: n150 +0.8, n50 -3.9 (t -2.7), n20 -3.2. The reorder alone LOSES structure the live sim has (tail or non-Gaussian dependence), so it can't be used as the delivery method.
+- refit vs ic0 (the correlation effect itself): n150 +0.3, n50 +0.9, n20 +0.4 (all t < 1).
+Verdict: the direction agrees with the lab (T3-85: +1.0 to +1.9 on 2025 hold), but the effect on the live sim is small and needs a sim-side change (correlation inputs in the sim job), not a post-hoc reorder. Sim-backlog lead: lower DST-own skill links, raise same QB-WR to ~.27, add a negative same-team RB-RB link. Not PR-grade alone.
+
+## T3-88 (Q200) n20 pick rules on the real 20-max Play-Action boards (12/9 ~01:42Z)
+t388.py. The 98 Main-slate Play-Action 20-max boards on the 31 lab Sundays (42 in 2024, 56 in 2025, median 3,963 entries; 8 more were 404 at SaberSim) were fetched from the public SaberSim bucket and stored as /home/user/lb/pa/*.npz (points + payout only). Setup: 5 seeds, SS draws, k3 + 35%. Lab ROI is inflated by the SS projections, so read the differences, not the levels.
+- live (kept50[0:40:2]): ROI 2024 +.12 (trimmed +.07), 2025 +.19 (+.10); cash .31 / .36; top-1% picks 73 / 106.
+- sel20: trimmed +.33 / +.10. Per-date return, capped at 50x: +.36 [-.02, +.93] / +.02 [-.13, +.17]; top-1% +23 / -4.
+- cap50 (20 at a 50% cap): trimmed +.22 / +.16; capped diff +.15 [+.02, +.30] / +.07 [-.05, +.21]; dates w9/l6, w9/l8; top-1% +25 / -6.
+- floor1.2: +.16 / -.00; top-1% +46 / -24. k2: ~0 / ~0. k4: +.06 / -.05, top-1% -39 in 2025.
+Verdict: no rule clearly beats live on the 2025 hold-out. cap50 is the only rule positive in both seasons on PA money, but it is weak on 2025, and on 2026 (T3-84b) it was -3.2 on gap to optimum. It goes in the weak-lead column; live stays. The floor and k4 lose top-1% picks in 2025 at n20, which confirms they are n150-only ideas.
+
+## T3-89/90 (Q201) late-window QB tilt (12/9 ~01:44Z)
+t389.py: kickoff windows from nflverse games.csv (late = 16:00+ ET), QBs with proj >= 10, 31 labs. Late share, 2024 | 2025:
+- Slate QBs .33 / .32; field proj own .37 / .36; sim QB mean mass .34 / .33; sim p90 mass .34 / .33; REAL QB points .34 / .33.
+- Our genlab pool .44 / .39; our kept 150 .47 / .39.
+So the sim is calibrated on late vs early QBs, and the tilt comes from the generator (the pool is already late-heavy before ranking). This is likely structural: late windows have fewer games, so stack/game constraints concentrate there.
+t390.py: in selection, cap late-QB lineups at the field's late share x 1.0 / 1.2. n150 +0.4 / +0.1 (2024), +0.1 / 0.0 (2025); n50 +0.7 (t 2.5) / -0.4; n20 +0.8 / +0.3. The cap almost never binds in 2025 (w1/l0).
+Verdict: no lever. The tilt costs nothing we can measure, and the sim is not miscalibrated. Q201 done.

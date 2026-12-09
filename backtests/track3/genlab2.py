@@ -22,6 +22,8 @@ def gen(arg):
     X = np.stack([np.asarray(M[i], np.float32) for i in ids], 1).astype(float); n = len(ids)
     pos = np.array([P[i]["pos"] for i in ids]); sal = np.array([float(P[i]["salary"]) for i in ids]); team = np.array([P[i]["team"] for i in ids])
     opp = np.array([P[i]["opp"] for i in ids]); game = np.array([P[i]["game"] for i in ids]); proj = np.array([P[i]["proj"] for i in ids])
+    if rule.startswith('wr'):   # T3-80: WR upper tail stretched above the median by x<k>/10 (e.g. wr13 = 1.3); mean follows
+        k = int(rule[2:]) / 10; s_ = pos == "WR"; med = np.median(X[:, s_], 0); Z = X[:, s_]; X[:, s_] = np.where(Z > med, med + (Z - med) * k, Z); proj = X.mean(0)
     p85 = np.percentile(X, 85, 0); sd = X.std(0); base = 0.6 * proj + 0.4 * p85
     R = [np.ones(n), sal] + [(pos == p).astype(float) for p in ("QB", "RB", "WR", "TE", "DST")]; rl = [9, 0, 1, 2, 3, 1, 1]; rh = [9, 50000, 1, 3, 4, o.get("max_te", 2), 1]
     for g in set(game): R.append((game == g).astype(float)); rl.append(0); rh.append(8)
@@ -66,5 +68,6 @@ if __name__ == "__main__":
     labs = sorted(int(os.path.basename(f)[4:-4]) for f in glob.glob(os.path.join(os.path.dirname(C), "sabersim", "lab_*.pkl")))
     meths = sys.argv[1].split(",") if len(sys.argv) > 1 else ["avg"]; seeds = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else [7, 11, 13]
     rules = sys.argv[3].split(",") if len(sys.argv) > 3 else ["stk3", "g5"]
-    jobs = [(W, s_, 400, m, r_) for r_ in rules for m in meths for s_ in seeds for W in labs]
+    NC = int(sys.argv[4]) if len(sys.argv) > 4 else 400
+    jobs = [(W, s_, NC, m, r_) for r_ in rules for m in meths for s_ in seeds for W in labs]
     with Pool(4) as pool: list(pool.imap_unordered(gen, jobs))
