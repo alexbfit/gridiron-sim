@@ -1,0 +1,2 @@
+within-game Spearman by weight on ours (0=SS ... 1=ours): {0: np.float64(0.56), 0.25: np.float64(0.557), 0.5: np.float64(0.564), 0.75: np.float64(0.561), 1: np.float64(0.553)}
+half A: [0.523 0.526 0.534 0.532 0.51 ]  half B: [0.599 0.591 0.595 0.592 0.598]

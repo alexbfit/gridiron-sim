@@ -26,6 +26,7 @@ def script3(X, L, z, pl, mask=None):
 FEE = {r["contest_id"]: float(r["entry_fee"]) for r in csv.DictReader(open(os.path.join(sdload.ROOT, "contests_index.csv")))}
 G = pickle.load(open(os.path.join(paths.cache("showdown"), "props_synthk2_2024.pkl"), "rb"))
 MODE = sys.argv[1]
+BANDS = {"all": (0, 1.01), "0-99": (0, .99), "0-98": (0, .98), "0-97": (0, .97), "0-95": (0, .95), "0-90": (0, .90)} if "t" in MODE.split("+") else {"all": (0, 1.01), "80-97": (.80, .97), "85-99": (.85, .99), "90-99": (.90, .99), "0-97": (0, .97)}
 if MODE == "blendgf": MODE = "blend+gf"
 Z = [z for z in sdload.load() if z.get("g")]; cachez = {}; res = collections.defaultdict(list)
 for z in Z:
@@ -55,7 +56,7 @@ for z in Z:
         cachez[key] = (L, zz, pf, o97, None)
     L, zz, pf, o97, ow = cachez[key]; ac = np.array(act, np.float32); A = 1.5 * ac[L[:, 0]] + ac[L[:, 1:]].sum(1); NF = z["NF"]
     pr = (zz["mean"].argsort().argsort() / len(L)); sets = {}
-    for band, (lo, hi) in {"all": (0, 1.01), "80-97": (.80, .97), "85-99": (.85, .99), "90-99": (.90, .99), "0-97": (0, .97)}.items():
+    for band, (lo, hi) in BANDS.items():
         o = o97[(pr[o97] >= lo) & (pr[o97] < hi)]
         for n in (150, 20, 3): sets[f"{n} {band}"] = pick(o, zz, None, n, min_uniq=1)
     fA = z["pts"]; pay = np.concatenate([z["pay"], np.zeros(200)]); cp = np.concatenate([[0], np.cumsum(pay)])
@@ -64,6 +65,6 @@ for z in Z:
         prize = (cp[np.minimum(above + tie + 1, len(cp) - 1)] - cp[np.minimum(above, len(cp) - 1)]) / (tie + 1)
         res[k].append(dict(cid=z["cid"], g=z["g"], NF=NF, best=int(above.min()) + 1, top1=int((above < .01 * NF).sum()), solo3=int(((above < 3) & (tie == 0)).any()), prize=float(prize.sum())))
     print(z["cid"], flush=True)
-pickle.dump(dict(res), open(os.path.join(sdload.CACHE, f"q222_{MODE}.pkl"), "wb"))
+pickle.dump(dict(res), open(os.path.join(sdload.CACHE, f"q222{"t" if "t" in MODE.split("+") else ""}_{MODE}.pkl"), "wb"))
 for k, v in res.items():
     n = int(k.split()[0]); print(f"{k:10} top-1% per entry {sum(x['top1'] for x in v) / (n * len(v)):.4f}  solo3 {sum(x['solo3'] for x in v):3}  prize {sum(x['prize'] for x in v):9.0f}  med best {np.median([x['best'] / x['NF'] for x in v]) * 100:.2f}%")
