@@ -21,6 +21,15 @@ ap.add_argument("--group", type=int, required=True); ap.add_argument("--date", r
 ap.add_argument("--pack", default=""); ap.add_argument("--seed", type=int, default=7); ap.add_argument("--sims", type=int, default=10000)
 a = ap.parse_args()
 S.MARGIN_SD, S.TOTAL_SD = a.msd, a.tsd
+# T3-121: as-of context. load_context fetches whole seasons of box scores, team stats and snaps; drop rows on or after the slate's
+# (season, week) so a past slate isn't re-simmed with its own results (live runs are unaffected).
+_lc = S.load_context
+def _load_context_asof(client, season, week, player_ids):
+    ctx = _lc(client, season, week, player_ids); b = lambda r: (int(r["season"]), int(r["week"])) < (int(season), int(week))
+    ctx["logs"] = [r for r in ctx["logs"] if b(r)]; ctx["team"] = [r for r in ctx["team"] if b(r)]
+    ctx["snaps"] = {k: v for k, v in ctx["snaps"].items() if (int(k[1]), int(k[2])) < (int(season), int(week))}
+    return ctx
+S.load_context = _load_context_asof
 if a.pack == "dep":
     S.OTHER_TGT = (0.01, 0.15); S.YDS_BASE, S.YDS_PER_PT, S.YDS_SD = 225.0, 5.3, 62.0
     S.DEPTH_MULT = {"QB": {1: 1.0, 2: 0.2, 3: 0.1}, "RB": {1: 1.0, 2: 0.9, 3: 0.6, 4: 0.4},
