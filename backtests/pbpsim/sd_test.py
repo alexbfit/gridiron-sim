@@ -11,6 +11,7 @@ SD = pickle.load(open('/mnt/project-files/research/showdown-cache/sd2024.pkl', '
 SY = pickle.load(open('/mnt/project-files/research/showdown-cache/props_synthk2_sc_2024.pkl', 'rb'))
 G = pd.read_csv('/root/nfl/games.csv')
 OUT = '/root/arms/sd'; os.makedirs(OUT, exist_ok=True)
+ARM = os.environ.get('ARM', 'pbp')
 def game_lab(gk, teams):
     g = SY[gk]; wk = int(gk.split('_')[1]); a, b = [slate.tm(t) for t in teams]
     r = G[(G.season == 2024) & (G.week == wk) & (((G.home_team == a) & (G.away_team == b)) | ((G.home_team == b) & (G.away_team == a)))].iloc[0]
@@ -19,7 +20,7 @@ def game_lab(gk, teams):
         t = slate.tm(p['team']); P[i] = {'name': p['name'].replace(' DST', ''), 'pos': p['pos'], 'team': t, 'opp': b if t == a else a, 'proj': p['proj'], 'salary': 0, 'game': '_'.join(sorted([a, b]))}
     return {'date': r.gameday, 'P': P, 'cid': gk}, g
 def sim_game(arg):
-    gk, teams, seed = arg; fn = f'{OUT}/pbp_{gk}_{seed}.pkl'
+    gk, teams, seed = arg; fn = f'{OUT}/{ARM}_{gk}_{seed}.pkl'; slate.USE_INFO = ARM == 'pbpi'; slate.NO_SNAP = True
     if os.path.exists(fn): return fn
     lab, g = game_lab(gk, teams); tgt = {i: p['proj'] for i, p in lab['P'].items()}
     lab['P'] = {i: dict(p) for i, p in lab['P'].items()}
@@ -70,8 +71,9 @@ def run_contest(c, seeds):
     g = SY[c['g']]; L, m, A = cands(c, g); res = {}
     mats = {('live', 0): g['X'].astype(float)}
     for s in seeds:
-        fn = f'{OUT}/pbp_{c["g"]}_{s}.pkl'
-        if os.path.exists(fn): mats[('pbp', s)] = pickle.load(open(fn, 'rb'))['Y'].astype(float); mats[('pbp2k', s)] = mats[('pbp', s)][:2000]
+        for arm in ('pbp', 'pbpi'):
+            fn = f'{OUT}/{arm}_{c["g"]}_{s}.pkl'
+            if os.path.exists(fn): mats[(arm, s)] = pickle.load(open(fn, 'rb'))['Y'].astype(float); mats[(arm + '2k', s)] = mats[(arm, s)][:2000]
     for key, X in mats.items():
         S = scoremat(X, L); best = S.max(1, keepdims=True); nr = (S >= .97 * best).mean(0)
         order = np.lexsort((-m, -nr))
@@ -91,8 +93,9 @@ if __name__ == '__main__':
             base = np.array([[R[k][('live', 0, N)][x] for x in ('top1', 'top01', 'prize')] for k in R])
             per = [np.array([[R[k][('pbp', s, N)][x] for x in ('top1', 'top01', 'prize')] for k in R]) for s in seeds if all(('pbp', s, N) in R[k] for k in R)]
             line = f'N {N:3}: live top1% {base[:, 0].sum()} top0.1% {base[:, 1].sum()} prize ${base[:, 2].sum():,.0f}'
-            for arm in ('pbp', 'pbp2k'):
+            for arm in ('pbp', 'pbp2k', 'pbpi', 'pbpi2k'):
                 for s in seeds:
+                    if not all((arm, s, N) in R[k] for k in R): continue
                     v = np.array([[R[k][(arm, s, N)][x] for x in ('top1', 'top01', 'prize')] for k in R]); d = v[:, 2] - base[:, 2]
                     line += f'\n    {arm} s{s}: top1% {v[:, 0].sum()} top0.1% {v[:, 1].sum()} prize ${v[:, 2].sum():,.0f} (contests better {(d > 0).sum()} / worse {(d < 0).sum()})'
             print(line)

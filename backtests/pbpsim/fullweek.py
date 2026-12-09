@@ -1,15 +1,18 @@
 """Raw play-by-play means for every player who has recent usage, every game of a week (no props, no injury info)."""
 import numpy as np, pandas as pd, pickle, sys, os, warnings
 warnings.filterwarnings('ignore')
-import slate, engine as E, models as m
+import slate, engine as E, models as m, info
 from asof import AsOf
 from multiprocessing import Pool
+SUF = os.environ.get('SUF', '')
+slate.USE_INFO = bool(SUF)
 NAME = dict(zip(slate.PL.gsis_id, slate.PL.display_name))
 def week(arg):
-    S, W = arg; fn = f'/root/arms/full/{S}_{W}.csv'
+    S, W = arg; fn = f'/root/arms/full{SUF}/{S}_{W}.csv'
     if os.path.exists(fn): return fn
     gms = slate.GAMES[(slate.GAMES.season == S) & (slate.GAMES.week == W) & (slate.GAMES.game_type == 'REG') & slate.GAMES.spread_line.notna()]
     d = slate.plays(); M = slate.league(S); ao = AsOf(d, M, S, W); L = E.League(ao.M); slate.PEN = m.rates_asof(d, S, W)
+    if slate.USE_INFO: slate.INFO = info.week_info(S, W, gms.gameday.min())
     rng = np.random.default_rng(S * 100 + W); rows = []
     recent = ao.h[(ao.h.season == S) | (ao.h.season == S - 1)]
     for _, g in gms.iterrows():
@@ -41,14 +44,15 @@ def week(arg):
             for p in T['players']:
                 if p.get('other') or p['id'] not in P: continue
                 x = pts[:, o['ids'].index(p['id'])]
+                if p.get('p_active', 1.0) == 0: continue
                 rows.append(dict(season=S, week=W, player_name=P[p['id']]['name'], gsis_id=p['id'], team=T['team'], pos=p['pos'], mean=round(float(x.mean()), 2), sd=round(float(x.std()), 2), qb1=bool(p is T['qb'])))
         for ti, T in enumerate((H, A)):
             rows.append(dict(season=S, week=W, player_name=f'{T["team"]} DST', gsis_id=f'DST_{T["team"]}', team=T['team'], pos='DST', mean=round(float(dst[:, ti].mean()), 2), sd=round(float(dst[:, ti].std()), 2), qb1=False))
     pd.DataFrame(rows).to_csv(fn, index=False); print(S, W, len(rows), flush=True); return fn
 if __name__ == '__main__':
-    os.makedirs('/root/arms/full', exist_ok=True)
+    os.makedirs(f'/root/arms/full{SUF}', exist_ok=True)
     jobs = [(2025, w) for w in range(1, 19)] + [(2026, w) for w in range(1, 14)]
     with Pool(4) as p: fs = list(p.imap_unordered(week, jobs))
     df = pd.concat([pd.read_csv(f) for f in sorted(fs)]).sort_values(['season', 'week', 'team', 'pos', 'mean'], ascending=[True, True, True, True, False])
     os.makedirs('/mnt/project-files/research/projections/', exist_ok=True)
-    df.to_csv('/mnt/project-files/research/projections/pbp_raw_means.csv', index=False); print('rows', len(df))
+    df.to_csv(f'/mnt/project-files/research/projections/pbp_raw_means{SUF}.csv', index=False); print('rows', len(df))

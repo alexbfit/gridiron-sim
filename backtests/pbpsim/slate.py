@@ -1,6 +1,6 @@
 """Run the play-by-play sim for a lab slate (SaberSim Milly lab pickle): as-of inputs, calibration to lines + target means."""
 import numpy as np, pandas as pd, pickle, time, datetime as dt
-import models as m, engine as E
+import models as m, engine as E, info
 from asof import AsOf, nk
 GAMES = pd.read_csv('/root/nfl/games.csv')
 PL = pd.read_csv('/root/nfl/players.csv', usecols=['gsis_id', 'display_name', 'position', 'latest_team'], low_memory=False).dropna(subset=['gsis_id'])
@@ -29,6 +29,10 @@ def slate_games(lab):
     return out
 
 PEN = ({}, {}, {})
+INFO = {}
+USE_INFO = False
+import os as _os
+NO_SNAP = bool(_os.environ.get('NO_SNAP'))
 def build_team(ao, team, coach, labP, target):
     usage, qbs = ao.players(team)
     T = ao.team(team, coach)
@@ -43,8 +47,22 @@ def build_team(ao, team, coach, labP, target):
         if p['pos'] != 'QB' and pr['tgt'] + pr['car'] < 0.005:      # no usage history (rookie / new arrival): seed from the projection
             pr['tgt'] = max(0.01, pr['target'] / 60 * (0.6 if p['pos'] == 'RB' else 1.0)); pr['car'] = max(0.0, pr['target'] / 40) if p['pos'] == 'RB' else 0.0
         players.append(pr); used.add(g)
+    if USE_INFO and INFO:
+        teams_d = INFO.get('_teams_with_depth', set())
+        for pr in players:
+            inf = INFO.get(pr.get('gsis'), {})
+            pr['p_active'] = inf.get('p_active', 1.0)
+            if 'depth' in inf and team in teams_d:
+                mlt = info.DEPTH_MULT.get(inf['dpos'], {}).get(inf['depth'], 0.3)
+                pr['tgt'] *= mlt; pr['car'] *= mlt; pr['depth'] = inf['depth']
+            if pr['pos'] == 'TE' and 'snap_mult' in inf and not NO_SNAP:
+                pr['tgt'] *= inf['snap_mult']; pr['car'] *= inf['snap_mult']
     qb_l = [p for p in players if p['pos'] == 'QB']
-    qb = max(qb_l, key=lambda p: p['target']) if qb_l else None
+    if USE_INFO and INFO:
+        act_q = [p for p in qb_l if p.get('p_active', 1) > 0]
+        qb = (min(act_q, key=lambda p: (p.get('depth', 9), -p['target'])) if any('depth' in p for p in act_q) else max(act_q, key=lambda p: p['target'])) if act_q else None
+    else:
+        qb = max(qb_l, key=lambda p: p['target']) if qb_l else None
     for p in players:
         if p['pos'] == 'QB': p['tgt'] = 0.0; p['car'] = 0.0 if p is not qb else p['car']
     if qb is None:
@@ -71,8 +89,9 @@ def run_slate(lab, target, N=10000, iters=4, pilot=2000, seed=7, shocks=(0.12, 0
     """target: lab player id -> mean to anchor. Returns {id: (N,) DK draws}, diagnostics."""
     S = int(lab['date'][:4]); gms = slate_games(lab); W = int(gms[0].week)
     d = plays(); M = league(S); ao = AsOf(d, M, S, W); L = E.League(ao.M)
-    global PEN
+    global PEN, INFO
     PEN = m.rates_asof(d, S, W)
+    INFO = info.week_info(S, W, gms[0].gameday) if USE_INFO else {}
     rng = np.random.default_rng(seed); X, diag = {}, {}
     for g in gms:
         t0 = time.time(); h, a = g.home_team, g.away_team

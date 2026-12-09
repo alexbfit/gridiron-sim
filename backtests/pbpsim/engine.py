@@ -109,6 +109,9 @@ def simulate_game(L, H, A, N, rng, shocks=(0.0, 0.0, 0.0), share_cv=0.25, wind=0
                 if p.get('other'): continue
                 pr = INJ.get(p['pos'], .03); hit = rng.random(N) < pr
                 exitc[hit, p['gi']] = rng.random(hit.sum()) * 3600
+                pa = p.get('p_active', 1.0)
+                if pa < 1:                                    # inactive before kickoff (injury report)
+                    out_ = rng.random(N) >= pa; exitc[out_, p['gi']] = 3601
     R = []
     for t in range(2):
         tm = T[t]; rec = [p for p in tm['players'] if p.get('tgt', 0) > 0]; ru = [p for p in tm['players'] if p.get('car', 0) > 0]
