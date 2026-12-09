@@ -750,3 +750,20 @@ t395.py ranks the genrs 'old' pools (5 seeds, n 55) and the live 400 pools (3 se
 - split: gen n150 +1.3 (t 1.9) | +0.3 | 80 vs 82; gen n50 -0.6 | -1.5 | 30; gen n20 -1.1 | -2.2 (t -2.3) | 12.
 - splitbump: worst, gen n50 -2.9 (t -2.4) | -2.7 | 22.
 Verdict: REJECTED, all three. Both refinements are real in the data (roadmap Q205), but each makes picks worse than the plain SD fix, and the combination is worst. Q203's plain fix (12.5 / 13.0) stays the only candidate.
+
+## T3-96 (Q250) the Q203 mechanism on the real Milly fields (12/9 ~05:40Z)
+t396.py / t396b.py: a per-game, per-draw factor imposes a chosen correlation between the two teams' offense fantasy totals on the SS lab draws. DSTs move against the opponent's offense; means are kept. The genlab avg pools (5 seeds) are re-ranked by k3 + 35%. The lab as built sits at .17. Results 2024 | 2025 below.
+- T3-96 (team-points framing): -.25 (old live, points) vs +.05. At n150 the +.05 arm gains +.3 | +.4 top5 and +9 | +5 top-1%; n50 -.4 | +1.0; n20 -.2 | +1.9 (t 2.3, top-1% +7). The -.25 arm vs the lab base: 2025 n50 -1.3 top5 (t -2.2), top-1% -9.
+- T3-96b (offense-fantasy framing: .05 = live old, .16 = live with the fix, .22 = real R118): o16 vs o05 gives n150 -.4 | +.2 top5 (top-1% -19 | +3), n50 +.8 | +.3, n20 -.2 | -.1. o22 vs o05 gives n150 -.4 | +.5, n50 +1.1 | +.4, n20 -.3 | +.3.
+Verdict: the live-style anti-correlation is never better on 2025, and the more realistic links are neutral to slightly positive. The bar was "never worse", and that fails on two cells: n150 2024 top-1% (-10 to -19) and n20 2024 (about -0.3 top5). Weak real-money backing for the Q203 fix: it does no harm on 2025 hold-out and is positive at n50 in both years. It stays a calibration PR candidate, not a pick improvement.
+
+## T3-80/81 (Q194 part + WR-tail lead) pools generated on WR-widened draws, real Milly (12/9 ~05:45Z)
+genlab2 rule wr13 (WR draws stretched x1.3 above the median, mean follows), seeds 7/11/13, 32 labs; t378.py shares vs the base avg pool, ranked on SS draws (wrr = ranked on the widened draws). Paired vs base, 2024 | 2025:
+- n150: s100 -0.7 | +0.4 (top1% +4 | -15); s15 -2.3 | -0.9; s30 -3.7 (t -2.3) | -2.5 (t -2.1), top1% -27 in 2025.
+- n50: s100 +0.4 | -2.5 (t -1.7); s30wrr +0.7 | -3.4 (t -2.1), top1% -19.
+- n20: s100 +1.5 | +2.1; s15 +2.0 | +0.8; s30wrr +4.1 (t 2.1) | -1.2.
+Verdict: REJECTED. Pools from a WR-widened sim lose on the 2025 hold-out at n150/50 and drop top-1% picks; the n20 plus doesn't hold for the wrr arms. The WR tail is thin by calibration (main R157, T3-78), but fattening it doesn't help picks. This closes the WR-tail lead (re-rank T3-79 and generation here). stk3 was dropped (MIP too slow); g5 pools at 120 candidates are running.
+
+## T3-97 (Q256) spread stretch on top of the Q203 fix (12/9 ~05:55Z)
+t397.py: on the re-sim 'new' matrix, Y = mean + k(x - mean) per player, all non-DST x1.1 or WR x1.25, rank-only on the genrs old pools (5 seeds) and the live pools (3 seeds), vs plain new. Every cell is within +/-0.9 (|t| <= 1.3) on gap and top-5. Top-0.1% hits: all1.1 87/40/24 vs 87/40/23; wr1.25 85/44/20.
+Verdict: NEUTRAL, REJECTED. Extra spread adds nothing on top of the SD fix. With T3-79/80 this closes the tail-width leads for classic.
