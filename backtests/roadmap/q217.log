@@ -1,0 +1,4 @@
+Showdown games 29 (players/game ~16)
+  Spearman ours 0.553  SS 0.560;  Pearson ours 0.579  SS 0.581
+  top-5 scorers inside each source's top 8: ours 0.81  SS 0.83  blend 0.84
+Classic lab, SS proj within single games (350 games): Spearman 0.688  Pearson 0.680
