@@ -1,4 +1,4 @@
-# Q411 momentum (Alex 12/9): does recent team / player form predict next week beyond the market?
+# Q416 momentum (Alex 12/9): does recent team / player form predict next week beyond the market?
 # Team: nflverse closing lines 2024-26. Player: SaberSim main-slate projection as the market, nflverse DK actuals.
 # Fit 2024, hold 2025-26. Only prior weeks enter features.
 import pandas as pd, numpy as np, glob, os, re
@@ -80,4 +80,4 @@ for s in (2024, 2025, 2026):
     for pos in ('QB', 'RB', 'WR', 'TE'):
         e = d[d.pos.astype(str).str.contains(pos)]
         if len(e) > 50: print(f'     {pos}: corr(hot, res) {e.hot.corr(e.res):+.3f}  corr(res3, res) {e.res3.corr(e.res):+.3f}  n {len(e)}')
-M.to_pickle('/home/user/q411_players.pkl'); T.to_pickle('/home/user/q411_teams.pkl')
+M.to_pickle('/home/user/q416_players.pkl'); T.to_pickle('/home/user/q416_teams.pkl')
