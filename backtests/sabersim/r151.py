@@ -75,6 +75,12 @@ for z in Z:
             xs = [0.0, 0.25, 0.5, 0.75, 0.85, 0.95, 0.99, 1.0]; ys = [min(0.0, q[0]), *q, q[5] * 1.25]
             Y[:, j] = np.interp(U[:, j], xs, ys)
         X = Y * (np.array([p["proj"] for p in pl]) / np.maximum(Y.mean(0), 0.1))[None, :]
+    if "cal25" in T:
+        TR = {"RB": (1.15, 1.65), "WR": (1.025, 1.2), "TE": (1.075, 0.95), "QB": (1.0, 0.9)}
+        for j, p in enumerate(pl):
+            if p["pos"] in TR:
+                mm, sc = TR[p["pos"]]; mu0 = X[:, j].mean(); X[:, j] = np.maximum(mu0 * mm + sc * (X[:, j] - mu0), 0)
+            p["proj"] = float(X[:, j].mean())
     if "a" in T: X = X[:1000]
     for qi in range(4):
         if f"q{qi}" in T: X = X[500 * qi:500 * (qi + 1)]
