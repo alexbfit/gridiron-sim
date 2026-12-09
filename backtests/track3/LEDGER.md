@@ -767,3 +767,38 @@ Verdict: REJECTED. Pools from a WR-widened sim lose on the 2025 hold-out at n150
 ## T3-97 (Q256) spread stretch on top of the Q203 fix (12/9 ~05:55Z)
 t397.py: on the re-sim 'new' matrix, Y = mean + k(x - mean) per player, all non-DST x1.1 or WR x1.25, rank-only on the genrs old pools (5 seeds) and the live pools (3 seeds), vs plain new. Every cell is within +/-0.9 (|t| <= 1.3) on gap and top-5. Top-0.1% hits: all1.1 87/40/24 vs 87/40/23; wr1.25 85/44/20.
 Verdict: NEUTRAL, REJECTED. Extra spread adds nothing on top of the SD fix. With T3-79/80 this closes the tail-width leads for classic.
+
+## T3-98 (Q249) edge by week of season, real 20-max Play-Action rooms (12/9 ~06:00Z)
+From t388.pkl (live k3 + 35%, 5 seeds, every-other 20; SS projections in the lab), ROI by week bucket. 90% CIs are bootstrapped over dates.
+- 2024: wk 1-4 +.37 (trimmed +.23) [-.12, +.86]; wk 5-12 -.20 (-.27) [-.46, +.07]; wk 13-18 +.24 (+.11).
+- 2025: wk 1-4 +.24 (-.04) [-.56, +1.56]; wk 5-12 -.03 (-.07); wk 13-18 +.45 (+.30) [-.08, +.97].
+- Cash .29-.43; top-1% hits per 20 .20-.47, with no early-week deficit.
+Verdict: no sign the edge is concentrated after week 4. Mid-season (5-12) is the weakest bucket in both years, and late season the strongest in 2025. Intervals are wide (4-8 dates per bucket). Caveat: the lab uses SaberSim projections, which don't suffer our own early-season data gap. So this says nothing against fewer rooms in weeks 1-4 when our own projections are weaker. No change to the room count.
+
+## T3-81b (Q194) 5+-from-one-game template pools (g5), 2 seeds (12/9 ~06:30Z)
+genlab2 rule g5 (QB's game must hold 5+ of the 9) at 120 candidates, seeds 7/11. t378.py swaps the last 15% / 30% of the base avg 400 for g5 candidates, k3 + 35% on SS draws. Real Milly fields, paired vs base, 2024 | 2025:
+- n150: s15 -2.2 | -0.2; s30 -0.5 | +1.5.
+- n50: s15 -2.7 (t -2.0) | +0.1; s30 +1.3 | +0.9.
+- n20: s15 +1.3 | +2.5; s30 +1.9 | +3.9 (t 1.3), top-1% +3 | +6.
+Verdict: a LEAD at n20 (positive in both years, the Sunday size) and mildly at n50 for s30, but only 2 seeds. Extending to seeds 13/17/19 before judging.
+
+## T3-81c / T3-99 (Q194) g5 template share on 5 seeds, and on the real Play-Action rooms (12/9 ~07:05Z)
+t378.py, 5 seeds (n 75 in 2024, 85 in 2025), gap vs base, 2024 | 2025:
+- n150: s15 -0.8 | +0.3; s30 -0.7 | +1.1 (top-1% -12 in 2025).
+- n50: s15 -0.1 | +0.1; s30 +1.1 | 0.0.
+- n20: s15 +0.4 | +3.3 (t 2.0, top-1% +8 | +9); s30 -0.3 | +3.4 (t 2.0, top-1% +3 | +13).
+t399.py, entered 20 on the real 20-max Play-Action boards (98 boards, 5 seeds; t388 grading):
+- base ROI +.12 | +.19 (trimmed +.07 | +.10)
+- s15 +.83 | +1.76 (trimmed +.12 | +1.16)
+- s30 +.81 | +1.90 (trimmed +.09 | +1.30); top-1% entries 81 | 143 vs 73 | 106
+- Per-date return, capped at 50x cost: s30 +.32 | +1.33; dates w10/l5 | w12/l5; median date +.13 | +.23.
+- One date dominates each year (2024-12-08 +3.97; 2025-11-02 +21.2). Without the top 2 dates: s30 -.10 | +.11; s15 -.10 | +.01. Leave-one-date-out minimum: -.07 | +.20.
+Verdict: LEAD for the Sunday 20, the strongest n20 result track 3 has had, but lottery-shaped. Gap and top-1% counts are positive in 2025 (t 2.0), and the median date is positive in both years. Most of the money comes from 1-2 slates where a one-game blowup was the winning build. Next: 2026 check on the live pools (geng5.py, g5 at 120 candidates, 3 seeds; gap to optimum, top-5, top-0.1% bars). The Q280 1200-candidate run is paused for it.
+
+## T3-99b g5 share on 2026 live pools (12/9 ~07:20Z)
+t399b.py: live 400 pool (seeds 7/11/13) with its last 15% / 30% replaced by g5 candidates from the offline copy (geng5.py, 120 candidates); k3 + 35% on the live matrix; weeks 3-13, n 31. Read as s15 | s30.
+- n150: gap -1.3 | -3.8 (t -1.9); top5 -1.8 | -3.1 (t -2.5)
+- n50: gap -3.7 | -6.8 (t -3.3); top5 -2.4 (t -2.5) | -4.5 (t -4.5)
+- n20: gap -3.8 | -4.0; top5 -0.6 | -2.2; mean -0.9 | -1.7 (t -2.1)
+- top-0.1% hits: 16/8/4 vs 13/8/3 (s15), 13/7/3 (s30)
+Verdict: FAILS on 2026. The g5 share is worse at every size on our own sim and pools. With roadmap Q303's placebo noise (room-ROI arm differences sd 24-30 points per seed-year), the 2024-25 Play-Action ROI jump was within noise plus one or two blowup slates. Caveat: the 2026 base is the real builder pool and the g5 part comes from the offline copy, a generator mix; but the size of the loss (t -2.5 to -4.5 on top-5) is too large to blame on that. REJECTED. Not added to week 14. Q284 (g5 inside t3x4+8) and Q306 (steer g5 to the blowup game) are moot.

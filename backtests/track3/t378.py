@@ -12,7 +12,7 @@ def widen(X, P, ids, k=1.3):
 for f in sorted(glob.glob(f"{LD}/lab_*.pkl")):
     lab = pickle.load(open(f, "rb")); cid = lab["cid"]; P = lab["P"]; ids = list(P); Mss = {i: lab["X"][i]["ss"] for i in P}
     Xw = widen(np.stack([Mss[i].astype(float) for i in ids], 1), P, ids); Mw = {i: Xw[:, k] for k, i in enumerate(ids)}
-    for s in (7, 11, 13):
+    for s in (7, 11, 13, 17, 19):
         gb = f"{G}/genlab_{cid}_{s}_400_avg.pkl"
         if not os.path.exists(gb): continue
         Lb = [tuple(sorted(c)) for c in pickle.load(open(gb, "rb"))["cands"]]; pools = {"base": (Lb, Mss)}
