@@ -1,0 +1,7 @@
+all   lam fit wk3-8 1.13 (se 0.51, n 84) | hold wk9-13 0.29 (se 0.46, n 69)
+boost lam fit wk3-8 0.98 (se 0.67, n 59) | hold wk9-13 -0.40 (se 0.70, n 49)
+cut   lam fit wk3-8 1.64 (se 0.46, n 25) | hold wk9-13 0.96 (se 0.50, n 20)
+hold wk 9-13 within-game Spearman (36 games with a note) base       0.7584
+hold wk 9-13 within-game Spearman (36 games with a note) news as is 0.7603
+hold wk 9-13 within-game Spearman (36 games with a note) fitted     0.7605
+hold wk 9-13 within-game Spearman (36 games with a note) cuts only  0.7611

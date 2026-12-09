@@ -1,0 +1,7 @@
+games 53; mean ratio 1.46 (top-1% rate / 1%), games >= 1.5x: 26, mean ROI -0.20
+spread   Spearman with ratio half0 +0.52 half1 -0.01 | top half by spread: ratio 1.79 ROI -0.02; bottom ratio 1.12 ROI -0.40
+total    Spearman with ratio half0 +0.31 half1 +0.08 | top half by total: ratio 1.73 ROI -0.05; bottom ratio 1.18 ROI -0.36
+hhi      Spearman with ratio half0 +0.37 half1 +0.09 | top half by hhi: ratio 1.70 ROI -0.16; bottom ratio 1.14 ROI -0.26
+sal_dis  Spearman with ratio half0 +0.14 half1 +0.06 | top half by sal_dis: ratio 1.37 ROI -0.23; bottom ratio 1.55 ROI -0.18
+ss_dis   Spearman with ratio half0 -0.22 half1 -0.36 | top half by ss_dis: ratio 1.21 ROI -0.20; bottom ratio 1.72 ROI -0.21
+NF       Spearman with ratio half0 +0.12 half1 -0.10 | top half by NF: ratio 1.41 ROI -0.48; bottom ratio 1.51 ROI +0.09
