@@ -6,7 +6,8 @@ SEEDS = [int(x) for x in sys.argv[1].split(",")]; ARMS = {"ss": ("avg", "ss"), "
 I = np.arange(20); PL = {"top20": I, "t3x4+8": np.r_[np.tile(I[:3], 4), I[3:11]]}
 def job(f):
     lab = pickle.load(open(f, "rb")); rows = []
-    if "Early" not in lab.get("kind", ""): return rows
+    kind = "early" if "Early" in lab.get("kind", "") else ("sunmon" if "Sun-Mon" in lab.get("kind", "") else None)
+    if kind is None: return rows
     cid = str(lab["cid"]); P = lab["P"]; keys = list(P); pos_ = {k: j for j, k in enumerate(keys)}; me = d[d.contest_id == cid]
     if not len(me): return rows
     rooms = d[(d.slate_id == me.slate_id.iloc[0]) & (d.max_per_user == 20) & (d.entry_fee == 3)]; bds = [b for b in (board(c) for c in rooms.contest_id) if len(b[0]) >= 100]
@@ -21,7 +22,7 @@ def job(f):
             A = np.array([sum(act(i) for i in c) for c in L]); T = sum(X[Lj[:, c]] for c in range(9)).T; k3 = T.mean(0) + 3 * T.std(0); k50 = selc(L, k3, 50)
             if len(k50) < 20: continue
             for nm, ix in PL.items():
-                for pts, pay in bds: rows.append(dict(yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, arm=arm, plan=nm, prize=prize(A[k50[:20]][ix], pts, pay).sum(), cost=60.0))
+                for pts, pay in bds: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, arm=arm, plan=nm, prize=prize(A[k50[:20]][ix], pts, pay).sum(), cost=60.0))
     return rows
 if __name__ == "__main__":
     rows = []
@@ -29,7 +30,7 @@ if __name__ == "__main__":
         for r in p.imap_unordered(job, sorted(glob.glob("/home/user/labx/lab_*.pkl"))): rows += r
     df = pd.DataFrame(rows); df.to_pickle("/home/user/q182/q400.pkl")
     have = df.groupby(["arm", "seed"]).date.apply(set)
-    for y, g in df.groupby("yr"):
+    for (kd, y), g in df.groupby(["kind", "yr"]):
         arms = sorted(g.arm.unique()); common = set.intersection(*[set(g[g.arm == a].date) for a in arms])
         h = g[g.date.isin(common)]
-        print(f"{y} (slates with all of {arms}: {len(common)}): " + " | ".join(f"{a} {pl} {q.prize.sum()/q.cost.sum()-1:+.0%}" for (a, pl), q in h.groupby(["arm", "plan"])))
+        print(f"{kd} {y} (slates with all of {arms}: {len(common)}): " + " | ".join(f"{a} {pl} {q.prize.sum()/q.cost.sum()-1:+.0%} (w/o best slate {(lambda t: (t.p.sum()-t.p.max())/(t.c.sum()-t.c[t.p.idxmax()])-1)(q.groupby('date').agg(p=('prize','sum'),c=('cost','sum'))):+.0%})" for (a, pl), q in h.groupby(["arm", "plan"])))

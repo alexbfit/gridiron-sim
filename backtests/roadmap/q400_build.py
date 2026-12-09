@@ -4,11 +4,11 @@ M = {str(pickle.load(open(g, "rb"))["date"]): g for g in glob.glob("/home/user/t
 n = 0
 for g in sorted(glob.glob("/home/user/labx/lab_*.pkl")):
     e = pickle.load(open(g, "rb"))
-    if "Early" not in e.get("kind", "") or str(e["date"]) not in M or e.get("q400"): continue
+    if not any(k in e.get("kind", "") for k in ("Early", "Sun-Mon")) or str(e["date"]) not in M or e.get("q400"): continue
     m = pickle.load(open(M[str(e["date"])], "rb")); key = {(p["name"], p["team"]): i for i, p in m["P"].items()}; hit = 0
     for i, p in e["P"].items():
         j = key.get((p["name"], p["team"]))
         if j is not None: e["X"][i]["pp"], e["X"][i]["mx"], e["X"][i]["sm"] = m["X"][j]["props"], m["X"][j]["avg"], m["X"][j]["ss"]; hit += 1
         else: e["X"][i]["pp"] = e["X"][i]["mx"] = e["X"][i]["sm"] = e["X"][i]["ss"]
-    e["q400"] = True; pickle.dump(e, open(g + ".tmp", "wb")); os.replace(g + ".tmp", g); n += 1
+    e["q400m"] = round(hit / len(e["P"]), 3); e["q400"] = True; pickle.dump(e, open(g + ".tmp", "wb")); os.replace(g + ".tmp", g); n += 1
 print("patched", n)
