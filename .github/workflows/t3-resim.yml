@@ -26,17 +26,17 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
-      - name: Re-sim weeks 3-13, T3-142 Q397 structural DST arms dsto15 dsto3 on Q203 SDs
+      - name: Re-sim weeks 3-13, T3-143 Q389 passing-efficiency arms peff1 peff2 on Q203 SDs
         run: |
-          for ARM in dsto15_asof dsto3_asof; do
+          for ARM in peff1_asof peff2_asof; do
             mkdir -p backtests/packed/resim/$ARM
             python backtests/track3/resim_patch.py jobs/simulate.py "jobs/simulate_$ARM.py" "$(echo $ARM | sed -E 's/_s[0-9]+$//')"
           done
           for W in 03 04 05 06 07 08 09 10 11 12 13; do
             K="DK-2026-$W-main"
-            for ARM in dsto15_asof dsto3_asof; do
+            for ARM in peff1_asof peff2_asof; do
               SEED=7; case "$ARM" in *_s11) SEED=11;; *_s13) SEED=13;; esac
-              A0="$(echo $ARM | sed -E 's/_s[0-9]+$//; s/_asof$//')"; if [ "$A0" = dep ] || [ "$A0" = nrm ] || [ "$A0" = dn ] || [ "$A0" = dbgrb ] || [ "$A0" = dep2 ] || [ "$A0" = deptail ] || [ "$A0" = depcv ] || [ "$A0" = deptw ] || [ "$A0" = new ] || [ "$A0" = tdc ] || [ "$A0" = absorb ] || [ "$A0" = pvol ] || [ "$A0" = dsto15 ] || [ "$A0" = dsto3 ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
+              A0="$(echo $ARM | sed -E 's/_s[0-9]+$//; s/_asof$//')"; if [ "$A0" = dep ] || [ "$A0" = nrm ] || [ "$A0" = dn ] || [ "$A0" = dbgrb ] || [ "$A0" = dep2 ] || [ "$A0" = deptail ] || [ "$A0" = depcv ] || [ "$A0" = deptw ] || [ "$A0" = new ] || [ "$A0" = tdc ] || [ "$A0" = absorb ] || [ "$A0" = pvol ] || [ "$A0" = dsto15 ] || [ "$A0" = dsto3 ] || [ "$A0" = peff1 ] || [ "$A0" = peff2 ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
               ( cd "$RUNNER_TEMP" && python "$GITHUB_WORKSPACE/jobs/simulate_$ARM.py" --slate-key "$K" --dry-run --seed $SEED --sims 2000 > "log_${K}_$ARM.txt" 2>&1 ) || { echo "fail $K $ARM"; tail -20 "$RUNNER_TEMP/log_${K}_$ARM.txt"; continue; }
               cp "$RUNNER_TEMP/sim_$K.json.gz" "backtests/packed/resim/$ARM/sim_$K.json.gz"
               grep -E "Q330DBG|Q330RB" "$RUNNER_TEMP/log_${K}_$ARM.txt" > "backtests/packed/resim/$ARM/dbg_$K.txt" || true

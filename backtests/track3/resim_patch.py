@@ -156,6 +156,14 @@ if arm.startswith("dsto"):   # T3-142 (Q397): DST also loses with the opponent's
     s = s.replace(i0, i0 + "\n    team_pyds = {}")
     s = s.replace(i1, i1 + "            team_pyds[team] = np.asarray(pass_yds, float) * np.ones(N)\n")
     s = s.replace(i2, i2 + "            _py = team_pyds[opp]; dk = dk - %s * (_py - _py.mean()) / max(_py.std(), 1e-6)\n" % _K)
+if arm.startswith("peff"):   # T3-143 (Q389): shared per-team passing-efficiency draw z: receivers' yards x exp(S z) before the score coupling
+    # (so yards shift from rushing to passing at fixed team yards) and the pass-TD share moves on the logit scale by B z
+    _S, _B = {"peff1": (0.15, 0.4), "peff2": (0.25, 0.7)}[arm]
+    p_old = '            pass_tds = np.random.binomial(tds, np.clip(T["pass_td_share"], 0.3, 0.8))\n'
+    r_old = '                ryds = np.where(recs > 0, clipnorm(recs * ypr, np.sqrt(np.maximum(recs, 1)) * ypr * 1.1), 0)\n'
+    assert p_old in s and r_old in s
+    s = s.replace(p_old, '            _z = np.random.normal(0, 1, N); _p = np.clip(T["pass_td_share"], 0.3, 0.8); _p = 1 / (1 + np.exp(-(np.log(_p / (1 - _p)) + %s * _z)))\n            pass_tds = np.random.binomial(tds, _p)\n' % _B)
+    s = s.replace(r_old, r_old + '                ryds = ryds * np.exp(%s * _z - %s ** 2 / 2)[:, None]\n' % (_S, _S))
 if lk:
     a_old = '    ctx["logs"] = logs\n'; sn_old = '                ctx["snaps"][(r["player_id"], r["season"], r["week"])] = (r["offense_snaps"], float(r["offense_pct"] or 0))'
     assert a_old in s and sn_old in s
