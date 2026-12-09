@@ -17,13 +17,21 @@ if arm in ("yds", "ydsm", "ydsnew"):
     assert y_old in s
     s = s.replace(y_old, {"yds": "YDS_BASE, YDS_PER_PT, YDS_SD = 225.0, 5.3, 62.0", "ydsnew": "YDS_BASE, YDS_PER_PT, YDS_SD = 225.0, 5.3, 62.0",
                           "ydsm": "YDS_BASE, YDS_PER_PT, YDS_SD = 152.0, 8.5, 45.0"}[arm])
+# Q330 follow-up: WR targets run 13-17% short while yds/target is right; the 5% floor on the "other" target bucket
+# (OTHER_TGT) shrinks every modeled receiver when their shares already sum near 1.
+o_old = "OTHER_TGT = (0.05, 0.15)"
+if arm.startswith("oth") or arm == "dbgoth":
+    assert o_old in s
+    s = s.replace(o_old, "OTHER_TGT = (0.01, 0.15)")
+if arm == "othyds":
+    s = s.replace(y_old, "YDS_BASE, YDS_PER_PT, YDS_SD = 225.0, 5.3, 62.0")
 # Q330 debug: print per-team mean coupling factor f and the raw yard components (pre-f), one line per team.
 f_old = "f = (np.clip(target_yds / np.maximum(raw_total, 80), 0.6, 1.5) ** YDS_COUPLING)[:, None]"
-if arm == "dbg":
+if arm.startswith("dbg"):
     assert f_old in s
     s = s.replace(f_old, f_old + """
             print("Q330DBG", team, round(float(f.mean()), 3), round(float(target_yds.mean()), 1), round(float(raw_total.mean()), 1),
                   round(float(ryds.sum(1).mean()) if P else 0, 1), round(float(other_yds.mean()), 1), round(float(cyds.sum(1).mean()) if R else 0, 1),
-                  round(float(qb_cyd.mean()), 1), round(float((other_car * 4.2).mean()), 1), round(float(own.mean()), 2),
+                  round(float(qb_cyd.mean()), 1), round(float((other_car * 4.2).mean()), 1), round(float(own.mean()), 2), "MU", round(float(mu_t.sum()) if P else 0, 3),
                   " ".join(f"{s_['position']}:{s_['salary']}:{float(ryds[:, k].mean()):.1f}:{float(recs[:, k].mean()):.2f}:{float(tgts[:, k].mean()):.2f}" for k, s_ in enumerate(recv) if s_['position'] == 'WR'), flush=True)""")
 open(dst, "w").write(s)

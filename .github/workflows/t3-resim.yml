@@ -26,16 +26,16 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
-      - name: Re-sim weeks 3-13, Q330 debug arm (per-team coupling factor and raw yard components), seed 7
+      - name: Re-sim weeks 3-13, Q330 other-bucket arms (oth: OTHER_TGT floor .01; othyds: + team yards + Q203 SDs; dbg2 debug), seed 7
         run: |
-          for ARM in dbg; do
+          for ARM in oth othyds dbg2; do
             mkdir -p backtests/packed/resim/$ARM
             python backtests/track3/resim_patch.py jobs/simulate.py "jobs/simulate_$ARM.py" "$ARM"
           done
           for W in 03 04 05 06 07 08 09 10 11 12 13; do
             K="DK-2026-$W-main"
-            for ARM in dbg; do
-              if [ "$ARM" = ydsnew ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
+            for ARM in oth othyds dbg2; do
+              if [ "$ARM" = othyds ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
               ( cd "$RUNNER_TEMP" && python "$GITHUB_WORKSPACE/jobs/simulate_$ARM.py" --slate-key "$K" --dry-run --seed 7 --sims 2000 > "log_${K}_$ARM.txt" 2>&1 ) || { echo "fail $K $ARM"; tail -20 "$RUNNER_TEMP/log_${K}_$ARM.txt"; continue; }
               cp "$RUNNER_TEMP/sim_$K.json.gz" "backtests/packed/resim/$ARM/sim_$K.json.gz"
               grep Q330DBG "$RUNNER_TEMP/log_${K}_$ARM.txt" > "backtests/packed/resim/$ARM/dbg_$K.txt" || true
