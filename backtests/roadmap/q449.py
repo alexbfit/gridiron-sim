@@ -16,6 +16,7 @@ def season(world, rule, B):
             T = TY[k]; x = st[k]; w = {"lab": 1, "half": .5, "none": 0}[world]; sh = T["e"] * (1 - w); sc = 1 + (.87 / T["mu"] - 1) * (1 - w)
             mp, mm = T["S"][rng.integers(len(T["S"]))]; mp = mp - sh; mm = mm * sc
             if rule == "fixed": R = cap
+            elif rule.startswith("ladder"): lo_, hi_ = [float(x) for x in rule.split(":")[1:]]; R = cap if k == "sunmon" else (1 if b < lo_ else (2 if b < hi_ else 3))
             elif rule == "stop": R = 0 if x["stop"] else cap
             else: R = min(cap, 3 if x["m"] >= .06 else (2 if x["m"] >= .03 else (1 if Pz(x["m"], x["v"]) >= .25 else 0)))
             R = int(min(R, b, len(mm)))
@@ -27,6 +28,6 @@ def season(world, rule, B):
 for B in (25, 50):
     for world in ("lab", "half", "none"):
         out = []
-        for rule in ("fixed", "stop", "bayes"):
+        for rule in os.environ.get("RULES", "fixed,stop,bayes").split(","):
             R = np.array([season(world, rule, B) for _ in range(5000)]); out.append(f"{rule}: growth {R[:,0].mean():+.2%}, P(-50%) {R[:,1].mean():.3f}, rooms main {R[:,2].mean():.0f} / SM {R[:,3].mean():.0f}")
         print(f"B {B} {world:4}: " + " | ".join(out))

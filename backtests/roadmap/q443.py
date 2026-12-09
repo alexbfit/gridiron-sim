@@ -7,23 +7,27 @@ from q279 import selc, board, prize, d
 from q424 import pct
 SEEDS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "7,11,13").split(",")]
 I = np.arange(20); PL = {"top20": I, "t3x4+8": np.r_[np.tile(I[:3], 4), I[3:11]]}
-SRC = [(f, "main") for f in sorted(glob.glob("/home/user/t375b/labs/lab_*.pkl"))] + [(f, "x") for f in sorted(glob.glob("/home/user/labx/lab_*.pkl"))]
+SRC = [(f, "main") for f in sorted(glob.glob("/home/user/t375b/labs/lab_*.pkl"))] + [(f, "x") for f in sorted(glob.glob("/home/user/labx/lab_*.pkl"))] + [(f, "p") for f in sorted(glob.glob("/home/user/labp/lab_*.pkl"))]
 def job(arg):
     f, src = arg; lab = pickle.load(open(f, "rb")); rows = []
     if src == "main": kind, pk, dd, pdir = "main", "props", "/mnt/project-files/research/t375/draws", "/home/user/t375p/pools"
+    elif src == "p":
+        if lab.get("q435") is None: return rows
+        kind, pk, dd, pdir = "thumon", "pp", None, "/home/user/labp/gen/lab"
     else:
         if not lab.get("q400"): return rows
         kind = "early" if "Early" in lab.get("kind", "") else ("sunmon" if "Sun-Mon" in lab.get("kind", "") else None); pk, dd, pdir = "pp", "/mnt/project-files/research/labx/draws", "/home/user/labx/gen/lab"
         if kind is None: return rows
     if os.environ.get("KINDS") and kind not in os.environ["KINDS"].split(","): return rows
     cid = str(lab["cid"]); P = lab["P"]; keys = list(P); pos_ = {k: j for j, k in enumerate(keys)}; me = d[d.contest_id == cid]
-    if not len(me) or not os.path.exists(f"{dd}/draws_{cid}.npz"): return rows
-    z = np.load(f"{dd}/draws_{cid}.npz"); assert list(z["ids"]) == keys, cid
+    if not len(me) or (dd and not os.path.exists(f"{dd}/draws_{cid}.npz")): return rows
+    z = np.load(f"{dd}/draws_{cid}.npz") if dd else None
+    if z is not None: assert list(z["ids"]) == keys, cid
     rooms = d[(d.slate_id == me.slate_id.iloc[0]) & (d.max_per_user == 20) & (d.entry_fee == 3)]; bds = [b for b in (board(c) for c in rooms.contest_id) if len(b[0]) >= 100]
     if not bds: return rows
     act = lambda i: (P[i].get("act_fix") if P[i].get("act_fix") is not None else P[i]["act"]) or 0
     X0 = np.stack([np.asarray(lab["X"][k]["ss"], np.float32) for k in keys]); ssm = X0.mean(1); ppm = np.array([float(np.mean(lab["X"][k][pk])) for k in keys])
-    D = {"d0": X0, "d1": z["ss2"].T.astype(np.float32), "d2": z["ss3"].T.astype(np.float32)}
+    D = {"d0": X0, "d1": z["ss2"].T.astype(np.float32), "d2": z["ss3"].T.astype(np.float32)} if z is not None else {"d0": X0}
     for s in SEEDS:
         g = f"{pdir}/genlab_{cid}_{s}_400_avg.pkl"
         if not os.path.exists(g): continue
