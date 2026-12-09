@@ -14,7 +14,7 @@ def job(arg):
     if src == "main": kind, pk, dd, pdir = "main", "props", "/mnt/project-files/research/t375/draws", "/home/user/t375p/pools"
     elif src == "p":
         if lab.get("q435") is None: return rows
-        kind, pk, dd, pdir = "thumon", "pp", None, "/home/user/labp/gen/lab"
+        kind, pk, dd, pdir = "thumon", "pp", "/mnt/project-files/research/labp/draws", "/home/user/labp/gen/lab"
     else:
         if not lab.get("q400"): return rows
         kind = "early" if "Early" in lab.get("kind", "") else ("sunmon" if "Sun-Mon" in lab.get("kind", "") else None); pk, dd, pdir = "pp", "/mnt/project-files/research/labx/draws", "/home/user/labx/gen/lab"
@@ -53,6 +53,8 @@ def job(arg):
                 if "nightf" in os.environ.get("MEANS", "") or "daypf" in os.environ.get("MEANS", ""):
                     base = MO[-1][1]
                     for sh in (1,): MO.append((f"nightf{sh}", np.where(off & nightv, base * (Tv - sh) / Tv, base))); MO.append((f"daypf{sh}", np.where(off & placv, base * (Tv - sh) / Tv, base)))
+            if "dayb" in os.environ.get("MEANS", ""):  # Q478: day-game level shift: skill x1.02 with DST x0.96 (+1 total costs a DST ~0.3 pts), and the reverse as a control
+                skill = np.isin(posv, ["QB", "RB", "WR", "TE"]); MO.append(("dayb", np.where(skill, ppm * 1.02, ppm * .96))); MO.append(("dayr", np.where(skill, ppm * .98, ppm * 1.04)))
             for mn, tgt in [(a, b) for a, b in MO if a in os.environ.get("MEANS", "ss,props").split(",")]:
                 X = Xd * (tgt / mu)[:, None]; T = sum(X[Lj[:, c]] for c in range(9)).T; k50 = selc(L, T.mean(0) + 3 * T.std(0), 50)
                 if len(k50) < 20: continue
