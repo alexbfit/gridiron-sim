@@ -34,6 +34,7 @@ USE_INFO = False
 import os as _os
 NO_SNAP = bool(_os.environ.get('NO_SNAP'))
 BENEF = float(_os.environ.get('BENEF', 0))
+LIVEU = bool(_os.environ.get('LIVEU')); LIVE_U = {}
 def build_team(ao, team, coach, labP, target):
     usage, qbs = ao.players(team)
     T = ao.team(team, coach)
@@ -51,13 +52,15 @@ def build_team(ao, team, coach, labP, target):
             pr['car'] = [.45, .20, .06, .02][min(rk - 1, 3)] if p['pos'] == 'RB' else 0.0
         elif p['pos'] != 'QB' and pr['tgt'] + pr['car'] < 0.005:      # no usage history (rookie / new arrival): seed from the projection
             pr['tgt'] = max(0.01, pr['target'] / 60 * (0.6 if p['pos'] == 'RB' else 1.0)); pr['car'] = max(0.0, pr['target'] / 40) if p['pos'] == 'RB' else 0.0
+        if LIVEU and g in LIVE_U and p['pos'] != 'QB':      # the live sim's own usage shares (already depth/snap/bench adjusted)
+            pr['tgt'], pr['car'] = LIVE_U[g]; pr['live_u'] = True
         players.append(pr); used.add(g)
     if USE_INFO and INFO:
         teams_d = INFO.get('_teams_with_depth', set())
         for pr in players:
             inf = INFO.get(pr.get('gsis'), {})
             pr['p_active'] = inf.get('p_active', 1.0)
-            if 'depth' in inf and team in teams_d:
+            if 'depth' in inf and team in teams_d and not pr.get('live_u'):
                 mlt = info.DEPTH_MULT.get(inf['dpos'], {}).get(inf['depth'], 0.3)
                 pr['tgt'] *= mlt; pr['car'] *= mlt; pr['depth'] = inf['depth']
             if pr['pos'] == 'TE' and 'snap_mult' in inf and not NO_SNAP:
@@ -105,6 +108,9 @@ def run_slate(lab, target, N=10000, iters=4, pilot=2000, seed=7, shocks=(0.12, 0
     global PEN, INFO
     PEN = m.rates_asof(d, S, W)
     INFO = info.week_info(S, W, gms[0].gameday) if USE_INFO else {}
+    global LIVE_U
+    if LIVEU:
+        import liveu; LIVE_U = liveu.live_usage(S, W, str(gms[0].gameday))
     rng = np.random.default_rng(seed); X, diag = {}, {}
     for g in gms:
         t0 = time.time(); h, a = g.home_team, g.away_team

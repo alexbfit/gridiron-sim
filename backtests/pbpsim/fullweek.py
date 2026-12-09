@@ -15,7 +15,10 @@ def week(arg):
     gms = slate.GAMES[(slate.GAMES.season == S) & (slate.GAMES.week == W) & (slate.GAMES.game_type == 'REG') & slate.GAMES.spread_line.notna()]
     d = slate.plays(); M = slate.league(S); ao = AsOf(d, M, S, W); L = E.League(ao.M); slate.PEN = m.rates_asof(d, S, W)
     if slate.USE_INFO:
-        slate.INFO = info.week_info(S, W, gms.gameday.min()); DTEAM.clear(); DTEAM.update(info.depth_team(S, W, gms.gameday.min()))
+        slate.INFO = info.week_info(S, W, gms.gameday.min())
+        if slate.LIVEU:
+            import liveu; slate.LIVE_U = liveu.live_usage(S, W, str(gms.gameday.min()))
+        DTEAM.clear(); DTEAM.update(info.depth_team(S, W, gms.gameday.min()))
     rng = np.random.default_rng(S * 100 + W); rows = []
     recent = ao.h[(ao.h.season == S) | (ao.h.season == S - 1)]
     for _, g in gms.iterrows():

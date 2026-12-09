@@ -1,6 +1,7 @@
 """2026 main slates (weeks 3-12 with Play-Action fields): the live stored matrix (blend means) vs the play-by-play sim
 (pre-game injury/depth info) mean-matched to the same blend means, 3 sim seeds. Re-rank the live builder's 400 candidates
 (seeds 7/11/13) by k3 + 35% cap; grade with DK's own points against the real Play-Action bars."""
+ARMN = __import__('os').environ.get('ARMN', 'pbpi')
 import sys, os, pickle, numpy as np, warnings, json
 warnings.filterwarnings('ignore')
 sys.path.insert(0, '/home/user/gridiron-sim/backtests/harness'); sys.path.insert(0, '/root/pbpsim')
@@ -16,7 +17,7 @@ def lab_of(W):
     date = min(g['gameday'] for g in b['games'].values())
     return {'date': date, 'P': P, 'cid': f'wk{W}'}, b
 def sim(arg):
-    W, seed = arg; fn = f'{OUT}/pbpi_{W}_{seed}.pkl'
+    W, seed = arg; fn = f'{OUT}/{ARMN}_{W}_{seed}.pkl'
     if os.path.exists(fn): return fn
     slate.USE_INFO = True; slate.NO_SNAP = True
     lab, b = lab_of(W); tgt = {i: p['proj'] for i, p in lab['P'].items()}
@@ -35,8 +36,8 @@ def grade():
         lab, b = lab_of(W); P = b['players']; lib.apply_real_points(W, P); bar = BARS[W]
         Ms = {('live', 0): b['matrix']}
         for s in (1, 2, 3):
-            fn = f'{OUT}/pbpi_{W}_{s}.pkl'
-            if os.path.exists(fn): Ms[('pbpi', s)] = pickle.load(open(fn, 'rb'))['Y']
+            fn = f'{OUT}/{ARMN}_{W}_{s}.pkl'
+            if os.path.exists(fn): Ms[(ARMN, s)] = pickle.load(open(fn, 'rb'))['Y']
         for bs in (7, 11, 13):
             f = f'{C}/pool_{W}_{bs}.pkl'
             if not os.path.exists(f): continue
@@ -54,8 +55,8 @@ def grade():
         ks = sorted({k[:3] for k in out if k[2] == N}); base = np.array([out[k + ('live', 0)] for k in ks])
         line = f'n {N:3} ({len({k[0] for k in ks})} wks x 3 pools): live top01 {base[:, 1].sum()} top1 {base[:, 2].sum()} top5 {base[:, 3].mean():.1f}'
         for s in (1, 2, 3):
-            if not all(k + ('pbpi', s) in out for k in ks): continue
-            v = np.array([out[k + ('pbpi', s)] for k in ks]); d = v[:, 3] - base[:, 3]
+            if not all(k + (ARMN, s) in out for k in ks): continue
+            v = np.array([out[k + (ARMN, s)] for k in ks]); d = v[:, 3] - base[:, 3]
             wk = np.array([np.mean([d[j] for j, k in enumerate(ks) if k[0] == W]) for W in sorted({k[0] for k in ks})])
             line += f' | s{s}: top01 {v[:, 1].sum()} top1 {v[:, 2].sum()} top5 {v[:, 3].mean():.1f} (d {wk.mean():+.2f}, wk t {wk.mean() / (wk.std(ddof=1) / np.sqrt(len(wk)) + 1e-9):+.1f}, wks better {(wk > 0).sum()}/{len(wk)})'
         print(line)
