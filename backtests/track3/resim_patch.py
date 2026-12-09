@@ -3,6 +3,7 @@ Arms: split = game SDs by |spread| (<7: TOTAL 13.1 / MARGIN 12.3; >=7: 11.3 / 13
 bump = total + 1.1 (real totals beat the closing line by ~1.1-1.5 in 2024-26); splitbump = both."""
 import sys, re
 src, dst, arm = sys.argv[1:4]; s = open(src).read()
+asof = arm.endswith("_asof"); arm = arm[:-5] if asof else arm   # T3-121, see the ASOF block at the end
 m_old = "margin = np.random.normal(spread, MARGIN_SD, N)"; t_old = "tot = np.maximum(np.random.normal(total, TOTAL_SD, N), 17)"
 assert m_old in s and t_old in s
 if "split" in arm:
@@ -101,4 +102,18 @@ if arm == "deptw":
     s = s.replace(t_old, "sc[pid] = np.where(x > m, m + (x - m) * (1.0 + (0.25 if _POS.get(pid) == 'WR' else TAIL_STRETCH)), x)")
     s = s.replace("    if TAIL_STRETCH > 0:                 # widen", "    _POS = {q['site_player_id']: q['position'] for q in salaries}\n    if TAIL_STRETCH > 0:                 # widen")
     assert "_POS = {" in s
+# T3-121 ASOF (every arm whose name ends in "_asof"): load_context fetches whole seasons of player_game_stats, team_game_stats and
+# player_snaps with no week filter, so a re-sim of a past week sees that week's own box scores and every later one (live runs are
+# unaffected: the future doesn't exist yet). Keep only rows strictly before the slate's (season, week).
+if asof:
+    a_old = '    ctx["logs"] = logs\n'
+    assert a_old in s
+    s = s.replace(a_old, '''    _before = lambda r: (int(r["season"]), int(r["week"])) < (int(season), int(week))
+    logs = [r for r in logs if _before(r)]
+    ctx["team"] = [r for r in ctx["team"] if _before(r)]
+    ctx["logs"] = logs
+''')
+    sn_old = '                ctx["snaps"][(r["player_id"], r["season"], r["week"])] = (r["offense_snaps"], float(r["offense_pct"] or 0))'
+    assert sn_old in s
+    s = s.replace(sn_old, '                if (int(r["season"]), int(r["week"])) < (int(season), int(week)): ' + sn_old.strip())
 open(dst, "w").write(s)
