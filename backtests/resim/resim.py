@@ -14,6 +14,17 @@ import simulate as S  # noqa: E402
 
 tag, msd, tsd, seed, keys = sys.argv[1], float(sys.argv[2]), float(sys.argv[3]), sys.argv[4], sys.argv[5:]
 S.MARGIN_SD, S.TOTAL_SD = msd, tsd
+
+_orig_lc = S.load_context
+def _asof_context(client, season, week, player_ids):
+    """T3-120/121: load_context fetches whole seasons with no week filter, so a past-week re-sim would see that week's own box
+    scores and later ones. Keep only rows strictly before the slate's (season, week)."""
+    ctx = _orig_lc(client, season, week, player_ids); key = (int(season), int(week))
+    b = lambda r: (int(r["season"]), int(r["week"])) < key
+    ctx["logs"] = [r for r in ctx["logs"] if b(r)]; ctx["team"] = [r for r in ctx["team"] if b(r)]
+    ctx["snaps"] = {k: v for k, v in ctx["snaps"].items() if (int(k[1]), int(k[2])) < key}
+    return ctx
+S.load_context = _asof_context
 out = ROOT / "backtests" / "packed" / "resim" / tag
 out.mkdir(parents=True, exist_ok=True)
 for k in keys:

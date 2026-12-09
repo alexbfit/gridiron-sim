@@ -2,7 +2,7 @@ name: resim-sd
 
 # Main track Q204: re-sim the 12/7 DAL@SEA Showdown with base (13.5 / 10.5) vs candidate (12.5 / 13.0) game SDs at a common
 # seed, rebuild the lab matrix as dump_inputs.py does, and commit it to backtests/packed/resim/sd/. simulate.py runs with
-# --dry-run (reads only). Rerun 2. Runs only on a push to a claude/* branch that changes this file.
+# --dry-run (reads only). Rerun 3: as-of context (T3-120 leak fix). Runs only on a push to a claude/* branch that changes this file.
 
 on:
   push:
@@ -28,8 +28,8 @@ jobs:
       - name: Re-sim 12/7 both arms (dry run)
         run: |
           A="--group 157416 --date 2026-12-07 --slate-key DK-2026-13-sddalsea"
-          python backtests/showdown/resim_sd.py base 13.5 10.5 20261209 $A
-          python backtests/showdown/resim_sd.py sd125_130 12.5 13.0 20261209 $A
+          python backtests/showdown/resim_sd.py base_asof 13.5 10.5 20261209 $A
+          python backtests/showdown/resim_sd.py sd125_130_asof 12.5 13.0 20261209 $A
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"

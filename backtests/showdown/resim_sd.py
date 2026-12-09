@@ -19,6 +19,17 @@ ap.add_argument("--group", type=int, required=True); ap.add_argument("--date", r
 ap.add_argument("--seed", type=int, default=7); ap.add_argument("--sims", type=int, default=10000)
 a = ap.parse_args()
 S.MARGIN_SD, S.TOTAL_SD = a.msd, a.tsd
+
+_orig_lc = S.load_context
+def _asof_context(client, season, week, player_ids):
+    """T3-120/121: load_context fetches whole seasons with no week filter, so a past-week re-sim would see that week's own box
+    scores and later ones. Keep only rows strictly before the slate's (season, week)."""
+    ctx = _orig_lc(client, season, week, player_ids); key = (int(season), int(week))
+    b = lambda r: (int(r["season"]), int(r["week"])) < key
+    ctx["logs"] = [r for r in ctx["logs"] if b(r)]; ctx["team"] = [r for r in ctx["team"] if b(r)]
+    ctx["snaps"] = {k: v for k, v in ctx["snaps"].items() if (int(k[1]), int(k[2])) < key}
+    return ctx
+S.load_context = _asof_context
 argv = sys.argv; sys.argv = ["simulate.py", "--slate-key", a.slate_key, "--dry-run", "--seed", a.sim_seed, "--sims", str(a.sims)]
 S.main(); sys.argv = argv
 local = f"sim_{a.slate_key}_full.json.gz"
