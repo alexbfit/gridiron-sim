@@ -707,3 +707,20 @@ t389.py: kickoff windows from nflverse games.csv (late = 16:00+ ET), QBs with pr
 So the sim is calibrated on late vs early QBs, and the tilt comes from the generator (the pool is already late-heavy before ranking). This is likely structural: late windows have fewer games, so stack/game constraints concentrate there.
 t390.py: in selection, cap late-QB lineups at the field's late share x 1.0 / 1.2. n150 +0.4 / +0.1 (2024), +0.1 / 0.0 (2025); n50 +0.7 (t 2.5) / -0.4; n20 +0.8 / +0.3. The cap almost never binds in 2025 (w1/l0).
 Verdict: no lever. The tilt costs nothing we can measure, and the sim is not miscalibrated. Q201 done.
+
+## T3-91 (Q202 scoping): the live sim's game-score split is miscalibrated (12/9 ~02:05Z)
+The live sim (jobs/simulate.py) is a structural play/usage sim with no role-pair correlation table, so Q202's "swap the table" can't be done as written. The links come from the game draw: margin ~ N(spread, MARGIN_SD 13.5), total ~ N(total, TOTAL_SD 10.5), and team points = (total +/- margin)/2.
+- Implied correlation of the two teams' points: (10.5^2 - 13.5^2) / (10.5^2 + 13.5^2) = -0.25.
+- Real (nflverse games.csv, residuals vs closing lines): SD of total 12.5-13.3 and SD of margin 11.5-13.1 in 2022-2026, so the team-score residual correlation is about +0.05 (2022 .14, 2023 -.01, 2024 -.02, 2025 .08, 2026 .11).
+- This one setting explains several measured gaps: opponents' offense corr (live .05 vs real .22, R118), opp QB-QB (live -.01 vs real +.03 to +.27), and DST-own skill links (live +.08 to +.11 vs real -.03 to -.16; the DST scores off opponent points, which the sim makes anti-correlated with own points).
+- Proposed fix (sim inputs only): MARGIN_SD 12.5, TOTAL_SD 13.0. Team-points variance stays about the same (sd 8.55 -> 9.0) and the correlation goes from -0.25 to about +0.04.
+- Pick impact is unknown. A pure offense pace factor (T3-56/65, gfmat) did not move picks at 5 seeds, but that version left DSTs untouched. A fair test needs an offline re-sim of 2026 weeks 3-13 with the new SDs (export-only, no writes to the live tables), then 5-seed generation. Queued as Q203; it needs the sim inputs for past weeks (Supabase, read-only via an Actions workflow).
+
+## T3-92 (Q203) re-sim of 2026 weeks 3-13 with the game-score SDs fixed (12/9 ~02:12Z)
+Workflow .github/workflows/t3-resim.yml on this branch: simulate.py --dry-run --seed 7 --sims 2000 per main slate, arm old (MARGIN_SD 13.5 / TOTAL_SD 10.5) vs new (12.5 / 13.0) through a lab-only env override (SIM_MARGIN_SD / SIM_TOTAL_SD; unset in production). Matrices in backtests/packed/resim/<arm>/. It reads the current DB state, so both arms share the same inputs; compare old vs new only. Side effect: the push touched jobs/simulate.py, which triggered slate-pipeline with no files (it imported nothing, and one run-log row was written). Avoid further simulate.py pushes.
+t392.py:
+- Re-sim old reproduces the live structure (opp offense corr .039 vs live .047; own offense vs own DST .089 vs .085).
+- New: opp offense corr .159 (real ~.22); own offense vs own DST -.011. Pair links move toward real: DST-own RB .10 -> .05, DST-own WR/TE -.02 -> -.04, opp QB-WR .04 -> .06, opp QB-RB -.04 -> .01. Same-team links are unchanged.
+- Re-ranking the live 400 pools (k3 + 35%, gap to hindsight optimum, 3 seeds, n 31) new vs old: n150 +0.8 (t 1.5, w3/l1), n50 +2.2 (t 2.0, w9/l3), n20 +0.6 (t 0.2, w16/l9).
+Verdict: PROMISING. It is a principled calibration fix, every link moves toward real, and the re-rank is positive at all three sizes. Generation test running (genrs.py: pools generated on re-sim old vs new, 5 seeds, 110 pools; genlab2 paused).
+- T3-92b replication on main's independent re-sim (seed 20261209, branch hnk60b backtests/packed/resim/base vs sd125_130), same live pools, n 31: n150 -0.5 (t -0.6), n50 +1.6 (t 1.6, w5/l2), n20 +3.1 (t 1.4, w16/l10). Average of the two re-sims: n150 +0.2, n50 +1.9, n20 +1.8. The n50/n20 sign holds on both draws; these are the sizes the Sunday build uses.
