@@ -1,7 +1,7 @@
 """T3-136b (Q366): pick check. Shrink star-out beneficiaries' boost to k=.40 (fit wk 3-8) by scaling their draws, re-rank live pools (k3 + 35%)."""
 import os, sys, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from t3lib import *  # noqa
-B = pd.read_pickle(f"{C}/q366.pkl"); K = float(sys.argv[1]) if len(sys.argv) > 1 else 0.40
+B = pd.read_pickle(f"{C}/q366{os.environ.get('TAG', '')}.pkl"); K = float(sys.argv[1]) if len(sys.argv) > 1 else 0.40
 out = {}
 for W in range(3, 14):
     b, P, M = week(W); sub = B[B.W == W]; nm = {p["name"] + "|" + p["pos"]: i for i, p in P.items()}

@@ -4,6 +4,16 @@ import os, sys, re, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from t3lib import *  # noqa
 X = pd.read_pickle("/home/user/nfv/q358.pkl"); X = X[X.season == 2026]
 tms = X.groupby(["week", "team", "position"]).miss_same.first()
+PRE = os.environ.get("PRELOCK") == "1"   # T3-136c: tag star-outs from pre-lock pool status only (fresh OUT/D/IR, star = earlier active proj >= 11)
+hist = {}; fresh = {}
+for W in range(3, 14):
+    b, P, M = week(W)
+    for i, p in P.items():
+        k = (p["name"], p["pos"], p["team"]); st = p.get("status") or ""
+        h = hist.setdefault(k, {"proj": [], "out_prev": True})
+        if st in ("OUT", "D", "IR") and not h["out_prev"] and h["proj"] and np.mean(h["proj"]) >= float(os.environ.get("STAR", 11)): fresh[(W, p["team"], p["pos"])] = 1.0
+        if st not in ("OUT", "D", "IR") and (p.get("proj") or 0) > 0: h["proj"].append(p["proj"])
+        h["out_prev"] = st in ("OUT", "D", "IR")
 rows = []
 for W in range(3, 14):
     b, P, M = week(W)
@@ -11,7 +21,7 @@ for W in range(3, 14):
         if p["pos"] not in ("WR", "TE", "RB") or p.get("act") is None: continue
         t = {"LAR": "LA", "WSH": "WAS"}.get(p["team"], p["team"])
         rows.append(dict(W=W, pid=p["name"] + "|" + p["pos"], pos=p["pos"], proj=p["proj"] or 0, sim=p.get("sim_mean") or np.nan,
-                         props=p.get("props") if p.get("props") is not None else np.nan, act=p["act"], msm=float(tms.get((W, t, p["pos"]), 0) or 0)))
+                         props=p.get("props") if p.get("props") is not None else np.nan, act=p["act"], msm=fresh.get((W, p["team"], p["pos"]), 0.0) if PRE else float(tms.get((W, t, p["pos"]), 0) or 0)))
 D = pd.DataFrame(rows)
 base = []
 for r in D.itertuples():
@@ -34,4 +44,4 @@ for s in B.src.unique():
     f, h = fit[fit.src == s], hold[hold.src == s]
     if len(f) >= 5 and len(h) >= 5:
         kb = ks[np.argmin([sse(k, f) for k in ks])]; print(f"  {s}: fit n {len(f)} k {kb:.2f}; hold n {len(h)} mse k1 {sse(1, h):.2f} kfit {sse(kb, h):.2f}")
-B.to_pickle(f"{C}/q366.pkl")
+B.to_pickle(f"{C}/q366{'_pre' if PRE else ''}.pkl")
