@@ -226,3 +226,21 @@ def test_workflow_uses_ensure_and_runs_one_refresh_at_a_time():
 def test_the_9am_retry_is_scheduled_for_both_clocks():
     sql = (ROOT / "supabase" / "pending" / "019_props_retry.sql").read_text()
     assert "'0 13 * * 0'" in sql and "'0 14 * * 0'" in sql and sql.count("'gameday-refresh.yml', 9, 0, '{\"props\":\"true\"}'") == 2
+
+
+def test_partial_markets_are_kept_as_shadow_rows_only(sunday, monkeypatch):
+    """Q486: a player with incomplete core markets (an RB with rush yards + anytime TD, no receiving line) is still
+    skipped for the builder, but his lines are kept as method props_partial for a shadow grade."""
+    rb = next(r for r in book_rows(sunday) if r["position"] == "RB")
+    full = dict(sunday.full)
+    lines, td = full[norm_name(rb["player_name"])]
+    full[norm_name(rb["player_name"])] = ({k: v for k, v in lines.items() if k == "player_rush_yds"}, td)
+    sunday.tables["slate_projections"] = [r for r in sunday.rows("slate_projections") if r["method"] != "props"]
+    api(sunday, monkeypatch, full)
+    assert run_main("props", RUN + ["--force"], monkeypatch) == 0
+    sid = rb["site_player_id"]
+    assert not any(r["method"] == "props" and r["site_player_id"] == sid for r in sunday.rows("slate_projections"))
+    shadow = [r for r in sunday.rows("slate_projections") if r["method"] == "props_partial"]
+    assert [r["site_player_id"] for r in shadow] == [sid]
+    assert shadow[0]["components"]["lines"] == {"rush_yds": lines["player_rush_yds"]} and shadow[0]["components"]["partial"]
+    assert shadow[0]["mean"] == round(props.calibrated("RB", props.raw_points({"player_rush_yds": lines["player_rush_yds"]}, td)), 2)
