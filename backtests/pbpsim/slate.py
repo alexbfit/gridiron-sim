@@ -33,6 +33,7 @@ INFO = {}
 USE_INFO = False
 import os as _os
 NO_SNAP = bool(_os.environ.get('NO_SNAP'))
+BENEF = float(_os.environ.get('BENEF', 0))
 def build_team(ao, team, coach, labP, target):
     usage, qbs = ao.players(team)
     T = ao.team(team, coach)
@@ -61,6 +62,14 @@ def build_team(ao, team, coach, labP, target):
                 pr['tgt'] *= mlt; pr['car'] *= mlt; pr['depth'] = inf['depth']
             if pr['pos'] == 'TE' and 'snap_mult' in inf and not NO_SNAP:
                 pr['tgt'] *= inf['snap_mult']; pr['car'] *= inf['snap_mult']
+    if USE_INFO and INFO and BENEF > 0:
+        # vacated usage: a player ruled Out hands BENEF of his targets / carries to the next man up at his position (depth chart)
+        for pr in players:
+            if pr.get('p_active', 1.0) > 0 or pr['pos'] == 'QB': continue
+            mates = [q for q in players if q is not pr and q['pos'] == pr['pos'] and q.get('p_active', 1.0) > 0]
+            if not mates: continue
+            nxt = min(mates, key=lambda q: (q.get('depth', 9), -(q['tgt'] + q['car'])))
+            nxt['tgt'] += BENEF * pr['tgt']; nxt['car'] += BENEF * pr['car']; pr['tgt'] *= (1 - BENEF); pr['car'] *= (1 - BENEF)
     qb_l = [p for p in players if p['pos'] == 'QB']
     if USE_INFO and INFO:
         act_q = [p for p in qb_l if p.get('p_active', 1) > 0]

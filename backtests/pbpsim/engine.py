@@ -178,7 +178,9 @@ def simulate_game(L, H, A, N, rng, shocks=(0.0, 0.0, 0.0), share_cv=0.25, wind=0
         a = np.nonzero(~done)[0]
         if not len(a): break
         t = off[a]; y = yl[a]; dn = down[a]; tg = togo[a]; ck = clock[a]
-        sd = score[a, t] - score[a, 1 - t]; tmb = tm_vec(ck, ot[a]); th = theta[a, t]
+        sd = score[a, t] - score[a, 1 - t]; tmb = tm_vec(ck, ot[a]); th0 = theta[a, t]
+        thp = th0 + np.array([T[1].get('def_pass', 0.0), T[0].get('def_pass', 0.0)])[t]; thr = th0 + np.array([T[1].get('def_run', 0.0), T[0].get('def_run', 0.0)])[t]
+        th = thp
         hsr = np.where(ot[a], ck, np.where(ck > 1800, ck - 1800, ck))
         opp_to = tos[a, 1 - t]
         kneel = ((sd > 0) & ~ot[a] & (ck <= 1800) & (ck < 40 * (5 - dn) - 38 * opp_to)) | ((hsr < 30) & (sd >= 0) & (y > 50) & (ck > 1800) & ~ot[a])
@@ -288,7 +290,7 @@ def simulate_game(L, H, A, N, rng, shocks=(0.0, 0.0, 0.0), share_cv=0.25, wind=0
                 alive[:, isq] = True                              # the QB slot stays: QB2 takes the snaps after QB1 exits
                 w = Rk['cw'][ai] * np.where(y[jj, None] <= 5, Rk['glm'][None, :], 1.0) * alive
                 c = np.cumsum(w, 1); u = rng.random(len(jj)) * c[:, -1]; r = np.minimum((c < u[:, None]).sum(1), len(Rk['ru']) - 1)
-                pz = Rk['cpos'][r]; row = L.run.sample(L.run_code[pz, zb[jj], dc[jj]], rng); g = scale_gain(row, Rk['cypc'][r] * np.exp(th[jj]), y[jj], rng); gain[jj] = g; td[jj] = g >= y[jj]
+                pz = Rk['cpos'][r]; row = L.run.sample(L.run_code[pz, zb[jj], dc[jj]], rng); g = scale_gain(row, Rk['cypc'][r] * np.exp(thr[jj]), y[jj], rng); gain[jj] = g; td[jj] = g >= y[jj]
                 fl = (row[:, 1] > 0) & ~td[jj]; turn[jj[fl]] = True; gi = Rk['cgi'][r]
                 gi = np.where(gi == q1[k], passer(ai, k, ck[jj]), gi); yy = np.minimum(g, y[jj])
                 st['car'][ai, gi] += 1; st['cyd'][ai, gi] += yy; st['ctd'][ai, gi] += td[jj]; st['fum'][ai[fl], gi[fl]] += 1; fuml[ai[fl], k] += 1

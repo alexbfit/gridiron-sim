@@ -1,7 +1,10 @@
 """As-of team / coach / player tendencies for a slate week (season S, week W): uses only REG plays before (S, W)."""
 import numpy as np, pandas as pd, re, unicodedata
 import models as m
-DECAY, PRIOR_W, MAXG = 0.90, 0.5, 20
+import os
+DECAY, PRIOR_W, MAXG = float(os.environ.get('DECAY', 0.90)), 0.5, 20
+ALPHA_AY = float(os.environ.get('ALPHA_AY', 0.0))
+DEF = bool(os.environ.get('DEF'))
 
 def nk(s):
     s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
@@ -52,6 +55,23 @@ class AsOf:
             M['_go_res'] = pd.concat([M['_go_res'], f4[['season', 'week', 'game_id', 'posteam', 'coach', 'play_type']].assign(p_go=P4[:, 0])], ignore_index=True)
             self.M = M
 
+    def defense(self, team):
+        """as-of pass / run defense: log ratio of yards allowed per dropback / designed run to the league average in the same
+        zone and down class, recency weighted and shrunk; halved (part of it is the offenses faced)."""
+        s = self.s; x = s[s.defteam == team]
+        if not len(x): return 0.0, 0.0
+        keys = sorted({(a, b) for a, b in zip(x.season, x.week)}, reverse=True)[:MAXG]; wk = dict(zip(keys, game_w(keys, self.S)))
+        x = x[[k in wk for k in zip(x.season, x.week)]]; w = np.array([wk[k] for k in zip(x.season, x.week)])
+        if not hasattr(self, '_lg'):
+            self._lg = s.groupby(['pass', 'z', 'dc']).yards_gained.mean().to_dict()
+        e = np.array([self._lg.get((p, z, d), 5.0) for p, z, d in zip(x['pass'], x.z, x.dc)]); yv = x.yards_gained.fillna(0).values
+        out = []
+        for flag, k in ((1, 300.0), (0, 250.0)):
+            m_ = (x['pass'].values == flag); W_ = w[m_].sum()
+            r = ((w[m_] * yv[m_]).sum() + k * 1.0 * (w[m_] * e[m_]).sum() / max(W_, 1e-9)) / ((w[m_] * e[m_]).sum() + k * (w[m_] * e[m_]).sum() / max(W_, 1e-9)) if W_ > 0 else 1.0
+            out.append(0.5 * float(np.log(max(r, .5))))
+        return tuple(out)
+
     def team(self, team, coach):
         """pace multiplier on seconds per inbounds play (neutral), from the team's last games."""
         g = self.h[(self.h.posteam == team)].copy()
@@ -62,7 +82,8 @@ class AsOf:
         lg = 36.0
         pace = (float((w * g.el).sum()) + 150 * lg) / (w.sum() + 150) / lg if len(g) else 1.0
         co = coach_offsets(self.M, self.S, self.W, [coach]).get(coach, {})
-        return {'pace': pace, 'pass_off': co.get('pass', 0.0), 'go_off': co.get('go', 0.0)}
+        dp, dr = self.defense(team) if DEF else (0.0, 0.0)
+        return {'pace': pace, 'pass_off': co.get('pass', 0.0), 'go_off': co.get('go', 0.0), 'def_pass': dp, 'def_run': dr}
 
     def players(self, team):
         """usage and efficiency for every player who touched the ball for `team` (current team only for usage)."""
@@ -75,6 +96,7 @@ class AsOf:
         drop = (t['pass'] == 1); att = t[drop & (t.sack != 1) & (t.qb_scramble != 1) & t.receiver_player_id.notna()]
         des = t[(t.rush == 1) & (t.qb_scramble != 1) & t.rusher_player_id.notna()]
         team_tg = att.groupby(['season', 'week']).size(); team_ca = des.groupby(['season', 'week']).size()
+        team_ay = att.assign(a=att.air_yards.clip(lower=0).fillna(0)).groupby(['season', 'week']).a.sum()
         team_rz = att[att.yardline_100 <= 10].groupby(['season', 'week']).size(); team_gl = des[des.yardline_100 <= 5].groupby(['season', 'week']).size()
         pos = m.player_pos(); out = {}
         def share(rows, tot, pid_col, pid):
@@ -94,6 +116,11 @@ class AsOf:
             T = sum(wi * f(team_tg, g) for wi, g in zip(w, gms)) or 1; Cc = sum(wi * f(team_ca, g) for wi, g in zip(w, gms)) or 1
             TR = sum(wi * f(team_rz, g) for wi, g in zip(w, gms)); GL = sum(wi * f(team_gl, g) for wi, g in zip(w, gms))
             ts = sum(wi * f(ntg, g) for wi, g in zip(w, gms)) / T; cs = sum(wi * f(nca, g) for wi, g in zip(w, gms)) / Cc
+            if ALPHA_AY > 0:      # air-yards share (WOPR idea): a steadier read of a receiver's role than raw targets
+                ay = tg.assign(a=tg.air_yards.clip(lower=0).fillna(0)).groupby(['season', 'week']).a.sum()
+                TA = sum(wi * f(team_ay, g) for wi, g in zip(w, gms)) or 1
+                ays = sum(wi * f(ay, g) for wi, g in zip(w, gms)) / TA
+                if ts > 0: ts = (1 - ALPHA_AY) * ts + ALPHA_AY * ays
             rz = sum(wi * f(nrz, g) for wi, g in zip(w, gms)); gl = sum(wi * f(ngl, g) for wi, g in zip(w, gms))
             # red-zone multiplier: share of team RZ targets vs overall share, shrunk (k = 8 team RZ targets)
             rzm = ((rz + 8 * ts) / (TR + 8)) / max(ts, 1e-4) if ts > 0 else 1.0
