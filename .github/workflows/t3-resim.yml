@@ -26,18 +26,19 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
-      - name: Re-sim weeks 3-13, Q330 arms (team-yards model; base control; ydsnew on the new SDs), seed 7
+      - name: Re-sim weeks 3-13, Q330 debug arm (per-team coupling factor and raw yard components), seed 7
         run: |
-          for ARM in base yds ydsm ydsnew; do
+          for ARM in dbg; do
             mkdir -p backtests/packed/resim/$ARM
             python backtests/track3/resim_patch.py jobs/simulate.py "jobs/simulate_$ARM.py" "$ARM"
           done
           for W in 03 04 05 06 07 08 09 10 11 12 13; do
             K="DK-2026-$W-main"
-            for ARM in base yds ydsm ydsnew; do
+            for ARM in dbg; do
               if [ "$ARM" = ydsnew ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
               ( cd "$RUNNER_TEMP" && python "$GITHUB_WORKSPACE/jobs/simulate_$ARM.py" --slate-key "$K" --dry-run --seed 7 --sims 2000 > "log_${K}_$ARM.txt" 2>&1 ) || { echo "fail $K $ARM"; tail -20 "$RUNNER_TEMP/log_${K}_$ARM.txt"; continue; }
               cp "$RUNNER_TEMP/sim_$K.json.gz" "backtests/packed/resim/$ARM/sim_$K.json.gz"
+              grep Q330DBG "$RUNNER_TEMP/log_${K}_$ARM.txt" > "backtests/packed/resim/$ARM/dbg_$K.txt" || true
               tail -1 "$RUNNER_TEMP/log_${K}_$ARM.txt"
             done
           done
@@ -46,4 +47,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add backtests/packed/resim
-          git diff --cached --quiet || { git commit -m "t3 resim: 2026 wk 3-13 Q330 team-yards arms [skip ci]"; git pull --rebase -q || true; git push; }
+          git diff --cached --quiet || { git commit -m "t3 resim: 2026 wk 3-13 Q330 debug arm [skip ci]"; git pull --rebase -q || true; git push; }
