@@ -40,7 +40,7 @@ def hybrid3(X, L, z, pl):
         n2, _ = near_multi(X[m], L, fracs=(.97,)); o2 = np.lexsort((-z["mean"], -n2[.97].astype(float)))
         j = next(int(j) for j in o2 if int(j) not in out and int(z["L"][j, 0]) not in caps); out.append(j); caps.add(int(z["L"][j, 0]))
     return out
-def strat(X, L, z, pl, n, cptd=False):
+def strat(X, L, z, pl, n, cptd=False, mask=None):
     ords = []
     for m in thirds(X, pl):
         n2, _ = near_multi(X[m], L, fracs=(.97,)); ords.append([int(j) for j in np.lexsort((-z["mean"], -n2[.97].astype(float)))[:5000]])
@@ -51,7 +51,7 @@ def strat(X, L, z, pl, n, cptd=False):
             o = ords[t]
             while ptr[t] < len(o):
                 j = o[ptr[t]]; ptr[t] += 1
-                if j in seen: continue
+                if j in seen or (mask is not None and not mask[j]): continue
                 if cptd and caps[int(z["L"][j, 0])] >= max(2, n // 6): continue
                 seen.add(j); out.append(j); caps[int(z["L"][j, 0])] += 1; break
     return out
