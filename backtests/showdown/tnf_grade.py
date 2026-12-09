@@ -27,7 +27,7 @@ def one_cpt(order, z, n):
         six.add(s6); out.append(int(j))
         if len(out) == n: break
     return out
-mats = {"orig": (X0, z0), "kd": (recorr(X0.astype(np.float32), pl, "kd")[0], z0), "kfix": kfix(X0)}
+mats = {"orig": (X0, z0), "kd": (recorr(X0.astype(np.float32), pl, "kd")[0], z0), "kdK": (recorr(X0.astype(np.float32), pl, "kdK")[0], z0), "kfix": kfix(X0)}
 pf = mc / max(mc.sum(), 1e-9)
 for mat, (X, z) in mats.items():
     agg = {}

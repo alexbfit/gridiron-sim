@@ -19,6 +19,7 @@ def recorr(X, pl, mode='all'):
         for j in range(n):
             if i == j: continue
             a, b = pl[i], pl[j]; ps = {a["pos"], b["pos"]}; v = None
+            if mode == "kdK" and "K" not in ps: continue   # Q402: kicker rows only (R175: the DST rows alone don't help)
             if ps & {"K", "DST"}:
                 s_, o_ = (a, b) if a["pos"] in ("K", "DST") else (b, a); same = s_["team"] == o_["team"]; orb = o_["pos"] == "RB" and rk[j if o_ is b else i] == 0
                 if s_["pos"] == "K" and o_["pos"] == "DST": v = .23 if same else None
@@ -27,7 +28,7 @@ def recorr(X, pl, mode='all'):
                 elif s_["pos"] == "DST": v = (.04 if orb else None) if same else (-.46 if o_["pos"] == "QB" else -.28 if o_["pos"] in ("RB", "WR", "TE") and o_["pos"] != "K" else None)
                 if v is not None: C1[i, j] = v
                 continue
-            if mode == "kd": continue
+            if mode in ("kd", "kdK"): continue
             if a["team"] == b["team"]:
                 if ps == {"QB", "WR"}: w = i if a["pos"] == "WR" else j; v = .39 if rk[w] == 0 else .34
                 elif ps == {"QB", "TE"}: v = .27
