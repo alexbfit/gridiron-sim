@@ -605,3 +605,53 @@ Progress metric: held-out weeks where the max-entry (150) set contains a 1st-pla
   quantile ladder (p25..p99, tails extended) on a Gaussian copula with R76 role correlations + DST rules. Three means on the
   same draws: ss, props (7am props from synthv, SS where missing; ~50% of players have props), avg.
 - Pools: offline builder copy (live rules, min-uniq 3, TE 1, 35% usage block) on the avg means, 400 per slate-seed.
+
+## T3-75 (~22:45Z, 1 seed): ranking means on the real 2024-25 Milly fields (track3/t375.py)
+- Seed-7 pools, 15 + 17 slates: vs SS-mean k3 ranking, props-mean ranking n 150 -3.2 | -0.4, n 50 +0.4 | -4.8 (t -2.1), n 20
+  -2.9 | -5.0; avg n 150 -2.2 | +1.1, n 50 +2.1 | -1.3, n 20 +2.3 | +2.6 (2024 | 2025). No 1st-place score in any arm; live
+  baseline gap to 1st about -37 (n 150), -45 (n 50), -55 (n 20).
+
+## T3-76 (~23:55Z, 3 seeds + partial 4th; Q169): live classic rules re-graded on 32 real Milly fields 2024-25 (track3/t376.py)
+- Pools: genlab (offline builder copy) on the 50/50 means; live = k3 + 35% on SS-mean draws. Paired gap to 1st, 2024 (tune)
+  | 2025 (hold), ~51 slate-seeds each; top-1% count change summed.
+- n 150: floor f 0.8 +2.2 (t 2.1, 18 / 4, top-1% +21) | +0.6 (t 0.6, -10); floor f 1.2 +0.7 | +1.7 (t 1.6, +9); k2 +0.4 | +0.7;
+  k4 +0.5 | +0.4; cap 25% -2.3 (t -2.9) | -1.0; cap 45% -1.7 | +0.2; avg means -0.5 | +0.8; props means -1.1 | 0.0.
+- n 50: floor 0.8 +1.4 | -1.6; floor 1.2 +1.3 | -1.4; k4 +2.7 (t 2.8) | -1.9 (t -2.3); cap 25% +0.9 | -2.7 (t -3.0); props
+  +0.1 | -2.3. n 20: floor 0.8 / 1.2 +3.0 / +3.1 | -1.0 / -0.2; avg +0.6 | +1.3; props -2.4 | -1.4.
+- Read: on real fields k3 + 35% stays the best ranking (no alternative wins both seasons except tiny k2 / k4 at 150). The
+  QB-game floor is positive at n 150 in both seasons (f 1.2: +0.7 / +1.7; f 0.8: +2.2 / +0.6), matching 2026 (+1.0) and the
+  synthetic sets: a small, consistent n-150 gain (about +1 to +2 points of gap). At n 50 / 20 it helps in 2024 and hurts in
+  2025. Props / SaberSim mean shifts are not supported on real fields. 5-seed confirmation running.
+
+## T3-77 (~00:10Z, Q156 follow-up): de-sharpen the sim on the real Milly lab (track3/t377.py)
+- Roadmap Q156: SS-ladder draws are ~2x overconfident about which lineups reach the real top 0.1% (slope ~0.5, both years);
+  our 2026 live sim barely separates the real top 0.1% from the rest (Q156b). Here: extra noise on the SS-mean draws, mean
+  kept: idiosyncratic per player-draw x exp(s z - s^2/2), s .2 / .35 / .5 (i), or a per-game common factor g .15 / .3 (g).
+  Re-rank the genlab pools (k3 + 35%), ~55 slate-seeds per season, paired vs live, 2024 | 2025:
+  n 150: i.2 +0.4 | -0.4; i.35 +1.0 | +0.1; i.5 +1.2 | +0.6; g.15 +0.5 | +1.1 (t 1.6); g.3 +1.4 | +0.8 (top-1% +29 | -3).
+  n 50: i.2 +2.0 | -1.4 (t -2.0); i.35 +1.4 | -1.6; i.5 +0.7 | -2.9 (t -2.3); g.15 +2.6 | -1.9 (t -2.0); g.3 +2.3 | -1.0.
+  n 20: i.35 +3.3 (t 3.0) | +1.6; g.15 +2.1 | +0.1; others mixed in 2025.
+- Read: a noisier sim helps a little at n 150 in both seasons (like the QB-game floor: both spread the 150 wider) but hurts
+  n 50 in the 2025 hold-out. Not a fix by itself; reliability-slope check of these matrices goes to the roadmap's q156 script.
+
+## T3-76/77 5-seed confirmation (12/9 ~01:10Z)
+Same setup as T3-76/77, seeds 7/11/13/17/19 (n 85 per season = 17 labs x 5 seeds; avg means, live k3 + 35%, real Milly fields). Paired gap to 1st vs live:
+- n150: floor0.8 2024 +2.9 (t 3.1) / 2025 +0.8 (t 1.1); floor1.2 +1.7 (t 1.6) / +1.9 (t 2.3); k2 +1.2 / +0.4; k4 +0.8 / +0.4; cap25 -1.7 / -1.2 (worse); cap45 -0.9 / 0.0; props means -1.0 / -1.0.
+- n50: floor0.8 +1.7 / -0.8; floor1.2 +1.6 / -0.1; k2 +0.9 (t 2.1) / +0.8 (t 1.3); k4 +1.9 / -1.0.
+- n20: floors +1.9-2.3 / ~0; k2 -0.6 / +2.0.
+- Noise arms (T3-77): g0.15 n150 +0.7 (t 1.9) / +1.2 (t 2.0), n50 +2.2 / -0.1, n20 +1.7 / +2.2; g0.3 and i0.2-0.5 fade or flip in 2025 at n50.
+Verdict: QB-game floor f 1.2 is the only rule that holds out at n150 (2025 +1.9, t 2.3, top-1% picks +8), still ~flat at n50/20. g0.15 (small per-game common factor on the draws) is a weak both-season lead. 35% cap confirmed again (25% clearly worse). Nothing at the breakthrough level; still 0 held-out 1st places.
+
+## T3-78 SaberSim solved actuals: QB/DST not identified (12/9 ~01:05Z) — DATA BUG
+ssload solves each rostered player's actual from lineup totals. Every DK classic lineup has exactly 1 QB and 1 DST, so QB+c / DST-c fits every lineup total equally: the solved QB and DST actuals are off by a slate constant. Checked vs nflverse DK QB points (ps<yr>w.csv): the shift is an exact constant per slate (median-abs spread 0.00 on all 32 labs), c = 3.5 to 7.7 (QBs too LOW, DSTs too HIGH by c). Before the fix rostered QBs averaged 11.6 vs 16.9 proj; after, 17.7 vs 16.9 (2024).
+- Lineup totals and all lineup-level grading (gap to 1st, top-1% counts, T3-75..77, RM/R lab grading) are UNAFFECTED.
+- Player-level analyses of QB or DST actuals from the archive are biased: projection accuracy by position, calibration tables, winner-attribute QB/DST points, QB-stack correlation from actuals.
+- Fix: track3/ssfix.py (copy in research/t375/) writes P[i]['act_fix'] and lab['qb_shift'] into each lab_<cid>.pkl. For ssload itself, anchor QBs to nflverse (or any external QB/DST number) per slate.
+Corrected calibration of the SS ladder (proj >= 4, act_fix): >p90 share 2024 | 2025: QB .145 | .111, RB .106 | .132, WR .151 | .119, TE .135 | .118, DST .070 | .066 (DST overprojected: act 4.1 vs ss 6.3). WR upper tail thin on the SS ladder too, matching main R157 on the live sim.
+
+## T3-79 WR tail widening / position mean refit, re-rank only (12/9 ~01:05Z)
+Main R157 lead. Re-ranked the 5-seed avg genlab pools on SS draws with: WR stretch above median x1.3 / x1.6, WR+TE x1.3, position mean scale fit on 2024 (posm: QB x1.05, RB x.92, WR x1.07, TE x1.03, DST x.65), posm+wr1.3. Paired vs live, 2024 | 2025 (n 85 each):
+- n150: wr1.3 +0.4 | +0.7 (top1% +17 | -15); wr1.6 +0.3 | +1.4 (t 1.5; top1% +12 | -12); wrte1.3 +0.6 | +0.8; posm +0.3 | -0.4; posm+wr1.3 +0.5 | +0.1.
+- n50: wr1.6 +2.9 (t 2.5) | +0.2; wr1.3 +1.5 | -0.3; posm -0.1 | -1.7.
+- n20: wr1.3 +1.9 | +2.7 (t 2.1); others mixed.
+Verdict: position mean refit rejected (hurts 2025). WR tail widening: small gap gains, but 2025 top-1% pick counts drop at n150, so not adopted from re-rank alone. Fair test is generation on the widened draws (pool composition changes); queued after genlab2 (stk3/g5), 3 seeds.
