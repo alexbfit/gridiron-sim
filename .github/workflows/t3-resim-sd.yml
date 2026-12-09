@@ -1,0 +1,38 @@
+name: t3-resim-sd
+
+# Track 3 Q331: re-sim the 12/7 DAL@SEA Showdown (simulate.py --dry-run, reads only) with base SDs, Q203 SDs, and Q203 SDs + the
+# Q330 calibration pack (backtests/track3/resim_sd_t3.py --pack dep), common seed; commits lab matrices to backtests/packed/resim/sd/.
+# Runs only on a push to a claude/* branch that changes this file.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/t3-resim-sd.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  resim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Re-sim 12-7 three arms (dry run)
+        run: |
+          A="--group 157416 --date 2026-12-07 --slate-key DK-2026-13-sddalsea"
+          python backtests/track3/resim_sd_t3.py t3base 13.5 10.5 20261209 $A
+          python backtests/track3/resim_sd_t3.py t3sd 12.5 13.0 20261209 $A
+          python backtests/track3/resim_sd_t3.py t3dep 12.5 13.0 20261209 $A --pack dep
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add backtests/packed/resim/sd
+          git diff --cached --quiet || { git commit -m "t3 Q331: 12/7 Showdown re-sim arms [skip ci]"; git pull --rebase; git push; }
