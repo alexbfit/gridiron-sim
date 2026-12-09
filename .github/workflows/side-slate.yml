@@ -24,6 +24,10 @@ on:
         description: "slate key suffix, e.g. thu, sat, tg (not main)"
         required: true
         default: "side"
+      ss_file:
+        description: "optional: repo path of a SaberSim CSV export (Name, Team, Pos, SS Proj) to build this slate on SaberSim 1.0 (only inside this run; nothing is committed). test-avg = DK AvgPointsPerGame, for testing"
+        required: false
+        default: ""
       props:
         description: "also fetch sportsbook player props (costs Odds API credits; Kalshi is always fetched, free)"
         required: false
@@ -41,6 +45,7 @@ jobs:
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       GROUP: ${{ github.event.inputs.group }}
       STYPE: ${{ github.event.inputs.slate_type }}
+      SS_FILE: ${{ github.event.inputs.ss_file }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -112,9 +117,31 @@ jobs:
         run: |
           python jobs/project.py --slate-key "$KEY"
           python jobs/simulate.py --slate-key "$KEY"
+      - name: SaberSim projections for this slate (optional; runner only)
+        if: ${{ github.event.inputs.ss_file != '' }}
+        run: |
+          # ext_projections.py looks for data/projections/DK-<season>-<WW>-main_sabersim.csv. The copy lives only in this runner,
+          # so the Sunday MAIN build (a separate run) never sees it.
+          SEASON=$(echo "$KEY" | cut -d- -f2); WK=$(echo "$KEY" | cut -d- -f3)
+          DEST="data/projections/DK-${SEASON}-${WK}-main_sabersim.csv"; mkdir -p data/projections
+          if [ "$SS_FILE" = "test-avg" ]; then
+            python - "$CSV" "$DEST" <<'PY'
+          import csv, sys
+          rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")))
+          with open(sys.argv[2], "w", newline="") as f:
+              w = csv.writer(f); w.writerow(["Name", "Team", "Pos", "SS Proj"])
+              for r in rows: w.writerow([r["Name"], r["TeamAbbrev"], r["Position"], r["AvgPointsPerGame"]])
+          print(f"test SaberSim file from DK AvgPointsPerGame: {len(rows)} rows")
+          PY
+          else
+            [ -f "$SS_FILE" ] || { echo "ss_file $SS_FILE not found in the repo"; exit 1; }
+            head -1 "$SS_FILE" | grep -q "SS Proj" || { echo "ss_file has no 'SS Proj' column:"; head -1 "$SS_FILE"; exit 1; }
+            cp "$SS_FILE" "$DEST"
+          fi
+          echo "SaberSim file -> $DEST ($(($(wc -l < "$DEST") - 1)) players)"; echo "SS_SETUP=--setup sabersim" >> "$GITHUB_ENV"
       - name: Build lineups (same GPP settings as the Sunday build)
         run: |
-          SS=$(python jobs/ext_projections.py --slate-key "$KEY" --out-dir "$RUNNER_TEMP/side" --json "$RUNNER_TEMP/side/setup.json") || SS=""
+          SS=$(python jobs/ext_projections.py --slate-key "$KEY" --out-dir "$RUNNER_TEMP/side" --json "$RUNNER_TEMP/side/setup.json" $SS_SETUP) || SS=""
           echo "projection setup flags: ${SS:-<none: props + sim defaults>}"
           python jobs/build_lineups.py --slate-key "$KEY" --contest gpp --n 50 --candidates 8 --stack 2 --bringback \
             --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 $SS \
