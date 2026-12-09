@@ -30,7 +30,8 @@ S.main(); sys.argv = argv
 local = f"sim_{a.slate_key}_full.json.gz"
 class _R:
     def read(self): return open(local, "rb").read()
-rows = sd.load_salaries(a.group, None)
+_pk = os.path.join(paths.PACKED, "showdown", a.date, "inputs.json")   # DK's draft-group CSV drops CPT rows after the slate: use the stored copy
+rows = json.load(open(_pk))["salaries"] if os.path.exists(_pk) else sd.load_salaries(a.group, None)
 teams = sorted({r["TeamAbbrev"] for r in rows})
 home, spread, total = sd.game_line(teams, dt.date.fromisoformat(a.date))
 away = [t for t in teams if t != home][0]

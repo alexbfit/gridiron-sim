@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
-      - name: Re-sim 12-7 three arms (dry run)
+      - name: Re-sim 12-7 three arms (dry run, stored salaries)
         run: |
           A="--group 157416 --date 2026-12-07 --slate-key DK-2026-13-sddalsea"
           python backtests/track3/resim_sd_t3.py t3base 13.5 10.5 20261209 $A
