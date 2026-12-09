@@ -102,6 +102,13 @@ if arm == "deptw":
     s = s.replace(t_old, "sc[pid] = np.where(x > m, m + (x - m) * (1.0 + (0.25 if _POS.get(pid) == 'WR' else TAIL_STRETCH)), x)")
     s = s.replace("    if TAIL_STRETCH > 0:                 # widen", "    _POS = {q['site_player_id']: q['position'] for q in salaries}\n    if TAIL_STRETCH > 0:                 # widen")
     assert "_POS = {" in s
+# T3-124 tdc: couple team TDs to the simulated score. Live: tds ~ Poisson(own / 8.8), so given the score the TD count has variance
+# ~2.7 at 24 pts; real 2022-26 offensive TDs given points: mean -0.49 + 0.127 x pts, variance .21 / .30 / .37 / .50 / 1.0 at
+# 0-10 / 10-17 / 17-24 / 24-31 / 31+ pts. Draw tds = max(0, round(m + N(0, sd))) with var(pts) = .15 + .018 x pts (less 1/12 for rounding).
+if arm == "tdc":
+    td_old = "tds = np.random.poisson(np.maximum(own, 0) / PTS_PER_TD)"
+    assert td_old in s
+    s = s.replace(td_old, "tds = np.maximum(np.round(np.maximum(-0.49 + 0.127 * np.maximum(own, 0), 0) + np.random.normal(0, 1, N) * np.sqrt(np.maximum(0.15 + 0.018 * np.maximum(own, 0) - 1 / 12, 0.05))), 0).astype(int)")
 # T3-121 ASOF (every arm whose name ends in "_asof"): load_context fetches whole seasons of player_game_stats, team_game_stats and
 # player_snaps with no week filter, so a re-sim of a past week sees that week's own box scores and every later one (live runs are
 # unaffected: the future doesn't exist yet). Keep only rows strictly before the slate's (season, week).
