@@ -138,10 +138,14 @@ jobs:
             head -1 "$SS_FILE" | grep -q "SS Proj" || { echo "ss_file has no 'SS Proj' column:"; head -1 "$SS_FILE"; exit 1; }
             cp "$SS_FILE" "$DEST"
           fi
-          echo "SaberSim file -> $DEST ($(($(wc -l < "$DEST") - 1)) players)"; echo "SS_SETUP=--setup sabersim" >> "$GITHUB_ENV"
+          echo "SaberSim file -> $DEST ($(($(wc -l < "$DEST") - 1)) players)"; echo "SS_SETUP=1" >> "$GITHUB_ENV"
       - name: Build lineups (same GPP settings as the Sunday build)
         run: |
-          SS=$(python jobs/ext_projections.py --slate-key "$KEY" --out-dir "$RUNNER_TEMP/side" --json "$RUNNER_TEMP/side/setup.json" $SS_SETUP) || SS=""
+          if [ -n "$SS_SETUP" ]; then
+            SS=$(python jobs/ext_projections.py --slate-key "$KEY" --out-dir "$RUNNER_TEMP/side" --setup sabersim --json "$RUNNER_TEMP/side/setup.json") || SS=""
+          else
+            SS=$(python jobs/ext_projections.py --slate-key "$KEY" --out-dir "$RUNNER_TEMP/side" --json "$RUNNER_TEMP/side/setup.json") || SS=""
+          fi
           echo "projection setup flags: ${SS:-<none: props + sim defaults>}"
           python jobs/build_lineups.py --slate-key "$KEY" --contest gpp --n 50 --candidates 8 --stack 2 --bringback \
             --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 $SS \
