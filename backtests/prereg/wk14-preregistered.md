@@ -84,7 +84,7 @@ PR 14 (MARGIN_SD 12.5 / TOTAL_SD 13.0) merged with Alex's OK, squash b32be90. Fr
 
 - (12/9 17:57Z) Alex on the roadmap card: "Keep Sun-Mon, skip Early". Sunday 12/13 REAL entries: Sun-Mon $3 20-max room only (arm 13, t3x4+8, our projections). Arm 12 (Early) is now a no-entry shadow, graded the same way. Arm 14 (SaberSim) stays a shadow. Main slate unchanged.
 
-## Appended 2026-12-09 ~22:00Z by main (researcher Q453; BEFORE TNF 12/10 kickoff and any week-14 result; arms above unchanged)
+## Appended 2026-12-09 ~21:50Z by main (researcher Q453; BEFORE TNF 12/10 kickoff and any week-14 result; arms above unchanged)
 ### Primary metric, seeds and pass bar for every TNF 12/10 Showdown variant (a)-(n) and week-14 arms 12-14
 Why: T3-144 (re-sim seeds matter), Q443 (lab draw sets add ~38 points of noise), Q424 (mean field percentile has ~1.5x the power of ROI). These rules are fixed now and can't be changed after a result is seen.
 
