@@ -4,6 +4,7 @@ Kinds: main (T3-75), sunmon, early (q400 labx). Plans top20 (distinct) vs t3x4+8
 import os, sys, glob, pickle, numpy as np, pandas as pd
 from multiprocessing import Pool
 from q279 import selc, board, prize, d
+from q424 import pct
 SEEDS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "7,11,13").split(",")]
 I = np.arange(20); PL = {"top20": I, "t3x4+8": np.r_[np.tile(I[:3], 4), I[3:11]]}
 SRC = [(f, "main") for f in sorted(glob.glob("/home/user/t375b/labs/lab_*.pkl"))] + [(f, "x") for f in sorted(glob.glob("/home/user/labx/lab_*.pkl"))]
@@ -39,7 +40,7 @@ def job(arg):
                 if len(k50) < 20: continue
                 for pl, ix in PL.items():
                     a = A[np.array(k50[:20])][ix]
-                    for pts, pay in bds: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, draw=dn, means=mn, plan=pl, prize=prize(a, pts, pay).sum(), cost=60.0))
+                    for pts, pay in bds: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, draw=dn, means=mn, plan=pl, prize=prize(a, pts, pay).sum(), cost=60.0, mp=pct(a, pts).mean()))
     return rows
 if __name__ == "__main__":
     rows = []
