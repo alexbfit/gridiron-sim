@@ -24,13 +24,16 @@ S.main(); sys.argv = argv
 local = f"sim_{a.slate_key}_full.json.gz"
 class _R:
     def read(self): return open(local, "rb").read()
-bl.urllib.request.urlopen = lambda *x, **k: _R()
 rows = sd.load_salaries(a.group, None)
 teams = sorted({r["TeamAbbrev"] for r in rows})
 home, spread, total = sd.game_line(teams, dt.date.fromisoformat(a.date))
 away = [t for t in teams if t != home][0]
 implied = {home: (total + spread) / 2, away: (total - spread) / 2}
-slate, board, _, _, matrix = bl.load_board(get_client(), a.slate_key, full=True)
+_orig = urllib.request.urlopen; urllib.request.urlopen = lambda *x, **k: _R()   # only load_board's matrix fetch reads the local file
+try:
+    slate, board, _, _, matrix = bl.load_board(get_client(), a.slate_key, full=True)
+finally:
+    urllib.request.urlopen = _orig
 P, names, X = sd.from_pipeline(rows, board, matrix, implied, {}, 0.85, a.sims, np.random.default_rng(a.seed))
 out = os.path.join(paths.PACKED, "resim", "sd", a.date, a.arm); os.makedirs(out, exist_ok=True)
 json.dump(dict(arm=a.arm, margin_sd=a.msd, total_sd=a.tsd, sim_seed=a.sim_seed, names=names, players=P,

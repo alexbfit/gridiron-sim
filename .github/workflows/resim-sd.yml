@@ -2,7 +2,7 @@ name: resim-sd
 
 # Main track Q204: re-sim the 12/7 DAL@SEA Showdown with base (13.5 / 10.5) vs candidate (12.5 / 13.0) game SDs at a common
 # seed, rebuild the lab matrix as dump_inputs.py does, and commit it to backtests/packed/resim/sd/. simulate.py runs with
-# --dry-run (reads only). Runs only on a push to a claude/* branch that changes this file.
+# --dry-run (reads only). Rerun 2. Runs only on a push to a claude/* branch that changes this file.
 
 on:
   push:
