@@ -7,7 +7,7 @@ name: t3-resim
 on:
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/t3-resim.yml"]
+    paths: [".github/workflows/t3-resim.yml", "backtests/track3/resim_patch.py"]
   workflow_dispatch: {}
 
 permissions:
@@ -26,19 +26,22 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
-      - name: Re-sim weeks 3-13, two arms, seed 7
+      - name: Re-sim weeks 3-13, Q212 arms (bump on the new SDs; split; split+bump), seed 7
         run: |
-          mkdir -p backtests/packed/resim/old backtests/packed/resim/new
+          for ARM in bump split splitbump; do
+            mkdir -p backtests/packed/resim/$ARM
+            python backtests/track3/resim_patch.py jobs/simulate.py "jobs/simulate_$ARM.py" "$ARM"
+          done
           for W in 03 04 05 06 07 08 09 10 11 12 13; do
             K="DK-2026-$W-main"
-            for ARM in old new; do
-              if [ "$ARM" = new ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
-              ( cd "$RUNNER_TEMP" && python "$GITHUB_WORKSPACE/jobs/simulate.py" --slate-key "$K" --dry-run --seed 7 --sims 2000 > "log_${K}_$ARM.txt" 2>&1 ) || { echo "fail $K $ARM"; tail -20 "$RUNNER_TEMP/log_${K}_$ARM.txt"; continue; }
+            for ARM in bump split splitbump; do
+              if [ "$ARM" = bump ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
+              ( cd "$RUNNER_TEMP" && python "$GITHUB_WORKSPACE/jobs/simulate_$ARM.py" --slate-key "$K" --dry-run --seed 7 --sims 2000 > "log_${K}_$ARM.txt" 2>&1 ) || { echo "fail $K $ARM"; tail -20 "$RUNNER_TEMP/log_${K}_$ARM.txt"; continue; }
               cp "$RUNNER_TEMP/sim_$K.json.gz" "backtests/packed/resim/$ARM/sim_$K.json.gz"
-              tail -3 "$RUNNER_TEMP/log_${K}_$ARM.txt"
+              tail -1 "$RUNNER_TEMP/log_${K}_$ARM.txt"
             done
           done
-          ls -la backtests/packed/resim/*
+          rm -f jobs/simulate_*.py
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"

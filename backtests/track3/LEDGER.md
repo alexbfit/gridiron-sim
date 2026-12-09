@@ -724,3 +724,17 @@ t392.py:
 - Re-ranking the live 400 pools (k3 + 35%, gap to hindsight optimum, 3 seeds, n 31) new vs old: n150 +0.8 (t 1.5, w3/l1), n50 +2.2 (t 2.0, w9/l3), n20 +0.6 (t 0.2, w16/l9).
 Verdict: PROMISING. It is a principled calibration fix, every link moves toward real, and the re-rank is positive at all three sizes. Generation test running (genrs.py: pools generated on re-sim old vs new, 5 seeds, 110 pools; genlab2 paused).
 - T3-92b replication on main's independent re-sim (seed 20261209, branch hnk60b backtests/packed/resim/base vs sd125_130), same live pools, n 31: n150 -0.5 (t -0.6), n50 +1.6 (t 1.6, w5/l2), n20 +3.1 (t 1.4, w16/l10). Average of the two re-sims: n150 +0.2, n50 +1.9, n20 +1.8. The n50/n20 sign holds on both draws; these are the sizes the Sunday build uses.
+
+## T3-94 (Q210) per-QB coverage floor, selection level (12/9 ~03:50Z)
+t394.py (Milly, 5 seeds) and t394b.py (2026 weeks 3-13, 3 seeds, gap to optimum). The top-K projected QBs each anchor at least ceil(m*N) of the selected lineups (their best k3 lineups first, 35% cap), and the rest go by k3. Results 2024 | 2025 | 2026:
+- n150: K6 m.03 +0.6 | +0.1 | +0.1; K6 m.05 +0.9 (t 2.3) | +0.1 | +0.7; K10 m.03 +1.9 (t 3.1) | 0.0 | +0.6. For comparison, the game floor f1.2 is +1.7 | +1.9 | +1.3.
+- n50: K6 m.03 +1.2 | +0.3 | -4.2 (t -2.3); K10 m.03 +2.7 | -0.4 | -4.6 (t -2.2).
+- n20: K10 m.03 +3.7 | +0.9 | -5.7 (t -2.3).
+Verdict: REJECTED. The gain shows only on the 2024 fit year. It is flat on the 2025 hold-out, and on 2026 it clearly hurts at n50/20, the Sunday sizes. At n150 it is weaker than the game floor. A generation-level version (anchoring QBs in the 400) is not worth the CPU, given these numbers.
+
+## T3-93 (Q203) generation on the re-sim, 5 seeds (12/9 ~05:05Z)
+genrs.py: 400-candidate pools generated on re-sim old vs new matrices (proj = the pool's blend, z .15), seeds 7/11/13/17/19, weeks 3-13 (n 55 week-seeds). t393.py ranks each pool by k3 + 35% on either matrix. Metrics: gap to the hindsight optimum, top-5 mean (roadmap Q141: steadier than the max), and top-0.1% counts on the weeks with field bars. Arms are pool/rank vs old/old:
+- new/new (the full fix): n150 gap +0.4, top5 +0.5, top.1% 85 vs 82; n50 +0.6, -0.2, 34 vs 28; n20 -1.0, -1.8 (t -1.2), 15 vs 15.
+- old/new (rank only on the fixed sim): n150 -0.4, 0.0, 87 vs 82; n50 +0.2, +0.4, 40 vs 28; n20 0.0, 0.0, 23 vs 15.
+- new/old: about 0 everywhere, top.1% 78 / 31 / 13.
+Verdict: the fix makes the sim match reality: opponents' offense link .04 -> .16 (real .22), DST-own links toward negative, team-score corr -0.25 -> ~+0.05. Pick effect at 5 seeds is neutral on gap and top-5, and slightly positive on top-0.1% hits, mostly through ranking (n50 40 vs 28, n20 23 vs 15). Generating on it adds nothing, and the n20 top-5 is -1.8 (t -1.2). Not a breakthrough. It is a principled calibration fix that is pick-neutral to slightly positive; it becomes a PR candidate (MARGIN_SD 12.5, TOTAL_SD 13.0 in jobs/simulate.py) if Alex wants calibration fixes that don't hurt picks. Next: Q212 arms (spread-dependent link; totals +1).
