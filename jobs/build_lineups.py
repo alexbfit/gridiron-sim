@@ -634,8 +634,8 @@ def parse_args(argv=None):
                          'A stand: the player is forced into at least that share of lineups. Use 0 to fade entirely.')
     ap.add_argument("--leverage", type=int, default=12, help="rows to show in the leverage table (exposure - projected ownership)")
     ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--matrix", choices=["stored", "full"], default="stored",
-                    help="sim draws to rank on: stored = the file the site uses (2,000 draws); full = every draw the sim made, when simulate.py stored it (falls back to stored)")
+    ap.add_argument("--matrix", choices=["stored", "full"], default="full",
+                    help="sim draws to rank on: full (default since 12/8) = every draw the sim made, when simulate.py stored it (falls back to stored); stored = the file the site uses (2,000 draws)")
     ap.add_argument("--out", help="DK/FD upload CSV path")
     ap.add_argument("--json", help="lineup details JSON path")
     ap.add_argument("--save", action="store_true", help="record the lineups in the DB (slate_lineups) so Monday's scoring grades them")

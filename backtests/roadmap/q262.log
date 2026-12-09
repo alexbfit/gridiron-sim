@@ -1,0 +1,16 @@
+top20    2024: ROI +6.4% (slate-boot P>0 0.60) trim-best-unique -46.3% t1/set 0.42 sets>0 0.34 | 2025: ROI +15.6% (slate-boot P>0 0.76) trim-best-unique -33.2% t1/set 0.48 sets>0 0.38
+top4     2024: ROI +45.6% (slate-boot P>0 0.82) trim-best-unique -55.8% t1/set 0.64 sets>0 0.38 | 2025: ROI +49.6% (slate-boot P>0 0.85) trim-best-unique -52.1% t1/set 0.52 sets>0 0.38
+t4x3+8   2024: ROI +28.3% (slate-boot P>0 0.79) trim-best-unique -39.0% t1/set 0.57 sets>0 0.41 | 2025: ROI +40.9% (slate-boot P>0 0.85) trim-best-unique -33.1% t1/set 0.50 sets>0 0.43
+t5x2+10  2024: ROI +11.7% (slate-boot P>0 0.67) trim-best-unique -42.1% t1/set 0.50 sets>0 0.40 | 2025: ROI +32.5% (slate-boot P>0 0.86) trim-best-unique -33.0% t1/set 0.49 sets>0 0.45
+t3x4+8   2024: ROI +23.1% (slate-boot P>0 0.75) trim-best-unique -38.6% t1/set 0.57 sets>0 0.38 | 2025: ROI +45.6% (slate-boot P>0 0.87) trim-best-unique -33.7% t1/set 0.50 sets>0 0.45
+t4x4+4   2024: ROI +39.5% (slate-boot P>0 0.80) trim-best-unique -41.5% t1/set 0.63 sets>0 0.38 | 2025: ROI +42.0% (slate-boot P>0 0.84) trim-best-unique -36.8% t1/set 0.48 sets>0 0.43
+t2x5+10  2024: ROI +22.4% (slate-boot P>0 0.73) trim-best-unique -38.5% t1/set 0.58 sets>0 0.42 | 2025: ROI +49.9% (slate-boot P>0 0.83) trim-best-unique -33.0% t1/set 0.47 sets>0 0.44
+2026 $3 20-max rooms: 32 weeks [np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(11), np.int64(12), np.int64(13)]
+top4     ROI +74.2% (week-boot P>0 0.82) sets>0 0.39
+top20    ROI +211.0% (week-boot P>0 0.71) sets>0 0.36
+t4x3+8   ROI +242.4% (week-boot P>0 0.81) sets>0 0.40
+t5x2+10  ROI +227.9% (week-boot P>0 0.77) sets>0 0.39
+t3x4+8   ROI +254.7% (week-boot P>0 0.80) sets>0 0.39
+t4x4+4   ROI +61.1% (week-boot P>0 0.80) sets>0 0.39
+t2x5+10  ROI +225.6% (week-boot P>0 0.71) sets>0 0.40
+without week 8: {'top4': '+16%', 'top20': '-19%', 't4x3+8': '-4%', 't5x2+10': '-11%', 't3x4+8': '-4%', 't4x4+4': '+7%', 't2x5+10': '-32%'}

@@ -1,0 +1,13 @@
+draws per lab [2000]
+           h12      hf        qf
+u                               
+False  0.71875  1.1875  0.885417
+True   0.46875  1.0625  0.875000
+single draws full t3x4+8 2024: ROI +14.9% t1 0.41 | 2025: ROI +46.9% t1 0.34
+single draws h1   t3x4+8 2024: ROI +29.9% t1 0.51 | 2025: ROI +61.0% t1 0.29
+single draws h2   t3x4+8 2024: ROI +11.9% t1 0.58 | 2025: ROI +51.0% t1 0.43
+single draws q1   t3x4+8 2024: ROI +4.1% t1 0.36 | 2025: ROI +1.3% t1 0.23
+union3 draws full t3x4+8 2024: ROI +86.9% t1 0.90 | 2025: ROI +117.1% t1 0.39
+union3 draws h1   t3x4+8 2024: ROI +33.5% t1 0.51 | 2025: ROI -0.2% t1 0.09
+union3 draws h2   t3x4+8 2024: ROI +25.3% t1 0.74 | 2025: ROI +128.6% t1 0.52
+union3 draws q1   t3x4+8 2024: ROI -4.8% t1 0.38 | 2025: ROI +1.3% t1 0.30

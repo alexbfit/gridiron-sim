@@ -1,0 +1,10 @@
+by captain projection rank:
+      share     t1    t1x
+cb                      
+1    0.165  0.008  0.777
+2    0.151  0.002  0.187
+3    0.124  0.020  1.990
+4-6  0.255  0.019  1.930
+7+   0.305  0.005  0.540
+
+top-5% projected lineups: top-1% rate x by captain rank 1 vs other: {False: 0.88, True: 1.67}  share with rank-1 captain: 0.327

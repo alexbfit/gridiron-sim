@@ -258,7 +258,7 @@ def test_full_swap_leaves_started_games_alone(db, monkeypatch, tmp_path):
 
 def test_entries_edit_file_fills_each_contest_from_lineup_1(db, monkeypatch, tmp_path):
     """Alex's real week-4 file shape: First Down x20, Millionaire x1, Play-Action x20 (in that order). Every contest must get
-    lineups #1..n in rank order — the Milly gets #1, both 20-max contests get #1-20 — and the instructions rows are skipped."""
+    lineups in rank order — the Milly gets #1, the $1 20-max gets #1-20, the $3 20-max gets the t3x4+8 plan — and the instructions rows are skipped."""
     ss, _ = ext_flags(db, monkeypatch, tmp_path)
     ent = tmp_path / "DKEntries.csv"
     with open(ent, "w", newline="") as f:
@@ -278,9 +278,16 @@ def test_entries_edit_file_fills_each_contest_from_lineup_1(db, monkeypatch, tmp
     assert len(rows) == 42 and [r[0] for r in rows[1:]] == [f"51{k:08d}" for k in range(20)] + ["5200000000"] + [f"53{k:08d}" for k in range(20)]
     assert all(all(c.strip() for c in r[4:13]) for r in rows[1:]), "an entry was left without a player"
     fd, milly, pa = [r[4:13] for r in rows[1:21]], rows[21][4:13], [r[4:13] for r in rows[22:42]]
-    assert fd == pa, "both 20-max contests should hold lineups #1-20"
     assert milly == fd[0], "the single Millionaire entry should be lineup #1"
-    assert len({tuple(r) for r in fd}) == 20, "a lineup was entered twice in the same contest"
+    assert len({tuple(r) for r in fd}) == 20, "the $1 20-max contest should hold lineups #1-20 once each"
+    # the $3 20-max contest uses the concentrated plan (Alex 12/9): #1-#3 four times each, then #4-#11 once
+    assert pa == [fd[k] for k in [0, 1, 2] * 4 + list(range(3, 11))], "the $3 20-max contest should be filled t3x4+8"
+    out2 = tmp_path / "edit_distinct.csv"
+    rc = run_main("late_swap", ["--contest", "all", "--stack", "2"] + ss + ["--entries", str(ent), "--out", str(out2),
+                                                                           "--now", "2026-09-27T09:40", "--plan20", "distinct"], monkeypatch)
+    assert rc == 0
+    rows2 = list(csv.reader(open(out2)))
+    assert [r[4:13] for r in rows2[22:42]] == [r[4:13] for r in rows2[1:21]], "--plan20 distinct keeps the old #1-20 rule"
     b = board(db)
     cash = [L for L in db.rows("slate_lineups") if L["contest"] == "cash"]
     if cash:

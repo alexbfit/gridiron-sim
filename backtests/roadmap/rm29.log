@@ -1,0 +1,23 @@
+tune 3-8  promoted       n   20 resid +2.60±1.47 beat p90 0.300 own   3.3% cand 0.052
+tune 3-8  others <= $5K  n  351 resid +0.08±0.36 beat p90 0.091 own   2.9% cand 0.037
+tune 3-8  others all     n  648 resid -0.02±0.30 beat p90 0.091 own   5.0% cand 0.062
+hold 9-13 promoted       n   16 resid -0.74±1.42 beat p90 0.062 own   3.9% cand 0.077
+hold 9-13 others <= $5K  n  258 resid -0.05±0.37 beat p90 0.089 own   3.2% cand 0.043
+hold 9-13 others all     n  489 resid +0.25±0.34 beat p90 0.092 own   5.4% cand 0.068
+all       promoted       n   36 resid +1.11±1.07 beat p90 0.194 own   3.6% cand 0.063
+all       others <= $5K  n  609 resid +0.02±0.26 beat p90 0.090 own   3.0% cand 0.040
+all       others all     n 1137 resid +0.10±0.23 beat p90 0.091 own   5.2% cand 0.065
+
+promoted examples (top 12 by act - proj):
+  wk 4 Ollie Gordon II $5500 proj 6.1 act-proj +14.9 own 1.4% cand 0%
+  wk 6 DeMario Douglas $4200 proj 6.4 act-proj +14.2 own 2.5% cand 0%
+  wk 9 Jordan Watkins $3300 proj 6.2 act-proj +12.4 own 2.6% cand 5%
+  wk 6 Roschon Johnson $4200 proj 5.4 act-proj +10.1 own 1.7% cand 0%
+  wk 3 Keenan Allen $4600 proj 8.5 act-proj +9.8 own 2.5% cand 0%
+  wk 5 Germie Bernard $3400 proj 5.8 act-proj +8.6 own 2.3% cand 1%
+  wk 4 Isaiah Williams $3500 proj 7.0 act-proj +8.3 own 2.5% cand 4%
+  wk 11 Chimere Dike $3500 proj 6.1 act-proj +7.2 own 2.6% cand 4%
+  wk 5 MarShawn Lloyd $4800 proj 10.6 act-proj +6.1 own 4.3% cand 2%
+  wk 5 Kendrick Bourne $3400 proj 6.8 act-proj +5.2 own 3.0% cand 17%
+  wk 10 Laquon Treadwell $3000 proj 6.5 act-proj +4.9 own 3.2% cand 4%
+  wk 10 Konata Mumpfield $4000 proj 6.6 act-proj +4.5 own 2.5% cand 0%

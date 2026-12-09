@@ -1,0 +1,37 @@
+players n=1692  base resid +0.15  beat p90 0.098
+
+team implied move
+  down<=-1.5  n=  350 resid -0.46 (se 0.34)  resid/proj -0.057  beat p90 0.089
+  down        n=  325 resid +0.21 (se 0.39)  resid/proj +0.051  beat p90 0.123
+  flat        n=  567 resid +0.31 (se 0.29)  resid/proj +0.057  beat p90 0.090
+  up          n=  317 resid +0.47 (se 0.45)  resid/proj +0.035  beat p90 0.098
+  up>=1.5     n=  133 resid +0.15 (se 0.61)  resid/proj +0.028  beat p90 0.090
+  corr(move, resid) +0.038
+
+game total move
+  down<=-1.5  n=  519 resid -0.15 (se 0.30)  resid/proj -0.000  beat p90 0.092
+  down        n=  328 resid +0.07 (se 0.38)  resid/proj -0.019  beat p90 0.091
+  flat        n=  336 resid +0.20 (se 0.36)  resid/proj +0.059  beat p90 0.101
+  up          n=  257 resid +0.58 (se 0.47)  resid/proj +0.094  beat p90 0.128
+  up>=1.5     n=  252 resid +0.35 (se 0.50)  resid/proj +0.022  beat p90 0.079
+  corr(move, resid) +0.030
+
+Q32 teams n=204  corr(sim mean, actual) 0.538  corr(implied, actual) 0.468  corr(sim, implied) 0.881
+  in-sample all              sim               rmse 21.77 coefs [-20.209   1.264]
+  in-sample all              implied           rmse 22.82 coefs [16.409  2.964]
+  in-sample all              sim+implied       rmse 21.76 coefs [-20.94    1.32   -0.172]
+  in-sample all              sim+implied+open  rmse 21.73 coefs [-16.991   1.302   0.52   -0.79 ]
+  tune 4-6 -> hold 8,10-13   sim               rmse 22.01 coefs [-17.603   1.253]
+  tune 4-6 -> hold 8,10-13   implied           rmse 23.47 coefs [7.77  3.458]
+  tune 4-6 -> hold 8,10-13   sim+implied       rmse 22.57 coefs [-8.139  0.57   2.079]
+  tune 4-6 -> hold 8,10-13   sim+implied+open  rmse 23.00 coefs [-14.017   0.602   0.831   1.385]
+  corr(implied-beyond-sim, actual-sim) -0.015
+
+team slope 1.264 se 0.139
+  weeks 4-6 slope 1.253 se 0.271
+  weeks 8-13 slope 1.388 se 0.177
+  player QB n=202 slope act~proj 1.200 se 0.189
+  player RB n=389 slope act~proj 0.956 se 0.067
+  player WR n=595 slope act~proj 0.950 se 0.074
+  player TE n=304 slope act~proj 0.830 se 0.089
+  player DST n=202 slope act~proj 1.208 se 0.214

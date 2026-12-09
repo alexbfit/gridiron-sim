@@ -1,0 +1,9 @@
+150   none tune k=12 gap -32.8 avg  133.1 d_avg +0.0 (+0/-0) top01  9 | hold k=12 gap -38.8 avg  138.5 d_avg +0.0 (+0/-0) top01  5
+150   all  tune k=12 gap -29.5 avg  137.6 d_avg +4.5 (+11/-1) top01 18 | hold k=12 gap -30.1 avg  137.0 d_avg -1.5 (+3/-9) top01  4
+150   cut  tune k=12 gap -33.4 avg  132.9 d_avg -0.2 (+4/-6) top01  9 | hold k=12 gap -35.1 avg  138.6 d_avg +0.1 (+3/-3) top01  5
+50    none tune k=12 gap -40.6 avg  133.8 d_avg +0.0 (+0/-0) top01  4 | hold k=12 gap -45.2 avg  140.1 d_avg +0.0 (+0/-0) top01  1
+50    all  tune k=12 gap -34.9 avg  140.0 d_avg +6.2 (+11/-1) top01  6 | hold k=12 gap -36.0 avg  139.1 d_avg -0.9 (+6/-6) top01  1
+50    cut  tune k=12 gap -43.7 avg  134.1 d_avg +0.2 (+6/-4) top01  3 | hold k=12 gap -44.7 avg  140.0 d_avg -0.1 (+3/-3) top01  2
+sun20 none tune k=12 gap -51.0 avg  135.9 d_avg +0.0 (+0/-0) top01  2 | hold k=12 gap -50.0 avg  143.8 d_avg +0.0 (+0/-0) top01  1
+sun20 all  tune k=12 gap -45.7 avg  141.8 d_avg +5.9 (+10/-2) top01  2 | hold k=12 gap -56.5 avg  138.2 d_avg -5.6 (+3/-9) top01  0
+sun20 cut  tune k=12 gap -51.1 avg  135.7 d_avg -0.2 (+4/-6) top01  1 | hold k=12 gap -52.0 avg  144.2 d_avg +0.4 (+4/-2) top01  1

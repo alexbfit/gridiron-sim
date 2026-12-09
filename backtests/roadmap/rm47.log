@@ -1,0 +1,15 @@
+slates 33 (2024 15, 2025 18); props coverage of owned players (actual >= 2%): 1.000
+2024: full props corr 0.823 mae 1.55 | SS own corr 0.852 mae 1.45
+  mask 10% random (masked 10%, own share 10%) | min 0.777/1.72 | sal 0.804/1.61 | ss 0.822/1.56
+  mask 10% lowsal (masked 8%, own share 1%) | min 0.822/1.55 | sal 0.823/1.55 | ss 0.825/1.55
+  mask 20% random (masked 20%, own share 21%) | min 0.692/2.01 | sal 0.746/1.74 | ss 0.806/1.58
+  mask 20% lowsal (masked 36%, own share 3%) | min 0.819/1.57 | sal 0.823/1.55 | ss 0.826/1.54
+  mask 30% random (masked 30%, own share 30%) | min 0.681/2.24 | sal 0.740/1.78 | ss 0.794/1.62
+  mask 30% lowsal (masked 47%, own share 7%) | min 0.814/1.60 | sal 0.819/1.56 | ss 0.829/1.52
+2025: full props corr 0.824 mae 1.58 | SS own corr 0.863 mae 1.33
+  mask 10% random (masked 10%, own share 9%) | min 0.781/1.74 | sal 0.800/1.63 | ss 0.823/1.57
+  mask 10% lowsal (masked 5%, own share 1%) | min 0.823/1.58 | sal 0.821/1.57 | ss 0.825/1.57
+  mask 20% random (masked 20%, own share 19%) | min 0.704/2.01 | sal 0.751/1.72 | ss 0.813/1.59
+  mask 20% lowsal (masked 39%, own share 2%) | min 0.820/1.58 | sal 0.801/1.62 | ss 0.825/1.56
+  mask 30% random (masked 30%, own share 30%) | min 0.661/2.23 | sal 0.730/1.80 | ss 0.819/1.57
+  mask 30% lowsal (masked 49%, own share 5%) | min 0.817/1.59 | sal 0.796/1.66 | ss 0.830/1.55

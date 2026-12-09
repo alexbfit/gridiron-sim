@@ -1,0 +1,13 @@
+2024: matched player-weeks 5530, team-games 404, players per team 13.7
+2025: matched player-weeks 4188, team-games 394, players per team 10.6
+Y ~ X    fit 2024 coefs [33.468  0.748]  rmse 2024 23.44  2025 22.92
+Y ~ V    fit 2024 coefs [24.144  2.734]  rmse 2024 24.40  2025 23.50
+Y ~ X+V  fit 2024 coefs [13.54   0.59   1.394]  rmse 2024 23.06  2025 22.39
+2024 corr(X,Y) 0.446 corr(V,Y) 0.364 corr(X,V) 0.507
+2025 corr(X,Y) 0.531 corr(V,Y) 0.451 corr(X,V) 0.681
+  2024 props high vs Vegas (top 20%)    n  81 Y-X +6.86 (se 2.22)  gap +11.29
+  2024 props low vs Vegas (bottom 20%)  n  81 Y-X +27.05 (se 2.93)  gap -18.90
+  2024 middle                           n 242 Y-X +16.02 (se 1.45)  gap +2.55
+  2025 props high vs Vegas (top 20%)    n  79 Y-X +10.17 (se 2.71)  gap +9.83
+  2025 props low vs Vegas (bottom 20%)  n  79 Y-X +13.88 (se 2.33)  gap -12.08
+  2025 middle                           n 236 Y-X +13.65 (se 1.43)  gap +2.21

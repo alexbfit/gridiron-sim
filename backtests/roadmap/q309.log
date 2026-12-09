@@ -1,0 +1,4 @@
+slates 32, reps 60
+n  20 | gap: base 55.21 sd/slate 9.14 sd of 32-slate mean 1.787 MDE 7.078 | top5: base 164.14 sd/slate 5.83 sd of 32-slate mean 1.138 MDE 4.506 | h1: base 0.34 sd/slate 0.46 sd of 32-slate mean 0.102 MDE 0.403 | h01: base 0.00 sd/slate 0.06 sd of 32-slate mean 0.029 MDE 0.115
+n  50 | gap: base 45.39 sd/slate 5.56 sd of 32-slate mean 1.134 MDE 4.491 | top5: base 175.52 sd/slate 3.87 sd of 32-slate mean 0.708 MDE 2.802 | h1: base 1.03 sd/slate 0.56 sd of 32-slate mean 0.115 MDE 0.455 | h01: base 0.06 sd/slate 0.06 sd of 32-slate mean 0.024 MDE 0.093
+n 150 | gap: base 36.97 sd/slate 3.22 sd of 32-slate mean 0.690 MDE 2.733 | top5: base 186.46 sd/slate 2.52 sd of 32-slate mean 0.482 MDE 1.911 | h1: base 3.03 sd/slate 0.81 sd of 32-slate mean 0.150 MDE 0.593 | h01: base 0.28 sd/slate 0.18 sd of 32-slate mean 0.056 MDE 0.223

@@ -1,0 +1,47 @@
+/home/user/gridiron-sim/backtests/sabersim/q233.py:38: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["use"] = d.targets.fillna(0) + np.where(d.position == "RB", d.carries.fillna(0), 0)
+/home/user/gridiron-sim/backtests/sabersim/q233.py:38: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["use"] = d.targets.fillna(0) + np.where(d.position == "RB", d.carries.fillna(0), 0)
+
+== Showdown 2024 synthk2 (192 games): act - our props proj
+RB starter   n   297 | res_ours +1.81 (se 0.46)
+RB depth     n   226 | res_ours +1.30 (se 0.39)
+RB promoted  n    18 | res_ours +0.15 (se 1.39)
+WR starter   n   299 | res_ours +2.50 (se 0.51)
+WR depth     n   581 | res_ours +1.07 (se 0.28)
+WR promoted  n    25 | res_ours +2.18 (se 2.08)
+TE starter   n   255 | res_ours +1.11 (se 0.43)
+TE depth     n    92 | res_ours +1.60 (se 0.53)
+TE promoted  n    15 | res_ours +2.91 (se 1.07)
+
+== 53 real 2024 Showdown contests: act - SS proj, field own residual
+RB starter   n    75 | res_ss +0.66 (se 0.88) | own_res -0.08 (se 0.03)
+RB depth     n    98 | res_ss -1.53 (se 0.48) | own_res -0.20 (se 0.05)
+RB promoted  n     1
+WR starter   n    75 | res_ss -2.91 (se 0.93) | own_res -0.01 (se 0.04)
+WR depth     n   190 | res_ss +0.02 (se 0.43) | own_res +0.02 (se 0.03)
+WR promoted  n     8 | res_ss -5.13 (se 1.44) | own_res +0.37 (se 0.14)
+TE starter   n    82 | res_ss -0.80 (se 0.73) | own_res +0.16 (se 0.03)
+TE depth     n    40 | res_ss +0.40 (se 0.76) | own_res +0.13 (se 0.05)
+
+== Classic Milly lab 2024: act - SS proj, real own residual
+RB starter   n   253 | res_ss -1.87 (se 0.49) | own_res -0.03 (se 0.04)
+RB depth     n   202 | res_ss -0.39 (se 0.42) | own_res -0.02 (se 0.05)
+RB promoted  n    13 | res_ss -1.97 (se 1.73) | own_res +0.56 (se 0.27)
+WR starter   n   256 | res_ss +1.44 (se 0.55) | own_res -0.08 (se 0.05)
+WR depth     n   512 | res_ss +0.69 (se 0.30) | own_res +0.03 (se 0.04)
+WR promoted  n    25 | res_ss +1.60 (se 2.13) | own_res +0.40 (se 0.21)
+TE starter   n   234 | res_ss +0.35 (se 0.45) | own_res +0.00 (se 0.06)
+TE depth     n    87 | res_ss +1.29 (se 0.55) | own_res -0.11 (se 0.09)
+TE promoted  n    14 | res_ss +3.72 (se 1.02) | own_res +0.93 (se 0.27)
+
+== Classic Milly lab 2025: act - SS proj, real own residual
+RB starter   n   276 | res_ss -0.06 (se 0.51) | own_res +0.01 (se 0.04)
+RB depth     n   258 | res_ss +0.56 (se 0.37) | own_res -0.04 (se 0.05)
+RB promoted  n     7 | res_ss +3.39 (se 3.72) | own_res +1.11 (se 0.18)
+WR starter   n   280 | res_ss +0.31 (se 0.48) | own_res +0.01 (se 0.04)
+WR depth     n   594 | res_ss +0.20 (se 0.25) | own_res +0.00 (se 0.03)
+WR promoted  n    19 | res_ss +3.05 (se 1.77) | own_res +0.37 (se 0.20)
+TE starter   n   279 | res_ss +0.86 (se 0.40) | own_res -0.00 (se 0.04)
+TE depth     n   157 | res_ss -0.69 (se 0.30) | own_res +0.00 (se 0.05)
+TE promoted  n     8 | res_ss -0.64 (se 1.40) | own_res +0.34 (se 0.16)
