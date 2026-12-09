@@ -1,0 +1,6 @@
+2024 base: live20 -14.4% t3x4+8 +41.1% diff +55.6%
+   sigma 0.02: mean |corr change| 0.0015; live20' ROI mean +5.3% sd 18.8%; t3x4+8 mean +45.5% sd 34.3%; diff mean +40.2% sd 28.9% P(diff>0) 0.90; base diff z vs 0 1.92
+   sigma 0.05: mean |corr change| 0.0040; live20' ROI mean +7.9% sd 23.5%; t3x4+8 mean +24.2% sd 37.2%; diff mean +16.3% sd 29.7% P(diff>0) 0.73; base diff z vs 0 1.87
+2025 base: live20 -6.0% t3x4+8 -1.0% diff +5.0%
+   sigma 0.02: mean |corr change| 0.0016; live20' ROI mean +19.8% sd 23.1%; t3x4+8 mean +17.6% sd 23.1%; diff mean -2.1% sd 24.7% P(diff>0) 0.58; base diff z vs 0 0.20
+   sigma 0.05: mean |corr change| 0.0041; live20' ROI mean +13.8% sd 25.5%; t3x4+8 mean +15.7% sd 28.6%; diff mean +1.9% sd 24.4% P(diff>0) 0.52; base diff z vs 0 0.20
