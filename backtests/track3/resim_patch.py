@@ -77,4 +77,16 @@ if arm == "dep2":
     k_old = 'K = {"catch_rate": 20, "ypr": 15, "ypc": 40, "rec_td": 60, "rush_td": 80}'
     assert k_old in s
     s = s.replace(k_old, 'K = {"catch_rate": 20, "ypr": 15, "ypc": 150, "rec_td": 60, "rush_td": 160}')
+# T3-118: upper-tail arms on the dep pack (dep still has WR p90 exceedance .13-.14 vs .10, p10 fine): deptail = TAIL_STRETCH .15 -> .25;
+# depcv = SHARE_CV_MIN .20 -> .28 (more per-sim usage noise).
+if arm in ("deptail", "depcv"):
+    s = s.replace(o_old, "OTHER_TGT = (0.01, 0.15)").replace(y_old, "YDS_BASE, YDS_PER_PT, YDS_SD = 225.0, 5.3, 62.0")
+    _d_old = """DEPTH_MULT = {"QB": {1: 1.0, 2: 0.2, 3: 0.1}, "RB": {1: 1.0, 2: 1.0, 3: 0.8, 4: 0.6},
+              "WR": {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.8, 5: 0.6}, "TE": {1: 1.0, 2: 1.0, 3: 1.0}}"""
+    s = s.replace(_d_old, """DEPTH_MULT = {"QB": {1: 1.0, 2: 0.2, 3: 0.1}, "RB": {1: 1.0, 2: 0.9, 3: 0.6, 4: 0.4},
+              "WR": {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.6, 5: 0.4}, "TE": {1: 1.0, 2: 0.7, 3: 0.4}}""")
+    if arm == "deptail":
+        assert "TAIL_STRETCH = 0.15" in s; s = s.replace("TAIL_STRETCH = 0.15", "TAIL_STRETCH = 0.25")
+    else:
+        assert "SHARE_CV_MIN = 0.20" in s; s = s.replace("SHARE_CV_MIN = 0.20", "SHARE_CV_MIN = 0.28")
 open(dst, "w").write(s)

@@ -26,17 +26,17 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
-      - name: Re-sim weeks 3-13, Q330b dep2 (dep with live RB mults, ypc / rush-TD regression stronger)
+      - name: Re-sim weeks 3-13, T3-118 upper-tail arms on the dep pack (deptail, depcv)
         run: |
-          for ARM in dep2; do
+          for ARM in deptail depcv; do
             mkdir -p backtests/packed/resim/$ARM
             python backtests/track3/resim_patch.py jobs/simulate.py "jobs/simulate_$ARM.py" "${ARM%_s11}"
           done
           for W in 03 04 05 06 07 08 09 10 11 12 13; do
             K="DK-2026-$W-main"
-            for ARM in dep2; do
+            for ARM in deptail depcv; do
               SEED=7; case "$ARM" in *_s11) SEED=11;; esac
-              A0="${ARM%_s11}"; if [ "$A0" = dep ] || [ "$A0" = nrm ] || [ "$A0" = dn ] || [ "$A0" = dbgrb ] || [ "$A0" = dep2 ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
+              A0="${ARM%_s11}"; if [ "$A0" = dep ] || [ "$A0" = nrm ] || [ "$A0" = dn ] || [ "$A0" = dbgrb ] || [ "$A0" = dep2 ] || [ "$A0" = deptail ] || [ "$A0" = depcv ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
               ( cd "$RUNNER_TEMP" && python "$GITHUB_WORKSPACE/jobs/simulate_$ARM.py" --slate-key "$K" --dry-run --seed $SEED --sims 2000 > "log_${K}_$ARM.txt" 2>&1 ) || { echo "fail $K $ARM"; tail -20 "$RUNNER_TEMP/log_${K}_$ARM.txt"; continue; }
               cp "$RUNNER_TEMP/sim_$K.json.gz" "backtests/packed/resim/$ARM/sim_$K.json.gz"
               grep -E "Q330DBG|Q330RB" "$RUNNER_TEMP/log_${K}_$ARM.txt" > "backtests/packed/resim/$ARM/dbg_$K.txt" || true
