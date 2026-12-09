@@ -140,6 +140,13 @@ if asof:
     s = s.replace(sn_old, '                if (int(r["season"]), int(r["week"])) < (int(season), int(week)): ' + sn_old.strip())
 # T3-126 (Q355) partial leaks: lk_logs = player logs leaked (team stats / snaps as-of); lk_snaps = snaps leaked; lk_team = team stats
 # leaked; lk_wk = player logs through the slate week itself (its own box score, nothing later), team / snaps as-of.
+if arm == "pvol":   # T3-135 (Q365): scale each team's pass rate by props QB pass-yds line / live sim pass yds (clip .75-1.3)
+    import json as _j, os as _o
+    _pv = _j.load(open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "pvol.json")))
+    pr_old = '            pass_rate = np.clip(T["pass_rate"] - WIND_PASS_RATE'
+    assert pr_old in s
+    s = s.replace(pr_old, '            pass_rate = np.clip(T["pass_rate"] * _PVOL.get("%d-%s" % (int(week), team), 1.0) - WIND_PASS_RATE')
+    s = s.replace("def simulate(slate, salaries, ctx, n_sims, seed=None):", "_PVOL = %r\n\ndef simulate(slate, salaries, ctx, n_sims, seed=None):" % _pv)
 if lk:
     a_old = '    ctx["logs"] = logs\n'; sn_old = '                ctx["snaps"][(r["player_id"], r["season"], r["week"])] = (r["offense_snaps"], float(r["offense_pct"] or 0))'
     assert a_old in s and sn_old in s
