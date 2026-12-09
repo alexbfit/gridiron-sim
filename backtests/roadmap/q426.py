@@ -5,7 +5,7 @@ import os, sys, glob, pickle, numpy as np, pandas as pd
 from multiprocessing import Pool
 from q279 import selc, board, prize, d
 from q424 import pct
-SEEDS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "7").split(",")]; XKS = ("ss", "props", "avg")
+SEEDS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "7").split(",")]; 
 I = np.arange(20); T38 = np.r_[np.tile(I[:3], 4), I[3:11]]; PD = "/home/user/t375p/pools"
 def job(f):
     lab = pickle.load(open(f, "rb")); cid = str(lab["cid"]); P = lab["P"]; keys = list(P); pos_ = {k: j for j, k in enumerate(keys)}; rows = []
@@ -17,13 +17,16 @@ def job(f):
     for s in SEEDS:
         fs = {"u3t1": f"{PD}/genlab_{cid}_{s}_400_avg.pkl", "u4t2": f"{PD}/genlab_{cid}_{s}_400_avg_u4t2.pkl"}
         if not all(os.path.exists(g) for g in fs.values()): continue
-        for xk in XKS:
-            X = np.stack([np.asarray(lab["X"][k][xk], np.float32) for k in keys])
+        z = np.load(f"/mnt/project-files/research/t375/draws/draws_{cid}.npz"); assert list(z["ids"]) == keys
+        X0 = np.stack([np.asarray(lab["X"][k]["ss"], np.float32) for k in keys]); ssm = X0.mean(1); ppm = np.array([float(np.mean(lab["X"][k]["props"])) for k in keys])
+        for dn, Xd in (("d0", X0), ("d1", z["ss2"].T.astype(np.float32)), ("d2", z["ss3"].T.astype(np.float32))):
+          for xk, tgt in (("ss", ssm), ("props", ppm)):
+            X = Xd * (tgt / np.maximum(Xd.mean(1), 1e-6))[:, None]
             for arm, g in fs.items():
                 L = [tuple(c) for c in pickle.load(open(g, "rb"))["cands"]]; Lj = np.array([[pos_[i] for i in c] for c in L])
                 A = np.array([sum(act(i) for i in c) for c in L]); T = sum(X[Lj[:, c]] for c in range(9)).T; k3 = T.mean(0) + 3 * T.std(0); k50 = selc(L, k3, 50)
                 if len(k50) < 20: continue
-                a = A[k50[:20]][T38]; srt = np.sort(a)[::-1]; base = dict(yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, xk=xk, arm=arm)
+                a = A[k50[:20]][T38]; srt = np.sort(a)[::-1]; base = dict(yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, xk=xk, draw=dn, arm=arm)
                 rows.append(dict(base, kind="slate", gap=lab["first"] - srt[0], top5=srt[:5].mean(), h1=int((a >= lab["top1"]).sum()), nte=np.mean([sum(P[i]["pos"] == "TE" for i in L[j]) for j in k50[:20]])))
                 for c_, pts, pay in boards:
                     t1 = pts[max(0, int(np.ceil(.01 * len(pts))) - 1)]
@@ -42,5 +45,6 @@ if __name__ == "__main__":
             t = q.groupby(["date", "seed"]).agg(p=("m", "sum"), c=("m", "size")); wb = (t.p.sum() - t.p.max()) / (t.c.sum() - t.c[t.p.idxmax()]) - 1
             out.append(f"{arm} ROI {q.m.mean()-1:+.0%} (w/o best {wb:+.0%}) pct {q.mp.mean():.3f} top1/room {q.t1.mean():.2f}")
         print(f"{xk:5} {y}: " + " | ".join(out))
-    for (xk, y, s), g in R.groupby(["xk", "yr", "seed"]):
-        m = g.groupby("arm").m.mean() - 1; print(f"  {xk:5} {y} seed {s}: u4t2 - u3t1 ROI {100*(m.get('u4t2',np.nan)-m.get('u3t1',np.nan)):+.0f} pts")
+    c = R.groupby(["xk", "draw", "seed", "yr", "arm"]).m.mean().unstack("arm"); c["diff"] = 100 * (c.u4t2 - c.u3t1)
+    print(c["diff"].round(0).unstack("draw").to_string()); print("u4t2 - u3t1 ROI pts by means:", c.groupby("xk")["diff"].agg(["mean", "std", "count", lambda v: (v > 0).sum()]).round(1).to_string())
+    pc = R.groupby(["xk", "draw", "seed", "date", "arm"]).mp.mean().unstack("arm"); pc["d"] = pc.u4t2 - pc.u3t1; print("mean pct diff (u4t2 - u3t1) by means:", pc.groupby("xk").d.agg(["mean", "sem"]).round(4).to_string())
