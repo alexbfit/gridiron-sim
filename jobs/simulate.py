@@ -73,6 +73,11 @@ def eff_status(site_status, report):
     player the team ruled Out on Friday (week 2: Kyler Murray Q/Out, Penix Q/Out, Darnold D/Out)."""
     a = (site_status or "").upper()
     b = INJURY_MAP.get(report or "", "")
+    if a == "IR" and b == "Q":
+        # DK's IR tag comes from the salary import early in the week; a Questionable on this week's official report
+        # means he was designated to return / practiced. 2026 wk 4-13: 21 of 31 such players played (Harvey 17.6,
+        # Bryant 15.6, Hollins 12.6, Cooper 25.3) and the IR tag zeroed every one of them.
+        return "Q"
     return a if SEVERITY.get(a, 0) >= SEVERITY.get(b, 0) else b
 
 

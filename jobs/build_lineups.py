@@ -113,7 +113,10 @@ def heuristic_own(rows, proj, model):
 
 
 def eff_status(r):
-    return (r.get("status") or "").upper() or INJ_MAP.get(r.get("injury_report") or "", "")
+    site, rep = (r.get("status") or "").upper(), INJ_MAP.get(r.get("injury_report") or "", "")
+    if site == "IR" and rep == "Q":      # back off IR: this week's official report is newer than DK's tag (see simulate.eff_status)
+        return "Q"
+    return site or rep
 
 
 def read_own_file(path, byname):
