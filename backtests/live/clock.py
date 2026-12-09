@@ -97,15 +97,51 @@ def status():
     print(f"  Q432 Bayes: E[edge] {m:+.3f} (sd {sd:.3f}), P(edge > 0) {p:.2f} -> rooms next Sunday: {rooms}")
 
 
+ARMS = os.environ.get("ARMS_FILE", "/mnt/project-files/research/live/arms.csv")
+ACOLS = ["week", "arm", "slate", "metric", "value", "baseline", "verdict", "note"]
+
+
+def arm_add(a):
+    os.makedirs(os.path.dirname(ARMS), exist_ok=True)
+    R = list(csv.DictReader(open(ARMS))) if os.path.exists(ARMS) else []
+    R = [r for r in R if not (r["week"] == str(a.week) and r["arm"] == a.arm and r["slate"] == a.slate and r["metric"] == a.metric)]
+    R.append(dict(week=a.week, arm=a.arm, slate=a.slate, metric=a.metric, value=a.value, baseline=a.baseline, verdict=a.verdict, note=a.note))
+    with open(ARMS, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=ACOLS); w.writeheader(); w.writerows(R)
+
+
+def arm_status():
+    """Q454: pooled grade per arm and metric across weeks (mean of arm - baseline, weeks above baseline, verdict counts)."""
+    if not os.path.exists(ARMS):
+        print("no arm rows yet"); return
+    g = {}
+    for r in csv.DictReader(open(ARMS)):
+        g.setdefault((r["arm"], r["metric"]), []).append(r)
+    for (arm, met), rs in sorted(g.items()):
+        d = [float(r["value"]) - float(r["baseline"]) for r in rs if r["baseline"] not in ("", None)]
+        v = {}
+        for r in rs: v[r["verdict"]] = v.get(r["verdict"], 0) + 1
+        print(f"{arm:24} {met:14} weeks {len(rs):2}  mean diff {sum(d) / len(d) if d else float('nan'):+.3f}  above {sum(x > 0 for x in d)}/{len(d)}  {v}")
+
+
 def main():
     ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
     a = sp.add_parser("add"); a.add_argument("--week", type=int, required=True); a.add_argument("--slate", required=True)
     a.add_argument("--standings", required=True); a.add_argument("--fee", type=float, default=3.0)
     a.add_argument("--me", default=os.environ.get("DK_USERNAME", "ablakes524")); a.add_argument("--winnings", type=float)
     sp.add_parser("status")
+    b = sp.add_parser("arm", help="Q454: record one arm's graded value for a week (shadow arms, TNF variants)")
+    b.add_argument("--week", type=int, required=True); b.add_argument("--arm", required=True); b.add_argument("--slate", required=True)
+    b.add_argument("--metric", required=True, help="e.g. top1_picks, mean_pct, roi"); b.add_argument("--value", type=float, required=True)
+    b.add_argument("--baseline", type=float); b.add_argument("--verdict", default=""); b.add_argument("--note", default="")
+    sp.add_parser("arms")
     args = ap.parse_args()
     if args.cmd == "status":
         return status()
+    if args.cmd == "arm":
+        return arm_add(args)
+    if args.cmd == "arms":
+        return arm_status()
     g = grade(read_standings(args.standings), args.me, args.fee)
     if args.winnings is not None:
         g["winnings"], g["winnings_src"] = args.winnings, "real"
