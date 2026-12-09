@@ -13,7 +13,7 @@ for W in range(3, 14):
         p = P[i]
         if p.get("act") is None or p["pos"] not in ("QB", "RB", "WR", "TE") or (p.get("proj") or 0) < 5 or not all(i in Ms[a] for a in ARMS): continue
         for a in ARMS:
-            x = Ms[a][i]; cal[a][(p["pos"], tier(p))].append((x.mean() - p["act"], p["act"] > np.percentile(x, 90), p["act"] < np.percentile(x, 10), x.std()))
+            x = Ms[a][i]; cal[a][(p["pos"], tier(p))].append((x.mean() - p["act"], p["act"] > np.percentile(x, 90), p["act"] < np.percentile(x, 10), x.std(), p["act"] > np.percentile(x, 97)))
     for s in SEEDS:
         try: L = live(W, s, M)
         except FileNotFoundError: continue
@@ -25,9 +25,9 @@ for W in range(3, 14):
                 for n_, x in ({N: A[kept]} if N == 150 else {50: A[kept], 20: A[kept[0:40:2]]}).items():
                     out[(W, s, n_, a)] = (x.max(), float(np.sort(x)[-5:].mean()), int((x >= BARS[W]["top01"]).sum()) if W in BARS else 0, int((x >= BARS[W].get("top1", 1e9)).sum()) if W in BARS else 0)
     print(W, flush=True)
-print("bias | p90 exc | p10 below | sd, by arm")
+print("bias | p90 exc | p10 below | sd | p97 exc, by arm")
 for k in sorted(cal[ARMS[0]]):
-    print(f"{k[0]:2} {k[1]:3} n {len(cal[ARMS[0]][k]):3}: " + " || ".join(f"{a} {np.mean([r[0] for r in cal[a][k]]):+5.2f} {np.mean([r[1] for r in cal[a][k]]):.3f} {np.mean([r[2] for r in cal[a][k]]):.3f} {np.mean([r[3] for r in cal[a][k]]):4.1f}" for a in ARMS))
+    print(f"{k[0]:2} {k[1]:3} n {len(cal[ARMS[0]][k]):3}: " + " || ".join(f"{a} {np.mean([r[0] for r in cal[a][k]]):+5.2f} {np.mean([r[1] for r in cal[a][k]]):.3f} {np.mean([r[2] for r in cal[a][k]]):.3f} {np.mean([r[3] for r in cal[a][k]]):4.1f} {np.mean([r[4] for r in cal[a][k]]):.3f}" for a in ARMS))
 for N in (150, 50, 20):
     for a in ARMS[1:]:
         ks = [(W, s) for (W, s, n_, v) in out if n_ == N and v == a]; r = []

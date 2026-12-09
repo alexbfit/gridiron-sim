@@ -89,4 +89,16 @@ if arm in ("deptail", "depcv"):
         assert "TAIL_STRETCH = 0.15" in s; s = s.replace("TAIL_STRETCH = 0.15", "TAIL_STRETCH = 0.25")
     else:
         assert "SHARE_CV_MIN = 0.20" in s; s = s.replace("SHARE_CV_MIN = 0.20", "SHARE_CV_MIN = 0.28")
+# T3-119 deptw: dep pack + TAIL_STRETCH .25 for WRs only (deptail fixed WR p90/p97 exceedance but over-shifted RB/TE/QB means).
+if arm == "deptw":
+    s = s.replace(o_old, "OTHER_TGT = (0.01, 0.15)").replace(y_old, "YDS_BASE, YDS_PER_PT, YDS_SD = 225.0, 5.3, 62.0")
+    _d_old = """DEPTH_MULT = {"QB": {1: 1.0, 2: 0.2, 3: 0.1}, "RB": {1: 1.0, 2: 1.0, 3: 0.8, 4: 0.6},
+              "WR": {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.8, 5: 0.6}, "TE": {1: 1.0, 2: 1.0, 3: 1.0}}"""
+    s = s.replace(_d_old, """DEPTH_MULT = {"QB": {1: 1.0, 2: 0.2, 3: 0.1}, "RB": {1: 1.0, 2: 0.9, 3: 0.6, 4: 0.4},
+              "WR": {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.6, 5: 0.4}, "TE": {1: 1.0, 2: 0.7, 3: 0.4}}""")
+    t_old = "sc[pid] = np.where(x > m, m + (x - m) * (1.0 + TAIL_STRETCH), x)"
+    assert t_old in s
+    s = s.replace(t_old, "sc[pid] = np.where(x > m, m + (x - m) * (1.0 + (0.25 if _POS.get(pid) == 'WR' else TAIL_STRETCH)), x)")
+    s = s.replace("    if TAIL_STRETCH > 0:                 # widen", "    _POS = {q['site_player_id']: q['position'] for q in salaries}\n    if TAIL_STRETCH > 0:                 # widen")
+    assert "_POS = {" in s
 open(dst, "w").write(s)
