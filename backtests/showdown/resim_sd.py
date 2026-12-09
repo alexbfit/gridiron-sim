@@ -35,7 +35,8 @@ S.main(); sys.argv = argv
 local = f"sim_{a.slate_key}_full.json.gz"
 class _R:
     def read(self): return open(local, "rb").read()
-rows = sd.load_salaries(a.group, None)
+_saved = os.path.join(paths.PACKED, "showdown", a.date, "inputs.json")   # DK drops old draft groups: reuse the frozen lab's salary rows
+rows = json.load(open(_saved))["salaries"] if os.path.exists(_saved) else sd.load_salaries(a.group, None)
 teams = sorted({r["TeamAbbrev"] for r in rows})
 home, spread, total = sd.game_line(teams, dt.date.fromisoformat(a.date))
 away = [t for t in teams if t != home][0]
