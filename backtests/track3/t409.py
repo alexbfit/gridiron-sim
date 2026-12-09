@@ -18,6 +18,8 @@ for date, r in sorted(big.items()):
     if not os.path.exists(f) or not 3 <= W <= 13: continue
     b = pickle.load(open(f, "rb")); P, M = b["players"], b["matrix"]
     Ms = {a: (M if a == "live" else resim(W, a)) for a in ARMS}
+    if os.environ.get("INJ"):   # Q352: live blend means injected (multiplicative per player)
+        Ms = {a: (MM if a == "live" else {i: (x * np.float32(np.mean(M[i]) / max(float(np.mean(x)), 1e-6)) if i in M and np.mean(x) > 0 else x) for i, x in MM.items()}) for a, MM in Ms.items()}
     ids = [i for i in M if all(i in Ms[a] for a in ARMS)]; col = {i: j for j, i in enumerate(ids)}
     key = {(("dst" + P[i]["team"]) if P[i]["pos"] == "DST" else (nm(P[i]["name"]), P[i]["team"])): i for i in ids}
     z = ssload.field(r); pl = z["pl"]; mp = {}

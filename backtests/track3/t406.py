@@ -9,6 +9,8 @@ def tier(p): return "hi" if p["salary"] >= 7000 else "mid" if p["salary"] >= 500
 cal = {a: collections.defaultdict(list) for a in ARMS}; out = {}
 for W in range(3, 14):
     b, P, M = week(W); Ms = {a: resim(W, a) for a in ARMS}
+    if os.environ.get("INJ"):   # Q352: inject the live blend means (multiplicative per player, as build_lineups does)
+        Ms = {a: {i: (x * np.float32(np.mean(M[i]) / max(float(np.mean(x)), 1e-6)) if i in M and np.mean(x) > 0 else x) for i, x in MM.items()} for a, MM in Ms.items()}
     for i in M:
         p = P[i]
         if p.get("act") is None or p["pos"] not in ("QB", "RB", "WR", "TE") or (p.get("proj") or 0) < 5 or not all(i in Ms[a] for a in ARMS): continue
