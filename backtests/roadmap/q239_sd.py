@@ -6,7 +6,7 @@ from scipy.stats import spearmanr
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import paths  # noqa
 import sdload
 C = sdload.CACHE; R = {h: pickle.load(open(f"{C}/q236_ours+{h}.pkl", "rb")) for h in "ab"}
-FEE = {r["contest_id"]: float(r["entry_fee"]) for r in csv.DictReader(open(os.path.join(sdload.ROOT, "contests_index.csv")))}
+FEE = {r["contest_id"]: float(r["entry_fee"]) for r in csv.DictReader(open("/home/user/lb/contests_index.csv"))}
 G = pickle.load(open(os.path.join(paths.cache("showdown"), "props_synthk2_2024.pkl"), "rb"))
 GM = pd.read_csv("/home/user/ext/games.csv"); GM = GM[GM.season == 2024]
 TF = {"LA": "LAR", "JAC": "JAX", "WSH": "WAS"}
@@ -14,7 +14,7 @@ rows = []
 for z in sdload.load():
     if not z.get("g"): continue
     rec = {h: next(x for x in R[h]["150 base u2"] if x["cid"] == z["cid"]) for h in "ab"}
-    top1 = sum(rec[h]["top1"] for h in "ab") / 2; prize = sum(rec[h]["prize"] for h in "ab") / 2; fee = FEE.get(z["cid"], FEE.get(str(z["cid"]), 3.0)) * 150
+    top1 = sum(rec[h]["top1"] for h in "ab") / 2; prize = sum(rec[h]["prize"] for h in "ab") / 2; fee = FEE[str(z["cid"])] * 150
     ss = z["ss"]; own = np.array([float(r["proj_own_mme"]) for r in ss if r["proj_own_mme"] and r["roster_pos"] != "CPT"]); own = own / own.sum() if len(own) else own
     v = G[z["g"]]; pl = [p for p in v["pl"]]; sal = {}
     for r in ss:
