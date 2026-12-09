@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
-      - name: Re-sim weeks 3-13, Q330 other-bucket arms (oth: OTHER_TGT floor .01; othyds: + team yards + Q203 SDs; dbg2 debug), seed 7
+      - name: Re-sim weeks 3-13, Q330 other-bucket arms (oth = OTHER_TGT floor .01, othyds = oth + team yards + Q203 SDs, dbg2 = debug), seed 7
         run: |
           for ARM in oth othyds dbg2; do
             mkdir -p backtests/packed/resim/$ARM
