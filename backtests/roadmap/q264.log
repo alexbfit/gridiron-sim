@@ -1,0 +1,22 @@
+top20    2024: ROI +6.4% (slate-boot P>0 0.60) trim-best-unique -46.3% t1/set 0.42 sets>0 0.34 | 2025: ROI +15.6% (slate-boot P>0 0.76) trim-best-unique -33.2% t1/set 0.48 sets>0 0.38
+t3x4+8   2024: ROI +23.1% (slate-boot P>0 0.76) trim-best-unique -38.6% t1/set 0.57 sets>0 0.38 | 2025: ROI +45.6% (slate-boot P>0 0.84) trim-best-unique -33.7% t1/set 0.50 sets>0 0.45
+2026 $3 20-max rooms: 32 weeks [np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(11), np.int64(12), np.int64(13)]
+top20    ROI +211.0% (week-boot P>0 0.71) sets>0 0.36
+t3x4+8   ROI +254.7% (week-boot P>0 0.81) sets>0 0.39
+without week 8: {'top20': '-19%', 't3x4+8': '-4%'}
+== 150K+ $3 PA rooms (big room)
+2024: rooms 8 live -10.9% t3x4+8 +41.2%; field entries tied with our top-3 scores per room 55.2 (room size 280K)
+2025: rooms 16 live +29.4% t3x4+8 +100.7%; field entries tied with our top-3 scores per room 111.6 (room size 263K)
+2026: rooms 10 live +253.3% t3x4+8 +302.6%; field entries tied with our top-3 scores per room 221.3 (room size 224K)
+
+== small rooms (<20K)
+2024: rooms 29 live +10.7% t3x4+8 +23.8%; ties3 per room 1.21
+2025: rooms 38 live +9.8% t3x4+8 +22.4%; ties3 per room 1.47
+2026: rooms 22 live +192.5% t3x4+8 +233.7%; ties3 per room 3.83
+
+== two-room structure per Sunday x seed: big = largest 150K+ room, small = median <20K room ($120)
+2024: n 40 net/Sunday live -0.8 | t3x4+8 small only +37.2 | both +68.5
+2025: n 80 net/Sunday live +27.6 | t3x4+8 small only +38.9 | both +81.7
+2026: n 28 net/Sunday live +178.0 | t3x4+8 small only +200.5 | both +230.1
+small_only: gain/Sunday $+20.6; P(lose to live over 18 Sundays) 0.11
+both: gain/Sunday $+57.8; P(lose to live over 18 Sundays) 0.07
