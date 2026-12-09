@@ -28,15 +28,15 @@ if arm == "othyds":
 # Q330 share-sum arms (on top of othyds). Modeled receivers' target shares sum to 1.045 on average (86% of teams > .95), so the
 # normalization shrinks everyone ~9%. dep: lower depth-chart multipliers for fringe receivers; nrm: trim shares beyond each team's
 # top 4 until the modeled sum is .97.
-if arm in ("dep", "nrm"):
+if arm in ("dep", "nrm", "dn"):
     s = s.replace(o_old, "OTHER_TGT = (0.01, 0.15)").replace(y_old, "YDS_BASE, YDS_PER_PT, YDS_SD = 225.0, 5.3, 62.0")
-if arm == "dep":
+if arm in ("dep", "dn"):
     d_old = """DEPTH_MULT = {"QB": {1: 1.0, 2: 0.2, 3: 0.1}, "RB": {1: 1.0, 2: 1.0, 3: 0.8, 4: 0.6},
               "WR": {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.8, 5: 0.6}, "TE": {1: 1.0, 2: 1.0, 3: 1.0}}"""
     assert d_old in s
     s = s.replace(d_old, """DEPTH_MULT = {"QB": {1: 1.0, 2: 0.2, 3: 0.1}, "RB": {1: 1.0, 2: 0.9, 3: 0.6, 4: 0.4},
               "WR": {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.6, 5: 0.4}, "TE": {1: 1.0, 2: 0.7, 3: 0.4}}""")
-if arm == "nrm":
+if arm in ("nrm", "dn"):
     n_old = """                sd = np.array([pp[s["player_id"]]["tgt_share_sd"] for s in recv])
                 mu_t = mu"""
     assert n_old in s
