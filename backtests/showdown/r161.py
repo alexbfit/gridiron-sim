@@ -10,7 +10,7 @@ from near28 import near_multi
 tag = "2026-12-07"; z = R.load(tag); pl, _ = replay.load_inputs(tag); mc = z["model_copies"]; rc = z["real_copies"]; N = rc.sum()
 team = np.array([p["team"] for p in pl]); pos = np.array([p["pos"] for p in pl]); off = np.isin(pos, ["QB", "RB", "WR", "TE"])
 base = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "packed", "resim", "sd", tag)
-for arm in ("base", "sd125_130"):
+for arm in (sys.argv[1:] or ["base", "sd125_130"]):
     X = np.load(io.BytesIO(gzip.decompress(open(os.path.join(base, arm, "X.npy.gz"), "rb").read())))[:10000]
     t = sorted(set(team)); a, b = X[:, off & (team == t[0])].sum(1), X[:, off & (team == t[1])].sum(1)
     print(f"{arm}: team offense corr {np.corrcoef(a, b)[0, 1]:.3f}, sd {a.std():.1f}/{b.std():.1f}")
