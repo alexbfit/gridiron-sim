@@ -1,0 +1,5982 @@
+W,name,pos,team,base
+3,Drake Maye,QB,NE,17.19
+3,Jayden Daniels,QB,WAS,6.85
+3,Justin Herbert,QB,LAC,16.47
+3,Trevor Lawrence,QB,JAX,17.87
+3,Bryce Young,QB,CAR,18.29
+3,C.J. Stroud,QB,HOU,19.2
+3,Sam Darnold,QB,SEA,14.47
+3,Tyler Shough,QB,NO,18.79
+3,Baker Mayfield,QB,TB,13.36
+3,Drew Lock,QB,SEA,15.71
+3,Kyler Murray,QB,MIN,12.86
+3,Cam Ward,QB,TEN,13.87
+3,Daniel Jones,QB,IND,13.58
+3,Aaron Rodgers,QB,PIT,12.41
+3,Jacoby Brissett,QB,ARI,12.65
+3,Kirk Cousins,QB,LV,12.6
+3,Deshaun Watson,QB,CLE,13.06
+3,Carson Wentz,QB,MIN,13.19
+3,Marcus Mariota,QB,WAS,8.87
+3,Joe Flacco,QB,CIN,10.13
+3,J.J. McCarthy,QB,MIN,11.68
+3,Shedeur Sanders,QB,CLE,9.93
+3,Jalen Milroe,QB,SEA,6.99
+3,Justin Fields,QB,KC,13.95
+3,Spencer Rattler,QB,NO,8.95
+3,Zach Wilson,QB,NO,5.46
+3,Aidan O'Connell,QB,LV,6.67
+3,Mac Jones,QB,SF,8.74
+3,Gardner Minshew II,QB,ARI,5.0
+3,Carson Beck,QB,ARI,5.26
+3,Sam Hartman,QB,WAS,4.73
+3,Jameis Winston,QB,NYG,8.63
+3,Jake Haener,QB,NYG,5.61
+3,Mitchell Trubisky,QB,TEN,8.49
+3,Hendon Hooker,QB,TEN,5.68
+3,Anthony Richardson Sr.,QB,IND,6.61
+3,Riley Leonard,QB,IND,8.34
+3,Davis Mills,QB,HOU,10.99
+3,Kenny Pickett,QB,CAR,4.36
+3,Haynes King,QB,CAR,5.54
+3,Taylen Green,QB,CLE,5.48
+3,Mason Rudolph,QB,PIT,5.61
+3,Will Howard,QB,PIT,5.8
+3,Josh Johnson,QB,CIN,8.74
+3,Sean Clifford,QB,CIN,5.79
+3,Cade Klubnik,QB,NYJ,6.62
+3,Bailey Zappe,QB,NYJ,6.62
+3,Joshua Dobbs,QB,DET,6.38
+3,Luke Altmyer,QB,DET,6.59
+3,Nick Mullens,QB,JAX,4.39
+3,Quinn Ewers,QB,JAX,8.28
+3,Joey Aguilar,QB,JAX,5.54
+3,Tommy DeVito,QB,NE,5.68
+3,Behren Morton,QB,NE,5.68
+3,Kyle McCord,QB,MIA,4.78
+3,Brady Cook,QB,MIA,6.56
+3,Garrett Nussmeier,QB,KC,7.05
+3,Trey Lance,QB,LAC,7.15
+3,DJ Uiagalelei,QB,LAC,5.92
+3,Kyle Allen,QB,BUF,6.86
+3,Shane Buechele,QB,BUF,8.33
+3,Jalon Daniels,QB,TB,5.12
+3,Easton Stick,QB,TB,5.12
+3,Max Brosmer,QB,MIN,5.84
+3,Tyler Huntley,QB,BAL,9.99
+3,Joe Fagnano,QB,BAL,7.09
+3,Sam Howell,QB,DAL,6.32
+3,Joe Milton III,QB,DAL,7.21
+3,Jahmyr Gibbs,RB,DET,29.88
+3,Christian McCaffrey,RB,SF,25.94
+3,Derrick Henry,RB,BAL,27.49
+3,Jonathan Taylor,RB,IND,18.72
+3,Kenneth Walker III,RB,KC,24.66
+3,Ashton Jeanty,RB,LV,18.21
+3,James Cook III,RB,BUF,18.21
+3,Omarion Hampton,RB,LAC,17.27
+3,Javonte Williams,RB,DAL,16.24
+3,Chase Brown,RB,CIN,17.59
+3,De'Von Achane,RB,MIA,13.51
+3,Breece Hall,RB,NYJ,14.56
+3,Bucky Irving,RB,TB,12.8
+3,Cam Skattebo,RB,NYG,13.3
+3,Chuba Hubbard,RB,CAR,12.16
+3,David Montgomery,RB,HOU,13.06
+3,Aaron Jones Sr.,RB,MIN,11.39
+3,Travis Etienne Jr.,RB,NO,12.46
+3,Jaylen Warren,RB,PIT,12.23
+3,Bhayshul Tuten,RB,JAX,9.37
+3,Jeremiyah Love,RB,ARI,9.89
+3,Quinshon Judkins,RB,CLE,11.0
+3,Rhamondre Stevenson,RB,NE,10.76
+3,Tony Pollard,RB,TEN,9.55
+3,Jadarian Price,RB,SEA,8.15
+3,TreVeyon Henderson,RB,NE,10.5
+3,Tyler Allgeier,RB,ARI,6.7
+3,Woody Marks,RB,HOU,8.49
+3,Tyjae Spears,RB,TEN,7.48
+3,Emanuel Wilson,RB,SEA,6.46
+3,Kaelon Black,RB,SF,6.93
+3,Kenny Gainwell,RB,TB,7.63
+3,Alvin Kamara,RB,NO,7.36
+3,Rico Dowdle,RB,PIT,7.42
+3,Najee Harris,RB,NYG,4.42
+3,Raheim Sanders,RB,CLE,5.16
+3,George Holani,RB,SEA,3.81
+3,Sincere McCormick,RB,SF,2.17
+3,Noah Whittington,RB,HOU,2.06
+3,AJ Dillon,RB,CAR,1.94
+3,Chris Rodriguez Jr.,RB,JAX,5.58
+3,Ray Davis,RB,BUF,4.44
+3,Braelon Allen,RB,NYJ,4.85
+3,Devin Singletary,RB,NYG,5.94
+3,Demond Claiborne,RB,MIN,3.78
+3,Keaton Mitchell,RB,LAC,4.29
+3,Kaytron Allen,RB,WAS,2.72
+3,Anthony Tyus III,RB,CAR,1.83
+3,Ahmani Marshall,RB,CAR,1.83
+3,Patrick Mahomes,QB,KC,25.84
+3,Jaleel McLaughlin,RB,CLE,3.08
+3,Michael Burton,RB,CLE,2.09
+3,Eric Gray,RB,CLE,2.56
+3,Travis Homer,RB,PIT,1.64
+3,Eli Heidenreich,RB,PIT,1.72
+3,Lew Nichols,RB,PIT,2.39
+3,Riley Nowakowski,RB,PIT,1.95
+3,Kendall Milton,RB,CIN,2.42
+3,Isaiah Davis,RB,NYJ,3.15
+3,Kene Nwangwu,RB,NYJ,1.84
+3,Andrew Beck,RB,NYJ,1.82
+3,Al-Jay Henderson,RB,NYJ,1.82
+3,Jacob Saylors,RB,DET,1.4
+3,Jabari Small,RB,DET,2.2
+3,Malik Willis,QB,MIA,11.28
+3,LeQuint Allen Jr.,RB,JAX,1.74
+3,J'Mari Taylor,RB,JAX,1.84
+3,Corey Kiner,RB,NE,1.79
+3,Lan Larison,RB,NE,2.48
+3,Ollie Gordon II,RB,MIA,2.01
+3,Carlos Washington Jr.,RB,MIA,1.63
+3,DJ Herman,RB,MIA,2.34
+3,Jarquez Hunter,RB,MIA,1.63
+3,Brashard Smith,RB,KC,3.5
+3,Nate Carter,RB,KC,3.19
+3,Ben VanSumeren,RB,KC,2.46
+3,Jaydn Ott,RB,KC,2.3
+3,Amar Johnson,RB,LAC,2.67
+3,Alec Ingold,RB,LAC,2.08
+3,Gregory Desrosiers,RB,LAC,2.08
+3,Athan Kaliakmanis,QB,WAS,4.73
+3,Frank Gore Jr.,RB,BUF,2.22
+3,Brock Lampe,RB,BUF,2.0
+3,Josh Williams,RB,TB,1.6
+3,Max Bredeson,RB,MIN,1.87
+3,Jerome Ford,RB,MIN,2.66
+3,Rasheen Ali,RB,BAL,2.28
+3,Jonathan Ward,RB,BAL,2.3
+3,Tyler Goodson,RB,DAL,1.77
+3,Israel Abanikanda,RB,DAL,2.04
+3,Hunter Luepke,RB,DAL,2.34
+3,Ameer Abdullah,RB,JAX,2.83
+3,Nick Singleton,RB,TEN,2.25
+3,Jaxon Smith-Njigba,WR,SEA,30.22
+3,Ja'Marr Chase,WR,CIN,19.51
+3,Drew Allar,QB,PIT,5.8
+3,Amon-Ra St. Brown,WR,DET,25.84
+3,CeeDee Lamb,WR,DAL,22.83
+3,Justin Jefferson,WR,MIN,15.84
+3,Chris Olave,WR,NO,21.07
+3,Nico Collins,WR,HOU,18.21
+3,Zay Flowers,WR,BAL,21.51
+3,Mike Evans,WR,SF,15.42
+3,George Pickens,WR,DAL,15.37
+3,Malik Nabers,WR,NYG,12.27
+3,Rashee Rice,WR,KC,15.44
+3,Garrett Wilson,WR,NYJ,15.5
+3,Emeka Egbuka,WR,TB,10.66
+3,Tee Higgins,WR,CIN,13.72
+3,Parker Washington,WR,JAX,15.54
+3,Tetairoa McMillan,WR,CAR,13.26
+3,Ladd McConkey,WR,LAC,12.02
+3,DJ Moore,WR,BUF,12.44
+3,Josh Downs,WR,IND,10.38
+3,Stefon Diggs,WR,WAS,11.4
+3,Jalen Coker,WR,CAR,14.44
+3,Jameson Williams,WR,DET,12.17
+3,DK Metcalf,WR,PIT,9.05
+3,Chris Godwin Jr.,WR,TB,9.53
+3,Deebo Samuel Sr.,WR,SF,12.62
+3,Michael Wilson,WR,ARI,11.03
+3,Romeo Doubs,WR,NE,9.03
+3,Terry McLaurin,WR,WAS,7.39
+3,Carnell Tate,WR,TEN,8.2
+3,Tre Tucker,WR,LV,9.93
+3,Quentin Johnston,WR,LAC,8.75
+3,Jordan Addison,WR,MIN,6.81
+3,Khalil Shakir,WR,BUF,10.46
+3,Jakobi Meyers,WR,JAX,9.53
+3,Michael Pittman Jr.,WR,PIT,7.13
+3,Rashod Bateman,WR,BAL,9.49
+3,Marvin Harrison Jr.,WR,ARI,6.54
+3,Keenan Allen,WR,IND,7.42
+3,Brian Thomas Jr.,WR,JAX,8.48
+3,Denzel Boston,WR,CLE,10.43
+3,Kayshon Boutte,WR,HOU,7.84
+3,Wan'Dale Robinson,WR,TEN,9.04
+3,Xavier Worthy,WR,KC,8.23
+3,Devaughn Vele,WR,NO,10.07
+3,Malachi Fields,WR,NYG,6.87
+3,KC Concepcion Jr.,WR,CLE,6.95
+3,Adonai Mitchell,WR,NYJ,8.68
+3,Keon Coleman,WR,BUF,8.64
+3,Malik Washington,WR,MIA,5.85
+3,Jacory Croskey-Merritt,RB,WAS,7.32
+3,Rachaad White,RB,WAS,6.62
+3,Mack Hollins,WR,NE,7.34
+3,Rashid Shaheed,WR,SEA,7.18
+3,Darnell Mooney,WR,NYG,6.3
+3,Jalen McMillan,WR,TB,6.71
+3,Antonio Williams,WR,WAS,6.43
+3,Calvin Ridley,WR,TEN,5.98
+3,Cooper Kupp,WR,SEA,6.8
+3,Germie Bernard,WR,PIT,5.3
+3,Tre' Harris,WR,LAC,5.52
+3,Caleb Douglas,WR,MIA,5.32
+3,Jerry Jeudy,WR,CLE,4.56
+3,Ryan Flournoy,WR,DAL,7.76
+3,Emmett Johnson,RB,KC,6.74
+3,Kendrick Bourne,WR,ARI,5.53
+3,DeMario Douglas,WR,NE,4.78
+3,Jalen Nailor,WR,LV,4.56
+3,Jaylin Noel,WR,HOU,5.51
+3,Cyrus Allen,WR,KC,3.71
+3,Jauan Jennings,WR,MIN,6.47
+3,Devontez Walker,WR,BAL,5.56
+3,Xavier Legette,WR,CAR,4.53
+3,Isaac TeSlaa,WR,DET,4.78
+3,Chris Bell,WR,MIA,2.49
+3,Kyle Williams,WR,NE,3.26
+3,Tyquan Thornton,WR,KC,5.18
+3,Deion Burks,WR,IND,2.98
+3,Elic Ayomanor,WR,TEN,5.8
+3,Jacob Cowing,WR,SF,2.62
+3,Odell Beckham Jr.,WR,NYG,2.65
+3,Isaiah Williams,WR,NYJ,5.54
+3,Ashton Dulin,WR,IND,1.96
+3,Dyami Brown,WR,WAS,2.43
+3,Ryan Miller,WR,MIA,3.43
+3,Cody White,WR,LV,4.1
+3,Chris Moore,WR,BAL,3.95
+3,Travis Hunter,WR,JAX,2.05
+3,Jared Wayne,WR,HOU,3.69
+3,Jordan Watkins,WR,SF,3.23
+3,Laquon Treadwell,WR,IND,2.72
+3,Bryce Lance,WR,NO,3.18
+3,Tory Horton,WR,SEA,6.04
+3,LaJohntay Wester,WR,BAL,2.21
+3,Jalen Royals,WR,KC,3.23
+3,Ted Hurst III,WR,TB,3.45
+3,Brenen Thompson,WR,LAC,2.47
+3,Deven Thompkins,WR,LV,1.57
+3,Ronnie Bell,WR,LV,2.98
+3,KhaDarel Hodge,WR,SF,2.04
+3,Wesley Grimes,WR,SF,2.06
+3,Will Pauling,WR,SF,2.06
+3,Jalen Brooks,WR,ARI,1.62
+3,Simi Fehoko,WR,ARI,1.17
+3,Devin Duvernay,WR,ARI,1.07
+3,Reggie Virgil,WR,ARI,1.62
+3,Harrison Wallace III,WR,ARI,1.62
+3,Jaylin Lane,WR,WAS,1.7
+3,Sione Vaki,RB,DET,3.17
+3,Treylon Burks,WR,WAS,1.89
+3,Luke McCaffrey,WR,WAS,2.92
+3,Jaden Bradley,WR,WAS,1.4
+3,River Cracraft,WR,WAS,1.46
+3,Van Jefferson,WR,WAS,3.12
+3,Montorie Foster Jr.,WR,SEA,2.16
+3,Ricky White III,WR,SEA,2.01
+3,Emmanuel Henderson Jr.,WR,SEA,2.01
+3,Dalen Cambre,WR,NYG,1.84
+3,Jalin Hyatt,WR,NYG,2.14
+3,Charlie Jones,WR,NYG,1.55
+3,Braxton Berrios,WR,NYG,1.75
+3,Chimere Dike,WR,TEN,3.83
+3,K.J. Osborn,WR,TEN,1.67
+3,Xavier Restrepo,WR,TEN,2.59
+3,Tyren Montgomery,WR,TEN,1.67
+3,Anthony Gould,WR,IND,1.28
+3,Nick Westbrook-Ikhine,WR,IND,1.76
+3,Lewis Bond,WR,HOU,1.96
+3,Daniel Sobkowicz,WR,HOU,1.96
+3,Mitch Tinsley,WR,HOU,1.96
+3,Josh Kelly,WR,HOU,1.96
+3,Bryce Oliver,WR,HOU,2.36
+3,Brycen Tremayne,WR,CAR,1.53
+3,John Metchie III,WR,CAR,3.42
+3,E.J. Williams Jr.,WR,CAR,1.73
+3,Emari Demercado,RB,DAL,3.58
+3,Ja'seem Reed,WR,CAR,1.73
+3,Casey Washington,WR,CAR,2.63
+3,David Moore,WR,CAR,2.01
+3,Isaiah Bond,WR,CLE,2.57
+3,Tylan Wallace,WR,CLE,1.47
+3,Malachi Corley,WR,CLE,1.77
+3,Jimmy Horn Jr.,WR,CLE,1.92
+3,Ben Skowronek,WR,PIT,1.34
+3,Kaden Wetjen,WR,PIT,1.32
+3,Brandon Smith,WR,PIT,1.49
+3,Brandon Johnson,WR,PIT,1.49
+3,Colbie Young,WR,CIN,2.26
+3,Dohnte Meyers,WR,CIN,2.17
+3,Ke'Shawn Williams,WR,CIN,1.47
+3,Noah Thomas,WR,CIN,1.72
+3,Kendre Miller,RB,NO,5.17
+3,Jordan Moore,WR,CIN,1.72
+3,Malik McClain,WR,NYJ,1.91
+3,Jamaal Pritchett,WR,NYJ,1.91
+3,Sterling Shepard,WR,NYJ,4.16
+3,Tyler Johnson,WR,NYJ,3.46
+3,Tom Kennedy,WR,DET,1.49
+3,Tay Martin,WR,DET,1.76
+3,Lucky Jackson,WR,DET,1.91
+3,Dominic Lovett,WR,DET,2.08
+3,Josh Cameron,WR,JAX,3.37
+3,CJ Williams,WR,JAX,1.79
+3,Trebor Pena,WR,JAX,1.79
+3,Darren Waller,TE,CAR,8.15
+3,Justice Hill,RB,BAL,5.17
+3,Tim Jones,WR,JAX,2.23
+3,Michael Wortham,WR,JAX,1.79
+3,Austin Trammell,WR,JAX,1.93
+3,Efton Chism III,WR,NE,2.37
+3,DeeJay Dallas,RB,MIN,2.49
+3,Seth McGowan,RB,IND,1.88
+3,Cameron Dorner,WR,NE,1.73
+3,Chandler Brayboy,WR,NE,1.73
+3,Kyle Dixon,WR,NE,1.73
+3,Kevin Coleman Jr.,WR,MIA,1.52
+3,Jalen Tolbert,WR,MIA,2.41
+3,Jalen Reagor,WR,MIA,1.42
+3,Will Sheppard,WR,MIA,1.42
+3,Nikko Remigio,WR,KC,1.16
+3,Andrew Armstrong,WR,KC,1.84
+3,Derius Davis,WR,LAC,1.23
+3,Gary Jennings,WR,LAC,1.76
+3,Juwan Johnson,TE,NO,9.08
+3,Chig Okonkwo,TE,WAS,6.19
+3,Theo Wease Jr.,WR,LAC,4.4
+3,Marquez Valdes-Scantling,WR,LAC,3.4
+3,Skyler Bell,WR,BUF,2.04
+3,Stephen Gosnell,WR,BUF,2.04
+3,Greg Dortch,WR,BUF,3.96
+3,Ja'Mori Maclin,WR,BUF,2.04
+3,Trent Sherfield Sr.,WR,BUF,2.39
+3,Tez Johnson,WR,TB,3.23
+3,Eric Rivers Jr.,WR,TB,1.65
+3,Garrett Greene,WR,TB,1.65
+3,Dean Patterson IV,WR,TB,1.65
+3,Tai Felton,WR,MIN,1.49
+3,Myles Price,WR,MIN,1.02
+3,Dillon Bell,WR,MIN,1.68
+3,Mike Washington Jr.,RB,LV,2.87
+3,Michael Briscoe,WR,MIN,1.68
+3,Trayvon Rudolph,WR,MIN,1.68
+3,Gage Larvadain,WR,BAL,2.11
+3,Xavier Guillory,WR,BAL,2.11
+3,Jonathan Mingo,WR,DAL,2.1
+3,Camden Brown,WR,DAL,1.97
+3,Anthony Smith,WR,DAL,1.97
+3,Jordan Hudson,WR,DAL,1.97
+3,KaVontae Turpin,WR,DAL,3.42
+3,Trey McBride,TE,ARI,18.52
+3,Brock Bowers,TE,LV,15.04
+3,Dalton Kincaid,TE,BUF,16.96
+3,Tyler Warren,TE,IND,11.55
+3,George Kittle,TE,SF,15.9
+3,Isaiah Likely,TE,NYG,10.73
+3,Travis Kelce,TE,KC,15.5
+3,Mark Andrews,TE,BAL,10.7
+3,Sam LaPorta,TE,DET,12.82
+3,Dalton Schultz,TE,HOU,14.46
+3,Jake Ferguson,TE,DAL,9.51
+3,Harold Fannin Jr.,TE,CLE,9.19
+3,Hunter Henry,TE,NE,8.91
+3,Pat Freiermuth,TE,PIT,9.65
+3,Mike Gesicki,TE,CIN,8.37
+3,Theo Johnson,TE,NYG,3.96
+3,Ben Sinnott,TE,WAS,2.78
+3,Drew Sample,TE,CIN,3.42
+3,Foster Moreau,TE,HOU,3.53
+3,Daniel Bellinger,TE,TEN,2.65
+3,Brock Wright,TE,DET,2.78
+3,Tommy Tremble,TE,CAR,3.25
+3,Mason Taylor,TE,NYJ,2.39
+3,John Bates,TE,WAS,2.79
+3,Brevyn Spann-Ford,TE,DAL,2.24
+3,Oscar Delp,TE,NO,2.35
+3,Treyton Welch,TE,NO,1.94
+3,Stone Smartt,TE,NO,2.51
+3,Ian Thomas,TE,LV,2.56
+3,Chris Myarick,TE,LV,1.81
+3,Patrick Gurd,TE,LV,1.81
+3,Luke Farrell,TE,SF,2.68
+3,Brayden Willis,TE,SF,1.78
+3,Jack Stoll,TE,SF,2.69
+3,Khalil Dinkins,TE,SF,2.4
+3,Tyrone Tracy Jr.,RB,NYG,5.58
+3,Elijah Higgins,TE,ARI,2.67
+3,Hunter Long,TE,ARI,2.13
+3,Teagan Quitoriano,TE,ARI,1.98
+3,Shawn Bowman,TE,ARI,1.82
+3,Colson Yankoff,TE,WAS,1.61
+3,Jack Westover,TE,WAS,1.81
+3,Tyler Ott,TE,WAS,1.84
+3,Joel Wilson,TE,TEN,1.76
+3,Mo Alie-Cox,TE,IND,3.04
+3,Drew Ogletree,TE,IND,1.61
+3,Samaje Perine,RB,CIN,5.05
+3,Ty Johnson,RB,BUF,5.66
+3,Pharaoh Brown,TE,IND,1.83
+3,Kenny Fletcher Jr.,TE,IND,1.87
+3,Marlin Klein,TE,HOU,3.19
+3,Cade Stover,TE,HOU,2.96
+3,Brevin Jordan,TE,HOU,2.28
+3,Zaire Mitchell-Paden,TE,HOU,2.75
+3,Mitchell Evans,TE,CAR,2.47
+3,Feleipe Franks,TE,CAR,1.19
+3,Ja'Tavion Sanders,TE,CAR,3.35
+3,Blake Whiteheart,TE,CLE,2.67
+3,Carsen Ryan,TE,CLE,1.95
+3,Messiah Swinson,TE,CLE,1.82
+3,Robert Tonyan,TE,PIT,2.53
+3,Jaylen Wright,RB,MIA,2.53
+3,Erick All Jr.,TE,CIN,2.78
+3,Jack Endries,TE,CIN,2.01
+3,William Wagner,TE,CIN,2.01
+3,Tanner Hudson,TE,CIN,3.17
+3,Jeremy Ruckert,TE,NYJ,3.01
+3,Jelani Woods,TE,NYJ,2.65
+3,Tyler Conklin,TE,DET,2.99
+3,Jackson Meeks,TE,DET,2.15
+3,Thomas Gordon,TE,DET,2.15
+3,Nate Boerkircher,TE,JAX,2.64
+3,Quintin Morris,TE,JAX,2.19
+3,Tanner Koziol,TE,JAX,2.01
+3,Hayden Rucci,TE,LAC,2.18
+3,Cameron Latu,TE,NE,1.36
+3,Tanner Arkin,TE,NE,2.0
+3,Will Kacmarek,TE,MIA,1.81
+3,Seydou Traore,TE,MIA,1.76
+3,Justin Joly,TE,MIA,1.76
+3,Cal Adomitis,TE,MIA,1.76
+3,Tre Watson,TE,MIA,1.76
+3,Jake Briningstool,TE,KC,3.14
+3,Kimani Vidal,RB,LAC,4.86
+3,Jared Wiley,TE,KC,2.8
+3,James Winchester,TE,KC,2.4
+3,Thomas Odukoya,TE,KC,2.4
+3,Evan Svoboda,TE,LAC,1.78
+3,Patrick Herbert,TE,LAC,1.78
+3,Jackson Hawes,TE,BUF,3.66
+3,Keleki Latu,TE,BUF,2.13
+3,Payne Durham,TE,TB,1.48
+3,Sean Tucker,RB,TB,3.61
+3,CJ Donaldson,RB,NO,1.94
+3,Ko Kieft,TE,TB,1.89
+3,Evan Deckers,TE,TB,1.73
+3,CJ Dippre,TE,TB,1.73
+3,Josh Oliver,TE,MIN,4.11
+3,Bub Means,WR,CLE,1.58
+3,Gavin Bartholomew,TE,MIN,2.28
+3,Andrew DePaola,TE,MIN,2.28
+3,Cam Grandy,TE,MIN,2.85
+3,Durham Smythe,TE,BAL,2.02
+3,Matt Hibner,TE,BAL,3.17
+3,Josh Cuevas,TE,BAL,2.33
+3,Ty Pezza,TE,BAL,2.33
+3,Nick Vannett,TE,BAL,2.33
+3,Luke Schoonmaker,TE,DAL,2.48
+3,Michael Trigg,TE,DAL,1.95
+3,Seahawks,DST,SEA,9.31
+3,Chiefs,DST,KC,6.52
+3,49ers,DST,SF,5.72
+3,Audric Estime,RB,NO,5.53
+3,Lions,DST,DET,4.64
+3,Giants,DST,NYG,5.54
+3,Saints,DST,NO,5.49
+3,Texans,DST,HOU,5.17
+3,Vikings,DST,MIN,7.36
+3,Panthers,DST,CAR,6.08
+3,Bengals,DST,CIN,5.65
+3,Jaguars,DST,JAX,5.78
+3,Bills,DST,BUF,4.1
+3,Ravens,DST,BAL,3.5
+3,Patriots,DST,NE,5.1
+3,Steelers,DST,PIT,5.49
+3,Raiders,DST,LV,4.89
+3,Colts,DST,IND,2.07
+3,Browns,DST,CLE,4.09
+3,Titans,DST,TEN,3.6
+3,Cowboys,DST,DAL,0.67
+3,Commanders,DST,WAS,1.85
+3,Cardinals,DST,ARI,0.85
+3,Chargers,DST,LAC,2.28
+3,Jets,DST,NYJ,1.14
+3,Dolphins,DST,MIA,0.91
+3,Zamir White,RB,NO,2.41
+3,Dylan Laube,RB,LV,1.2
+3,Dare Ogunbowale,RB,LV,2.5
+3,Connor Heyward,RB,LV,1.91
+3,Roman Hemby,RB,LV,1.91
+3,Jordan James,RB,SF,2.75
+3,T.J. Hockenson,TE,MIN,8.22
+3,Noah Fant,TE,NO,4.84
+3,Dawson Knox,TE,BUF,6.33
+3,Darnell Washington,TE,PIT,4.45
+3,Kyle Juszczyk,RB,SF,2.17
+3,Bam Knight,RB,ARI,4.59
+3,Evan Hull,RB,ARI,1.95
+3,Craig Reynolds,RB,WAS,1.37
+3,Robert Henry Jr.,RB,WAS,1.53
+3,Brady Russell,RB,SEA,1.99
+3,Velus Jones Jr.,RB,SEA,2.07
+3,Jacardia Wright,RB,SEA,2.7
+3,Grant Finley,RB,NYG,1.82
+3,Patrick Ricard,RB,NYG,1.54
+3,Josh Allen,QB,BUF,31.85
+3,Lamar Jackson,QB,BAL,26.24
+3,Dak Prescott,QB,DAL,22.65
+3,Joe Burrow,QB,CIN,19.1
+3,Brock Purdy,QB,SF,25.67
+3,Geno Smith,QB,NYJ,14.23
+3,Fernando Mendoza,QB,LV,6.17
+3,Kurtis Rourke,QB,SF,6.69
+3,Phil Mafah,RB,NYG,3.71
+3,Julius Chestnut,RB,TEN,1.25
+3,Michael Carter,RB,TEN,5.06
+3,Kalel Mullings,RB,TEN,1.81
+3,DJ Giddens,RB,IND,1.99
+3,Anderson Castle,RB,IND,1.65
+3,Davon Booth,RB,IND,1.65
+3,British Brooks,RB,HOU,1.97
+3,Jawhar Jordan,RB,HOU,4.55
+3,Tahj Brooks,RB,CIN,1.61
+3,Kentrel Bullock,RB,CIN,1.96
+3,Brenton Strange,TE,JAX,7.92
+3,Reggie Gilliam,RB,NE,1.6
+3,Xavier Hutchinson,WR,HOU,6.89
+3,Joshua Palmer,WR,BUF,6.7
+3,Jack Bech,WR,LV,4.58
+3,Roman Wilson,WR,PIT,4.0
+3,Elijah Sarratt,WR,BAL,3.34
+3,Oronde Gadsden II,TE,LAC,6.59
+3,Andrei Iosivas,WR,CIN,3.33
+3,Barion Brown,WR,NO,1.6
+3,Kevin Austin Jr.,WR,NO,3.72
+3,Jalen Moreno-Cropper,WR,NO,1.91
+3,Kyrese Rowan,WR,NO,1.75
+3,Trey Palmer,WR,NO,1.75
+3,Cedric Tillman,WR,NO,3.18
+3,Malik Benson,WR,LV,1.56
+3,Dareke Young,WR,LV,1.65
+3,Julian Hicks,WR,SEA,2.01
+3,Omari Evans,WR,KC,1.84
+3,Kameron Johnson,WR,TB,1.14
+3,Kenyon Sadiq,TE,NYJ,7.99
+3,Michael Mayer,TE,LV,5.87
+3,Eric Saubert,TE,SEA,1.95
+3,Elijah Arroyo,TE,SEA,3.11
+3,Nick Kallerup,TE,SEA,2.24
+3,Chris Manhertz,TE,NYG,1.84
+3,Thomas Fidone II,TE,NYG,2.28
+3,Ben Mann,TE,NYG,1.86
+3,David Martin-Robinson,TE,TEN,1.8
+3,Kylen Granson,TE,TEN,1.89
+3,Lake McRee,TE,PIT,2.18
+3,Bauer Sharp,TE,TB,1.85
+3,James Mitchell,TE,DAL,2.78
+3,Buccaneers,DST,TB,3.26
+3,Jared Goff,QB,DET,23.72
+3,Cade Otton,TE,TB,6.13
+3,AJ Barner,TE,SEA,7.8
+3,Greg Dulcich,TE,MIA,4.75
+3,Noah Gray,TE,KC,3.84
+3,Eli Raridon,TE,NE,4.65
+3,Gunnar Helm,TE,TEN,4.44
+4,Brock Purdy,QB,SF,24.6
+4,Dak Prescott,QB,DAL,20.14
+4,Caleb Williams,QB,CHI,10.28
+4,Matthew Stafford,QB,LA,21.38
+4,Drake Maye,QB,NE,15.69
+4,Trevor Lawrence,QB,JAX,21.38
+4,Jordan Love,QB,GB,17.63
+4,C.J. Stroud,QB,HOU,19.98
+4,Bo Nix,QB,DEN,16.73
+4,Sam Darnold,QB,SEA,15.92
+4,Justin Herbert,QB,LAC,12.52
+4,Kyler Murray,QB,MIN,13.87
+4,Geno Smith,QB,NYJ,15.7
+4,Kirk Cousins,QB,LV,13.76
+4,Jacoby Brissett,QB,ARI,16.85
+4,Malik Willis,QB,MIA,10.97
+4,Case Keenum,QB,CHI,15.24
+4,Jalon Daniels,QB,TB,6.98
+4,Joe Flacco,QB,CIN,10.65
+4,Fernando Mendoza,QB,LV,5.74
+4,Drew Lock,QB,SEA,10.26
+4,Carson Wentz,QB,MIN,12.33
+4,J.J. McCarthy,QB,NYG,11.27
+4,Tyrod Taylor,QB,GB,9.49
+4,Miller Moss,QB,CHI,6.42
+4,Mac Jones,QB,SF,8.17
+4,Kurtis Rourke,QB,SF,6.46
+4,Kyle McCord,QB,MIA,5.06
+4,Andy Dalton,QB,PHI,5.26
+4,Tanner McKee,QB,PHI,6.78
+4,Tyler Huntley,QB,BAL,9.04
+4,Mitchell Trubisky,QB,TEN,7.79
+4,Hendon Hooker,QB,TEN,5.34
+4,Easton Stick,QB,TB,5.41
+4,Kedon Slovis,QB,GB,6.78
+4,Nick Mullens,QB,JAX,5.48
+4,Joey Aguilar,QB,JAX,6.91
+4,Sean Clifford,QB,CIN,6.52
+4,Josh Johnson,QB,CIN,9.62
+4,Tommy DeVito,QB,NE,6.82
+4,Behren Morton,QB,NE,6.06
+4,Josh Allen,QB,BUF,27.05
+4,Lamar Jackson,QB,BAL,22.75
+4,Joe Burrow,QB,CIN,21.54
+4,Brock Purdy,QB,SF,24.75
+4,Jalen Hurts,QB,PHI,17.89
+4,Patrick Mahomes,QB,KC,23.08
+4,Kyle Allen,QB,BUF,7.05
+4,Shane Buechele,QB,BUF,8.52
+4,Derrick Henry,RB,BAL,25.66
+4,Breece Hall,RB,NYJ,6.36
+4,Cam Skattebo,RB,NYG,13.01
+4,Chase Brown,RB,CIN,14.59
+4,Aaron Jones Sr.,RB,MIN,13.98
+4,Bucky Irving,RB,TB,11.82
+4,Jeremiyah Love,RB,ARI,13.82
+4,David Montgomery,RB,HOU,12.31
+4,Bhayshul Tuten,RB,JAX,11.88
+4,J.K. Dobbins,RB,DEN,8.16
+4,TreVeyon Henderson,RB,NE,10.88
+4,Braelon Allen,RB,NYJ,6.24
+4,Rhamondre Stevenson,RB,NE,11.04
+4,Jadarian Price,RB,SEA,6.35
+4,RJ Harvey,RB,DEN,10.29
+4,Kyle Monangai,RB,CHI,9.9
+4,Tyjae Spears,RB,TEN,5.28
+4,Blake Corum,RB,LA,7.16
+4,Woody Marks,RB,HOU,8.52
+4,MarShawn Lloyd,RB,GB,5.76
+4,Emanuel Wilson,RB,SEA,5.28
+4,Chris Rodriguez Jr.,RB,JAX,7.04
+4,Kaelon Black,RB,SF,5.11
+4,Kaleb Johnson,RB,GB,3.05
+4,Najee Harris,RB,NYG,4.18
+4,George Holani,RB,SEA,4.56
+4,Emmett Johnson,RB,KC,5.01
+4,Chris Brooks,RB,GB,2.98
+4,Keaton Mitchell,RB,LAC,4.05
+4,Justice Hill,RB,BAL,4.51
+4,DeeJay Dallas,RB,MIN,2.66
+4,Ty Johnson,RB,BUF,7.4
+4,Tyler Badie,RB,DEN,3.91
+4,Tyrone Tracy Jr.,RB,NYG,4.61
+4,Devin Singletary,RB,NYG,5.7
+4,Emari Demercado,RB,DAL,2.59
+4,Ray Davis,RB,BUF,3.69
+4,Roman Hemby,RB,LV,1.8
+4,Dare Ogunbowale,RB,HOU,2.94
+4,Connor Heyward,RB,LV,1.8
+4,Brashard Smith,RB,KC,2.84
+4,British Brooks,RB,HOU,2.05
+4,Jawhar Jordan,RB,HOU,4.94
+4,Kene Nwangwu,RB,NYJ,1.92
+4,Andrew Beck,RB,NYJ,1.82
+4,Al-Jay Henderson,RB,NYJ,1.82
+4,Kyle Juszczyk,RB,SF,2.11
+4,Sincere McCormick,RB,SF,2.11
+4,Adam Prentice,RB,DEN,2.02
+4,Cody Schrader,RB,DEN,2.02
+4,Jaret Patterson,RB,MIN,4.08
+4,Jerome Ford,RB,MIN,3.21
+4,Evan Hull,RB,ARI,2.21
+4,Grant Finley,RB,NYG,1.91
+4,Patrick Ricard,RB,NYG,1.61
+4,Phil Mafah,RB,NYG,3.86
+4,Dameon Pierce,RB,PHI,1.75
+4,Carson Steele,RB,PHI,1.73
+4,Jaydon Blue,RB,PHI,3.19
+4,Dean Connors,RB,LA,2.07
+4,MarShawn Lloyd,RB,GB,5.73
+4,Jordan Waters,RB,LA,1.93
+4,Rasheen Ali,RB,BAL,1.88
+4,Nick Singleton,RB,TEN,1.99
+4,Michael Carter,RB,TEN,4.41
+4,Emanuel Wilson,RB,SEA,5.19
+4,Julius Chestnut,RB,TEN,1.03
+4,Kalel Mullings,RB,TEN,1.61
+4,Sean Tucker,RB,TB,4.05
+4,Pierre Strong Jr.,RB,GB,1.74
+4,Damon Bankston,RB,GB,1.83
+4,LeQuint Allen Jr.,RB,JAX,2.18
+4,Ameer Abdullah,RB,JAX,2.9
+4,Kendall Milton,RB,CIN,2.41
+4,Kentrel Bullock,RB,CIN,1.94
+4,Corey Kiner,RB,NE,2.48
+4,Reggie Gilliam,RB,NE,1.83
+4,Justin Jefferson,WR,MIN,13.64
+4,Nico Collins,WR,HOU,18.87
+4,DeVonta Smith,WR,PHI,14.71
+4,Zay Flowers,WR,BAL,21.03
+4,Garrett Wilson,WR,NYJ,16.62
+4,Christian Watson,WR,GB,17.13
+4,Mike Evans,WR,SF,12.73
+4,Parker Washington,WR,JAX,15.16
+4,Rashee Rice,WR,KC,15.43
+4,Jaylen Waddle,WR,DEN,11.88
+4,Tee Higgins,WR,CIN,16.44
+4,Deebo Samuel Sr.,WR,SF,11.75
+4,Michael Wilson,WR,ARI,15.13
+4,Romeo Doubs,WR,NE,8.27
+4,Khalil Shakir,WR,BUF,8.82
+4,Xavier Worthy,WR,KC,7.9
+4,Wan'Dale Robinson,WR,TEN,9.92
+4,Adonai Mitchell,WR,NYJ,3.99
+4,Marvin Harrison Jr.,WR,ARI,7.34
+4,Kayshon Boutte,WR,HOU,7.43
+4,Malik Washington,WR,MIA,6.43
+4,Dontayvion Wicks,WR,PHI,7.54
+4,Brian Thomas Jr.,WR,JAX,6.82
+4,Xavier Hutchinson,WR,HOU,7.87
+4,Rashod Bateman,WR,BAL,7.98
+4,Pat Bryant,WR,DEN,7.31
+4,Makai Lemon,WR,PHI,4.89
+4,Cooper Kupp,WR,SEA,7.46
+4,Malachi Fields,WR,NYG,5.39
+4,Mack Hollins,WR,NE,7.91
+4,Jauan Jennings,WR,MIN,6.19
+4,Ryan Flournoy,WR,DAL,6.57
+4,Kendrick Bourne,WR,ARI,5.77
+4,Jaylin Noel,WR,HOU,5.19
+4,Devontez Walker,WR,BAL,4.33
+4,Troy Franklin,WR,DEN,4.67
+4,Konata Mumpfield,WR,LA,5.15
+4,Hollywood Brown,WR,PHI,2.27
+4,Jahdae Walker,WR,CHI,4.78
+4,Jordan Watkins,WR,SF,4.31
+4,Jordan Whittington,WR,LA,2.41
+4,Chris Moore,WR,BAL,4.38
+4,Kyle Williams,WR,NE,3.13
+4,Cyrus Allen,WR,KC,2.55
+4,Darius Cooper,WR,PHI,3.02
+4,Cody White,WR,LV,4.06
+4,Jacob Cowing,WR,SF,1.56
+4,Elic Ayomanor,WR,TEN,4.58
+4,Jared Wayne,WR,HOU,3.46
+4,Elijah Sarratt,WR,BAL,2.05
+4,Bo Melton,WR,GB,1.64
+4,Ryan Miller,WR,MIA,3.0
+4,Tory Horton,WR,SEA,5.64
+4,Montorie Foster Jr.,WR,SEA,1.96
+4,Ricky White III,WR,SEA,1.83
+4,Julian Hicks,WR,SEA,1.83
+4,Jalen Royals,WR,KC,3.0
+4,Nikko Remigio,WR,KC,1.1
+4,Camden Brown,WR,DAL,1.81
+4,Anthony Smith,WR,DAL,1.81
+4,Jordan Hudson,WR,DAL,1.81
+4,Lewis Bond,WR,HOU,2.16
+4,Bryce Oliver,WR,HOU,2.43
+4,Daniel Sobkowicz,WR,HOU,2.02
+4,Mitch Tinsley,WR,CIN,3.31
+4,Malik McClain,WR,NYJ,1.84
+4,Jamaal Pritchett,WR,NYJ,1.84
+4,Sterling Shepard,WR,NYJ,3.52
+4,JP Richardson,WR,CHI,1.76
+4,KhaDarel Hodge,WR,SF,1.47
+4,Wesley Grimes,WR,SF,1.77
+4,Lil'Jordan Humphrey,WR,DEN,2.84
+4,Kolbe Katsis,WR,DEN,1.87
+4,Dane Key,WR,DEN,1.74
+4,Michael Bandy,WR,DEN,2.97
+4,Tai Felton,WR,MIN,1.35
+4,Jeshaun Jones,WR,MIN,2.1
+4,Michael Briscoe,WR,MIN,1.72
+4,Kevin Coleman Jr.,WR,MIA,1.48
+4,Jalen Tolbert,WR,MIA,2.4
+4,Jalen Reagor,WR,MIA,1.43
+4,Will Sheppard,WR,MIA,1.43
+4,AJ Henning,WR,MIA,1.43
+4,Jalen Brooks,WR,ARI,1.65
+4,Devin Duvernay,WR,ARI,1.18
+4,Reggie Virgil,WR,ARI,1.9
+4,Ihmir Smith-Marsette,WR,ARI,1.9
+4,Harrison Wallace III,WR,ARI,1.9
+4,Braxton Berrios,WR,NYG,1.49
+4,Dalen Cambre,WR,NYG,1.78
+4,Charlie Jones,WR,NYG,1.5
+4,Jalin Hyatt,WR,NYG,2.06
+4,Elijah Moore,WR,PHI,2.43
+4,Britain Covey,WR,PHI,1.21
+4,Xavier Gipson,WR,PHI,1.6
+4,LaJohntay Wester,WR,BAL,1.9
+4,Gage Larvadain,WR,BAL,2.04
+4,Shedrick Jackson,WR,BAL,3.75
+4,Xavier Guillory,WR,BAL,2.05
+4,Chimere Dike,WR,TEN,3.29
+4,K.J. Osborn,WR,TEN,1.63
+4,Xavier Restrepo,WR,TEN,2.53
+4,Tyren Montgomery,WR,TEN,1.63
+4,Kameron Johnson,WR,TB,1.06
+4,J. Michael Sturdivant,WR,GB,2.47
+4,Quincy Skinner Jr.,WR,GB,1.67
+4,Isaiah Neyor,WR,GB,1.67
+4,Josh Cameron,WR,JAX,4.02
+4,CJ Williams,WR,JAX,1.73
+4,Michael Wortham,WR,JAX,1.73
+4,Trebor Pena,WR,JAX,1.73
+4,Tim Jones,WR,JAX,2.15
+4,Jordan Moore,WR,CIN,1.96
+4,Noah Thomas,WR,CIN,1.96
+4,Kyle Dixon,WR,NE,1.74
+4,Cameron Dorner,WR,NE,1.74
+4,Greg Dortch,WR,BUF,3.25
+4,Stephen Gosnell,WR,BUF,1.99
+4,Trent Sherfield Sr.,WR,BUF,2.33
+4,George Kittle,TE,SF,16.87
+4,Travis Kelce,TE,KC,15.49
+4,Isaiah Likely,TE,NYG,10.97
+4,Tucker Kraft,TE,GB,10.7
+4,Jake Ferguson,TE,DAL,10.04
+4,Joe Burrow,QB,CIN,21.26
+4,Tyson Bagent,QB,CHI,8.81
+4,Brady Cook,QB,MIA,6.78
+4,Jake Haener,QB,NYG,6.38
+4,Kyren Williams,RB,LA,14.62
+4,Velus Jones Jr.,RB,SEA,2.08
+4,Jacardia Wright,RB,SEA,2.72
+4,Brady Russell,RB,SEA,2.2
+4,Kimani Vidal,RB,LAC,3.38
+4,Jaydn Ott,RB,KC,2.04
+4,Gavin Bartholomew,TE,MIN,2.33
+4,Josh Williams,RB,TB,1.82
+4,CJ Dippre,TE,TB,1.74
+4,Frank Gore Jr.,RB,BUF,2.34
+4,Brock Lampe,RB,BUF,2.11
+4,Jaxon Smith-Njigba,WR,SEA,29.26
+4,Ja'Marr Chase,WR,CIN,22.72
+4,CeeDee Lamb,WR,DAL,21.02
+4,Puka Nacua,WR,LA,19.82
+4,Dallen Bentley,TE,DEN,2.05
+4,Cameron Latu,TE,NE,1.08
+4,Tanner Arkin,TE,NE,1.71
+4,Malik Nabers,WR,NYG,10.98
+4,Emeka Egbuka,WR,TB,10.28
+4,Ladd McConkey,WR,LAC,8.98
+4,DJ Moore,WR,BUF,12.12
+4,James Winchester,TE,KC,2.33
+4,Matthew Golden,WR,GB,10.66
+4,Jordan Addison,WR,MIN,9.25
+4,Tre Tucker,WR,LV,9.22
+4,Rome Odunze,WR,CHI,8.93
+4,Jakobi Meyers,WR,JAX,10.15
+4,Chris Godwin Jr.,WR,TB,8.3
+4,Courtland Sutton,WR,DEN,8.72
+4,Quentin Johnston,WR,LAC,6.77
+4,Calvin Ridley,WR,TEN,4.43
+4,Chris Bell,WR,MIA,3.9
+4,Marvin Mims Jr.,WR,DEN,4.37
+4,Kalif Raymond,WR,CHI,8.65
+4,DeMario Douglas,WR,NE,4.46
+4,Isaiah Williams,WR,NYJ,4.85
+4,Hunter Long,TE,ARI,2.19
+4,Tyquan Thornton,WR,KC,5.1
+4,Tim Jones,WR,JAX,2.09
+4,Ted Hurst III,WR,TB,4.74
+4,Tutu Atwell,WR,LA,3.05
+4,Emmanuel Henderson Jr.,WR,SEA,1.83
+4,Brenen Thompson,WR,LAC,1.9
+4,Marquez Valdes-Scantling,WR,LAC,2.25
+4,Derius Davis,WR,LAC,0.93
+4,Theo Wease Jr.,WR,LAC,3.55
+4,Gary Jennings,WR,LAC,1.44
+4,Malik Benson,WR,LV,1.29
+4,Dareke Young,WR,LV,1.46
+4,Deven Thompkins,WR,LV,1.51
+4,Ronnie Bell,WR,LV,2.85
+4,Andrew Armstrong,WR,KC,1.85
+4,Omari Evans,WR,KC,1.85
+4,Patriots,DST,NE,3.23
+4,Chargers,DST,LAC,4.0
+4,Titans,DST,TEN,2.57
+4,Dolphins,DST,MIA,2.11
+4,KaVontae Turpin,WR,DAL,3.86
+4,Jonathan Mingo,WR,DAL,1.92
+4,Mark Andrews,TE,BAL,8.48
+4,Kenyon Sadiq,TE,NYJ,9.5
+4,Oronde Gadsden II,TE,LAC,5.82
+4,Hunter Henry,TE,NE,5.99
+4,Michael Mayer,TE,LV,6.93
+4,Mike Gesicki,TE,CIN,9.11
+4,T.J. Hockenson,TE,MIN,7.62
+4,Brenton Strange,TE,JAX,8.68
+4,Zach Ertz,TE,PHI,5.57
+4,Tyler Higbee,TE,LA,7.01
+4,Terrance Ferguson,TE,LA,2.47
+4,AJ Barner,TE,SEA,6.78
+4,Colby Parkinson,TE,LA,4.42
+4,Evan Engram,TE,DEN,5.08
+4,Jonnu Smith,TE,GB,4.87
+4,Cole Kmet,TE,CHI,3.88
+4,Dawson Knox,TE,BUF,5.24
+4,Zavion Thomas,WR,CHI,1.78
+4,Kaden Davis,WR,CHI,1.71
+4,Will Pauling,WR,SF,1.77
+4,Simi Fehoko,WR,ARI,1.26
+4,Xavier Smith,WR,LA,2.08
+4,CJ Daniels,WR,LA,1.79
+4,Alex Bachman,WR,LA,1.45
+4,Brennan Presley,WR,LA,1.79
+4,Garrett Greene,WR,TB,1.65
+4,Eric Rivers Jr.,WR,TB,1.65
+4,Dean Patterson IV,WR,TB,1.65
+4,Austin Trammell,WR,JAX,1.86
+4,Gunnar Helm,TE,TEN,3.73
+4,Foster Moreau,TE,HOU,4.72
+4,Johnny Mundt,TE,PHI,2.16
+4,Drew Sample,TE,CIN,3.18
+4,Charlie Kolar,TE,LAC,1.25
+4,Davis Allen,TE,LA,2.66
+4,Theo Johnson,TE,NYG,4.29
+4,Eric Saubert,TE,SEA,2.59
+4,Dalton Schultz,TE,HOU,13.9
+4,Cade Otton,TE,TB,6.48
+4,Elijah Arroyo,TE,SEA,2.55
+4,Nick Kallerup,TE,SEA,1.87
+4,Hayden Rucci,TE,LAC,1.78
+4,Patrick Herbert,TE,LAC,1.84
+4,Ian Thomas,TE,LV,2.68
+4,Chris Myarick,TE,LV,1.93
+4,Patrick Gurd,TE,LV,1.93
+4,Brevin Jordan,TE,HOU,2.28
+4,Zaire Mitchell-Paden,TE,HOU,2.73
+4,Mason Taylor,TE,NYJ,1.83
+4,Sam Roush,TE,CHI,2.57
+4,Stephen Carlson,TE,CHI,1.97
+4,Will Kacmarek,TE,MIA,1.44
+4,Eli Raridon,TE,NE,3.47
+4,Noah Gray,TE,KC,3.75
+4,Evan Svoboda,TE,LAC,1.84
+4,James Mitchell,TE,DAL,2.89
+4,Michael Trigg,TE,DAL,2.04
+4,Marlin Klein,TE,HOU,3.16
+4,Cade Stover,TE,HOU,2.91
+4,Jelani Woods,TE,NYJ,2.22
+4,Tre Watson,TE,MIA,1.66
+4,Teagan Quitoriano,TE,ARI,2.15
+4,Shawn Bowman,TE,ARI,1.97
+4,Chris Manhertz,TE,NYG,2.22
+4,Thomas Fidone II,TE,NYG,2.75
+4,Josiah Deguara,TE,PHI,2.24
+4,Dan Villari,TE,LA,1.78
+4,Durham Smythe,TE,BAL,1.79
+4,Matt Hibner,TE,BAL,4.38
+4,Josh Cuevas,TE,BAL,2.83
+4,Nick Vannett,TE,BAL,2.08
+4,Ty Pezza,TE,BAL,2.08
+4,Kylen Granson,TE,TEN,1.76
+4,Joel Wilson,TE,TEN,1.66
+4,Payne Durham,TE,TB,1.32
+4,Ko Kieft,TE,TB,1.48
+4,Bauer Sharp,TE,TB,1.53
+4,Mark Redman,TE,GB,2.16
+4,Jalen Hurts,QB,PHI,17.56
+4,Patrick Mahomes,QB,KC,22.82
+4,Drake Dabney,TE,GB,2.84
+4,Nate Boerkircher,TE,JAX,2.46
+4,Quintin Morris,TE,JAX,2.65
+4,Tanner Koziol,TE,JAX,2.48
+4,Brenden Bates,TE,JAX,2.97
+4,Erick All Jr.,TE,CIN,2.92
+4,Tanner Hudson,TE,CIN,3.29
+4,Jack Endries,TE,CIN,2.13
+4,Tanner Conner,TE,NE,2.11
+4,Jackson Hawes,TE,BUF,2.9
+4,Keleki Latu,TE,BUF,2.03
+4,Vikings,DST,MIN,10.06
+4,Ravens,DST,BAL,6.14
+4,Seahawks,DST,SEA,7.37
+4,Chiefs,DST,KC,5.28
+4,Bills,DST,BUF,4.76
+4,Packers,DST,GB,4.21
+4,Giants,DST,NYG,4.07
+4,Bears,DST,CHI,5.86
+4,49ers,DST,SF,4.11
+4,Texans,DST,HOU,4.76
+4,Buccaneers,DST,TB,4.05
+4,Bengals,DST,CIN,4.19
+4,Cowboys,DST,DAL,1.38
+4,Eagles,DST,PHI,3.58
+4,Raiders,DST,LV,4.16
+4,Audric Estime,RB,MIN,6.83
+4,Malick Meiga,WR,SEA,1.83
+4,Treyvhon Saunders,WR,HOU,2.02
+4,Dante Pettis,WR,SF,3.06
+4,Coleman Owen,WR,GB,1.82
+4,Jalen Milroe,QB,SEA,6.24
+4,Trey Lance,QB,LAC,5.81
+4,DJ Uiagalelei,QB,LAC,5.14
+4,Aidan O'Connell,QB,LV,6.91
+4,Justin Fields,QB,KC,12.8
+4,Sam Howell,QB,DAL,6.29
+4,Joe Milton III,QB,DAL,7.09
+4,Davis Mills,QB,HOU,12.1
+4,Jarrett Stidham,QB,DEN,7.45
+4,Sam Ehlinger,QB,DEN,6.09
+4,Max Brosmer,QB,MIN,6.39
+4,Gardner Minshew II,QB,ARI,6.26
+4,Carson Beck,QB,ARI,6.6
+4,Christian McCaffrey,RB,SF,22.69
+4,Ashton Jeanty,RB,LV,15.59
+4,Saquon Barkley,RB,PHI,11.12
+4,Javonte Williams,RB,DAL,13.34
+4,Josh Allen,QB,BUF,28.48
+4,Lamar Jackson,QB,BAL,22.17
+4,Omarion Hampton,RB,LAC,10.62
+4,Jaylen Wright,RB,MIA,4.22
+4,Skyy Moore,WR,GB,2.48
+4,Cam Ward,QB,TEN,11.16
+4,Jameis Winston,QB,NYG,10.13
+4,Garrett Nussmeier,QB,KC,6.74
+4,Cole Payton,QB,PHI,5.75
+4,Joe Fagnano,QB,BAL,6.58
+4,Kenneth Walker III,RB,KC,22.58
+4,Myles Price,WR,MIN,1.76
+4,Greg Dulcich,TE,MIA,5.16
+4,Jack Stoll,TE,SF,2.5
+4,E.J. Jenkins,TE,PHI,1.68
+4,Rocco Underwood,TE,PHI,1.74
+4,Max Klare,TE,LA,1.78
+4,James Cook III,RB,BUF,20.23
+4,David Martin-Robinson,TE,TEN,1.68
+4,Cardinals,DST,ARI,2.2
+4,Jets,DST,NYJ,2.45
+4,Tyler Scott,WR,LV,1.56
+4,Phillip Dorsett II,WR,LV,1.56
+4,Brett Rypien,QB,TB,6.62
+4,Owen Wright,RB,LV,2.03
+4,Devin Neal,RB,MIN,6.29
+4,Ollie Gordon II,RB,MIA,5.68
+4,Tony Pollard,RB,TEN,8.57
+4,Mike Washington Jr.,RB,LV,4.07
+4,Will Shipley,RB,PHI,3.41
+4,Tyler Allgeier,RB,ARI,6.69
+4,Kenny Gainwell,RB,TB,7.37
+4,Samaje Perine,RB,CIN,4.46
+4,Cody Hardy,TE,NYJ,1.76
+4,Isaiah Davis,RB,NYJ,3.01
+4,Alec Ingold,RB,LAC,1.58
+4,Amar Johnson,RB,LAC,2.03
+4,Gregory Desrosiers,RB,LAC,1.58
+4,Dylan Laube,RB,LV,1.06
+4,Roschon Johnson,RB,CHI,1.76
+4,Jake Briningstool,TE,KC,2.43
+4,Jared Wiley,TE,KC,2.71
+4,Nate Carter,RB,KC,2.82
+4,Hunter Luepke,RB,DAL,1.96
+4,Andrew DePaola,TE,MIN,2.33
+4,Cam Grandy,TE,MIN,2.9
+4,Daniel Bellinger,TE,TEN,2.5
+4,Zavier Scott,RB,CHI,3.12
+4,Ben Mann,TE,NYG,2.25
+4,Salvon Ahmed,RB,CHI,2.21
+4,Jordan James,RB,SF,2.66
+4,Max Bredeson,RB,MIN,2.45
+4,Seydou Traore,TE,MIA,1.66
+4,Justin Joly,TE,MIA,1.66
+4,Elijah Higgins,TE,ARI,3.12
+4,Jarquez Hunter,RB,MIA,1.57
+4,DJ Herman,RB,MIA,1.78
+4,Carlos Washington Jr.,RB,MIA,1.57
+4,Bam Knight,RB,ARI,5.14
+4,Jaguars,DST,JAX,5.46
+4,Rams,DST,LA,5.39
+4,Broncos,DST,DEN,4.97
+4,J'Mari Taylor,RB,JAX,2.2
+4,Tahj Brooks,RB,CIN,1.44
+4,Evan Deckers,TE,TB,1.74
+4,Josh Whyle,TE,GB,2.74
+4,Demond Claiborne,RB,MIN,2.29
+4,William Wagner,TE,CIN,2.13
+4,George Pickens,WR,DAL,13.78
+4,Carnell Tate,WR,TEN,8.18
+4,Tyler Allgeier,RB,ARI,6.57
+4,Will Shipley,RB,PHI,3.54
+4,Ben VanSumeren,RB,KC,1.81
+4,Tyler Goodson,RB,DAL,1.7
+4,Israel Abanikanda,RB,DAL,1.73
+4,Tre' Harris,WR,LAC,5.57
+4,Jonathan Ward,RB,BAL,2.14
+4,Dak Prescott,QB,DAL,20.36
+4,Caleb Williams,QB,CHI,10.33
+4,Matthew Stafford,QB,LA,21.43
+4,Jared Goff,QB,DET,22.37
+4,Drake Maye,QB,NE,15.75
+4,Bryce Young,QB,CAR,22.87
+4,Trevor Lawrence,QB,JAX,21.53
+4,Jordan Love,QB,GB,17.94
+4,C.J. Stroud,QB,HOU,20.11
+4,Bo Nix,QB,DEN,16.91
+4,Tyler Shough,QB,NO,22.48
+4,Sam Darnold,QB,SEA,16.0
+4,Justin Herbert,QB,LAC,12.57
+4,Kyler Murray,QB,MIN,14.07
+4,Geno Smith,QB,NYJ,15.63
+4,Kirk Cousins,QB,LV,13.77
+4,Michael Penix Jr.,QB,ATL,13.54
+4,Jacoby Brissett,QB,ARI,16.74
+4,Malik Willis,QB,MIA,10.96
+4,Tyson Bagent,QB,CHI,8.72
+4,Cam Ward,QB,TEN,11.27
+4,Case Keenum,QB,CHI,15.06
+4,Jameis Winston,QB,NYG,10.22
+4,Jalon Daniels,QB,TB,6.85
+4,Joe Flacco,QB,CIN,10.52
+4,Fernando Mendoza,QB,LV,5.55
+4,J.J. McCarthy,QB,NYG,11.27
+4,Drew Lock,QB,SEA,10.07
+4,Jalen Milroe,QB,SEA,5.99
+4,Trey Lance,QB,LAC,5.93
+4,DJ Uiagalelei,QB,LAC,4.94
+4,Aidan O'Connell,QB,LV,6.66
+4,Justin Fields,QB,KC,12.61
+4,Garrett Nussmeier,QB,KC,6.48
+4,Sam Howell,QB,DAL,6.05
+4,Joe Milton III,QB,DAL,6.86
+4,Davis Mills,QB,HOU,11.85
+4,Cade Klubnik,QB,NYJ,5.97
+4,Will Levis,QB,NYJ,5.97
+4,Miller Moss,QB,CHI,6.13
+4,Mac Jones,QB,SF,7.96
+4,Kurtis Rourke,QB,SF,6.18
+4,Jarrett Stidham,QB,DEN,7.19
+4,Sam Ehlinger,QB,DEN,5.88
+4,Kenny Pickett,QB,CAR,5.61
+4,Haynes King,QB,CAR,7.16
+4,Joshua Dobbs,QB,DET,6.36
+4,Luke Altmyer,QB,DET,6.58
+4,Spencer Rattler,QB,NO,10.02
+4,Zach Wilson,QB,NO,6.2
+4,Tua Tagovailoa,QB,ATL,9.91
+4,Cooper Rush,QB,ATL,5.94
+4,Jack Strand,QB,ATL,6.97
+4,Carson Wentz,QB,MIN,12.27
+4,Max Brosmer,QB,MIN,6.23
+4,Kyle McCord,QB,MIA,4.86
+4,Brady Cook,QB,MIA,6.6
+4,Gardner Minshew II,QB,ARI,5.98
+4,Carson Beck,QB,ARI,6.3
+4,Andy Dalton,QB,PHI,5.11
+4,Stetson Bennett IV,QB,LA,6.89
+4,Ty Simpson,QB,LA,6.1
+4,Tyler Huntley,QB,BAL,8.89
+4,Joe Fagnano,QB,BAL,6.38
+4,Mitchell Trubisky,QB,TEN,7.69
+4,Hendon Hooker,QB,TEN,5.2
+4,Easton Stick,QB,TB,5.2
+4,Tyrod Taylor,QB,GB,9.39
+4,Kedon Slovis,QB,GB,6.58
+4,Quinn Ewers,QB,JAX,9.82
+4,Nick Mullens,QB,JAX,5.26
+4,Joey Aguilar,QB,JAX,6.64
+4,Josh Johnson,QB,CIN,9.36
+4,Sean Clifford,QB,CIN,6.26
+4,Tommy DeVito,QB,NE,6.53
+4,Behren Morton,QB,NE,5.79
+4,Kyle Allen,QB,BUF,6.67
+4,Shane Buechele,QB,BUF,8.09
+4,Jahmyr Gibbs,RB,DET,33.73
+4,Bijan Robinson,RB,ATL,27.32
+4,Derrick Henry,RB,BAL,26.14
+4,Kenneth Walker III,RB,KC,22.79
+4,Christian McCaffrey,RB,SF,22.73
+4,James Cook III,RB,BUF,20.07
+4,Ashton Jeanty,RB,LV,15.67
+4,Saquon Barkley,RB,PHI,11.25
+4,Javonte Williams,RB,DAL,13.41
+4,D'Andre Swift,RB,CHI,17.7
+4,Chuba Hubbard,RB,CAR,13.12
+4,Omarion Hampton,RB,LAC,10.66
+4,Breece Hall,RB,NYJ,12.04
+4,Cam Skattebo,RB,NYG,13.26
+4,Chase Brown,RB,CIN,14.61
+4,Aaron Jones Sr.,RB,MIN,14.15
+4,Lan Larison,RB,NE,2.99
+4,Bucky Irving,RB,TB,12.47
+4,Kyren Williams,RB,LA,14.54
+4,Jeremiyah Love,RB,ARI,13.74
+4,David Montgomery,RB,HOU,12.17
+4,Travis Hunter,WR,JAX,1.73
+4,Justin Shorter,WR,LV,1.48
+4,Josh Kelly,WR,HOU,2.02
+4,Tyler Johnson,WR,NYJ,3.07
+4,Davante Adams,WR,LA,19.49
+4,Dillon Bell,WR,MIN,1.72
+4,Luther Burden III,WR,CHI,11.44
+4,Tez Johnson,WR,TB,2.95
+4,Cade Klubnik,QB,NYJ,6.25
+4,Will Levis,QB,NYJ,6.25
+4,Dohnte Meyers,WR,CIN,3.21
+4,Ke'Shawn Williams,WR,CIN,1.49
+4,Stetson Bennett IV,QB,LA,7.21
+4,Ty Simpson,QB,LA,6.39
+4,Efton Chism III,WR,NE,2.27
+4,Chandler Brayboy,WR,NE,1.74
+4,Skyler Bell,WR,BUF,1.99
+4,Quinn Ewers,QB,JAX,10.08
+4,Keon Coleman,WR,BUF,7.03
+4,Caleb Douglas,WR,MIA,5.28
+4,Rashid Shaheed,WR,SEA,5.63
+4,Darnell Mooney,WR,NYG,5.46
+4,D'Andre Swift,RB,CHI,16.85
+4,Brandin Cooks,WR,SF,4.77
+4,Jalen Nailor,WR,LV,3.94
+4,Ja'Mori Maclin,WR,BUF,1.99
+4,Brock Bowers,TE,LV,18.85
+4,Trey McBride,TE,ARI,18.57
+4,Dalton Kincaid,TE,BUF,13.92
+4,Tank Bigsby,RB,PHI,5.74
+4,Joshua Palmer,WR,BUF,6.11
+4,Colston Loveland,TE,CHI,9.0
+4,Dallas Goedert,TE,PHI,4.99
+4,Brevyn Spann-Ford,TE,DAL,2.43
+4,Luke Schoonmaker,TE,DAL,2.49
+4,Lucas Krull,TE,DEN,2.66
+4,Mitchell Fraboni,TE,DEN,2.05
+4,Bhayshul Tuten,RB,JAX,11.86
+4,Ollie Gordon II,RB,MIA,5.67
+4,Tony Pollard,RB,TEN,8.66
+4,J.K. Dobbins,RB,DEN,8.17
+4,Tank Bigsby,RB,PHI,5.74
+4,Braelon Allen,RB,NYJ,6.15
+4,TreVeyon Henderson,RB,NE,10.77
+4,Jadarian Price,RB,SEA,6.61
+4,Rhamondre Stevenson,RB,NE,10.92
+4,RJ Harvey,RB,DEN,10.28
+4,Alvin Kamara,RB,NO,7.03
+4,Jaylen Wright,RB,MIA,3.96
+4,Kyle Monangai,RB,CHI,9.77
+4,Blake Corum,RB,LA,7.04
+4,Tyjae Spears,RB,TEN,5.57
+4,Woody Marks,RB,HOU,8.33
+4,Brian Robinson Jr.,RB,ATL,6.36
+4,Kenny Gainwell,RB,TB,7.3
+4,Kaelon Black,RB,SF,4.96
+4,Kaleb Johnson,RB,GB,2.99
+4,Chris Rodriguez Jr.,RB,JAX,6.94
+4,George Holani,RB,SEA,4.69
+4,Tyler Badie,RB,DEN,3.82
+4,Sione Vaki,RB,DET,4.09
+4,Kendre Miller,RB,NO,5.06
+4,Najee Harris,RB,NYG,4.13
+4,Emmett Johnson,RB,KC,4.86
+4,AJ Dillon,RB,CAR,2.81
+4,Ty Johnson,RB,BUF,7.17
+4,Keaton Mitchell,RB,LAC,4.17
+4,Chris Brooks,RB,GB,2.91
+4,Isaiah Davis,RB,NYJ,2.87
+4,DeeJay Dallas,RB,MIN,2.53
+4,Justice Hill,RB,BAL,4.41
+4,Mike Washington Jr.,RB,LV,3.91
+4,Tyrone Tracy Jr.,RB,NYG,4.81
+4,Samaje Perine,RB,CIN,4.33
+4,Velus Jones Jr.,RB,SEA,1.87
+4,Jacardia Wright,RB,SEA,2.42
+4,Brady Russell,RB,SEA,2.05
+4,Kimani Vidal,RB,LAC,3.26
+4,Gregory Desrosiers,RB,LAC,1.39
+4,Amar Johnson,RB,LAC,1.8
+4,Alec Ingold,RB,LAC,1.39
+4,Dylan Laube,RB,LV,0.93
+4,Dare Ogunbowale,RB,LV,2.16
+4,Roman Hemby,RB,LV,1.58
+4,Connor Heyward,RB,LV,1.58
+4,Brashard Smith,RB,KC,2.69
+4,Nate Carter,RB,KC,2.55
+4,Ben VanSumeren,RB,KC,1.59
+4,Jaydn Ott,RB,KC,1.8
+4,Tyler Goodson,RB,DAL,1.56
+4,Emari Demercado,RB,DAL,2.46
+4,Israel Abanikanda,RB,DAL,1.52
+4,Hunter Luepke,RB,DAL,1.83
+4,British Brooks,RB,HOU,1.94
+4,Noah Whittington,RB,HOU,1.97
+4,Jawhar Jordan,RB,HOU,4.63
+4,Kene Nwangwu,RB,NYJ,1.66
+4,Andrew Beck,RB,NYJ,1.59
+4,Al-Jay Henderson,RB,NYJ,1.59
+4,Roschon Johnson,RB,CHI,1.55
+4,Zavier Scott,RB,CHI,2.9
+4,Salvon Ahmed,RB,CHI,1.93
+4,Jordan James,RB,SF,2.38
+4,Sincere McCormick,RB,SF,1.84
+4,Kyle Juszczyk,RB,SF,1.84
+4,Adam Prentice,RB,DEN,1.78
+4,Cody Schrader,RB,DEN,1.78
+4,Anthony Tyus III,RB,CAR,1.81
+4,Ahmani Marshall,RB,CAR,1.69
+4,Jacob Saylors,RB,DET,1.24
+4,Jabari Small,RB,DET,2.07
+4,CJ Donaldson,RB,NO,1.55
+4,Zamir White,RB,NO,2.17
+4,Khalil Herbert,RB,ATL,2.32
+4,Cash Jones,RB,ATL,1.84
+4,Demond Claiborne,RB,MIN,2.06
+4,Max Bredeson,RB,MIN,2.17
+4,Jerome Ford,RB,MIN,3.04
+4,Jaret Patterson,RB,MIN,3.88
+4,Jarquez Hunter,RB,MIA,1.38
+4,DJ Herman,RB,MIA,1.61
+4,Carlos Washington Jr.,RB,MIA,1.38
+4,Bam Knight,RB,ARI,4.94
+4,Evan Hull,RB,ARI,1.98
+4,Devin Singletary,RB,NYG,5.65
+4,Phil Mafah,RB,NYG,3.64
+4,Patrick Ricard,RB,NYG,1.46
+4,Grant Finley,RB,NYG,1.71
+4,Carson Steele,RB,PHI,1.52
+4,Jaydon Blue,RB,PHI,3.02
+4,Dameon Pierce,RB,PHI,1.58
+4,Dean Connors,RB,LA,1.8
+4,Jordan Waters,RB,LA,1.68
+4,Rasheen Ali,RB,BAL,1.74
+4,Jonathan Ward,RB,BAL,1.9
+4,Nick Singleton,RB,TEN,1.8
+4,Julius Chestnut,RB,TEN,0.92
+4,Kalel Mullings,RB,TEN,1.44
+4,Michael Carter,RB,TEN,4.32
+4,Sean Tucker,RB,TB,3.89
+4,Josh Williams,RB,TB,1.61
+4,Damon Bankston,RB,GB,1.63
+4,Pierre Strong Jr.,RB,GB,1.55
+4,LeQuint Allen Jr.,RB,JAX,2.14
+4,Ameer Abdullah,RB,JAX,2.74
+4,J'Mari Taylor,RB,JAX,1.93
+4,Tahj Brooks,RB,CIN,1.29
+4,Kendall Milton,RB,CIN,2.12
+4,Kentrel Bullock,RB,CIN,1.71
+4,Corey Kiner,RB,NE,2.3
+4,Reggie Gilliam,RB,NE,1.74
+4,Lan Larison,RB,NE,2.7
+4,Ray Davis,RB,BUF,3.48
+4,Brock Lampe,RB,BUF,1.83
+4,Frank Gore Jr.,RB,BUF,2.04
+4,Jaxon Smith-Njigba,WR,SEA,29.42
+4,Ja'Marr Chase,WR,CIN,22.85
+4,Amon-Ra St. Brown,WR,DET,22.18
+4,CeeDee Lamb,WR,DAL,21.15
+4,Chris Olave,WR,NO,25.2
+4,Puka Nacua,WR,LA,19.81
+4,Justin Jefferson,WR,MIN,13.87
+4,Nico Collins,WR,HOU,18.79
+4,DeVonta Smith,WR,PHI,14.89
+4,Davante Adams,WR,LA,19.46
+4,Zay Flowers,WR,BAL,21.35
+4,Garrett Wilson,WR,NYJ,16.6
+4,Christian Watson,WR,GB,17.4
+4,Mike Evans,WR,SF,12.74
+4,Drake London,WR,ATL,15.5
+4,Parker Washington,WR,JAX,15.22
+4,Rashee Rice,WR,KC,15.52
+4,George Pickens,WR,DAL,13.85
+4,Jaylen Waddle,WR,DEN,11.41
+4,Tetairoa McMillan,WR,CAR,14.23
+4,Tee Higgins,WR,CIN,16.51
+4,Malik Nabers,WR,NYG,11.24
+4,Emeka Egbuka,WR,TB,10.34
+4,Ladd McConkey,WR,LAC,9.5
+4,Jalen Coker,WR,CAR,14.4
+4,DJ Moore,WR,BUF,12.63
+4,Deebo Samuel Sr.,WR,SF,11.74
+4,Jameson Williams,WR,DET,11.06
+4,Michael Wilson,WR,ARI,15.08
+4,Matthew Golden,WR,GB,10.82
+4,Jordan Addison,WR,MIN,9.38
+4,Luther Burden III,WR,CHI,11.42
+4,Tre Tucker,WR,LV,9.24
+4,Rome Odunze,WR,CHI,8.91
+4,Jakobi Meyers,WR,JAX,10.7
+4,Courtland Sutton,WR,DEN,8.79
+4,Devaughn Vele,WR,NO,11.8
+4,Chris Godwin Jr.,WR,TB,8.33
+4,Quentin Johnston,WR,LAC,6.79
+4,Carnell Tate,WR,TEN,8.32
+4,Romeo Doubs,WR,NE,8.24
+4,Khalil Shakir,WR,BUF,8.71
+4,Xavier Worthy,WR,KC,7.92
+4,Wan'Dale Robinson,WR,TEN,10.07
+4,Adonai Mitchell,WR,NYJ,7.54
+4,Marvin Harrison Jr.,WR,ARI,7.31
+4,Kayshon Boutte,WR,HOU,7.36
+4,Malik Washington,WR,MIA,6.44
+4,Xavier Hutchinson,WR,HOU,7.79
+4,Dontayvion Wicks,WR,PHI,7.59
+4,Brian Thomas Jr.,WR,JAX,6.82
+4,Pat Bryant,WR,DEN,7.35
+4,Rashod Bateman,WR,BAL,8.06
+4,Jayden Reed,WR,GB,2.97
+4,Cooper Kupp,WR,SEA,7.46
+4,Tre' Harris,WR,LAC,5.58
+4,Makai Lemon,WR,PHI,4.92
+4,Malachi Fields,WR,NYG,5.48
+4,Mack Hollins,WR,NE,7.86
+4,Keon Coleman,WR,BUF,7.29
+4,Rashid Shaheed,WR,SEA,5.62
+4,Caleb Douglas,WR,MIA,5.27
+4,Ryan Flournoy,WR,DAL,6.56
+4,Jauan Jennings,WR,MIN,6.25
+4,Darnell Mooney,WR,NYG,5.55
+4,Marvin Mims Jr.,WR,DEN,4.16
+4,Xavier Legette,WR,CAR,5.3
+4,Isaac TeSlaa,WR,DET,5.49
+4,Chris Bell,WR,MIA,4.09
+4,Calvin Ridley,WR,TEN,4.47
+4,Jalen Nailor,WR,LV,3.93
+4,Kalif Raymond,WR,CHI,8.59
+4,Brandin Cooks,WR,SF,4.72
+4,Isaiah Williams,WR,NYJ,4.8
+4,Kendrick Bourne,WR,ARI,5.71
+4,DeMario Douglas,WR,NE,4.42
+4,Tyquan Thornton,WR,KC,5.08
+4,Jaylin Noel,WR,HOU,5.11
+4,Troy Franklin,WR,DEN,4.67
+4,Konata Mumpfield,WR,LA,5.1
+4,Devontez Walker,WR,BAL,4.35
+4,Jahdae Walker,WR,CHI,4.73
+4,Jordan Watkins,WR,SF,4.25
+4,Hollywood Brown,WR,PHI,2.25
+4,Joshua Palmer,WR,BUF,5.99
+4,Cyrus Allen,WR,KC,2.5
+4,John Metchie III,WR,CAR,5.26
+4,Zachariah Branch,WR,ATL,2.42
+4,Jordan Whittington,WR,LA,2.37
+4,Chris Moore,WR,BAL,4.62
+4,Skyy Moore,WR,GB,2.48
+4,Kyle Williams,WR,NE,3.09
+4,Cody White,WR,LV,4.03
+4,Jacob Cowing,WR,SF,1.51
+4,Brycen Tremayne,WR,CAR,3.62
+4,Odell Beckham Jr.,WR,NYG,2.16
+4,Darius Cooper,WR,PHI,3.01
+4,Ted Hurst III,WR,TB,4.7
+4,Tory Horton,WR,SEA,5.6
+4,Montorie Foster Jr.,WR,SEA,1.89
+4,Julian Hicks,WR,SEA,1.77
+4,Emmanuel Henderson Jr.,WR,SEA,1.77
+4,Ricky White III,WR,SEA,1.77
+4,Brenen Thompson,WR,LAC,1.85
+4,Marquez Valdes-Scantling,WR,LAC,2.22
+4,Derius Davis,WR,LAC,0.9
+4,Theo Wease Jr.,WR,LAC,3.5
+4,Gary Jennings,WR,LAC,1.39
+4,Malik Benson,WR,LV,1.25
+4,Dareke Young,WR,LV,1.43
+4,Justin Shorter,WR,LV,1.43
+4,Tyler Scott,WR,LV,1.51
+4,Deven Thompkins,WR,LV,1.46
+4,Jalen Royals,WR,KC,2.96
+4,Nikko Remigio,WR,KC,1.06
+4,Omari Evans,WR,KC,1.79
+4,Andrew Armstrong,WR,KC,1.79
+4,KaVontae Turpin,WR,DAL,3.82
+4,Jonathan Mingo,WR,DAL,1.87
+4,Camden Brown,WR,DAL,1.75
+4,Jordan Hudson,WR,DAL,1.75
+4,Anthony Smith,WR,DAL,1.75
+4,Jared Wayne,WR,HOU,3.37
+4,Josh Kelly,WR,HOU,1.93
+4,Lewis Bond,WR,HOU,2.07
+4,Daniel Sobkowicz,WR,HOU,1.93
+4,Bryce Oliver,WR,HOU,2.33
+4,Mitch Tinsley,WR,HOU,1.93
+4,Malik McClain,WR,NYJ,1.76
+4,Jamaal Pritchett,WR,NYJ,1.76
+4,Tyler Johnson,WR,NYJ,3.01
+4,Sterling Shepard,WR,NYJ,3.46
+4,Zavion Thomas,WR,CHI,1.72
+4,Kaden Davis,WR,CHI,1.64
+4,JP Richardson,WR,CHI,1.69
+4,KhaDarel Hodge,WR,SF,1.5
+4,Will Pauling,WR,SF,1.7
+4,Wesley Grimes,WR,SF,1.7
+4,Lil'Jordan Humphrey,WR,DEN,2.81
+4,Michael Bandy,WR,DEN,2.93
+4,Kolbe Katsis,WR,DEN,1.81
+4,Dane Key,WR,DEN,1.69
+4,Ja'seem Reed,WR,CAR,1.95
+4,David Moore,WR,CAR,1.88
+4,Casey Washington,WR,CAR,2.99
+4,Tom Kennedy,WR,DET,1.22
+4,Tay Martin,WR,DET,1.59
+4,Lucky Jackson,WR,DET,1.71
+4,Dominic Lovett,WR,DET,1.87
+4,Bryce Lance,WR,NO,2.9
+4,Barion Brown,WR,NO,1.71
+4,Cedric Tillman,WR,NO,3.62
+4,Kevin Austin Jr.,WR,NO,4.24
+4,Jalen Moreno-Cropper,WR,NO,1.77
+4,Trey Palmer,WR,NO,1.97
+4,Kyrese Rowan,WR,NO,1.97
+4,Jahan Dotson,WR,ATL,2.6
+4,Olamide Zaccheaus,WR,ATL,2.85
+4,Chris Blair,WR,ATL,1.73
+4,Antwane Wells Jr.,WR,ATL,1.64
+4,Vinny Anthony II,WR,ATL,1.64
+4,Dylan Drummond,WR,ATL,1.94
+4,Tai Felton,WR,MIN,1.32
+4,Myles Price,WR,MIN,1.74
+4,Jeshaun Jones,WR,MIN,2.05
+4,Dillon Bell,WR,MIN,1.67
+4,Michael Briscoe,WR,MIN,1.67
+4,Kevin Coleman Jr.,WR,MIA,1.43
+4,Jalen Tolbert,WR,MIA,2.36
+4,Ryan Miller,WR,MIA,2.97
+4,AJ Henning,WR,MIA,1.38
+4,Will Sheppard,WR,MIA,1.38
+4,Jalen Reagor,WR,MIA,1.38
+4,Jalen Brooks,WR,ARI,1.59
+4,Simi Fehoko,WR,ARI,1.21
+4,Devin Duvernay,WR,ARI,1.13
+4,Reggie Virgil,WR,ARI,1.83
+4,Harrison Wallace III,WR,ARI,1.83
+4,Ihmir Smith-Marsette,WR,ARI,1.83
+4,Braxton Berrios,WR,NYG,1.47
+4,Dalen Cambre,WR,NYG,1.75
+4,Charlie Jones,WR,NYG,1.48
+4,Jalin Hyatt,WR,NYG,2.05
+4,Elijah Moore,WR,PHI,2.4
+4,Britain Covey,WR,PHI,1.18
+4,Xavier Gipson,WR,PHI,1.56
+4,Xavier Smith,WR,LA,2.03
+4,Tutu Atwell,WR,LA,2.99
+4,CJ Daniels,WR,LA,1.72
+4,Brennan Presley,WR,LA,1.72
+4,Alex Bachman,WR,LA,1.39
+4,LaJohntay Wester,WR,BAL,1.87
+4,Elijah Sarratt,WR,BAL,2.0
+4,Gage Larvadain,WR,BAL,2.01
+4,Xavier Guillory,WR,BAL,2.0
+4,Shedrick Jackson,WR,BAL,3.72
+4,Elic Ayomanor,WR,TEN,4.61
+4,Chimere Dike,WR,TEN,3.31
+4,Xavier Restrepo,WR,TEN,2.5
+4,K.J. Osborn,WR,TEN,1.6
+4,Tyren Montgomery,WR,TEN,1.6
+4,Tez Johnson,WR,TB,2.91
+4,Kameron Johnson,WR,TB,1.03
+4,Garrett Greene,WR,TB,1.6
+4,Eric Rivers Jr.,WR,TB,1.6
+4,Dean Patterson IV,WR,TB,1.6
+4,Bo Melton,WR,GB,1.63
+4,J. Michael Sturdivant,WR,GB,2.45
+4,Quincy Skinner Jr.,WR,GB,1.63
+4,Isaiah Neyor,WR,GB,1.63
+4,Josh Cameron,WR,JAX,3.97
+4,Travis Hunter,WR,JAX,1.67
+4,CJ Williams,WR,JAX,1.67
+4,Michael Wortham,WR,JAX,1.67
+4,Trebor Pena,WR,JAX,1.67
+4,Austin Trammell,WR,JAX,1.81
+4,Dohnte Meyers,WR,CIN,3.16
+4,Ke'Shawn Williams,WR,CIN,1.44
+4,Jordan Moore,WR,CIN,1.89
+4,Noah Thomas,WR,CIN,1.89
+4,Efton Chism III,WR,NE,2.22
+4,Chandler Brayboy,WR,NE,1.67
+4,Cameron Dorner,WR,NE,1.67
+4,Kyle Dixon,WR,NE,1.67
+4,Skyler Bell,WR,BUF,1.89
+4,Greg Dortch,WR,BUF,3.16
+4,Ja'Mori Maclin,WR,BUF,1.89
+4,Stephen Gosnell,WR,BUF,1.89
+4,Trent Sherfield Sr.,WR,BUF,2.23
+4,Brock Bowers,TE,LV,19.05
+4,Trey McBride,TE,ARI,18.63
+4,Dalton Kincaid,TE,BUF,13.86
+4,George Kittle,TE,SF,16.93
+4,Travis Kelce,TE,KC,15.64
+4,Dalton Schultz,TE,HOU,13.88
+4,Colston Loveland,TE,CHI,9.07
+4,Dallas Goedert,TE,PHI,5.07
+4,Isaiah Likely,TE,NYG,11.29
+4,Tucker Kraft,TE,GB,10.93
+4,Jake Ferguson,TE,DAL,10.14
+4,Juwan Johnson,TE,NO,13.34
+4,Mark Andrews,TE,BAL,8.66
+4,Sam LaPorta,TE,DET,12.16
+4,Kenyon Sadiq,TE,NYJ,10.03
+4,Kyle Pitts Sr.,TE,ATL,8.6
+4,Oronde Gadsden II,TE,LAC,5.9
+4,Hunter Henry,TE,NE,6.01
+4,Michael Mayer,TE,LV,6.99
+4,Cade Otton,TE,TB,6.54
+4,Darren Waller,TE,CAR,10.26
+4,T.J. Hockenson,TE,MIN,7.77
+4,Mike Gesicki,TE,CIN,9.18
+4,Noah Fant,TE,NO,7.69
+4,Greg Dulcich,TE,MIA,5.21
+4,Brenton Strange,TE,JAX,8.74
+4,Zach Ertz,TE,PHI,5.65
+4,Tyler Higbee,TE,LA,7.02
+4,AJ Barner,TE,SEA,6.83
+4,Terrance Ferguson,TE,LA,2.48
+4,Evan Engram,TE,DEN,5.16
+4,Colby Parkinson,TE,LA,4.43
+4,Jonnu Smith,TE,GB,4.97
+4,Cole Kmet,TE,CHI,3.91
+4,Gunnar Helm,TE,TEN,3.76
+4,Dawson Knox,TE,BUF,5.21
+4,Noah Gray,TE,KC,3.8
+4,Foster Moreau,TE,HOU,4.72
+4,Eli Raridon,TE,NE,3.5
+4,Charlie Kolar,TE,LAC,1.27
+4,Austin Hooper,TE,ATL,5.23
+4,Johnny Mundt,TE,PHI,2.21
+4,Drew Sample,TE,CIN,3.22
+4,Eric Saubert,TE,SEA,2.62
+4,Elijah Arroyo,TE,SEA,2.59
+4,Nick Kallerup,TE,SEA,1.92
+4,Hayden Rucci,TE,LAC,1.83
+4,Patrick Herbert,TE,LAC,1.89
+4,Evan Svoboda,TE,LAC,1.89
+4,Ian Thomas,TE,LV,2.72
+4,Chris Myarick,TE,LV,1.98
+4,Patrick Gurd,TE,LV,1.98
+4,Jake Briningstool,TE,KC,2.49
+4,Jared Wiley,TE,KC,2.78
+4,Thomas Odukoya,TE,KC,2.39
+4,James Winchester,TE,KC,2.39
+4,Brevyn Spann-Ford,TE,DAL,2.46
+4,Luke Schoonmaker,TE,DAL,2.52
+4,Michael Trigg,TE,DAL,2.1
+4,James Mitchell,TE,DAL,2.96
+4,Marlin Klein,TE,HOU,3.19
+4,Cade Stover,TE,HOU,2.93
+4,Brevin Jordan,TE,HOU,2.32
+4,Zaire Mitchell-Paden,TE,HOU,2.76
+4,Mason Taylor,TE,NYJ,3.49
+4,Jeremy Ruckert,TE,NYJ,3.74
+4,Jelani Woods,TE,NYJ,2.25
+4,Cody Hardy,TE,NYJ,1.8
+4,Sam Roush,TE,CHI,2.61
+4,Stephen Carlson,TE,CHI,2.02
+4,Qadir Ismail,TE,CHI,2.02
+4,Luke Farrell,TE,SF,2.22
+4,Brayden Willis,TE,SF,1.56
+4,Jack Stoll,TE,SF,2.53
+4,Khalil Dinkins,TE,SF,2.31
+4,Adam Trautman,TE,DEN,3.27
+4,Nate Adkins,TE,DEN,4.52
+4,Dallen Bentley,TE,DEN,2.12
+4,Lucas Krull,TE,DEN,2.73
+4,Mitchell Fraboni,TE,DEN,2.12
+4,Tommy Tremble,TE,CAR,4.72
+4,Mitchell Evans,TE,CAR,3.85
+4,Feleipe Franks,TE,CAR,1.5
+4,Ja'Tavion Sanders,TE,CAR,4.34
+4,Brock Wright,TE,DET,3.0
+4,Jackson Meeks,TE,DET,3.03
+4,Tyler Conklin,TE,DET,3.21
+4,Thomas Gordon,TE,DET,2.36
+4,Miles Kitselman,TE,DET,2.36
+4,Oscar Delp,TE,NO,2.86
+4,Treyton Welch,TE,NO,2.39
+4,Cal Adomitis,TE,NO,2.23
+4,Stone Smartt,TE,NO,3.01
+4,Charlie Woerner,TE,ATL,2.36
+4,Nick Muse,TE,ATL,2.09
+4,Jack Velling,TE,ATL,2.36
+4,Gavin Bartholomew,TE,MIN,2.42
+4,Cam Grandy,TE,MIN,3.0
+4,Andrew DePaola,TE,MIN,2.42
+4,Will Kacmarek,TE,MIA,1.48
+4,Seydou Traore,TE,MIA,1.7
+4,Justin Joly,TE,MIA,1.7
+4,Tre Watson,TE,MIA,1.7
+4,Elijah Higgins,TE,ARI,3.13
+4,Hunter Long,TE,ARI,2.22
+4,Shawn Bowman,TE,ARI,2.01
+4,Teagan Quitoriano,TE,ARI,2.2
+4,Theo Johnson,TE,NYG,4.4
+4,Chris Manhertz,TE,NYG,2.32
+4,Thomas Fidone II,TE,NYG,2.88
+4,Ben Mann,TE,NYG,2.35
+4,E.J. Jenkins,TE,PHI,1.74
+4,Josiah Deguara,TE,PHI,2.29
+4,Rocco Underwood,TE,PHI,1.8
+4,Davis Allen,TE,LA,2.67
+4,Max Klare,TE,LA,1.82
+4,Dan Villari,TE,LA,1.82
+4,Durham Smythe,TE,BAL,1.84
+4,Matt Hibner,TE,BAL,4.47
+4,Josh Cuevas,TE,BAL,2.92
+4,Nick Vannett,TE,BAL,2.16
+4,Ty Pezza,TE,BAL,2.16
+4,Daniel Bellinger,TE,TEN,2.53
+4,David Martin-Robinson,TE,TEN,1.71
+4,Kylen Granson,TE,TEN,1.8
+4,Joel Wilson,TE,TEN,1.7
+4,Payne Durham,TE,TB,1.35
+4,Ko Kieft,TE,TB,1.6
+4,Bauer Sharp,TE,TB,1.58
+4,Evan Deckers,TE,TB,1.79
+4,CJ Dippre,TE,TB,1.79
+4,Mark Redman,TE,GB,2.25
+4,Josh Whyle,TE,GB,2.83
+4,Drake Dabney,TE,GB,2.95
+4,Nate Boerkircher,TE,JAX,2.65
+4,Quintin Morris,TE,JAX,2.69
+4,Tanner Koziol,TE,JAX,2.55
+4,Brenden Bates,TE,JAX,3.03
+4,Erick All Jr.,TE,CIN,2.99
+4,Jack Endries,TE,CIN,2.19
+4,William Wagner,TE,CIN,2.19
+4,Tanner Hudson,TE,CIN,3.33
+4,Cameron Latu,TE,NE,1.1
+4,Tanner Arkin,TE,NE,1.74
+4,Tanner Conner,TE,NE,2.14
+4,Jackson Hawes,TE,BUF,2.89
+4,Keleki Latu,TE,BUF,2.05
+4,Vikings,DST,MIN,10.16
+4,Ravens,DST,BAL,5.93
+4,Seahawks,DST,SEA,7.33
+4,Chiefs,DST,KC,5.25
+4,Bills,DST,BUF,4.79
+4,Packers,DST,GB,4.18
+4,Saints,DST,NO,3.78
+4,Giants,DST,NYG,4.11
+4,Bears,DST,CHI,5.91
+4,Texans,DST,HOU,4.75
+4,49ers,DST,SF,4.04
+4,Lions,DST,DET,3.69
+4,Buccaneers,DST,TB,3.91
+4,Bengals,DST,CIN,4.18
+4,Cowboys,DST,DAL,1.5
+4,Falcons,DST,ATL,3.41
+4,Eagles,DST,PHI,3.64
+4,Rams,DST,LA,5.33
+4,Jaguars,DST,JAX,5.46
+4,Broncos,DST,DEN,5.04
+4,Panthers,DST,CAR,3.61
+4,Cardinals,DST,ARI,2.02
+4,Raiders,DST,LV,4.18
+4,Jets,DST,NYJ,2.53
+4,Patriots,DST,NE,3.42
+4,Chargers,DST,LAC,4.03
+4,Titans,DST,TEN,2.49
+4,Dolphins,DST,MIA,2.03
+4,Thomas Odukoya,TE,KC,2.33
+4,Jeremy Ruckert,TE,NYJ,3.55
+4,Khalil Dinkins,TE,SF,2.25
+4,Adam Trautman,TE,DEN,3.22
+4,Nate Adkins,TE,DEN,4.45
+4,Qadir Ismail,TE,CHI,1.97
+4,Luke Farrell,TE,SF,2.19
+4,Brayden Willis,TE,SF,1.52
+5,Treylon Burks,WR,WAS,5.06
+5,Deion Burks,WR,IND,2.3
+5,Giants,DST,NYG,4.38
+5,Tyson Bagent,QB,CHI,8.74
+5,Kimani Vidal,RB,LAC,5.15
+5,Mike Washington Jr.,RB,LV,3.89
+5,Tyler Badie,RB,DEN,3.74
+5,Roschon Johnson,RB,CHI,2.54
+5,Samaje Perine,RB,CIN,5.22
+5,Eli Heidenreich,RB,PIT,1.64
+5,Sincere McCormick,RB,SF,1.71
+5,Tee Higgins,WR,CIN,16.92
+5,Owen Wright,RB,LV,1.92
+5,Carlos Washington Jr.,RB,MIA,1.78
+5,Jarquez Hunter,RB,MIA,1.78
+5,DJ Herman,RB,MIA,2.05
+5,Tahj Brooks,RB,CIN,1.62
+5,Mike Evans,WR,SF,10.98
+5,C.J. Stroud,QB,HOU,17.78
+5,Jordan Love,QB,GB,17.84
+5,Bo Nix,QB,DEN,16.17
+5,Jacoby Brissett,QB,ARI,19.95
+5,Kirk Cousins,QB,LV,16.15
+5,Isaiah Williams,WR,NYJ,6.35
+5,Chris Bell,WR,MIA,3.36
+5,Cam Grandy,TE,MIN,2.69
+5,Broncos,DST,DEN,6.08
+5,Travis Homer,RB,PIT,1.27
+5,Riley Nowakowski,RB,PIT,1.86
+5,Davon Booth,RB,IND,1.72
+5,Kene Nwangwu,RB,NYJ,1.52
+5,Stone Smartt,TE,NO,2.23
+5,Cal Adomitis,TE,NO,1.61
+5,Al-Jay Henderson,RB,NYJ,1.64
+5,Tyler Shough,QB,NO,15.93
+5,Deuce Vaughn,RB,HOU,1.79
+5,Michael Burton,RB,CLE,1.9
+5,Amon-Ra St. Brown,WR,DET,25.42
+5,Chris Olave,WR,NO,19.0
+5,Malik Nabers,WR,NYG,13.35
+5,Marvin Harrison Jr.,WR,ARI,8.39
+5,Kalif Raymond,WR,CHI,8.53
+5,Quinshon Judkins,RB,CLE,12.08
+5,KC Concepcion Jr.,WR,CLE,6.57
+5,Kayshon Boutte,WR,HOU,6.23
+5,Keaton Mitchell,RB,LAC,5.78
+5,Raheim Sanders,RB,CLE,5.62
+5,Kaelon Black,RB,SF,3.88
+5,Kaleb Johnson,RB,GB,3.17
+5,Jordan Watkins,WR,SF,3.22
+5,Kyrese Rowan,WR,NO,1.63
+5,Jauan Jennings,WR,MIN,5.84
+5,Tory Horton,WR,SEA,5.76
+5,Darius Slayton,WR,IND,5.26
+5,Marquez Valdes-Scantling,WR,LAC,2.53
+5,Marvin Mims Jr.,WR,DEN,3.7
+5,Germie Bernard,WR,PIT,4.37
+5,Isaiah Hodgins,WR,PIT,3.19
+5,Xavier Restrepo,WR,TEN,2.57
+5,Josh Kelly,WR,HOU,1.96
+5,Treyvhon Saunders,WR,HOU,1.86
+5,Eli Pancol,WR,IND,1.76
+5,Bengals,DST,CIN,6.03
+5,Texans,DST,HOU,6.74
+5,Ashton Dulin,WR,IND,2.21
+5,Anthony Gould,WR,IND,1.11
+5,Jamaal Pritchett,WR,NYJ,1.92
+5,Sterling Shepard,WR,NYJ,2.98
+5,Tyler Scott,WR,LV,1.84
+5,Kevin Coleman Jr.,WR,MIA,1.59
+5,AJ Henning,WR,MIA,1.59
+5,Jalen Tolbert,WR,MIA,2.17
+5,Ryan Miller,WR,MIA,2.71
+5,Tyler Johnson,WR,NYJ,3.12
+5,Ke'Shawn Williams,WR,CIN,1.38
+5,Isaiah Bond,WR,CLE,2.34
+5,Tylan Wallace,WR,CLE,1.27
+5,Malachi Corley,WR,CLE,1.42
+5,Bub Means,WR,CLE,1.64
+5,Jimmy Horn Jr.,WR,CLE,1.94
+5,Spencer Rattler,QB,NO,7.43
+5,Ladd McConkey,WR,LAC,8.3
+5,Kevin Austin Jr.,WR,NO,3.32
+5,Dane Key,WR,DEN,1.85
+5,Jalen Moreno-Cropper,WR,NO,1.46
+5,Cedric Tillman,WR,NO,2.84
+5,Michael Briscoe,WR,MIN,1.75
+5,Oronde Gadsden II,TE,LAC,6.67
+5,Rico Dowdle,RB,PIT,7.23
+5,Chimere Dike,WR,TEN,3.1
+5,Trey Palmer,WR,NO,1.63
+5,Tai Felton,WR,MIN,1.57
+5,Myles Price,WR,MIN,1.91
+5,Chig Okonkwo,TE,WAS,5.6
+5,Joe Burrow,QB,CIN,24.59
+5,Jared Goff,QB,DET,26.3
+5,J.J. McCarthy,QB,NYG,12.33
+5,Cole Kmet,TE,CHI,3.47
+5,Drew Lock,QB,SEA,10.19
+5,Sam Hartman,QB,WAS,6.16
+5,Jake Haener,QB,NYG,6.34
+5,Davis Mills,QB,HOU,9.55
+5,Drew Allar,QB,PIT,6.5
+5,Sean Clifford,QB,CIN,6.69
+5,Anthony Richardson Sr.,QB,IND,6.33
+5,Will Levis,QB,NYJ,5.57
+5,Shedeur Sanders,QB,CLE,7.47
+5,Zach Wilson,QB,NO,4.59
+5,Jabari Small,RB,DET,2.1
+5,Gregory Desrosiers,RB,LAC,1.68
+5,Amar Johnson,RB,LAC,2.17
+5,Adam Prentice,RB,DEN,1.81
+5,Dontae McMillan,RB,SEA,2.04
+5,Andrew Beck,RB,NYJ,1.64
+5,Kentrel Bullock,RB,CIN,2.17
+5,Kendall Milton,RB,CIN,2.69
+5,Nico Collins,WR,HOU,21.28
+5,Justin Jefferson,WR,MIN,13.27
+5,Skyy Moore,WR,GB,2.52
+5,Quentin Johnston,WR,LAC,6.99
+5,Lucas Krull,TE,DEN,2.33
+5,Luther Burden III,WR,CHI,11.57
+5,Tre Tucker,WR,LV,9.67
+5,Rome Odunze,WR,CHI,9.92
+5,Jack Endries,TE,CIN,2.42
+5,William Wagner,TE,CIN,2.42
+5,Courtland Sutton,WR,DEN,7.5
+5,Adonai Mitchell,WR,NYJ,3.98
+5,Brandin Cooks,WR,SF,3.4
+5,Calvin Ridley,WR,TEN,3.79
+5,Montorie Foster Jr.,WR,SEA,2.04
+5,Will Howard,QB,PIT,6.5
+5,Josh Johnson,QB,CIN,10.02
+5,Ashton Jeanty,RB,LV,16.01
+5,David Montgomery,RB,HOU,9.67
+5,Nick DeGennaro,WR,WAS,1.93
+5,Odell Beckham Jr.,WR,MIN,2.13
+5,Tyrod Taylor,QB,GB,9.72
+5,Kendre Miller,RB,NO,4.78
+5,Jaylen Wright,RB,MIA,4.16
+5,Kaytron Allen,RB,WAS,2.35
+5,Joe Flacco,QB,CIN,11.55
+5,Charlie Jones,WR,NYG,1.42
+5,Evan Hull,RB,ARI,1.99
+5,Craig Reynolds,RB,WAS,1.56
+5,Julius Chestnut,RB,TEN,0.86
+5,Kalel Mullings,RB,TEN,1.42
+5,Jawhar Jordan,RB,HOU,4.04
+5,DJ Giddens,RB,IND,2.21
+5,Eric Gray,RB,CLE,2.32
+5,Zamir White,RB,NO,1.97
+5,Ulysses Bentley IV,RB,NO,1.89
+5,Demond Claiborne,RB,MIN,2.02
+5,Sam Darnold,QB,SEA,16.58
+5,Kyler Murray,QB,MIN,11.8
+5,Justin Herbert,QB,LAC,13.28
+5,DJ Uiagalelei,QB,LAC,5.5
+5,Brock Purdy,QB,SF,20.71
+5,Drake Maye,QB,NE,19.65
+5,Jayden Daniels,QB,WAS,17.54
+5,Cam Ward,QB,TEN,11.9
+5,Ihmir Smith-Marsette,WR,ARI,2.24
+5,Jameis Winston,QB,NYG,12.91
+5,James Proche II,WR,CLE,2.0
+5,Malik Willis,QB,MIA,11.09
+5,Scotty Miller,WR,CHI,1.95
+5,Athan Kaliakmanis,QB,WAS,11.59
+5,Case Keenum,QB,CHI,13.14
+5,Mason Rudolph,QB,PIT,6.26
+5,Fernando Mendoza,QB,LV,5.48
+5,Mac Jones,QB,SF,6.99
+5,Kurtis Rourke,QB,SF,5.41
+5,Kedon Slovis,QB,GB,6.8
+5,Trey Lance,QB,LAC,6.27
+5,Brady Cook,QB,MIA,7.81
+5,Drew Ogletree,TE,IND,1.45
+5,Gardner Minshew II,QB,ARI,6.9
+5,Carson Beck,QB,ARI,7.27
+5,Lil'Jordan Humphrey,WR,DEN,2.93
+5,Michael Bandy,WR,DEN,3.09
+5,Mitchell Trubisky,QB,TEN,7.65
+5,Hendon Hooker,QB,TEN,5.17
+5,Jaylen Warren,RB,PIT,15.37
+5,Alvin Kamara,RB,NO,8.1
+5,Rhamondre Stevenson,RB,NE,11.97
+5,Jacory Croskey-Merritt,RB,WAS,7.43
+5,George Holani,RB,SEA,4.71
+5,Najee Harris,RB,NYG,3.82
+5,Jaleel McLaughlin,RB,CLE,4.02
+5,Gavin Bartholomew,TE,MIN,2.68
+5,Braelon Allen,RB,NYJ,6.62
+5,Emanuel Wilson,RB,SEA,10.09
+5,Kyle Monangai,RB,CHI,12.74
+5,RJ Harvey,RB,DEN,11.25
+5,Rachaad White,RB,WAS,8.35
+5,Isaiah Likely,TE,NYG,10.27
+5,Carson Wentz,QB,MIN,10.51
+5,Jacob Saylors,RB,DET,1.19
+5,Josh Whyle,TE,GB,2.27
+5,MarShawn Lloyd,RB,GB,6.4
+5,Devin Singletary,RB,NYG,5.24
+5,Patrick Ricard,RB,NYG,1.42
+5,Phil Mafah,RB,NYG,3.45
+5,Grant Finley,RB,NYG,1.66
+5,Nick Singleton,RB,TEN,1.47
+5,Woody Marks,RB,HOU,7.31
+5,Michael Carter,RB,TEN,4.08
+5,Tyrone Tracy Jr.,RB,NYG,3.61
+5,Behren Morton,QB,NE,6.31
+5,Connor Heyward,RB,LV,1.69
+5,Roman Hemby,RB,LV,1.69
+5,Aaron Rodgers,QB,PIT,17.25
+5,Deshaun Watson,QB,CLE,14.03
+5,Daniel Jones,QB,IND,12.32
+5,Geno Smith,QB,NYJ,13.36
+5,Lucky Jackson,WR,DET,2.25
+5,Lawrence Keys III,WR,DET,2.25
+5,Riley Leonard,QB,IND,7.92
+5,Cade Klubnik,QB,NYJ,5.57
+5,Max Brosmer,QB,MIN,5.33
+5,Tommy DeVito,QB,NE,7.13
+5,Dominic Lovett,WR,DET,2.46
+5,Brenen Thompson,WR,LAC,2.13
+5,Gary Jennings,WR,LAC,1.63
+5,Theo Wease Jr.,WR,LAC,3.91
+5,Zaire Mitchell-Paden,TE,HOU,2.3
+5,Robert Tonyan,TE,PIT,2.27
+5,Jahmyr Gibbs,RB,DET,31.92
+5,Christian McCaffrey,RB,SF,19.74
+5,Jonathan Taylor,RB,IND,18.93
+5,Lake McRee,TE,PIT,2.13
+5,Jeremiyah Love,RB,ARI,11.94
+5,Omarion Hampton,RB,LAC,11.53
+5,TreVeyon Henderson,RB,NE,9.38
+5,Malick Meiga,WR,SEA,1.9
+5,Mo Alie-Cox,TE,IND,2.9
+5,Ian Thomas,TE,LV,3.53
+5,CJ Donaldson,RB,NO,2.59
+5,Austin Ekeler,RB,WAS,5.11
+5,Tucker Kraft,TE,GB,10.18
+5,Tyjae Spears,RB,TEN,4.24
+5,Pat Freiermuth,TE,PIT,9.25
+5,Gunnar Helm,TE,TEN,3.58
+5,Isaiah Davis,RB,NYJ,2.47
+5,Hunter Henry,TE,NE,8.57
+5,AJ Barner,TE,SEA,6.56
+5,Greg Dulcich,TE,MIA,6.6
+5,Lions,DST,DET,3.32
+5,Patriots,DST,NE,5.01
+5,Packers,DST,GB,3.01
+5,Jets,DST,NYJ,3.97
+5,Zavier Scott,RB,CHI,2.98
+5,Alec Ingold,RB,LAC,1.6
+5,Cody Schrader,RB,DEN,1.81
+5,Jared Wayne,WR,HOU,3.26
+5,Ben Skowronek,WR,PIT,2.81
+5,Kaden Wetjen,WR,PIT,1.38
+5,Pharaoh Brown,TE,IND,1.82
+5,Jeremy Ruckert,TE,NYJ,4.31
+5,Oscar Delp,TE,NO,1.68
+5,Treyton Welch,TE,NO,1.43
+5,Dare Ogunbowale,RB,HOU,2.38
+5,Eric Saubert,TE,SEA,2.3
+5,Chris Manhertz,TE,NYG,1.7
+5,Thomas Fidone II,TE,NYG,2.6
+5,Lan Larison,RB,NE,2.83
+5,Dylan Laube,RB,LV,0.96
+5,Theo Johnson,TE,NYG,4.83
+5,Drew Sample,TE,CIN,3.67
+5,Robert Henry Jr.,RB,SEA,2.04
+5,Jaxon Smith-Njigba,WR,SEA,26.29
+5,Ja'Marr Chase,WR,CIN,17.44
+5,Tanner Conner,TE,NE,2.69
+5,Brandon Smith,WR,PIT,1.99
+5,Erick All Jr.,TE,CIN,3.35
+5,Tanner Hudson,TE,CIN,3.45
+5,Steelers,DST,PIT,6.06
+5,Mack Hollins,WR,NE,8.17
+5,Malachi Fields,WR,NYG,7.43
+5,Pat Bryant,WR,DEN,3.58
+5,Xavier Hutchinson,WR,HOU,6.97
+5,Browns,DST,CLE,5.65
+5,Cameron Ross,WR,DEN,1.85
+5,Dontae Fleming,WR,NYG,1.9
+5,Quez Watkins,WR,IND,1.76
+5,Caleb Douglas,WR,MIA,5.65
+5,Seahawks,DST,SEA,6.12
+5,Saints,DST,NO,2.82
+5,Patrick Herbert,TE,LAC,2.1
+5,Sam Ehlinger,QB,DEN,5.79
+5,Taylen Green,QB,CLE,5.35
+5,Aidan O'Connell,QB,LV,7.33
+5,Kyle McCord,QB,MIA,5.74
+5,Aaron Jones Sr.,RB,MIN,15.18
+5,Cam Skattebo,RB,NYG,10.55
+5,Breece Hall,RB,NYJ,5.83
+5,Andrew DePaola,TE,MIN,2.16
+5,Salvon Ahmed,RB,CHI,2.04
+5,Bam Knight,RB,ARI,4.81
+5,Lew Nichols,RB,PIT,1.53
+5,Vikings,DST,MIN,7.83
+5,Isaac TeSlaa,WR,DET,7.4
+5,Efton Chism III,WR,NE,4.23
+5,Garrett Wilson,WR,NYJ,14.71
+5,Bears,DST,CHI,5.18
+5,Commanders,DST,WAS,4.01
+5,Devaughn Vele,WR,NO,10.12
+5,Romeo Doubs,WR,NE,11.26
+5,D'Andre Swift,RB,CHI,15.11
+5,Jerry Jeudy,WR,CLE,4.57
+5,Mitch Tinsley,WR,CIN,4.28
+5,Derius Davis,WR,LAC,1.3
+5,Kyle Williams,WR,NE,2.79
+5,Marcus Mariota,QB,WAS,5.83
+5,Jalen Milroe,QB,SEA,6.04
+5,Miller Moss,QB,CHI,5.95
+5,Joshua Dobbs,QB,DET,7.03
+5,Luke Altmyer,QB,DET,7.27
+5,Jarrett Stidham,QB,DEN,7.07
+5,Chase Brown,RB,CIN,19.54
+5,Tony Pollard,RB,TEN,8.13
+5,Ollie Gordon II,RB,MIA,8.4
+5,Tyler Allgeier,RB,ARI,7.75
+5,J.K. Dobbins,RB,DEN,7.16
+5,Chris Brooks,RB,GB,2.71
+5,Velus Jones Jr.,RB,SEA,2.16
+5,Brady Russell,RB,SEA,2.05
+5,Jordan James,RB,SF,2.18
+5,Pierre Strong Jr.,RB,GB,1.66
+5,Max Bredeson,RB,MIN,2.21
+5,DeeJay Dallas,RB,MIN,2.1
+5,Christian Watson,WR,GB,16.48
+5,Michael Wilson,WR,ARI,18.39
+5,Jaylen Waddle,WR,DEN,12.33
+5,Josh Downs,WR,IND,10.08
+5,Jameson Williams,WR,DET,15.33
+5,Jordan Addison,WR,MIN,9.21
+5,Matthew Golden,WR,GB,11.97
+5,Deebo Samuel Sr.,WR,SF,10.82
+5,Stefon Diggs,WR,WAS,12.26
+5,DK Metcalf,WR,PIT,12.81
+5,Carnell Tate,WR,TEN,11.29
+5,Will Pauling,WR,SF,1.62
+5,Terry McLaurin,WR,WAS,10.86
+5,Denzel Boston,WR,CLE,10.66
+5,Bo Melton,WR,GB,1.63
+5,Brandon Johnson,WR,PIT,1.99
+5,Wan'Dale Robinson,WR,TEN,9.54
+5,J. Michael Sturdivant,WR,GB,2.24
+5,Keenan Allen,WR,IND,7.74
+5,Tre' Harris,WR,LAC,6.27
+5,Rashid Shaheed,WR,SEA,6.65
+5,Cooper Kupp,WR,SEA,6.31
+5,Darnell Mooney,WR,NYG,4.89
+5,Antonio Williams,WR,WAS,6.46
+5,Roman Wilson,WR,PIT,8.32
+5,Laquon Treadwell,WR,IND,4.25
+5,Jalen Nailor,WR,LV,4.24
+5,Colbie Young,WR,CIN,3.3
+5,Dohnte Meyers,WR,CIN,5.69
+5,DeMario Douglas,WR,NE,4.61
+5,Kendrick Bourne,WR,ARI,6.34
+5,Cody White,WR,LV,4.93
+5,Jaylin Noel,WR,HOU,5.5
+5,Troy Franklin,WR,DEN,4.48
+5,Dyami Brown,WR,WAS,3.59
+5,Jahdae Walker,WR,CHI,4.51
+5,Emmanuel Henderson Jr.,WR,SEA,1.9
+5,Ricky White III,WR,SEA,1.9
+5,Malik Turner,WR,SF,1.77
+5,Wesley Grimes,WR,SF,1.62
+5,Coleman Owen,WR,GB,2.06
+5,Marlin Klein,TE,HOU,2.67
+5,Quincy Skinner Jr.,WR,GB,1.88
+5,Zavion Thomas,WR,CHI,1.68
+5,Reggie Virgil,WR,ARI,2.24
+5,Tay Martin,WR,DET,1.81
+5,Kolbe Katsis,WR,DEN,1.98
+5,Luke McCaffrey,WR,WAS,3.15
+5,Jaden Bradley,WR,WAS,1.93
+5,River Cracraft,WR,WAS,2.0
+5,Simi Fehoko,WR,ARI,1.38
+5,Devin Duvernay,WR,ARI,1.31
+5,Tom Kennedy,WR,DET,1.47
+5,Jalin Hyatt,WR,NYG,2.18
+5,Mason Taylor,TE,NYJ,4.22
+5,Sione Vaki,RB,DET,3.49
+5,Seth McGowan,RB,IND,2.83
+5,Corey Kiner,RB,NE,2.06
+5,Reggie Gilliam,RB,NE,1.73
+5,Dalen Cambre,WR,NYG,1.9
+5,Elic Ayomanor,WR,TEN,4.2
+5,Colts,DST,IND,3.19
+5,Raiders,DST,LV,3.79
+5,49ers,DST,SF,2.74
+5,Devin Neal,RB,MIN,5.98
+5,Audric Estime,RB,MIN,6.49
+5,K.J. Osborn,WR,TEN,1.68
+5,Lewis Bond,WR,HOU,2.1
+5,Daniel Sobkowicz,WR,HOU,1.96
+5,Malik McClain,WR,NYJ,1.92
+5,Bryce Lance,WR,NO,2.17
+5,Barion Brown,WR,NO,1.15
+5,Jeshaun Jones,WR,MIN,1.7
+5,Dillon Bell,WR,MIN,1.75
+5,Cameron Dorner,WR,NE,1.93
+5,Chandler Brayboy,WR,NE,1.93
+5,Kyle Dixon,WR,NE,1.93
+5,Dareke Young,WR,LV,1.77
+5,Malik Benson,WR,LV,1.35
+5,Phillip Dorsett II,WR,LV,1.84
+5,Jalen Reagor,WR,MIA,1.59
+5,Noah Thomas,WR,CIN,1.83
+5,Jordan Moore,WR,CIN,1.83
+5,Jacob Cowing,WR,SF,1.15
+5,Brock Bowers,TE,LV,16.78
+5,T.J. Hockenson,TE,MIN,12.63
+5,Colston Loveland,TE,CHI,9.24
+5,Juwan Johnson,TE,NO,10.25
+5,Mike Gesicki,TE,CIN,12.7
+5,Dalton Schultz,TE,HOU,9.56
+5,Kenyon Sadiq,TE,NYJ,9.11
+5,Evan Engram,TE,DEN,3.95
+5,Eli Raridon,TE,NE,4.2
+5,Jonnu Smith,TE,GB,3.57
+5,Elijah Higgins,TE,ARI,5.33
+5,Charlie Kolar,TE,LAC,2.4
+5,Foster Moreau,TE,HOU,3.28
+5,Elijah Arroyo,TE,SEA,2.6
+5,Joel Wilson,TE,TEN,1.62
+5,Cade Stover,TE,HOU,2.55
+5,Brevin Jordan,TE,HOU,2.6
+5,Malik Washington,WR,MIA,7.5
+5,Van Jefferson,WR,WAS,4.1
+5,Will Sheppard,WR,MIA,1.59
+5,Nick Kallerup,TE,SEA,1.88
+5,Jack Stoll,TE,SF,2.16
+5,Khalil Dinkins,TE,SF,1.94
+5,Mark Redman,TE,GB,2.98
+5,Drake Dabney,TE,GB,2.34
+5,Sam Roush,TE,CHI,2.4
+5,Stephen Carlson,TE,CHI,1.93
+5,Qadir Ismail,TE,CHI,1.93
+5,Shawn Bowman,TE,ARI,2.42
+5,Teagan Quitoriano,TE,ARI,2.64
+5,Brock Wright,TE,DET,3.04
+5,Jackson Meeks,TE,DET,3.14
+5,Tyler Conklin,TE,DET,3.35
+5,Thomas Gordon,TE,DET,2.42
+5,Miles Kitselman,TE,DET,2.42
+5,Hayden Rucci,TE,LAC,1.9
+5,Evan Svoboda,TE,LAC,1.96
+5,Dallen Bentley,TE,DEN,1.79
+5,Mitchell Fraboni,TE,DEN,1.79
+5,Ben Sinnott,TE,WAS,2.28
+5,John Bates,TE,WAS,2.86
+5,Colson Yankoff,TE,WAS,1.58
+5,Jack Westover,TE,WAS,1.98
+5,Tyler Ott,TE,WAS,2.01
+5,Ben Mann,TE,NYG,2.12
+5,Daniel Bellinger,TE,TEN,2.28
+5,David Martin-Robinson,TE,TEN,1.65
+5,Kylen Granson,TE,TEN,1.74
+5,Blake Whiteheart,TE,CLE,2.22
+5,John FitzPatrick,TE,CLE,2.23
+5,Chargers,DST,LAC,4.22
+5,Dolphins,DST,MIA,1.74
+5,Mark Gronowski,QB,HOU,5.86
+5,Damon Bankston,RB,GB,1.75
+5,Jaret Patterson,RB,CLE,3.51
+5,Kaden Davis,WR,CHI,1.89
+5,JP Richardson,WR,CHI,1.95
+5,Isaiah Neyor,WR,GB,1.88
+5,Jalen Brooks,WR,ARI,1.72
+5,Harrison Wallace III,WR,ARI,2.24
+5,Tyren Montgomery,WR,TEN,1.68
+5,Trey McBride,TE,ARI,22.29
+5,George Kittle,TE,SF,15.07
+5,Tyler Warren,TE,IND,11.0
+5,Sam LaPorta,TE,DET,16.32
+5,Harold Fannin Jr.,TE,CLE,10.8
+5,Xavier Smith,WR,SF,1.84
+5,Kenny Yeboah,TE,ARI,2.42
+5,Adam Trautman,TE,DEN,2.3
+5,Nate Adkins,TE,DEN,3.96
+5,Kenny Fletcher Jr.,TE,IND,1.87
+5,Carsen Ryan,TE,CLE,1.56
+5,Michael Mayer,TE,LV,7.47
+5,Cameron Latu,TE,NE,1.28
+5,Tanner Arkin,TE,NE,2.15
+5,Nick Westbrook-Ikhine,WR,IND,1.55
+5,Deven Thompkins,WR,LV,1.76
+5,Noah Fant,TE,NO,5.25
+5,Darnell Washington,TE,PIT,6.18
+5,Luke Farrell,TE,SF,1.71
+5,Brayden Willis,TE,SF,1.21
+5,Jelani Woods,TE,NYJ,2.47
+5,Cody Hardy,TE,NYJ,2.0
+5,Chris Myarick,TE,LV,1.74
+5,Patrick Gurd,TE,LV,1.74
+5,Will Kacmarek,TE,MIA,2.08
+5,Seydou Traore,TE,MIA,2.14
+5,Justin Joly,TE,MIA,2.14
+5,Tre Watson,TE,MIA,2.14
+5,Titans,DST,TEN,3.23
+6,Cade Klubnik,QB,NYJ,3.99
+6,Joe Fagnano,QB,BAL,4.42
+6,Cam Skattebo,RB,NYG,13.09
+6,Rico Dowdle,RB,PIT,6.41
+6,Jordan Waters,RB,LA,2.18
+6,Jonathan Ward,RB,BAL,1.67
+6,Drake London,WR,ATL,19.5
+6,Rome Odunze,WR,CHI,10.81
+6,Kyle Williams,WR,NE,4.95
+6,Theo Wease Jr.,WR,LAC,2.94
+6,Britain Covey,WR,PHI,0.82
+6,Kameron Johnson,WR,TB,0.93
+6,Dalen Cambre,WR,NYG,1.22
+6,Xavier Restrepo,WR,TEN,2.34
+6,Tyler Johnson,WR,NYJ,2.63
+6,Sterling Shepard,WR,NYJ,2.55
+6,Titans,DST,TEN,2.66
+6,Shedrick Jackson,WR,ARI,2.68
+6,Mitchell Trubisky,QB,TEN,7.61
+6,Audric Estime,RB,CLE,5.01
+6,Jake Browning,QB,LAC,6.72
+6,Luke Grimm,WR,LAC,1.23
+6,Jerome Ford,RB,ARI,2.37
+6,Al-Jay Henderson,RB,NYJ,1.56
+6,Lan Larison,RB,NE,3.06
+6,Seth McGowan,RB,IND,2.46
+6,DJ Giddens,RB,IND,2.38
+6,Davon Booth,RB,IND,1.84
+6,Julius Chestnut,RB,TEN,1.03
+6,Michael Burton,RB,CLE,1.59
+6,Chris Olave,WR,NO,19.7
+6,DeMario Douglas,WR,NE,7.66
+6,Cody White,WR,LV,5.62
+6,Brandon Smith,WR,PIT,1.43
+6,Brandon Johnson,WR,PIT,1.43
+6,Casey Washington,WR,CAR,2.45
+6,Ja'seem Reed,WR,CAR,1.63
+6,Elijah Moore,WR,PHI,2.03
+6,Daniel Jones,QB,IND,13.91
+6,Jameis Winston,QB,NYG,14.81
+6,Tua Tagovailoa,QB,ATL,10.26
+6,Eagles,DST,PHI,4.35
+6,Geno Smith,QB,NYJ,11.41
+6,Cam Ward,QB,TEN,12.18
+6,TreVeyon Henderson,RB,NE,9.13
+6,Mike Washington Jr.,RB,LV,6.4
+6,Matthew Stafford,QB,LA,27.07
+6,Caleb Williams,QB,CHI,21.73
+6,Aaron Rodgers,QB,PIT,16.31
+6,Kirk Cousins,QB,LV,18.98
+6,Deshaun Watson,QB,CLE,13.21
+6,Bryce Young,QB,CAR,19.26
+6,Tyler Shough,QB,NO,18.99
+6,Haynes King,QB,CAR,4.69
+6,Derrick Henry,RB,BAL,20.98
+6,Andrew Beck,RB,NYJ,1.56
+6,Jacoby Brissett,QB,ARI,17.46
+6,Michael Penix Jr.,QB,ATL,15.12
+6,James Cook III,RB,BUF,23.06
+6,Nick Singleton,RB,TEN,1.75
+6,Michael Carter,RB,TEN,4.9
+6,Rasheen Ali,RB,BAL,1.37
+6,Justin Herbert,QB,LAC,11.42
+6,Salvon Ahmed,RB,CHI,1.91
+6,Case Keenum,QB,CHI,11.13
+6,Easton Stick,QB,TB,4.19
+6,Keenan Allen,WR,IND,9.68
+6,Trent Sherfield Sr.,WR,BUF,1.79
+6,Hendon Hooker,QB,TEN,4.7
+6,Kyle Dixon,WR,NE,1.55
+6,Will Howard,QB,PIT,4.56
+6,Juwan Johnson,TE,NO,11.4
+6,Jalon Daniels,QB,TB,9.56
+6,Tyler Huntley,QB,BAL,10.76
+6,Tyson Bagent,QB,CHI,8.61
+6,J.J. McCarthy,QB,NYG,9.58
+6,Kyle Allen,QB,BUF,9.23
+6,D'Andre Swift,RB,CHI,16.52
+6,Dontayvion Wicks,WR,PHI,7.77
+6,Jalen Brooks,WR,ARI,1.73
+6,DeVonta Smith,WR,PHI,13.24
+6,Darius Cooper,WR,PHI,6.88
+6,KC Concepcion Jr.,WR,CLE,6.36
+6,Malachi Fields,WR,NYG,6.09
+6,Rashod Bateman,WR,BAL,6.78
+6,Panthers,DST,CAR,5.28
+6,Browns,DST,CLE,5.15
+6,Raiders,DST,LV,1.79
+6,Joshua Palmer,WR,BUF,6.1
+6,Ted Hurst III,WR,TB,4.02
+6,Dareke Young,WR,LV,1.8
+6,Stetson Bennett IV,QB,LA,8.94
+6,Ty Simpson,QB,LA,7.95
+6,Kenny Pickett,QB,CAR,3.81
+6,Fernando Mendoza,QB,LV,6.28
+6,Aidan O'Connell,QB,LV,7.23
+6,Shane Buechele,QB,BUF,7.75
+6,DJ Uiagalelei,QB,LAC,3.91
+6,Justin Fields,QB,KC,10.38
+6,Garrett Nussmeier,QB,KC,4.61
+6,Gardner Minshew II,QB,ARI,4.3
+6,Omari Evans,WR,KC,1.54
+6,Andrew Armstrong,WR,KC,1.54
+6,Carson Beck,QB,ARI,4.51
+6,Brett Rypien,QB,TB,5.13
+6,Mason Rudolph,QB,PIT,3.98
+6,Jake Haener,QB,NYG,4.58
+6,Spencer Rattler,QB,NO,8.95
+6,Zach Wilson,QB,NO,4.92
+6,Will Levis,QB,NYJ,3.99
+6,Tommy DeVito,QB,NE,5.53
+6,Behren Morton,QB,NE,4.83
+6,Anthony Richardson Sr.,QB,IND,5.72
+6,Riley Leonard,QB,IND,7.77
+6,Shedeur Sanders,QB,CLE,6.75
+6,Miller Moss,QB,CHI,5.31
+6,Cooper Rush,QB,ATL,5.81
+6,Jack Strand,QB,ATL,6.49
+6,Dontae Fleming,WR,NYG,1.45
+6,Bryce Lance,WR,NO,1.96
+6,Bijan Robinson,RB,ATL,25.33
+6,Kenneth Walker III,RB,KC,24.46
+6,Jonathan Taylor,RB,IND,20.09
+6,Jaylen Warren,RB,PIT,16.95
+6,Kyren Williams,RB,LA,23.07
+6,Ashton Jeanty,RB,LV,17.71
+6,Chuba Hubbard,RB,CAR,14.68
+6,Bucky Irving,RB,TB,13.52
+6,Rhamondre Stevenson,RB,NE,15.59
+6,Braelon Allen,RB,NYJ,8.74
+6,Chris Moore,WR,BAL,3.45
+6,Tony Pollard,RB,TEN,9.42
+6,Omarion Hampton,RB,LAC,8.55
+6,Alvin Kamara,RB,NO,8.56
+6,Dameon Pierce,RB,PHI,5.08
+6,Tyjae Spears,RB,TEN,6.05
+6,Jaleel McLaughlin,RB,CLE,4.34
+6,Kimani Vidal,RB,LAC,6.08
+6,Kendre Miller,RB,NO,5.94
+6,Najee Harris,RB,NYG,4.6
+6,Justice Hill,RB,BAL,4.76
+6,Keaton Mitchell,RB,LAC,4.79
+6,Jaydon Blue,RB,PHI,4.4
+6,Tyrone Tracy Jr.,RB,NYG,5.2
+6,CJ Donaldson,RB,NO,2.65
+6,Roschon Johnson,RB,CHI,3.53
+6,Isaiah Davis,RB,NYJ,2.41
+6,Ray Davis,RB,BUF,4.19
+6,Roman Hemby,RB,LV,2.07
+6,Connor Heyward,RB,LV,2.07
+6,Owen Wright,RB,LV,2.34
+6,Frank Gore Jr.,RB,BUF,2.36
+6,Brock Lampe,RB,BUF,2.12
+6,Gregory Desrosiers,RB,LAC,1.49
+6,Amar Johnson,RB,LAC,1.92
+6,Scott Matlock,RB,LAC,1.49
+6,Evan Hull,RB,ARI,1.72
+6,Dean Connors,RB,LA,1.68
+6,Sean Tucker,RB,TB,3.3
+6,Josh Williams,RB,TB,1.54
+6,Travis Homer,RB,PIT,1.11
+6,Eli Heidenreich,RB,PIT,1.43
+6,Lew Nichols,RB,PIT,1.27
+6,Riley Nowakowski,RB,PIT,1.62
+6,Ahmani Marshall,RB,CAR,1.74
+6,Anthony Tyus III,RB,CAR,1.54
+6,Devin Singletary,RB,NYG,6.53
+6,Phil Mafah,RB,NYG,4.29
+6,Patrick Ricard,RB,NYG,1.76
+6,Grant Finley,RB,NYG,2.06
+6,Devontez Walker,WR,BAL,3.55
+6,Ulysses Bentley IV,RB,NO,2.32
+6,Zamir White,RB,NO,2.42
+6,Kene Nwangwu,RB,NYJ,1.29
+6,Kalel Mullings,RB,TEN,1.5
+6,Lucas Scott,RB,BAL,1.67
+6,Jaret Patterson,RB,CLE,2.95
+6,Zavier Scott,RB,CHI,2.35
+6,Khalil Herbert,RB,ATL,2.28
+6,Jam Miller,RB,ATL,1.83
+6,Puka Nacua,WR,LA,30.84
+6,Tetairoa McMillan,WR,CAR,18.85
+6,Zay Flowers,WR,BAL,18.81
+6,Jalen Coker,WR,CAR,13.65
+6,Josh Downs,WR,IND,11.64
+6,DK Metcalf,WR,PIT,10.39
+6,DJ Moore,WR,BUF,11.52
+6,Denzel Boston,WR,CLE,12.59
+6,Luther Burden III,WR,CHI,13.31
+6,Ladd McConkey,WR,LAC,7.75
+6,Khalil Shakir,WR,BUF,11.64
+6,Emeka Egbuka,WR,TB,9.23
+6,Romeo Doubs,WR,NE,10.25
+6,Devaughn Vele,WR,NO,11.09
+6,Quentin Johnston,WR,LAC,6.69
+6,Carnell Tate,WR,TEN,9.73
+6,Keon Coleman,WR,BUF,11.87
+6,Tre Tucker,WR,LV,10.51
+6,Xavier Worthy,WR,KC,8.15
+6,Wan'Dale Robinson,WR,TEN,9.88
+6,Jared Wiley,TE,KC,1.97
+6,James Winchester,TE,KC,1.68
+6,Thomas Odukoya,TE,KC,1.68
+6,Chris Godwin Jr.,WR,TB,7.22
+6,Makai Lemon,WR,PHI,5.09
+6,Germie Bernard,WR,PIT,6.3
+6,Jalen Nailor,WR,LV,5.12
+6,Konata Mumpfield,WR,LA,5.8
+6,Efton Chism III,WR,NE,5.32
+6,Jahan Dotson,WR,ATL,5.58
+6,Kenny Yeboah,TE,ARI,1.48
+6,Pharaoh Brown,TE,IND,1.79
+6,Isaiah Williams,WR,NYJ,5.01
+6,Brycen Tremayne,WR,CAR,3.75
+6,Jerry Jeudy,WR,CLE,4.5
+6,Laquon Treadwell,WR,IND,4.56
+6,E.J. Jenkins,TE,PHI,1.44
+6,Carsen Ryan,TE,CLE,1.36
+6,Hassan Haskins,RB,NE,2.04
+6,Brenen Thompson,WR,LAC,2.36
+6,Jalen Royals,WR,KC,2.82
+6,Jordan Whittington,WR,LA,2.52
+6,Kaden Wetjen,WR,PIT,1.41
+6,John Metchie III,WR,CAR,4.69
+6,Tez Johnson,WR,TB,3.53
+6,Isaiah Bond,WR,CLE,3.75
+6,Darius Slayton,WR,IND,5.62
+6,Derius Davis,WR,LAC,0.97
+6,Nikko Remigio,WR,KC,1.02
+6,Tutu Atwell,WR,LA,3.14
+6,Deion Burks,WR,IND,1.8
+6,Malik Benson,WR,LV,1.43
+6,Phillip Dorsett II,WR,LV,1.71
+6,Greg Dortch,WR,BUF,2.41
+6,Skyler Bell,WR,BUF,1.92
+6,Ja'Mori Maclin,WR,BUF,1.79
+6,Stephen Gosnell,WR,BUF,1.79
+6,Gary Jennings,WR,LAC,1.23
+6,Austin Hooper,TE,ATL,3.6
+6,Simi Fehoko,WR,ARI,0.8
+6,Bears,DST,CHI,3.85
+6,Jamaal Pritchett,WR,NYJ,1.44
+6,Jarquez Hunter,RB,NO,1.89
+6,Joe Milton III,QB,PHI,5.15
+6,Devin Duvernay,WR,ARI,0.78
+6,Reggie Virgil,WR,ARI,2.56
+6,Harrison Wallace III,WR,ARI,1.37
+6,CJ Daniels,WR,LA,1.84
+6,Alex Bachman,WR,LA,1.24
+6,Feleipe Franks,TE,CAR,0.86
+6,Ja'Tavion Sanders,TE,CAR,2.85
+6,Josh Allen,QB,BUF,34.42
+6,Drake Maye,QB,NE,23.18
+6,Patrick Mahomes,QB,KC,20.73
+6,Brennan Presley,WR,LA,1.84
+6,Dean Patterson IV,WR,TB,1.37
+6,Eric Rivers Jr.,WR,TB,1.37
+6,Garrett Greene,WR,TB,1.37
+6,Isaiah Hodgins,WR,PIT,2.54
+6,David Moore,WR,CAR,1.28
+6,Xavier Gipson,WR,PHI,1.27
+6,Erik Ezukanma,WR,PHI,1.29
+6,Charlie Jones,WR,NYG,1.02
+6,Jalin Hyatt,WR,NYG,1.76
+6,Barion Brown,WR,NO,1.04
+6,Cedric Tillman,WR,NO,3.08
+6,Jalen Cropper,WR,NO,1.4
+6,Kyrese Rowan,WR,NO,1.56
+6,Trey Palmer,WR,NO,1.56
+6,Malik McClain,WR,NYJ,1.19
+6,Tim Patrick,WR,NYJ,2.88
+6,Cameron Dorner,WR,NE,1.55
+6,Chandler Brayboy,WR,NE,1.55
+6,Anthony Gould,WR,IND,1.04
+6,Nick Westbrook-Ikhine,WR,IND,1.43
+6,Eli Pancol,WR,IND,1.72
+6,Quez Watkins,WR,IND,1.72
+6,Elic Ayomanor,WR,TEN,3.89
+6,Chimere Dike,WR,TEN,3.3
+6,K.J. Osborn,WR,TEN,1.44
+6,Tyren Montgomery,WR,TEN,1.44
+6,LaJohntay Wester,WR,BAL,1.19
+6,Elijah Sarratt,WR,BAL,2.16
+6,Gage Larvadain,WR,BAL,1.55
+6,Xavier Guillory,WR,BAL,1.49
+6,Tylan Wallace,WR,CLE,1.26
+6,Malachi Corley,WR,CLE,1.27
+6,Bub Means,WR,CLE,1.5
+6,James Proche II,WR,CLE,1.95
+6,Jimmy Horn Jr.,WR,CLE,1.94
+6,Zavion Thomas,WR,CHI,1.98
+6,Jahdae Walker,WR,CHI,3.82
+6,Scotty Miller,WR,CHI,1.77
+6,Kaden Davis,WR,CHI,1.72
+6,JP Richardson,WR,CHI,1.77
+6,Olamide Zaccheaus,WR,ATL,2.38
+6,Dylan Drummond,WR,ATL,2.08
+6,Antwane Wells Jr.,WR,ATL,1.69
+6,Vinny Anthony II,WR,ATL,1.69
+6,Brock Bowers,TE,LV,19.94
+6,Trey McBride,TE,ARI,15.41
+6,Travis Kelce,TE,KC,11.61
+6,Tyler Warren,TE,IND,12.36
+6,Dalton Kincaid,TE,BUF,12.54
+6,Isaiah Likely,TE,NYG,14.28
+6,Pat Freiermuth,TE,PIT,11.06
+6,Colston Loveland,TE,CHI,8.72
+6,Mark Andrews,TE,BAL,8.29
+6,Harold Fannin Jr.,TE,CLE,8.46
+6,Hunter Henry,TE,NE,8.52
+6,Dallas Goedert,TE,PHI,9.58
+6,Oronde Gadsden II,TE,LAC,6.0
+6,Kyle Pitts Sr.,TE,ATL,7.49
+6,Darren Waller,TE,CAR,6.94
+6,Kenyon Sadiq,TE,NYJ,5.87
+6,Tyler Higbee,TE,LA,11.02
+6,Cade Otton,TE,TB,6.57
+6,Michael Mayer,TE,LV,6.47
+6,Colby Parkinson,TE,LA,5.94
+6,Noah Fant,TE,NO,5.91
+6,Mason Taylor,TE,NYJ,4.36
+6,Darnell Washington,TE,PIT,5.44
+6,Zach Ertz,TE,PHI,4.45
+6,Eli Raridon,TE,NE,4.83
+6,Noah Gray,TE,KC,3.1
+6,Elijah Higgins,TE,ARI,3.87
+6,Gunnar Helm,TE,TEN,3.59
+6,Tommy Tremble,TE,CAR,3.48
+6,Drew Allar,QB,PIT,4.56
+6,Tanner McKee,QB,PHI,5.44
+6,Cole Payton,QB,PHI,4.34
+6,Dawson Knox,TE,BUF,4.74
+6,Davis Allen,TE,LA,3.52
+6,Taylen Green,QB,CLE,4.29
+6,Cole Kmet,TE,CHI,3.28
+6,Charlie Kolar,TE,LAC,2.88
+6,Hayden Rucci,TE,LAC,2.93
+6,Patrick Herbert,TE,LAC,1.94
+6,Shawn Bowman,TE,ARI,1.48
+6,Max Klare,TE,LA,2.22
+6,Dan Villari,TE,LA,2.22
+6,Payne Durham,TE,TB,1.42
+6,Ko Kieft,TE,TB,1.56
+6,Bauer Sharp,TE,TB,1.21
+6,Evan Deckers,TE,TB,1.74
+6,Quinshon Judkins,RB,CLE,9.08
+6,CJ Dippre,TE,TB,1.74
+6,Robert Tonyan,TE,PIT,2.05
+6,Lake McRee,TE,PIT,1.89
+6,Mitchell Evans,TE,CAR,2.39
+6,Johnny Mundt,TE,PHI,1.66
+6,Rocco Underwood,TE,PHI,1.75
+6,Josiah Deguara,TE,PHI,2.35
+6,Chris Manhertz,TE,NYG,1.66
+6,Zachariah Branch,WR,ATL,2.63
+6,Chris Blair,WR,ATL,1.62
+6,Blake Corum,RB,LA,9.3
+6,Thomas Fidone II,TE,NYG,2.4
+6,Ben Mann,TE,NYG,1.96
+6,Oscar Delp,TE,NO,1.64
+6,Treyton Welch,TE,NO,1.62
+6,Brian Robinson Jr.,RB,ATL,7.64
+6,Jamari Thrash,WR,LV,2.66
+6,Kevin Austin Jr.,WR,NO,3.63
+6,Ty Johnson,RB,BUF,8.58
+6,Tyler Allgeier,RB,ARI,5.91
+6,Cal Adomitis,TE,NO,1.83
+6,Stone Smartt,TE,NO,2.61
+6,Jeremy Ruckert,TE,NYJ,3.66
+6,Jelani Woods,TE,NYJ,1.72
+6,Cody Hardy,TE,NYJ,1.59
+6,Cameron Latu,TE,NE,1.0
+6,Tanner Arkin,TE,NE,1.89
+6,Tanner Conner,TE,NE,2.29
+6,Mo Alie-Cox,TE,IND,3.0
+6,Drew Ogletree,TE,IND,1.5
+6,Daniel Bellinger,TE,TEN,2.56
+6,David Martin-Robinson,TE,TEN,1.92
+6,Kylen Granson,TE,TEN,1.75
+6,Joel Wilson,TE,TEN,1.83
+6,Josh Cuevas,TE,BAL,2.48
+6,Nick Vannett,TE,BAL,1.79
+6,Ty Pezza,TE,BAL,1.79
+6,Blake Whiteheart,TE,CLE,2.02
+6,John FitzPatrick,TE,CLE,2.01
+6,Sam Roush,TE,CHI,2.11
+6,Stephen Carlson,TE,CHI,1.93
+6,Charlie Woerner,TE,ATL,1.68
+6,Nick Muse,TE,ATL,1.31
+6,Jack Velling,TE,ATL,1.7
+6,Rams,DST,LA,4.84
+6,Chiefs,DST,KC,5.79
+6,Patriots,DST,NE,5.67
+6,Colts,DST,IND,4.04
+6,Steelers,DST,PIT,5.4
+6,Ravens,DST,BAL,4.96
+6,Bills,DST,BUF,2.87
+6,Justin Watson,WR,KC,2.06
+6,Devin Culp,TE,CLE,2.12
+6,Corey Kiner,RB,NE,4.04
+6,Emmett Johnson,RB,KC,4.58
+6,Kenny Gainwell,RB,TB,6.18
+6,Falcons,DST,ATL,2.7
+6,Giants,DST,NYG,4.27
+6,Dylan Laube,RB,LV,3.58
+6,Carson Steele,RB,PHI,2.31
+6,Brashard Smith,RB,KC,2.66
+6,Ben VanSumeren,RB,KC,1.62
+6,Nate Carter,RB,KC,2.58
+6,Jaydn Ott,RB,KC,1.83
+6,Bam Knight,RB,ARI,3.55
+6,Garrett Wilson,WR,NYJ,15.23
+6,Michael Wilson,WR,ARI,13.58
+6,Davante Adams,WR,LA,21.51
+6,Malik Nabers,WR,NYG,15.99
+6,Kendrick Bourne,WR,ARI,6.13
+6,Kalif Raymond,WR,CHI,8.55
+6,Darnell Mooney,WR,NYG,4.21
+6,Hollywood Brown,WR,PHI,2.69
+6,Marquez Valdes-Scantling,WR,LAC,2.78
+6,Jets,DST,NYJ,3.33
+6,Chargers,DST,LAC,3.43
+6,Calvin Ridley,WR,TEN,4.13
+6,Cyrus Allen,WR,KC,2.58
+6,Deven Thompkins,WR,LV,1.81
+6,Ian Thomas,TE,LV,3.33
+6,Chris Myarick,TE,LV,1.71
+6,Patrick Gurd,TE,LV,1.71
+6,Jackson Hawes,TE,BUF,2.75
+6,Keleki Latu,TE,BUF,1.71
+6,Jake Briningstool,TE,KC,1.52
+6,Teagan Quitoriano,TE,ARI,3.92
+6,Qadir Ismail,TE,CHI,1.93
+6,Buccaneers,DST,TB,4.17
+6,Saints,DST,NO,2.59
+7,Jalon Daniels,QB,TB,9.99
+7,Joe Flacco,QB,CIN,8.87
+7,Luke Altmyer,QB,DET,5.4
+7,Mitchell Trubisky,QB,TEN,6.76
+7,Hendon Hooker,QB,TEN,4.29
+7,Shedeur Sanders,QB,CLE,7.13
+7,Taylen Green,QB,CLE,4.69
+7,Josh Jacobs,RB,GB,13.48
+7,Tony Pollard,RB,TEN,7.58
+7,Kaelon Black,RB,SF,5.53
+7,Tyler Allgeier,RB,ARI,6.2
+7,Tyrone Tracy Jr.,RB,NYG,5.67
+7,Jerome Ford,RB,ARI,2.35
+7,Tyler Badie,RB,DEN,2.7
+7,Adam Prentice,RB,DEN,1.82
+7,Cody Schrader,RB,DEN,1.82
+7,Julius Chestnut,RB,TEN,0.79
+7,Kalel Mullings,RB,TEN,1.21
+7,Jaret Patterson,RB,CLE,2.98
+7,Michael Burton,RB,CLE,1.55
+7,Andrew Beck,RB,NYJ,1.82
+7,DJ Herman,RB,MIA,1.92
+7,Carlos Washington Jr.,RB,MIA,1.63
+7,DeeJay Dallas,RB,MIN,1.99
+7,Demond Claiborne,RB,MIN,1.85
+7,Max Bredeson,RB,MIN,1.94
+7,Seth McGowan,RB,IND,1.93
+7,DJ Giddens,RB,IND,1.8
+7,Davon Booth,RB,IND,1.36
+7,Phil Mafah,RB,NYG,2.94
+7,Brett Rypien,QB,TB,5.96
+7,Grant Finley,RB,NYG,1.37
+7,Dare Ogunbowale,RB,HOU,2.25
+7,Deuce Vaughn,RB,HOU,1.92
+7,Anthony Tyus III,RB,CAR,1.45
+7,Ahmani Marshall,RB,CAR,1.64
+7,Josh Williams,RB,TB,1.69
+7,Rasheen Ali,RB,BAL,1.32
+7,Jonathan Ward,RB,BAL,1.73
+7,Lucas Scott,RB,BAL,1.73
+7,Tahj Brooks,RB,CIN,1.19
+7,Jordan James,RB,SF,1.65
+7,Kyren Williams,RB,LA,20.09
+7,Kyle Juszczyk,RB,SF,1.87
+7,Sincere McCormick,RB,SF,1.87
+7,Khalil Herbert,RB,ATL,2.3
+7,Justin Jefferson,WR,MIN,15.7
+7,Nico Collins,WR,HOU,19.17
+7,Tetairoa McMillan,WR,CAR,18.58
+7,Zay Flowers,WR,BAL,16.31
+7,Malik Nabers,WR,NYG,16.59
+7,Tee Higgins,WR,CIN,17.55
+7,Mike Evans,WR,SF,16.32
+7,Jalen Coker,WR,CAR,14.67
+7,Matthew Golden,WR,GB,17.24
+7,Jameson Williams,WR,DET,15.52
+7,Emeka Egbuka,WR,TB,10.24
+7,Josh Downs,WR,IND,7.94
+7,Jaylen Waddle,WR,DEN,10.3
+7,Denzel Boston,WR,CLE,10.45
+7,Jordan Addison,WR,MIN,10.17
+7,Tre Tucker,WR,LV,11.49
+7,Malik Washington,WR,MIA,8.42
+7,Keenan Allen,WR,IND,8.13
+7,Courtland Sutton,WR,DEN,7.93
+7,Devin Singletary,RB,NYG,4.9
+7,Wan'Dale Robinson,WR,TEN,8.59
+7,Adonai Mitchell,WR,NYJ,6.97
+7,Troy Franklin,WR,DEN,3.99
+7,Tez Johnson,WR,TB,3.5
+7,Isaiah Williams,WR,NYJ,4.0
+7,Jordan Whittington,WR,LA,1.9
+7,Brycen Tremayne,WR,CAR,2.94
+7,Kolbe Katsis,WR,DEN,1.94
+7,Cameron Ross,WR,DEN,1.81
+7,Xavier Restrepo,WR,TEN,2.36
+7,K.J. Osborn,WR,TEN,1.5
+7,Tylan Wallace,WR,CLE,1.59
+7,Malachi Corley,WR,CLE,1.28
+7,Jimmy Horn Jr.,WR,CLE,2.1
+7,Tim Patrick,WR,NYJ,2.86
+7,Malik McClain,WR,NYJ,1.35
+7,Kevin Coleman Jr.,WR,MIA,3.04
+7,Jalen Tolbert,WR,MIA,2.25
+7,Kyle McCord,QB,MIA,4.53
+7,Will Sheppard,WR,MIA,1.51
+7,AJ Henning,WR,MIA,1.51
+7,Jalen Reagor,WR,MIA,1.51
+7,Tai Felton,WR,MIN,2.18
+7,Jeshaun Jones,WR,MIN,2.35
+7,Ashton Dulin,WR,IND,1.82
+7,Anthony Gould,WR,IND,0.75
+7,Eli Pancol,WR,IND,1.37
+7,Nick Westbrook-Ikhine,WR,IND,1.11
+7,Quez Watkins,WR,IND,1.37
+7,Charlie Jones,WR,NYG,1.89
+7,Jalin Hyatt,WR,NYG,1.77
+7,Lewis Bond,WR,HOU,2.01
+7,Bryce Oliver,WR,HOU,2.27
+7,Josh Kelly,WR,HOU,1.88
+7,Casey Washington,WR,CAR,2.73
+7,Ja'seem Reed,WR,CAR,1.91
+7,Kameron Johnson,WR,TB,0.98
+7,Garrett Greene,WR,TB,1.56
+7,Dean Patterson IV,WR,TB,1.56
+7,Eric Rivers Jr.,WR,TB,1.56
+7,Devontez Walker,WR,BAL,2.91
+7,LaJohntay Wester,WR,BAL,1.12
+7,Elijah Sarratt,WR,BAL,2.2
+7,Gage Larvadain,WR,BAL,1.57
+7,Chris Moore,WR,BAL,3.33
+7,Jordan Moore,WR,CIN,1.91
+7,Ke'Shawn Williams,WR,CIN,1.46
+7,Xavier Smith,WR,SF,2.36
+7,Wesley Grimes,WR,SF,1.99
+7,Olamide Zaccheaus,WR,ATL,1.92
+7,Zachariah Branch,WR,ATL,2.86
+7,Chris Blair,WR,ATL,1.43
+7,Antwane Wells Jr.,WR,ATL,1.74
+7,Vinny Anthony II,WR,ATL,1.74
+7,Brock Bowers,TE,LV,17.0
+7,Trey McBride,TE,ARI,17.27
+7,George Kittle,TE,SF,16.38
+7,Isaiah Likely,TE,NYG,12.29
+7,Tyler Warren,TE,IND,9.83
+7,Tucker Kraft,TE,GB,13.18
+7,T.J. Hockenson,TE,MIN,9.96
+7,Harold Fannin Jr.,TE,CLE,8.09
+7,Dalton Schultz,TE,HOU,8.2
+7,Tyler Higbee,TE,LA,9.65
+7,Darren Waller,TE,CAR,7.78
+7,Kenyon Sadiq,TE,NYJ,6.98
+7,Greg Dulcich,TE,MIA,5.65
+7,Cade Otton,TE,TB,6.05
+7,Colby Parkinson,TE,LA,6.68
+7,Evan Engram,TE,DEN,6.0
+7,Tommy Tremble,TE,CAR,7.26
+7,Elijah Higgins,TE,ARI,4.84
+7,Mason Taylor,TE,NYJ,5.77
+7,Mo Alie-Cox,TE,IND,3.33
+7,Luke Farrell,TE,SF,1.91
+7,Josh Cuevas,TE,BAL,5.64
+7,Carnell Tate,WR,TEN,10.18
+7,Will Mallory,TE,IND,2.71
+7,Foster Moreau,TE,HOU,4.96
+7,Jonnu Smith,TE,GB,4.49
+7,Gunnar Helm,TE,TEN,3.06
+7,Ian Thomas,TE,LV,3.26
+7,Patrick Gurd,TE,LV,1.79
+7,Nate Adkins,TE,DEN,5.32
+7,Dallen Bentley,TE,DEN,2.43
+7,Mitchell Fraboni,TE,DEN,2.43
+7,Lucas Krull,TE,DEN,3.15
+7,Daniel Bellinger,TE,TEN,2.11
+7,David Martin-Robinson,TE,TEN,1.85
+7,Kylen Granson,TE,TEN,1.69
+7,Joel Wilson,TE,TEN,1.82
+7,Blake Whiteheart,TE,CLE,2.15
+7,Carsen Ryan,TE,CLE,1.58
+7,Jeremy Ruckert,TE,NYJ,4.92
+7,Jelani Woods,TE,NYJ,2.43
+7,Seydou Traore,TE,MIA,1.84
+7,Justin Joly,TE,MIA,1.72
+7,Gavin Bartholomew,TE,MIN,4.0
+7,Ben Yurosek,TE,MIN,2.2
+7,Andrew DePaola,TE,MIN,2.17
+7,Pharaoh Brown,TE,IND,1.61
+7,Thomas Fidone II,TE,NYG,1.59
+7,Dohnte Meyers,WR,CIN,5.49
+7,Ben Mann,TE,NYG,1.64
+7,Cade Stover,TE,HOU,2.14
+7,Brevin Jordan,TE,HOU,2.06
+7,Zaire Mitchell-Paden,TE,HOU,2.49
+7,Mitchell Evans,TE,CAR,2.92
+7,Feleipe Franks,TE,CAR,1.23
+7,Ja'Tavion Sanders,TE,CAR,3.99
+7,Payne Durham,TE,TB,1.64
+7,Bauer Sharp,TE,TB,1.77
+7,Evan Deckers,TE,TB,2.04
+7,Drew Sample,TE,CIN,2.52
+7,Erick All Jr.,TE,CIN,3.15
+7,William Wagner,TE,CIN,1.91
+7,Brayden Willis,TE,SF,1.29
+7,Jack Stoll,TE,SF,2.44
+7,Austin Hooper,TE,ATL,3.45
+7,Colbie Young,WR,CIN,2.3
+7,Tutu Atwell,WR,LA,2.81
+7,CJ Daniels,WR,LA,1.88
+7,Alex Bachman,WR,LA,1.17
+7,Nick Muse,TE,ATL,1.34
+7,Jack Velling,TE,ATL,1.93
+7,Vikings,DST,MIN,9.1
+7,Falcons,DST,ATL,2.43
+7,Giants,DST,NYG,2.52
+7,Raiders,DST,LV,2.02
+7,Andy Dalton,QB,ATL,4.76
+7,DeAndre Carter,WR,DET,1.87
+7,Jason Brownlee,WR,NYG,1.51
+7,Mecole Hardman Jr.,WR,IND,1.5
+7,Josh Kattus,TE,CIN,1.91
+7,Kenny Gainwell,RB,TB,6.01
+7,Kene Nwangwu,RB,NYJ,1.32
+7,Patrick Ricard,RB,NYG,1.19
+7,Jaylen Wright,RB,MIA,3.09
+7,Puka Nacua,WR,LA,26.35
+7,Ja'Marr Chase,WR,CIN,21.26
+7,Dominic Lovett,WR,DET,2.18
+7,Packers,DST,GB,3.38
+7,Shedrick Jackson,WR,ARI,2.82
+7,Jamaal Pritchett,WR,NYJ,1.63
+7,Sterling Shepard,WR,NYJ,2.69
+7,Jared Wayne,WR,MIA,2.2
+7,Michael Briscoe,WR,MIN,1.82
+7,Dillon Bell,WR,MIN,1.82
+7,Ted Hurst III,WR,TB,4.41
+7,Tua Tagovailoa,QB,ATL,8.72
+7,Stetson Bennett IV,QB,LA,6.66
+7,Will Levis,QB,NYJ,5.22
+7,Brady Cook,QB,MIA,6.54
+7,Dylan Drummond,WR,ATL,2.06
+7,Carson Wentz,QB,MIN,11.39
+7,Max Brosmer,QB,MIN,5.32
+7,Riley Leonard,QB,IND,6.25
+7,Joe Fagnano,QB,BAL,5.24
+7,Bijan Robinson,RB,ATL,23.76
+7,Kaleb Johnson,RB,GB,2.14
+7,Kaytron Allen,RB,MIA,1.83
+7,Al-Jay Henderson,RB,NYJ,1.82
+7,Matt Hibner,TE,BAL,4.74
+7,Dolphins,DST,MIA,2.69
+7,Christian Watson,WR,GB,20.69
+7,Jordan Love,QB,GB,22.25
+7,Malachi Fields,WR,NYG,4.92
+7,Ty Simpson,QB,LA,5.84
+7,Laquon Treadwell,WR,IND,3.29
+7,Jordan Watkins,WR,SF,4.67
+7,Cade Klubnik,QB,NYJ,5.22
+7,Isaiah Bond,WR,CLE,3.6
+7,Brennan Presley,WR,LA,1.88
+7,Jake Haener,QB,NYG,4.42
+7,Corey Rucker,WR,LV,1.56
+7,Sean Clifford,QB,CIN,5.2
+7,Phillip Dorsett II,WR,LV,1.64
+7,Bo Melton,WR,GB,2.05
+7,Jeremiyah Love,RB,ARI,8.28
+7,Quinshon Judkins,RB,CLE,9.17
+7,RJ Harvey,RB,DEN,11.42
+7,Michael Bandy,WR,DEN,3.15
+7,Dane Key,WR,DEN,1.81
+7,Elic Ayomanor,WR,TEN,3.3
+7,Tyren Montgomery,WR,TEN,1.5
+7,Pierre Strong Jr.,RB,GB,5.74
+7,Sione Vaki,RB,DET,3.35
+7,Myles Price,WR,MIN,2.38
+7,KC Concepcion Jr.,WR,CLE,6.63
+7,Bryce Young,QB,CAR,20.42
+7,Bucky Irving,RB,TB,13.56
+7,Texans,DST,HOU,7.22
+7,Rams,DST,LA,4.17
+7,Panthers,DST,CAR,5.0
+7,Calvin Ridley,WR,TEN,3.24
+7,Jacob Cowing,WR,SF,2.37
+7,Jalen Nailor,WR,LV,3.84
+7,Gardner Minshew II,QB,ARI,4.34
+7,Sam Ehlinger,QB,DEN,5.67
+7,Chuba Hubbard,RB,CAR,16.0
+7,Joshua Dobbs,QB,DET,5.26
+7,Najee Harris,RB,NYG,2.49
+7,Garrett Wilson,WR,NYJ,13.81
+7,Jamari Thrash,WR,LV,2.42
+7,Deven Thompkins,WR,LV,1.68
+7,Ihmir Smith-Marsette,WR,ARI,1.52
+7,Lil'Jordan Humphrey,WR,DEN,2.82
+7,Jarrett Stidham,QB,DEN,6.93
+7,Isaiah Neyor,WR,GB,2.06
+7,Quincy Skinner Jr.,WR,GB,2.06
+7,Tay Martin,WR,DET,1.46
+7,Lucky Jackson,WR,DET,2.0
+7,Browns,DST,CLE,6.7
+7,Davis Mills,QB,HOU,10.66
+7,Mark Gronowski,QB,HOU,6.03
+7,Kenny Pickett,QB,CAR,4.24
+7,Haynes King,QB,CAR,5.27
+7,Simi Fehoko,WR,ARI,0.84
+7,Devin Duvernay,WR,ARI,0.83
+7,Noah Thomas,WR,CIN,1.91
+7,Malik Turner,WR,SF,2.17
+7,Easton Stick,QB,TB,4.87
+7,Chimere Dike,WR,TEN,2.73
+7,Will Pauling,WR,SF,1.99
+7,Colts,DST,IND,2.33
+7,Mac Jones,QB,SF,7.97
+7,Dontae Fleming,WR,NYG,1.51
+7,Dalen Cambre,WR,NYG,1.27
+7,Mark Redman,TE,GB,4.1
+7,Drake Dabney,TE,GB,3.23
+7,Brock Wright,TE,DET,2.58
+7,Cooper Rush,QB,ATL,5.43
+7,David Moore,WR,CAR,1.93
+7,Sam LaPorta,TE,DET,14.22
+7,Kyle Pitts Sr.,TE,ATL,9.81
+7,Davis Allen,TE,LA,2.81
+7,Max Klare,TE,LA,2.26
+7,Will Kacmarek,TE,MIA,1.58
+7,David Montgomery,RB,HOU,9.53
+7,Mark Andrews,TE,BAL,8.28
+7,Mike Gesicki,TE,CIN,8.8
+7,Michael Mayer,TE,LV,7.72
+7,Dan Villari,TE,LA,2.26
+7,Josh Whyle,TE,GB,3.13
+7,Adam Trautman,TE,DEN,3.26
+7,Tre Watson,TE,MIA,1.72
+7,Devin Culp,TE,CLE,2.38
+7,John FitzPatrick,TE,CLE,2.23
+7,Cam Grandy,TE,MIN,2.71
+7,Chris Manhertz,TE,NYG,1.22
+7,Marlin Klein,TE,HOU,2.89
+7,Theo Johnson,TE,NYG,3.41
+7,CJ Dippre,TE,TB,2.04
+7,Ty Pezza,TE,BAL,2.31
+7,Nick Vannett,TE,BAL,2.31
+7,Khalil Dinkins,TE,SF,2.19
+7,Charlie Woerner,TE,ATL,1.84
+7,Jets,DST,NYJ,5.06
+7,Cardinals,DST,ARI,1.74
+7,Samaje Perine,RB,CIN,6.2
+7,Cam Skattebo,RB,NYG,8.11
+7,AJ Dillon,RB,CAR,1.91
+7,Carson Beck,QB,ARI,4.33
+7,Sean Tucker,RB,TB,3.99
+7,Jared Goff,QB,DET,24.59
+7,Lamar Jackson,QB,BAL,19.96
+7,Brock Purdy,QB,SF,24.41
+7,Matthew Stafford,QB,LA,24.39
+7,Kirk Cousins,QB,LV,18.32
+7,C.J. Stroud,QB,HOU,22.62
+7,Jacoby Brissett,QB,ARI,14.76
+7,Baker Mayfield,QB,TB,13.86
+7,Kyler Murray,QB,MIN,14.88
+7,Michael Penix Jr.,QB,ATL,15.6
+7,Deshaun Watson,QB,CLE,13.35
+7,Geno Smith,QB,NYJ,14.19
+7,Malik Willis,QB,MIA,11.53
+7,Cam Ward,QB,TEN,9.55
+7,Fernando Mendoza,QB,LV,6.0
+7,Aidan O'Connell,QB,LV,6.9
+7,Tyrod Taylor,QB,GB,8.42
+7,Kedon Slovis,QB,GB,6.72
+7,Anthony Richardson Sr.,QB,IND,4.71
+7,Josh Johnson,QB,CIN,8.25
+7,Kurtis Rourke,QB,SF,5.69
+7,Jack Strand,QB,ATL,6.15
+7,Jahmyr Gibbs,RB,DET,35.65
+7,Jonathan Taylor,RB,IND,15.91
+7,Derrick Henry,RB,BAL,20.35
+7,Christian McCaffrey,RB,SF,23.32
+7,Chase Brown,RB,CIN,15.14
+7,Ashton Jeanty,RB,LV,14.87
+7,Ravens,DST,BAL,4.05
+7,Titans,DST,TEN,5.22
+7,Aaron Jones Sr.,RB,MIN,15.1
+7,Breece Hall,RB,NYJ,13.46
+7,Braelon Allen,RB,NYJ,11.47
+7,J.K. Dobbins,RB,DEN,10.77
+7,Woody Marks,RB,HOU,10.82
+7,Blake Corum,RB,LA,9.67
+7,Jaleel McLaughlin,RB,CLE,5.07
+7,MarShawn Lloyd,RB,GB,7.34
+7,Tyjae Spears,RB,TEN,4.76
+7,Mike Washington Jr.,RB,LV,4.64
+7,Brian Robinson Jr.,RB,ATL,6.58
+7,Isaiah Davis,RB,NYJ,3.46
+7,Drew Ogletree,TE,IND,1.24
+7,Trevor Etienne,RB,CAR,1.61
+7,Audric Estime,RB,CLE,5.73
+7,Justice Hill,RB,BAL,4.63
+7,Bam Knight,RB,ARI,4.67
+7,Kentrel Bullock,RB,CIN,1.72
+7,Kendall Milton,RB,CIN,2.13
+7,Dean Connors,RB,LA,1.46
+7,Jordan Waters,RB,LA,1.89
+7,Ko Kieft,TE,TB,1.59
+7,Jack Endries,TE,CIN,1.91
+7,Owen Wright,RB,LV,1.87
+7,Broncos,DST,DEN,7.11
+7,49ers,DST,SF,4.44
+7,Lions,DST,DET,3.16
+7,Bengals,DST,CIN,4.87
+7,Joe Burrow,QB,CIN,23.22
+7,Damon Bankston,RB,GB,1.73
+7,Jacob Saylors,RB,DET,1.11
+7,Jabari Small,RB,DET,2.04
+7,Evan Hull,RB,ARI,1.68
+7,Jam Miller,RB,ATL,1.81
+7,Dylan Laube,RB,LV,2.11
+7,Amon-Ra St. Brown,WR,DET,23.18
+7,Drake London,WR,ATL,17.61
+7,Michael Wilson,WR,ARI,11.9
+7,Bo Nix,QB,DEN,14.64
+7,Daniel Jones,QB,IND,10.45
+7,Tyler Huntley,QB,BAL,12.73
+7,Jameis Winston,QB,NYG,11.78
+7,J.J. McCarthy,QB,NYG,10.1
+7,Chris Godwin Jr.,WR,TB,7.16
+7,Marvin Harrison Jr.,WR,HOU,7.28
+7,Brandin Cooks,WR,SF,6.0
+7,Omar Cooper Jr.,WR,NYJ,8.83
+7,Kendrick Bourne,WR,ARI,6.35
+7,Caleb Douglas,WR,MIA,5.95
+7,Jaylin Noel,WR,HOU,10.08
+7,Ollie Gordon II,RB,MIA,9.44
+7,Rashod Bateman,WR,BAL,5.26
+7,Jauan Jennings,WR,MIN,5.26
+7,Jahan Dotson,WR,ATL,6.92
+7,Xavier Hutchinson,WR,HOU,6.71
+7,Connor Heyward,RB,LV,1.64
+7,Roman Hemby,RB,LV,1.64
+7,Darnell Mooney,WR,NYG,3.46
+7,Kayshon Boutte,WR,HOU,5.65
+7,Ja'Kobi Lane,WR,BAL,4.05
+7,Chris Bell,WR,MIA,3.13
+7,Jerry Jeudy,WR,CLE,5.35
+7,Nick Singleton,RB,TEN,1.42
+7,Michael Carter,RB,TEN,4.14
+7,Isaac TeSlaa,WR,DET,6.06
+7,Savion Williams,WR,GB,4.05
+7,Konata Mumpfield,WR,LA,4.53
+7,John Metchie III,WR,CAR,4.85
+7,Marvin Mims Jr.,WR,DEN,3.31
+7,Jalen Brooks,WR,ARI,2.08
+7,Mitch Tinsley,WR,CIN,4.37
+7,Deion Burks,WR,IND,2.24
+7,Odell Beckham Jr.,WR,MIN,1.95
+7,Cody White,WR,LV,3.93
+7,Dareke Young,WR,LV,1.47
+7,Malik Benson,WR,LV,1.22
+7,J. Michael Sturdivant,WR,GB,1.89
+7,Coleman Owen,WR,GB,1.84
+7,Lawrence Keys III,WR,DET,2.0
+7,Reggie Virgil,WR,ARI,2.71
+7,Harrison Wallace III,WR,ARI,1.52
+7,Chris Myarick,TE,LV,1.79
+7,Tyler Conklin,TE,DET,2.89
+7,Jackson Meeks,TE,DET,2.71
+7,Thomas Gordon,TE,DET,2.1
+7,Miles Kitselman,TE,DET,2.1
+7,Teagan Quitoriano,TE,ARI,4.68
+7,Shawn Bowman,TE,ARI,1.89
+7,Kenny Yeboah,TE,ARI,1.89
+7,Buccaneers,DST,TB,3.52
+8,Carnell Tate,WR,TEN,8.97
+8,Josh Allen,QB,BUF,30.67
+8,Jaylen Warren,RB,PIT,16.13
+8,Tony Pollard,RB,TEN,11.78
+8,Ollie Gordon II,RB,MIA,9.64
+8,Rhamondre Stevenson,RB,NE,14.46
+8,Buccaneers,DST,TB,5.71
+8,Nick Singleton,RB,TEN,1.66
+8,Caden Prieskorn,TE,CIN,2.07
+8,Kalel Mullings,RB,TEN,1.42
+8,Josh Williams,RB,TB,1.88
+8,LeQuint Allen Jr.,RB,JAX,1.57
+8,Michael Wilson,WR,ARI,13.83
+8,Bo Nix,QB,DEN,12.96
+8,Cade Klubnik,QB,NYJ,5.75
+8,Gardner Minshew II,QB,ARI,5.68
+8,Rasheen Ali,RB,BAL,1.8
+8,CeeDee Lamb,WR,DAL,25.3
+8,Rashee Rice,WR,KC,12.68
+8,Quentin Johnston,WR,LAC,6.72
+8,Dohnte Meyers,WR,CIN,4.4
+8,Colbie Young,WR,CIN,2.43
+8,Mitch Tinsley,WR,CIN,3.98
+8,Jordan Moore,WR,CIN,2.01
+8,Noah Thomas,WR,CIN,2.01
+8,Lawrence Keys III,WR,DET,1.56
+8,Deion Burks,WR,IND,2.38
+8,Anthony Gould,WR,IND,0.87
+8,Quez Watkins,WR,IND,1.59
+8,Malik Benson,WR,LV,1.12
+8,CJ Daniels,WR,LA,1.72
+8,Alex Bachman,WR,LA,1.02
+8,Simi Fehoko,WR,ARI,1.03
+8,David Sills V,WR,TB,2.93
+8,Josh Cuevas,TE,BAL,4.6
+8,Elijah Sarratt,WR,BAL,2.72
+8,Chris Moore,WR,BAL,4.16
+8,Dalton Kincaid,TE,BUF,10.68
+8,Sam LaPorta,TE,DET,11.14
+8,T.J. Hockenson,TE,MIN,11.44
+8,Mason Taylor,TE,NYJ,9.22
+8,Evan Engram,TE,DEN,4.77
+8,Nick Muse,TE,ATL,2.54
+8,Gunnar Helm,TE,TEN,3.53
+8,Bills,DST,BUF,2.5
+8,Daniel Bellinger,TE,TEN,2.19
+8,Will Mallory,TE,IND,2.26
+8,Mitchell Fraboni,TE,DEN,1.93
+8,Brock Wright,TE,DET,2.16
+8,Tyler Conklin,TE,DET,2.2
+8,Jackson Meeks,TE,DET,2.22
+8,Drew Ogletree,TE,IND,1.5
+8,Aaron Rodgers,QB,PIT,13.89
+8,Tua Tagovailoa,QB,ATL,8.47
+8,Stetson Bennett IV,QB,LA,5.89
+8,Will Levis,QB,NYJ,5.75
+8,Carson Beck,QB,ARI,5.67
+8,Emari Demercado,RB,DAL,3.76
+8,Isaiah Davis,RB,NYJ,3.82
+8,Kenneth Walker III,RB,KC,21.78
+8,Jam Miller,RB,ATL,1.74
+8,Jonah Coleman,RB,DEN,5.43
+8,A.J. Brown,WR,NE,10.64
+8,Chris Godwin Jr.,WR,TB,8.65
+8,Andrew Beck,RB,NYJ,2.09
+8,Ke'Shawn Williams,WR,CIN,1.54
+8,Joe Burrow,QB,CIN,27.26
+8,Keon Coleman,WR,BUF,13.21
+8,Jordan Addison,WR,MIN,9.32
+8,Matthew Stafford,QB,LA,20.51
+8,Jacoby Brissett,QB,ARI,18.96
+8,Jakobi Meyers,WR,JAX,9.95
+8,Malik Washington,WR,MIA,7.14
+8,DJ Uiagalelei,QB,LAC,4.89
+8,Mark Andrews,TE,BAL,6.41
+8,Jahmyr Gibbs,RB,DET,26.58
+8,Javonte Williams,RB,DAL,21.93
+8,Jerry Jeudy,WR,CLE,4.58
+8,Jalen Nailor,WR,LV,3.42
+8,Chris Bell,WR,MIA,3.11
+8,RJ Harvey,RB,DEN,9.1
+8,DJ Rogers,TE,DAL,2.18
+8,Michael Trigg,TE,DAL,2.3
+8,Jaleel McLaughlin,RB,CLE,3.81
+8,TreVeyon Henderson,RB,NE,7.15
+8,Hunter Luepke,RB,DAL,2.43
+8,Tanner Conner,TE,NE,2.9
+8,Sione Vaki,RB,DET,2.86
+8,Jabari Small,RB,DET,1.82
+8,Julius Chestnut,RB,TEN,0.9
+8,Chimere Dike,WR,TEN,2.2
+8,K.J. Osborn,WR,TEN,1.37
+8,Tyren Montgomery,WR,TEN,1.37
+8,Mecole Hardman Jr.,WR,IND,1.74
+8,Andy Dalton,QB,ATL,4.71
+8,Jordan Waters,RB,LA,2.06
+8,Shane Buechele,QB,BUF,7.98
+8,Kyler Murray,QB,MIN,15.96
+8,Joe Flacco,QB,CIN,10.16
+8,Jeremy Ruckert,TE,NYJ,4.06
+8,Robert Tonyan,TE,PIT,1.94
+8,Deshaun Watson,QB,CLE,13.59
+8,Sean Clifford,QB,CIN,6.06
+8,Josh Johnson,QB,CIN,9.51
+8,Shedeur Sanders,QB,CLE,6.7
+8,Charlie Kolar,TE,LAC,2.71
+8,Hayden Rucci,TE,LAC,2.1
+8,Nick Vannett,TE,BAL,1.94
+8,Jets,DST,NYJ,3.43
+8,Sam Howell,QB,DAL,6.37
+8,DJ Herman,RB,MIA,1.83
+8,Demond Claiborne,RB,MIN,1.74
+8,Lan Larison,RB,NE,3.16
+8,Lions,DST,DET,4.43
+8,Raiders,DST,LV,2.42
+8,Zay Jones,WR,ARI,3.89
+8,Kyle Trask,QB,DAL,6.37
+8,Ty Simpson,QB,LA,5.18
+8,Kyle McCord,QB,MIA,4.42
+8,Brady Cook,QB,MIA,6.31
+8,Devin Culp,TE,MIN,2.9
+8,E.J. Jenkins,TE,ATL,1.45
+8,Carson Wentz,QB,MIN,11.87
+8,Max Brosmer,QB,MIN,5.63
+8,Nick Mullens,QB,JAX,4.77
+8,Travis Homer,RB,PIT,1.09
+8,James Cook III,RB,BUF,22.59
+8,Jonathan Taylor,RB,IND,15.68
+8,Kyren Williams,RB,LA,20.28
+8,Derrick Henry,RB,BAL,20.02
+8,Ashton Jeanty,RB,LV,17.16
+8,Khalil Shakir,WR,BUF,12.89
+8,Tre Tucker,WR,LV,13.42
+8,Braelon Allen,RB,NYJ,13.72
+8,Bhayshul Tuten,RB,JAX,14.25
+8,Brian Robinson Jr.,RB,ATL,5.66
+8,Tyler Goodson,RB,DAL,3.79
+8,Emmett Johnson,RB,KC,4.72
+8,Jaret Patterson,RB,CLE,2.95
+8,Lamar Jackson,QB,BAL,22.53
+8,Jared Goff,QB,DET,20.18
+8,Jacob Saylors,RB,DET,0.96
+8,Drake Maye,QB,NE,25.54
+8,Michael Carter,RB,TEN,3.95
+8,DJ Giddens,RB,IND,1.96
+8,Olamide Zaccheaus,WR,ATL,1.77
+8,Cam Ward,QB,TEN,9.63
+8,Jack Strand,QB,ATL,6.09
+8,Kyle Allen,QB,BUF,6.52
+8,DeeJay Dallas,RB,MIN,1.64
+8,Max Bredeson,RB,MIN,1.57
+8,Corey Kiner,RB,NE,3.14
+8,Jarrett Stidham,QB,DEN,5.62
+8,Sam Ehlinger,QB,DEN,4.6
+8,Dean Connors,RB,LA,1.59
+8,Jordan Hudson,WR,DAL,2.0
+8,Luke Altmyer,QB,DET,4.7
+8,Max Klare,TE,LA,1.83
+8,Dan Villari,TE,LA,1.83
+8,Lucas Scott,RB,BAL,2.24
+8,Justin Herbert,QB,LAC,12.37
+8,Malik Willis,QB,MIA,12.61
+8,Tyler Huntley,QB,BAL,14.64
+8,Fernando Mendoza,QB,LV,8.31
+8,Riley Leonard,QB,IND,7.06
+8,Justin Fields,QB,KC,10.25
+8,Garrett Nussmeier,QB,KC,4.85
+8,Aidan O'Connell,QB,LV,7.15
+8,Mason Rudolph,QB,PIT,4.02
+8,Will Howard,QB,PIT,4.7
+8,Brett Rypien,QB,TB,6.53
+8,Quinn Ewers,QB,JAX,9.4
+8,Joey Aguilar,QB,JAX,6.03
+8,Joe Fagnano,QB,BAL,6.07
+8,Ray Davis,RB,BUF,3.88
+8,Kirk Cousins,QB,LV,17.99
+8,Michael Penix Jr.,QB,ATL,15.52
+8,Geno Smith,QB,NYJ,16.73
+8,Baker Mayfield,QB,TB,13.71
+8,Israel Abanikanda,RB,DAL,2.32
+8,Adam Prentice,RB,DEN,1.72
+8,Dylan Laube,RB,LV,2.15
+8,Al-Jay Henderson,RB,NYJ,2.09
+8,Gregory Desrosiers,RB,LAC,1.72
+8,Scott Matlock,RB,LAC,1.72
+8,J'Mari Taylor,RB,JAX,2.13
+8,Puka Nacua,WR,LA,24.6
+8,Amon-Ra St. Brown,WR,DET,19.58
+8,Garrett Wilson,WR,NYJ,14.49
+8,Jameson Williams,WR,DET,14.05
+8,Emeka Egbuka,WR,TB,11.8
+8,DJ Moore,WR,BUF,11.81
+8,Jaylen Waddle,WR,DEN,8.13
+8,DK Metcalf,WR,PIT,10.99
+8,Josh Downs,WR,IND,8.48
+8,Denzel Boston,WR,CLE,9.03
+8,Xavier Worthy,WR,KC,7.77
+8,Germie Bernard,WR,PIT,9.59
+8,Omar Cooper Jr.,WR,NYJ,14.36
+8,KC Concepcion Jr.,WR,CLE,9.0
+8,Blake Corum,RB,LA,10.36
+8,Courtland Sutton,WR,DEN,6.43
+8,Rico Dowdle,RB,PIT,8.52
+8,Ty Johnson,RB,BUF,7.9
+8,Tyler Allgeier,RB,ARI,7.02
+8,Samaje Perine,RB,CIN,7.71
+8,Ryan Flournoy,WR,DAL,11.33
+8,Keenan Allen,WR,IND,8.72
+8,Kimani Vidal,RB,LAC,6.2
+8,Tre' Harris,WR,LAC,5.83
+8,Jelani Woods,TE,NYJ,2.17
+8,Teagan Quitoriano,TE,ARI,4.75
+8,Wan'Dale Robinson,WR,TEN,7.02
+8,Caleb Douglas,WR,MIA,8.56
+8,Mike Washington Jr.,RB,LV,5.13
+8,Bam Knight,RB,ARI,7.29
+8,Adonai Mitchell,WR,NYJ,6.63
+8,Kenny Gainwell,RB,TB,6.38
+8,Chris Rodriguez Jr.,RB,JAX,6.15
+8,Ted Hurst III,WR,TB,5.43
+8,Troy Franklin,WR,DEN,3.36
+8,Joshua Palmer,WR,BUF,6.12
+8,Patrick Herbert,TE,LAC,1.72
+8,Konata Mumpfield,WR,LA,4.52
+8,Travis Hunter,WR,JAX,2.15
+8,Dylan Drummond,WR,ATL,1.89
+8,Vinny Anthony II,WR,ATL,1.59
+8,Payne Durham,TE,TB,1.55
+8,Greg Dortch,WR,BUF,2.28
+8,Skyler Bell,WR,BUF,1.78
+8,Justice Hill,RB,BAL,5.57
+8,Patriots,DST,NE,6.09
+8,Ja'Mori Maclin,WR,BUF,2.01
+8,Seth McGowan,RB,IND,2.85
+8,Stephen Gosnell,WR,BUF,2.01
+8,Ty Pezza,TE,BAL,1.94
+8,Keaton Mitchell,RB,LAC,4.26
+8,Khalil Herbert,RB,ATL,2.39
+8,Trent Sherfield Sr.,WR,BUF,1.98
+8,Isaiah Bond,WR,CLE,3.23
+8,Brock Lampe,RB,BUF,2.09
+8,Frank Gore Jr.,RB,BUF,2.32
+8,Kendall Milton,RB,CIN,2.74
+8,Kentrel Bullock,RB,CIN,2.21
+8,Tylan Wallace,WR,CLE,1.41
+8,Rams,DST,LA,4.79
+8,Audric Estime,RB,CLE,5.06
+8,Michael Burton,RB,CLE,1.64
+8,Camden Brown,WR,DAL,2.0
+8,Cody Schrader,RB,DEN,1.72
+8,Davon Booth,RB,IND,1.55
+8,Chiefs,DST,KC,5.85
+8,Steelers,DST,PIT,6.84
+8,Jaydn Ott,RB,KC,1.79
+8,Bengals,DST,CIN,7.63
+8,Ben VanSumeren,RB,KC,1.58
+8,Nate Carter,RB,KC,2.49
+8,Michael Bandy,WR,DEN,2.51
+8,DeAndre Carter,WR,DET,1.25
+8,Lucky Jackson,WR,DET,1.56
+8,Dominic Lovett,WR,DET,1.7
+8,Elic Ayomanor,WR,TEN,3.33
+8,Dont'e Thornton Jr.,WR,LV,2.04
+8,Phillip Dorsett II,WR,LV,1.63
+8,Jamari Thrash,WR,LV,2.43
+8,Roman Hemby,RB,LV,2.02
+8,Connor Heyward,RB,LV,2.02
+8,Owen Wright,RB,LV,2.28
+8,Deven Thompkins,WR,LV,1.68
+8,Jordan Whittington,WR,LA,1.57
+8,Tutu Atwell,WR,LA,2.61
+8,Carlos Washington Jr.,RB,MIA,1.61
+8,Kene Nwangwu,RB,NYJ,1.55
+8,Brennan Presley,WR,LA,1.72
+8,Kevin Coleman Jr.,WR,MIA,2.51
+8,Evan Hull,RB,ARI,2.19
+8,Jerome Ford,RB,ARI,2.95
+8,Lew Nichols,RB,PIT,1.18
+8,Eli Heidenreich,RB,PIT,1.6
+8,Riley Nowakowski,RB,PIT,1.81
+8,Jalen Tolbert,WR,MIA,2.24
+8,Dillon Bell,WR,MIN,1.79
+8,Odell Beckham Jr.,WR,MIN,1.92
+8,Amar Johnson,RB,LAC,2.21
+8,Ameer Abdullah,RB,JAX,1.97
+8,Chandler Brayboy,WR,NE,1.58
+8,Jonathan Ward,RB,BAL,2.24
+8,Ryan Miller,WR,NE,2.91
+8,Kyle Dixon,WR,NE,1.58
+8,Cameron Dorner,WR,NE,1.58
+8,Tim Patrick,WR,NYJ,3.31
+8,Malik McClain,WR,NYJ,1.34
+8,Ja'Marr Chase,WR,CIN,22.08
+8,Zay Flowers,WR,BAL,22.72
+8,Justin Jefferson,WR,MIN,15.58
+8,Parker Washington,WR,JAX,17.31
+8,Sterling Shepard,WR,NYJ,3.11
+8,Jamaal Pritchett,WR,NYJ,1.87
+8,Reggie Virgil,WR,ARI,3.33
+8,Devin Duvernay,WR,ARI,0.98
+8,Harrison Wallace III,WR,ARI,1.85
+8,Theo Wease Jr.,WR,LAC,3.31
+8,Derius Davis,WR,LAC,0.99
+8,Gary Jennings,WR,LAC,1.48
+8,Luke Grimm,WR,LAC,1.48
+8,Kameron Johnson,WR,TB,1.04
+8,Josh Cameron,WR,JAX,4.24
+8,CJ Williams,WR,JAX,1.86
+8,Tim Jones,WR,JAX,2.33
+8,Austin Trammell,WR,JAX,2.03
+8,LaJohntay Wester,WR,BAL,1.63
+8,Gage Larvadain,WR,BAL,1.95
+8,Travis Kelce,TE,KC,10.75
+8,DeMario Douglas,WR,NE,8.33
+8,Kendrick Bourne,WR,ARI,7.26
+8,Tyler Warren,TE,IND,10.21
+8,Rashod Bateman,WR,BAL,6.82
+8,Jauan Jennings,WR,MIN,5.37
+8,Kyle Pitts Sr.,TE,ATL,11.5
+8,Hunter Henry,TE,NE,12.23
+8,Calvin Ridley,WR,TEN,3.11
+8,Brian Thomas Jr.,WR,JAX,5.26
+8,Harold Fannin Jr.,TE,CLE,8.37
+8,Pat Freiermuth,TE,PIT,7.92
+8,Tez Johnson,WR,TB,5.43
+8,Marvin Mims Jr.,WR,DEN,3.47
+8,Cyrus Allen,WR,KC,2.67
+8,Isaac TeSlaa,WR,DET,4.27
+8,Kyle Williams,WR,NE,3.65
+8,Brenen Thompson,WR,LAC,2.7
+8,KaVontae Turpin,WR,DAL,3.35
+8,Tyler Higbee,TE,LA,7.87
+8,Mike Gesicki,TE,CIN,9.56
+8,Laquon Treadwell,WR,IND,3.57
+8,KeAndre Lambert-Smith,WR,LAC,2.88
+8,Michael Mayer,TE,LV,7.62
+8,Oronde Gadsden II,TE,LAC,4.66
+8,Cade Otton,TE,TB,5.56
+8,Eli Raridon,TE,NE,7.89
+8,Greg Dulcich,TE,MIA,6.16
+8,Colby Parkinson,TE,LA,5.86
+8,Kenyon Sadiq,TE,NYJ,5.75
+8,Noah Gray,TE,KC,4.64
+8,Darnell Washington,TE,PIT,5.81
+8,Dawson Knox,TE,BUF,4.03
+8,Davis Allen,TE,LA,4.48
+8,Elijah Higgins,TE,ARI,4.6
+8,Austin Hooper,TE,ATL,3.73
+8,Blake Whiteheart,TE,CLE,2.07
+8,Carsen Ryan,TE,CLE,1.46
+8,John FitzPatrick,TE,CLE,2.13
+8,Luke Schoonmaker,TE,DAL,2.7
+8,James Mitchell,TE,DAL,3.31
+8,Adam Trautman,TE,DEN,2.32
+8,Nate Adkins,TE,DEN,3.71
+8,Dallen Bentley,TE,DEN,1.93
+8,Lucas Krull,TE,DEN,2.52
+8,David Martin-Robinson,TE,TEN,1.95
+8,Joel Wilson,TE,TEN,1.88
+8,Mo Alie-Cox,TE,IND,2.67
+8,Pharaoh Brown,TE,IND,1.65
+8,Jake Briningstool,TE,KC,1.74
+8,Jared Wiley,TE,KC,2.27
+8,Thomas Odukoya,TE,KC,1.94
+8,Ian Thomas,TE,LV,2.96
+8,Patrick Gurd,TE,LV,1.78
+8,Will Kacmarek,TE,MIA,1.57
+8,Seydou Traore,TE,MIA,1.48
+8,Justin Joly,TE,MIA,1.67
+8,Tre Watson,TE,MIA,1.67
+8,Gavin Bartholomew,TE,MIN,3.59
+8,Ben Yurosek,TE,MIN,2.2
+8,Cam Grandy,TE,CIN,2.6
+8,Andrew DePaola,TE,MIN,2.13
+8,Ko Kieft,TE,TB,1.33
+8,Bauer Sharp,TE,TB,1.51
+8,Evan Deckers,TE,TB,1.91
+8,Brenden Bates,TE,JAX,2.66
+8,Matt Hibner,TE,BAL,3.54
+8,Cowboys,DST,DAL,2.82
+8,Colts,DST,IND,1.79
+8,Ravens,DST,BAL,2.03
+8,Broncos,DST,DEN,5.71
+8,Titans,DST,TEN,2.36
+8,Chargers,DST,LAC,2.8
+8,Barika Kpeenu,RB,TB,1.99
+8,Tejhaun Palmer,WR,LAC,1.48
+8,Bryson Nesbit,TE,MIN,2.13
+8,Antwane Wells Jr.,WR,ATL,1.59
+8,Malachi Corley,WR,CLE,1.05
+8,Jimmy Horn Jr.,WR,CLE,1.87
+8,Jonathan Mingo,WR,DAL,1.84
+8,Anthony Smith,WR,DAL,2.0
+8,Lil'Jordan Humphrey,WR,DEN,2.1
+8,Cameron Ross,WR,DEN,1.43
+8,Kolbe Katsis,WR,DEN,1.53
+8,Dane Key,WR,DEN,1.43
+8,Tay Martin,WR,DET,1.14
+8,Xavier Restrepo,WR,TEN,2.16
+8,Ashton Dulin,WR,IND,1.94
+8,Isaiah Williams,WR,NYJ,3.89
+8,Jared Wayne,WR,MIA,2.07
+8,AJ Henning,WR,MIA,1.48
+8,Will Sheppard,WR,MIA,1.48
+8,Jalen Reagor,WR,MIA,1.48
+8,Tai Felton,WR,MIN,1.91
+8,Myles Price,WR,MIN,2.1
+8,Joshua Dobbs,QB,DET,4.57
+8,Mitchell Trubisky,QB,TEN,7.29
+8,Drew Sample,TE,CIN,4.25
+8,Brevyn Spann-Ford,TE,DAL,3.36
+8,Charlie Woerner,TE,ATL,2.04
+8,Jack Velling,TE,ATL,1.99
+8,Jackson Hawes,TE,BUF,2.15
+8,Keleki Latu,TE,BUF,1.42
+8,Jack Endries,TE,CIN,2.07
+8,Easton Stick,QB,TB,5.33
+8,Daniel Jones,QB,IND,10.36
+8,William Wagner,TE,CIN,2.07
+8,Taylen Green,QB,CLE,4.49
+8,Dillon Gabriel,QB,CLE,5.9
+8,Hendon Hooker,QB,TEN,4.68
+8,Anthony Richardson Sr.,QB,IND,5.39
+8,Jaguars,DST,JAX,6.84
+8,Vikings,DST,MIN,6.76
+8,Tommy DeVito,QB,NE,6.56
+8,Behren Morton,QB,NE,5.77
+8,Drew Allar,QB,PIT,4.7
+8,Jake Browning,QB,LAC,8.01
+8,Jalon Daniels,QB,TB,7.76
+8,Breece Hall,RB,NYJ,13.72
+8,Jordan Mason,RB,MIN,8.4
+8,Quinshon Judkins,RB,CLE,10.46
+8,Omarion Hampton,RB,LAC,8.59
+8,Dylan Sampson,RB,CLE,5.63
+8,Jaylen Wright,RB,MIA,2.4
+8,Kaytron Allen,RB,MIA,2.15
+8,Sean Tucker,RB,TB,5.39
+8,Dak Prescott,QB,DAL,23.75
+8,Trevor Lawrence,QB,JAX,24.53
+8,Patrick Mahomes,QB,KC,15.95
+8,Tahj Brooks,RB,CIN,1.5
+8,Jeshaun Jones,WR,MIN,2.33
+8,Brock Bowers,TE,LV,17.84
+8,Trey McBride,TE,ARI,19.07
+8,Drake London,WR,ATL,16.17
+8,Tee Higgins,WR,CIN,21.13
+8,George Pickens,WR,DAL,17.59
+8,Cameron Latu,TE,NE,1.23
+8,Tanner Arkin,TE,NE,2.43
+8,Eric Rivers Jr.,WR,TB,1.74
+8,James Winchester,TE,KC,1.94
+8,Shawn Bowman,TE,ARI,1.84
+8,Browns,DST,CLE,5.2
+8,Falcons,DST,ATL,4.03
+8,Dolphins,DST,MIA,2.36
+8,Garrett Greene,WR,TB,1.74
+8,Dean Patterson IV,WR,TB,1.74
+8,Michael Wortham,WR,JAX,1.86
+8,Trebor Pena,WR,JAX,1.86
+8,Devontez Walker,WR,BAL,3.63
+8,Jake Ferguson,TE,DAL,8.04
+8,Brenton Strange,TE,JAX,10.97
+8,Bijan Robinson,RB,ATL,19.65
+8,Bucky Irving,RB,TB,16.26
+8,Chase Brown,RB,CIN,15.96
+8,Aaron Jones Sr.,RB,MIN,11.25
+8,Jeremiyah Love,RB,ARI,9.66
+8,J.K. Dobbins,RB,DEN,8.28
+8,Tyjae Spears,RB,TEN,4.81
+8,Ladd McConkey,WR,LAC,7.37
+8,Jahan Dotson,WR,ATL,5.54
+8,Jalen Royals,WR,KC,2.72
+8,Efton Chism III,WR,NE,3.94
+8,Ja'Kobi Lane,WR,BAL,5.23
+8,Zachariah Branch,WR,ATL,2.61
+8,Chris Blair,WR,ATL,1.19
+8,Kylen Granson,TE,TEN,1.78
+8,Nick Westbrook-Ikhine,WR,IND,1.3
+8,Nikko Remigio,WR,KC,0.79
+8,Andrew Armstrong,WR,KC,1.93
+8,Miles Kitselman,TE,DET,1.7
+8,Thomas Gordon,TE,DET,1.7
+8,Justin Watson,WR,KC,1.9
+8,Omari Evans,WR,KC,1.51
+8,Cody White,WR,LV,3.57
+8,Dareke Young,WR,LV,1.48
+8,Shedrick Jackson,WR,ARI,3.48
+8,Ben Skowronek,WR,PIT,2.27
+8,Kaden Wetjen,WR,PIT,0.9
+8,Brandon Smith,WR,PIT,2.25
+8,Brandon Johnson,WR,PIT,1.58
+8,Marquez Valdes-Scantling,WR,PIT,2.42
+8,Isaiah Hodgins,WR,PIT,2.68
+8,Jameson Geers,TE,ARI,1.74
+8,Kenny Yeboah,TE,ARI,1.84
+8,CJ Dippre,TE,TB,1.91
+8,Nate Boerkircher,TE,JAX,3.94
+8,Tanner Koziol,TE,JAX,2.18
+8,Quintin Morris,TE,JAX,1.9
+8,Lake McRee,TE,PIT,1.8
+8,Eli Pancol,WR,DEN,1.43
+9,Patrick Mahomes,QB,KC,22.01
+9,Deshaun Watson,QB,CLE,13.58
+9,Tanner McKee,QB,PHI,10.03
+9,Jameis Winston,QB,NYG,11.15
+9,Drew Lock,QB,SEA,10.98
+9,Jalen Milroe,QB,SEA,7.11
+9,Jake Browning,QB,LAC,8.65
+9,Cole Payton,QB,PHI,6.09
+9,Will Levis,QB,NYJ,5.49
+9,Sam Howell,QB,DAL,7.42
+9,Kenny Pickett,QB,CAR,4.75
+9,Javonte Williams,RB,DAL,19.19
+9,Josh Jacobs,RB,GB,14.43
+9,Chuba Hubbard,RB,CAR,15.64
+9,Saquon Barkley,RB,PHI,9.35
+9,Ollie Gordon II,RB,MIA,9.69
+9,Jadarian Price,RB,SEA,7.26
+9,Mike Washington Jr.,RB,LV,6.19
+9,Sione Vaki,RB,DET,4.54
+9,Kendre Miller,RB,NO,5.91
+9,DJ Giddens,RB,IND,4.35
+9,Jaydon Blue,RB,PHI,3.36
+9,Jaylen Wright,RB,MIA,2.05
+9,Corey Kiner,RB,NE,3.36
+9,Velus Jones Jr.,RB,SEA,1.95
+9,Robert Henry Jr.,RB,WAS,1.94
+9,Brady Russell,RB,SEA,1.47
+9,Owen Wright,RB,LV,2.33
+9,Scott Matlock,RB,LAC,2.07
+9,Amar Johnson,RB,LAC,2.34
+9,Dare Ogunbowale,RB,HOU,2.27
+9,Deuce Vaughn,RB,HOU,2.11
+9,Devin Neal,RB,WAS,5.1
+9,Craig Reynolds,RB,WAS,1.58
+9,Jordan Waters,RB,LA,2.24
+9,Patrick Ricard,RB,NYG,1.65
+9,Phil Mafah,RB,NYG,3.9
+9,Grant Finley,RB,NYG,1.98
+9,CJ Donaldson,RB,NO,2.45
+9,Zamir White,RB,NO,2.57
+9,Jarquez Hunter,RB,NO,2.09
+9,Audric Estime,RB,NO,6.07
+9,Adam Prentice,RB,DEN,2.39
+9,Pierre Strong Jr.,RB,GB,3.57
+9,Jaxon Smith-Njigba,WR,SEA,28.51
+9,Mike Evans,WR,SF,17.21
+9,Rashee Rice,WR,KC,15.77
+9,George Pickens,WR,DAL,14.62
+9,Jalen Coker,WR,CAR,11.34
+9,Jameson Williams,WR,DET,16.06
+9,Devaughn Vele,WR,NO,10.55
+9,Josh Downs,WR,IND,10.23
+9,Denzel Boston,WR,CLE,8.27
+9,Omar Cooper Jr.,WR,NYJ,11.74
+9,Keenan Allen,WR,IND,11.36
+9,Xavier Worthy,WR,KC,8.17
+9,Antonio Williams,WR,WAS,6.76
+9,Xavier Hutchinson,WR,HOU,6.93
+9,Tre' Harris,WR,LAC,5.9
+9,Cooper Kupp,WR,SEA,6.36
+9,Savion Williams,WR,GB,4.35
+9,Christian Kirk,WR,SF,4.8
+9,Kayshon Boutte,WR,HOU,4.61
+9,Jalen Nailor,WR,LV,4.74
+9,Hollywood Brown,WR,PHI,2.42
+9,Troy Franklin,WR,DEN,3.24
+9,Simi Fehoko,WR,ARI,1.32
+9,Konata Mumpfield,WR,LA,3.95
+9,Chris Bell,WR,MIA,4.4
+9,Cyrus Allen,WR,KC,2.93
+9,Tutu Atwell,WR,LA,3.74
+9,Isaac TeSlaa,WR,DET,4.52
+9,Kevin Coleman Jr.,WR,MIA,4.8
+9,Laquon Treadwell,WR,IND,4.02
+9,Dyami Brown,WR,WAS,2.24
+9,Luke McCaffrey,WR,WAS,1.73
+9,Brenen Thompson,WR,LAC,1.09
+9,Xavier Smith,WR,SF,2.43
+9,Deven Thompkins,WR,LV,1.64
+9,Theo Wease Jr.,WR,LAC,3.43
+9,Quentin Skinner,WR,PHI,2.35
+9,Charlie Jones,WR,NYG,1.88
+9,Dalen Cambre,WR,NYG,1.43
+9,Dontae Fleming,WR,NYG,1.7
+9,Jalin Hyatt,WR,NYG,1.99
+9,Barion Brown,WR,NO,2.29
+9,Malachi Corley,WR,CLE,0.99
+9,Jimmy Horn Jr.,WR,CLE,1.87
+9,Jared Wayne,WR,MIA,2.66
+9,Jalen Reagor,WR,MIA,1.81
+9,Tay Martin,WR,DET,1.19
+9,DeAndre Carter,WR,DET,1.26
+9,Lucky Jackson,WR,DET,1.76
+9,Dominic Lovett,WR,DET,1.93
+9,Isaiah Williams,WR,NYJ,3.58
+9,Malik McClain,WR,NYJ,1.09
+9,Tim Patrick,WR,NYJ,2.68
+9,Sterling Shepard,WR,NYJ,2.52
+9,Jamaal Pritchett,WR,NYJ,1.52
+9,Nikko Remigio,WR,KC,0.89
+9,Ashton Dulin,WR,IND,2.06
+9,Deion Burks,WR,IND,2.59
+9,Anthony Gould,WR,IND,1.03
+9,Nick Westbrook-Ikhine,WR,IND,1.53
+9,Mecole Hardman Jr.,WR,IND,2.06
+9,Quez Watkins,WR,IND,1.89
+9,KaVontae Turpin,WR,DAL,2.93
+9,Anthony Smith,WR,DAL,1.84
+9,Jordan Hudson,WR,DAL,1.84
+9,Brycen Tremayne,WR,CAR,2.15
+9,David Moore,WR,CAR,1.29
+9,Jaleel McLaughlin,RB,CLE,3.63
+9,Ja'seem Reed,WR,CAR,1.62
+9,Lil'Jordan Humphrey,WR,DEN,2.37
+9,Cameron Ross,WR,DEN,1.67
+9,Kolbe Katsis,WR,DEN,1.79
+9,Dane Key,WR,DEN,1.67
+9,Trey McBride,TE,ARI,16.27
+9,George Kittle,TE,SF,18.56
+9,Tucker Kraft,TE,GB,12.13
+9,Sam LaPorta,TE,DET,14.2
+9,Isaiah Likely,TE,NYG,10.62
+9,Travis Kelce,TE,KC,12.12
+9,Harold Fannin Jr.,TE,CLE,12.2
+9,Tyler Warren,TE,IND,11.21
+9,Dallas Goedert,TE,PHI,8.36
+9,Juwan Johnson,TE,NO,8.7
+9,Chig Okonkwo,TE,WAS,6.38
+9,Eli Raridon,TE,NE,5.47
+9,Michael Mayer,TE,LV,7.63
+9,Oronde Gadsden II,TE,LAC,4.73
+9,Darren Waller,TE,CAR,6.88
+9,Dalton Schultz,TE,HOU,6.96
+9,Greg Dulcich,TE,MIA,8.2
+9,Mason Taylor,TE,NYJ,6.86
+9,Colby Parkinson,TE,LA,7.23
+9,Noah Gray,TE,KC,5.9
+9,Brevyn Spann-Ford,TE,DAL,4.29
+9,Evan Engram,TE,DEN,3.78
+9,Kenyon Sadiq,TE,NYJ,4.36
+9,Noah Fant,TE,NO,4.54
+9,Davis Allen,TE,LA,5.18
+9,Teagan Quitoriano,TE,ARI,3.98
+9,Josh Whyle,TE,GB,2.24
+9,Jonnu Smith,TE,GB,3.17
+9,Drake Dabney,TE,GB,2.4
+9,Khalil Dinkins,TE,SF,2.33
+9,Jack Stoll,TE,SF,2.64
+9,Ian Thomas,TE,LV,3.01
+9,Charlie Kolar,TE,LAC,2.56
+9,Hayden Rucci,TE,LAC,2.03
+9,Max Klare,TE,LA,2.33
+9,Dan Villari,TE,LA,2.33
+9,Johnny Mundt,TE,PHI,1.49
+9,Eli Stowers,TE,PHI,2.82
+9,Grant Calcaterra,TE,PHI,2.44
+9,Mitchell Evans,TE,CAR,3.24
+9,Feleipe Franks,TE,CAR,1.1
+9,Ja'Tavion Sanders,TE,CAR,3.67
+9,Adam Trautman,TE,DEN,2.75
+9,Mitchell Fraboni,TE,DEN,1.98
+9,Lucas Krull,TE,DEN,2.59
+9,49ers,DST,SF,4.25
+9,Texans,DST,HOU,6.09
+9,Lions,DST,DET,4.65
+9,Cam Miller,QB,GB,5.87
+9,Jashaun Corbin,RB,DAL,2.41
+9,Jermar Jefferson,RB,ARI,1.7
+9,Terrell Jennings,RB,NE,2.84
+9,Joshua Pitsenberger,RB,HOU,2.11
+9,Hassan Haskins,RB,CLE,2.08
+9,Joseph Manjack,WR,NYJ,1.41
+9,Ihmir Smith-Marsette,WR,ARI,1.35
+9,Rivaldo Fairweather,TE,ARI,1.56
+9,A.J. Brown,WR,NE,11.8
+9,Michael Trigg,TE,DAL,2.25
+9,Quentin Johnston,WR,LAC,6.62
+9,Darius Cooper,WR,PHI,5.59
+9,AJ Henning,WR,MIA,1.81
+9,Eli Pancol,WR,DEN,1.67
+9,Blake Whiteheart,TE,CLE,2.34
+9,Nate Adkins,TE,DEN,4.35
+9,Dallen Bentley,TE,DEN,1.98
+9,James Proche II,WR,ARI,1.71
+9,Justin Joly,TE,MIA,2.19
+9,Kaytron Allen,RB,MIA,1.64
+9,Roman Hemby,RB,LV,2.07
+9,Caleb Douglas,WR,MIA,10.09
+9,Jared Goff,QB,DET,25.19
+9,Rashid Shaheed,WR,SEA,6.37
+9,MarShawn Lloyd,RB,GB,5.27
+9,Marvin Mims Jr.,WR,DEN,3.84
+9,Bryce Lance,WR,NO,3.16
+9,Israel Abanikanda,RB,DAL,2.41
+9,Hunter Luepke,RB,DAL,2.19
+9,Emari Demercado,RB,HOU,3.05
+9,Hunter Henry,TE,NE,8.39
+9,Jaylen Waddle,WR,DEN,10.9
+9,Stefon Diggs,WR,WAS,12.12
+9,C.J. Stroud,QB,HOU,17.45
+9,Tyler Shough,QB,NO,16.54
+9,Ladd McConkey,WR,LAC,8.79
+9,Tre Tucker,WR,LV,11.31
+9,Deebo Samuel Sr.,WR,SF,12.54
+9,Davis Mills,QB,HOU,9.23
+9,Behren Morton,QB,NE,6.09
+9,Carson Beck,QB,ARI,5.17
+9,Ty Simpson,QB,LA,7.7
+9,Courtland Sutton,WR,DEN,7.3
+9,Jake Haener,QB,NYG,6.23
+9,Brady Cook,QB,MIA,9.66
+9,Joshua Dobbs,QB,DET,7.44
+9,Kyle Trask,QB,DAL,7.42
+9,Brandin Cooks,WR,SF,5.35
+9,Carter Runyon,TE,LV,1.93
+9,Patrick Gurd,TE,LV,1.83
+9,Kyle Dixon,WR,NE,1.8
+9,Eric Gray,RB,NYG,2.43
+9,Gregory Desrosiers,RB,NYG,1.98
+9,Darnell Mooney,WR,NYG,3.68
+9,Ben VanSumeren,RB,KC,2.19
+9,Davon Booth,RB,IND,2.34
+9,John Metchie III,WR,CAR,3.95
+9,Devin Duvernay,WR,ARI,1.22
+9,Harrison Wallace III,WR,ARI,1.35
+9,Ryan Miller,WR,NE,3.29
+9,Jayden Daniels,QB,WAS,18.79
+9,Tyrod Taylor,QB,GB,7.26
+9,Carsen Ryan,TE,CLE,1.7
+9,Justin Fields,QB,KC,14.04
+9,Panthers,DST,CAR,2.59
+9,Omarion Hampton,RB,LAC,7.36
+9,Bam Knight,RB,ARI,4.7
+9,Kimani Vidal,RB,LAC,5.95
+9,Nate Carter,RB,KC,3.37
+9,Anthony Tyus III,RB,CAR,2.48
+9,Cody Schrader,RB,DEN,2.56
+9,Marcus Mariota,QB,WAS,10.19
+9,Athan Kaliakmanis,QB,WAS,9.49
+9,Sam Hartman,QB,WAS,6.18
+9,Puka Nacua,WR,LA,27.4
+9,CeeDee Lamb,WR,DAL,22.3
+9,Amon-Ra St. Brown,WR,DET,19.98
+9,Haynes King,QB,CAR,6.07
+9,Jarrett Stidham,QB,DEN,7.86
+9,Sam Ehlinger,QB,DEN,6.43
+9,Jahmyr Gibbs,RB,DET,34.31
+9,Kenneth Walker III,RB,KC,26.22
+9,Christian McCaffrey,RB,SF,24.67
+9,Dontayvion Wicks,WR,PHI,6.69
+9,Wesley Grimes,WR,SF,2.03
+9,Will Pauling,WR,SF,2.03
+9,Casey Washington,WR,CAR,2.34
+9,KC Concepcion Jr.,WR,CLE,8.38
+9,Marvin Harrison Jr.,WR,HOU,6.95
+9,Rachaad White,RB,WAS,8.67
+9,Emanuel Wilson,RB,SEA,10.55
+9,Alex Bachman,WR,LA,1.07
+9,TreVeyon Henderson,RB,NE,6.79
+9,Devin Singletary,RB,NYG,7.16
+9,Kyle Williams,WR,NE,5.28
+9,KeAndre Lambert-Smith,WR,LAC,2.37
+9,Montorie Foster Jr.,WR,SEA,1.89
+9,Emmanuel Henderson Jr.,WR,SEA,1.76
+9,Malick Meiga,WR,SEA,1.76
+9,Ricky White III,WR,SEA,1.76
+9,Zay Jones,WR,ARI,2.83
+9,Shedrick Jackson,WR,ARI,2.53
+9,Cameron Dorner,WR,NE,1.8
+9,Chandler Brayboy,WR,NE,1.8
+9,Bo Melton,WR,GB,1.57
+9,J. Michael Sturdivant,WR,GB,1.58
+9,Coleman Owen,WR,GB,1.15
+9,Thomas Fidone II,TE,NYG,1.89
+9,Quincy Skinner Jr.,WR,GB,1.65
+9,Isaiah Neyor,WR,GB,1.65
+9,Dont'e Thornton Jr.,WR,LV,1.99
+9,Dareke Young,WR,LV,1.31
+9,Malik Benson,WR,LV,1.1
+9,Phillip Dorsett II,WR,LV,1.6
+9,Giants,DST,NYG,4.85
+9,Browns,DST,CLE,4.34
+9,Jaden Bradley,WR,WAS,1.58
+9,Jordan Whittington,WR,LA,1.5
+9,CJ Daniels,WR,LA,1.91
+9,Brennan Presley,WR,LA,1.91
+9,Elijah Moore,WR,PHI,2.25
+9,Kevin Austin Jr.,WR,NO,3.53
+9,Cedric Tillman,WR,NO,3.01
+9,Jalen Cropper,WR,NO,1.45
+9,Isaiah Bond,WR,CLE,2.75
+9,Tylan Wallace,WR,CLE,1.42
+9,Jalen Tolbert,WR,MIA,2.61
+9,Will Sheppard,WR,MIA,1.81
+9,Andrew Armstrong,WR,KC,1.95
+9,Justin Watson,WR,KC,2.31
+9,Omari Evans,WR,KC,1.83
+9,Jerry Jeudy,WR,CLE,3.7
+9,Irvin Charles,WR,SEA,1.36
+9,Jonathan Mingo,WR,DAL,1.53
+9,Camden Brown,WR,DAL,1.84
+9,Erik Ezukanma,WR,PHI,1.5
+9,Tommy Tremble,TE,CAR,5.19
+9,Eric Saubert,TE,SEA,2.31
+9,Foster Moreau,TE,HOU,4.13
+9,Will Mallory,TE,IND,2.43
+9,Elijah Higgins,TE,ARI,3.43
+9,Luke Farrell,TE,SF,1.96
+9,Nick Kallerup,TE,SEA,2.01
+9,Ben Sims,TE,SEA,2.83
+9,Shawn Bowman,TE,ARI,1.56
+9,Cameron Latu,TE,NE,0.93
+9,Tanner Arkin,TE,NE,1.51
+9,Tanner Conner,TE,NE,2.17
+9,Mark Redman,TE,GB,2.41
+9,Rocco Underwood,TE,PHI,1.6
+9,Chris Manhertz,TE,NYG,1.17
+9,Ben Mann,TE,NYG,1.56
+9,Oscar Delp,TE,NO,1.97
+9,Treyton Welch,TE,NO,1.74
+9,Zach Wood,TE,NO,1.97
+9,Stone Smartt,TE,NO,2.76
+9,John FitzPatrick,TE,CLE,2.46
+9,Will Kacmarek,TE,MIA,1.81
+9,Brock Wright,TE,DET,2.95
+9,Jackson Meeks,TE,DET,3.04
+9,Miles Kitselman,TE,DET,2.33
+9,Seahawks,DST,SEA,7.3
+9,Chiefs,DST,KC,5.61
+9,Brayden Willis,TE,SF,1.38
+9,Patriots,DST,NE,5.15
+9,Broncos,DST,DEN,5.41
+9,Saints,DST,NO,4.62
+9,Eagles,DST,PHI,3.18
+9,Packers,DST,GB,4.66
+9,Chargers,DST,LAC,3.35
+9,Dolphins,DST,MIA,1.23
+9,Raiders,DST,LV,0.62
+9,Xavier Guillory,WR,CLE,1.51
+9,Daniel Sobkowicz,WR,HOU,1.64
+9,Jacob De Jesus,WR,KC,1.83
+9,KhaDarel Hodge,WR,SF,1.8
+9,Zach Ertz,TE,PHI,3.39
+9,Theo Johnson,TE,NYG,3.56
+9,Kyren Williams,RB,LA,19.44
+9,Jonathan Taylor,RB,IND,19.56
+9,Kaelon Black,RB,SF,8.28
+9,Tyler Allgeier,RB,ARI,9.19
+9,Quinshon Judkins,RB,CLE,11.85
+9,Blake Corum,RB,LA,10.86
+9,Emmett Johnson,RB,KC,9.95
+9,Dylan Sampson,RB,CLE,7.66
+9,Elijah Mitchell,RB,PHI,4.85
+9,Keaton Mitchell,RB,LAC,4.34
+9,Trevor Etienne,RB,CAR,2.08
+9,Malik Willis,QB,MIA,17.73
+9,Justin Herbert,QB,LAC,11.83
+9,Geno Smith,QB,NYJ,13.18
+9,J.J. McCarthy,QB,NYG,11.58
+9,Gardner Minshew II,QB,ARI,8.19
+9,Fernando Mendoza,QB,LV,8.05
+9,Jerome Ford,RB,ARI,2.31
+9,Lan Larison,RB,NE,2.66
+9,Joe Milton III,QB,PHI,7.14
+9,Spencer Rattler,QB,NO,8.67
+9,Thomas Gordon,TE,DET,2.33
+9,Tommy DeVito,QB,NE,6.85
+9,Taylen Green,QB,CLE,5.81
+9,Kyle McCord,QB,MIA,7.26
+9,Drake Maye,QB,NE,22.63
+9,Brock Purdy,QB,SF,25.45
+9,Jabari Small,RB,DET,2.52
+9,Kene Nwangwu,RB,NYJ,1.32
+9,Andrew Beck,RB,NYJ,1.81
+9,Zach Wilson,QB,NO,5.52
+9,Shedeur Sanders,QB,CLE,6.72
+9,Dillon Gabriel,QB,CLE,7.06
+9,Luke Altmyer,QB,DET,7.71
+9,Cade Klubnik,QB,NYJ,5.49
+9,Garrett Nussmeier,QB,KC,7.48
+9,Jalen Royals,WR,KC,2.68
+9,Braelon Allen,RB,NYJ,12.5
+9,Rhamondre Stevenson,RB,NE,14.19
+9,Breece Hall,RB,NYJ,10.8
+9,Ashton Jeanty,RB,LV,14.04
+9,Woody Marks,RB,HOU,9.79
+9,Cam Skattebo,RB,NYG,11.05
+9,Jonah Coleman,RB,DEN,11.97
+9,Alvin Kamara,RB,NO,9.08
+9,Seth McGowan,RB,IND,5.32
+9,Jack Bech,WR,LV,3.91
+9,Cody White,WR,LV,3.48
+9,Josh Kelly,WR,HOU,1.64
+9,Dak Prescott,QB,DAL,23.08
+9,Jordan Love,QB,GB,18.31
+9,Austin Ekeler,RB,WAS,4.19
+9,Tyler Goodson,RB,DAL,3.72
+9,George Holani,RB,SEA,4.39
+9,Isaiah Davis,RB,NYJ,3.16
+9,Bryce Young,QB,CAR,16.0
+9,Bo Nix,QB,DEN,16.11
+9,Daniel Jones,QB,IND,13.27
+9,Kedon Slovis,QB,GB,6.4
+9,Mac Jones,QB,SF,9.71
+9,Kurtis Rourke,QB,SF,7.75
+9,Aidan O'Connell,QB,LV,8.08
+9,DJ Uiagalelei,QB,LAC,5.75
+9,Stetson Bennett IV,QB,LA,8.68
+9,Evan Hull,RB,ARI,1.75
+9,Kyle Juszczyk,RB,SF,2.52
+9,Anthony Richardson Sr.,QB,IND,6.99
+9,Riley Leonard,QB,IND,10.24
+9,Zach Charbonnet,RB,SEA,11.97
+9,J.K. Dobbins,RB,DEN,8.57
+9,Matthew Stafford,QB,LA,22.92
+9,Kirk Cousins,QB,LV,17.84
+9,DJ Herman,RB,MIA,2.12
+9,Carlos Washington Jr.,RB,MIA,1.9
+9,Jordan Watkins,WR,SF,5.67
+9,Tory Horton,WR,SEA,5.08
+9,AJ Dillon,RB,CAR,2.12
+9,Gary Jennings,WR,LAC,1.55
+9,Luke Grimm,WR,LAC,1.55
+9,Lewis Bond,WR,HOU,1.76
+9,Van Jefferson,WR,WAS,2.95
+9,Tyler Conklin,TE,DET,2.88
+9,James Winchester,TE,KC,2.23
+9,Brevin Jordan,TE,HOU,1.42
+9,Marlin Klein,TE,HOU,2.4
+9,Zaire Mitchell-Paden,TE,HOU,2.07
+9,Ben Sinnott,TE,WAS,1.84
+9,John Bates,TE,WAS,1.82
+9,Quentin Moore,TE,WAS,1.73
+9,Jeremy Ruckert,TE,NYJ,3.55
+9,Mo Alie-Cox,TE,IND,3.11
+9,Drew Ogletree,TE,IND,1.59
+9,Pharaoh Brown,TE,IND,1.94
+9,James Mitchell,TE,DAL,2.55
+9,Jelani Woods,TE,NYJ,1.7
+9,Jake Briningstool,TE,KC,2.06
+9,Jared Wiley,TE,KC,2.61
+9,Cowboys,DST,DAL,3.01
+9,Commanders,DST,WAS,2.64
+9,Colts,DST,IND,1.06
+9,Kaleb Johnson,RB,GB,1.88
+9,Jordan James,RB,SF,2.45
+9,Sincere McCormick,RB,SF,2.52
+9,Dylan Laube,RB,LV,2.6
+9,Connor Heyward,RB,LV,2.07
+9,Michael Burton,RB,CLE,2.19
+9,Jacob Saylors,RB,DET,1.23
+9,Al-Jay Henderson,RB,NYJ,1.81
+9,Jaydn Ott,RB,KC,2.65
+9,Ahmani Marshall,RB,CAR,2.0
+9,Christian Watson,WR,GB,17.03
+9,Chris Olave,WR,NO,17.37
+9,Malik Nabers,WR,NYG,19.76
+9,Nico Collins,WR,HOU,15.2
+9,Matthew Golden,WR,GB,16.09
+9,Tetairoa McMillan,WR,CAR,14.26
+9,DeVonta Smith,WR,PHI,13.54
+9,Michael Wilson,WR,ARI,12.02
+9,Garrett Wilson,WR,NYJ,11.45
+9,DeMario Douglas,WR,NE,10.82
+9,Ryan Flournoy,WR,DAL,11.02
+9,Makai Lemon,WR,PHI,8.03
+9,Malik Washington,WR,MIA,10.32
+9,Adonai Mitchell,WR,NYJ,8.48
+9,Reggie Virgil,WR,ARI,3.16
+9,Malachi Fields,WR,NYG,6.34
+9,Jaret Patterson,RB,DEN,4.11
+9,Jacob Cowing,WR,SF,3.69
+9,Efton Chism III,WR,NE,5.15
+9,Treylon Burks,WR,WAS,5.75
+9,Tank Dell,WR,HOU,4.44
+9,Derius Davis,WR,LAC,0.98
+9,Tejhaun Palmer,WR,LAC,1.55
+9,Bryce Oliver,WR,HOU,1.98
+9,Nick DeGennaro,WR,WAS,1.58
+9,Britain Covey,WR,PHI,0.81
+9,Xavier Gipson,WR,PHI,1.45
+9,Michael Bandy,WR,DEN,2.92
+9,Brock Bowers,TE,LV,19.53
+9,Jake Ferguson,TE,DAL,7.1
+9,AJ Barner,TE,SEA,7.34
+9,Tyler Higbee,TE,LA,8.85
+9,Patrick Herbert,TE,LAC,1.67
+9,Cade Stover,TE,HOU,1.94
+9,Colson Yankoff,TE,WAS,1.11
+9,Tyler Ott,TE,WAS,1.73
+9,Jack Westover,TE,WAS,1.71
+9,Seydou Traore,TE,MIA,1.68
+9,Tre Watson,TE,MIA,2.19
+9,Thomas Odukoya,TE,KC,2.23
+9,Luke Schoonmaker,TE,DAL,2.63
+9,Rams,DST,LA,4.71
+9,Jets,DST,NYJ,0.79
+9,Cardinals,DST,ARI,1.43
+10,Riley Leonard,QB,IND,6.91
+10,Carson Wentz,QB,MIN,8.56
+10,Aidan O'Connell,QB,LV,4.57
+10,Quinshon Judkins,RB,CLE,9.54
+10,Adonai Mitchell,WR,NYJ,9.1
+10,Keon Coleman,WR,BUF,9.45
+10,Demarcus Robinson,WR,SF,8.49
+10,Caleb Douglas,WR,MIA,8.79
+10,Jahan Dotson,WR,ATL,5.47
+10,Tylan Wallace,WR,CLE,1.54
+10,Malachi Corley,WR,CLE,0.98
+10,KaVontae Turpin,WR,DAL,2.77
+10,Jonathan Mingo,WR,DAL,1.65
+10,Camden Brown,WR,DAL,1.86
+10,Jordan Hudson,WR,DAL,1.86
+10,Anthony Smith,WR,DAL,1.74
+10,Bo Melton,WR,GB,1.24
+10,Emanuel Wilson,RB,SEA,9.41
+10,Jaylen Wright,RB,MIA,2.07
+10,J. Michael Sturdivant,WR,GB,1.3
+10,Coleman Owen,WR,GB,0.97
+10,Quincy Skinner Jr.,WR,GB,1.5
+10,Isaiah Neyor,WR,GB,1.5
+10,Chimere Dike,WR,TEN,4.08
+10,Tyren Montgomery,WR,TEN,1.53
+10,Nick Westbrook-Ikhine,WR,IND,1.23
+10,Cody White,WR,LV,2.93
+10,Deven Thompkins,WR,LV,1.38
+10,CJ Daniels,WR,LA,1.74
+10,Alex Bachman,WR,LA,0.98
+10,Sterling Shepard,WR,NYJ,2.94
+10,Shedrick Jackson,WR,ARI,2.53
+10,Zay Jones,WR,ARI,2.82
+10,KhaDarel Hodge,WR,SF,2.05
+10,Julius Chestnut,RB,TEN,0.77
+10,Nick Singleton,RB,TEN,1.48
+10,Montorie Foster Jr.,WR,SEA,1.91
+10,Casey Washington,WR,CAR,2.67
+10,George Kittle,TE,SF,17.47
+10,Dalton Kincaid,TE,BUF,12.35
+10,T.J. Hockenson,TE,MIN,7.99
+10,Tyler Higbee,TE,LA,8.25
+10,Brenton Strange,TE,JAX,9.69
+10,AJ Barner,TE,SEA,8.32
+10,Colby Parkinson,TE,LA,6.49
+10,Gunnar Helm,TE,TEN,4.53
+10,Mason Taylor,TE,NYJ,5.71
+10,Kenyon Sadiq,TE,NYJ,4.46
+10,Noah Gray,TE,KC,4.51
+10,Davis Allen,TE,LA,4.57
+10,Dawson Knox,TE,BUF,4.57
+10,Nate Boerkircher,TE,JAX,5.4
+10,Charlie Woerner,TE,ATL,2.59
+10,Austin Hooper,TE,ATL,3.49
+10,Nick Muse,TE,ATL,1.97
+10,Keleki Latu,TE,BUF,2.85
+10,CJ Donaldson,RB,NO,2.67
+10,Chris Blair,WR,ATL,1.04
+10,Foster Moreau,TE,HOU,4.73
+10,Cade Stover,TE,HOU,2.23
+10,Al-Jay Henderson,RB,NYJ,1.88
+10,Evan Hull,RB,ARI,1.33
+10,Brevin Jordan,TE,HOU,1.46
+10,Marlin Klein,TE,HOU,2.76
+10,Blake Whiteheart,TE,CLE,1.73
+10,Jermar Jefferson,RB,ARI,1.47
+10,Jordan James,RB,SF,2.16
+10,Carsen Ryan,TE,CLE,1.42
+10,John FitzPatrick,TE,CLE,2.05
+10,James Mitchell,TE,DAL,2.45
+10,Michael Trigg,TE,DAL,2.16
+10,Mark Redman,TE,GB,2.2
+10,Josh Whyle,TE,GB,2.05
+10,Daniel Bellinger,TE,TEN,2.29
+10,David Martin-Robinson,TE,TEN,1.44
+10,Joel Wilson,TE,TEN,1.6
+10,Jake Briningstool,TE,KC,1.78
+10,James Winchester,TE,KC,1.94
+10,Thomas Odukoya,TE,KC,1.94
+10,Ian Thomas,TE,LV,2.78
+10,Carter Runyon,TE,LV,1.7
+10,Dan Villari,TE,LA,2.16
+10,Will Kacmarek,TE,MIA,1.5
+10,Gavin Bartholomew,TE,MIN,2.84
+10,Devin Culp,TE,MIN,2.19
+10,Oscar Delp,TE,NO,1.77
+10,Nick Kallerup,TE,SEA,1.94
+10,Quintin Morris,TE,JAX,1.56
+10,DJ Moore,WR,BUF,12.06
+10,Jalen Coker,WR,CAR,11.64
+10,Khalil Shakir,WR,BUF,11.43
+10,Rams,DST,LA,7.84
+10,49ers,DST,SF,3.73
+10,Bills,DST,BUF,5.79
+10,Texans,DST,HOU,6.54
+10,Seahawks,DST,SEA,7.27
+10,Chiefs,DST,KC,5.17
+10,Panthers,DST,CAR,2.89
+10,Colts,DST,IND,4.52
+10,Packers,DST,GB,6.44
+10,Saints,DST,NO,3.39
+10,Wan'Dale Robinson,WR,TEN,8.98
+10,Tank Dell,WR,HOU,8.51
+10,Beaux Collins,WR,ATL,1.79
+10,Audric Estime,RB,NO,9.44
+10,Sincere McCormick,RB,SF,2.21
+10,Jack Bech,WR,LV,2.97
+10,Dont'e Thornton Jr.,WR,LV,1.67
+10,Ben Sims,TE,SEA,2.74
+10,Mitchell Evans,TE,CAR,3.57
+10,Brennan Presley,WR,LA,1.74
+10,Myles Price,WR,MIN,1.77
+10,Dillon Bell,WR,MIN,1.67
+10,Wesley Grimes,WR,SF,2.02
+10,Emmanuel Henderson Jr.,WR,SEA,1.78
+10,Juwan Johnson,TE,NO,8.97
+10,Michael Mayer,TE,LV,6.1
+10,Mitchell Trubisky,QB,TEN,6.01
+10,Vikings,DST,MIN,6.68
+10,Kaelon Black,RB,SF,7.33
+10,Alvin Kamara,RB,NO,10.05
+10,Roman Hemby,RB,LV,1.52
+10,Shedeur Sanders,QB,CLE,9.11
+10,Andy Dalton,QB,ATL,3.63
+10,Cam Miller,QB,GB,3.5
+10,Brock Purdy,QB,SF,27.23
+10,Trevor Lawrence,QB,JAX,25.52
+10,Jordan Love,QB,GB,19.44
+10,Dak Prescott,QB,DAL,21.62
+10,Tyler Shough,QB,NO,18.24
+10,Garrett Nussmeier,QB,KC,4.38
+10,George Pickens,WR,DAL,13.83
+10,Luke Schoonmaker,TE,DAL,2.66
+10,Jordan Waters,RB,LA,1.93
+10,Carlos Washington Jr.,RB,MIA,2.22
+10,AJ Dillon,RB,CAR,2.39
+10,Matthew Golden,WR,GB,17.02
+10,Nico Collins,WR,HOU,14.72
+10,Justin Jefferson,WR,MIN,13.66
+10,Ashton Jeanty,RB,LV,10.29
+10,Will Levis,QB,NYJ,3.96
+10,Justin Watson,WR,KC,2.35
+10,Jacob De Jesus,WR,KC,1.86
+10,Mac Jones,QB,SF,6.56
+10,Kurtis Rourke,QB,SF,4.93
+10,Jordan Mason,RB,MIN,7.29
+10,David Montgomery,RB,HOU,7.4
+10,Cooper Kupp,WR,SEA,6.15
+10,Brian Thomas Jr.,WR,JAX,6.32
+10,Tyler Allgeier,RB,ARI,8.26
+10,Blake Corum,RB,LA,10.68
+10,MarShawn Lloyd,RB,GB,5.91
+10,DJ Giddens,RB,IND,4.82
+10,Will Mallory,TE,IND,2.66
+10,Mo Alie-Cox,TE,IND,3.24
+10,Ray Davis,RB,BUF,3.97
+10,Emari Demercado,RB,HOU,3.3
+10,Khalil Herbert,RB,ATL,2.84
+10,Jam Miller,RB,ATL,1.72
+10,Frank Gore Jr.,RB,BUF,2.46
+10,Daniel Sobkowicz,WR,HOU,1.61
+10,Josh Kelly,WR,HOU,1.61
+10,Ronnie Rivers,RB,LA,1.94
+10,Deion Burks,WR,IND,1.93
+10,Anthony Gould,WR,IND,1.12
+10,Jalen Cropper,WR,NO,1.54
+10,E.J. Jenkins,TE,ATL,1.47
+10,Kyle Juszczyk,RB,SF,2.21
+10,George Holani,RB,SEA,3.46
+10,Jackson Hawes,TE,BUF,2.46
+10,LeQuint Allen Jr.,RB,JAX,1.39
+10,J'Mari Taylor,RB,JAX,2.05
+10,Tim Patrick,WR,NYJ,3.12
+10,Christian Watson,WR,GB,18.15
+10,Chris Olave,WR,NO,17.84
+10,Jamaal Pritchett,WR,NYJ,1.76
+10,Simi Fehoko,WR,ARI,0.92
+10,Harrison Wallace III,WR,ARI,1.34
+10,Devin Duvernay,WR,ARI,1.2
+10,James Proche II,WR,ARI,1.7
+10,KC Concepcion Jr.,WR,CLE,10.1
+10,Jordan Addison,WR,MIN,8.22
+10,Josh Downs,WR,KC,9.13
+10,Malik Washington,WR,MIA,7.79
+10,Will Pauling,WR,SF,2.02
+10,Irvin Charles,WR,SEA,1.37
+10,Konata Mumpfield,WR,LA,4.61
+10,Savion Williams,WR,GB,5.17
+10,Kayshon Boutte,WR,HOU,7.95
+10,Darren Waller,TE,CAR,9.89
+10,Brandin Cooks,WR,SF,4.78
+10,Reggie Virgil,WR,ARI,2.68
+10,Jacob Cowing,WR,SF,3.21
+10,Jauan Jennings,WR,MIN,3.92
+10,Josh Cameron,WR,JAX,4.08
+10,Elic Ayomanor,WR,TEN,4.12
+10,Chris Bell,WR,MIA,2.81
+10,John Metchie III,WR,CAR,4.64
+10,Ashton Dulin,WR,IND,3.04
+10,Jalen Nailor,WR,LV,3.43
+10,Tory Horton,WR,SEA,4.7
+10,Travis Hunter,WR,JAX,2.32
+10,Tommy Tremble,TE,CAR,6.84
+10,Noah Fant,TE,NO,4.2
+10,Patrick Gurd,TE,LV,1.61
+10,Max Klare,TE,LA,2.16
+10,Seydou Traore,TE,MIA,1.22
+10,Justin Joly,TE,MIA,1.76
+10,Tre Watson,TE,MIA,1.76
+10,Zach Wood,TE,NO,2.0
+10,Jeremy Ruckert,TE,NYJ,3.27
+10,Jelani Woods,TE,NYJ,1.56
+10,Browns,DST,CLE,4.42
+10,Raiders,DST,LV,1.97
+10,Travis Kelce,TE,KC,11.62
+10,Cowboys,DST,DAL,1.27
+10,Cardinals,DST,ARI,1.45
+10,Josh Allen,QB,BUF,30.46
+10,Fernando Mendoza,QB,LV,6.26
+10,Justin Fields,QB,KC,10.33
+10,Anthony Richardson Sr.,QB,IND,5.63
+10,Carson Beck,QB,ARI,4.0
+10,Tua Tagovailoa,QB,ATL,6.69
+10,Rashee Rice,WR,KC,15.65
+10,Nate Carter,RB,KC,2.88
+10,DJ Herman,RB,MIA,1.94
+10,DeeJay Dallas,RB,MIN,1.62
+10,Brady Russell,RB,SEA,1.4
+10,Trevor Etienne,RB,CAR,1.86
+10,Anthony Tyus III,RB,CAR,2.4
+10,Jaxon Smith-Njigba,WR,SEA,27.03
+10,Marvin Harrison Jr.,WR,HOU,5.85
+10,Rashid Shaheed,WR,SEA,6.81
+10,Odell Beckham Jr.,WR,MIN,1.79
+10,Laquon Treadwell,WR,IND,2.71
+10,Jeshaun Jones,WR,MIN,2.18
+10,Mecole Hardman Jr.,WR,IND,1.65
+10,Cyrus Allen,WR,KC,2.4
+10,Jalen Tolbert,WR,MIA,2.11
+10,Jared Wayne,WR,MIA,1.84
+10,Malik McClain,WR,NYJ,1.14
+10,Joseph Manjack,WR,NYJ,1.64
+10,Andrew Armstrong,WR,KC,1.71
+10,Nikko Remigio,WR,KC,0.93
+10,Omari Evans,WR,KC,1.86
+10,Kevin Austin Jr.,WR,NO,3.75
+10,Bub Means,WR,KC,1.86
+10,Dareke Young,WR,LV,1.01
+10,Malik Benson,WR,LV,0.92
+10,Kevin Coleman Jr.,WR,MIA,3.35
+10,Tai Felton,WR,MIN,1.78
+10,Bryce Lance,WR,NO,2.63
+10,Barion Brown,WR,NO,2.95
+10,Ja'seem Reed,WR,CAR,1.85
+10,CJ Williams,WR,JAX,2.02
+10,Michael Wortham,WR,JAX,2.02
+10,Tim Jones,WR,JAX,2.53
+10,Trebor Pena,WR,JAX,2.02
+10,Austin Trammell,WR,JAX,2.2
+10,Brock Bowers,TE,LV,17.5
+10,Trey McBride,TE,ARI,15.06
+10,Bryce Young,QB,CAR,18.7
+10,Drew Lock,QB,SEA,12.59
+10,Michael Penix Jr.,QB,ATL,12.12
+10,Daniel Jones,QB,IND,11.29
+10,Harold Fannin Jr.,TE,CLE,9.81
+10,Tyler Warren,TE,IND,11.61
+10,C.J. Stroud,QB,HOU,19.59
+10,Kyler Murray,QB,MIN,6.51
+10,Kirk Cousins,QB,MIN,15.94
+10,Tucker Kraft,TE,GB,9.51
+10,Feleipe Franks,TE,CAR,1.18
+10,Deshaun Watson,QB,CLE,13.82
+10,Michael Burton,RB,CLE,1.57
+10,Hassan Haskins,RB,CLE,1.62
+10,Ja'Tavion Sanders,TE,CAR,3.94
+10,Tanner Koziol,TE,JAX,3.03
+10,Jack Strand,QB,ATL,4.66
+10,Ben VanSumeren,RB,KC,1.82
+10,Owen Wright,RB,LV,1.73
+10,Luke Farrell,TE,SF,1.7
+10,Brayden Willis,TE,SF,1.23
+10,Jack Stoll,TE,SF,2.48
+10,Khalil Dinkins,TE,SF,2.19
+10,Max Brosmer,QB,MIN,3.49
+10,Spencer Rattler,QB,NO,7.91
+10,Joey Aguilar,QB,ARI,3.28
+10,Brenden Bates,TE,JAX,2.6
+10,Jaguars,DST,JAX,8.26
+10,Titans,DST,TEN,2.46
+10,Josh Johnson,QB,ARI,5.69
+10,Phillip Dorsett II,WR,LV,1.34
+10,Davon Booth,RB,IND,1.89
+10,Jaydn Ott,RB,KC,2.25
+10,Isaiah Bond,WR,CLE,2.49
+10,Xavier Guillory,WR,CLE,1.58
+10,Jimmy Horn Jr.,WR,CLE,1.96
+10,Kyle McCord,QB,MIA,3.74
+10,Brady Cook,QB,MIA,5.93
+10,Isaiah Williams,WR,NYJ,3.66
+10,Xavier Restrepo,WR,TEN,1.89
+10,K.J. Osborn,WR,TEN,1.53
+10,James Cook III,RB,BUF,23.35
+10,Chuba Hubbard,RB,CAR,19.7
+10,Kyren Williams,RB,LA,17.24
+10,Bhayshul Tuten,RB,JAX,16.17
+10,Tony Pollard,RB,TEN,12.63
+10,Breece Hall,RB,NYJ,12.93
+10,Ollie Gordon II,RB,MIA,9.67
+10,Woody Marks,RB,HOU,9.04
+10,Zach Charbonnet,RB,SEA,11.75
+10,Ricky White III,WR,SEA,1.78
+10,Brycen Tremayne,WR,CAR,2.17
+10,David Moore,WR,CAR,1.33
+10,Dylan Laube,RB,LV,1.85
+10,Connor Heyward,RB,LV,1.52
+10,Shane Buechele,QB,BUF,6.62
+10,Davis Mills,QB,HOU,6.05
+10,Zach Wilson,QB,NO,3.98
+10,Cade Klubnik,QB,NYJ,3.96
+10,Adrian Martinez,QB,SEA,5.51
+10,Kenny Pickett,QB,CAR,3.71
+10,Nick Mullens,QB,JAX,3.87
+10,Kenneth Walker III,RB,KC,27.62
+10,Jonathan Taylor,RB,IND,17.65
+10,Mike Washington Jr.,RB,LV,4.12
+10,Isaiah Davis,RB,NYJ,2.73
+10,Kene Nwangwu,RB,NYJ,1.3
+10,Andrew Beck,RB,NYJ,1.88
+10,Jerome Ford,RB,ARI,2.13
+10,Velus Jones Jr.,RB,SEA,1.98
+10,CeeDee Lamb,WR,DAL,23.84
+10,Tetairoa McMillan,WR,CAR,16.07
+10,Drake London,WR,ATL,12.91
+10,Ahmani Marshall,RB,CAR,2.13
+10,Ameer Abdullah,RB,JAX,2.14
+10,Parker Washington,WR,JAX,16.62
+10,Carnell Tate,WR,TEN,10.03
+10,Christian McCaffrey,RB,SF,26.97
+10,Bryce Oliver,WR,HOU,1.94
+10,Zaire Mitchell-Paden,TE,CLE,1.94
+10,Aaron Jones Sr.,RB,MIN,9.96
+10,Braelon Allen,RB,NYJ,12.22
+10,Ty Johnson,RB,BUF,8.16
+10,Seth McGowan,RB,IND,6.27
+10,Jadarian Price,RB,SEA,8.0
+10,Chris Rodriguez Jr.,RB,JAX,8.36
+10,Ryan Flournoy,WR,DAL,10.67
+10,Garrett Wilson,WR,NYJ,13.24
+10,Mike Evans,WR,SF,16.41
+10,Deebo Samuel Sr.,WR,SF,12.84
+10,Omar Cooper Jr.,WR,NYJ,13.49
+10,Jordan Watkins,WR,SF,9.05
+10,Denzel Boston,WR,CLE,9.6
+10,Devaughn Vele,WR,NO,10.04
+10,Xavier Worthy,WR,KC,8.58
+10,Jakobi Meyers,WR,JAX,9.73
+10,Xavier Hutchinson,WR,HOU,7.31
+10,Calvin Ridley,WR,TEN,3.23
+10,Jalen Royals,WR,KC,3.4
+10,Olamide Zaccheaus,WR,ATL,1.68
+10,Greg Dortch,WR,BUF,1.69
+10,Skyler Bell,WR,BUF,1.63
+10,Quez Watkins,WR,IND,1.51
+10,Elijah Higgins,TE,ARI,3.26
+10,Jalen Reagor,WR,MIA,1.46
+10,AJ Henning,WR,MIA,1.46
+10,Will Sheppard,WR,MIA,1.46
+10,Dolphins,DST,MIA,3.61
+10,Falcons,DST,ATL,2.61
+10,Jonnu Smith,TE,GB,2.89
+10,Drake Dabney,TE,GB,2.19
+10,Kylen Granson,TE,TEN,1.51
+10,Drew Ogletree,TE,IND,1.83
+10,Pharaoh Brown,TE,IND,2.12
+10,Jared Wiley,TE,KC,2.27
+10,Ben Yurosek,TE,MIN,1.64
+10,Haynes King,QB,CAR,4.25
+10,Quinn Ewers,QB,JAX,6.89
+10,Bijan Robinson,RB,ATL,19.37
+10,Kaytron Allen,RB,MIA,2.71
+10,Jashaun Corbin,RB,DAL,1.97
+10,Andrew DePaola,TE,MIN,1.61
+10,Zamir White,RB,NO,2.35
+10,Greg Dulcich,TE,MIA,6.29
+10,Israel Abanikanda,RB,DAL,1.97
+10,Hunter Luepke,RB,DAL,1.91
+10,Max Bredeson,RB,MIN,1.63
+10,Brevyn Spann-Ford,TE,DAL,4.62
+10,Geno Smith,QB,NYJ,13.12
+10,Jarquez Hunter,RB,NO,2.12
+10,Keenan Allen,WR,SF,11.95
+10,Tre Tucker,WR,LV,8.98
+10,Jordyn Tyson,WR,NO,9.0
+10,Tutu Atwell,WR,LA,4.32
+10,Zachariah Branch,WR,ATL,1.07
+10,Antwane Wells Jr.,WR,ATL,1.5
+10,Dylan Drummond,WR,ATL,1.78
+10,Vinny Anthony II,WR,ATL,1.5
+10,Ja'Mori Maclin,WR,BUF,1.85
+10,Kenny Fletcher Jr.,TE,GB,1.66
+10,Hendon Hooker,QB,TEN,3.45
+10,Trent Sherfield Sr.,WR,BUF,1.82
+10,Stephen Gosnell,WR,BUF,1.85
+10,Lewis Bond,WR,HOU,1.72
+10,Jerry Jeudy,WR,CLE,3.97
+10,Teagan Quitoriano,TE,ARI,3.38
+10,Shawn Bowman,TE,ARI,1.56
+10,Rivaldo Fairweather,TE,ARI,1.56
+10,Eric Saubert,TE,SEA,1.9
+10,Matthew Stafford,QB,LA,20.47
+10,Patrick Mahomes,QB,KC,19.96
+10,Dylan Sampson,RB,CLE,6.69
+10,Cedric Tillman,WR,NO,3.19
+10,Cam Ward,QB,TEN,11.19
+10,Kyle Allen,QB,BUF,5.73
+10,Dillon Gabriel,QB,CLE,5.56
+10,Taylen Green,QB,CLE,3.76
+10,Sam Howell,QB,DAL,4.31
+10,Kyle Trask,QB,DAL,4.31
+10,Tyrod Taylor,QB,GB,5.32
+10,Stetson Bennett IV,QB,LA,5.26
+10,Ty Simpson,QB,LA,4.54
+10,Jalen Milroe,QB,SEA,4.42
+10,Javonte Williams,RB,DAL,19.3
+10,Emmett Johnson,RB,KC,8.96
+10,Bam Knight,RB,ARI,4.55
+10,Tyjae Spears,RB,TEN,4.14
+10,Kaleb Johnson,RB,GB,4.09
+10,Michael Carter,RB,TEN,3.62
+10,Pierre Strong Jr.,RB,GB,4.44
+10,Brock Lampe,RB,BUF,2.21
+10,Dare Ogunbowale,RB,HOU,2.01
+10,Joshua Pitsenberger,RB,HOU,1.84
+10,Jaleel McLaughlin,RB,CLE,3.0
+10,Kalel Mullings,RB,TEN,1.26
+10,Kyle Pitts Sr.,TE,ATL,8.99
+10,Dalton Schultz,TE,HOU,7.91
+10,Xavier Smith,WR,LA,2.09
+10,Matt Lauter,TE,NO,2.0
+10,Treyton Welch,TE,NO,1.77
+10,Kendre Miller,RB,DAL,5.3
+10,Damon Bankston,RB,MIN,1.84
+11,J.J. McCarthy,QB,NYG,9.92
+11,Kyle Monangai,RB,CHI,15.09
+11,Tyson Bagent,QB,CHI,5.09
+11,Jonah Coleman,RB,DEN,15.92
+11,Saquon Barkley,RB,PHI,9.58
+11,Breece Hall,RB,NYJ,12.3
+11,Kalel Mullings,RB,TEN,1.9
+11,Jaydn Ott,RB,KC,2.4
+11,Ben VanSumeren,RB,KC,1.95
+11,Dylan Laube,RB,LV,1.67
+11,Patrick Mahomes,QB,KC,26.0
+11,Miller Moss,QB,CHI,3.72
+11,Sam Howell,QB,DAL,4.03
+11,Bhayshul Tuten,RB,JAX,16.21
+11,Rico Dowdle,RB,PIT,8.23
+11,Drew Allar,QB,PIT,3.23
+11,Easton Stick,QB,TB,3.71
+11,Kendre Miller,RB,DAL,6.45
+11,Audric Estime,RB,NO,5.85
+11,Keaton Mitchell,RB,LAC,5.13
+11,Jaylen Wright,RB,MIA,2.11
+11,Frank Gore Jr.,RB,BUF,2.55
+11,Isaiah Davis,RB,NYJ,2.24
+11,Amar Johnson,RB,LAC,2.7
+11,Ahmani Marshall,RB,CAR,1.88
+11,Sean Tucker,RB,TB,3.2
+11,Josh Williams,RB,TB,1.64
+11,Trevor Etienne,RB,CAR,1.85
+11,Anthony Tyus III,RB,CAR,1.83
+11,Chimere Dike,WR,TEN,5.48
+11,Marvin Mims Jr.,WR,DEN,4.01
+11,Cyrus Allen,WR,KC,4.3
+11,Isaac TeSlaa,WR,DET,4.86
+11,Andrew Armstrong,WR,KC,3.63
+11,Jalen Nailor,WR,LV,3.08
+11,Tyrell Shavers,WR,BUF,3.97
+11,Jahdae Walker,WR,CHI,2.07
+11,Scotty Miller,WR,CHI,1.92
+11,JP Richardson,WR,CHI,1.92
+11,Camden Brown,WR,DAL,1.87
+11,Anthony Smith,WR,DAL,2.11
+11,Jordan Hudson,WR,DAL,2.26
+11,Lil'Jordan Humphrey,WR,DEN,2.74
+11,Jack Bech,WR,LV,2.87
+11,Dont'e Thornton Jr.,WR,LV,1.72
+11,Dareke Young,WR,LV,0.98
+11,Malik Benson,WR,LV,0.96
+11,Jalin Hyatt,WR,NYG,1.63
+11,Will Sheppard,WR,MIA,1.44
+11,Malik McClain,WR,NYJ,1.09
+11,Joseph Manjack,WR,NYJ,1.7
+11,Elijah Moore,WR,PHI,2.06
+11,Isaiah Hodgins,WR,PIT,2.89
+11,Brenton Strange,TE,JAX,8.93
+11,Stephen Carlson,TE,CHI,2.31
+11,Luke Schoonmaker,TE,DAL,2.68
+11,Jackson Meeks,TE,DET,2.67
+11,Kylen Granson,TE,TEN,1.71
+11,Joe Milton III,QB,PHI,7.83
+11,Feleipe Franks,TE,CAR,0.92
+11,Ronnie Bell,WR,ARI,2.59
+11,DJ Herman,RB,MIA,1.85
+11,CJ Donaldson,RB,NO,2.15
+11,Bo Nix,QB,DEN,18.3
+11,Jalon Daniels,QB,TB,8.14
+11,Mason Rudolph,QB,PIT,2.86
+11,Elic Ayomanor,WR,TEN,6.65
+11,Malachi Fields,WR,NYG,6.23
+11,Nick Mullens,QB,JAX,2.98
+11,James Cook III,RB,BUF,25.67
+11,Salvon Ahmed,RB,CHI,3.21
+11,Jameson Williams,WR,DET,13.89
+11,Parker Washington,WR,JAX,17.32
+11,Luther Burden III,WR,CHI,17.43
+11,Brock Bowers,TE,LV,17.1
+11,Emeka Egbuka,WR,TB,10.88
+11,Cole Payton,QB,PHI,2.92
+11,Xavier Gipson,WR,NYG,1.6
+11,Shedrick Jackson,WR,ARI,2.59
+11,James Proche II,WR,ARI,1.75
+11,Thomas Odukoya,TE,KC,2.16
+11,James Winchester,TE,KC,2.16
+11,Jaylen Warren,RB,PIT,15.72
+11,Tony Pollard,RB,TEN,20.55
+11,Emmett Johnson,RB,KC,16.3
+11,Cam Skattebo,RB,NYG,12.33
+11,Ollie Gordon II,RB,MIA,9.37
+11,Ashton Jeanty,RB,LV,10.18
+11,Colston Loveland,TE,CHI,14.02
+11,Hunter Long,TE,ARI,1.75
+11,Tyler Shough,QB,NO,16.57
+11,Kyle Trask,QB,DAL,4.03
+11,Sam Ehlinger,QB,DEN,3.84
+11,Justin Fields,QB,KC,7.47
+11,Garrett Nussmeier,QB,KC,3.99
+11,Zach Wilson,QB,NO,3.07
+11,EJ Smith,RB,KC,2.21
+11,Michael Carter,RB,TEN,5.31
+11,Jake Haener,QB,NYG,2.96
+11,Omarion Hampton,RB,LAC,11.13
+11,Braelon Allen,RB,NYJ,9.77
+11,Tyjae Spears,RB,TEN,5.73
+11,Brock Lampe,RB,BUF,2.3
+11,Zamir White,RB,NO,1.82
+11,Gregory Desrosiers,RB,NYG,1.73
+11,Eric Gray,RB,NYG,1.99
+11,Grant Finley,RB,NYG,1.62
+11,Andrew Beck,RB,NYJ,1.79
+11,Evan Hull,RB,ARI,1.38
+11,Lew Nichols,RB,PIT,1.77
+11,Riley Nowakowski,RB,PIT,1.77
+11,Scott Matlock,RB,LAC,2.08
+11,DeVonta Smith,WR,PHI,13.09
+11,Josh Downs,WR,KC,10.57
+11,George Pickens,WR,DAL,21.95
+11,Tre Tucker,WR,LV,7.78
+11,Dane Key,WR,DEN,1.97
+11,Tay Martin,WR,DET,1.34
+11,Lions,DST,DET,5.88
+11,Quentin Skinner,WR,PHI,2.43
+11,Jamari Thrash,WR,TEN,2.82
+11,Tez Johnson,WR,TB,5.06
+11,DeAndre Carter,WR,DET,1.32
+11,Lucky Jackson,WR,DET,1.85
+11,Xavier Restrepo,WR,TEN,3.18
+11,Erik Ezukanma,WR,PHI,1.57
+11,Zay Jones,WR,ARI,2.31
+11,Ben Skowronek,WR,PIT,2.35
+11,Brandon Smith,WR,PIT,2.63
+11,Derius Davis,WR,LAC,1.75
+11,Brycen Tremayne,WR,CAR,2.02
+11,Casey Washington,WR,CAR,2.81
+11,Ja'seem Reed,WR,CAR,1.98
+11,Gunnar Helm,TE,TEN,5.81
+11,Greg Dulcich,TE,MIA,4.72
+11,Oronde Gadsden II,TE,LAC,5.19
+11,Brevyn Spann-Ford,TE,DAL,4.63
+11,Cade Klubnik,QB,NYJ,6.59
+11,Jameis Winston,QB,NYG,7.64
+11,Case Keenum,QB,CHI,8.89
+11,Will Kacmarek,TE,MIA,1.36
+11,Joshua Dobbs,QB,DET,2.92
+11,Luke Altmyer,QB,DET,3.43
+11,Mitchell Trubisky,QB,TEN,7.32
+11,Hendon Hooker,QB,TEN,3.81
+11,Seydou Traore,TE,MIA,0.92
+11,Justin Joly,TE,MIA,1.44
+11,Treyton Welch,TE,NO,1.34
+11,Matt Lauter,TE,NO,1.51
+11,Brett Rypien,QB,LV,3.39
+11,Cooper Rush,QB,TB,4.68
+11,Hayden Rucci,TE,PHI,1.84
+11,Carson Beck,QB,ARI,5.73
+11,Joey Aguilar,QB,ARI,2.68
+11,Kenny Pickett,QB,CAR,3.18
+11,Haynes King,QB,CAR,3.43
+11,Quinn Ewers,QB,JAX,5.83
+11,Kedon Slovis,QB,BAL,3.38
+11,Jashaun Corbin,RB,DAL,2.23
+11,Khalil Shakir,WR,BUF,10.55
+11,Greg Dortch,WR,BUF,1.56
+11,Skyler Bell,WR,BUF,1.68
+11,Ja'Mori Maclin,WR,BUF,1.9
+11,Bryce Young,QB,CAR,16.78
+11,Tanner McKee,QB,PHI,6.85
+11,Theo Wease Jr.,WR,LAC,2.98
+11,Tejhaun Palmer,WR,LAC,1.68
+11,Luke Grimm,WR,LAC,1.68
+11,Josh Johnson,QB,ARI,5.1
+11,Chris Moore,WR,BAL,2.93
+11,Trey McBride,TE,ARI,14.21
+11,Dalton Kincaid,TE,BUF,11.65
+11,Michael Mayer,TE,LV,7.94
+11,Cade Otton,TE,TB,6.35
+11,Mason Taylor,TE,NYJ,5.48
+11,Ray Davis,RB,BUF,3.63
+11,Roschon Johnson,RB,CHI,5.01
+11,Bam Knight,RB,ARI,4.07
+11,Dalen Cambre,WR,NYG,1.4
+11,Jabari Small,RB,DET,1.97
+11,Nick Singleton,RB,TEN,2.22
+11,Nate Adkins,TE,DEN,3.92
+11,CJ Dippre,TE,TB,2.05
+11,Mitchell Evans,TE,CAR,2.66
+11,Ja'Tavion Sanders,TE,CAR,3.34
+11,Bears,DST,CHI,6.72
+11,Broncos,DST,DEN,7.55
+11,Jaydon Blue,RB,PHI,2.3
+11,David Sills V,WR,TB,2.52
+11,Josh Cuevas,TE,BAL,3.56
+11,Josh Allen,QB,BUF,30.6
+11,Dak Prescott,QB,DAL,27.73
+11,Jalen Royals,WR,KC,2.96
+11,Ja'Kobi Lane,WR,BAL,4.07
+11,Xavier Legette,WR,CAR,4.66
+11,Jalen Coker,WR,CAR,10.7
+11,Jaylen Waddle,WR,DEN,10.75
+11,Carnell Tate,WR,TEN,12.48
+11,DK Metcalf,WR,PIT,10.72
+11,Ryan Flournoy,WR,DAL,13.56
+11,Jordyn Tyson,WR,NO,9.88
+11,Saints,DST,NO,2.06
+11,Giants,DST,NYG,3.46
+11,Ladd McConkey,WR,LAC,8.07
+11,Malik Washington,WR,MIA,7.89
+11,Germie Bernard,WR,PIT,8.42
+11,Courtland Sutton,WR,DEN,9.72
+11,John FitzPatrick,TE,KC,2.85
+11,Kyle McCord,QB,MIA,7.81
+11,Joe Fagnano,QB,BAL,4.13
+11,DJ Uiagalelei,QB,LAC,5.53
+11,Keon Coleman,WR,BUF,7.98
+11,Dontayvion Wicks,WR,PHI,6.35
+11,Pat Bryant,WR,DEN,9.42
+11,Justice Hill,RB,BAL,7.88
+11,Jalen Cropper,WR,NO,1.44
+11,Kimani Vidal,RB,LAC,6.79
+11,Sione Vaki,RB,DET,3.78
+11,AJ Henning,WR,MIA,1.44
+11,Bryce Lance,WR,NO,2.1
+11,Barion Brown,WR,NO,2.32
+11,Julius Chestnut,RB,TEN,1.16
+11,Owen Wright,RB,LV,1.77
+11,Kaytron Allen,RB,MIA,1.82
+11,Carlos Washington Jr.,RB,MIA,2.11
+11,LeQuint Allen Jr.,RB,JAX,1.18
+11,Chris Olave,WR,NO,14.89
+11,Malik Nabers,WR,NYG,15.81
+11,Tetairoa McMillan,WR,CAR,15.54
+11,Elijah Higgins,TE,ARI,3.42
+11,Nate Boerkircher,TE,JAX,4.46
+11,Daniel Bellinger,TE,TEN,3.33
+11,Adonai Mitchell,WR,NYJ,8.92
+11,Kameron Johnson,WR,TB,1.03
+11,Garrett Greene,WR,TB,1.82
+11,Cardinals,DST,ARI,0.72
+11,Brady Boyd,WR,MIA,1.44
+11,Jason Brownlee,WR,TEN,1.94
+11,Dean Patterson IV,WR,TB,1.82
+11,Eric Rivers Jr.,WR,TB,1.82
+11,CJ Williams,WR,JAX,1.86
+11,Trebor Pena,WR,JAX,1.86
+11,Devontez Walker,WR,BAL,3.02
+11,Isaiah Likely,TE,NYG,14.17
+11,Travis Kelce,TE,KC,12.98
+11,Dallas Goedert,TE,PHI,9.34
+11,Darren Waller,TE,CAR,7.37
+11,Tommy Tremble,TE,CAR,5.8
+11,Dawson Knox,TE,BUF,4.47
+11,Qadir Ismail,TE,CHI,2.16
+11,Tre Watson,TE,MIA,1.44
+11,Oscar Delp,TE,NO,1.38
+11,Theo Johnson,TE,NYG,3.44
+11,Chris Manhertz,TE,NYG,1.07
+11,Shawn Bowman,TE,ARI,1.49
+11,Ko Kieft,TE,TB,1.23
+11,Jarrett Stidham,QB,DEN,4.68
+11,Aidan O'Connell,QB,LV,3.95
+11,Brady Cook,QB,MIA,4.68
+11,Will Levis,QB,NYJ,3.01
+11,Will Howard,QB,PIT,3.23
+11,Jake Browning,QB,LAC,7.24
+11,Ty Pezza,TE,BAL,1.68
+11,Chiefs,DST,KC,9.0
+11,Bills,DST,BUF,8.6
+11,Jaguars,DST,JAX,6.91
+11,Panthers,DST,CAR,4.14
+11,Jahmyr Gibbs,RB,DET,29.1
+11,Kenneth Walker III,RB,KC,27.58
+11,Chuba Hubbard,RB,CAR,19.67
+11,Javonte Williams,RB,DAL,19.88
+11,D'Andre Swift,RB,CHI,19.99
+11,J.K. Dobbins,RB,DEN,7.59
+11,Israel Abanikanda,RB,DAL,2.97
+11,Hunter Luepke,RB,DAL,2.26
+11,Cody Schrader,RB,DEN,1.92
+11,Adam Prentice,RB,DEN,2.17
+11,Jaret Patterson,RB,DEN,3.92
+11,Jacob Saylors,RB,DET,1.02
+11,Phil Mafah,RB,NYG,3.3
+11,Al-Jay Henderson,RB,NYJ,1.79
+11,Chargers,DST,LAC,4.31
+11,Spencer Rattler,QB,NO,6.87
+11,Caleb Williams,QB,CHI,21.62
+11,Jared Goff,QB,DET,19.58
+11,Cam Ward,QB,TEN,17.3
+11,Aaron Rodgers,QB,PIT,14.07
+11,Baker Mayfield,QB,TB,12.19
+11,Jacoby Brissett,QB,BAL,13.0
+11,Justin Herbert,QB,LAC,13.31
+11,Fernando Mendoza,QB,LV,8.5
+11,Elijah Mitchell,RB,PHI,3.67
+11,Geno Smith,QB,NYJ,10.68
+11,Travis Homer,RB,PIT,1.01
+11,Eli Heidenreich,RB,PIT,1.57
+11,Kyle Allen,QB,BUF,2.65
+11,Shane Buechele,QB,BUF,5.52
+11,Ameer Abdullah,RB,JAX,2.01
+11,Rasheen Ali,RB,BAL,1.46
+11,Adam Randall,RB,BAL,2.02
+11,Amon-Ra St. Brown,WR,DET,21.6
+11,Zay Flowers,WR,BAL,14.83
+11,Garrett Wilson,WR,NYJ,14.2
+11,Rashee Rice,WR,KC,15.49
+11,DJ Moore,WR,BUF,13.19
+11,Quentin Johnston,WR,LAC,7.05
+11,Caleb Douglas,WR,MIA,7.69
+11,Chris Godwin Jr.,WR,TB,6.62
+11,Xavier Worthy,WR,KC,7.32
+11,Darius Cooper,WR,PHI,5.31
+11,Troy Franklin,WR,DEN,4.78
+11,Kalif Raymond,WR,CHI,6.67
+11,Devin Duvernay,WR,ARI,1.72
+11,Trent Sherfield Sr.,WR,BUF,1.85
+11,Stephen Gosnell,WR,BUF,1.9
+11,Zavion Thomas,WR,CHI,2.29
+11,Michael Bandy,WR,DEN,3.39
+11,Dominic Lovett,WR,DET,2.02
+11,Jacob De Jesus,WR,KC,2.1
+11,Omari Evans,WR,KC,1.96
+11,Justin Watson,WR,KC,2.43
+11,Bub Means,WR,ARI,1.41
+11,Cody White,WR,LV,2.87
+11,Deven Thompkins,WR,LV,1.43
+11,Jalen Reagor,WR,MIA,1.54
+11,Dontae Fleming,WR,NYG,1.66
+11,Britain Covey,WR,PHI,0.85
+11,Harrison Wallace III,WR,ARI,1.89
+11,Phillip Dorsett II,WR,ARI,1.41
+11,Kaden Wetjen,WR,PIT,0.92
+11,Brandon Johnson,WR,PIT,2.34
+11,Marquez Valdes-Scantling,WR,PIT,2.59
+11,Nate Carter,RB,KC,2.58
+11,Connor Heyward,RB,LV,1.57
+11,Roman Hemby,RB,LV,1.57
+11,Jerome Ford,RB,ARI,2.18
+11,KeAndre Lambert-Smith,WR,LAC,2.96
+11,Brenen Thompson,WR,LAC,2.24
+11,Ted Hurst III,WR,TB,3.02
+11,David Moore,WR,CAR,1.42
+11,J'Mari Taylor,RB,JAX,1.97
+11,Lucas Scott,RB,BAL,2.02
+11,CeeDee Lamb,WR,DAL,27.11
+11,Tim Jones,WR,JAX,2.32
+11,Austin Trammell,WR,JAX,2.01
+11,Michael Wortham,WR,JAX,1.86
+11,LaJohntay Wester,WR,BAL,1.33
+11,Elijah Sarratt,WR,BAL,2.31
+11,Gage Larvadain,WR,BAL,1.65
+11,Sam LaPorta,TE,DET,10.7
+11,Evan Engram,TE,DEN,4.74
+11,David Njoku,TE,LAC,5.86
+11,Kenyon Sadiq,TE,NYJ,3.88
+11,Noah Fant,TE,NO,3.11
+11,Noah Gray,TE,KC,4.87
+11,Charlie Kolar,TE,LAC,3.65
+11,Jackson Hawes,TE,BUF,2.02
+11,Keleki Latu,TE,BUF,2.45
+11,Sam Roush,TE,CHI,2.57
+11,James Mitchell,TE,DAL,2.41
+11,Michael Trigg,TE,DAL,2.09
+11,Adam Trautman,TE,DEN,2.99
+11,Dallen Bentley,TE,DEN,1.98
+11,Mitchell Fraboni,TE,DEN,1.98
+11,Lucas Krull,TE,DEN,2.61
+11,Brock Wright,TE,DET,2.79
+11,Jakobi Meyers,WR,JAX,8.61
+11,Tyler Conklin,TE,DET,2.23
+11,Miles Kitselman,TE,DET,2.02
+11,Simi Fehoko,WR,ARI,1.39
+11,Rashod Bateman,WR,BAL,4.28
+11,Thomas Gordon,TE,DET,2.02
+11,David Martin-Robinson,TE,TEN,1.63
+11,John Metchie III,WR,CAR,4.48
+11,Travis Hunter,WR,JAX,2.65
+11,Joel Wilson,TE,TEN,1.78
+11,Jake Briningstool,TE,KC,2.32
+11,Ian Thomas,TE,LV,2.97
+11,Carter Runyon,TE,LV,1.82
+11,Patrick Gurd,TE,LV,1.71
+11,Zach Wood,TE,NO,1.51
+11,Thomas Fidone II,TE,NYG,1.95
+11,Ben Mann,TE,NYG,1.57
+11,Jeremy Ruckert,TE,NYJ,2.62
+11,Robert Tonyan,TE,PIT,1.35
+11,Lake McRee,TE,PIT,1.46
+11,Patrick Herbert,TE,LAC,1.99
+11,Trevor Lawrence,QB,JAX,25.19
+11,Derrick Henry,RB,BAL,16.46
+11,Travis Etienne Jr.,RB,NO,8.84
+11,Alvin Kamara,RB,NO,8.89
+11,Mike Washington Jr.,RB,LV,4.31
+11,Bucky Irving,RB,TB,17.36
+11,Kene Nwangwu,RB,NYJ,1.14
+11,Kaden Davis,WR,CHI,1.86
+11,Kolbe Katsis,WR,DEN,2.12
+11,K.J. Osborn,WR,TEN,1.94
+11,Tyren Montgomery,WR,TEN,1.94
+11,Patrick Ricard,RB,NYG,1.37
+11,Omar Cooper Jr.,WR,NYJ,13.26
+11,KaVontae Turpin,WR,DAL,3.38
+11,Jonathan Mingo,WR,DAL,1.97
+11,Kevin Austin Jr.,WR,NO,3.41
+11,Cedric Tillman,WR,NO,2.91
+11,Charlie Jones,WR,NYG,1.52
+11,Jamaal Pritchett,WR,NYJ,1.82
+11,Kenny Gainwell,RB,TB,8.03
+11,Ty Johnson,RB,BUF,7.61
+11,Tyler Allgeier,RB,ARI,7.13
+11,Devin Singletary,RB,NYG,5.71
+11,Chris Rodriguez Jr.,RB,JAX,6.58
+11,Devaughn Vele,WR,NO,8.04
+11,Rome Odunze,WR,CHI,10.83
+11,Makai Lemon,WR,PHI,8.21
+11,Calvin Ridley,WR,TEN,4.65
+11,Tre' Harris,WR,LAC,6.68
+11,Josh Cameron,WR,JAX,5.65
+11,Brian Thomas Jr.,WR,JAX,5.5
+11,Reggie Virgil,WR,ARI,2.86
+11,Isaiah Williams,WR,NYJ,4.13
+11,Darnell Mooney,WR,NYG,3.58
+11,Max Hurleman,WR,PIT,1.74
+11,Chris Bell,WR,MIA,2.45
+11,Kevin Coleman Jr.,WR,MIA,2.87
+11,Jalen Tolbert,WR,MIA,3.13
+11,Jared Wayne,WR,MIA,1.68
+11,Joshua Simon,TE,CAR,1.74
+11,Tim Patrick,WR,NYJ,3.13
+11,Sterling Shepard,WR,NYJ,2.95
+11,Pat Freiermuth,TE,PIT,7.36
+11,Juwan Johnson,TE,NO,6.72
+11,Mark Andrews,TE,BAL,6.65
+11,Darnell Washington,TE,PIT,5.43
+11,Jelani Woods,TE,NYJ,1.42
+11,Eli Stowers,TE,PHI,2.37
+11,Johnny Mundt,TE,PHI,1.55
+11,Grant Calcaterra,TE,PHI,2.13
+11,Zach Ertz,TE,PHI,3.62
+11,Rocco Underwood,TE,PHI,1.61
+11,Dolphins,DST,MIA,1.37
+11,AJ Dillon,RB,CAR,2.07
+11,Teagan Quitoriano,TE,ARI,3.41
+11,Payne Durham,TE,TB,1.53
+11,Bauer Sharp,TE,TB,1.51
+11,Evan Deckers,TE,TB,2.05
+11,Tanner Koziol,TE,JAX,2.51
+11,Quintin Morris,TE,JAX,1.27
+11,Brenden Bates,TE,JAX,2.27
+11,Matt Hibner,TE,BAL,2.47
+11,Nick Vannett,TE,BAL,1.68
+11,Steelers,DST,PIT,6.99
+11,Cowboys,DST,DAL,2.99
+11,Ravens,DST,BAL,2.49
+11,Eagles,DST,PHI,3.9
+11,Jets,DST,NYJ,2.07
+11,Buccaneers,DST,TB,5.8
+11,Raiders,DST,LV,1.64
+11,Titans,DST,TEN,1.52
+12,Jameis Winston,QB,NYG,8.6
+12,Will Levis,QB,NYJ,4.48
+12,Ricky White III,WR,SEA,2.04
+12,Travis Hunter,WR,JAX,3.04
+12,Brady Boyd,WR,MIA,1.71
+12,David Njoku,TE,LAC,4.08
+12,Joshua Pitsenberger,RB,HOU,1.85
+12,Tahj Brooks,RB,CIN,1.27
+12,Deebo Samuel Sr.,WR,SF,10.19
+12,Kyle Williams,WR,NE,3.46
+12,Zachariah Branch,WR,ATL,2.04
+12,Kyle Dixon,WR,NE,1.98
+12,Ryan Miller,WR,NE,3.22
+12,Foster Moreau,TE,HOU,4.58
+12,Chris Manhertz,TE,NYG,1.49
+12,Eric Gray,RB,IND,1.83
+12,Hendon Hooker,QB,TEN,3.67
+12,Riley Leonard,QB,IND,6.99
+12,Patrick Murtagh,TE,NO,1.82
+12,Sean McKeon,TE,IND,1.5
+12,Davon Booth,RB,IND,1.49
+12,Sincere McCormick,RB,SF,1.48
+12,Jack Strand,QB,ATL,4.29
+12,Carson Wentz,QB,MIN,7.85
+12,Nick Mullens,QB,JAX,4.08
+12,Kedon Slovis,QB,BAL,4.52
+12,Christian McCaffrey,RB,SF,22.0
+12,Bijan Robinson,RB,ATL,16.86
+12,Trevor Lawrence,QB,JAX,26.38
+12,Devontez Walker,WR,BAL,4.23
+12,Olamide Zaccheaus,WR,ATL,1.89
+12,C.J. Stroud,QB,HOU,25.05
+12,Sam Darnold,QB,SEA,14.75
+12,Jonathan Taylor,RB,IND,13.09
+12,Derrick Henry,RB,BAL,14.23
+12,Tony Pollard,RB,TEN,13.65
+12,Chase Brown,RB,CIN,17.83
+12,Zach Charbonnet,RB,SEA,9.86
+12,Woody Marks,RB,HOU,9.42
+12,Aaron Jones Sr.,RB,MIN,11.4
+12,Travis Etienne Jr.,RB,NO,9.34
+12,Carson Beck,QB,ARI,7.85
+12,Josh Johnson,QB,ARI,8.46
+12,Sean Clifford,QB,CIN,4.76
+12,Tyler Allgeier,RB,ARI,6.93
+12,Kimani Vidal,RB,LAC,5.21
+12,Austin Ekeler,RB,WAS,6.16
+12,Khalil Herbert,RB,ATL,2.47
+12,Emanuel Wilson,RB,SEA,8.18
+12,Audric Estime,RB,NO,5.94
+12,Keaton Mitchell,RB,LAC,3.27
+12,Robert Henry Jr.,RB,WAS,2.49
+12,Julius Chestnut,RB,TEN,0.68
+12,Nick Singleton,RB,TEN,1.36
+12,Kalel Mullings,RB,TEN,1.16
+12,Kaytron Allen,RB,MIA,1.7
+12,DJ Herman,RB,MIA,1.9
+12,Carlos Washington Jr.,RB,MIA,2.14
+12,DeeJay Dallas,RB,MIN,1.71
+12,Terrell Jennings,RB,NE,2.19
+12,Zamir White,RB,NO,1.84
+12,Gregory Desrosiers,RB,NYG,1.95
+12,Phil Mafah,RB,NYG,3.84
+12,Isaiah Davis,RB,NYJ,2.24
+12,Kene Nwangwu,RB,NYJ,1.14
+12,Andrew Beck,RB,NYJ,1.85
+12,Corey Kiner,RB,NE,4.88
+12,Al-Jay Henderson,RB,NYJ,1.85
+12,Amar Johnson,RB,LAC,1.87
+12,Alvin Kamara,RB,NO,8.86
+12,Kaelon Black,RB,SF,5.63
+12,Jordan James,RB,SF,1.28
+12,Kyle Juszczyk,RB,SF,1.48
+12,J'Mari Taylor,RB,JAX,1.99
+12,Rasheen Ali,RB,BAL,1.19
+12,Adam Randall,RB,BAL,1.57
+12,Lucas Scott,RB,BAL,1.57
+12,Malik Nabers,WR,NYG,17.95
+12,Zay Flowers,WR,BAL,14.67
+12,Nico Collins,WR,HOU,19.08
+12,Stefon Diggs,WR,WAS,12.99
+12,Carnell Tate,WR,TEN,11.15
+12,A.J. Brown,WR,NE,5.17
+12,Omar Cooper Jr.,WR,NYJ,13.43
+12,Jordyn Tyson,WR,NO,8.78
+12,Ladd McConkey,WR,LAC,10.11
+12,Adonai Mitchell,WR,NYJ,8.59
+12,DeMario Douglas,WR,NE,9.68
+12,Devaughn Vele,WR,NO,8.57
+12,Caleb Douglas,WR,MIA,7.89
+12,Jakobi Meyers,WR,JAX,10.36
+12,Tank Dell,WR,HOU,10.07
+12,Malik Washington,WR,MIA,7.45
+12,Marvin Harrison Jr.,WR,HOU,7.18
+12,Keenan Allen,WR,SF,7.04
+12,Kayshon Boutte,WR,HOU,8.81
+12,Tre' Harris,WR,LAC,6.41
+12,Cooper Kupp,WR,SEA,6.76
+12,Malachi Fields,WR,NYG,6.72
+12,Chimere Dike,WR,TEN,5.53
+12,Brian Thomas Jr.,WR,JAX,6.99
+12,Ja'Kobi Lane,WR,BAL,4.82
+12,Efton Chism III,WR,NE,5.35
+12,Rashid Shaheed,WR,SEA,5.4
+12,Laquon Treadwell,WR,IND,3.95
+12,Irvin Charles,WR,SEA,1.41
+12,Scott Matlock,RB,LAC,1.49
+12,Sterling Shepard,WR,NYJ,5.53
+12,Isaiah Williams,WR,NYJ,4.26
+12,Josh Cameron,WR,JAX,6.52
+12,Rashod Bateman,WR,BAL,5.54
+12,Ashton Dulin,WR,IND,3.78
+12,Tai Felton,WR,MIN,4.12
+12,Reggie Virgil,WR,ARI,3.01
+12,Anthony Gould,WR,IND,2.51
+12,Chris Olave,WR,NO,15.02
+12,Harrison Wallace III,WR,ARI,4.08
+12,Beaux Collins,WR,ATL,1.62
+12,Nikko Remigio,WR,HOU,1.13
+12,Lewis Bond,WR,HOU,2.52
+12,Mitch Tinsley,WR,CIN,3.46
+12,Jordan Moore,WR,CIN,2.2
+12,Noah Thomas,WR,CIN,2.2
+12,Xavier Restrepo,WR,TEN,2.52
+12,Jason Brownlee,WR,TEN,1.81
+12,Jamari Thrash,WR,TEN,2.47
+12,K.J. Osborn,WR,TEN,1.81
+12,Tyren Montgomery,WR,TEN,1.81
+12,Nick Westbrook-Ikhine,WR,IND,1.37
+12,Quez Watkins,WR,IND,2.91
+12,Jared Wayne,WR,MIA,1.86
+12,Will Sheppard,WR,MIA,1.71
+12,Jeshaun Jones,WR,MIN,2.33
+12,Chandler Brayboy,WR,NE,1.98
+12,Bryce Lance,WR,NO,1.95
+12,Barion Brown,WR,NO,2.12
+12,Jalen Cropper,WR,NO,1.64
+12,Kevin Austin Jr.,WR,NO,3.54
+12,Cedric Tillman,WR,NO,3.04
+12,Jalin Hyatt,WR,NYG,1.97
+12,Dalen Cambre,WR,NYG,1.76
+12,Dontae Fleming,WR,NYG,2.09
+12,Will Pauling,WR,SF,1.67
+12,Wesley Grimes,WR,SF,1.67
+12,Tory Horton,WR,SEA,4.49
+12,Emmanuel Henderson Jr.,WR,SEA,2.04
+12,Montorie Foster Jr.,WR,SEA,2.19
+12,Nick DeGennaro,WR,WAS,2.16
+12,Malik Heath,WR,WAS,2.64
+12,Jaden Bradley,WR,WAS,2.89
+12,CJ Williams,WR,JAX,2.44
+12,Austin Trammell,WR,JAX,2.56
+12,Tim Jones,WR,JAX,2.99
+12,Trebor Pena,WR,JAX,2.44
+12,Michael Wortham,WR,JAX,2.44
+12,LaJohntay Wester,WR,BAL,1.41
+12,Elijah Sarratt,WR,BAL,2.68
+12,Isaiah Likely,TE,NYG,14.99
+12,Tyler Warren,TE,IND,8.0
+12,T.J. Hockenson,TE,MIN,10.09
+12,Mark Andrews,TE,BAL,6.53
+12,Brenton Strange,TE,JAX,9.8
+12,Chig Okonkwo,TE,WAS,9.69
+12,Kyle Pitts Sr.,TE,ATL,6.72
+12,Juwan Johnson,TE,NO,6.95
+12,Eli Raridon,TE,NE,4.41
+12,Mason Taylor,TE,NYJ,6.72
+12,Greg Dulcich,TE,MIA,4.6
+12,Gavin Bartholomew,TE,MIN,4.53
+12,Kenyon Sadiq,TE,NYJ,5.11
+12,Oscar Delp,TE,NO,2.06
+12,Charlie Kolar,TE,LAC,2.85
+12,Drew Sample,TE,CIN,4.89
+12,Elijah Higgins,TE,ARI,3.86
+12,Charlie Woerner,TE,ATL,1.67
+12,Austin Hooper,TE,ATL,2.42
+12,Nick Muse,TE,ATL,1.4
+12,E.J. Jenkins,TE,ATL,0.99
+12,Brevin Jordan,TE,HOU,1.44
+12,David Martin-Robinson,TE,TEN,1.32
+12,Kylen Granson,TE,TEN,1.39
+12,Joel Wilson,TE,TEN,1.42
+12,Will Mallory,TE,IND,1.86
+12,Seydou Traore,TE,MIA,0.98
+12,Justin Joly,TE,MIA,1.53
+12,Tre Watson,TE,MIA,1.53
+12,Ben Yurosek,TE,MIN,1.83
+12,Treyton Welch,TE,NO,1.61
+12,Matt Lauter,TE,NO,1.82
+12,Theo Johnson,TE,NYG,3.82
+12,Thomas Fidone II,TE,NYG,2.25
+12,Ben Mann,TE,NYG,1.78
+12,Jeremy Ruckert,TE,NYJ,3.42
+12,Jelani Woods,TE,NYJ,1.82
+12,Hunter Long,TE,ARI,2.17
+12,Teagan Quitoriano,TE,ARI,4.21
+12,Shawn Bowman,TE,ARI,1.77
+12,Josiah Deguara,TE,LAC,1.98
+12,Patrick Herbert,TE,LAC,1.52
+12,Luke Farrell,TE,SF,1.32
+12,Brayden Willis,TE,SF,0.8
+12,Jack Stoll,TE,SF,1.82
+12,Khalil Dinkins,TE,SF,1.54
+12,Eric Saubert,TE,SEA,1.65
+12,Nick Kallerup,TE,SEA,1.5
+12,Ben Sims,TE,SEA,2.3
+12,Ben Sinnott,TE,WAS,4.3
+12,John Bates,TE,WAS,1.94
+12,Colson Yankoff,TE,WAS,1.4
+12,Quentin Moore,TE,WAS,2.04
+12,Tyler Ott,TE,WAS,2.04
+12,Jack Westover,TE,WAS,2.03
+12,Nate Boerkircher,TE,JAX,5.0
+12,Tanner Koziol,TE,JAX,2.86
+12,Quintin Morris,TE,JAX,1.43
+12,Brenden Bates,TE,JAX,2.57
+12,49ers,DST,SF,4.19
+12,Patriots,DST,NE,4.96
+12,Dolphins,DST,MIA,3.41
+12,Falcons,DST,ATL,1.94
+12,Colts,DST,IND,2.29
+12,Ravens,DST,BAL,0.85
+12,Adrian Martinez,QB,SEA,5.13
+12,Shane Buechele,QB,IND,5.77
+12,Ian Wheeler,RB,LAC,1.44
+12,Jacob De Jesus,WR,SEA,2.19
+12,Brandin Cooks,WR,SF,2.86
+12,Trey McBride,TE,ARI,17.46
+12,Hunter Henry,TE,NE,7.23
+12,Josh Kelly,WR,HOU,2.35
+12,Tanner Conner,TE,NE,1.97
+12,Cardinals,DST,ARI,1.1
+12,Cam Ward,QB,TEN,14.14
+12,Brady Cook,QB,MIA,6.17
+12,Joe Fagnano,QB,BAL,4.33
+12,Ameer Abdullah,RB,JAX,1.96
+12,Jordan Addison,WR,MIN,4.28
+12,Antonio Williams,WR,WAS,10.48
+12,Calvin Ridley,WR,TEN,5.43
+12,Quentin Johnston,WR,LAC,6.01
+12,Mack Hollins,WR,NE,8.26
+12,Treylon Burks,WR,WAS,6.01
+12,Jahan Dotson,WR,ATL,4.98
+12,Chris Blair,WR,ATL,1.44
+12,Dylan Drummond,WR,ATL,1.91
+12,Vinny Anthony II,WR,ATL,1.69
+12,Antwane Wells Jr.,WR,ATL,1.69
+12,Ke'Shawn Williams,WR,CIN,1.64
+12,Xavier Gipson,WR,NYG,2.0
+12,Tejhaun Palmer,WR,LAC,1.95
+12,Demarcus Robinson,WR,SF,4.14
+12,J.J. McCarthy,QB,NYG,14.07
+12,Justin Herbert,QB,LAC,12.39
+12,Max Brosmer,QB,MIN,4.47
+12,Behren Morton,QB,NE,3.96
+12,Marcus Mariota,QB,WAS,12.17
+12,Zach Wilson,QB,NO,4.02
+12,Cade Klubnik,QB,NYJ,6.64
+12,Joey Aguilar,QB,ARI,4.24
+12,LeQuint Allen Jr.,RB,JAX,1.96
+12,Davis Mills,QB,HOU,7.62
+12,Devin Singletary,RB,NYG,5.89
+12,Bam Knight,RB,ARI,4.68
+12,Jalen Milroe,QB,SEA,3.92
+12,Joe Burrow,QB,CIN,31.34
+12,Brock Purdy,QB,SF,18.34
+12,Reggie Gilliam,RB,NE,1.52
+12,Jam Miller,RB,ATL,1.4
+12,Dare Ogunbowale,RB,HOU,2.22
+12,Elic Ayomanor,WR,TEN,5.94
+12,Xavier Hutchinson,WR,HOU,9.26
+12,Mecole Hardman Jr.,WR,IND,2.1
+12,Samori Toure,WR,IND,2.53
+12,Parker Washington,WR,JAX,20.85
+12,Garrett Wilson,WR,NYJ,13.47
+12,Drake London,WR,ATL,12.29
+12,Mike Evans,WR,SF,12.3
+12,Dohnte Meyers,WR,CIN,6.04
+12,Jauan Jennings,WR,MIN,5.5
+12,Chris Bell,WR,MIA,2.61
+12,Kevin Coleman Jr.,WR,MIA,2.67
+12,Jalen Tolbert,WR,MIA,3.16
+12,AJ Henning,WR,MIA,1.71
+12,Jalen Reagor,WR,MIA,1.83
+12,Myles Price,WR,MIN,3.9
+12,Charlie Jones,WR,NYG,1.8
+12,Malik McClain,WR,NYJ,1.26
+12,Tim Patrick,WR,NYJ,3.02
+12,Jamaal Pritchett,WR,NYJ,2.11
+12,Joseph Manjack,WR,NYJ,1.97
+12,Devin Duvernay,WR,ARI,1.84
+12,Zay Jones,WR,ARI,2.84
+12,Ronnie Bell,WR,ARI,3.31
+12,Shedrick Jackson,WR,ARI,3.29
+12,Phillip Dorsett II,WR,ARI,1.91
+12,Theo Wease Jr.,WR,LAC,3.16
+12,Luke Grimm,WR,LAC,1.95
+12,Jacob Cowing,WR,SF,1.53
+12,Brandon Aiyuk,WR,WAS,2.16
+12,KhaDarel Hodge,WR,SF,1.57
+12,Tommy DeVito,QB,NE,6.47
+12,Kyle McCord,QB,MIA,8.03
+12,DJ Uiagalelei,QB,LAC,6.49
+12,Gage Larvadain,WR,BAL,1.91
+12,Chris Moore,WR,BAL,3.2
+12,Jake Haener,QB,NYG,4.59
+12,Jake Browning,QB,LAC,7.02
+12,Mac Jones,QB,SF,4.0
+12,Kurtis Rourke,QB,SF,3.53
+12,George Kittle,TE,SF,14.16
+12,Marlin Klein,TE,HOU,5.03
+12,Cade Stover,TE,HOU,2.04
+12,Cam Grandy,TE,CIN,2.6
+12,Jack Endries,TE,CIN,4.1
+12,William Wagner,TE,CIN,2.04
+12,Caden Prieskorn,TE,CIN,2.04
+12,Daniel Bellinger,TE,TEN,2.56
+12,Will Kacmarek,TE,MIA,1.48
+12,Andrew DePaola,TE,MIN,1.69
+12,Devin Culp,TE,MIN,2.4
+12,Cameron Latu,TE,NE,0.8
+12,Tanner Arkin,TE,NE,1.3
+12,Zach Wood,TE,NO,1.82
+12,Ty Pezza,TE,BAL,1.5
+12,Jaguars,DST,JAX,7.16
+12,Geno Smith,QB,NYJ,14.67
+12,Jacoby Brissett,QB,BAL,13.57
+12,Drew Lock,QB,SEA,12.19
+12,Michael Penix Jr.,QB,ATL,10.62
+12,Anthony Richardson Sr.,QB,IND,6.2
+12,Mitchell Trubisky,QB,TEN,6.24
+12,Athan Kaliakmanis,QB,WAS,8.73
+12,Sam Hartman,QB,WAS,4.93
+12,Quinn Ewers,QB,JAX,7.12
+12,Joe Flacco,QB,CIN,12.39
+12,Chris Rodriguez Jr.,RB,JAX,8.63
+12,Tua Tagovailoa,QB,ATL,6.01
+12,Andy Dalton,QB,ATL,3.34
+12,Spencer Rattler,QB,NO,7.78
+12,Rachaad White,RB,WAS,8.44
+12,Jacory Croskey-Merritt,RB,WAS,10.42
+12,Braelon Allen,RB,NYJ,11.27
+12,Emari Demercado,RB,HOU,4.76
+12,Kirk Cousins,QB,MIN,19.07
+12,Tyler Shough,QB,NO,16.72
+12,Grant Finley,RB,NYG,1.78
+12,Patrick Ricard,RB,NYG,1.54
+12,Bhayshul Tuten,RB,JAX,18.5
+12,Jadarian Price,RB,SEA,7.72
+12,Justice Hill,RB,BAL,8.77
+12,Cam Skattebo,RB,NYG,14.78
+12,Breece Hall,RB,NYJ,15.32
+12,CJ Donaldson,RB,NO,2.56
+12,Rhamondre Stevenson,RB,NE,11.41
+12,Ollie Gordon II,RB,MIA,10.57
+12,David Montgomery,RB,HOU,11.05
+12,Omarion Hampton,RB,LAC,9.17
+12,Jordan Mason,RB,MIN,7.32
+12,Bryce Oliver,WR,HOU,2.79
+12,Colbie Young,WR,CIN,3.56
+12,Odell Beckham Jr.,WR,MIN,2.42
+12,D'Wayne Eskridge,WR,MIN,2.26
+12,Dillon Bell,WR,MIN,2.26
+12,Bub Means,WR,ARI,1.91
+12,Derius Davis,WR,LAC,1.72
+12,KeAndre Lambert-Smith,WR,LAC,3.12
+12,Brenen Thompson,WR,LAC,2.51
+12,Samaje Perine,RB,CIN,8.41
+12,DJ Giddens,RB,IND,3.17
+12,Jaylen Wright,RB,MIA,2.48
+12,Van Jefferson,WR,WAS,4.68
+12,Luke McCaffrey,WR,WAS,1.77
+12,Kendall Milton,RB,CIN,2.5
+12,Kentrel Bullock,RB,CIN,2.01
+12,Michael Carter,RB,TEN,3.16
+12,Drew Ogletree,TE,IND,1.21
+12,Pharaoh Brown,TE,IND,1.54
+12,Harrison Bryant,TE,IND,1.51
+12,Max Bredeson,RB,MIN,1.44
+12,Damon Bankston,RB,MIN,1.88
+12,Lan Larison,RB,NE,3.0
+12,Evan Hull,RB,ARI,1.39
+12,Jerome Ford,RB,ARI,2.3
+12,Chargers,DST,LAC,3.73
+12,Seahawks,DST,SEA,6.32
+12,Velus Jones Jr.,RB,SEA,1.6
+12,Brady Russell,RB,SEA,1.13
+12,Craig Reynolds,RB,WAS,1.51
+12,Devin Neal,RB,WAS,5.68
+12,Jaxon Smith-Njigba,WR,SEA,24.81
+12,Ja'Marr Chase,WR,CIN,24.81
+12,Saints,DST,NO,1.92
+12,Justin Jefferson,WR,MIN,17.2
+12,Tee Higgins,WR,CIN,20.6
+12,Jayden Daniels,QB,WAS,21.82
+12,Kyler Murray,QB,MIN,11.82
+12,Gunnar Helm,TE,TEN,4.59
+12,Simi Fehoko,WR,ARI,2.61
+12,Jordan Watkins,WR,SF,4.73
+12,Deion Burks,WR,IND,2.01
+12,Darnell Mooney,WR,NYG,3.47
+12,Mike Gesicki,TE,CIN,9.9
+12,Dalton Schultz,TE,HOU,7.84
+12,AJ Barner,TE,SEA,6.69
+12,Noah Fant,TE,NO,4.45
+12,Oronde Gadsden II,TE,LAC,4.03
+12,Josh Cuevas,TE,BAL,3.03
+12,Matt Hibner,TE,BAL,2.34
+12,Nick Vannett,TE,BAL,1.5
+12,Bengals,DST,CIN,5.23
+12,Vikings,DST,MIN,7.61
+12,Giants,DST,NYG,5.95
+12,Texans,DST,HOU,6.3
+12,Commanders,DST,WAS,5.11
+12,Jets,DST,NYJ,4.25
+13,Mac Jones,QB,SF,10.98
+13,J.J. McCarthy,QB,NYG,12.4
+13,Michael Penix Jr.,QB,ATL,15.57
+13,Baker Mayfield,QB,TB,12.88
+13,Shedeur Sanders,QB,CLE,8.12
+13,Tommy DeVito,QB,NE,7.61
+13,Sean Clifford,QB,CIN,3.65
+13,Tyrod Taylor,QB,GB,5.41
+13,Cam Miller,QB,GB,4.1
+13,Behren Morton,QB,NE,3.48
+13,Cole Payton,QB,PHI,4.03
+13,Joey Aguilar,QB,ARI,3.53
+13,Easton Stick,QB,TB,3.89
+13,Marcus Mariota,QB,WAS,8.72
+13,Athan Kaliakmanis,QB,WAS,8.13
+13,Haynes King,QB,CAR,3.08
+13,Nick Mullens,QB,JAX,3.05
+13,Jahmyr Gibbs,RB,DET,39.24
+13,Christian McCaffrey,RB,SF,27.3
+13,Jonah Coleman,RB,DEN,22.45
+13,Bhayshul Tuten,RB,JAX,15.02
+13,Ollie Gordon II,RB,MIA,9.68
+13,Omarion Hampton,RB,LAC,10.66
+13,Aaron Jones Sr.,RB,MIN,13.29
+13,Saquon Barkley,RB,PHI,9.05
+13,Tyler Allgeier,RB,ARI,8.2
+13,Alvin Kamara,RB,NO,8.55
+13,Rachaad White,RB,WAS,6.99
+13,Kimani Vidal,RB,LAC,2.76
+13,Kaelon Black,RB,SF,6.26
+13,Ameer Abdullah,RB,JAX,3.63
+13,Ty Johnson,RB,BUF,6.79
+13,Jacob Saylors,RB,DET,1.01
+13,Zamir White,RB,NO,1.87
+13,Grant Finley,RB,NYG,1.45
+13,Jaydon Blue,RB,PHI,2.1
+13,Elijah Mitchell,RB,PHI,4.08
+13,Evan Hull,RB,ARI,1.18
+13,Jerome Ford,RB,ARI,2.17
+13,Scott Matlock,RB,LAC,1.43
+13,Amar Johnson,RB,LAC,1.77
+13,Ian Wheeler,RB,LAC,1.36
+13,Jordan James,RB,SF,1.4
+13,AJ Dillon,RB,PHI,1.95
+13,Tee Higgins,WR,CIN,17.63
+13,Carnell Tate,WR,TEN,13.1
+13,Jameson Williams,WR,DET,16.65
+13,Jam Miller,RB,ATL,2.2
+13,Mike Evans,WR,SF,15.1
+13,Jakobi Meyers,WR,JAX,9.99
+13,Makai Lemon,WR,PHI,8.61
+13,Malachi Fields,WR,NYG,9.18
+13,Keenan Allen,WR,SF,9.01
+13,Tre' Harris,WR,LAC,6.48
+13,Mack Hollins,WR,NE,7.5
+13,Treylon Burks,WR,WAS,6.9
+13,Kendall Milton,RB,CIN,1.95
+13,Quentin Johnston,WR,LAC,5.3
+13,Pat Bryant,WR,DEN,8.05
+13,Andrei Iosivas,WR,CIN,4.89
+13,Jauan Jennings,WR,MIN,4.96
+13,Kyle Williams,WR,NE,2.89
+13,Vinny Anthony II,WR,ATL,1.96
+13,Odell Beckham Jr.,WR,MIN,2.08
+13,Dillon Bell,WR,CLE,1.5
+13,Kalel Mullings,RB,TEN,1.28
+13,Chandler Brayboy,WR,NE,1.57
+13,Bryce Lance,WR,NO,1.99
+13,Barion Brown,WR,NO,1.96
+13,Cedric Tillman,WR,NO,3.13
+13,Dontae Fleming,WR,NYG,1.79
+13,Britain Covey,WR,PHI,0.92
+13,Reggie Virgil,WR,ARI,2.49
+13,Devin Duvernay,WR,ARI,1.59
+13,Ronnie Bell,WR,ARI,3.08
+13,Phillip Dorsett II,WR,ARI,1.68
+13,Tejhaun Palmer,WR,LAC,1.62
+13,Nick DeGennaro,WR,WAS,2.1
+13,Jaden Bradley,WR,WAS,2.89
+13,David Moore,WR,CAR,1.16
+13,Ja'seem Reed,WR,CAR,1.63
+13,Tucker Kraft,TE,GB,10.61
+13,Austin Hooper,TE,ATL,3.55
+13,E.J. Jenkins,TE,ATL,1.38
+13,Keleki Latu,TE,BUF,2.23
+13,Jackson Hawes,TE,BUF,1.69
+13,Ja'Marr Chase,WR,CIN,19.8
+13,Zaire Mitchell-Paden,TE,CLE,1.33
+13,Carsen Ryan,TE,CLE,1.34
+13,Dallen Bentley,TE,DEN,1.9
+13,Lucas Krull,TE,DEN,2.57
+13,Jonnu Smith,TE,GB,3.51
+13,Daniel Bellinger,TE,TEN,2.98
+13,David Martin-Robinson,TE,TEN,1.63
+13,Ko Kieft,TE,TB,0.88
+13,Jalen Cropper,WR,NO,1.56
+13,Dalen Cambre,WR,NYG,1.5
+13,Michael Wortham,WR,JAX,1.75
+13,Bills,DST,BUF,7.05
+13,Commanders,DST,WAS,5.63
+13,Jordan Love,QB,GB,20.1
+13,Kirk Cousins,QB,MIN,17.29
+13,Cam Ward,QB,TEN,17.5
+13,Patrick Ricard,RB,NYG,1.35
+13,Phil Mafah,RB,NYG,3.21
+13,Michael Bandy,WR,DEN,3.2
+13,Kolbe Katsis,WR,DEN,2.01
+13,Dane Key,WR,DEN,1.88
+13,Dominic Lovett,WR,DET,2.33
+13,Lucky Jackson,WR,DET,2.14
+13,Bo Nix,QB,DEN,15.78
+13,Coleman Owen,WR,GB,1.17
+13,K.J. Osborn,WR,TEN,1.71
+13,Tyren Montgomery,WR,TEN,1.71
+13,Hendon Hooker,QB,TEN,3.88
+13,Brady Cook,QB,MIA,5.03
+13,Kyler Murray,QB,MIN,11.76
+13,Carson Wentz,QB,MIN,7.29
+13,Zach Wilson,QB,NO,3.22
+13,Quinn Ewers,QB,JAX,5.6
+13,Eric Rivers Jr.,WR,TB,1.88
+13,Chase Brown,RB,CIN,13.89
+13,Tony Pollard,RB,TEN,15.63
+13,D'Andre Swift,RB,CHI,15.31
+13,Chris Rodriguez Jr.,RB,JAX,10.25
+13,Kyle Monangai,RB,CHI,10.46
+13,Travis Etienne Jr.,RB,NO,10.25
+13,Khalil Herbert,RB,ATL,3.63
+13,J.K. Dobbins,RB,DEN,6.51
+13,Sione Vaki,RB,DET,4.55
+13,Chris Brooks,RB,GB,4.34
+13,Kaytron Allen,RB,MIA,1.85
+13,Sean Tucker,RB,TB,4.2
+13,Tyler Ott,TE,WAS,1.62
+13,Mitchell Fraboni,TE,DEN,1.9
+13,Lan Larison,RB,NE,2.41
+13,Michael Carter,RB,TEN,3.65
+13,Jabari Small,RB,DET,2.03
+13,Pierre Strong Jr.,RB,GB,4.49
+13,Julius Chestnut,RB,TEN,0.74
+13,Nick Singleton,RB,TEN,1.34
+13,CJ Donaldson,RB,NO,2.64
+13,Will Kacmarek,TE,MIA,1.56
+13,Seydou Traore,TE,MIA,0.84
+13,Buccaneers,DST,TB,6.48
+13,Vikings,DST,MIN,7.55
+13,49ers,DST,SF,5.71
+13,Panthers,DST,CAR,3.3
+13,J'Mari Taylor,RB,JAX,1.52
+13,Sincere McCormick,RB,SF,1.75
+13,Kyle Juszczyk,RB,SF,1.75
+13,Christian Watson,WR,GB,17.73
+13,Josh Williams,RB,TB,1.64
+13,Chris Olave,WR,NO,17.33
+13,Matthew Golden,WR,GB,15.87
+13,Parker Washington,WR,JAX,16.04
+13,Deebo Samuel Sr.,WR,SF,13.64
+13,Jalen Coker,WR,CAR,10.41
+13,Jordan Addison,WR,MIN,8.29
+13,Courtland Sutton,WR,DEN,7.16
+13,Elic Ayomanor,WR,TEN,7.11
+13,Savion Williams,WR,GB,5.84
+13,Efton Chism III,WR,NE,4.75
+13,Keon Coleman,WR,BUF,6.55
+13,Jordan Watkins,WR,SF,6.62
+13,Bo Melton,WR,GB,2.44
+13,Ted Hurst III,WR,TB,6.43
+13,Brandon Aiyuk,WR,WAS,3.58
+13,Troy Franklin,WR,DEN,3.19
+13,Zavion Thomas,WR,CHI,3.17
+13,Jerry Jeudy,WR,CLE,5.1
+13,Chris Bell,WR,MIA,2.8
+13,Brycen Tremayne,WR,CAR,1.69
+13,Jacob Cowing,WR,SF,1.9
+13,Xavier Restrepo,WR,TEN,2.4
+13,Shawn Bowman,TE,ARI,1.27
+13,Clayton Tune,QB,BUF,5.09
+13,Brock Wright,TE,DET,2.86
+13,Joe Flacco,QB,CIN,9.43
+13,Carson Beck,QB,ARI,3.39
+13,Jalon Daniels,QB,TB,8.2
+13,Kyle McCord,QB,MIA,7.1
+13,Tyson Bagent,QB,CHI,5.82
+13,Jameis Winston,QB,NYG,7.48
+13,DJ Uiagalelei,QB,LAC,5.87
+13,Jarrett Stidham,QB,DEN,5.27
+13,Sam Ehlinger,QB,DEN,4.32
+13,Joshua Dobbs,QB,DET,3.9
+13,Luke Altmyer,QB,DET,4.62
+13,Andy Dalton,QB,ATL,4.5
+13,Kyle Allen,QB,BUF,2.64
+13,Jake Haener,QB,NYG,3.72
+13,Tanner McKee,QB,PHI,7.95
+13,Dillon Gabriel,QB,CLE,5.27
+13,Taylen Green,QB,CLE,3.45
+13,Mitchell Trubisky,QB,TEN,6.96
+13,Max Brosmer,QB,MIN,3.97
+13,Kurtis Rourke,QB,SF,4.61
+13,Sam Hartman,QB,WAS,4.38
+13,Kenny Pickett,QB,CAR,2.74
+13,Bucky Irving,RB,TB,23.33
+13,Chuba Hubbard,RB,CAR,20.24
+13,Jacory Croskey-Merritt,RB,WAS,11.38
+13,Quinshon Judkins,RB,CLE,9.59
+13,Will Shipley,RB,PHI,5.12
+13,Jordan Mason,RB,MIN,9.24
+13,Max Bredeson,RB,MIN,1.31
+13,Damon Bankston,RB,MIN,1.9
+13,Brian Thomas Jr.,WR,JAX,5.72
+13,Chris Godwin Jr.,WR,TB,6.89
+13,Reggie Gilliam,RB,NE,1.41
+13,Terrell Jennings,RB,NE,2.04
+13,Elijah Moore,WR,PHI,3.26
+13,Skyler Bell,WR,BUF,1.87
+13,Trent Sherfield Sr.,WR,BUF,2.06
+13,Justin Jefferson,WR,MIN,17.51
+13,Amon-Ra St. Brown,WR,DET,24.19
+13,Ja'Mori Maclin,WR,BUF,2.12
+13,Jamari Thrash,WR,TEN,2.47
+13,JP Richardson,WR,CHI,1.87
+13,Scotty Miller,WR,CHI,1.87
+13,J. Michael Sturdivant,WR,GB,2.53
+13,Skyy Moore,WR,GB,1.7
+13,Quincy Skinner Jr.,WR,GB,1.82
+13,Simi Fehoko,WR,ARI,3.35
+13,Van Jefferson,WR,WAS,5.71
+13,Luke Grimm,WR,LAC,1.62
+13,Kameron Johnson,WR,TB,0.99
+13,David Sills V,WR,TB,2.58
+13,Dean Patterson IV,WR,TB,1.88
+13,Garrett Greene,WR,TB,1.88
+13,Luke McCaffrey,WR,WAS,1.58
+13,Jordan Moore,WR,CIN,1.73
+13,Chig Okonkwo,TE,WAS,8.55
+13,Brenton Strange,TE,JAX,7.32
+13,Jimmy Horn Jr.,WR,CLE,1.81
+13,Marvin Mims Jr.,WR,DEN,3.22
+13,Dallas Goedert,TE,PHI,4.48
+13,Kyle Pitts Sr.,TE,ATL,9.77
+13,Mike Gesicki,TE,CIN,8.21
+13,Greg Dulcich,TE,MIA,5.94
+13,Sam Roush,TE,CHI,3.84
+13,Zach Ertz,TE,PHI,4.61
+13,Cade Otton,TE,TB,5.17
+13,D'Wayne Eskridge,WR,MIN,1.94
+13,Quintin Morris,TE,JAX,1.13
+13,Jack Endries,TE,CIN,4.26
+13,Drake Dabney,TE,GB,2.46
+13,Kenny Fletcher Jr.,TE,GB,1.84
+13,Will Pauling,WR,SF,2.0
+13,Andrew DePaola,TE,MIN,1.7
+13,Devin Culp,TE,MIN,2.47
+13,Cameron Latu,TE,NE,0.71
+13,Tanner Conner,TE,NE,1.82
+13,Tanner Arkin,TE,NE,1.16
+13,CJ Williams,WR,JAX,2.39
+13,Cody Schrader,RB,DEN,1.84
+13,James Proche II,WR,TEN,2.12
+13,Josh Johnson,QB,ARI,6.27
+13,Kedon Slovis,QB,ARI,4.99
+13,Case Keenum,QB,CHI,8.49
+13,Bijan Robinson,RB,ATL,22.31
+13,James Cook III,RB,BUF,21.57
+13,Rhamondre Stevenson,RB,NE,14.83
+13,Cam Skattebo,RB,NYG,11.46
+13,LeQuint Allen Jr.,RB,JAX,1.81
+13,Ray Davis,RB,BUF,2.63
+13,Audric Estime,RB,NO,5.64
+13,Khalil Dinkins,TE,SF,1.69
+13,Frank Gore Jr.,RB,BUF,1.93
+13,Brock Lampe,RB,BUF,1.72
+13,Raheim Sanders,RB,CLE,2.66
+13,Hassan Haskins,RB,CLE,1.41
+13,Adam Prentice,RB,DEN,1.85
+13,Jaret Patterson,RB,DEN,3.71
+13,Joe Burrow,QB,CIN,25.05
+13,Brock Purdy,QB,SF,26.42
+13,Eagles,DST,PHI,4.96
+13,Packers,DST,GB,5.9
+13,Robert Henry Jr.,RB,WAS,1.85
+13,Devin Neal,RB,WAS,5.27
+13,Trevor Etienne,RB,CAR,1.59
+13,Jack Strand,QB,ATL,5.76
+13,Anthony Tyus III,RB,CAR,1.17
+13,Ahmani Marshall,RB,CAR,1.39
+13,Ladd McConkey,WR,LAC,8.94
+13,Emeka Egbuka,WR,TB,11.18
+13,Mitch Tinsley,WR,CIN,2.97
+13,Bam Knight,RB,ARI,2.1
+13,Tylan Wallace,WR,CLE,2.17
+13,Bryce Young,QB,CAR,13.49
+13,Justin Herbert,QB,LAC,11.88
+13,Joe Milton III,QB,PHI,14.48
+13,Jake Browning,QB,LAC,7.25
+13,Dylan Sampson,RB,CLE,6.42
+13,Kaleb Johnson,RB,GB,5.93
+13,Jaylen Wright,RB,MIA,2.8
+13,DeVonta Smith,WR,PHI,17.35
+13,Drake London,WR,ATL,17.1
+13,Chimere Dike,WR,TEN,6.1
+13,Xavier Gipson,WR,NYG,4.72
+13,Colbie Young,WR,CIN,3.78
+13,Malachi Corley,WR,CLE,1.39
+13,Charlie Kolar,TE,LAC,2.63
+13,Patrick Herbert,TE,LAC,1.65
+13,Luke Farrell,TE,SF,1.55
+13,Colson Yankoff,TE,WAS,1.06
+13,Tyrell Shavers,WR,BUF,3.04
+13,Greg Dortch,WR,BUF,1.49
+13,Stephen Gosnell,WR,BUF,2.12
+13,Brady Boyd,WR,MIA,1.42
+13,Tai Felton,WR,MIN,3.35
+13,Jeshaun Jones,WR,MIN,2.11
+13,Jack Westover,TE,WAS,1.62
+13,Quentin Moore,TE,WAS,1.62
+13,LaJohntay Wester,WR,NYG,1.33
+13,Josiah Deguara,TE,SF,2.43
+13,Craig Reynolds,RB,TB,1.42
+13,Jermar Jefferson,RB,ARI,1.38
+13,Justin Shorter,WR,PHI,1.75
+13,Dayton Wade,WR,MIN,1.94
+13,Isaiah Neyor,WR,GB,1.82
+13,Kevin Coleman Jr.,WR,MIA,2.23
+13,Jalen Tolbert,WR,MIA,2.5
+13,Jared Wayne,WR,MIA,1.65
+13,AJ Henning,WR,MIA,1.42
+13,Wesley Grimes,WR,SF,2.0
+13,Brandin Cooks,WR,SF,3.75
+13,KhaDarel Hodge,WR,SF,1.99
+13,Tez Johnson,WR,TB,4.32
+13,Dalton Kincaid,TE,BUF,9.0
+13,Evan Engram,TE,DEN,5.78
+13,Nate Boerkircher,TE,JAX,4.15
+13,Ben Sinnott,TE,WAS,3.59
+13,Jalen Reagor,WR,MIA,1.53
+13,Bengals,DST,CIN,6.52
+13,Dolphins,DST,MIA,2.23
+13,Will Sheppard,WR,MIA,1.42
+13,Daniel Jones,QB,ATL,9.68
+13,Tre Watson,TE,MIA,1.4
+13,Ben Yurosek,TE,MIN,2.0
+13,Kyle Dixon,WR,NE,1.57
+13,Ryan Miller,WR,NE,2.78
+13,Jaleel McLaughlin,RB,LAC,2.76
+13,Dameon Pierce,RB,CHI,4.67
+13,Cody White,WR,MIN,3.41
+13,Cam Grandy,TE,CIN,2.15
+13,Josh Jacobs,RB,GB,14.45
+13,Carlos Washington Jr.,RB,MIA,1.71
+13,DJ Herman,RB,MIA,1.78
+13,DeeJay Dallas,RB,MIN,1.62
+13,Spencer Rattler,QB,NO,5.43
+13,Devin Singletary,RB,NYG,4.92
+13,MarShawn Lloyd,RB,GB,5.82
+13,Gregory Desrosiers,RB,NYG,1.61
+13,Keaton Mitchell,RB,LAC,3.25
+13,Austin Ekeler,RB,WAS,4.58
+13,Roschon Johnson,RB,CHI,2.98
+13,Salvon Ahmed,RB,CHI,3.28
+13,DJ Moore,WR,BUF,14.2
+13,Denzel Boston,WR,CLE,7.58
+13,Jordyn Tyson,WR,NO,8.54
+13,DeMario Douglas,WR,NE,8.08
+13,Caleb Douglas,WR,MIA,7.45
+13,Devaughn Vele,WR,NO,9.46
+13,Payne Durham,TE,TB,1.08
+13,Lions,DST,DET,4.15
+13,Bears,DST,CHI,5.53
+13,Cardinals,DST,ARI,2.63
+13,Browns,DST,CLE,4.33
+13,Jaylen Waddle,WR,DEN,10.3
+13,Rome Odunze,WR,CHI,12.79
+13,KC Concepcion Jr.,WR,CLE,8.87
+13,Khalil Shakir,WR,BUF,11.45
+13,Josh Cameron,WR,JAX,7.01
+13,Patrick Murtagh,TE,NO,1.34
+13,Jaguars,DST,JAX,4.59
+13,Kalif Raymond,WR,CHI,5.76
+13,Harrison Wallace III,WR,ARI,4.25
+13,Olamide Zaccheaus,WR,ATL,2.11
+13,Zach Wood,TE,NO,1.34
+13,Titans,DST,TEN,1.8
+13,Patriots,DST,NE,2.82
+13,Calvin Ridley,WR,TEN,4.92
+13,Darius Cooper,WR,PHI,5.29
+13,Brayden Willis,TE,SF,0.86
+13,Dohnte Meyers,WR,CIN,4.73
+13,Jahan Dotson,WR,ATL,6.62
+13,Zachariah Branch,WR,ATL,2.56
+13,Beaux Collins,WR,ATL,1.96
+13,Antwane Wells Jr.,WR,ATL,1.96
+13,John Metchie III,WR,CAR,3.33
+13,Travis Hunter,WR,JAX,2.73
+13,Demarcus Robinson,WR,SF,5.99
+13,Myles Price,WR,MIN,4.32
+13,Theo Wease Jr.,WR,LAC,2.85
+13,Jahdae Walker,WR,CHI,1.63
+13,Kaden Davis,WR,CHI,1.81
+13,Lil'Jordan Humphrey,WR,DEN,2.59
+13,Ke'Shawn Williams,WR,ARI,1.28
+13,Noah Thomas,WR,CIN,1.73
+13,Isaiah Bond,WR,CLE,1.76
+13,Xavier Guillory,WR,CLE,1.5
+13,Isaac TeSlaa,WR,DET,4.05
+13,Tay Martin,WR,DET,1.43
+13,DeAndre Carter,WR,DET,1.32
+13,Qadir Ismail,TE,CHI,1.51
+13,Drew Sample,TE,CIN,3.66
+13,Kevin Austin Jr.,WR,NO,3.67
+13,Darnell Mooney,WR,NYG,2.8
+13,Jalin Hyatt,WR,NYG,1.55
+13,Charlie Jones,WR,NYG,1.63
+13,Caden Prieskorn,TE,CIN,1.67
+13,Quentin Skinner,WR,PHI,2.7
+13,Erik Ezukanma,WR,PHI,1.75
+13,Zay Jones,WR,ARI,2.51
+13,William Wagner,TE,CIN,1.67
+13,Blake Whiteheart,TE,CLE,1.47
+13,Bub Means,WR,ARI,1.68
+13,Shedrick Jackson,WR,ARI,3.08
+13,Derius Davis,WR,LAC,1.3
+13,KeAndre Lambert-Smith,WR,LAC,2.83
+13,Brenen Thompson,WR,LAC,2.15
+13,Thomas Gordon,TE,DET,1.84
+13,Casey Washington,WR,CAR,2.3
+13,Austin Trammell,WR,JAX,1.6
+13,Trebor Pena,WR,JAX,1.75
+13,Tim Jones,WR,JAX,2.17
+13,Trey McBride,TE,ARI,13.64
+13,George Kittle,TE,SF,16.32
+13,Isaiah Likely,TE,NYG,12.98
+13,Harold Fannin Jr.,TE,CLE,11.67
+13,T.J. Hockenson,TE,MIN,12.45
+13,Jackson Meeks,TE,DET,2.5
+13,Mark Redman,TE,GB,2.25
+13,John Bates,TE,WAS,1.59
+13,Josh Allen,QB,BUF,23.91
+13,Caleb Williams,QB,CHI,20.58
+13,Trevor Lawrence,QB,JAX,20.82
+13,Adam Trautman,TE,DEN,3.78
+13,Nate Adkins,TE,DEN,3.47
+13,Tyler Conklin,TE,DET,2.33
+13,Miles Kitselman,TE,DET,1.84
+13,Jayden Daniels,QB,WAS,20.59
+13,Jared Goff,QB,DET,22.9
+13,Corey Kiner,RB,NE,4.2
+13,Jonathon Brooks,RB,CAR,4.64
+13,Samaje Perine,RB,CIN,7.09
+13,Tahj Brooks,RB,CIN,0.96
+13,Kentrel Bullock,RB,CIN,1.57
+13,Tyler Badie,RB,DEN,2.8
+13,Bauer Sharp,TE,TB,1.8
+13,Malik Nabers,WR,NYG,15.68
+13,Tetairoa McMillan,WR,CAR,12.53
+13,Luther Burden III,WR,CHI,14.31
+13,Stefon Diggs,WR,WAS,15.63
+13,Thomas Fidone II,TE,NYG,1.96
+13,Chris Manhertz,TE,NYG,1.3
+13,Sam LaPorta,TE,DET,11.65
+13,Hunter Henry,TE,NE,6.73
+13,Juwan Johnson,TE,NO,5.36
+13,Darren Waller,TE,CAR,5.5
+13,Dawson Knox,TE,BUF,3.51
+13,David Njoku,TE,LAC,3.88
+13,Stephen Carlson,TE,CHI,2.96
+13,Tommy Tremble,TE,CAR,3.77
+13,Elijah Higgins,TE,ARI,2.65
+13,Oscar Delp,TE,NO,1.31
+13,Johnny Mundt,TE,PHI,1.94
+13,Gavin Bartholomew,TE,MIN,4.29
+13,Charlie Woerner,TE,ATL,2.73
+13,Nick Muse,TE,ATL,2.02
+13,Kylen Granson,TE,TEN,1.72
+13,Joel Wilson,TE,TEN,1.72
+13,Justin Joly,TE,MIA,1.4
+13,Theo Johnson,TE,NYG,3.46
+13,Ben Mann,TE,NYG,1.53
+13,Chris Blair,WR,ATL,1.75
+13,Dylan Drummond,WR,ATL,2.3
+13,Mitchell Evans,TE,CAR,3.84
+13,Feleipe Franks,TE,CAR,0.66
+13,Ja'Tavion Sanders,TE,CAR,2.68
+13,Joshua Simon,TE,CAR,1.29
+13,Tanner Koziol,TE,JAX,1.73
+13,Broncos,DST,DEN,8.88
+13,Noah Fant,TE,NO,3.02
+13,Treyton Welch,TE,NO,1.18
+13,Matt Lauter,TE,NO,1.34
+13,Eli Stowers,TE,PHI,2.75
+13,Grant Calcaterra,TE,PHI,2.47
+13,Hayden Rucci,TE,PHI,2.12
+13,Rocco Underwood,TE,PHI,1.75
+13,Hunter Long,TE,ARI,1.43
+13,Teagan Quitoriano,TE,ARI,3.15
+13,Gunnar Helm,TE,TEN,5.51
+13,Oronde Gadsden II,TE,LAC,3.81
+13,Eli Raridon,TE,NE,4.41
+13,Giants,DST,NYG,2.97
+13,Chargers,DST,LAC,2.29
+13,Falcons,DST,ATL,0.57
+13,Saints,DST,NO,2.72
+13,CJ Dippre,TE,TB,1.54
+13,Evan Deckers,TE,TB,1.54
+13,Brenden Bates,TE,JAX,1.84
