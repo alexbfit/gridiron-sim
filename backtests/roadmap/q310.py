@@ -12,7 +12,7 @@ def job(arg):
     f, src = arg; pool = lambda cid, s: f"{PD[src]}/genlab_{cid}_{s}_400_avg.pkl"; lab = pickle.load(open(f, "rb")); cid = str(lab["cid"]); P = lab["P"]; keys = list(P); pos_ = {k: j for j, k in enumerate(keys)}; rows = []
     me = d[d.contest_id == cid]
     if not len(me): return rows
-    kind = "main" if src == "main" else ("early" if "Early" in lab.get("kind", "") else "afternoon")
+    kind = "main" if src == "main" else ("early" if "Early" in lab.get("kind", "") else ("sunmon" if "Sun-Mon" in lab.get("kind", "") else "afternoon"))
     rooms = d[(d.slate_id == me.slate_id.iloc[0]) & (d.max_per_user == 20) & (d.entry_fee == 3)]
     boards = [board(c) for c in rooms.contest_id]; boards = [b for b in boards if len(b[0]) >= 100]
     X = np.stack([np.asarray(lab["X"][k]["ss"], np.float32) for k in keys])
