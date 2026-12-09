@@ -4,6 +4,7 @@ bump = total + 1.1 (real totals beat the closing line by ~1.1-1.5 in 2024-26); s
 import sys, re
 src, dst, arm = sys.argv[1:4]; s = open(src).read()
 asof = arm.endswith("_asof"); arm = arm[:-5] if asof else arm   # T3-121, see the ASOF block at the end
+lk = arm[3:] if arm.startswith("lk_") else None; arm = "base" if lk else arm   # T3-126 (Q355): leak one input at a time
 m_old = "margin = np.random.normal(spread, MARGIN_SD, N)"; t_old = "tot = np.maximum(np.random.normal(total, TOTAL_SD, N), 17)"
 assert m_old in s and t_old in s
 if "split" in arm:
@@ -123,4 +124,17 @@ if asof:
     sn_old = '                ctx["snaps"][(r["player_id"], r["season"], r["week"])] = (r["offense_snaps"], float(r["offense_pct"] or 0))'
     assert sn_old in s
     s = s.replace(sn_old, '                if (int(r["season"]), int(r["week"])) < (int(season), int(week)): ' + sn_old.strip())
+# T3-126 (Q355) partial leaks: lk_logs = player logs leaked (team stats / snaps as-of); lk_snaps = snaps leaked; lk_team = team stats
+# leaked; lk_wk = player logs through the slate week itself (its own box score, nothing later), team / snaps as-of.
+if lk:
+    a_old = '    ctx["logs"] = logs\n'; sn_old = '                ctx["snaps"][(r["player_id"], r["season"], r["week"])] = (r["offense_snaps"], float(r["offense_pct"] or 0))'
+    assert a_old in s and sn_old in s
+    keep_logs = {"logs": "True", "wk": '(int(r["season"]), int(r["week"])) <= (int(season), int(week))'}.get(lk, '(int(r["season"]), int(r["week"])) < (int(season), int(week))')
+    keep_team = "True" if lk == "team" else '(int(r["season"]), int(r["week"])) < (int(season), int(week))'
+    s = s.replace(a_old, f"""    logs = [r for r in logs if {keep_logs}]
+    ctx["team"] = [r for r in ctx["team"] if {keep_team}]
+    ctx["logs"] = logs
+""")
+    if lk != "snaps":
+        s = s.replace(sn_old, '                if (int(r["season"]), int(r["week"])) < (int(season), int(week)): ' + sn_old.strip())
 open(dst, "w").write(s)
