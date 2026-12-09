@@ -110,6 +110,20 @@ if arm == "tdc":
     td_old = "tds = np.random.poisson(np.maximum(own, 0) / PTS_PER_TD)"
     assert td_old in s
     s = s.replace(td_old, "tds = np.maximum(np.round(np.maximum(-0.49 + 0.127 * np.maximum(own, 0), 0) + np.random.normal(0, 1, N) * np.sqrt(np.maximum(0.15 + 0.018 * np.maximum(own, 0) - 1 / 12, 0.05))), 0).astype(int)")
+# T3-127 (Q358) absorb: when a modeled receiver is inactive in a draw, teammates absorb only 20% of his target share (nflverse 2022-26:
+# full proportional absorption raises share MAE 8-12%; best fit absorbs .2, same position); the other 80% goes to the "other" bucket
+# (replacements). Live: sh / (sum of active shares + other) hands teammates 100%.
+if arm == "absorb":
+    ab_old = """                sh = lognoise(mu, sd, N) * np.stack([act[s["site_player_id"]] for s in recv], 1)
+                other_sh = float(np.clip(1 - mu.sum(), *OTHER_TGT))
+                sh = sh / (sh.sum(1, keepdims=True) + other_sh)
+                tgts = allocate(targets_total, np.concatenate([sh, np.full((N, 1), other_sh)], 1))[:, :P]"""
+    assert ab_old in s
+    s = s.replace(ab_old, """                _full = lognoise(mu, sd, N); _a = np.stack([act[s["site_player_id"]] for s in recv], 1); sh = _full * _a
+                _miss = (_full * (1 - _a)).sum(1, keepdims=True)
+                other_sh = float(np.clip(1 - mu.sum(), *OTHER_TGT))
+                sh = sh / (sh.sum(1, keepdims=True) + other_sh + 0.8 * _miss)
+                tgts = allocate(targets_total, np.concatenate([sh, 1 - sh.sum(1, keepdims=True)], 1))[:, :P]""")
 # T3-121 ASOF (every arm whose name ends in "_asof"): load_context fetches whole seasons of player_game_stats, team_game_stats and
 # player_snaps with no week filter, so a re-sim of a past week sees that week's own box scores and every later one (live runs are
 # unaffected: the future doesn't exist yet). Keep only rows strictly before the slate's (season, week).
