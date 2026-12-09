@@ -1,0 +1,51 @@
+"""Q443: live room decisions re-checked on 3 independent ranking-draw sets (d0 = lab X['ss'], d1/d2 = track 3 q443 ss2/ss3, same ladders and copula).
+Means: ss (draws rescaled to the lab SS mean) or props (rescaled per player to props mean: main X['props'], labx X['pp']). Pools: existing avg pools (only the k3 ranking changes).
+Kinds: main (T3-75), sunmon, early (q400 labx). Plans top20 (distinct) vs t3x4+8 in $3 20-max rooms. argv seeds."""
+import os, sys, glob, pickle, numpy as np, pandas as pd
+from multiprocessing import Pool
+from q279 import selc, board, prize, d
+SEEDS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "7,11,13").split(",")]
+I = np.arange(20); PL = {"top20": I, "t3x4+8": np.r_[np.tile(I[:3], 4), I[3:11]]}
+SRC = [(f, "main") for f in sorted(glob.glob("/home/user/t375b/labs/lab_*.pkl"))] + [(f, "x") for f in sorted(glob.glob("/home/user/labx/lab_*.pkl"))]
+def job(arg):
+    f, src = arg; lab = pickle.load(open(f, "rb")); rows = []
+    if src == "main": kind, pk, dd, pdir = "main", "props", "/mnt/project-files/research/t375/draws", "/home/user/t375p/pools"
+    else:
+        if not lab.get("q400"): return rows
+        kind = "early" if "Early" in lab.get("kind", "") else ("sunmon" if "Sun-Mon" in lab.get("kind", "") else None); pk, dd, pdir = "pp", "/mnt/project-files/research/labx/draws", "/home/user/labx/gen/lab"
+        if kind is None: return rows
+    cid = str(lab["cid"]); P = lab["P"]; keys = list(P); pos_ = {k: j for j, k in enumerate(keys)}; me = d[d.contest_id == cid]
+    if not len(me) or not os.path.exists(f"{dd}/draws_{cid}.npz"): return rows
+    z = np.load(f"{dd}/draws_{cid}.npz"); assert list(z["ids"]) == keys, cid
+    rooms = d[(d.slate_id == me.slate_id.iloc[0]) & (d.max_per_user == 20) & (d.entry_fee == 3)]; bds = [b for b in (board(c) for c in rooms.contest_id) if len(b[0]) >= 100]
+    if not bds: return rows
+    act = lambda i: (P[i].get("act_fix") if P[i].get("act_fix") is not None else P[i]["act"]) or 0
+    X0 = np.stack([np.asarray(lab["X"][k]["ss"], np.float32) for k in keys]); ssm = X0.mean(1); ppm = np.array([float(np.mean(lab["X"][k][pk])) for k in keys])
+    D = {"d0": X0, "d1": z["ss2"].T.astype(np.float32), "d2": z["ss3"].T.astype(np.float32)}
+    for s in SEEDS:
+        g = f"{pdir}/genlab_{cid}_{s}_400_avg.pkl"
+        if not os.path.exists(g): continue
+        L = [tuple(c) for c in pickle.load(open(g, "rb"))["cands"]]; Lj = np.array([[pos_[i] for i in c] for c in L]); A = np.array([sum(act(i) for i in c) for c in L])
+        for dn, Xd in D.items():
+            mu = np.maximum(Xd.mean(1), 1e-6)
+            for mn, tgt in (("ss", ssm), ("props", ppm)):
+                X = Xd * (tgt / mu)[:, None]; T = sum(X[Lj[:, c]] for c in range(9)).T; k50 = selc(L, T.mean(0) + 3 * T.std(0), 50)
+                if len(k50) < 20: continue
+                for pl, ix in PL.items():
+                    a = A[np.array(k50[:20])][ix]
+                    for pts, pay in bds: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, draw=dn, means=mn, plan=pl, prize=prize(a, pts, pay).sum(), cost=60.0))
+    return rows
+if __name__ == "__main__":
+    rows = []
+    with Pool(int(os.environ.get("NP", 1))) as p:
+        for r in p.imap_unordered(job, SRC): rows += r
+    df = pd.DataFrame(rows); df.to_pickle("/home/user/q182/q443.pkl"); df = df[df.yr.isin(["2024", "2025"])]
+    def roi(q):
+        t = q.groupby("date").agg(p=("prize", "sum"), c=("cost", "sum")); return t.p.sum() / t.c.sum() - 1, (t.p.sum() - t.p.max()) / (t.c.sum() - t.c[t.p.idxmax()]) - 1
+    for (k, mn), g in df.groupby(["kind", "means"]):
+        for dn, h in g.groupby("draw"):
+            s = f"{k:6} {mn:5} {dn}: "
+            for y, q in h.groupby("yr"):
+                r = {pl: roi(qq) for pl, qq in q.groupby("plan")}; s += f"{y} t3x4+8 {r['t3x4+8'][0]:+.0%} ({r['t3x4+8'][1]:+.0%}) distinct {r['top20'][0]:+.0%} | "
+            r = {pl: roi(qq) for pl, qq in h.groupby("plan")}; s += f"pooled t3x4+8 {r['t3x4+8'][0]:+.0%} ({r['t3x4+8'][1]:+.0%}) distinct {r['top20'][0]:+.0%}"
+            print(s)
