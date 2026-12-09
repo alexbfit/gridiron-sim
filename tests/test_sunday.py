@@ -55,7 +55,7 @@ def test_ext_projections_props_file(db, tmp_path):
     import ext_projections
     flags, info = ext_projections.choose(ext_projections.Rest(), "DK-2026-03-main", "props", str(tmp_path))
     assert info["setup"] == "props" and info["players"] >= 150 and info["rbs_adjusted"] >= 30
-    assert "--ext-sim 0.55" in flags and "--max-te 1" in flags and "--min-uniq 3" in flags
+    assert "--ext-sim 0.85" in flags and "--max-te 1" in flags and "--min-uniq 3" in flags
     rows = list(csv.DictReader(open(tmp_path / "props_rbadj.csv")))
     assert set(rows[0]) == {"Name", "Team", "Pos", "Proj"}
     # the RB rule is bounded to +/-15%
