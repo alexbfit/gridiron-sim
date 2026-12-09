@@ -1,0 +1,70 @@
+/home/user/gridiron-sim/backtests/sabersim/injtags.py:22: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["use"] = d.targets.fillna(0) + np.where(d.position == "RB", d.carries.fillna(0), 0)
+/home/user/gridiron-sim/backtests/sabersim/injtags.py:22: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["use"] = d.targets.fillna(0) + np.where(d.position == "RB", d.carries.fillna(0), 0)
+166405283
+166405285
+166405308
+166405328
+166468385
+166468393
+166808627
+166896805
+166896807
+166896827
+166896839
+167279115
+167279117
+167279137
+167331736
+167331748
+167331750
+167503548
+167659840
+167659842
+167659872
+167688582
+167688584
+167884733
+168027064
+168027066
+168027084
+168071775
+168258049
+168371719
+168371721
+168371740
+168403541
+168403544
+168621693
+168635118
+168722587
+168722601
+168774788
+168774790
+168979820
+169078236
+169078238
+169138691
+169138722
+169138724
+169461496
+169461498
+169461515
+169522078
+169522080
+169692474
+169694505
+mean within-game Spearman proj vs act 0.561
+150 base   top-1% per entry 0.0158  solo3  11  prize     19452  med best 0.34%
+150 w0.5   top-1% per entry 0.0135  solo3  11  prize     16691  med best 0.53%
+150 solo3  top-1% per entry 0.0162  solo3  14  prize     17227  med best 0.58%
+150 p3     top-1% per entry 0.0162  solo3  13  prize     18819  med best 0.28%
+20 base    top-1% per entry 0.0217  solo3   1  prize      2497  med best 3.10%
+20 w0.5    top-1% per entry 0.0132  solo3   1  prize      1759  med best 6.18%
+20 solo3   top-1% per entry 0.0179  solo3   1  prize      1808  med best 6.56%
+20 p3      top-1% per entry 0.0198  solo3   1  prize      2354  med best 5.61%
+3 base     top-1% per entry 0.0063  solo3   0  prize       266  med best 16.65%
+3 w0.5     top-1% per entry 0.0126  solo3   0  prize       224  med best 24.93%
+3 solo3    top-1% per entry 0.0189  solo3   1  prize       324  med best 33.12%
+3 p3       top-1% per entry 0.0126  solo3   0  prize       280  med best 21.38%
