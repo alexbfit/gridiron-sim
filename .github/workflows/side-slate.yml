@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       group:
-        description: "DraftKings DraftGroupId (classic slate)"
+        description: "DraftKings DraftGroupId (classic slate), or early / afternoon / sunmon to look up this week's group by its lobby suffix"
         required: true
       slate_type:
         description: "slate key suffix, e.g. thu, sat, tg (not main)"
@@ -53,6 +53,20 @@ jobs:
         run: |
           case "$STYPE" in main|"") echo "slate_type must not be main or empty"; exit 1;; esac
           echo "$STYPE" | grep -Eq '^[a-z0-9]{1,12}$' || { echo "slate_type: lowercase letters/digits only"; exit 1; }
+          case "$GROUP" in
+            early|afternoon|sunmon)
+              G=$(cd jobs && python - "$GROUP" <<'PY'
+          import sys
+          from fetch_dk_salaries import list_groups
+          want = {"early": "(Early Only)", "afternoon": "(Afternoon Only)", "sunmon": "(Sun-Mon)"}[sys.argv[1]]
+          gs = sorted([g for g in list_groups() if g["contest_type"] == 21 and g["suffix"] == want and g["start"]], key=lambda g: g["start"])
+          for g in gs: print(f"  candidate {g['id']} {g['suffix']} {g['start']} games {g['games']}", file=sys.stderr)
+          print(gs[0]["id"] if gs else "")
+          PY
+              )
+              [ -n "$G" ] || { echo "no $GROUP draft group in the lobby"; exit 1; }
+              echo "resolved $GROUP -> draft group $G"; GROUP=$G; echo "GROUP=$G" >> "$GITHUB_ENV";;
+          esac
           echo "$GROUP" | grep -Eq '^[0-9]{5,8}$' || { echo "group must be a DraftGroupId number"; exit 1; }
       - name: Download DraftKings salaries
         run: |
@@ -102,8 +116,19 @@ jobs:
           SS=$(python jobs/ext_projections.py --slate-key "$KEY" --out-dir "$RUNNER_TEMP/side" --json "$RUNNER_TEMP/side/setup.json") || SS=""
           echo "projection setup flags: ${SS:-<none: props + sim defaults>}"
           python jobs/build_lineups.py --slate-key "$KEY" --contest gpp --n 50 --candidates 8 --stack 2 --bringback \
-            --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 $SS \
+            --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 $SS \
             --out "$RUNNER_TEMP/side/DK_${KEY}_lineups.csv" --json "$RUNNER_TEMP/side/DK_${KEY}_lineups.json" --save
+      - name: Print the lineups (cloud threads can't download artifacts)
+        if: ${{ always() }}
+        run: |
+          J="$RUNNER_TEMP/side/DK_${KEY}_lineups.json"
+          [ -f "$J" ] && python - "$J" <<'PY' || echo "no lineups json"
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          for i, l in enumerate(d.get("lineups", []), 1):
+              names = [p.get("name") or p.get("player_name") for p in l.get("players", [])]
+              print(f"LU {i:2} proj {l.get('proj', l.get('mean', 0)):.2f} sal {l.get('salary', 0)} | " + ", ".join(map(str, names)))
+          PY
       - name: Upload the lineups (download from this run's Summary page -> Artifacts)
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
