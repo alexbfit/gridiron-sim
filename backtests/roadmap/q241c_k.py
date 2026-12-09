@@ -24,7 +24,7 @@ for _, c in idx.iterrows():
         if len(sc) < 20: continue
         for arm, ix in ARMS.items():
             pz = prize(sc[ix], pts, pay); rows.append(dict(W=c.W, seed=seed, cid=c.contest_id, N=len(pts), arm=arm, prize=pz.sum(), cost=60.0))
-d = pd.DataFrame(rows); print("2026 $3 20-max rooms:", d.cid.nunique(), "weeks", sorted(d.W.unique()))
+d = pd.DataFrame(rows); d.to_pickle("/home/user/q182/q241e.pkl"); print("2026 $3 20-max rooms:", d.cid.nunique(), "weeks", sorted(d.W.unique()))
 rng = np.random.default_rng(1)
 for arm in ARMS:
     g = d[d.arm == arm]; by = g.groupby("W")[["prize", "cost"]].sum(); ws = by.index.values
