@@ -21,7 +21,7 @@ def cum(NF, top=0.25):
     PAY = np.zeros(int(NF * 1.2) + 10); PAY[:m] = w * 18.27 * NF
     return np.concatenate([[0], np.cumsum(PAY)])
 CUMS = {NF: cum(NF) for NF in NFS}
-G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_synthk2_{SEASON}.pkl"), "rb")); acc = {}
+G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_synthk2{os.environ.get('SUF', '')}_{SEASON}.pkl"), "rb")); acc = {}
 for gi, (g, v) in enumerate(sorted(G.items())):
     if gi % 2 != HALF: continue
     pls = v["pl"]; so = price_fit.price(pls, zlib.crc32(g.encode()))
