@@ -1,0 +1,43 @@
+    L, zz, pf, o97, ow = cachez[key]; ac = np.array(act, np.float32); A = 1.5 * ac[L[:, 0]] + ac[L[:, 1:]].sum(1); NF = z["NF"]
+
+    o1 = pick(o97, zz, None, 3, min_uniq=1); s3 = script3(X, L, zz, pl)
+    fA = z["pts"]; pay = z["pay"]; rng = np.random.default_rng(int(z["cid"]) % 100000)
+    for S in (200, 1000):
+        if S > NF // 2: continue
+        bl = np.array_split(np.arange(NF), S); pS = np.array([pay[b].sum() for b in bl]) * S / NF / FEE2[z["cid"]]  # in entry-fee units
+        def room(lus):
+            f = np.sort(fA[rng.choice(NF, S - len(lus), replace=False)])[::-1]
+            Ap = A[np.asarray(lus)]; allp = np.sort(np.concatenate([f, Ap]))[::-1]; out = []
+            for a in Ap:
+168774790 2024_07_a0b429ad 7124
+168979820 2024_07_a0b429ad 1569
+169078236 2024_08_9b5367d7 3955
+169078238 2024_08_9b5367d7 9503
+169138691 2024_08_9a263061 1185
+169138722 2024_08_fb521780 3545
+169138724 2024_08_fb521780 7107
+169461496 2024_09_db189461 3955
+169461498 2024_09_db189461 9504
+169461515 2024_09_7c2d09c5 1187
+169522078 2024_09_84d2187a 3932
+169522080 2024_09_84d2187a 7098
+169692474 2024_09_db189461 1969
+169694505 2024_09_db189461 5084
+
+room size 200  (contests 53, 100 field draws each)
+                   prize   solo3    any3     win  any3_d_vs_A  games_better  games_worse
+arm                                                                                     
+A 3x1room         2.3864  0.0336  0.0336  0.0036       0.0000             0            0
+B top1x3rooms     2.7353  0.0417  0.0185  0.0077      -0.0151             1            5
+C 3 spread        2.4691  0.0332  0.0332  0.0055      -0.0004             2            3
+D script3 spread  2.3995  0.0270  0.0270  0.0057      -0.0066             7            5
+
+room size 1000  (contests 32, 100 field draws each)
+                   prize  solo3  any3  win  any3_d_vs_A  games_better  games_worse
+arm                                                                               
+A 3x1room         2.0999    0.0   0.0  0.0          0.0             0            0
+B top1x3rooms     1.8827    0.0   0.0  0.0          0.0             0            0
+C 3 spread        2.1018    0.0   0.0  0.0          0.0             0            0
+D script3 spread  1.7129    0.0   0.0  0.0          0.0             0            0
+
+[exited with code 0]
