@@ -738,3 +738,15 @@ genrs.py: 400-candidate pools generated on re-sim old vs new matrices (proj = th
 - old/new (rank only on the fixed sim): n150 -0.4, 0.0, 87 vs 82; n50 +0.2, +0.4, 40 vs 28; n20 0.0, 0.0, 23 vs 15.
 - new/old: about 0 everywhere, top.1% 78 / 31 / 13.
 Verdict: the fix makes the sim match reality: opponents' offense link .04 -> .16 (real .22), DST-own links toward negative, team-score corr -0.25 -> ~+0.05. Pick effect at 5 seeds is neutral on gap and top-5, and slightly positive on top-0.1% hits, mostly through ranking (n50 40 vs 28, n20 23 vs 15). Generating on it adds nothing, and the n20 top-5 is -1.8 (t -1.2). Not a breakthrough. It is a principled calibration fix that is pick-neutral to slightly positive; it becomes a PR candidate (MARGIN_SD 12.5, TOTAL_SD 13.0 in jobs/simulate.py) if Alex wants calibration fixes that don't hurt picks. Next: Q212 arms (spread-dependent link; totals +1).
+
+## T3-95 (Q212) re-sim arms: SDs by spread size, totals +1.1 (12/9 ~05:08Z)
+These arms came out of the t3-resim workflow, built on the fly by backtests/track3/resim_patch.py (jobs/ itself is never edited), all with seed 7:
+- bump: new SDs plus total +1.1
+- split: TOTAL/MARGIN 13.1/12.3 for |spread| < 7 and 11.3/13.8 for >= 7
+- splitbump: both
+t395.py ranks the genrs 'old' pools (5 seeds, n 55) and the live 400 pools (3 seeds, n 31) on each matrix, vs re-sim old. Read as gap | top5 | top.1% hits.
+- new (Q203): gen n50 +0.2 | +0.4 | 40 vs 28; gen n20 0.0 | 0.0 | 23 vs 15; live n50 +2.2 | +0.8 | 8 vs 4.
+- bump: gen n50 -0.2 | -1.2 | 30; gen n20 +0.2 | -2.6 (t -2.2) | 20; live n20 -2.0 | -2.6.
+- split: gen n150 +1.3 (t 1.9) | +0.3 | 80 vs 82; gen n50 -0.6 | -1.5 | 30; gen n20 -1.1 | -2.2 (t -2.3) | 12.
+- splitbump: worst, gen n50 -2.9 (t -2.4) | -2.7 | 22.
+Verdict: REJECTED, all three. Both refinements are real in the data (roadmap Q205), but each makes picks worse than the plain SD fix, and the combination is worst. Q203's plain fix (12.5 / 13.0) stays the only candidate.
