@@ -58,6 +58,21 @@ jobs:
         run: |
           case "$STYPE" in main|"") echo "slate_type must not be main or empty"; exit 1;; esac
           echo "$STYPE" | grep -Eq '^[a-z0-9]{1,12}$' || { echo "slate_type: lowercase letters/digits only"; exit 1; }
+          if [ "$GROUP" = "list" ]; then
+            cd jobs && python - <<'PY'
+          from fetch_dk_salaries import lobby, list_groups
+          d = lobby(); gs = sorted([g for g in list_groups(data=d) if g["contest_type"] == 21 and g["start"]], key=lambda g: g["start"])
+          cs = d.get("Contests", [])
+          for g in gs:
+              mine = [c for c in cs if int(c.get("dg") or 0) == g["id"]]
+              print(f"GROUP {g['id']} '{g['suffix']}' start {g['start']:%a %m/%d %H:%M} ET games {g['games']} tag {g['tag']} contests {len(mine)}")
+              for c in sorted(mine, key=lambda c: (float(c.get("a") or 0), -int(c.get("m") or 0))):
+                  fee, mx, mec = float(c.get("a") or 0), int(c.get("m") or 0), int(c.get("mec") or 0)
+                  if 1 <= fee <= 5 and mec >= 20 or (fee == 3 and mec == 20):
+                      print(f"  ROOM {c.get('id')} ${fee:g} max {mx} per-user {mec} entered {c.get('nt')} | {c.get('n')}" + ("  <-- $3 20-max" if fee == 3 and mec == 20 else ""))
+          PY
+            exit 1
+          fi
           case "$GROUP" in
             early|afternoon|sunmon)
               G=$(cd jobs && python - "$GROUP" <<'PY'
