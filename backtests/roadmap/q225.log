@@ -1,0 +1,10 @@
+RB n 639 b (target-share delta, carry-share delta): [-19.7  -7.7]  corr res~dts -0.07 res~dcs -0.113
+TE n 426 b (target-share delta, carry-share delta): [-12.7 124.7]  corr res~dts -0.091 res~dcs 0.04
+WR n 1063 b (target-share delta, carry-share delta): [ 8.9 20.7]  corr res~dts 0.019 res~dcs 0.028
+2024 shrink 1.0: games 192  within-game Spearman proj 0.5226 -> trend-shifted 0.5298 (+0.0072); nonzero-feature share 0.68
+2024 shrink 0.5: games 192  within-game Spearman proj 0.5226 -> trend-shifted 0.5271 (+0.0045); nonzero-feature share 0.68
+hold wk 10-18 (fit wk 4-9): Spearman 0.5386 -> 0.5550 (+0.0163); fit b: {'RB': [-27.5, -6.5], 'TE': [-10.8, 247.1], 'WR': [-2.3, 79.8]}
+  hold, shift only ('RB',): +0.0046
+  hold, shift only ('WR',): +0.0054
+  hold, shift only ('TE',): +0.0065
+reverse: fit wk 10-18, hold wk 4-9: 0.5090 -> 0.5164 (+0.0075); b: {'RB': [-16.9, -8.3], 'TE': [-12.7, 109.4], 'WR': [12.1, 2.1]}
