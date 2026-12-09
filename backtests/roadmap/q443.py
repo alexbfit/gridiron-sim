@@ -47,6 +47,9 @@ def job(arg):
                 placv = np.isin(tmv, list(pl))
                 for sh in (1, 2):
                     MO.append((f"night{sh}", np.where(off & nightv, ppm * (Tv - sh) / Tv, ppm))); MO.append((f"dayp{sh}", np.where(off & placv, ppm * (Tv - sh) / Tv, ppm)))
+            if "ppfix" in os.environ.get("MEANS", ""):  # Q475 fix: unmatched (non-main) players carry SS means; put them on the props level with 2024 day-player props/SS ratios
+                unm = np.array([np.array_equal(np.asarray(lab["X"][k]["sm"]), np.asarray(lab["X"][k]["ss"])) for k in keys]) if kind != "main" else np.zeros(len(keys), bool)
+                PF = {"QB": .95, "RB": .80, "WR": .90, "TE": .90}; MO.append(("ppfix", np.where(unm, ssm * np.array([PF.get(q, 1.0) for q in posv]), ppm)))
             for mn, tgt in [(a, b) for a, b in MO if a in os.environ.get("MEANS", "ss,props").split(",")]:
                 X = Xd * (tgt / mu)[:, None]; T = sum(X[Lj[:, c]] for c in range(9)).T; k50 = selc(L, T.mean(0) + 3 * T.std(0), 50)
                 if len(k50) < 20: continue
