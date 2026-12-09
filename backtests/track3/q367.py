@@ -4,11 +4,15 @@ breaks opponent/game links), q367_game (one shuffle per game: keeps game links, 
 import os, sys, runpy, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rslib, t3lib
+_orig = rslib.resim
 _cache = {}
 def resim(W, arm):
     if (W, arm) in _cache: return _cache[(W, arm)]
     b, P, M = t3lib.week(W); rng = np.random.default_rng(1000 + W); n = len(next(iter(M.values())))
-    v = arm.replace("q367_", "")
+    v = arm.replace("q367_", ""); src = None
+    if "@" in v: v, src = v.split("@")
+    if not arm.startswith("q367_"): return _orig(W, arm)
+    if src: M = _orig(W, src)
     if v == "live": X = M
     elif v == "ind": X = {i: x[rng.permutation(n)] for i, x in M.items()}
     else:
