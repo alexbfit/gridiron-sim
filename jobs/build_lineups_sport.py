@@ -145,7 +145,7 @@ def main(argv=None):
     ap.add_argument("--set", action="append", default=[], help="name=projection override")
     ap.add_argument("--seed", type=int)
     ap.add_argument("--lines", help="NBA: game lines CSV (jobs/sports/nba_lines.py) for the game-context correlations")
-    ap.add_argument("--ctx", type=float, default=1.0, help="NBA: scale of the game-context correlation table (0 = off)")
+    ap.add_argument("--ctx", type=float, default=0.0, help="NBA: scale of the role correlation table (0 = off, default; see sports/sim.py)")
     ap.add_argument("--own-tie", type=float, default=0.0,
                     help="NBA: break near-ties (within this many points of the ranking stat) by lower projected ownership")
     ap.add_argument("--out")

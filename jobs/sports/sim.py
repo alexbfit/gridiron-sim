@@ -10,12 +10,14 @@ measured on the archive itself (jobs/sports/corr_est.py):
   NHL   same even-strength line F-F +.25 / D-F +.06 / D-D +.08, same team skaters +.03..+.05, G vs opposing skaters -.2 (F) / -.14 (D)
   TEN / MMA   opponents -.85 / -.80 (one wins)        LOL  teammates +.58, players vs the opposing TEAM slot -.5
   F1    teammates +.15                                WNBA / CBB / CFB  ~0 (measured -.01..+.03; not modelled)
-  NBA   game-context table NBA_CTX (below): pairs by team (same / opponent) x role (S = top-3 projection on his team,
+  NBA   ~0 by default. Optional (ctx > 0): role table NBA_CTX (below): pairs by team (same / opponent) x role (S = top-3 projection on his team,
         R = 4th-6th, B = the rest) x the game's closing |spread| (close <= 4, mid <= 8, big). Measured as copula
         correlations of SaberSim quantile-curve normal scores on the 2024-25 archive (backtests/nba/copula.py):
         same-team bench vs star -.11, bench vs rotation -.07, opponents' stars +.02 and opponents' benches +.05
         (minutes trade-offs: one side's starters sitting is the bench's gain). Replicated on 2025-26; the |spread|
         gradient and the game total (pace) showed no stable pair effect, so the table is flat across spreads.
+        Real-field backtest (backtest.py ctx1_* modes): neutral on 2024-25 (119 slates) and slightly worse on the
+        2025-26 + 2026-27 hold-out (212 slates, 20-max prize/cost -0.35 +- 0.21 vs the live build), so it is OFF.
   UFL / NFL   DST vs the opposing offense -.15; NFL QB with his own pass catchers +.3 (from the NFL engine)
 
 sim_matrix(slate, n) -> (idx array of simulated players, draws[n_players, n]) ; players with proj 0 are skipped.
@@ -88,8 +90,8 @@ def _nba_ctx(ps: list[dict], R: np.ndarray, same_team: np.ndarray, opp_m: np.nda
                 R[i, j] = R[j, i] = scale * v[sb[i]]
 
 
-def corr_matrix(sport: str, ps: list[dict], ctx: float = 1.0) -> np.ndarray:
-    """ctx scales the NBA game-context table (0 = off, the pre-12/2026 behaviour)."""
+def corr_matrix(sport: str, ps: list[dict], ctx: float = 0.0) -> np.ndarray:
+    """ctx scales the NBA role table NBA_CTX (0 = off, the default: it did not improve real-field results)."""
     n = len(ps)
     R = np.eye(n, dtype=np.float64)
     if n < 2:
@@ -185,7 +187,7 @@ def quantile_curve(p: dict) -> tuple[np.ndarray, np.ndarray]:
     return probs, vals
 
 
-def sim_matrix(slate: dict, n: int = 10000, seed: int | None = None, players: list[dict] | None = None, ctx: float = 1.0):
+def sim_matrix(slate: dict, n: int = 10000, seed: int | None = None, players: list[dict] | None = None, ctx: float = 0.0):
     """Correlated score draws for every projected player. Returns (players_simulated, draws[np, n], mean_shift)."""
     rng = np.random.default_rng(seed)
     ps = players if players is not None else [p for p in slate["players"] if p["proj"] > 0]

@@ -38,7 +38,7 @@ ROOT = JOBS.parent
 ET = ZoneInfo("America/New_York")
 sys.path.insert(0, str(JOBS))
 
-DEFAULTS = dict(n=20, rank="p98", stack="3", max_exp=0.35, min_uniq=3, sims=5000, candidates=4, ctx=1.0, own_tie=0.0)
+DEFAULTS = dict(n=20, rank="p98", stack="3", max_exp=0.35, min_uniq=3, sims=5000, candidates=4, ctx=0.0, own_tie=0.0)
 
 
 def today_et() -> str:

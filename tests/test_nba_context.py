@@ -36,21 +36,21 @@ def test_ctx_table_sets_teammate_and_opponent_pairs_by_role_and_spread():
     s = _with_lines(fake_slate("NBA", teams=2, per_team=9), 12.0)
     ps = s["players"]
     role = nba_roles(ps)
-    R = corr_matrix("NBA", ps)
-    R0 = corr_matrix("NBA", ps, ctx=0)
+    R = corr_matrix("NBA", ps, ctx=1)
+    R0 = corr_matrix("NBA", ps)                              # default: off (backtest neutral / slightly worse)
     assert np.allclose(R0, np.eye(len(ps)))
     i = next(k for k, p in enumerate(ps) if p["team"] == "T0" and role[k] == "S")
     j = next(k for k, p in enumerate(ps) if p["team"] == "T0" and role[k] == "B")
     o = next(k for k, p in enumerate(ps) if p["team"] == "T1" and role[k] == "S")
     assert R[i, j] == NBA_CTX[(True, "BS")][2] < 0          # big spread: star vs his own bench
     assert R[i, o] == NBA_CTX[(False, "SS")][2] > 0         # big spread: the two starting groups sit together
-    close = corr_matrix("NBA", _with_lines(fake_slate("NBA", teams=2, per_team=9), 2.0)["players"])
+    close = corr_matrix("NBA", _with_lines(fake_slate("NBA", teams=2, per_team=9), 2.0)["players"], ctx=1)
     assert close[i, o] == NBA_CTX[(False, "SS")][0]
 
 
 def test_ctx_sim_keeps_means_and_produces_the_negative_bench_star_correlation():
     s = _with_lines(fake_slate("NBA", teams=2, per_team=9), 12.0)
-    ps, D = sim_matrix(s, 20000, seed=3)
+    ps, D = sim_matrix(s, 20000, seed=3, ctx=1)
     for k, p in enumerate(ps):
         assert abs(D[k].mean() - p["proj"]) < 0.02 * p["proj"] + 0.05
     role = nba_roles(ps)
@@ -83,3 +83,23 @@ def test_own_tie_only_reorders_near_ties():
     assert [c["p98"] for c in base] == [360.4, 360.1, 350.0]
     tie = select(s, ps, D, [c_low, c_tie, c_hi], Opts(n=3, rank="p98", max_exp=1.0, min_uniq=1, own_tie=1.0), fill=False)
     assert [c["p98"] for c in tie] == [360.1, 360.4, 350.0]     # the lower-owned near-tie goes first, the 350 stays last
+
+
+def test_nba_daily_with_lines_reports_them_and_runs_the_options(tmp_path, monkeypatch):
+    from test_sports import NBA_DK, NBA_PROPS
+    from sports import nba_daily
+    monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY", raising=False)
+    lines = tmp_path / "in_lines.csv"
+    lines.write_text("date,away_team,home_team,home_spread,total,home_ml,away_ml,source\n"
+                     "2026-10-21,BOS,NY,-2.5,221.5,-135,115,t\n2026-10-21,LAL,GS,-6.5,229,-250,200,t\n"
+                     "2026-10-21,DEN,OKC,-4,226.5,-170,145,t\n2026-10-21,MIL,PHI,3,218,135,-160,t\n")
+    out = tmp_path / "out"
+    rc = nba_daily.main(["--dk", str(NBA_DK), "--props-json", str(NBA_PROPS), "--date", "2026-10-21", "--out-dir", str(out),
+                         "--seed", "3", "--sims", "600", "--props-sims", "2000", "--candidates", "2", "--lines", str(lines),
+                         "--ctx", "1", "--own-tie", "1"])
+    assert rc == 0
+    rep = (out / "README.md").read_text()
+    assert "## Game lines" in rep and "LAL@GS | -6.5 | 229" in rep
+    txt = (out / "lineups.txt").read_text()
+    assert "game lines: " in txt and "own " in txt
+    assert len((out / "lineups.csv").read_text().strip().splitlines()) == 21
