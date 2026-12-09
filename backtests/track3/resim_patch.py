@@ -147,6 +147,15 @@ if arm == "pvol":   # T3-135 (Q365): scale each team's pass rate by props QB pas
     assert pr_old in s
     s = s.replace(pr_old, '            pass_rate = np.clip(T["pass_rate"] * _PVOL.get("%d-%s" % (int(week), team), 1.0) - WIND_PASS_RATE')
     s = s.replace("def simulate(slate, salaries, ctx, n_sims, seed=None):", "_PVOL = %r\n\ndef simulate(slate, salaries, ctx, n_sims, seed=None):" % _pv)
+if arm.startswith("dsto"):   # T3-142 (Q397): DST also loses with the opponent's passing yards (z within the game's draws), K pts per sd
+    _K = {"dsto15": 1.5, "dsto3": 3.0}[arm]
+    i0 = '    team_pts_sim, team_sacks, team_ints, team_fum = {}, {}, {}, {}   # what the DEFENSE will need'
+    i1 = '            team_fum[team] = np.random.binomial(np.round(plays).astype(int), 0.006)\n'
+    i2 = '            dk = base + pa_tier(np.round(pa))\n'
+    assert i0 in s and i1 in s and i2 in s
+    s = s.replace(i0, i0 + "\n    team_pyds = {}")
+    s = s.replace(i1, i1 + "            team_pyds[team] = np.asarray(pass_yds, float) * np.ones(N)\n")
+    s = s.replace(i2, i2 + "            _py = team_pyds[opp]; dk = dk - %s * (_py - _py.mean()) / max(_py.std(), 1e-6)\n" % _K)
 if lk:
     a_old = '    ctx["logs"] = logs\n'; sn_old = '                ctx["snaps"][(r["player_id"], r["season"], r["week"])] = (r["offense_snaps"], float(r["offense_pct"] or 0))'
     assert a_old in s and sn_old in s
