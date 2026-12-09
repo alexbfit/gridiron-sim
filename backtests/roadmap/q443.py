@@ -32,7 +32,12 @@ def job(arg):
     for s in SEEDS:
         g = f"{pdir}/genlab_{cid}_{s}_400_avg.pkl"
         if not os.path.exists(g): continue
-        L = [tuple(c) for c in pickle.load(open(g, "rb"))["cands"]]; Lj = np.array([[pos_[i] for i in c] for c in L]); A = np.array([sum(act(i) for i in c) for c in L])
+        L = [tuple(c) for c in pickle.load(open(g, "rb"))["cands"]]
+        if os.environ.get("NOTNF") and kind == "thumon":  # Q488: drop candidates holding a Thursday-game player, so the whole lineup stays swappable until Sunday
+            import pandas as _pd; _g = _pd.read_csv("/home/user/ext_dl/games.csv"); _g = _g[_g.gameday == str(lab["date"])[:10]]; tnf = set(_g.home_team.replace("LA", "LAR")) | set(_g.away_team.replace("LA", "LAR"))
+            L = [c for c in L if not any(P[i]["team"] in tnf for i in c)]
+            if len(L) < 60: continue
+        Lj = np.array([[pos_[i] for i in c] for c in L]); A = np.array([sum(act(i) for i in c) for c in L])
         for dn, Xd in D.items():
             mu = np.maximum(Xd.mean(1), 1e-6)
             posv = np.array([P[k]["pos"] for k in keys]); hpv = np.array([bool(P[k].get("has_props")) for k in keys]) if kind == "main" else np.array([abs(float(np.mean(lab["X"][k]["pp"])) - float(np.mean(lab["X"][k]["sm"]))) > 1e-3 for k in keys])
