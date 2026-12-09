@@ -1,0 +1,22 @@
+2024 users 420544, sharks 525
+        min    max
+b                 
+low   0.002  0.027
+mid   0.028  0.040
+high  0.040  0.136
+
+all 2025 rooms:
+       rooms    roi   cash  shark_share_of_top1
+b                                             
+low    98.0  0.162  0.225                0.026
+mid    97.0 -0.083  0.226                0.049
+high   97.0  1.081  0.217                0.070
+
+$3 20-max rooms:
+       rooms    roi   cash  shark_share_of_top1
+b                                             
+low    18.0  0.171  0.415                0.018
+mid    18.0  0.476  0.354                0.041
+high   18.0 -0.093  0.325                0.051
+
+corr(shark share, room ROI per room): -0.082

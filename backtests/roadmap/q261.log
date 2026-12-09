@@ -1,0 +1,42 @@
+== per seed ROI top4 vs top20 (live)
+2024 seed  7: top4 +43%  live -14%  (15 Sundays)
+2024 seed 11: top4 +9%  live -3%  (15 Sundays)
+2024 seed 13: top4 +59%  live +31%  (15 Sundays)
+2024 seed 17: top4 +96%  live +30%  (15 Sundays)
+2024 seed 19: top4 +22%  live -11%  (15 Sundays)
+2025 seed  7: top4 +14%  live -6%  (17 Sundays)
+2025 seed 11: top4 -28%  live +43%  (17 Sundays)
+2025 seed 13: top4 +126%  live +24%  (17 Sundays)
+2025 seed 17: top4 +61%  live +16%  (17 Sundays)
+2025 seed 19: top4 +75%  live +1%  (17 Sundays)
+2026 seed  7: top4 +172%  live +34%  (11 Sundays)
+2026 seed 11: top4 +48%  live +618%  (10 Sundays)
+2026 seed 13: top4 -4%  live -6%  (10 Sundays)
+
+== leave-one-Sunday-out: min / max of (top4 ROI - live ROI) and how many drops flip the sign
+2024: full +39%, LOSO min +11% max +68%, flips 0/15
+2025: full +34%, LOSO min +7% max +47%, flips 0/17
+2026: full -137%, LOSO min -195% max +34%, flips 10/11
+
+== by room size
+2024 <2K    rooms  16: top4 +46%  live -2%
+2024 2-5K   rooms   7: top4 -17%  live +15%
+2024 5-20K  rooms   6: top4 +122%  live +40%
+2024 20K+   rooms  10: top4 +44%  live -6%
+2025 <2K    rooms  20: top4 +26%  live +1%
+2025 2-5K   rooms   9: top4 +25%  live +65%
+2025 5-20K  rooms   9: top4 +11%  live -26%
+2025 20K+   rooms  16: top4 +115%  live +29%
+2026 <2K    rooms  13: top4 +6%  live +6%
+2026 2-5K   rooms   4: top4 +237%  live +157%
+2026 5-20K  rooms   5: top4 +151%  live +681%
+2026 20K+   rooms  10: top4 +53%  live +253%
+
+== two-room structure per Sunday x seed: big = largest $3 20-max room, small = median-size other room
+2024: net per Sunday-seed (cost $120) live_both +13.3  top4_small_only +47.3  top4_both +75.6  (n 60)
+2025: net per Sunday-seed (cost $120) live_both +28.1  top4_small_only +27.1  top4_both +75.2  (n 85)
+2026: net per Sunday-seed (cost $120) live_both +173.3  top4_small_only +179.6  top4_both +62.8  (n 31)
+
+== bootstrap: P(top4_both net < live_both net) over a season of 18 Sundays (resample Sunday-seed rows, pooled 2024-26)
+top4 both rooms: mean gain per Sunday $+24.5; P(lose to live over 18 Sundays) 0.33
+top4 small room only: mean gain per Sunday $+12.2; P(lose to live over 18 Sundays) 0.36

@@ -1,0 +1,13 @@
+QB  normal n  186 proj 17.67 resid +0.57 ± 0.57  own  4.4%
+QB  first  n   25 proj 13.91 resid -0.03 ± 1.40  own  3.3%
+QB  cont   n   20 proj 14.81 resid -1.26 ± 1.33  own  3.9%
+WR  normal n  503 proj  9.75 resid +0.68 ± 0.35  own  4.8%
+WR  first  n   76 proj  8.79 resid -0.28 ± 0.73  own  4.5%
+WR  cont   n   53 proj  9.01 resid +0.84 ± 0.99  own  4.9%
+TE  normal n  242 proj  8.69 resid -0.11 ± 0.42  own  3.3%
+TE  first  n   32 proj  9.94 resid -1.44 ± 0.98  own  4.3%
+TE  cont   n   23 proj  9.03 resid -1.96 ± 1.42  own  4.2%
+RB  normal n  312 proj 11.84 resid -0.22 ± 0.43  own  5.7%
+RB  first  n   53 proj 10.27 resid +1.12 ± 1.13  own  4.3%
+RB  cont   n   33 proj 11.12 resid +0.29 ± 1.25  own  5.0%
+team-weeks: backup 68 (first start 38)

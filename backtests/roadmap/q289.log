@@ -1,0 +1,14 @@
+2024 next8   ROI +23.1%  per-Sunday-set profit sd $232  share of sets >0 0.40  P(18-Sunday total < live20) 0.26
+2024 qb2     ROI +19.4%  per-Sunday-set profit sd $209  share of sets >0 0.47  P(18-Sunday total < live20) 0.27
+2024 newqb   ROI +40.8%  per-Sunday-set profit sd $244  share of sets >0 0.45  P(18-Sunday total < live20) 0.10
+2024 live20  ROI +6.4%  per-Sunday-set profit sd $173  share of sets >0 0.36  P(18-Sunday total < live20) 0.00
+2025 next8   ROI +45.6%  per-Sunday-set profit sd $527  share of sets >0 0.45  P(18-Sunday total < live20) 0.15
+2025 qb2     ROI +44.3%  per-Sunday-set profit sd $523  share of sets >0 0.42  P(18-Sunday total < live20) 0.06
+2025 newqb   ROI +49.4%  per-Sunday-set profit sd $569  share of sets >0 0.47  P(18-Sunday total < live20) 0.13
+2025 live20  ROI +15.6%  per-Sunday-set profit sd $220  share of sets >0 0.38  P(18-Sunday total < live20) 0.00
+(q289e) 2026:
+rooms 32 weeks [np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7), np.int64(8), np.int64(9), np.int64(10), np.int64(11), np.int64(12), np.int64(13)]
+live20  ROI +211.0%  without best week (8) -18.8%
+newqb   ROI +39.4%  without best week (8) -9.3%
+next8   ROI +254.7%  without best week (8) -3.9%
+qb2     ROI +44.8%  without best week (8) -2.0%

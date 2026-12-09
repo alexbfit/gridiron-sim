@@ -1,0 +1,7 @@
+games 118
+  top scorer rank 0-1  real 0.492 (se 0.046)  sim 0.419
+  top scorer rank 2-4  real 0.297 (se 0.042)  sim 0.319
+  top scorer rank 5-7  real 0.093 (se 0.027)  sim 0.160
+  top scorer rank 8+   real 0.119 (se 0.030)  sim 0.102
+  mean rank of the top-3 scorers: real 4.37  sim 3.72
+  se of real top-3 mean rank 0.27

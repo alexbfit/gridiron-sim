@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "built_at": "2026-12-07T10:02:15.531660+00:00",
+ "built_at": "2026-12-08T10:01:30.311668+00:00",
  "source": "claude/gpp",
  "weeks": [
   {
@@ -1589,10 +1589,119 @@
     ]
    },
    "recap": "recap_2026_wk13.md"
+  },
+  {
+   "season": 2026,
+   "week": 13,
+   "slate_key": "DK-2026-13-sddalsea",
+   "site": "DK",
+   "scored_at": "2026-12-08T10:01:23.106797+00:00",
+   "lineups": {
+    "n": null,
+    "avg_pts": null,
+    "best_pts": null,
+    "avg_proj": null,
+    "beat_pct": null,
+    "best_beat_pct": null,
+    "sim_pct": null,
+    "best_rank": null,
+    "entries": null,
+    "field_median_pts": null,
+    "top1_lineups": null,
+    "cash_pct": null,
+    "real_roi": null,
+    "avg_vs_field_median": null
+   },
+   "flashback": {
+    "present": false,
+    "consensus_roi": null,
+    "field_mean_roi": null,
+    "field_median_roi": null,
+    "field_p90_roi": null,
+    "beats_pct": null,
+    "consensus_cash": null,
+    "consensus_top1": null,
+    "model_roi": null,
+    "model_beats_pct": null,
+    "model_top1": null,
+    "fee": null,
+    "payout": null,
+    "sims": null
+   },
+   "dupes": null,
+   "real_money": null,
+   "accuracy": {
+    "n": 11,
+    "r": 0.248,
+    "mae": 8.21,
+    "bias": 2.99,
+    "coverage": {
+     "p10": 0.273,
+     "p90": 0.818
+    },
+    "actual_source": "stats"
+   },
+   "news": null,
+   "what_won": null,
+   "misses": {
+    "over": [
+     {
+      "player": "Jaxon Smith-Njigba",
+      "pos": "WR",
+      "team": "SEA",
+      "proj": 24.62,
+      "actual": 5.2,
+      "diff": -19.42
+     },
+     {
+      "player": "Sam Darnold",
+      "pos": "QB",
+      "team": "SEA",
+      "proj": 19.5,
+      "actual": 6.28,
+      "diff": -13.22
+     },
+     {
+      "player": "George Pickens",
+      "pos": "WR",
+      "team": "DAL",
+      "proj": 14.74,
+      "actual": 5.3,
+      "diff": -9.44
+     }
+    ],
+    "under": [
+     {
+      "player": "Zach Charbonnet",
+      "pos": "RB",
+      "team": "SEA",
+      "proj": 15.22,
+      "actual": 29.5,
+      "diff": 14.28
+     },
+     {
+      "player": "CeeDee Lamb",
+      "pos": "WR",
+      "team": "DAL",
+      "proj": 19.65,
+      "actual": 20.9,
+      "diff": 1.25
+     },
+     {
+      "player": "Dak Prescott",
+      "pos": "QB",
+      "team": "DAL",
+      "proj": 16.9,
+      "actual": 11.82,
+      "diff": -5.08
+     }
+    ]
+   },
+   "recap": "recap_2026_wk13.md"
   }
  ],
  "totals": {
-  "weeks": 12,
+  "weeks": 13,
   "weeks_with_flashback": 6,
   "lineups": 570,
   "consensus_roi": 0.1138,

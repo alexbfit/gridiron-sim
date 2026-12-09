@@ -1,0 +1,12 @@
+live150  2024: ROI -40.9% (slate-boot P>0 0.00) trim-best-unique -54.6% t1/set 3.79 sets>0 0.18 | 2025: ROI -34.7% (slate-boot P>0 0.01) trim-best-unique -52.6% t1/set 3.30 sets>0 0.14
+top5x30  2024: ROI -23.4% (slate-boot P>0 0.15) trim-best-unique -66.8% t1/set 6.16 sets>0 0.37 | 2025: ROI -14.0% (slate-boot P>0 0.33) trim-best-unique -66.8% t1/set 4.63 sets>0 0.26
+top10x15 2024: ROI -27.2% (slate-boot P>0 0.10) trim-best-unique -56.9% t1/set 4.55 sets>0 0.34 | 2025: ROI -17.9% (slate-boot P>0 0.26) trim-best-unique -59.2% t1/set 4.13 sets>0 0.25
+t10x10+50 2024: ROI -31.3% (slate-boot P>0 0.04) trim-best-unique -45.5% t1/set 4.67 sets>0 0.36 | 2025: ROI -12.6% (slate-boot P>0 0.31) trim-best-unique -45.9% t1/set 4.14 sets>0 0.26
+Milly/hi$ live150 2024: ROI -41.1% trim -54.8% rooms 20 | 2025: ROI -34.9% trim -52.8% rooms 23
+Milly/hi$ t10x10+50 2024: ROI -31.5% trim -45.7% rooms 20 | 2025: ROI -12.8% trim -46.1% rooms 23
+Milly/hi$ top10x15 2024: ROI -27.4% trim -57.0% rooms 20 | 2025: ROI -18.2% trim -59.4% rooms 23
+Milly/hi$ top5x30 2024: ROI -23.6% trim -66.9% rooms 20 | 2025: ROI -14.3% trim -66.9% rooms 23
+mini-MAX/lo$ live150 2024: ROI +3.8% trim -26.2% rooms 45 | 2025: ROI -25.7% trim -39.6% rooms 181
+mini-MAX/lo$ t10x10+50 2024: ROI -2.7% trim -21.4% rooms 45 | 2025: ROI -3.5% trim -31.1% rooms 181
+mini-MAX/lo$ top10x15 2024: ROI +2.8% trim -41.0% rooms 45 | 2025: ROI -2.0% trim -48.6% rooms 181
+mini-MAX/lo$ top5x30 2024: ROI +17.7% trim -51.2% rooms 45 | 2025: ROI +5.3% trim -58.2% rooms 181

@@ -1,0 +1,17 @@
+rows {2024: 4124, 2025: 4141} props cols ['p_pass_attempts', 'p_pass_completions', 'p_pass_interceptions', 'p_pass_tds', 'p_pass_yds', 'p_reception_yds', 'p_receptions', 'p_rush_attempts', 'p_rush_yds', 'p_atd', 'p_form']
+2024 wk15-18 (tune)  p_form         within-game Spearman 0.712 (se 0.018, games 44)  pearson all 0.673
+2024 wk15-18 (tune)  props_gbm      within-game Spearman 0.706 (se 0.021, games 44)  pearson all 0.693
+2024 wk15-18 (tune)  full_gbm       within-game Spearman 0.700 (se 0.026, games 44)  pearson all 0.688
+2024 wk15-18 (tune)  use_game_gbm   within-game Spearman 0.684 (se 0.024, games 44)  pearson all 0.666
+2024 wk15-18 (tune)  paired full_gbm - p_form -0.011 (se 0.017)
+2025 hold            p_form         within-game Spearman 0.726 (se 0.009, games 197)  pearson all 0.694
+2025 hold            props_gbm      within-game Spearman 0.715 (se 0.009, games 197)  pearson all 0.681
+2025 hold            full_gbm       within-game Spearman 0.710 (se 0.009, games 197)  pearson all 0.675
+2025 hold            use_game_gbm   within-game Spearman 0.641 (se 0.013, games 197)  pearson all 0.627
+2025 hold            paired full_gbm - p_form -0.016 (se 0.004)
+2025 p_form + 0 * resid_gbm: 0.726 paired +0.0000 (se 0.0000)
+2025 p_form + 0.25 * resid_gbm: 0.726 paired +0.0004 (se 0.0015)
+2025 p_form + 0.5 * resid_gbm: 0.723 paired -0.0031 (se 0.0020)
+2025 p_form + 1 * resid_gbm: 0.716 paired -0.0098 (se 0.0030)
+2024 overlap rows 3219 games 165 {'p_form': np.float64(0.704), 'ss': np.float64(0.713), 'b': np.float64(0.704)} avg(p_form,ss) 0.711
+2025 overlap rows 3652 games 185 {'p_form': np.float64(0.705), 'ss': np.float64(0.708), 'b': np.float64(0.702)} avg(p_form,ss) 0.711

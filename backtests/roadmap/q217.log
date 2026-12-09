@@ -1,0 +1,8 @@
+matched 2739 player-weeks; corr base vs SS proj 0.864, blend vs SS proj 0.875
+blend  hold wk9-13: mae 2.56  corr 0.647   QB 3.15 RB 2.90 WR 2.35 TE 1.80 DST 4.96
+base   hold wk9-13: mae 2.68  corr 0.650   QB 3.04 RB 2.81 WR 2.66 TE 1.90 DST 5.04
+pb     hold wk9-13: mae 2.72  corr 0.598   QB 3.33 RB 2.91 WR 2.56 TE 2.05 DST 5.04
+half   hold wk9-13: mae 2.59  corr 0.662   QB 3.05 RB 2.83 WR 2.47 TE 1.81 DST 5.08
+ssproj hold wk9-13: mae 2.00  corr 0.804   QB 2.57 RB 2.07 WR 1.93 TE 1.31 DST 4.36
+live   hold wk9-13: mae 2.14  corr 0.576
+ss     hold wk9-13: mae 0.77  corr 0.928

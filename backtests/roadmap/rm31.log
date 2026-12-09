@@ -1,0 +1,20 @@
+team-games matched 2174 of 2174
+
+Q110: DK points per implied team point, 2022-25
+Sunday                   n 1770  QB 0.806±0.008  RB 1.035±0.011  WR 1.526±0.016  TE 0.575±0.009  all 3.943±0.026
+Thursday (wk>1)          n  148  QB 0.859±0.030  RB 1.038±0.034  WR 1.640±0.057  TE 0.597±0.034  all 4.134±0.097
+Monday                   n  160  QB 0.753±0.027  RB 1.055±0.036  WR 1.447±0.045  TE 0.541±0.026  all 3.796±0.086
+
+Q108: games, actual - closing total (2010-26, outdoors = roof outdoors/open)
+  wind 0-9     n 3219 actual-total +1.06 se 0.24
+  wind 10-14   n 1156 actual-total +0.16 se 0.39
+  wind 15+     n  649 actual-total -1.30 se 0.54
+  temp < 32F   n  268 actual-total +0.92 se 0.86
+  dome/closed  n 1794 actual-total +1.24 se 0.31
+
+Q108: DK per implied point by weather, 2022-25 (nfldata temp/wind are filled for outdoor games)
+dome/closed              n  702  QB 0.804±0.013  RB 1.012±0.017  WR 1.586±0.025  TE 0.571±0.015  all 3.973±0.041
+outdoor wind 0-9         n  802  QB 0.831±0.013  RB 1.041±0.017  WR 1.520±0.024  TE 0.585±0.014  all 3.977±0.041
+outdoor wind 10-14       n  270  QB 0.784±0.020  RB 1.046±0.027  WR 1.486±0.035  TE 0.589±0.023  all 3.904±0.059
+outdoor wind 15+         n  118  QB 0.765±0.035  RB 1.065±0.044  WR 1.374±0.055  TE 0.555±0.037  all 3.759±0.092
+outdoor temp < 32F       n   86  QB 0.801±0.036  RB 1.095±0.051  WR 1.408±0.068  TE 0.609±0.043  all 3.912±0.112

@@ -1,0 +1,27 @@
+boards 100
+boards 200
+boards 300
+boards 400
+2024 users 420544, sharks 525 holding 4.0% of 2024 entries
+persistence (users with 100+ entries both years, n=11038): corr of top-1% rate 0.099; ROI corr 0.002
+  2024 top-decile users -> 2025 top-1% rate 1.357%, ROI +0.13; bottom half -> 1.026%, ROI -0.19
+2025: sharks 474 active, entry share 2.8%, top-1% share 3.8%, top-0.1% share 3.8%, ROI +0.21 vs field -0.12
+2025 lineup traits, sharks vs rest:
+              n  med_pct  dupes  sal
+shark                               
+False  21227004    0.501  8.305  NaN
+True     614959    0.442  7.244  NaN
+stack types (top 6) share:
+shark  stack                            
+False  ['QB + 1', 'Secondary - 1|1']        0.064
+       ['QB + 2 | 1']                       0.063
+       ['QB + 2']                           0.051
+       ['QB + 2', 'Secondary - 1|1']        0.049
+       ['QB + 1 | 1', 'Secondary - 1|1']    0.048
+       ['QB + 1 | 1']                       0.045
+True   ['QB + 2 | 1']                       0.076
+       ['QB + 1', 'Secondary - 1|1']        0.065
+       ['QB + 2']                           0.059
+       ['QB + 2', 'Secondary - 1|1']        0.059
+       ['QB + 1 | 1', 'Secondary - 1|1']    0.054
+       ['QB + 2 | 1', 'Secondary - 1|1']    0.053
