@@ -39,6 +39,9 @@ def script3t(X, L, z, pl):
         n2, _ = near_multi(X[m], L, fracs=(.97,)); o2 = np.lexsort((-z["mean"], -n2[.97].astype(float)))
         out.append(next(int(j) for j in o2 if int(j) not in out))
     return out
+def quota(order, z, n, m, k, min_uniq=1):
+    a = pick(order, z, None, k, min_uniq=min_uniq, mask=m); rest = [int(j) for j in pick(order, z, None, n + k, min_uniq=min_uniq) if int(j) not in set(a)]
+    return list(a) + rest[:n - len(a)]
 FEE = {r["contest_id"]: float(r["entry_fee"]) for r in csv.DictReader(open(os.path.join(sdload.ROOT, "contests_index.csv")))}
 G = pickle.load(open(os.path.join(paths.cache("showdown"), "props_synthk2_2024.pkl"), "rb"))
 MODE = sys.argv[1]
@@ -84,7 +87,7 @@ for z in Z:
         lg = (zz["mean"] - zz["mean"].max()) / 4.0 - (50000 - sal) / 1000 * 1.0; pf = np.exp(lg - lg.max()); pf /= pf.sum()
         nr, _ = near_multi(X, L, fracs=(.97,)); o97 = np.lexsort((-zz["mean"], -nr[.97].astype(float)))
         W = wnear(X, L, pf * 65000); ow = np.lexsort((-zz["mean"], -W[.5])); nrx, _ = near_multi(X, L, fracs=(.90, .99)); o99 = np.lexsort((-zz['mean'], -nrx[.99].astype(float))); o90 = np.lexsort((-zz['mean'], -nrx[.90].astype(float)))
-        S = 1.5 * X[:, L[:, 0]] + X[:, L[:, 1:]].sum(2) if len(L) * X.shape[0] < 4e8 else None
+        S = 1.5 * X[:, L[:, 0]] + X[:, L[:, 1:]].sum(2) if len(L) * X.shape[0] < 4e8 and 'p95' in MODE else None
         op95 = np.argsort(-np.percentile(S, 95, axis=0)) if S is not None else o97; del S
         cachez[key] = (L, zz, pf, o97, ow, o99, o90, op95)
     L, zz, pf, o97, ow, o99, o90, op95 = cachez[key]; ac = np.array(act, np.float32); A = 1.5 * ac[L[:, 0]] + ac[L[:, 1:]].sum(1); NF = z["NF"]
@@ -92,10 +95,10 @@ for z in Z:
             "150 w0.5 cap1": pick(ow, zz, None, 150, min_uniq=1, mask=pf * NF <= 1)}
     for c in (0.5, 1, 2, 5): sets[f"150 cap{c}"] = pick(o97, zz, None, 150, min_uniq=1, mask=pf * NF <= c)
     for c in (None, 1, 5): sets[f"20 {'near97' if c is None else 'cap' + str(c)}"] = pick(o97, zz, None, 20, min_uniq=1, mask=None if c is None else pf * NF <= c)
-    m1 = pf * NF <= 1
+    m1 = pf * NF <= 1; posv = np.array([p['pos'] for p in pl]); rbc = posv[L[:, 0]] == 'RB'; nk = (posv[L] == 'K').sum(1)
     sets.update({"3 top3": pick(o97, zz, None, 3, min_uniq=1), "3 top3 cap1": pick(o97, zz, None, 3, min_uniq=1, mask=m1),
                  "3 script3": script3(X, L, zz, pl), "3 script3 cap1": script3(X, L, zz, pl, m1),
-                 "1 top1": pick(o97, zz, None, 1, min_uniq=1), "150 1cpt": pick1cpt(o97, zz, 150), "150 cptcap25": pick(o97, zz, None, 150, min_uniq=1, cpt_cap=25), "150 cptcap40": pick(o97, zz, None, 150, min_uniq=1, cpt_cap=40), "150 u2 cptcap40": pick(o97, zz, None, 150, min_uniq=2, cpt_cap=40), "150 mean": pick(np.argsort(-zz["mean"]), zz, None, 150, min_uniq=1), "150 near99": pick(o99, zz, None, 150, min_uniq=1), "150 near90": pick(o90, zz, None, 150, min_uniq=1), "150 near97 u2": pick(o97, zz, None, 150, min_uniq=2), "150 near97 u3": pick(o97, zz, None, 150, min_uniq=3), "150 u2 cap5": pick(o97, zz, None, 150, min_uniq=2, mask=pf * NF <= 5), "20 u2": pick(o97, zz, None, 20, min_uniq=2), "20 u3": pick(o97, zz, None, 20, min_uniq=3), "3 top3 u2": pick(o97, zz, None, 3, min_uniq=2), "3 top3 u3": pick(o97, zz, None, 3, min_uniq=3), "150 p95": pick(op95, zz, None, 150, min_uniq=1), "3 cpt3 mean": cpt3(np.argsort(-zz["mean"]), zz), "3 cpt3 near99": cpt3(o99, zz), "20 1cpt": pick1cpt(o97, zz, 20), "3 cpt3": cpt3(o97, zz), "3 script3 total": script3t(X, L, zz, pl), "1 top1 cap1": pick(o97, zz, None, 1, min_uniq=1, mask=m1)})
+                 "1 top1": pick(o97, zz, None, 1, min_uniq=1), "150 1cpt": pick1cpt(o97, zz, 150), "150 rbcpt40": quota(o97, zz, 150, rbc, 40), "150 sal1500x45": quota(o97, zz, 150, zz["sal"] <= 48500, 45), "150 kmax": pick(o97, zz, None, 150, min_uniq=1, mask=nk == 0) if (nk == 0).sum() > 2000 else pick(o97, zz, None, 150, min_uniq=1), "150 nok60": quota(o97, zz, 150, nk == 0, 90), "150 u2 rbcpt40": quota(o97, zz, 150, rbc, 40, 2), "150 u2 noK": pick(o97, zz, None, 150, min_uniq=2, mask=nk == 0), "150 noK rbcpt40": quota(o97, zz, 150, rbc & (nk == 0), 40, 1) if False else quota(np.array([j for j in o97 if nk[j] == 0]), zz, 150, rbc, 40), "150 u2 noK rbcpt40": quota(np.array([j for j in o97 if nk[j] == 0]), zz, 150, rbc, 40, 2), "20 noK": pick(o97, zz, None, 20, min_uniq=1, mask=nk == 0), "3 noK top3": pick(o97, zz, None, 3, min_uniq=1, mask=nk == 0), "1 noK top1": pick(o97, zz, None, 1, min_uniq=1, mask=nk == 0), "150 cptcap25": pick(o97, zz, None, 150, min_uniq=1, cpt_cap=25), "150 cptcap40": pick(o97, zz, None, 150, min_uniq=1, cpt_cap=40), "150 u2 cptcap40": pick(o97, zz, None, 150, min_uniq=2, cpt_cap=40), "150 mean": pick(np.argsort(-zz["mean"]), zz, None, 150, min_uniq=1), "150 near99": pick(o99, zz, None, 150, min_uniq=1), "150 near90": pick(o90, zz, None, 150, min_uniq=1), "150 near97 u2": pick(o97, zz, None, 150, min_uniq=2), "150 near97 u3": pick(o97, zz, None, 150, min_uniq=3), "150 u2 cap5": pick(o97, zz, None, 150, min_uniq=2, mask=pf * NF <= 5), "20 u2": pick(o97, zz, None, 20, min_uniq=2), "20 u3": pick(o97, zz, None, 20, min_uniq=3), "3 top3 u2": pick(o97, zz, None, 3, min_uniq=2), "3 top3 u3": pick(o97, zz, None, 3, min_uniq=3), "150 p95": pick(op95, zz, None, 150, min_uniq=1), "3 cpt3 mean": cpt3(np.argsort(-zz["mean"]), zz), "3 cpt3 near99": cpt3(o99, zz), "20 1cpt": pick1cpt(o97, zz, 20), "3 cpt3": cpt3(o97, zz), "3 script3 total": script3t(X, L, zz, pl), "1 top1 cap1": pick(o97, zz, None, 1, min_uniq=1, mask=m1)})
     fA = z["pts"]; pay = np.concatenate([z["pay"], np.zeros(200)]); cp = np.concatenate([[0], np.cumsum(pay)]); fee = FEE.get(z["cid"], 0)
     for k, p in sets.items():
         Ap = A[np.asarray(p)]; above = np.searchsorted(-fA, -Ap - 0.005, side="right"); tie = np.searchsorted(-fA, -Ap + 0.005, side="right") - above
