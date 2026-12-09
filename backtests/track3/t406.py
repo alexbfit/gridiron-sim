@@ -32,6 +32,6 @@ for N in (150, 50, 20):
     for a in ARMS[1:]:
         ks = [(W, s) for (W, s, n_, v) in out if n_ == N and v == a]; r = []
         for k, nm in ((0, "best"), (1, "top5")):
-            d = np.array([out[(W, s, N, a)][k] - out[(W, s, N, "base")][k] for W, s in ks]); r.append(f"{nm} {d.mean():+.2f} t {d.mean()/(d.std(ddof=1)/np.sqrt(len(d))+1e-9):+.1f}")
-        r.append(f"top.1% {sum(out[(W, s, N, a)][2] for W, s in ks)} vs {sum(out[(W, s, N, 'base')][2] for W, s in ks)}; top1% {sum(out[(W, s, N, a)][3] for W, s in ks)} vs {sum(out[(W, s, N, 'base')][3] for W, s in ks)}")
-        print(f"n {N} {a} vs base: " + " | ".join(r) + f" (n {len(ks)})")
+            d = np.array([out[(W, s, N, a)][k] - out[(W, s, N, ARMS[0])][k] for W, s in ks]); r.append(f"{nm} {d.mean():+.2f} t {d.mean()/(d.std(ddof=1)/np.sqrt(len(d))+1e-9):+.1f}")
+        r.append(f"top.1% {sum(out[(W, s, N, a)][2] for W, s in ks)} vs {sum(out[(W, s, N, ARMS[0])][2] for W, s in ks)}; top1% {sum(out[(W, s, N, a)][3] for W, s in ks)} vs {sum(out[(W, s, N, ARMS[0])][3] for W, s in ks)}")
+        print(f"n {N} {a} vs {ARMS[0]}: " + " | ".join(r) + f" (n {len(ks)})")
