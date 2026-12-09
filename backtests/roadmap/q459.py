@@ -1,6 +1,6 @@
 """Q459: Q424 review lines re-set from the 3-draw props labs (q449.pkl): lab 5th percentile of the N-Sunday mean field percentile (N 4/8/16/32) for main rooms, Sun-Mon rooms and all rooms (3 main + 1 SM per Sunday); power vs a true-50 world (shift null) and a half-edge world."""
-import numpy as np, pandas as pd
-df = pd.read_pickle("/home/user/q182/q449.pkl"); df = df[(df.plan == "t3x4+8") & df.yr.isin(["2024", "2025"])]; rng = np.random.default_rng(459)
+import os, numpy as np, pandas as pd
+df = pd.read_pickle(os.environ.get("IN", "/home/user/q182/q449.pkl")); df = df[(df.plan == "t3x4+8") & df.yr.isin(["2024", "2025"])]; rng = np.random.default_rng(459)
 U = {k: [h.mp.values for _, h in df[df.kind == k].groupby(["date", "seed", "draw"])] for k in ("main", "sunmon")}
 E = {k: df[df.kind == k].mp.mean() - .5 for k in U}
 def sunday(k, n):  # n rooms (without replacement), returns (sum pct, count)

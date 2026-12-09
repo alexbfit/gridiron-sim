@@ -40,7 +40,7 @@ def job(arg):
             fcv = np.array([FC.get((q, h), 1.0) for q, h in zip(posv, hpv)]);
             LIN = {"QB": (.976, 2.135), "RB": (1.048, 1.406), "WR": (1.135, .716), "TE": (.819, 2.79)}; NPR = {"QB": .894, "RB": .869, "WR": .85, "TE": .726, "DST": .649}  # Q450: 2024 main labs, props players linear, no-props x ratio of SS
             plin = np.array([(LIN[q][1] + LIN[q][0] * v) if (h and q in LIN) else NPR.get(q, 1.0) * w for q, h, v, w in zip(posv, hpv, ppm, ssm)]); plin_nd = np.where(posv == "DST", ssm, plin); MO = [("ss", ssm), ("props", ppm), ("mx", (ssm + ppm) / 2)] + [(f"sw_{q}", np.where(posv == q, ssm, ppm)) for q in ("QB", "RB", "WR", "TE", "DST")] + [("pcal", ppm * fcv), ("pcal_hp", np.where(hpv, ppm * fcv, ppm)), ("plin", np.maximum(plin, .1)), ("plin_nd", np.maximum(plin_nd, .1))]
-            if any(x.startswith(("night", "dayp")) for x in os.environ.get("MEANS", "").split(",")):
+            if any(x.startswith(("night", "dayp")) for x in os.environ.get("MEANS", "").split(",")):  # also covers nightf / daypf
                 NM = pickle.load(open("/home/user/q182/q470_map.pkl", "rb")).get(str(lab["date"])[:10], {}); off = np.isin(posv, ["QB", "RB", "WR", "TE"])
                 tmv = np.array([P[k]["team"] for k in keys]); nightv = np.array([NM.get(t, (0, False))[1] for t in tmv]); Tv = np.array([max(NM.get(t, (22, False))[0], 10) for t in tmv])
                 dayteams = sorted({t for t, (T_, nt) in NM.items() if not nt and t in set(tmv)}); rs = np.random.default_rng(int(cid) % 9973 + s); pl = set(rs.choice(dayteams, size=min(len(dayteams), max(1, int(nightv.any()) * len({t for t in tmv[nightv]}))), replace=False)) if dayteams else set()
@@ -50,6 +50,9 @@ def job(arg):
             if "ppfix" in os.environ.get("MEANS", ""):  # Q475 fix: unmatched (non-main) players carry SS means; put them on the props level with 2024 day-player props/SS ratios
                 unm = np.array([np.array_equal(np.asarray(lab["X"][k]["sm"]), np.asarray(lab["X"][k]["ss"])) for k in keys]) if kind != "main" else np.zeros(len(keys), bool)
                 PF = {"QB": .95, "RB": .80, "WR": .90, "TE": .90}; MO.append(("ppfix", np.where(unm, ssm * np.array([PF.get(q, 1.0) for q in posv]), ppm)))
+                if "nightf" in os.environ.get("MEANS", "") or "daypf" in os.environ.get("MEANS", ""):
+                    base = MO[-1][1]
+                    for sh in (1,): MO.append((f"nightf{sh}", np.where(off & nightv, base * (Tv - sh) / Tv, base))); MO.append((f"daypf{sh}", np.where(off & placv, base * (Tv - sh) / Tv, base)))
             for mn, tgt in [(a, b) for a, b in MO if a in os.environ.get("MEANS", "ss,props").split(",")]:
                 X = Xd * (tgt / mu)[:, None]; T = sum(X[Lj[:, c]] for c in range(9)).T; k50 = selc(L, T.mean(0) + 3 * T.std(0), 50)
                 if len(k50) < 20: continue

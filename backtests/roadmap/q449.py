@@ -2,7 +2,7 @@
 Per type: prior N(e_type, PSD^2) on the pct edge, per-Sunday mean pct ~ N(.5 + e, sig_type^2). Bayes sizing: main rooms 3/2/1/0 at E[e] >= .06/.03/P(e>0)>=.25/else; Sun-Mon 1 if P(e>0) >= .25.
 Worlds: lab / half / none (per-type shift null as q424q). Compared with fixed 3+1 and stop-only (Q424 pct OR Q407 ROI rule, per type). B in $60 units, 18 Sundays."""
 import os, math, numpy as np, pandas as pd
-df = pd.read_pickle("/home/user/q182/q449.pkl"); df = df[df.yr.isin(["2024", "2025"])]; df = df[((df.kind == "main") & (df.plan == os.environ.get("MPLAN", "t3x4+8"))) | ((df.kind == "sunmon") & (df.plan == "t3x4+8"))]; df["m"] = df.prize / df.cost; rng = np.random.default_rng(449)
+df = pd.read_pickle(os.environ.get("IN", "/home/user/q182/q449.pkl")); df = df[df.yr.isin(["2024", "2025"])]; df = df[((df.kind == "main") & (df.plan == os.environ.get("MPLAN", "t3x4+8"))) | ((df.kind == "sunmon") & (df.plan == "t3x4+8"))]; df["m"] = df.prize / df.cost; rng = np.random.default_rng(449)
 PSD = float(os.environ.get("PSD", ".08")); TY = {}
 for k in ("main", "sunmon"):
     g = df[df.kind == k]; S = [(h.mp.values, h.m.values) for _, h in g.groupby(["date", "seed", "draw"])]; e = g.mp.mean() - .5; mu = g.m.mean()
