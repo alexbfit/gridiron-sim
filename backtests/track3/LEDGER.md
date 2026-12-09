@@ -802,3 +802,26 @@ t399b.py: live 400 pool (seeds 7/11/13) with its last 15% / 30% replaced by g5 c
 - n20: gap -3.8 | -4.0; top5 -0.6 | -2.2; mean -0.9 | -1.7 (t -2.1)
 - top-0.1% hits: 16/8/4 vs 13/8/3 (s15), 13/7/3 (s30)
 Verdict: FAILS on 2026. The g5 share is worse at every size on our own sim and pools. With roadmap Q303's placebo noise (room-ROI arm differences sd 24-30 points per seed-year), the 2024-25 Play-Action ROI jump was within noise plus one or two blowup slates. Caveat: the 2026 base is the real builder pool and the g5 part comes from the offline copy, a generator mix; but the size of the loss (t -2.5 to -4.5 on top-5) is too large to blame on that. REJECTED. Not added to week 14. Q284 (g5 inside t3x4+8) and Q306 (steer g5 to the blowup game) are moot.
+
+## T3-100 (Q280) one seed at 1,200 candidates vs a 3-seed union: STOPPED, underpowered (12/9 ~07:35Z)
+genlab2 at 1,200 candidates takes over an hour per slate (500 candidates at ~1,650 s, and it slows as the uniqueness constraints grow), so 32 slates would take ~12 hours on 4 cores. More importantly, roadmap Q309's placebo MDE for room ROI is ~75 points per year at 1 seed. Q279's union lift (+19 / +24 points of ROI for t3x4+8) is below that, so one 1,200-candidate seed can't separate "3x one seed" from "union" anyway. Stopped. If it matters for the live change, the cheaper answer is that the union is 3 independent jitter streams, and a 1,200 run of one stream is the same thing with a 3x uniqueness load. Prefer the union (3 builder seeds, dedupe), which is also faster live (3 x 400 in parallel). Grader t400.py is kept for a later run.
+
+## T3-101 track-3 leads vs roadmap Q309 noise thresholds (12/9 ~07:40Z)
+Roadmap's paired placebo MDEs (80% power, 32 Sundays, 1 seed): gap n20/50/150 = 7.1/4.5/2.7; top5 4.5/2.8/1.9; room ROI ~75 points/yr (1 seed), ~35 (5 seeds). At 5 seeds, divide by at most sqrt(5) (seeds share a slate, so less in practice).
+- QB-game floor f1.2, n150: gap +1.7 / +1.9 at 5 seeds vs an MDE of about 1.2-2.7. Borderline. It stays the only n150 survivor, at "weak lead".
+- Q203 SD fix: gap/top5 deltas of 0.2-0.8 are well under the MDE, so "pick-neutral" is the honest reading. The top-0.1% hit gain (n50 40 vs 28 over 55 week-seeds = +.22 per slate) is above the per-slate n50 MDE of .09, but with 2026's 11 weeks only. It stays a calibration PR candidate.
+- g5 n20 PA ROI (+60 to +170 points): above the 5-seed ~35 MDE, but driven by 1-2 slates and failing on 2026 (T3-99b). Rejected stands.
+- Q157 links (+1.0 to +1.2 gap at n150) and cap50 for n20 (+.15 / +.07 capped ROI): under the MDE. Weak leads at most.
+No track-3 result clears both a hold-out and the noise floor. Still 0 held-out first places.
+
+## T3-102 (Q207) WR under-projection: where it is and whether a shift helps (12/9 ~07:50Z)
+Bias by position x salary tier, 2026 weeks 3-13 (proj >= 5; re-sim old means, which read today's DB, so the sim column is indicative), as sim bias | blend bias:
+- WR: hi -2.1 | -1.0; mid -2.3 | -1.2; lo -0.9 | -0.1
+- RB hi: +1.8 | +1.1
+- TE hi: -4.4 | +0.6 (n 12)
+- QB hi: -2.7 | -0.9 (n 14)
+WR actuals beat the sim's p90 13-20% of the time. The structural sim moves points from top WRs to top RBs, and the blend (15% sim) removes about half of that.
+t402.py: shifts per position x tier, fit on weeks 3-8 (shrunk by n/(n+30)), applied to the live draws on held-out weeks 9-13, live 400 re-ranked by k3 + 35%. The weeks 3-8 fit is unstable: hi WR comes out -0.5 there against -1.0 over all weeks.
+- Hold (n 13), all-positions shift: n150 gap +1.7, n50 -1.7, n20 -3.8.
+- Hold, WR-only shift: n150 +0.7, n50 +0.2, n20 -5.6 (top5 -2.3).
+Verdict: REJECTED as a ranking fix. The tier bias isn't stable week-block to week-block, and shifting means hurts the Sunday sizes. The sim's RB-vs-WR split is a real structural miscalibration (likely target share vs carry share at the top of the depth chart), but the blend already halves it, and the lab shows no pick value in fixing means (see also T3-79 posm). Q207 closed as diagnosis only.
