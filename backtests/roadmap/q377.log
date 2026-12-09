@@ -1,0 +1,30 @@
+kind                          
+afternoon  35.60  148.40  0.21
+early      44.92  158.43  0.48
+main       55.21  164.14  0.34
+sunmon     32.51  167.48  0.30
+afternoon live20  2024: ROI +141.2% (rooms 24) | 2025: ROI -49.2% (rooms 31) | 2026: ROI -30.2% (rooms 20)
+afternoon r_t3x4+8 2024: ROI +235.2% (rooms 24) | 2025: ROI -16.7% (rooms 31) | 2026: ROI -8.0% (rooms 20)
+afternoon r_top20 2024: ROI +49.0% (rooms 24) | 2025: ROI -26.7% (rooms 31) | 2026: ROI -34.4% (rooms 20)
+afternoon t3x4+8  2024: ROI +223.2% (rooms 24) | 2025: ROI -36.3% (rooms 31) | 2026: ROI -32.1% (rooms 20)
+afternoon top4x5  2024: ROI +271.0% (rooms 24) | 2025: ROI -31.4% (rooms 31) | 2026: ROI -17.0% (rooms 20)
+early     live20  2024: ROI -26.2% (rooms 21) | 2025: ROI +9.9% (rooms 28) | 2026: ROI +61.2% (rooms 18)
+early     r_t3x4+8 2024: ROI +49.3% (rooms 21) | 2025: ROI +24.6% (rooms 28) | 2026: ROI +313.5% (rooms 18)
+early     r_top20 2024: ROI +42.1% (rooms 21) | 2025: ROI +42.6% (rooms 28) | 2026: ROI +211.1% (rooms 18)
+early     t3x4+8  2024: ROI -2.4% (rooms 21) | 2025: ROI +11.2% (rooms 28) | 2026: ROI +226.1% (rooms 18)
+early     top4x5  2024: ROI +4.0% (rooms 21) | 2025: ROI +12.6% (rooms 28) | 2026: ROI +246.5% (rooms 18)
+main      live20  2024: ROI -14.4% (rooms 39) | 2025: ROI -6.0% (rooms 54)
+main      r_t3x4+8 2024: ROI +73.8% (rooms 39) | 2025: ROI +12.9% (rooms 54)
+main      r_top20 2024: ROI +30.2% (rooms 39) | 2025: ROI +32.9% (rooms 54)
+main      t3x4+8  2024: ROI +41.1% (rooms 39) | 2025: ROI -1.0% (rooms 54)
+main      top4x5  2024: ROI +43.2% (rooms 39) | 2025: ROI +14.3% (rooms 54)
+sunmon    live20  2024: ROI -3.5% (rooms 12) | 2025: ROI +56.0% (rooms 16) | 2026: ROI +51.0% (rooms 9)
+sunmon    r_t3x4+8 2024: ROI +43.5% (rooms 12) | 2025: ROI +69.3% (rooms 16) | 2026: ROI +107.4% (rooms 9)
+sunmon    r_top20 2024: ROI +58.3% (rooms 12) | 2025: ROI +44.5% (rooms 16) | 2026: ROI +171.0% (rooms 9)
+sunmon    t3x4+8  2024: ROI -13.5% (rooms 12) | 2025: ROI +60.6% (rooms 16) | 2026: ROI +79.4% (rooms 9)
+sunmon    top4x5  2024: ROI -23.3% (rooms 12) | 2025: ROI +86.2% (rooms 16) | 2026: ROI +52.3% (rooms 9)
+ALL       live20  2024: ROI +23.3% (rooms 96) | 2025: ROI -5.2% (rooms 129) | 2026: ROI +20.4% (rooms 47) | total +9.3%
+ALL       r_t3x4+8 2024: ROI +105.0% (rooms 96) | 2025: ROI +15.3% (rooms 129) | 2026: ROI +137.2% (rooms 47) | total +68.0%
+ALL       r_top20 2024: ROI +41.0% (rooms 96) | 2025: ROI +22.1% (rooms 129) | 2026: ROI +99.0% (rooms 47) | total +42.1%
+ALL       t3x4+8  2024: ROI +70.3% (rooms 96) | 2025: ROI +0.8% (rooms 129) | 2026: ROI +88.1% (rooms 47) | total +40.4%
+ALL       top4x5  2024: ROI +83.3% (rooms 96) | 2025: ROI +11.9% (rooms 129) | 2026: ROI +97.2% (rooms 47) | total +51.8%

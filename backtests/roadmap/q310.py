@@ -14,7 +14,7 @@ def job(arg):
     if not len(me): return rows
     kind = "main" if src == "main" else ("early" if "Early" in lab.get("kind", "") else ("sunmon" if "Sun-Mon" in lab.get("kind", "") else "afternoon"))
     rooms = d[(d.slate_id == me.slate_id.iloc[0]) & (d.max_per_user == 20) & (d.entry_fee == 3)]
-    boards = [board(c) for c in rooms.contest_id]; boards = [b for b in boards if len(b[0]) >= 100]
+    boards = [(c,) + tuple(board(c)) for c in rooms.contest_id]; boards = [b for b in boards if len(b[1]) >= 100]
     X = np.stack([np.asarray(lab["X"][k]["ss"], np.float32) for k in keys])
     act = lambda i: (P[i].get("act_fix") if P[i].get("act_fix") is not None else P[i]["act"]) or 0
     for s in SEEDS:
@@ -28,9 +28,9 @@ def job(arg):
         a = A[kk]; srt = np.sort(a)[::-1]; ar = A[k50[:20]]
         rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, arm="metrics", gap=lab["first"] - srt[0], top5=srt[:5].mean(), h1=int((a >= lab["top1"]).sum()), nrooms=len(boards)))
         for nm, ix in PL.items():
-            for pts, pay in boards: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, arm=nm, prize=prize(a[ix], pts, pay).sum(), cost=60.0))
+            for c_, pts, pay in boards: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, arm=nm, cid=c_, prize=prize(a[ix], pts, pay).sum(), cost=60.0))
         for nm, ix in (("r_top20", I), ("r_t3x4+8", PL["t3x4+8"])):
-            for pts, pay in boards: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, arm=nm, prize=prize(ar[ix], pts, pay).sum(), cost=60.0))
+            for c_, pts, pay in boards: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, arm=nm, cid=c_, prize=prize(ar[ix], pts, pay).sum(), cost=60.0))
     return rows
 if __name__ == "__main__":
     rows = []
