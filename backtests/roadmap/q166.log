@@ -1,0 +1,6 @@
+{'2024': 329, '2025': 340}
+2024 res ~ a + b log(own): [0.19 0.59] corr(act,proj) 0.382
+2025 res ~ a + b log(own): [0.46 0.19] corr(act,proj) 0.347
+b 0.00: 2025 corr 0.3469  within-slate Spearman 0.3221
+b 0.30: 2025 corr 0.3507  within-slate Spearman 0.3361
+b 0.59: 2025 corr 0.3524  within-slate Spearman 0.3277
