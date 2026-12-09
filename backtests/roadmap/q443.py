@@ -28,7 +28,7 @@ def job(arg):
         L = [tuple(c) for c in pickle.load(open(g, "rb"))["cands"]]; Lj = np.array([[pos_[i] for i in c] for c in L]); A = np.array([sum(act(i) for i in c) for c in L])
         for dn, Xd in D.items():
             mu = np.maximum(Xd.mean(1), 1e-6)
-            for mn, tgt in (("ss", ssm), ("props", ppm)):
+            for mn, tgt in [(a, b) for a, b in (("ss", ssm), ("props", ppm), ("mx", (ssm + ppm) / 2)) if a in os.environ.get("MEANS", "ss,props").split(",")]:
                 X = Xd * (tgt / mu)[:, None]; T = sum(X[Lj[:, c]] for c in range(9)).T; k50 = selc(L, T.mean(0) + 3 * T.std(0), 50)
                 if len(k50) < 20: continue
                 for pl, ix in PL.items():
@@ -39,7 +39,7 @@ if __name__ == "__main__":
     rows = []
     with Pool(int(os.environ.get("NP", 1))) as p:
         for r in p.imap_unordered(job, SRC): rows += r
-    df = pd.DataFrame(rows); df.to_pickle("/home/user/q182/q443.pkl"); df = df[df.yr.isin(["2024", "2025"])]
+    df = pd.DataFrame(rows); df.to_pickle(os.environ.get("OUT", "/home/user/q182/q443.pkl")); df = df[df.yr.isin(["2024", "2025"])]
     def roi(q):
         t = q.groupby("date").agg(p=("prize", "sum"), c=("cost", "sum")); return t.p.sum() / t.c.sum() - 1, (t.p.sum() - t.p.max()) / (t.c.sum() - t.c[t.p.idxmax()]) - 1
     for (k, mn), g in df.groupby(["kind", "means"]):
