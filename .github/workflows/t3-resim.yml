@@ -1,0 +1,46 @@
+name: t3-resim
+
+# Track 3 Q203: export-only re-sim of 2026 main slates (simulate.py --dry-run: reads Supabase, writes nothing there) with the
+# game-score SDs old (13.5 / 10.5) vs new (12.5 / 13.0), same seed; commits the 2,000-draw matrices to backtests/packed/resim/.
+# Runs on a push to a claude/* branch that changes this file.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/t3-resim.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  resim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Re-sim weeks 3-13, two arms, seed 7
+        run: |
+          mkdir -p backtests/packed/resim/old backtests/packed/resim/new
+          for W in 03 04 05 06 07 08 09 10 11 12 13; do
+            K="DK-2026-$W-main"
+            for ARM in old new; do
+              if [ "$ARM" = new ]; then export SIM_MARGIN_SD=12.5 SIM_TOTAL_SD=13.0; else unset SIM_MARGIN_SD SIM_TOTAL_SD; fi
+              ( cd "$RUNNER_TEMP" && python "$GITHUB_WORKSPACE/jobs/simulate.py" --slate-key "$K" --dry-run --seed 7 --sims 2000 > "log_${K}_$ARM.txt" 2>&1 ) || { echo "fail $K $ARM"; tail -20 "$RUNNER_TEMP/log_${K}_$ARM.txt"; continue; }
+              cp "$RUNNER_TEMP/sim_$K.json.gz" "backtests/packed/resim/$ARM/sim_$K.json.gz"
+              tail -3 "$RUNNER_TEMP/log_${K}_$ARM.txt"
+            done
+          done
+          ls -la backtests/packed/resim/*
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add backtests/packed/resim
+          git diff --cached --quiet || { git commit -m "t3 resim: 2026 wk 3-13 old vs new game SDs [skip ci]"; git pull --rebase -q || true; git push; }

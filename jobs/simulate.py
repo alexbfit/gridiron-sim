@@ -32,6 +32,7 @@ import datetime as dt
 import gzip
 import json
 import math
+import os
 from collections import defaultdict
 
 import numpy as np
@@ -44,6 +45,8 @@ COMPONENTS = None      # set to {} to collect per-player mean stat lines (backte
 STORE_SIMS = 2000
 DECAY, PRIOR_SEASON_W, MAX_GAMES = 0.90, 0.5, 20
 MARGIN_SD, TOTAL_SD, PLAYS_SD = 13.5, 10.5, 5.0
+# Lab override (track 3 Q203 re-sim on a claude/* branch only); unset in production, so live values are unchanged.
+MARGIN_SD = float(os.environ.get("SIM_MARGIN_SD", MARGIN_SD)); TOTAL_SD = float(os.environ.get("SIM_TOTAL_SD", TOTAL_SD))
 PTS_PER_TD = 8.8                   # calibrated on 2025 wk 5-18 backtest (QB pass-TD bias -> 0)
 SCRIPT_PASS_SLOPE = 0.005          # pass-rate change per point of deficit
 ACTIVE_PROB = {"OUT": 0.0, "IR": 0.0, "O": 0.0, "D": 0.5, "Q": 0.9}
