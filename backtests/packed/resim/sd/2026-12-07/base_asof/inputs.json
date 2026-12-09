@@ -1,0 +1,257 @@
+{
+ "arm": "base_asof",
+ "margin_sd": 13.5,
+ "total_sd": 10.5,
+ "sim_seed": "20261209",
+ "names": [
+  "Jaxon Smith-Njigba",
+  "Sam Darnold",
+  "CeeDee Lamb",
+  "Dak Prescott",
+  "Zach Charbonnet",
+  "George Pickens",
+  "Javonte Williams",
+  "Jason Myers",
+  "AJ Barner",
+  "Brandon Aubrey",
+  "Cooper Kupp",
+  "Ryan Flournoy",
+  "Emanuel Wilson",
+  "Rashid Shaheed",
+  "Seahawks",
+  "Brevyn Spann-Ford",
+  "Cowboys",
+  "Tory Horton",
+  "Kendre Miller",
+  "Jashaun Corbin",
+  "Ben Sims",
+  "Hunter Luepke"
+ ],
+ "players": {
+  "Jaxon Smith-Njigba": {
+   "pos": "WR",
+   "team": "SEA",
+   "sal": 11600,
+   "csal": 17400,
+   "proj": 24.781499999999998,
+   "src": "pipeline+props",
+   "id": "Jaxon Smith-Njigba (45208572) (LOCKED)",
+   "cid": "Jaxon Smith-Njigba (45208627) (LOCKED)"
+  },
+  "CeeDee Lamb": {
+   "pos": "WR",
+   "team": "DAL",
+   "sal": 10800,
+   "csal": 16200,
+   "proj": 19.6245,
+   "src": "pipeline+props",
+   "id": "CeeDee Lamb (45208573) (LOCKED)",
+   "cid": "CeeDee Lamb (45208628) (LOCKED)"
+  },
+  "Dak Prescott": {
+   "pos": "QB",
+   "team": "DAL",
+   "sal": 10400,
+   "csal": 15600,
+   "proj": 17.954,
+   "src": "pipeline+props",
+   "id": "Dak Prescott (45208574) (LOCKED)",
+   "cid": "Dak Prescott (45208629) (LOCKED)"
+  },
+  "Sam Darnold": {
+   "pos": "QB",
+   "team": "SEA",
+   "sal": 9400,
+   "csal": 14100,
+   "proj": 19.721,
+   "src": "pipeline+props",
+   "id": "Sam Darnold (45208575) (LOCKED)",
+   "cid": "Sam Darnold (45208630) (LOCKED)"
+  },
+  "Javonte Williams": {
+   "pos": "RB",
+   "team": "DAL",
+   "sal": 9000,
+   "csal": 13500,
+   "proj": 14.573000000000002,
+   "src": "pipeline+props",
+   "id": "Javonte Williams (45208576) (LOCKED)",
+   "cid": "Javonte Williams (45208631) (LOCKED)"
+  },
+  "George Pickens": {
+   "pos": "WR",
+   "team": "DAL",
+   "sal": 8800,
+   "csal": 13200,
+   "proj": 14.850499999999998,
+   "src": "pipeline+props",
+   "id": "George Pickens (45208577) (LOCKED)",
+   "cid": "George Pickens (45208632) (LOCKED)"
+  },
+  "Zach Charbonnet": {
+   "pos": "RB",
+   "team": "SEA",
+   "sal": 7600,
+   "csal": 11400,
+   "proj": 16.537499999999998,
+   "src": "pipeline+props",
+   "id": "Zach Charbonnet (45208578) (LOCKED)",
+   "cid": "Zach Charbonnet (45208633) (LOCKED)"
+  },
+  "Cooper Kupp": {
+   "pos": "WR",
+   "team": "SEA",
+   "sal": 5200,
+   "csal": 7800,
+   "proj": 7.363,
+   "src": "pipeline+props",
+   "id": "Cooper Kupp (45208586) (LOCKED)",
+   "cid": "Cooper Kupp (45208641) (LOCKED)"
+  },
+  "Ryan Flournoy": {
+   "pos": "WR",
+   "team": "DAL",
+   "sal": 4800,
+   "csal": 7200,
+   "proj": 6.6505,
+   "src": "pipeline+props",
+   "id": "Ryan Flournoy (45208588) (LOCKED)",
+   "cid": "Ryan Flournoy (45208643) (LOCKED)"
+  },
+  "AJ Barner": {
+   "pos": "TE",
+   "team": "SEA",
+   "sal": 4400,
+   "csal": 6600,
+   "proj": 8.183,
+   "src": "pipeline+props",
+   "id": "AJ Barner (45208589) (LOCKED)",
+   "cid": "AJ Barner (45208644) (LOCKED)"
+  },
+  "Rashid Shaheed": {
+   "pos": "WR",
+   "team": "SEA",
+   "sal": 4200,
+   "csal": 6300,
+   "proj": 5.684,
+   "src": "pipeline+props",
+   "id": "Rashid Shaheed (45208590) (LOCKED)",
+   "cid": "Rashid Shaheed (45208645) (LOCKED)"
+  },
+  "Seahawks": {
+   "pos": "DST",
+   "team": "SEA",
+   "sal": 4000,
+   "csal": 6000,
+   "proj": 5.44,
+   "src": "pipeline",
+   "id": "Seahawks (45208591) (LOCKED)",
+   "cid": "Seahawks (45208646) (LOCKED)"
+  },
+  "Cowboys": {
+   "pos": "DST",
+   "team": "DAL",
+   "sal": 3600,
+   "csal": 5400,
+   "proj": 4.46,
+   "src": "pipeline",
+   "id": "Cowboys (45208592) (LOCKED)",
+   "cid": "Cowboys (45208647) (LOCKED)"
+  },
+  "Brevyn Spann-Ford": {
+   "pos": "TE",
+   "team": "DAL",
+   "sal": 3000,
+   "csal": 4500,
+   "proj": 5.218999999999999,
+   "src": "pipeline+props",
+   "id": "Brevyn Spann-Ford (45208594) (LOCKED)",
+   "cid": "Brevyn Spann-Ford (45208649) (LOCKED)"
+  },
+  "Emanuel Wilson": {
+   "pos": "RB",
+   "team": "SEA",
+   "sal": 2800,
+   "csal": 4200,
+   "proj": 5.888000000000001,
+   "src": "pipeline",
+   "id": "Emanuel Wilson (45208595) (LOCKED)",
+   "cid": "Emanuel Wilson (45208650) (LOCKED)"
+  },
+  "Jashaun Corbin": {
+   "pos": "RB",
+   "team": "DAL",
+   "sal": 2400,
+   "csal": 3600,
+   "proj": 2.272,
+   "src": "pipeline",
+   "id": "Jashaun Corbin (45208596) (LOCKED)",
+   "cid": "Jashaun Corbin (45208651) (LOCKED)"
+  },
+  "Tory Horton": {
+   "pos": "WR",
+   "team": "SEA",
+   "sal": 2000,
+   "csal": 3000,
+   "proj": 2.8434999999999997,
+   "src": "pipeline+props",
+   "id": "Tory Horton (45208598) (LOCKED)",
+   "cid": "Tory Horton (45208653) (LOCKED)"
+  },
+  "Kendre Miller": {
+   "pos": "RB",
+   "team": "DAL",
+   "sal": 1400,
+   "csal": 2100,
+   "proj": 2.712,
+   "src": "pipeline",
+   "id": "Kendre Miller (45208600) (LOCKED)",
+   "cid": "Kendre Miller (45208655) (LOCKED)"
+  },
+  "Hunter Luepke": {
+   "pos": "RB",
+   "team": "DAL",
+   "sal": 1000,
+   "csal": 1500,
+   "proj": 1.1039999999999999,
+   "src": "pipeline",
+   "id": "Hunter Luepke (45208602) (LOCKED)",
+   "cid": "Hunter Luepke (45208657) (LOCKED)"
+  },
+  "Ben Sims": {
+   "pos": "TE",
+   "team": "SEA",
+   "sal": 200,
+   "csal": 300,
+   "proj": 1.145,
+   "src": "pipeline",
+   "id": "Ben Sims (45208625) (LOCKED)",
+   "cid": "Ben Sims (45208680) (LOCKED)"
+  },
+  "Jason Myers": {
+   "pos": "K",
+   "team": "SEA",
+   "sal": 5400,
+   "csal": 8100,
+   "proj": 9.94,
+   "src": "implied",
+   "id": "Jason Myers (45208585) (LOCKED)",
+   "cid": "Jason Myers (45208640) (LOCKED)"
+  },
+  "Brandon Aubrey": {
+   "pos": "K",
+   "team": "DAL",
+   "sal": 5000,
+   "csal": 7500,
+   "proj": 8.125,
+   "src": "implied",
+   "id": "Brandon Aubrey (45208587) (LOCKED)",
+   "cid": "Brandon Aubrey (45208642) (LOCKED)"
+  }
+ },
+ "line": {
+  "home": "SEA",
+  "spread": 5.5,
+  "total": 50.5
+ }
+}
