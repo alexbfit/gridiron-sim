@@ -3,12 +3,14 @@ import pickle, glob, numpy as np, sys, collections
 from scipy.stats import spearmanr
 labs = {pickle.load(open(f, 'rb'))['cid']: f for f in sorted(glob.glob('/root/lab/t375/labs/*.pkl'))}
 A = '/root/arms'
+import os
+RAW = os.environ.get('RAW', 'pbpraw')
 def L(cid): return pickle.load(open(labs[cid], 'rb'))
 def accuracy():
     rows = collections.defaultdict(list)
     for cid in labs:
         lab = L(cid); P = lab['P']; yr = lab['date'][:4]
-        try: pr = pickle.load(open(f'{A}/pbpraw_{cid}_1.pkl', 'rb'))['means']; br = pickle.load(open(f'{A}/boxraw_{cid}_1.pkl', 'rb'))['means']
+        try: pr = pickle.load(open(f'{A}/{RAW}_{cid}_1.pkl', 'rb'))['means']; br = pickle.load(open(f'{A}/boxraw_{cid}_1.pkl', 'rb'))['means']
         except FileNotFoundError: continue
         for i, p in P.items():
             if p['pos'] == 'DST' or i not in pr or i not in br: continue

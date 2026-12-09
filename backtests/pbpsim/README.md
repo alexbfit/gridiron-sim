@@ -28,3 +28,12 @@ Plays every snap of every game N times (vectorised over simulations), then score
 - Game variance with no tuning (2024): margin SD 11.9, total 12.7, team corr +.06 (real 12.5 / 13 / +.05).
 - Classic picks (re-rank 5 genlab pools x 32 slates, 3 sim seeds, means matched): neutral vs box, every slate-level |t| < 1.
 - Showdown picks (53 real contests, 3 seeds): neutral (150-entry prize +3-6% with 10k draws vs the live 2k; gone at equal draws).
+
+## Round 2 (12/9 PM): pre-game injury report, depth chart, backup QB (`info.py`; TE snap trend tested and dropped)
+- Raw projections vs nflverse actuals, players who played: 2025 r .602 -> .627, 2026 wk 4-13 .614 -> .638 (QB .31 -> .46).
+  Projections thread (2026 no-props players): .224 -> .348 vs live board .388, SaberSim .466; a blend adds ~0.
+- 2024-25 Milly picks (pbpi, 3 seeds): 2025 better than box (n50 top-1% 112 vs 82, n20 46 vs 29), 2024 worse (69 vs 86, 30 vs 43). Mixed.
+- Showdown (53 real 2024): neutral.
+- 2026 wk 3-12 vs the live stored matrix (`wk26.py`): n150 -0.2..-1.1 top5, n50 -2.8..-4.5 (wk t ~ -2.5), n20 -4.6..-7.7. No live re-draw
+  control here (the pools were generated on that matrix), but the n50 / n20 losses are bigger than the known re-draw effect.
+- Game-script odds per t375 game (`scripts_t375.py`) for the roadmap track: research/pbpsim/game_scripts_t375.csv.

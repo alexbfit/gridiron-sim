@@ -5,6 +5,8 @@ import slate, engine as E, models as m, info
 from asof import AsOf
 from multiprocessing import Pool
 SUF = os.environ.get('SUF', '')
+COVER = bool(os.environ.get('COVER'))
+DTEAM = {}
 slate.USE_INFO = bool(SUF)
 NAME = dict(zip(slate.PL.gsis_id, slate.PL.display_name))
 def week(arg):
@@ -12,7 +14,8 @@ def week(arg):
     if os.path.exists(fn): return fn
     gms = slate.GAMES[(slate.GAMES.season == S) & (slate.GAMES.week == W) & (slate.GAMES.game_type == 'REG') & slate.GAMES.spread_line.notna()]
     d = slate.plays(); M = slate.league(S); ao = AsOf(d, M, S, W); L = E.League(ao.M); slate.PEN = m.rates_asof(d, S, W)
-    if slate.USE_INFO: slate.INFO = info.week_info(S, W, gms.gameday.min())
+    if slate.USE_INFO:
+        slate.INFO = info.week_info(S, W, gms.gameday.min()); DTEAM.clear(); DTEAM.update(info.depth_team(S, W, gms.gameday.min()))
     rng = np.random.default_rng(S * 100 + W); rows = []
     recent = ao.h[(ao.h.season == S) | (ao.h.season == S - 1)]
     for _, g in gms.iterrows():
@@ -27,6 +30,12 @@ def week(arg):
             for pid, u in usage.items():
                 if pid not in seen or u['pos'] not in ('RB', 'WR', 'TE', 'QB'): continue
                 P[pid] = {'name': NAME.get(pid, pid), 'pos': u['pos'], 'team': team, 'opp': opp, 'proj': (20 if pid == qb1 else (1 if u['pos'] == 'QB' else 5)), 'game': 'x'}
+            if slate.USE_INFO and COVER:
+                # coverage: everyone on the latest pre-game depth chart, even with no recent usage (rookies, call-ups, backups)
+                for g_, inf in slate.INFO.items():
+                    if g_ == '_teams_with_depth' or not isinstance(inf, dict) or 'depth' not in inf or g_ in P: continue
+                    if DTEAM.get(g_) != team: continue
+                    P[g_] = {'name': NAME.get(g_, g_), 'pos': inf['dpos'], 'team': team, 'opp': opp, 'proj': 1, 'game': 'x'}
             if qb1 and qb1 not in P: P[qb1] = {'name': NAME.get(qb1, qb1), 'pos': 'QB', 'team': team, 'opp': opp, 'proj': 20, 'game': 'x'}
         # build_team matches lab players by name -> gsis; give it the gsis directly
         save = slate.NAMEIX

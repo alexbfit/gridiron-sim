@@ -40,3 +40,11 @@ def week_info(S, W, gameday):
             w = 0.9 ** np.arange(len(sp)); recent = (sp[:2] * np.array([.6, .4][:len(sp[:2])])).sum() / np.array([.6, .4][:len(sp[:2])]).sum()
             out.setdefault(g, {})['snap_mult'] = float(np.clip((recent + .05) / ((sp * w).sum() / w.sum() + .05), .5, 1.6))
     return out
+
+def depth_team(S, W, gameday):
+    d = depth(S)
+    if 'dt' in d.columns:
+        d = d[d.dt < str(gameday)]
+        if not len(d): return {}
+        d = d[d.dt == d.groupby('team').dt.transform('max')]; return dict(zip(d.gsis_id, d.team))
+    d = d[(d.week == W) & (d.formation == 'Offense')]; return dict(zip(d.gsis_id, d.club_code))

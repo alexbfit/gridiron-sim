@@ -44,7 +44,11 @@ def build_team(ao, team, coach, labP, target):
         u = usage.get(g, {}) if g else {}
         pr = {'id': i, 'gsis': g, 'pos': p['pos'], 'name': p['name'], 'tgt': u.get('tgt', 0.0), 'car': u.get('car', 0.0), 'rzm': u.get('rzm', 1), 'glm': u.get('glm', 1),
               'cr_d': u.get('cr_d', 0), 'ypr': u.get('ypr', 1), 'ypc': u.get('ypc', 1), 'target': target.get(i, p['proj'])}
-        if p['pos'] != 'QB' and pr['tgt'] + pr['car'] < 0.005:      # no usage history (rookie / new arrival): seed from the projection
+        if p['pos'] != 'QB' and pr['tgt'] + pr['car'] < 0.005 and p.get('proj') == 1 and USE_INFO:   # depth-chart-only player (full-week mode)
+            rk = INFO.get(g, {}).get('depth', 3) if g else 3
+            pr['tgt'] = {'WR': [.17, .14, .10, .04, .02], 'TE': [.12, .04, .02], 'RB': [.06, .04, .02, .01]}.get(p['pos'], [.02])[min(rk, 5) - 1 if p['pos'] == 'WR' else min(rk - 1, 2 if p['pos'] == 'TE' else 3)]
+            pr['car'] = [.45, .20, .06, .02][min(rk - 1, 3)] if p['pos'] == 'RB' else 0.0
+        elif p['pos'] != 'QB' and pr['tgt'] + pr['car'] < 0.005:      # no usage history (rookie / new arrival): seed from the projection
             pr['tgt'] = max(0.01, pr['target'] / 60 * (0.6 if p['pos'] == 'RB' else 1.0)); pr['car'] = max(0.0, pr['target'] / 40) if p['pos'] == 'RB' else 0.0
         players.append(pr); used.add(g)
     if USE_INFO and INFO:
