@@ -1,0 +1,24 @@
+
+== Showdown 2024 synthk2 (192 games), proj >= 3, no K/DST: act - our props proj
+clean n  2212 | res_ours +1.25 (se 0.16) | rel_ours +0.14 (se 0.02) | zero-pt 0.04
+Q     n    99 | res_ours +0.41 (se 0.69) | rel_ours +0.05 (se 0.07) | zero-pt 0.02
+LP    n    89 | res_ours +1.75 (se 0.81) | rel_ours +0.18 (se 0.10) | zero-pt 0.03
+DNP   n    15 | res_ours +1.36 (se 1.46) | rel_ours +0.15 (se 0.16) | zero-pt 0.00
+
+== 53 real 2024 Showdown contests, SS proj >= 3: act - SS proj, log field own residual vs proj fit (real lineups)
+clean n   956 | res_ss -0.47 (se 0.21) | own_res +0.01 (se 0.01) | zero-pt 0.04
+Q     n    33 | res_ss -0.03 (se 1.02) | own_res -0.36 (se 0.10) | zero-pt 0.06
+LP    n    13 | res_ss -1.62 (se 1.93) | own_res +0.10 (se 0.05) | zero-pt 0.00
+DNP   n     7 | res_ss +6.11 (se 1.24) | own_res -0.02 (se 0.10) | zero-pt 0.00
+
+== Classic Milly lab 2024 (SS proj >= 5): act - SS proj, log real own residual vs per-position proj fit
+clean n  1866 | res_ss +0.22 (se 0.17) | own_res +0.02 (se 0.02) | zero-pt 0.00
+Q     n    96 | res_ss -0.52 (se 0.70) | own_res -0.35 (se 0.09) | zero-pt 0.00
+LP    n    71 | res_ss +0.98 (se 0.95) | own_res -0.18 (se 0.09) | zero-pt 0.00
+DNP   n    14 | res_ss +0.37 (se 1.54) | own_res +0.06 (se 0.19) | zero-pt 0.00
+
+== Classic Milly lab 2025 (SS proj >= 5): act - SS proj, log real own residual vs per-position proj fit
+clean n  2012 | res_ss +0.37 (se 0.16) | own_res +0.01 (se 0.02) | zero-pt 0.00
+Q     n    92 | res_ss -0.17 (se 0.70) | own_res -0.32 (se 0.08) | zero-pt 0.00
+LP    n    42 | res_ss -2.50 (se 0.93) | own_res -0.00 (se 0.13) | zero-pt 0.02
+DNP   n    20 | res_ss -1.27 (se 1.34) | own_res +0.36 (se 0.15) | zero-pt 0.00
