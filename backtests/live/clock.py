@@ -1,0 +1,123 @@
+"""Q423 live clock: grade our real entries per room from DK standings exports, append to the season tracker,
+and print the Q407 / Q424 review status and the Q432 Bayes room count.
+
+  python backtests/live/clock.py add --week 14 --slate sunmon --standings contest-standings-<id>.zip [--fee 3] [--me ablakes524]
+  python backtests/live/clock.py status
+
+Per room: our entries' mean field percentile (share of the OTHER entries we beat, ties half; .5 = no edge), top-1% count,
+and ROI on the contest_sim "gpp" payout curve at the room's size and fee (an estimate: DK's real payout table isn't in
+the export, so put real winnings in with --winnings when known). Tracker: /mnt/project-files/research/live/clock.csv.
+Rules (roadmap): Q424 percentile review if the running mean pct < .45 / .49 / .52 after 4 / 8 / 16 Sundays; Q407 ROI review
+if running ROI < -37 / -18 / -4 / +6% after 4 / 8 / 16 / 32; Q432 Bayes prior e ~ N(.086, .08^2), each Sunday's mean
+pct ~ N(.5 + e, .19^2); rooms 3 if E[e] >= .06, 2 if >= .03, 1 if P(e > 0) >= .25, else 0."""
+import argparse, csv, io, math, os, re, sys, zipfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "jobs"))
+TRACK = os.environ.get("CLOCK_FILE", "/mnt/project-files/research/live/clock.csv")
+COLS = ["week", "slate", "contest_id", "field", "fee", "n_ours", "mean_pct", "top1", "best_rank", "winnings", "roi_pct", "winnings_src"]
+
+
+def read_standings(path):
+    if path.endswith(".zip"):
+        z = zipfile.ZipFile(path); name = [n for n in z.namelist() if n.endswith(".csv")][0]
+        text = z.read(name).decode("utf-8-sig")
+    else:
+        import gzip
+        op = gzip.open if path.endswith(".gz") else open
+        text = op(path, "rt", encoding="utf-8-sig").read()
+    rows = []
+    for r in csv.reader(io.StringIO(text)):
+        if len(r) < 5 or not r[0].strip().isdigit():
+            continue
+        rows.append((int(r[0]), r[2].strip(), float(r[4] or 0)))
+    return rows
+
+
+def grade(rows, me, fee, payout="gpp"):
+    pts = sorted((p for _, _, p in rows), reverse=True); n = len(pts)
+    ours = [(rk, p) for rk, nm, p in rows if nm.split(" (")[0].lower() == me.lower()]
+    if not ours:
+        raise SystemExit(f"no entries for {me} in the standings")
+    import bisect
+    asc = sorted(pts)
+    pct = []
+    for _, p in ours:
+        lo = bisect.bisect_left(asc, p); hi = bisect.bisect_right(asc, p)
+        beat = lo + 0.5 * (hi - lo - 1)            # others below us, ties (minus ourselves) half
+        pct.append(beat / max(n - 1, 1))
+    cut1 = pts[max(int(0.01 * n) - 1, 0)]
+    try:
+        from contest_sim import payout_fn
+        import numpy as np
+        pay = payout_fn(payout, n, fee); won = float(np.sum(pay(np.array([rk for rk, _ in ours], dtype=float))))
+        src = f"{payout} curve"
+    except Exception as e:  # noqa: BLE001
+        won, src = float("nan"), f"no curve ({e.__class__.__name__})"
+    return dict(field=n, n_ours=len(ours), mean_pct=sum(pct) / len(pct), top1=sum(p >= cut1 for _, p in ours),
+                best_rank=min(rk for rk, _ in ours), winnings=won, winnings_src=src)
+
+
+def load():
+    if not os.path.exists(TRACK):
+        return []
+    return list(csv.DictReader(open(TRACK)))
+
+
+def bayes(sundays, m0=.086, s0=.08, s=.19):
+    prec = 1 / s0 ** 2; mu = m0 * prec
+    for x in sundays:
+        prec += 1 / s ** 2; mu += (x - .5) / s ** 2
+    m, sd = mu / prec, prec ** -.5
+    p = 0.5 * (1 + math.erf(m / (sd * math.sqrt(2))))
+    rooms = 3 if m >= .06 else 2 if m >= .03 else 1 if p >= .25 else 0
+    return m, sd, p, rooms
+
+
+def status():
+    R = load()
+    if not R:
+        print("no Sundays graded yet"); return
+    wk = {}
+    for r in R:
+        wk.setdefault(r["week"], []).append(r)
+    per = []
+    for w, rs in sorted(wk.items(), key=lambda t: int(t[0])):
+        n = sum(int(r["n_ours"]) for r in rs)
+        per.append((w, sum(float(r["mean_pct"]) * int(r["n_ours"]) for r in rs) / n,
+                    sum(float(r["winnings"]) for r in rs if r["winnings"] not in ("", "nan")), sum(float(r["fee"]) * int(r["n_ours"]) for r in rs)))
+    N = len(per); mp = sum(x for _, x, _, _ in per) / N; won = sum(w for *_, w, _ in per); paid = sum(f for *_, f in per)
+    roi = 100 * (won - paid) / paid if paid else float("nan")
+    for w, x, wn, f in per:
+        print(f"week {w}: mean pct {x:.3f}  winnings ${wn:.2f} on ${f:.2f}")
+    print(f"{N} Sundays: mean pct {mp:.3f}, ROI {roi:+.1f}%")
+    for k, t in ((4, .45), (8, .49), (16, .52)):
+        if N >= k: print(f"  Q424 at {k}: {'REVIEW' if mp < t else 'ok'} (threshold {t})")
+    for k, t in ((4, -37), (8, -18), (16, -4), (32, 6)):
+        if N >= k: print(f"  Q407 at {k}: {'REVIEW' if roi < t else 'ok'} (threshold {t:+}%)")
+    m, sd, p, rooms = bayes([x for _, x, _, _ in per])
+    print(f"  Q432 Bayes: E[edge] {m:+.3f} (sd {sd:.3f}), P(edge > 0) {p:.2f} -> rooms next Sunday: {rooms}")
+
+
+def main():
+    ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="cmd", required=True)
+    a = sp.add_parser("add"); a.add_argument("--week", type=int, required=True); a.add_argument("--slate", required=True)
+    a.add_argument("--standings", required=True); a.add_argument("--fee", type=float, default=3.0)
+    a.add_argument("--me", default=os.environ.get("DK_USERNAME", "ablakes524")); a.add_argument("--winnings", type=float)
+    sp.add_parser("status")
+    args = ap.parse_args()
+    if args.cmd == "status":
+        return status()
+    g = grade(read_standings(args.standings), args.me, args.fee)
+    if args.winnings is not None:
+        g["winnings"], g["winnings_src"] = args.winnings, "real"
+    paid = args.fee * g["n_ours"]
+    m = re.findall(r"\d{6,}", os.path.basename(args.standings)); cid = max(m, key=len) if m else os.path.basename(args.standings)
+    row = dict(week=args.week, slate=args.slate, contest_id=cid, fee=args.fee, roi_pct=round(100 * (g["winnings"] - paid) / paid, 1), **g)
+    os.makedirs(os.path.dirname(TRACK), exist_ok=True)
+    R = [r for r in load() if r["contest_id"] != str(cid)] + [{k: row[k] for k in COLS}]
+    with open(TRACK, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLS); w.writeheader(); w.writerows(R)
+    print({k: row[k] for k in COLS}); status()
+
+
+if __name__ == "__main__":
+    main()
