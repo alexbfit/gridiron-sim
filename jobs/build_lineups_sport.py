@@ -62,6 +62,19 @@ def fill_quantiles(sport, p):
         p["q"][k] = p["proj"] * f
 
 
+def attach_lines(slate, lines_path):
+    """Game lines CSV (jobs/sports/nba_lines.py) -> p['spread'] / p['total'] / p['team_total'] per player."""
+    from sports.nba_lines import canon, read_csv, team_view
+    tv = team_view(read_csv(lines_path))
+    hit = 0
+    for p in slate["players"]:
+        g = tv.get(canon(p["team"]))
+        if g:
+            p["spread"], p["total"], p["team_total"] = g["spread"], g["total"], g["team_total"]
+            hit += 1
+    return hit
+
+
 def read_live(sport, dk_path, proj_path):
     dk = list(csv.DictReader(open(dk_path, encoding="utf-8-sig")))
     pr = {}
@@ -131,6 +144,10 @@ def main(argv=None):
     ap.add_argument("--exclude", action="append", default=[])
     ap.add_argument("--set", action="append", default=[], help="name=projection override")
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--lines", help="NBA: game lines CSV (jobs/sports/nba_lines.py) for the game-context correlations")
+    ap.add_argument("--ctx", type=float, default=1.0, help="NBA: scale of the game-context correlation table (0 = off)")
+    ap.add_argument("--own-tie", type=float, default=0.0,
+                    help="NBA: break near-ties (within this many points of the ranking stat) by lower projected ownership")
     ap.add_argument("--out")
     ap.add_argument("--grade", action="store_true", help="archive only: place the lineups in the real fields")
     a = ap.parse_args(argv)
@@ -149,20 +166,28 @@ def main(argv=None):
         nm, v = s.rsplit("=", 1)
         for p in byname.get(norm(nm), []):
             p["proj"] = float(v); p["q"] = {k: 0.0 for k in p["q"]}; fill_quantiles(sport, p)
-    ps, D = sim_matrix(slate, a.sims, seed=a.seed)
+    if a.lines and os.path.exists(a.lines):
+        print(f"game lines: {attach_lines(slate, a.lines)} players matched from {a.lines}", file=sys.stderr)
+    if sport == "NBA":
+        from sports.nba_own import predict
+        predict(slate["players"])
+    ps, D = sim_matrix(slate, a.sims, seed=a.seed, ctx=a.ctx)
     idx = {p["uuid"]: k for k, p in enumerate(ps)}
     locks = {idx[p["uuid"]] for nm in a.lock for p in byname.get(norm(nm), []) if p["uuid"] in idx}
     excl = {idx[p["uuid"]] for nm in a.exclude for p in byname.get(norm(nm), []) if p["uuid"] in idx}
     opts = Opts(n=a.n, stacks=[int(x) for x in a.stack.split(",") if x], bringback=a.bringback, no_opp=not a.allow_opp,
                 rank=a.rank, max_exp=a.max_exp, min_uniq=a.min_uniq, candidates=a.candidates, min_salary=a.min_salary,
-                locks=locks, excludes=excl, seed=a.seed)
+                locks=locks, excludes=excl, seed=a.seed, own_tie=a.own_tie)
     lineups = build(slate, ps, D, opts, log=lambda *x: print(*x, file=sys.stderr))
     fields = {k: Field(slate, k) for k in field_kinds(slate)} if (a.archive and a.grade) else {}
     slots = [s for s, _ in RULES[sport]["slots"]]
     rows = []
     for n, c in enumerate(lineups, 1):
         ordered = assign_slots(sport, [ps[k] for k in c["idx"]])
-        line = f"#{n:<3} ${c['salary']:<6} mean {c['mean']:6.1f}  p90 {c['p90']:6.1f}  " + " | ".join(f"{s}: {p['name']}" for s, p in zip(slots, ordered))
+        own = sum(ps[k].get("own_pred") or 0 for k in c["idx"])
+        line = f"#{n:<3} ${c['salary']:<6} mean {c['mean']:6.1f}  p90 {c['p90']:6.1f}  p98 {c['p98']:6.1f}  "
+        if sport == "NBA":
+            line += f"own {own:4.0f}%  " + " | ".join(f"{s}: {p['name']}" for s, p in zip(slots, ordered))
         if fields:
             act = sum(ps[k]["actual"] or 0 for k in c["idx"])
             line += f"   actual {act:.1f} " + " ".join(f"{k}:#{F.place(act)[0]}/${F.place(act)[1]:.0f}" for k, F in fields.items())

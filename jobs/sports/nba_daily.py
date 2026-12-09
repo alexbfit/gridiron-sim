@@ -6,6 +6,7 @@
 
 Steps (each one a separate module, so any of them can be re-run by hand):
   1. jobs/sports/fetch_dk.py        the main Classic slate CSV            -> <out>/DKSalaries_NBA_<date>.csv
+  1b. jobs/sports/nba_lines.py      game lines: spread / total / ML     -> <out>/lines.csv (Odds API median, ESPN fallback)
   2. jobs/sports/props_nba.py       props (Odds API + Kalshi) -> MC       -> <out>/projections.csv (+ projections_info.json)
   3. jobs/build_lineups_sport.py    --sport NBA with the NBA settings     -> <out>/lineups.csv (DK upload) + lineups.txt
   4. <out>/README.md                a short slate report
@@ -37,7 +38,7 @@ ROOT = JOBS.parent
 ET = ZoneInfo("America/New_York")
 sys.path.insert(0, str(JOBS))
 
-DEFAULTS = dict(n=20, rank="p98", stack="3", max_exp=0.35, min_uniq=3, sims=5000, candidates=4)
+DEFAULTS = dict(n=20, rank="p98", stack="3", max_exp=0.35, min_uniq=3, sims=5000, candidates=4, ctx=1.0, own_tie=0.0)
 
 
 def today_et() -> str:
@@ -59,6 +60,23 @@ def step_fetch(date: str, out_dir: Path, dk: str | None, group: int | None, log)
     return dst
 
 
+def step_lines(date: str, out_dir: Path, a, log) -> Path | None:
+    """Spread / total for every game (feeds the game-context correlations and the ownership model)."""
+    from sports.nba_lines import live, read_csv, write_csv
+    out = out_dir / "lines.csv"
+    if a.lines:
+        rows = read_csv(a.lines)
+    elif a.props_json:          # offline run (tests / replays): no live pulls
+        return None
+    else:
+        log("[1b] game lines")
+        rows = live(date, log=lambda *x: log("   ", *x))
+    if not rows:
+        return None
+    write_csv(str(out), rows)
+    return out
+
+
 def step_props(date: str, dk_csv: Path, out_dir: Path, a, log) -> tuple[Path, dict]:
     from sports.props_nba import run as props_run
     out = out_dir / "projections.csv"
@@ -72,11 +90,13 @@ def step_props(date: str, dk_csv: Path, out_dir: Path, a, log) -> tuple[Path, di
     return out, info
 
 
-def step_lineups(dk_csv: Path, proj: Path, out_dir: Path, a, log) -> tuple[Path, str]:
+def step_lineups(dk_csv: Path, proj: Path, out_dir: Path, a, log, lines: Path | None = None) -> tuple[Path, str]:
     out = out_dir / "lineups.csv"
     cmd = [sys.executable, str(JOBS / "build_lineups_sport.py"), "--sport", "NBA", "--dk", str(dk_csv), "--proj", str(proj),
            "--n", str(a.n), "--sims", str(a.sims), "--rank", a.rank, "--max-exp", str(a.max_exp), "--min-uniq", str(a.min_uniq),
-           "--candidates", str(a.candidates), "--out", str(out)]
+           "--candidates", str(a.candidates), "--ctx", str(a.ctx), "--own-tie", str(a.own_tie), "--out", str(out)]
+    if lines:
+        cmd += ["--lines", str(lines)]
     if a.stack and a.stack not in ("0", "none"):
         cmd += ["--stack", a.stack]
     if a.seed is not None:
@@ -94,7 +114,7 @@ def step_lineups(dk_csv: Path, proj: Path, out_dir: Path, a, log) -> tuple[Path,
     return out, r.stdout
 
 
-def step_report(date: str, out_dir: Path, dk_csv: Path, proj: Path, info: dict, lineups_txt: str, a) -> Path:
+def step_report(date: str, out_dir: Path, dk_csv: Path, proj: Path, info: dict, lineups_txt: str, a, lines: Path | None = None) -> Path:
     rows = list(csv.DictReader(open(proj, encoding="utf-8")))
     top = sorted(rows, key=lambda r: -float(r["proj"] or 0))[:15]
     n_lineups = max(0, sum(1 for _ in open(out_dir / "lineups.csv")) - 1)
@@ -102,8 +122,16 @@ def step_report(date: str, out_dir: Path, dk_csv: Path, proj: Path, info: dict, 
           f"- DK file: `{dk_csv.name}` ({info.get('dk_rows')} rows, {info.get('games')} games)",
           f"- Sources: {', '.join(info.get('sources') or []) or 'none'}",
           f"- Projected: {info.get('players')} players ({info.get('full')} full props, {info.get('partial')} partial, {info.get('fallback')} fallback)",
-          f"- Builder: rank {a.rank}, game stack {a.stack or 'none'}, max exposure {a.max_exp}, min uniq {a.min_uniq}, {a.sims} sims",
+          f"- Builder: rank {a.rank}, game stack {a.stack or 'none'}, max exposure {a.max_exp}, min uniq {a.min_uniq}, {a.sims} sims, "
+          f"game-context correlation x{a.ctx}, ownership tie-break {a.own_tie or 'off'}",
           ""]
+    if lines:
+        md += ["## Game lines", "", "| game | home spread | total |", "|---|---|---|"]
+        for r in csv.DictReader(open(lines, encoding="utf-8")):
+            md.append(f"| {r['away_team']}@{r['home_team']} | {r['home_spread']} | {r['total']} |")
+        md.append("")
+    else:
+        md += ["- Game lines: none found (sim ran with role correlations at the average spread)", ""]
     if info.get("dd_check"):
         md.append(f"- Double-double check vs Kalshi: {info['dd_check']['n']} players, mean |dP| {info['dd_check']['mean_abs_diff']}")
         md.append("")
@@ -171,6 +199,9 @@ def main(argv=None):
     ap.add_argument("--lock", action="append", default=[])
     ap.add_argument("--exclude", action="append", default=[])
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--lines", help="game lines CSV to use instead of fetching (nba_lines.py format)")
+    ap.add_argument("--ctx", type=float, default=DEFAULTS["ctx"], help="game-context correlation scale (0 = off)")
+    ap.add_argument("--own-tie", type=float, default=DEFAULTS["own_tie"], help="ownership tie-break window in DK points (0 = off)")
     ap.add_argument("--no-supabase", action="store_true")
     a = ap.parse_args(argv)
     a.rank = a.rank or DEFAULTS["rank"]
@@ -182,9 +213,14 @@ def main(argv=None):
     log = lambda *x: print(*x, flush=True)
     log(f"NBA daily {date} -> {out_dir}")
     dk_csv = step_fetch(date, out_dir, a.dk, a.group, log)
+    try:
+        lines = step_lines(date, out_dir, a, log)
+    except Exception as e:  # noqa: BLE001 - lines are an input to the sim, never a reason to skip the slate
+        log(f"   game lines failed: {e}")
+        lines = None
     proj, info = step_props(date, dk_csv, out_dir, a, log)
-    lineups, txt = step_lineups(dk_csv, proj, out_dir, a, log)
-    rep = step_report(date, out_dir, dk_csv, proj, info, txt, a)
+    lineups, txt = step_lineups(dk_csv, proj, out_dir, a, log, lines)
+    rep = step_report(date, out_dir, dk_csv, proj, info, txt, a, lines)
     log(f"[4/4] report {rep}")
     if not a.no_supabase:
         log("supabase: " + step_supabase(date, proj, log))

@@ -39,6 +39,8 @@ class Opts:
     excludes: set = field(default_factory=set)
     time_limit: int = 20
     seed: int | None = None
+    own_tie: float = 0.0         # > 0: lineups whose ranking stat is within this many DK points rank by LOWER summed
+                                 # projected ownership (p['own_pred']); the ceiling stat always comes first
 
 
 def stack_group(sport: str, p: dict) -> str | None:
@@ -273,7 +275,11 @@ def select(slate: dict, ps: list[dict], draws: np.ndarray, cands: list[dict], op
     sport = slate["sport"]
     slots = len(RULES[sport]["slots"])
     keyf = {"p90": lambda c: c["p90"], "p98": lambda c: c["p98"], "mean": lambda c: c["mean"], "p50": lambda c: c["p50"]}[opts.rank]
-    cands = sorted(cands, key=keyf, reverse=True)
+    if opts.own_tie > 0:
+        own = lambda c: sum(ps[k].get("own_pred") or 0.0 for k in c["idx"])
+        cands = sorted(cands, key=lambda c: (-int(keyf(c) // opts.own_tie), own(c)))
+    else:
+        cands = sorted(cands, key=keyf, reverse=True)
     cap = max(1, int(round(opts.max_exp * opts.n)))
     chosen, count = [], {}
     for c in cands:
