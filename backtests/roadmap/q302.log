@@ -1,0 +1,4 @@
+t3x4+8 2024 {'ss': np.float64(23.1), 'avg': np.float64(15.2), 'props': np.float64(12.1)} SS minus props $/room 6.6 per Sunday at 2/3/4 rooms [13, 20, 26]
+t3x4+8 2025 {'ss': np.float64(45.6), 'avg': np.float64(63.5), 'props': np.float64(26.6)} SS minus props $/room 11.4 per Sunday at 2/3/4 rooms [23, 34, 45]
+live20 2024 {'ss': np.float64(6.4), 'avg': np.float64(10.4), 'props': np.float64(10.3)} SS minus props $/room -2.3 per Sunday at 2/3/4 rooms [-5, -7, -9]
+live20 2025 {'ss': np.float64(15.6), 'avg': np.float64(20.8), 'props': np.float64(20.0)} SS minus props $/room -2.6 per Sunday at 2/3/4 rooms [-5, -8, -11]
