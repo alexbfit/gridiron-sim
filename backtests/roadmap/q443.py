@@ -14,6 +14,7 @@ def job(arg):
         if not lab.get("q400"): return rows
         kind = "early" if "Early" in lab.get("kind", "") else ("sunmon" if "Sun-Mon" in lab.get("kind", "") else None); pk, dd, pdir = "pp", "/mnt/project-files/research/labx/draws", "/home/user/labx/gen/lab"
         if kind is None: return rows
+    if os.environ.get("KINDS") and kind not in os.environ["KINDS"].split(","): return rows
     cid = str(lab["cid"]); P = lab["P"]; keys = list(P); pos_ = {k: j for j, k in enumerate(keys)}; me = d[d.contest_id == cid]
     if not len(me) or not os.path.exists(f"{dd}/draws_{cid}.npz"): return rows
     z = np.load(f"{dd}/draws_{cid}.npz"); assert list(z["ids"]) == keys, cid
@@ -28,7 +29,10 @@ def job(arg):
         L = [tuple(c) for c in pickle.load(open(g, "rb"))["cands"]]; Lj = np.array([[pos_[i] for i in c] for c in L]); A = np.array([sum(act(i) for i in c) for c in L])
         for dn, Xd in D.items():
             mu = np.maximum(Xd.mean(1), 1e-6)
-            for mn, tgt in [(a, b) for a, b in (("ss", ssm), ("props", ppm), ("mx", (ssm + ppm) / 2)) if a in os.environ.get("MEANS", "ss,props").split(",")]:
+            posv = np.array([P[k]["pos"] for k in keys]); hpv = np.array([bool(P[k].get("has_props")) for k in keys])
+            FC = {("DST", False): .734, ("QB", False): .894, ("QB", True): 1.108, ("RB", False): .801, ("RB", True): 1.161, ("TE", False): .777, ("TE", True): 1.161, ("WR", False): .853, ("WR", True): 1.225}  # Q447b: act/props by pos x has_props, fit 2024 main labs (proj >= 6)
+            fcv = np.array([FC.get((q, h), 1.0) for q, h in zip(posv, hpv)]); MO = [("ss", ssm), ("props", ppm), ("mx", (ssm + ppm) / 2)] + [(f"sw_{q}", np.where(posv == q, ssm, ppm)) for q in ("QB", "RB", "WR", "TE", "DST")] + [("pcal", ppm * fcv), ("pcal_hp", np.where(hpv, ppm * fcv, ppm))]
+            for mn, tgt in [(a, b) for a, b in MO if a in os.environ.get("MEANS", "ss,props").split(",")]:
                 X = Xd * (tgt / mu)[:, None]; T = sum(X[Lj[:, c]] for c in range(9)).T; k50 = selc(L, T.mean(0) + 3 * T.std(0), 50)
                 if len(k50) < 20: continue
                 for pl, ix in PL.items():
