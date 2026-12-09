@@ -54,4 +54,15 @@ if arm.startswith("dbg"):
                   round(float(ryds.sum(1).mean()) if P else 0, 1), round(float(other_yds.mean()), 1), round(float(cyds.sum(1).mean()) if R else 0, 1),
                   round(float(qb_cyd.mean()), 1), round(float((other_car * 4.2).mean()), 1), round(float(own.mean()), 2), "MU", round(float(mu_t.sum()) if P else 0, 3),
                   " ".join(f"{s_['position']}:{s_['salary']}:{float(ryds[:, k].mean()):.1f}:{float(recs[:, k].mean()):.2f}:{float(tgts[:, k].mean()):.2f}" for k, s_ in enumerate(recv) if s_['position'] == 'WR'), flush=True)""")
+# Q330b: RB debug on top of the dep pack (RB hi runs +2 to +2.7 in the re-sims): per-RB carries, pre-f rush yds, rush TDs, targets, rec yds.
+if arm == "dbgrb":
+    s = s.replace(o_old, "OTHER_TGT = (0.01, 0.15)").replace(y_old, "YDS_BASE, YDS_PER_PT, YDS_SD = 225.0, 5.3, 62.0")
+    _d_old = """DEPTH_MULT = {"QB": {1: 1.0, 2: 0.2, 3: 0.1}, "RB": {1: 1.0, 2: 1.0, 3: 0.8, 4: 0.6},
+              "WR": {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.8, 5: 0.6}, "TE": {1: 1.0, 2: 1.0, 3: 1.0}}"""
+    assert _d_old in s
+    s = s.replace(_d_old, """DEPTH_MULT = {"QB": {1: 1.0, 2: 0.2, 3: 0.1}, "RB": {1: 1.0, 2: 0.9, 3: 0.6, 4: 0.4},
+              "WR": {1: 1.0, 2: 1.0, 3: 1.0, 4: 0.6, 5: 0.4}, "TE": {1: 1.0, 2: 0.7, 3: 0.4}}""")
+    s = s.replace(f_old, f_old + """
+            print("Q330RB", team, round(float(f.mean()), 3), round(float(rushes.mean()), 2), round(float(other_car.mean()), 2),
+                  " ".join(f"{s_['salary']}:{float(cars[:, rush.index(s_)].mean()):.2f}:{float(cyds[:, rush.index(s_)].mean()):.1f}:{float(ctds[:, rush.index(s_)].mean()):.3f}:{float(tgts[:, k].mean()):.2f}:{float(ryds[:, k].mean()):.1f}:{float(rtds[:, k].mean()):.3f}" for k, s_ in enumerate(recv) if s_['position'] == 'RB'), flush=True)""")
 open(dst, "w").write(s)
