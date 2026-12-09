@@ -73,6 +73,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/side"
           F="$RUNNER_TEMP/side/DKSalaries_${STYPE}_${GROUP}.csv"
           curl -sSf -A "Mozilla/5.0" "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=21&draftGroupId=${GROUP}" -o "$F"
+          sed -i '1s/^\xEF\xBB\xBF//' "$F"   # DraftKings now prefixes the CSV with a UTF-8 BOM
           head -1 "$F" | grep -q '^Position,' || { echo "unexpected CSV header:"; head -2 "$F"; exit 1; }
           if grep -q ',CPT,' "$F"; then echo "this is a Showdown (captain) slate - use the showdown workflow instead"; exit 1; fi
           echo "players: $(($(wc -l < "$F") - 1))"
