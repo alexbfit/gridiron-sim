@@ -9,7 +9,7 @@ import build_lineups as bl
 inj = lambda MM, M: {i: (x * np.float32(np.mean(M[i]) / max(float(np.mean(x)), 1e-6)) if i in M and np.mean(x) > 0 else np.asarray(x, np.float32)) for i, x in MM.items()}
 ARMS = {"base_c": ("base_asof", 1.0), "new_c": ("new_asof", 1.0), "new_h": ("new_asof", 0.5), "new_0": ("new_asof", 0.0)}
 if len(sys.argv) > 1: ARMS = {a + "_c": (a, 1.0) for a in sys.argv[1].split(",")}   # e.g. pvol_asof -> pvol_asof_c
-for W in range(10, 14):
+for W in [int(w) for w in os.environ.get("WEEKS", "10,11,12,13").split(",")]:
     b, P, M = week(W)
     rows = [dict(site_player_id=i, game_id=p["game"], team=p["team"], position=p["pos"], salary=p["salary"], mean=p.get("proj") or 0, status=p.get("status") or "") for i, p in P.items()]
     for name, (src, k) in ARMS.items():
