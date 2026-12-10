@@ -351,3 +351,20 @@ def test_build_gpp_own_out_writes_projected_ownership(db, monkeypatch, tmp_path)
     for r in rows:
         tot[r["position"]] += float(r["own_h2"])
     assert 90 < tot["QB"] < 101 and 330 < tot["WR"] < 341
+
+
+def test_build_gpp_odds_report_is_info_only(db, monkeypatch, tmp_path, capsys):
+    """--odds pa:259115 adds a calibrated field-odds block to the top lineups and changes nothing about which lineups
+    are built or their order (contest simulator CS1: ranking by these odds lost to k3, so they are shown, not used)."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    a, b_ = tmp_path / "a.json", tmp_path / "b.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(a)], monkeypatch) == 0
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(b_), "--odds", "pa:259115", "--odds-field", "4000"], monkeypatch) == 0
+    la, lb = json.load(open(a))["lineups"], json.load(open(b_))["lineups"]
+    assert [L["ids"] for L in la] == [L["ids"] for L in lb]
+    assert all("odds" in L for L in lb[:20]) and not any("odds" in L for L in lb[20:])
+    for L in lb[:20]:
+        o = L["odds"]
+        assert 0 <= o["p_first"] <= o["p_top10"] <= o["p_top01"] <= o["p_top1pct"] <= 1 and 0 < o["finish_pct"] < 1
+        assert o["e_prize"] >= 0 and o["raw"]["p_top1pct"] >= o["p_top1pct"]
+    assert "FIELD ODDS" in capsys.readouterr().out
