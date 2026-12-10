@@ -512,6 +512,33 @@ def qb_cap_order(kept, ranked, byid, cap, top, log=lambda *a: None):
     return out
 
 
+def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: None):
+    """Roadmap Q569 (info only): the PA 20 under each candidate rule, from the same candidates and sim, so Monday's grading
+    (backtests/live/shadow_grade.py) can compare the entered rule with the ones not picked. Rules: rank (the --rank top 20 under
+    the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (--select cover's greedy 20). Writes JSON."""
+    n = min(20, len(ranked)); capn = max(1, int(np.ceil(args.max_exp * max(args.n, n)))); used, top = {}, []
+    for L in ranked:
+        if len(top) >= max(args.n, n):
+            break
+        if all(used.get(i, 0) < capn for i in L["ids"]):
+            top.append(L)
+            for i in L["ids"]:
+                used[i] = used.get(i, 0) + 1
+    rules = {f"rank_{key}": top[:n], "q4": qb_cap_order(top, ranked, byid, 4, n)[:n]}
+    t_keep, h_keep = LAST_COVER_T, LAST_COVER_HIT
+    rules["g1.0"] = cover_order(ranked, matrix, proj, byid, n)
+    globals().update(LAST_COVER_T=t_keep, LAST_COVER_HIT=h_keep)
+    entered = "g1.0" if getattr(args, "select", "rank") == "cover" else "q4" if getattr(args, "qb_cap", 0) == 4 else f"rank_{key}"
+    out = {"slate": args.slate_key, "rank": key, "entered": entered,
+           "rules": {r: [[byid[i]["player_name"] for i in L["ids"]] for L in Ls] for r, Ls in rules.items()},
+           "rule_ids": {r: [list(L["ids"]) for L in Ls] for r, Ls in rules.items()},
+           "players": {r["player_name"]: {"pos": r["position"], "team": r["team"]} for r in byid.values()}}
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(out, f, indent=1)
+    log(f"shadow 20s ({', '.join(rules)}; entered {entered}) -> {path}")
+
+
 def cover_order(lineups, matrix, proj, byid, n):
     """Greedy top-end set (roadmap Q550): t = mean over draws of the best candidate total; each step adds the candidate covering
     the most draws not yet covered where its total >= t (ties keep the input order, i.e. --rank). Returns the picks in order."""
@@ -706,6 +733,8 @@ def parse_args(argv=None):
                          "0 = off. Roadmap Q563: 4 on the k3 order beat the k3 top 20 on 2026 wk 4-13 PA boards (gap to the real 10th "
                          "+12 pts, t 2.3) and in the 2024 lab (+6.7, t 2.3); ~0 in the 2025 lab. Not with --select cover")
     ap.add_argument("--qb-cap-top", type=int, default=20, help="--qb-cap: how many leading lineups the cap applies to")
+    ap.add_argument("--shadow-out", help="write the PA 20 under each candidate rule (--rank top 20, max 4 per QB, --select cover) as "
+                                         "JSON for Monday's shadow grading (backtests/live/shadow_grade.py). Info only (roadmap Q569)")
     ap.add_argument("--cover-n", type=int, default=20, help="--select cover: how many lineups the greedy picks (the PA's 20)")
     ap.add_argument("--cover-report", help="write a per-lineup coverage report CSV (rank, marginal / cumulative share of sim draws at or "
                                            "above the top-end bar, QB, stack, mean, p99, expected field dupes from H2 ownership) and a "
@@ -939,6 +968,8 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         lineups.sort(key=lambda L: (-L[key], -L["ev"]))
     elif matrix:
         lineups.sort(key=lambda L: -L.get(key, L["proj"]))
+    if getattr(args, "shadow_out", None) and args.contest == "gpp" and matrix and not use_ev and len(lineups) > 1:
+        write_shadows(args.shadow_out, args, lineups, matrix, proj, byid, key, log)
     cover = []
     if getattr(args, "select", "rank") == "cover" and args.contest == "gpp" and matrix and not use_ev and len(lineups) > 1:
         cover = cover_order(lineups, matrix, proj, byid, min(getattr(args, "cover_n", 20), args.n))
