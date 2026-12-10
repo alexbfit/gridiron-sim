@@ -4,7 +4,7 @@ import sys, os, time; sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np, pandas as pd
 import asof as A, slate as SL, engine as E
 P = A.load(); G = pd.read_parquet(os.path.expanduser('~/nbapbp/games.parquet'))
-kappa = float(sys.argv[1]); gshock = float(sys.argv[2]); shape = float(sys.argv[3]); ng = int(sys.argv[4]) if len(sys.argv) > 4 else 24
+kappa = float(sys.argv[1]); tshock = float(sys.argv[2]); shape = float(sys.argv[3]); ng = int(sys.argv[4]) if len(sys.argv) > 4 else 24
 season = int(sys.argv[5]) if len(sys.argv) > 5 else 2025
 gs = G[(G.season == season) & (G.stype == 2) & (G.date > f'{season-1}-11-15')].sample(ng, random_state=1)
 rng = np.random.default_rng(0)
@@ -31,11 +31,19 @@ for gm in gs.itertuples():
     if x is None: continue
     pl, tp, pc = x
     g = SL.build_game(pl, tp, pc, R, pri)
-    g['kappa'] = kappa; g['gshock'] = gshock; g['shape'] = shape
+    g['kappa'] = kappa; g['tshock'] = tshock; g['shape'] = shape
     SL.calibrate(g, rng, mode='raw', iters=3, n=800)
     o = E.simulate(g, 3000, rng)
     sc = o['score']
+    dkp = E.dk_points(o)
+    T = g['team']; rk = g['rank']
+    ssc = []
+    for t in (0, 1):
+        ix = [k for k in range(len(T)) if T[k] == t and rk[k] <= 3]
+        C = np.corrcoef(dkp[:, ix].T); ssc += [C[0, 1], C[0, 2], C[1, 2]]
+        bx = [k for k in range(len(T)) if T[k] == t and rk[k] >= 7 and rk[k] <= 9]
+        ssc_b = np.corrcoef(dkp[:, ix[:1] + bx].T)[0, 1:]
     out.append(dict(sd0=sc[:, 0].std(), sd1=sc[:, 1].std(), corr=np.corrcoef(sc[:, 0], sc[:, 1])[0, 1], msd=(sc[:, 0] - sc[:, 1]).std(),
-                    tsd=sc.sum(1).std(), poss=o['poss'].std(0).mean(), ot=(o['nper'] > 4).mean(), mean0=sc[:, 0].mean() - tp[0]))
+                    tsd=sc.sum(1).std(), ss=np.mean(ssc), sb=np.mean(ssc_b), poss=o['poss'].std(0).mean(), ot=(o['nper'] > 4).mean(), mean0=sc[:, 0].mean() - tp[0]))
 D = pd.DataFrame(out)
-print(f'kappa {kappa} gshock {gshock} shape {shape}:', D.mean().round(3).to_dict(), ' real: team 11.2 corr .27 margin 13.7 total 18.0 OT .045')
+print(f'kappa {kappa} tshock {tshock} shape {shape}:', D.mean().round(3).to_dict(), ' real: team 11.2 corr .27 margin 13.7 total 18.0 OT .045')

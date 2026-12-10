@@ -5,8 +5,11 @@ sys.path.insert(0, os.path.expanduser('~/nbascripts'))
 import numpy as np
 import nbalib as N, grade as G
 RES = os.path.expanduser('~/nbapbp/res')
-A, B = sys.argv[1], sys.argv[2]
 seeds = [int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '1,2,3').split(',')]
+def parse(x):
+    p, _, sd = x.partition(':')
+    return p, ([int(y) for y in sd.split(',')] if sd else seeds)
+(A, SA), (B, SB) = parse(sys.argv[1]), parse(sys.argv[2])
 kinds = (sys.argv[4] if len(sys.argv) > 4 else 'big,mid,MME,SE').split(',')
 S = {s['slate_id']: s for s in N.slates()}
 def load(p, sd):
@@ -14,8 +17,8 @@ def load(p, sd):
     if not os.path.exists(fn): fn += '.part'
     return pickle.load(open(fn, 'rb'))
 rows = collections.defaultdict(dict)   # (kind, grp, sid) -> {arm: [metrics per seed]}
-for sd in seeds:
-    for arm, p in (('A', A), ('B', B)):
+for arm, p, sds in (('A', A, SA), ('B', B, SB)):
+    for sd in sds:
         res = load(p, sd)
         for sid, r in res.items():
             if r[1] is None: continue
@@ -28,12 +31,11 @@ for sd in seeds:
 out = collections.defaultdict(list)
 for (k, grp, sid), d in rows.items():
     if 'A' not in d or 'B' not in d: continue
-    common = sorted(set(d['A']) & set(d['B']))
-    if not common: continue
-    a = np.mean([d['A'][s] for s in common], 0); b = np.mean([d['B'][s] for s in common], 0)
+    if len(d['A']) < len(SA) or len(d['B']) < len(SB): continue
+    a = np.mean(list(d['A'].values()), 0); b = np.mean(list(d['B'].values()), 0)
     out[(k, grp)].append((sid, a, b))
 rng = np.random.default_rng(0)
-print(f'A={A} B={B} seeds={seeds}')
+print(f'A={A}{SA} B={B}{SB}')
 for (k, grp), v in sorted(out.items()):
     a = np.array([x[1] for x in v]); b = np.array([x[2] for x in v]); d = a - b
     bs = np.array([d[rng.integers(0, len(d), len(d))].mean(0) for _ in range(2000)])

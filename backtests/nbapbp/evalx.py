@@ -72,7 +72,7 @@ for i, s in enumerate(S):
             pair[key].append((zp[a_] * zp[b_], zb[a_] * zb[b_], rp[a_, b_], rb[a_, b_]))
             big = ('C' in ps[a_]['pos_str']) and ('C' in ps[b_]['pos_str'])
             bk = (g, rel, ''.join(sorted(role[a_] + role[b_])) + ('-CC' if big else ''))
-            boom[bk].append((up[a_] >= .85 and up[b_] >= .85, ub[a_] >= .85 and ub[b_] >= .85, bp[a_, b_], bb[a_, b_]))
+            boom[bk].append((up[a_] >= .85 and up[b_] >= .85, ub[a_] >= .85 and ub[b_] >= .85, bp[a_, b_], bb[a_, b_], up[a_] >= .85, up[b_] >= .85, ub[a_] >= .85, ub[b_] >= .85))
 P = pd.DataFrame(proj_rows, columns=['g', 'sid', 'ss', 'raw', 'act'])
 print('slates', done)
 print('\n== projection accuracy (all projected players; per-slate Pearson, MAE)')
@@ -102,9 +102,9 @@ for g_, d in C.groupby('g'):
     print(g_, 'n-weighted RMSE vs real: pbp %.4f box %.4f' % (np.sqrt((w * (d.sim_pbp - d.real_pz) ** 2).sum()), np.sqrt((w * (d.sim_box - d.real_bz) ** 2).sum())),
           ' unweighted: pbp %.4f box %.4f' % (np.sqrt(((d.sim_pbp - d.real_pz) ** 2).mean()), np.sqrt(((d.sim_box - d.real_bz) ** 2).mean())))
 
-print('\n== boom-together lifts P(both >= q85)/P*P: real (pbp marg / box marg; .15^2 base) vs sim (pbp / box)')
+print('\n== boom-together lifts P(both >= q85)/(P(a)P(b)): real (pbp marg / box marg) vs sim (pbp / box)')
 rows = []
 for key, v in sorted(boom.items()):
     v = np.array(v, float)
-    rows.append(key + (len(v), round(v[:, 0].mean() / .0225, 2), round(v[:, 1].mean() / .0225, 2), round(v[:, 2].mean(), 2), round(v[:, 3].mean(), 2)))
+    rows.append(key + (len(v), round(v[:, 0].mean() / (v[:, 4].mean() * v[:, 5].mean()), 2), round(v[:, 1].mean() / (v[:, 6].mean() * v[:, 7].mean()), 2), round(v[:, 2].mean(), 2), round(v[:, 3].mean(), 2)))
 print(pd.DataFrame(rows, columns=['g', 'rel', 'roles', 'n', 'real_p', 'real_b', 'sim_pbp', 'sim_box']).to_string())

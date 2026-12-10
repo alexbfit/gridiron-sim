@@ -57,6 +57,7 @@ def simulate(g, n, rng, return_detail=False):
     stl_ref = g['stl_ref']; blk_ref = g['blk_ref']
     kappa = g.get('kappa', 0.0)
     gsh = np.exp(rng.normal(0, g.get('gshock', 0.0), n)).astype(np.float32)   # shared shooting environment
+    tsh = np.exp(rng.normal(0, g.get('tshock', 0.0), (n, 2))).astype(np.float32)   # team shooting night
     order = np.argsort(T * 100 + rank, kind='stable')     # systematic-sampling order: by team then rank
     rk = np.minimum(rank, 13) - 1
     ordl = []
@@ -196,7 +197,7 @@ def simulate(g, n, rng, return_detail=False):
                 qf = np.where(s3, qsh3[ac], qsh2[ac])
                 fouled = rng.random(len(sl)) < qf
                 fb = np.exp(-kappa * np.clip(lead_off[L[sl]], -30, 30))
-                pmk = np.clip(np.where(s3, fg3[ac], fg2[ac]) * theta[ol[sl]] * gsh[r[sl]] * fb, 0.01, 0.97)
+                pmk = np.clip(np.where(s3, fg3[ac], fg2[ac]) * theta[ol[sl]] * gsh[r[sl]] * tsh[r[sl], ol[sl]] * fb, 0.01, 0.97)
                 mk = ~fouled & (rng.random(len(sl)) < pmk)
                 defd = donL[sl]
                 # shooting fouls on misses
