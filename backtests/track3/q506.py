@@ -9,6 +9,12 @@ GL, GX = "/home/user/gridiron-sim/backtests/track3/gen/lab", "/home/user/t375pa/
 ARMS = ["live", "z30", "z50", "low2", "off5", "off10"] + [a for a in os.environ.get("XARMS", "").split(",") if a]
 d = pd.read_csv("/home/user/lb/contests_index.csv", dtype={"contest_id": str})
 pa = d[(d.game_type == "Classic") & d.slate_name.str.contains("Main") & d.name.str.contains("Play-Action")].sort_values("entries").groupby("date").tail(1).set_index("date")
+def greedy(Hm, base, n=20):   # roadmap q550: g1.0 cover selection (the PA 20 rule on Alex's card)
+    cov = np.zeros(Hm.shape[0], bool); out = []
+    for _ in range(n):
+        g = (Hm & ~cov[:, None]).sum(0).astype(float) + 1e-6 * base; g[out] = -1
+        j = int(np.argmax(g)); out.append(j); cov |= Hm[:, j]
+    return np.array(out)
 rows = []
 for c in sorted(os.path.basename(f)[4:-4] for f in glob.glob("/home/user/t375pa/lab_*.pkl")):
     l = pickle.load(open(f"{LD}/lab_{c}.pkl", "rb")); cid = int(l["cid"]); dt = str(l["date"])[:10]
@@ -22,18 +28,18 @@ for c in sorted(os.path.basename(f)[4:-4] for f in glob.glob("/home/user/t375pa/
     for t in ("ss2", "ss3"): Ms[t] = {i: dz[t][:, col[i]] * (pm[i] / max(float(dz[t][:, col[i]].mean()), .1)) for i in ids}
     Pl = {i: dict(l["P"][i], act=l["P"][i].get("act_fix", l["P"][i]["act"])) for i in ids}
     for a in ARMS:
-        for s in (7, 11):
+        for s in (7, 11, 13, 17):
             g = f"{GL}/genlab_{cid}_{s}_400_avg.pkl" if a == "live" else f"{GX}/genlab_{cid}_{s}_400_avg_{a}.pkl"
             if not os.path.exists(g): continue
             L = [tuple(x) for x in pickle.load(open(g, "rb"))["cands"] if all(i in Pl for i in x)]; A = act(L, Pl)
             r = dict(cid=cid, yr=dt[:4], arm=a, seed=s, n=len(L), best=A.max(), p10=p10, gapH=A.max() - Hm, cov01m=int(A.max() >= m01), cov10=float((A >= p10).any()) if p10 == p10 else np.nan, cov100=float((A >= p100).any()) if p100 == p100 else np.nan, n100=int((A >= p100).sum()))
             for t, MM in Ms.items():
-                T = tot(L, MM)
+                T = tot(L, MM); r[f"g10_{t}"] = float(A[greedy(T >= T.max(1).mean(), T.mean(0) + 3 * T.std(0))].max() - p10)
                 for rk, sc in (("", T.mean(0) + 3 * T.std(0)), ("q", np.quantile(T, .999, axis=0))):
                     kept = select(L, sc, 50); ka = A[kept]
                     e = np.r_[np.repeat(ka[:3], 4), ka[3:11]]; r[f"{rk}pct_{t}"] = float(pct(e).mean()); r[f"{rk}e100_{t}"] = int((e >= p100).any())
             rows.append(r)
-R = pd.DataFrame(rows); R["gap"] = R.best - R.p10; R["pct"] = R[[c for c in R if c.startswith("pct_")]].mean(1); R["e100"] = R[[c for c in R if c.startswith("e100_")]].mean(1); R["qpct"] = R[[c for c in R if c.startswith("qpct_")]].mean(1); R["qe100"] = R[[c for c in R if c.startswith("qe100_")]].mean(1)
+R = pd.DataFrame(rows); R["gap"] = R.best - R.p10; R["pct"] = R[[c for c in R if c.startswith("pct_")]].mean(1); R["e100"] = R[[c for c in R if c.startswith("e100_")]].mean(1); R["qpct"] = R[[c for c in R if c.startswith("qpct_")]].mean(1); R["qe100"] = R[[c for c in R if c.startswith("qe100_")]].mean(1); R["g10"] = R[[c for c in R if c.startswith("g10_")]].mean(1)
 R.to_pickle("/home/user/q506.pkl")
 for yr in ("2024", "2025", "all"):
     r = R if yr == "all" else R[R.yr == yr]
@@ -47,6 +53,6 @@ for a in ARMS[1:]:
     x = R[R.arm == a].set_index(["cid", "seed"]); j = x.join(lv, rsuffix="_l", how="inner")
     if len(j) < 3: continue
     dg = j.gap - j.gap_l; dp = j.pct - j.pct_l
-    dH = j.gapH - j.gapH_l; print(f"{a:6s} vs live (n {len(j)}): gapH {dH.mean():+.2f} (se {dH.std(ddof=1)/np.sqrt(len(j)):.2f}), Milly top-0.1% cov {j.cov01m.mean()-j.cov01m_l.mean():+.3f} | PA gap {dg.mean():+.2f} (se {dg.std(ddof=1)/np.sqrt(len(j)):.2f}), top100 cov {j.cov100.mean()-j.cov100_l.mean():+.3f}, pct {dp.mean():+.2f} (se {dp.std(ddof=1)/np.sqrt(len(j)):.2f}), p999 pct {(j.qpct-j.qpct_l).mean():+.2f}")
+    dH = j.gapH - j.gapH_l; print(f"{a:6s} vs live (n {len(j)}): gapH {dH.mean():+.2f} (se {dH.std(ddof=1)/np.sqrt(len(j)):.2f}), Milly top-0.1% cov {j.cov01m.mean()-j.cov01m_l.mean():+.3f} | PA gap {dg.mean():+.2f} (se {dg.std(ddof=1)/np.sqrt(len(j)):.2f}), top100 cov {j.cov100.mean()-j.cov100_l.mean():+.3f}, pct {dp.mean():+.2f} (se {dp.std(ddof=1)/np.sqrt(len(j)):.2f}), p999 pct {(j.qpct-j.qpct_l).mean():+.2f} | g1.0 entered best-10th {(j.g10-j.g10_l).mean():+.2f} (se {(j.g10-j.g10_l).std(ddof=1)/np.sqrt(len(j)):.2f})")
 l7, l11 = lv.xs(7, level="seed"), lv.xs(11, level="seed"); j = l7.join(l11, rsuffix="_b", how="inner")
-print(f"control live7 - live11 (n {len(j)}): gap {np.mean(j.gap - j.gap_b):+.2f} sd {np.std(j.gap - j.gap_b, ddof=1):.2f}, pct {np.mean(j.pct - j.pct_b):+.2f} sd {np.std(j.pct - j.pct_b, ddof=1):.2f}")
+print(f"control live7 - live11 (n {len(j)}): gap {np.mean(j.gap - j.gap_b):+.2f} sd {np.std(j.gap - j.gap_b, ddof=1):.2f}, pct {np.mean(j.pct - j.pct_b):+.2f} sd {np.std(j.pct - j.pct_b, ddof=1):.2f}, g1.0 {np.mean(j.g10 - j.g10_b):+.2f} sd {np.std(j.g10 - j.g10_b, ddof=1):.2f}")
