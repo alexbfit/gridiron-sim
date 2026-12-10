@@ -73,13 +73,37 @@ def step_fetch(date: str, out_dir: Path, dk: str | None, group: int | None, log)
     return dst
 
 
+def step_actuals(date: str, log, days_back: int = 3) -> list[str]:
+    """Write actuals.csv (ESPN box lines + DK points) into the last few slate folders that have projections but no
+    actuals yet, so props projections can be graded against what happened. Never fails the run."""
+    from sports.nba_minutes import actuals
+    done = []
+    try:
+        d0 = dt.date.fromisoformat(date)
+        for k in range(1, days_back + 1):
+            d = d0 - dt.timedelta(days=k)
+            folder = ROOT / "data" / "sports" / "nba" / d.isoformat()
+            if not (folder / "projections.csv").exists() or (folder / "actuals.csv").exists():
+                continue
+            rows = actuals(d, log=lambda *x: log("   ", *x))
+            if not rows:
+                continue
+            with open(folder / "actuals.csv", "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0]))
+                w.writeheader(); w.writerows(rows)
+            done.append(f"{d} ({len(rows)} players)")
+    except Exception as e:  # noqa: BLE001
+        log(f"   actuals step failed: {e}")
+    return done
+
+
 def step_props(date: str, dk_csv: Path, out_dir: Path, a, log) -> tuple[Path, dict]:
     from sports.props_nba import run as props_run
     out = out_dir / "projections.csv"
     log("[2/4] projections from props")
     info = props_run(str(dk_csv), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
                      use_kalshi=not a.no_kalshi, max_games=a.max_games, sims=a.props_sims, seed=a.seed,
-                     fallback_proj=a.fallback_proj, log=lambda *x: log("   ", *x))
+                     fallback_proj=a.fallback_proj, auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x))
     json.dump(info, open(out_dir / "projections_info.json", "w"), indent=1)
     if info.get("players", 0) < 16:
         raise SystemExit(f"only {info.get('players', 0)} projected players - not enough for lineups")
@@ -174,6 +198,7 @@ def main(argv=None):
     ap.add_argument("--no-kalshi", action="store_true")
     ap.add_argument("--max-games", type=int, default=0, help="cap Odds API per-game calls")
     ap.add_argument("--fallback-proj", help="CSV (name, proj) for players without props")
+    ap.add_argument("--no-box-fallback", action="store_true", help="leave players without props unprojected (no ESPN last-10 fallback)")
     ap.add_argument("--props-sims", type=int, default=20000)
     ap.add_argument("--n", type=int, default=DEFAULTS["n"])
     ap.add_argument("--rank", default="", help="p98 (default) | p90 | mean | p50; '' = default (mean on small slates)")
@@ -195,6 +220,8 @@ def main(argv=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     log = lambda *x: print(*x, flush=True)
     log(f"NBA daily {date} -> {out_dir}")
+    if not a.props_json:
+        log("actuals for earlier slates: " + (", ".join(step_actuals(date, log)) or "none new"))
     dk_csv = step_fetch(date, out_dir, a.dk, a.group, log)
     proj, info = step_props(date, dk_csv, out_dir, a, log)
     a.rank, a.max_exp = slate_settings(int(info.get("games") or 0), a.rank, a.max_exp, a.small_slate)
