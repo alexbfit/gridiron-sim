@@ -31,12 +31,14 @@ def job(f):
         for sel, thr, sc in ROT:
             T = TT[sel]; m, sd = T.mean(0), T.std(0); k3 = m + 3 * sd
             t = (TT[thr] if THR == "third" else T).max(1).mean(); ev = [TT[sc]] if THR == "third" else [TT[e] for e in SETS if e != sel]
-            arms = {"k3d20": np.array(selc(L, k3, 50)[:20]), "g1.0": greedy(T >= t, k3)}
+            k50 = np.array(selc(L, k3, 50)); T38 = np.r_[np.tile(np.arange(3), 4), np.arange(3, 11)]
+            arms = {"k3d20": k50[:20], "g1.0": greedy(T >= t, k3), "t3x4+8": k50[T38]}
             for arm, ix in arms.items():
                 a = A[ix]; mx = [e[:, ix].max(1) for e in ev]
                 rows.append(dict(yr=str(lab["date"])[:4], date=str(lab["date"]), cid=cid, n=len(pts), seed=s, draw=sel, arm=arm,
                                  p10=np.mean([(v > tenth).mean() for v in mx]), p1=np.mean([(v > first).mean() for v in mx]), g10=a.max() - tenth,
-                                 top10=float(a.max() >= tenth), win=float(a.max() >= first), c1k=int((a >= h1k).sum()), prize=prize(a, pts, pay).sum(), mp=pct(a, pts).mean()))
+                                 top10=float(a.max() >= tenth), win=float(a.max() >= first), c1k=int((a >= h1k).sum()), prize=prize(a, pts, pay).sum(), mp=pct(a, pts).mean(),
+                                 bp=float((pts < a.max()).mean()), lrank=float(np.log10((np.searchsorted(-pts, -a.max(), side="left") + 1) / len(pts)))))
     return rows
 if __name__ == "__main__":
     rows = []
