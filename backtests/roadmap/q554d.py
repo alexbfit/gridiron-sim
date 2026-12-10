@@ -6,7 +6,7 @@ from q550 import greedy
 import gzip, json, sys as _s
 MAT = os.environ.get("MAT", "stored")   # stored = the pool's 2k matrix; 10k = track 3's as-of live10k_asof_c re-sim (/home/user/q555r)
 def mat10k(w):
-    d = json.load(gzip.open(f"/home/user/q555r/sim_{w}.json.gz")); return {str(p): np.asarray(s, np.float32) for p, s in zip(d["players"], d["scores"])}
+    d = json.load(gzip.open(f"/home/user/q555r/sim_{w}{os.environ.get('RESIM', '')}.json.gz")); return {str(p): np.asarray(s, np.float32) for p, s in zip(d["players"], d["scores"])}
 C = "/home/user/gridiron-sim/backtests/cache/weekly"; F = "/home/user/gridiron-sim/backtests/fields"
 rows = []
 for w in (10, 11, 12, 13):
