@@ -29,10 +29,10 @@ jobs:
       - name: Q555 (roadmap) 10k-draw as-of re-sim of 2026 wk 10-13 on main's CURRENT jobs/ (live settings, SDs 12.5 / 13.0)
         run: |
           git fetch -q origin main && git checkout origin/main -- jobs/
-          for SEED in 11 13; do
-          ARM=live10k_asof_s$SEED; mkdir -p backtests/packed/resim/$ARM
+          for SEED in 7 11 13; do
+          ARM=live10k_asof_s$SEED; [ $SEED = 7 ] && ARM=live10k_asof; mkdir -p backtests/packed/resim/$ARM
           python backtests/track3/resim_patch.py jobs/simulate.py "jobs/simulate_$ARM.py" base_asof
-          for W in 10 11 12 13; do
+          for W in 03 04 05 06 07 08 09; do
             K="DK-2026-$W-main"
             ( cd "$RUNNER_TEMP" && python "$GITHUB_WORKSPACE/jobs/simulate_$ARM.py" --slate-key "$K" --dry-run --seed $SEED --sims 10000 > "log_${K}_$ARM.txt" 2>&1 ) || { echo "fail $K"; tail -20 "$RUNNER_TEMP/log_${K}_$ARM.txt"; continue; }
             cp "$RUNNER_TEMP/sim_${K}_full.json.gz" "backtests/packed/resim/$ARM/sim_$K.json.gz"; tail -1 "$RUNNER_TEMP/log_${K}_$ARM.txt"
@@ -43,4 +43,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add backtests/packed/resim
-          git diff --cached --quiet || { git commit -m "t3 resim: Q555 live10k_asof seeds 11 13 wk 10-13 [skip ci]"; git pull --rebase -q || true; git push; }
+          git diff --cached --quiet || { git commit -m "t3 resim: Q555 live10k_asof seeds 7 11 13 wk 3-9 [skip ci]"; git pull --rebase -q || true; git push; }
