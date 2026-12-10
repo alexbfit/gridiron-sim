@@ -337,3 +337,17 @@ def test_full_swap_keeps_recorded_lineups_unless_gain_is_real(db, monkeypatch, t
     rep = json.load(open(js))
     changed = [L for L in rep["lineups"] if set(L["ids"]) != set(L["original_ids"])]
     assert not changed, f"{len(changed)} lineups rebuilt with an impossible gain bar"
+
+
+def test_build_gpp_own_out_writes_projected_ownership(db, monkeypatch, tmp_path):
+    """--own-out writes one row per board player with the build's projection, the ownership it used and the H2 model's
+    (jobs/ownership.py, roadmap Q534). H2 sums to the roster slots per position; nothing about the lineups changes."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    js, own = tmp_path / "a.json", tmp_path / "own.csv"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(js), "--own-out", str(own)], monkeypatch) == 0
+    rows = list(csv.DictReader(open(own)))
+    assert len(rows) == len(board(db))
+    tot = Counter()
+    for r in rows:
+        tot[r["position"]] += float(r["own_h2"])
+    assert 90 < tot["QB"] < 101 and 330 < tot["WR"] < 341

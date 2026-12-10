@@ -640,6 +640,8 @@ def parse_args(argv=None):
     ap.add_argument("--own-file", help="CSV of projected (or, for backtests, actual) ownership: any file with a player-name "
                                        "column and a %%-drafted/ownership column, incl. a DK contest-standings export "
                                        "(slot rows are summed). Replaces the heuristic for players it covers.")
+    ap.add_argument("--own-out", help="write projected ownership per player (the ownership this build used + the H2 model, "
+                                      "jobs/ownership.py) to this CSV; informational, grade it with jobs/own_grade.py")
     ap.add_argument("--exposure", action="append", default=[],
                     help='"Name=pct" target exposure across the final set, e.g. "Trey McBride=10" (repeatable). '
                          'A stand: the player is forced into at least that share of lineups. Use 0 to fade entirely.')
@@ -904,6 +906,10 @@ def main():
     site = SITES[slate["site"]]
     byid = {r["site_player_id"]: r for r in rows}
     lineups, lev, proj, own_map = build(args, slate, rows, ext, own_model, matrix)
+    if getattr(args, "own_out", None):
+        import ownership
+        ownership.write(args.own_out, slate["slate_key"], rows, proj, own_map, eff_status, OUT_STATUSES)
+        print(f"projected ownership -> {args.own_out}", file=sys.stderr)
 
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}
     for n, L in enumerate(lineups, 1):
