@@ -1,0 +1,86 @@
+name: learn-loop
+
+# Weekly learning loop (jobs/learn.py): after the Sunday main slate is scored, grade projections / sim / lineups,
+# refit the tunable knobs walk-forward, score the registered challengers, and open a PR for any change that beat the
+# live setting out of sample on both the accuracy and the contest gate. Nothing goes live without Alex's merge.
+
+on:
+  schedule:
+    - cron: "30 11 * * 2"    # Tuesday 6:30 AM ET: Sunday's main slate was scored by the 5 AM nightly ingest on Monday
+  workflow_dispatch:
+    inputs:
+      open_pr:
+        description: "Open a PR when a proposal passes both gates"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write            # scoreboard committed to main; proposal branch pushed
+  pull-requests: write
+
+concurrency:
+  group: learn-loop
+  cancel-in-progress: false
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Run log (start)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python jobs/runlog.py --task learn-loop --status started || true
+      - name: Learn (grade, refit, gates, challengers)
+        id: learn
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python jobs/learn.py --apply
+      - name: Commit scoreboard to main
+        run: |
+          git config user.name "gametimewin-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git stash push -- jobs/ 2>/dev/null || true            # proposal edits go on their own branch, never to main
+          git add data/learn
+          if git diff --cached --quiet; then echo "scoreboard unchanged"; else
+            git commit -m "learn: weekly scoreboard $(date -u +%Y-%m-%d) [skip ci]"
+            git pull --rebase origin main || { git rebase --abort 2>/dev/null; true; }
+            git push || echo "scoreboard push failed"
+          fi
+          git stash pop 2>/dev/null || true
+      - name: Open proposal PR
+        if: ${{ steps.learn.outputs.proposals != '0' && (github.event_name == 'schedule' || inputs.open_pr) }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          B="learn/auto-$(date -u +%Y%m%d)"
+          git checkout -b "$B"
+          git add jobs/ext_projections.py jobs/props.py
+          if git diff --cached --quiet; then echo "no source change"; exit 0; fi
+          git commit -m "learn: apply out-of-sample winners $(date -u +%Y-%m-%d)"
+          git push -f origin "$B"
+          {
+            echo "The weekly learning loop found a change that beat the live setting on held-out weeks (accuracy gate) and did not lose big-hit finishes when the saved live pools were re-ranked (contest gate). Evidence below; data/learn/scoreboard.json on main has every number."
+            echo
+            cat data/learn/report.md
+            echo
+            echo "Merging makes this the new champion; next week's loop then measures challengers against it."
+          } > /tmp/body.md
+          gh pr create --base main --head "$B" --title "learn: weekly proposal $(date -u +%Y-%m-%d)" --body-file /tmp/body.md \
+            || echo "::warning::PR not opened (repo setting may block Actions PRs); branch $B is pushed"
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/$(gh pr view "$B" --json number -q .number)/assignees" -f "assignees[]=alexbfit" || true
+      - name: Run log (finish)
+        if: ${{ always() }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then S=ok; else S=failed; fi
+          python jobs/runlog.py --task learn-loop --status $S --summary "proposals: ${{ steps.learn.outputs.proposals || '?' }}" || true
