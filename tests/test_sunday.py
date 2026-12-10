@@ -388,3 +388,17 @@ def test_build_gpp_select_cover_puts_the_greedy_top_end_first(db, monkeypatch, t
     assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(js2)], monkeypatch) == 0
     ranked = json.load(open(js2))["lineups"]
     assert [L["ids"] for L in lineups[:20]] != [L["ids"] for L in ranked[:20]], "cover should change the top 20"
+
+
+def test_build_gpp_qb_cap_limits_the_distinct_20_per_qb(db, monkeypatch, tmp_path):
+    """--qb-cap 2 (roadmap Q563, live value 4): #1-#20 hold at most 2 lineups per QB; the build keeps 50 distinct valid lineups."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    js = tmp_path / "qbcap.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--qb-cap", "2", "--json", str(js)], monkeypatch) == 0
+    lineups = json.load(open(js))["lineups"]
+    b = board(db)
+    qbs = Counter(next(i for i in L["ids"] if b[i]["position"] == "QB") for L in lineups[:20])
+    assert max(qbs.values()) <= 2
+    assert len(lineups) == 50 and len({tuple(sorted(L["ids"])) for L in lineups}) == 50
+    for L in lineups:
+        check_lineup(L["ids"], b, stack=2, max_te=1)

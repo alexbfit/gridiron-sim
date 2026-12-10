@@ -491,6 +491,27 @@ def lineup_stats(ids, byid, proj, own, matrix):
 LAST_COVER_T, LAST_COVER_HIT = 0.0, 0.0
 
 
+def qb_cap_order(kept, ranked, byid, cap, top, log=lambda *a: None):
+    """Roadmap Q563 (--qb-cap): the first `top` lineups hold at most `cap` per QB, taken in kept order, then from the rest of the
+    ranked candidates if the kept set runs short. The rest of the kept lineups follow in order; the list keeps its length."""
+    qb = lambda L: next((i for i in L["ids"] if byid[i]["position"] == "QB"), None)
+    order = kept + [L for L in ranked if not any(L is k for k in kept)]
+    cnt, first = {}, []
+    for L in order:
+        q = qb(L)
+        if cnt.get(q, 0) >= cap:
+            continue
+        cnt[q] = cnt.get(q, 0) + 1
+        first.append(L)
+        if len(first) == top:
+            break
+    rest = [L for L in kept if not any(L is f for f in first)]
+    out = (first + rest)[:len(kept)]
+    log(f"--qb-cap {cap}: first {len(first)} hold at most {cap} per QB ({len(cnt)} QBs); "
+        f"{sum(1 for f in first if not any(f is k for k in kept))} taken from outside the kept set")
+    return out
+
+
 def cover_order(lineups, matrix, proj, byid, n):
     """Greedy top-end set (roadmap Q550): t = mean over draws of the best candidate total; each step adds the candidate covering
     the most draws not yet covered where its total >= t (ties keep the input order, i.e. --rank). Returns the picks in order."""
@@ -680,6 +701,11 @@ def parse_args(argv=None):
                          "all candidates, each adding the most sim draws not yet covered where its total >= t, t = the candidates' mean "
                          "per-draw best total (ties by --rank); the rest follow by --rank. Roadmap Q550/Q554: on the 2024-25 Play-Action "
                          "boards the best entry landed ~6-9 pts closer to the real 10th than the --rank k3 top 20, in both years")
+    ap.add_argument("--qb-cap", type=int, default=0,
+                    help="gpp: the first --qb-cap-top lineups (the PA's distinct 20) hold at most this many per QB, in --rank order; "
+                         "0 = off. Roadmap Q563: 4 on the k3 order beat the k3 top 20 on 2026 wk 4-13 PA boards (gap to the real 10th "
+                         "+12 pts, t 2.3) and in the 2024 lab (+6.7, t 2.3); ~0 in the 2025 lab. Not with --select cover")
+    ap.add_argument("--qb-cap-top", type=int, default=20, help="--qb-cap: how many leading lineups the cap applies to")
     ap.add_argument("--cover-n", type=int, default=20, help="--select cover: how many lineups the greedy picks (the PA's 20)")
     ap.add_argument("--cover-report", help="write a per-lineup coverage report CSV (rank, marginal / cumulative share of sim draws at or "
                                            "above the top-end bar, QB, stack, mean, p99, expected field dupes from H2 ownership) and a "
@@ -975,6 +1001,10 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         kept = first + [L for L in kept if not any(L is c for c in first)]
         if len(first) < len(cover):
             log(f"--select cover: {len(cover) - len(first)} greedy picks dropped by the exposure cap (--max-exp)")
+    if getattr(args, "qb_cap", 0) and cover:
+        log("--qb-cap is ignored with --select cover (the greedy order stands)")
+    if getattr(args, "qb_cap", 0) and args.contest == "gpp" and not cover and len(kept) > 1:
+        kept = qb_cap_order(kept, lineups, byid, args.qb_cap, min(getattr(args, "qb_cap_top", 20), args.n), log)
     lineups = kept
     # leverage = your exposure - projected field ownership. Positive = a stand, negative = a fade.
     exp = {}

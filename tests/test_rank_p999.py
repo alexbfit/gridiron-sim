@@ -36,3 +36,16 @@ def test_cover_order_prefers_draw_coverage_over_rank():
     out = b.cover_order(L, m, lambda p: p["proj"], byid, 2)
     assert [o["ids"][0] for o in out] == ["a", "b"]
     assert b.LAST_COVER_HIT == 0.18
+
+
+def test_qb_cap_order_caps_the_leading_lineups_per_qb():
+    """--qb-cap (roadmap Q563): the first `top` hold at most `cap` per QB in kept order, pulling from the ranked rest if needed."""
+    byid = {q: {"position": "QB"} for q in ("q1", "q2", "q3")}
+    byid.update({f"p{i}": {"position": "WR"} for i in range(20)})
+    mk = lambda q, i: {"ids": [q, f"p{i}"]}
+    kept = [mk("q1", i) for i in range(5)] + [mk("q2", 5), mk("q1", 6)]
+    extra = mk("q3", 7)
+    out = b.qb_cap_order(kept, kept + [extra], byid, 2, 4)
+    assert len(out) == len(kept)
+    assert [o["ids"] for o in out[:4]] == [["q1", "p0"], ["q1", "p1"], ["q2", "p5"], ["q3", "p7"]]
+    assert sum(1 for o in out[:4] if o["ids"][0] == "q1") == 2
