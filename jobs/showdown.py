@@ -301,6 +301,17 @@ def enumerate_lineups(P, names, min_sal):
     return L, means, sals
 
 
+def near_counts(X, L, frac=0.97, chunk=4000):
+    """Per legal lineup: the number of sims in which it scores at least `frac` of that sim's best legal lineup."""
+    best = np.full(X.shape[0], -1e9, np.float32)
+    for a in range(0, len(L), chunk):
+        best = np.maximum(best, scores(X, L[a:a + chunk]).max(1))
+    out = np.zeros(len(L), np.int32)
+    for a in range(0, len(L), chunk):
+        out[a:a + chunk] = (scores(X, L[a:a + chunk]) >= frac * best[:, None]).sum(0)
+    return out
+
+
 def scores(X, L):
     return 1.5 * X[:, L[:, 0]] + X[:, L[:, 1]] + X[:, L[:, 2]] + X[:, L[:, 3]] + X[:, L[:, 4]] + X[:, L[:, 5]]
 
@@ -320,11 +331,17 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--field", type=int, default=1111, help="contest size (entries)")
     ap.add_argument("--cash-pct", type=float, default=0.22, help="share of the field that cashes")
-    ap.add_argument("--rank", choices=["cover", "ceiling"], default="cover",
-                    help="cover = each pick adds the most simulated wins; ceiling = highest --ceil-q score first, copies break ties")
+    ap.add_argument("--rank", choices=["cover", "ceiling", "near"], default="cover",
+                    help="cover = each pick adds the most simulated wins; ceiling = highest --ceil-q score first, copies break ties; "
+                         "near = most sims in which the lineup scores within --near of that sim's best legal lineup (all legal "
+                         "lineups are candidates, not only the --pool best by mean)")
+    ap.add_argument("--near", type=float, default=0.97, help="--rank near: share of the sim's best legal score that counts")
     ap.add_argument("--ceil-q", type=float, default=0.99, help="ceiling percentile for --rank ceiling")
     ap.add_argument("--min-uniq", type=int, default=2, help="--rank ceiling: players that must differ from every earlier pick")
     ap.add_argument("--cpt-cap", type=int, default=2)
+    ap.add_argument("--one-cpt-per-set", action="store_true",
+                    help="--rank ceiling/near: at most one captain choice per set of six players (backtest R66-R69: more top-10s on "
+                         "synthetic tune and hold, 12/7 median best finish 309th -> 81st, 12/3 unchanged)")
     ap.add_argument("--max-copies", type=float, default=3.0)
     ap.add_argument("--temp", type=float, default=4.0, help="field softness (points)")
     ap.add_argument("--sims", type=int, default=10000)
@@ -398,7 +415,11 @@ def main(argv=None):
     cash_rank = max(1, int(round(a.cash_pct * a.field)))
     cash_line = np.partition(FS, rivals - cash_rank, axis=1)[:, rivals - cash_rank]   # rival at that rank
 
-    order = np.argsort(-means)[: a.pool]
+    if a.rank == "near":
+        near = near_counts(X, L, a.near)
+        order = np.lexsort((-means, -near))[: a.pool]
+    else:
+        order = np.argsort(-means)[: a.pool]
     CS = scores(X, L[order])                                 # sims x pool
     n_top = (FS == fmax[:, None]).sum(1)                     # rivals sharing the top score (duplicates)
     win = (CS > fmax[:, None]).astype(np.float32) + (CS == fmax[:, None]) / (n_top[:, None] + 1.0)   # tie = split
@@ -406,10 +427,12 @@ def main(argv=None):
     ceil = np.quantile(CS, a.ceil_q, axis=0)
 
     picks, cpt_n = [], Counter()
-    if a.rank == "ceiling":
-        # highest potential outcome first (the lineup's --ceil-q score in the sim); field copies only break ties
-        sets = []
-        for j in np.lexsort((copies[order], -np.round(ceil, 1))):
+    if a.rank in ("ceiling", "near"):
+        # ceiling: highest potential outcome first (the lineup's --ceil-q score in the sim); field copies only break ties.
+        # near: order already sorted by near-optimal count (mean breaks ties)
+        sets, six = [], set()
+        seq = np.lexsort((copies[order], -np.round(ceil, 1))) if a.rank == "ceiling" else range(len(order))
+        for j in seq:
             if len(picks) >= a.n:
                 break
             c = L[order[j], 0]
@@ -418,7 +441,10 @@ def main(argv=None):
             sj = set(L[order[j], 1:].tolist()) | {(-1, int(c))}
             if any(len(sj - sk) < a.min_uniq for sk in sets):
                 continue
-            picks.append(int(j)); sets.append(sj); cpt_n[c] += 1
+            s6 = frozenset(int(x) for x in L[order[j]])
+            if a.one_cpt_per_set and s6 in six:
+                continue
+            picks.append(int(j)); sets.append(sj); six.add(s6); cpt_n[c] += 1
     else:
         covered = np.zeros(a.sims, bool)
         for _ in range(a.n):
