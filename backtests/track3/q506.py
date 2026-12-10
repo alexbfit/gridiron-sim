@@ -4,6 +4,7 @@ draw sets d1/ss2/ss3) mean field pct in the PA room. Control: live seed 7 vs liv
 import os, sys, glob, pickle, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from t3lib import tot, act, select  # noqa
 LD, DD = "/home/user/t375labs", "/home/user/draws/t375"
+H = pd.read_pickle("/home/user/q517.pkl").groupby("cid").H.first().to_dict()
 GL, GX = "/home/user/gridiron-sim/backtests/track3/gen/lab", "/home/user/t375pa/gen/lab"
 ARMS = ["live", "z30", "z50", "low2", "off5", "off10"] + [a for a in os.environ.get("XARMS", "").split(",") if a]
 d = pd.read_csv("/home/user/lb/contests_index.csv", dtype={"contest_id": str})
@@ -11,7 +12,9 @@ pa = d[(d.game_type == "Classic") & d.slate_name.str.contains("Main") & d.name.s
 rows = []
 for c in sorted(os.path.basename(f)[4:-4] for f in glob.glob("/home/user/t375pa/lab_*.pkl")):
     l = pickle.load(open(f"{LD}/lab_{c}.pkl", "rb")); cid = int(l["cid"]); dt = str(l["date"])[:10]
-    z = np.load(f"/home/user/lb/pa/contest_{pa.loc[dt, 'contest_id']}.npz"); pts = np.sort(z["pts"])[::-1]; p10, p100 = pts[9], pts[99]
+    pf = f"/home/user/lb/pa/contest_{pa.loc[dt, 'contest_id']}.npz" if dt in pa.index else ""
+    pts = np.sort(np.load(pf)["pts"])[::-1] if os.path.exists(pf) else np.sort(np.asarray(l["pts"]))[::-1]; p10, p100 = (pts[9], pts[99]) if os.path.exists(pf) else (np.nan, np.nan)
+    Hm = H.get(cid, np.nan); m01 = l["top01"]
     pct = lambda x: 100 * (1 - np.searchsorted(-pts, -np.asarray(x), side="left") / len(pts))
     ids = list(l["P"]); dz = np.load(f"{DD}/draws_{cid}.npz"); col = {i: k for k, i in enumerate(dz["ids"])}
     pm = {i: float(np.mean(l["X"][i]["props"])) for i in ids}
@@ -23,7 +26,7 @@ for c in sorted(os.path.basename(f)[4:-4] for f in glob.glob("/home/user/t375pa/
             g = f"{GL}/genlab_{cid}_{s}_400_avg.pkl" if a == "live" else f"{GX}/genlab_{cid}_{s}_400_avg_{a}.pkl"
             if not os.path.exists(g): continue
             L = [tuple(x) for x in pickle.load(open(g, "rb"))["cands"] if all(i in Pl for i in x)]; A = act(L, Pl)
-            r = dict(cid=cid, yr=dt[:4], arm=a, seed=s, n=len(L), best=A.max(), p10=p10, cov10=int((A >= p10).any()), cov100=int((A >= p100).any()), n100=int((A >= p100).sum()))
+            r = dict(cid=cid, yr=dt[:4], arm=a, seed=s, n=len(L), best=A.max(), p10=p10, gapH=A.max() - Hm, cov01m=int(A.max() >= m01), cov10=float((A >= p10).any()) if p10 == p10 else np.nan, cov100=float((A >= p100).any()) if p100 == p100 else np.nan, n100=int((A >= p100).sum()))
             for t, MM in Ms.items():
                 T = tot(L, MM)
                 for rk, sc in (("", T.mean(0) + 3 * T.std(0)), ("q", np.quantile(T, .999, axis=0))):
@@ -44,6 +47,6 @@ for a in ARMS[1:]:
     x = R[R.arm == a].set_index(["cid", "seed"]); j = x.join(lv, rsuffix="_l", how="inner")
     if len(j) < 3: continue
     dg = j.gap - j.gap_l; dp = j.pct - j.pct_l
-    print(f"{a:6s} vs live (n {len(j)}): gap {dg.mean():+.2f} (se {dg.std(ddof=1)/np.sqrt(len(j)):.2f}), top100 cov {j.cov100.mean()-j.cov100_l.mean():+.3f}, pct {dp.mean():+.2f} (se {dp.std(ddof=1)/np.sqrt(len(j)):.2f}), p999 pct {(j.qpct-j.qpct_l).mean():+.2f}")
+    dH = j.gapH - j.gapH_l; print(f"{a:6s} vs live (n {len(j)}): gapH {dH.mean():+.2f} (se {dH.std(ddof=1)/np.sqrt(len(j)):.2f}), Milly top-0.1% cov {j.cov01m.mean()-j.cov01m_l.mean():+.3f} | PA gap {dg.mean():+.2f} (se {dg.std(ddof=1)/np.sqrt(len(j)):.2f}), top100 cov {j.cov100.mean()-j.cov100_l.mean():+.3f}, pct {dp.mean():+.2f} (se {dp.std(ddof=1)/np.sqrt(len(j)):.2f}), p999 pct {(j.qpct-j.qpct_l).mean():+.2f}")
 l7, l11 = lv.xs(7, level="seed"), lv.xs(11, level="seed"); j = l7.join(l11, rsuffix="_b", how="inner")
 print(f"control live7 - live11 (n {len(j)}): gap {np.mean(j.gap - j.gap_b):+.2f} sd {np.std(j.gap - j.gap_b, ddof=1):.2f}, pct {np.mean(j.pct - j.pct_b):+.2f} sd {np.std(j.pct - j.pct_b, ddof=1):.2f}")
