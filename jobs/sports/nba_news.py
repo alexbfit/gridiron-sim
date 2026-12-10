@@ -8,9 +8,9 @@ watch
   and compares it with the last snapshot in data/sports/nba/<date>/news_state.json. Every change is appended to news.md.
   When a player in our lineups (lineups.csv) turns Out, it lists the affected lineups and suggests a late swap for each
   slot that is still unlocked: the best eligible player whose game has not started, within the salary freed up, ranked by
-  re-projected points. Re-projection is a placeholder (redistribute(), half of the Out player's projection spread over
-  teammates by projection share, twice the weight for the same position group) until the tested minutes model (Q537)
-  replaces it. The swap rule is not backtested yet: suggestions are for a human to accept, nothing is entered.
+  re-projected points. Re-projection uses the tested minutes model sports.nba_redistribute (Q537) when it is installed
+  and projections.csv carries a minutes column; otherwise Out players just drop to 0 (the old positional-share
+  placeholder was worse than no change on held-out absences, so it is off by default). The swap rule is not backtested yet: suggestions are for a human to accept, nothing is entered.
 lobby
   Lists the date's NBA Classic draft groups with their game counts and GPP rooms (fee, size, max entries, entries so far),
   flags slates of <= 4 games (where the NBA backtests found our edge: ledger-nba N17/N24) and writes lobby.md.
@@ -74,9 +74,22 @@ def is_out(p: dict) -> bool:
 
 
 # ---------- re-projection (placeholder for Q537) ----------
-def redistribute(players: dict[str, dict], proj: dict[str, float], out_ids: set[str], share: float = 0.5) -> dict[str, float]:
+def redistribute(players: dict[str, dict], proj: dict[str, float], out_ids: set[str], share: float = 0.0,
+                 minutes: dict[str, float] | None = None) -> dict[str, float]:
     """New projections: Out players -> 0; `share` of each Out player's projection goes to active teammates in proportion to
-    their projection, with double weight for the same position group (G / F / C). Untested placeholder."""
+    their projection, with double weight for the same position group (G / F / C). That placeholder lost to no change on
+    held-out absences, so share defaults to 0. With per-player minutes and sports.nba_redistribute available, the tested
+    minutes model is used instead."""
+    if minutes and any(v > 0 for v in minutes.values()):   # blank minutes column (download failed) -> no model
+        try:
+            from sports.nba_redistribute import redistribute as model
+        except ImportError:
+            model = None
+        if model:
+            rows = [dict(id=pid, team=p["team"], pos="/".join(p["pos"]), minutes=minutes.get(pid, 0.0), proj=proj.get(pid, 0.0))
+                    for pid, p in players.items()]
+            res = model(rows, set(out_ids))
+            return {pid: float(res[pid][1]) if pid in res else proj.get(pid, 0.0) for pid in players}
     new = {pid: (0.0 if pid in out_ids else proj.get(pid, 0.0)) for pid in players}
     for oid in out_ids:
         op = players.get(oid)
@@ -164,11 +177,14 @@ def lobby_md(day: dt.date, groups: list[dict]) -> str:
 
 
 # ---------- commands ----------
-def read_proj(folder: Path, players: dict[str, dict]) -> dict[str, float]:
+def read_proj(folder: Path, players: dict[str, dict], col: str = "proj") -> dict[str, float]:
     f = folder / "projections.csv"
     if not f.exists():
         return {}
-    by_name = {(r["name"] or "").strip().lower(): float(r.get("proj") or 0) for r in csv.DictReader(open(f, encoding="utf-8"))}
+    rows = list(csv.DictReader(open(f, encoding="utf-8")))
+    if rows and col not in rows[0]:
+        return {}
+    by_name = {(r["name"] or "").strip().lower(): float(r.get(col) or 0) for r in rows}
     return {pid: by_name.get(p["name"].lower(), 0.0) for pid, p in players.items()}
 
 
@@ -206,7 +222,7 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
     events = diff_status(old, players) if old else []
     proj = read_proj(folder, players)
     outs = {pid for pid, p in players.items() if is_out(p)}
-    new_proj = redistribute(players, proj, outs) if outs else proj
+    new_proj = redistribute(players, proj, outs, minutes=read_proj(folder, players, "minutes")) if outs else proj
     lineups = read_lineups(folder)
     swaps = suggest_swaps(lineups, players, new_proj, now) if lineups else []
     log = []
@@ -222,7 +238,7 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
             p = players[pid]
             bumps = sorted(((new_proj[q] - proj.get(q, 0), q) for q in players if players[q]["team"] == p["team"] and q != pid), reverse=True)[:4]
             if bumps and bumps[0][0] > 0:
-                log.append("  - re-projection (placeholder): " + ", ".join(f"{players[q]['name']} +{d:.1f}" for d, q in bumps if d > 0))
+                log.append("  - re-projection: " + ", ".join(f"{players[q]['name']} +{d:.1f}" for d, q in bumps if d > 0))
     if swaps:
         log.append(f"  - lineups holding an Out player: {len({s['lineup'] for s in swaps})} of {len(lineups)}")
         for s in swaps:
