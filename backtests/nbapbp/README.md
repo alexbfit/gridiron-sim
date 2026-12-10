@@ -17,3 +17,9 @@ Data: ESPN NBA play-by-play + box scores from sportsdataverse GitHub releases
 - Hold-out tails: real field lineups above sim q99 / q99.9 = 1.1% / 0.15% (current sim.py 2.8% / 0.63%); role-pair corr RMSE .039 vs .092. See RESULTS_eval.txt.
 - Raw (unanchored) projections trail SaberSim: per-slate Pearson .790 vs .801.
 - Picks (live nba_daily replay, 3 seeds): neutral vs a re-drawn current sim (biggest-GPP top-1% hold +0.09 +-0.25, fit -0.07 +-0.29). Not shipped.
+
+## Q543-545: where the projection gap to SaberSim lives (12/10)
+- gap.py / gap_an.py: on 380 SS slates (45.9K player-slates, ESPN actual minutes), SS minutes x our sim's points-per-minute trails SS by only .005-.011 within-slate Spearman; last-10 minutes x any ppm trails by .05-.07. Minutes are the gap (min MAE SS 4.5 vs L10 5.7).
+- minfeat.py / minmodel.py / mincmp.py: pre-lock minutes GBM (L3/L10/EW minutes, team rank among available players, injury-outs, return from absence, spread/total, rest/B2B/3-in-4, starter flag), walk-forward by season.
+  Slate rows, our minutes x our sim ppm, Spearman (minutes MAE): 24-25 .781 (4.78), 25-26 .781 (4.77), 26-27 .794 (4.67); SS .791/.792/.805 with our ppm (4.54/4.48/4.27); L10 .736/.734/.724 (5.7).
+  Without the starter flag: .769/.771/.784. Spread and rest add ~.01 MAE only; teammate-outs add ~nothing beyond team rank among available players.
