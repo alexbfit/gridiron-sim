@@ -81,6 +81,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          PROPOSALS: ${{ steps.learn.outputs.proposals }}
         run: |
           if [ "${{ job.status }}" = "success" ]; then S=ok; else S=failed; fi
-          python jobs/runlog.py --task learn-loop --status $S --summary "proposals: ${{ steps.learn.outputs.proposals || '?' }}" || true
+          python jobs/runlog.py --task learn-loop --status $S --summary "proposals: ${PROPOSALS:-?}" || true
