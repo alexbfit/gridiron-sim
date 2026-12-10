@@ -103,14 +103,16 @@ def scan(client, slate, games, now, entered_slates, test_out=()):
     return out
 
 
-def suggest(slate_key: str, names: list[str]) -> dict:
+def suggest(slate_key: str, names: list[str], now: dt.datetime) -> dict:
     """late_swap's quick-swap pick per excluded player (dry: no --save, no --out). {player: 'In Name (+proj)'}"""
     path = os.path.join(os.environ.get("RUNNER_TEMP", "/tmp"), f"swap_{slate_key}.json")
-    cmd = [sys.executable, os.path.join(HERE, "late_swap.py"), "--slate-key", slate_key, "--json", path]
+    cmd = [sys.executable, os.path.join(HERE, "late_swap.py"), "--slate-key", slate_key, "--json", path, "--now", now.strftime("%Y-%m-%dT%H:%M")]
     for n in names:
         cmd += ["--exclude", n]
     try:
-        subprocess.run(cmd, check=True, timeout=900, capture_output=True, text=True)
+        p = subprocess.run(cmd, check=False, timeout=900, capture_output=True, text=True)
+        if p.returncode:
+            raise RuntimeError(f"late_swap exit {p.returncode}: {p.stderr.strip().splitlines()[-1:] if p.stderr else ''}")
         rep = json.load(open(path))
     except Exception as e:                             # noqa: BLE001 - a failed suggestion must not block the alert
         print(f"late_swap suggestion failed: {e}", file=sys.stderr)
@@ -152,7 +154,7 @@ def main():
     for s, games in slates:
         ev = new_events(scan(client, s, games, now, [x.strip() for x in args.entered.split(",") if x.strip()], set(args.test_out)), seen)
         if ev and not args.no_suggest:
-            sug = suggest(s["slate_key"], [e["player"] for e in ev])
+            sug = suggest(s["slate_key"], [e["player"] for e in ev], now)
             for e in ev:
                 e["suggested_swap"] = sug.get(e["player"], "")
         fresh += ev

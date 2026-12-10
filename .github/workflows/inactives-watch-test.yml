@@ -21,4 +21,4 @@ jobs:
         run: |
           python jobs/inactives_watch.py --now 2026-12-06T11:40 --no-refresh --no-log --test-out 45153969 --test-out 45154185 --alert "$RUNNER_TEMP/alert.md"
           echo "--- alert text (counts only):"; cat "$RUNNER_TEMP/alert.md" 2>/dev/null || echo "(no alert)"
-          # run 2
+          # run 3
