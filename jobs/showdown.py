@@ -442,6 +442,22 @@ def main(argv=None):
             xs = X[:, i]
             print(f"DIAG {nm:22} mean {xs.mean():5.1f} p90 {np.quantile(xs,.9):5.1f} p99 {np.quantile(xs,.99):5.1f} | optimal-CPT {optc[i]/X.shape[0]:6.1%} "
                   f"| near97 mass as CPT {nr[m].sum()/max(1,nr.sum()):6.1%} | field CPT {pf[m].sum():6.1%} | in top300 {tc:3d} | pool cpt-lineups over cap {capped}/{(L[order,0]==i).sum()}")
+    if os.environ.get("SD_DIAG"):
+        # game-script diagnostics: team fantasy totals as a score proxy, conditional means by script
+        tm = np.array([P[n]["team"] for n in names]); ps = np.array([P[n]["pos"] for n in names])
+        off = ps != "DST"
+        teams2 = sorted(set(tm))
+        T = {t: X[:, (tm == t) & off].sum(1) for t in teams2}
+        hm = home; aw = [t for t in teams2 if t != hm][0]
+        d = T[aw] - T[hm]
+        qs = np.quantile(d, [0.2, 0.4, 0.6, 0.8])
+        bins = np.digitize(d, qs)
+        print(f"SCRIPT bins by {aw} minus {hm} offensive fantasy pts, quintile cuts {np.round(qs,1)}")
+        for nm in names[:17]:
+            i = names.index(nm)
+            ms = [X[bins == b, i].mean() for b in range(5)]
+            c = {o: np.corrcoef(X[:, i], X[:, names.index(o)])[0, 1] for o in names[:6] if o != nm}
+            print(f"SCRIPT {nm:22} " + " ".join(f"{m:5.1f}" for m in ms) + " | corr " + ", ".join(f"{k.split()[-1]} {v:+.2f}" for k, v in c.items()))
     picks, cpt_n = [], Counter()
     if a.rank in ("ceiling", "near"):
         # ceiling: highest potential outcome first (the lineup's --ceil-q score in the sim); field copies only break ties.
