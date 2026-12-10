@@ -426,6 +426,22 @@ def main(argv=None):
     cash = CS >= cash_line[:, None]
     ceil = np.quantile(CS, a.ceil_q, axis=0)
 
+    if os.environ.get("SD_DIAG"):
+        # captain diagnostics: who captains the sim-optimal lineup, field captain share, near97 mass and cap filtering by captain
+        best = np.full(X.shape[0], -1e9, np.float32); arg = np.zeros(X.shape[0], int)
+        for s0 in range(0, len(L), 4000):
+            T = scores(X, L[s0:s0 + 4000]); m = T.max(1); u = m > best; best[u] = m[u]; arg[u] = s0 + T.argmax(1)[u]
+        optc = Counter(L[arg, 0].tolist())
+        nr = near if a.rank == "near" else np.zeros(len(L))
+        for i, nm in enumerate(names):
+            m = L[:, 0] == i
+            if not m.any():
+                continue
+            top = order[:300]; tc = (L[top, 0] == i).sum()
+            capped = ((L[order, 0] == i) & (copies[order] > a.max_copies)).sum()
+            xs = X[:, i]
+            print(f"DIAG {nm:22} mean {xs.mean():5.1f} p90 {np.quantile(xs,.9):5.1f} p99 {np.quantile(xs,.99):5.1f} | optimal-CPT {optc[i]/X.shape[0]:6.1%} "
+                  f"| near97 mass as CPT {nr[m].sum()/max(1,nr.sum()):6.1%} | field CPT {pf[m].sum():6.1%} | in top300 {tc:3d} | pool cpt-lineups over cap {capped}/{(L[order,0]==i).sum()}")
     picks, cpt_n = [], Counter()
     if a.rank in ("ceiling", "near"):
         # ceiling: highest potential outcome first (the lineup's --ceil-q score in the sim); field copies only break ties.

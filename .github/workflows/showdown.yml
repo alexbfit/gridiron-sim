@@ -67,6 +67,7 @@ jobs:
       N: ${{ github.event.inputs.n }}
       FIELD: ${{ github.event.inputs.field }}
       EXTRA: ${{ github.event.inputs.extra }}
+      SD_DIAG: "1"
       SLATE_KEY: ${{ github.event.inputs.slate_key }}
       GRADE: ${{ github.event.inputs.grade_contest }}
       PLAYED: ${{ github.event.inputs.played }}
