@@ -23,7 +23,9 @@ jobs:
           for u in ("https://api.draftkings.com/contests/v1/contests/198601993?format=json",
                     "https://www.draftkings.com/contest/detailspop?contestId=198601993"):
               try:
-                  b = fetch(u); print("OK", u, len(b), b[:1500])
+                  b = fetch(u).decode("utf-8", "replace"); i = b.find("1st")
+                  import re
+                  print("OK", u, len(b)); print("SNIP", re.sub(r"\s+", " ", b[max(0, i - 1500): i + 2500]))
               except Exception as e:
                   print("FAIL", u, e)
           PY
