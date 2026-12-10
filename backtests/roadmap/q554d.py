@@ -3,6 +3,10 @@ for weeks with the real main Play-Action standings in backtests/fields (wk 10-13
 import os, pickle, numpy as np, pandas as pd
 from q279 import selc
 from q550 import greedy
+import gzip, json, sys as _s
+MAT = os.environ.get("MAT", "stored")   # stored = the pool's 2k matrix; 10k = track 3's as-of live10k_asof_c re-sim (/home/user/q555r)
+def mat10k(w):
+    d = json.load(gzip.open(f"/home/user/q555r/sim_{w}.json.gz")); return {str(p): np.asarray(s, np.float32) for p, s in zip(d["players"], d["scores"])}
 C = "/home/user/gridiron-sim/backtests/cache/weekly"; F = "/home/user/gridiron-sim/backtests/fields"
 rows = []
 for w in (10, 11, 12, 13):
@@ -10,8 +14,8 @@ for w in (10, 11, 12, 13):
     for s in (7, 11, 13):
         f = f"{C}/pool_{w}_{s}.pkl"
         if not os.path.exists(f): continue
-        p = pickle.load(open(f, "rb")); L = [tuple(c) for c in p["cands"]]; p7 = pickle.load(open(f"{C}/pool_{w}_7.pkl", "rb")); M = p7["matrix"]; Pl = p7["players"]
-        T = np.stack([sum(np.asarray(M[i], np.float32) if i in M else np.full(2000, Pl[i]["proj"], np.float32) for i in c) for c in L], 1)
+        p = pickle.load(open(f, "rb")); L = [tuple(c) for c in p["cands"]]; p7 = pickle.load(open(f"{C}/pool_{w}_7.pkl", "rb")); M = p7["matrix"] if MAT == "stored" else mat10k(w); Pl = p7["players"]
+        T = np.stack([sum(np.asarray(M[i], np.float32) if i in M else np.full(len(next(iter(M.values()))), Pl[i]["proj"], np.float32) for i in c) for c in L], 1)
         A = np.array([sum(Pl[i]["act"] or 0 for i in c) for c in L]); k3 = T.mean(0) + 3 * T.std(0)
         for arm, ix in (("k3d20", np.array(selc(L, k3, 50)[:20])), ("g1.0", greedy(T >= T.max(1).mean(), k3))):
             a = A[ix]; rk = np.searchsorted(-pts, -a.max(), side="left") + 1
