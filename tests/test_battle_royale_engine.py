@@ -198,3 +198,27 @@ def test_board_shows_a_questionable_players_play_chance():
     root = Path(__file__).resolve().parents[1]
     for f in ("web/draft.js", "jobs/battle_royale_board.html"):
         assert '" if he does"' in (root / f).read_text()
+
+
+def test_board_field_skips_players_who_are_out_and_pages_can_mark_one_out():
+    import battle_royale_board as bb
+    pool, adp, contest, field = setup()
+    pool = dict(pool)
+    i = int(np.argmin(adp))                                            # the first player off the board is ruled out
+    pool["play"] = np.ones(len(adp)); pool["play"][i] = 0.0
+    pool["proj_play"] = pool["proj"].copy()
+    seen = []
+    orig = br.draft_rooms
+    try:
+        br.draft_rooms = lambda p, a, *k, **kw: (seen.append(np.asarray(a).copy()), orig(p, a, *k, **kw))[1]
+        bb.build({"slate_key": "DK-2026-13-main"}, pool, adp, contest, field_size=300, pods=(6,))
+    finally:
+        br.draft_rooms = orig
+    assert seen and seen[0][i] > np.delete(seen[0], i).max()           # last on the field's board
+    assert (np.delete(seen[0], i) == np.delete(adp, i)).all()          # nobody else moves
+    root = Path(__file__).resolve().parents[1]
+    for f in ("web/draft.js", "jobs/battle_royale_board.html"):
+        txt = (root / f).read_text()
+        assert 'id="outBtn"' in (root / ("web/draft.html" if f.startswith("web") else f)).read_text() and "function applyOut" in txt
+    eng_js = (root / "web" / "assets" / "draft-engine.js").read_text()
+    assert "p.pl === 0" in eng_js and "pl: p.pl" in eng_js             # the play chance reaches the page and the field
