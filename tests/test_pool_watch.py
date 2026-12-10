@@ -40,7 +40,7 @@ def _setup(db, monkeypatch, tmp_path):
 def test_three_kinds_and_alert_has_no_names(db, monkeypatch, tmp_path):
     mine, other, calls = _setup(db, monkeypatch, tmp_path)
     alert = tmp_path / "alert.md"
-    assert run_main("pool_watch", ["--now", "2026-09-27T09:00", "--alert", str(alert), "--horizon", "12"], monkeypatch) == 0
+    assert run_main("pool_watch", ["--no-refresh", "--now", "2026-09-27T09:00", "--alert", str(alert), "--horizon", "12"], monkeypatch) == 0
     ev = [e for d in calls if d for e in d["events"]]
     kinds = {(e["kind"], e["player"]) for e in ev}
     assert ("new_player", "Joe Elevated") in kinds
@@ -52,7 +52,7 @@ def test_three_kinds_and_alert_has_no_names(db, monkeypatch, tmp_path):
 
 def test_dedup_and_after_kickoff(db, monkeypatch, tmp_path):
     mine, other, calls = _setup(db, monkeypatch, tmp_path)
-    run_main("pool_watch", ["--now", "2026-09-27T16:45", "--horizon", "12"], monkeypatch)
+    run_main("pool_watch", ["--no-refresh", "--now", "2026-09-27T16:45", "--horizon", "12"], monkeypatch)
     ev = [e for d in calls if d for e in d["events"]]
     assert not [e for e in ev if e["team"] in (mine["team"], other["team"])]       # their games have kicked off
     found = [{"slate_key": "K", "kind": "new_player", "pid": "a|NE", "status": ""}]

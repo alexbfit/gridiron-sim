@@ -7,9 +7,10 @@ kickoff in the next --horizon hours, this job diffs three things:
 
   new_player       on the live DraftKings board (draft group of the slate's suffix: main / sunmon / early / afternoon) but not
                    in our imported pool (slate_salaries), matched by name + team. Practice-squad elevations usually show up here.
-  status_flip      a player in the ENTERED lineups (#1-#11 of a main/sunmon slate) who is now Out or Doubtful (DK board status,
-                   or injury_reports as refreshed by inactives.py) but wasn't at import.
-  starter_no_proj  a depth-chart starter (Sleeper: QB1, RB1, TE1, WR1-3) on a slate team, not ruled out, who is missing from
+  status_flip      a player in the ENTERED lineups (#1-#11 of a main/sunmon slate) who is now Out or Doubtful (injury_reports as
+                   refreshed by inactives.py first; DK board status when the draftables API answers, which it doesn't from
+                   Actions as of 12/10, so the board falls back to the salary CSV) but wasn't at import.
+  starter_no_proj  a depth-chart starter (Sleeper: QB1, RB1, TE1, WR1-3) on a slate team, not ruled out (Sleeper, our injury report or DK), who is missing from
                    our pool or whose projection mean is under --min-mean (2.0).
 
 Every NEW event (slate x kind x player) goes to the run log (task_runs, task 'pool-watch', details.events), so later weeks
@@ -97,7 +98,8 @@ def starters_from_feed(feed: dict, teams: set[str]) -> list[dict]:
         team, pos, dpos, order = norm_team(p.get("team")), p.get("position"), p.get("depth_chart_position"), p.get("depth_chart_order")
         if team not in teams or order is None or not p.get("full_name"):
             continue
-        if pos in STARTERS and dpos == pos and order <= STARTERS[pos] or pos == "WR" and dpos in ("LWR", "RWR", "SWR") and order == 1:
+        if (pos in STARTERS and dpos == pos and order <= STARTERS[pos] or pos == "WR" and dpos in ("LWR", "RWR", "SWR") and order == 1
+                or pos == "WR" and dpos == "WR" and order <= 3):
             out.append({"name": p["full_name"], "team": team, "position": pos, "injury_status": p.get("injury_status") or ""})
     return out
 
@@ -149,6 +151,9 @@ def scan(client, slate, games, now, entered_slates, board, starters, min_mean):
         if s["team"] not in teams or s["injury_status"] in ("Out", "IR", "PUP", "Sus", "Doubtful") or not live(s["team"]):
             continue
         r = by_key.get(key(s["name"], s["team"]))
+        if r and (iw.bad_status(r.get("status"), rep.get(r.get("player_id")))
+                  or iw.bad_status((board or {}).get(key(r["player_name"], r["team"]), {}).get("status"), None)):
+            continue                                   # ruled out on our side: a zero projection is right
         m = proj.get(r["site_player_id"]) if r else None
         if r is None or m is None or float(m) < min_mean:
             ev.append({**base, "kind": "starter_no_proj", "player": s["name"], "team": s["team"], "position": s["position"],
@@ -208,6 +213,7 @@ def main():
     ap.add_argument("--no-board", action="store_true", help="skip the DraftKings board (testing)")
     ap.add_argument("--no-starters", action="store_true", help="skip Sleeper depth charts (testing)")
     ap.add_argument("--no-log", action="store_true")
+    ap.add_argument("--no-refresh", action="store_true", help="skip jobs/inactives.py (Sleeper + ESPN -> injury_reports)")
     args = ap.parse_args()
     now = dt.datetime.fromisoformat(args.now).replace(tzinfo=ET) if args.now else dt.datetime.now(ET)
     client = get_client(need_write=not args.dry_run)
@@ -216,6 +222,10 @@ def main():
           + ", ".join(s["slate_key"] for s, _ in slates))
     if not slates:
         return
+    if not args.no_refresh:
+        for s, _ in slates:
+            subprocess.run([sys.executable, os.path.join(HERE, "inactives.py"), "--slate-key", s["slate_key"]] + (["--dry-run"] if args.dry_run else []),
+                           check=False, timeout=600)
     groups = []
     if not args.no_board:
         try:

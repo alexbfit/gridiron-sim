@@ -18,7 +18,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
       - name: wk13 replay (dry)
-        run: python jobs/pool_watch.py --dry-run --now 2026-12-06T09:00 --horizon 8
+        run: python jobs/pool_watch.py --dry-run --now 2026-12-06T09:00 --horizon 8 --no-refresh
       - name: live board + Sleeper probe (wk14 main)
         run: |
           cd jobs && python - <<'PY'
@@ -38,3 +38,4 @@ jobs:
           s = pw.starters_from_feed(f, {"NE", "MIN"})
           print("starters NE/MIN:", len(s), sorted((x["team"], x["position"]) for x in s))
           PY
+# r2
