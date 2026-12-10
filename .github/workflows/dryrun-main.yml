@@ -2,7 +2,7 @@ name: dryrun-main
 
 # Info only (Alex 12/10 "should we test lineup creation now?"): build the current main slate twice through the
 # Sunday-routine command, props weight 0.85 (main today) vs 1.0 (PR 41), and print a comparison. No --save, no
-# entries, nothing written to the database. Runs on a push to a claude/* branch that changes this file.
+# entries, nothing written to the database. Runs on a push to a claude/* branch that changes this file. (rerun 2)
 on:
   push:
     branches: ["claude/**"]

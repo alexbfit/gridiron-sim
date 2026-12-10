@@ -11,12 +11,15 @@ PLAN = [0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2] + list(range(3, 11))
 def nm(p): return p.get("player_name") or p.get("name")
 
 
+def pos(p): return p.get("position") or p.get("pos")
+
+
 def summary(L):
     ps = L["players"]
-    qb = next(p for p in ps if p["position"] == "QB")
-    mates = [nm(p) for p in ps if p["team"] == qb["team"] and p["position"] in ("WR", "TE", "RB") and p is not qb]
-    opp = [nm(p) for p in ps if p["team"] != qb["team"] and p.get("game_id", None) == qb.get("game_id", 0)]
-    rest = [f"{nm(p)}({p['position']})" for p in ps if p is not qb and nm(p) not in mates and nm(p) not in opp]
+    qb = next(p for p in ps if pos(p) == "QB")
+    mates = [nm(p) for p in ps if p["team"] == qb["team"] and pos(p) in ("WR", "TE", "RB") and p is not qb]
+    opp = [nm(p) for p in ps if p["team"] != qb["team"] and p.get("team") == qb.get("opp")]
+    rest = [f"{nm(p)}({pos(p)})" for p in ps if p is not qb and nm(p) not in mates and nm(p) not in opp]
     return f"{nm(qb)} [{qb['team']}] + {', '.join(mates)} | bb {', '.join(opp) or '-'} | {' '.join(rest)} | proj {L['proj']} k3 {L.get('k3')} own {L['own']}"
 
 
@@ -26,7 +29,7 @@ def lineup_key(L): return frozenset(nm(p) for p in L["players"])
 def report(lab, d):
     Ls = d["lineups"]
     print(f"\n===== BUILD {lab}: {len(Ls)} lineups =====")
-    qbs = Counter(nm(next(p for p in L["players"] if p["position"] == "QB")) for L in Ls)
+    qbs = Counter(nm(next(p for p in L["players"] if pos(p) == "QB")) for L in Ls)
     print(f"QBs: {len(qbs)} -> " + ", ".join(f"{q} {c}" for q, c in qbs.most_common()))
     e50 = Counter(nm(p) for L in Ls for p in L["players"])
     e20 = Counter(nm(p) for i in PLAN if i < len(Ls) for p in Ls[i]["players"])
