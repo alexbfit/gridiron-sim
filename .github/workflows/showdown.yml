@@ -146,13 +146,13 @@ jobs:
         run: |
           if [ -n "$SLATE_KEY" ]; then
             echo "> Rebuilt from the saved slate $SLATE_KEY (no pipeline re-run)." >> "$GITHUB_STEP_SUMMARY"
-            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "${{ github.event.inputs.n }}" --field "${{ github.event.inputs.field }}" --out out/showdown --slate-key "$SLATE_KEY" --extra "$EXTRA"
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "${{ github.event.inputs.n }}" --field "${{ github.event.inputs.field }}" --out out/showdown --own-out out/showdown/own.csv --slate-key "$SLATE_KEY" --extra "$EXTRA"
           elif [ "${{ steps.pipe.outcome }}" = "success" ]; then
-            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "${{ github.event.inputs.n }}" --field "${{ github.event.inputs.field }}" --out out/showdown --slate-key "$KEY" --extra "$EXTRA"
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "${{ github.event.inputs.n }}" --field "${{ github.event.inputs.field }}" --out out/showdown --own-out out/showdown/own.csv --slate-key "$KEY" --extra "$EXTRA"
           else
             echo "::warning::full pipeline failed - quick build (market lines only)"
             echo "> **Full pipeline failed; these lineups are the quick build (Kalshi + sportsbook lines, stand-alone sim).**" >> "$GITHUB_STEP_SUMMARY"
-            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "${{ github.event.inputs.n }}" --field "${{ github.event.inputs.field }}" --out out/showdown --books --extra "$EXTRA"
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "${{ github.event.inputs.n }}" --field "${{ github.event.inputs.field }}" --out out/showdown --own-out out/showdown/own.csv --books --extra "$EXTRA"
           fi
           cat out/showdown/lineups.md >> "$GITHUB_STEP_SUMMARY"
       - name: Grade against the real result

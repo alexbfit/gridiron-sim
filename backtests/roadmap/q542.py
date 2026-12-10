@@ -10,6 +10,9 @@ s = s[s.contest_id.map(lambda x: os.path.exists(f"/home/user/lb/leaderboards/nfl
 POSF = {}
 for f in glob.glob(f"{SS}/players/*Main*.csv.gz"):
     p = pd.read_csv(f, usecols=["name", "pos"]); POSF.update({n: str(q).split("/")[0] for n, q in zip(p.name, p.pos) if q == q})
+R = pd.read_csv("/home/user/nflv/roster_2024.csv")  # nflverse 2024 rosters: labels kickers (Main files have no K) and fills gaps
+for n, q in zip(R.full_name, R.position):
+    if q == "K" or n not in POSF: POSF[n] = {"FB": "RB"}.get(q, q)
 rows = []
 for r in s.itertuples():
     f = f"{SS}/players/{os.path.basename(r.slate_dir)}.csv.gz"
@@ -18,7 +21,7 @@ for r in s.itertuples():
     if not ex: continue
     g = p.sort_values("salary").groupby("pid").agg(name=("name", "first"), team=("team", "first"), sal=("salary", "min"), proj=("proj", "first"), ssown=("proj_own_mme", "first")).reset_index()
     g = g[g.proj > 0]
-    g["pos"] = [POSF.get(n, "DST" if len(n) <= 4 or "DST" in n else "UNK") for n in g.name]
+    g["pos"] = [POSF.get(n, "DST" if len(n.split()) == 1 or "DST" in n else "UNK") for n in g.name]
     g["cpt"] = [100 * ex.get(f"{i}CPT|All", 0.0) for i in g.pid]; g["flex"] = [100 * ex.get(f"{i}|All", 0.0) for i in g.pid]
     g["date"] = r.date; g["gid"] = r.slate_id; g["n"] = r.entries; rows.append(g)
 D = pd.concat(rows, ignore_index=True); D["value"] = D.proj / (D.sal / 1000)
@@ -32,7 +35,8 @@ def fit(T, col, tot, cap):
     G = [g for _, g in T.groupby("gid")]
     loss = lambda w: -sum((g[col] / max(g[col].sum(), 1e-9) * np.log(np.maximum(pred(g, w, tot, cap) / tot, 1e-12))).sum() for g in G)
     return minimize(loss, np.r_[1.0, 0.3, np.zeros(len(POS) - 1)], method="Powell").x
-D["K_"] = 0
+D.loc[~D.pos.isin(["QB", "RB", "WR", "TE", "K", "DST"]), "pos"] = "UNK"
+print(D.pos.value_counts().to_dict())
 gids = sorted(D.gid.unique(), key=lambda g: D[D.gid == g].date.iloc[0]); folds = {g: k % 5 for k, g in enumerate(gids)}; D["fold"] = D.gid.map(folds)
 P = {"cpt": pd.Series(np.nan, index=D.index), "flex": pd.Series(np.nan, index=D.index)}
 for k in range(5):
@@ -46,4 +50,4 @@ print(f"total CV: model mae {np.abs(tm - ta).mean():.2f} corr {np.corrcoef(tm, t
 out = {}
 for col, tot, cap in (("cpt", 100.0, 100.0), ("flex", 500.0, 100.0)): out[col] = [round(float(x), 3) for x in fit(D, col, tot, cap)]
 print("final w", out)
-json.dump(dict(form="per game softmax of w0 z(proj) + w1 z(value) + pos terms (RB,WR,TE,K,DST vs QB); CPT x100, FLEX x500 cap 100; fit on 38 real 2024 Showdown boards with SaberSim proj (roadmap Q542)", pos=POS, w=out), open("/home/user/q542/q542_coef.json", "w"), indent=1)
+json.dump(dict(form="per game softmax of w0 z(proj) + w1 z(value) + pos terms (RB,WR,TE,K,DST vs QB); CPT x100, FLEX x500 cap 100; kickers labelled from nflverse rosters; fit on 38 real 2024 Showdown boards with SaberSim proj (roadmap Q542)", pos=POS, w=out), open("/home/user/q542/q542_coef.json", "w"), indent=1)

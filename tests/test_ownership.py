@@ -39,3 +39,13 @@ def test_write_and_grade(tmp_path):
     assert abs(real[own_grade.norm_name(rows[5]["player_name"])] - 10.0) < 1e-9
     res, n = own_grade.grade(got, real)
     assert n == len(rows) and res[("own_used", "ALL")]["n"] == len(rows)
+
+
+def test_sd_own_shape():
+    import ownership
+    P = {"QB A": dict(pos="QB", sal=10000, proj=20.0), "WR A": dict(pos="WR", sal=10000, proj=20.0),
+         "K A": dict(pos="K", sal=4000, proj=7.0), "Zero": dict(pos="RB", sal=1000, proj=0.0)}
+    o = ownership.sd_own(P)
+    assert o["Zero"] == (0.0, 0.0)
+    assert abs(sum(c for c, _ in o.values()) - 100) < 1e-6
+    assert o["WR A"][0] > o["QB A"][0]   # equal proj and salary: the WR term (+.276) is above the QB baseline
