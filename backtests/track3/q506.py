@@ -25,23 +25,25 @@ for c in sorted(os.path.basename(f)[4:-4] for f in glob.glob("/home/user/t375pa/
             L = [tuple(x) for x in pickle.load(open(g, "rb"))["cands"] if all(i in Pl for i in x)]; A = act(L, Pl)
             r = dict(cid=cid, yr=dt[:4], arm=a, seed=s, n=len(L), best=A.max(), p10=p10, cov10=int((A >= p10).any()), cov100=int((A >= p100).any()), n100=int((A >= p100).sum()))
             for t, MM in Ms.items():
-                T = tot(L, MM); k3 = T.mean(0) + 3 * T.std(0); kept = select(L, k3, 50); ka = A[kept]
-                e = np.r_[np.repeat(ka[:3], 4), ka[3:11]]; r[f"pct_{t}"] = float(pct(e).mean()); r[f"e100_{t}"] = int((e >= p100).any())
+                T = tot(L, MM)
+                for rk, sc in (("", T.mean(0) + 3 * T.std(0)), ("q", np.quantile(T, .999, axis=0))):
+                    kept = select(L, sc, 50); ka = A[kept]
+                    e = np.r_[np.repeat(ka[:3], 4), ka[3:11]]; r[f"{rk}pct_{t}"] = float(pct(e).mean()); r[f"{rk}e100_{t}"] = int((e >= p100).any())
             rows.append(r)
-R = pd.DataFrame(rows); R["gap"] = R.best - R.p10; R["pct"] = R[[c for c in R if c.startswith("pct_")]].mean(1); R["e100"] = R[[c for c in R if c.startswith("e100_")]].mean(1)
+R = pd.DataFrame(rows); R["gap"] = R.best - R.p10; R["pct"] = R[[c for c in R if c.startswith("pct_")]].mean(1); R["e100"] = R[[c for c in R if c.startswith("e100_")]].mean(1); R["qpct"] = R[[c for c in R if c.startswith("qpct_")]].mean(1); R["qe100"] = R[[c for c in R if c.startswith("qe100_")]].mean(1)
 R.to_pickle("/home/user/q506.pkl")
 for yr in ("2024", "2025", "all"):
     r = R if yr == "all" else R[R.yr == yr]
     print(f"--- {yr}")
     for a in ARMS:
         x = r[r.arm == a]
-        if len(x): print(f"  {a:6s} n {len(x):3d}: top10 cov {x.cov10.mean():.3f}  top100 cov {x.cov100.mean():.3f} (#{x.n100.mean():.2f}/pool)  best-10th median {x.gap.median():+.1f} mean {x.gap.mean():+.1f}  | entered20 pct {x.pct.mean():.2f}, e20 has top100 {x.e100.mean():.3f}")
+        if len(x): print(f"  {a:6s} n {len(x):3d}: top10 cov {x.cov10.mean():.3f}  top100 cov {x.cov100.mean():.3f} (#{x.n100.mean():.2f}/pool)  best-10th median {x.gap.median():+.1f} mean {x.gap.mean():+.1f}  | e20 pct k3 {x.pct.mean():.2f} / p999 {x.qpct.mean():.2f}, e20 top100 k3 {x.e100.mean():.3f} / p999 {x.qe100.mean():.3f}")
 # paired vs live (same cid, seed) + seed-swap control (live 7 vs live 11)
 lv = R[R.arm == "live"].set_index(["cid", "seed"])
 for a in ARMS[1:]:
     x = R[R.arm == a].set_index(["cid", "seed"]); j = x.join(lv, rsuffix="_l", how="inner")
     if len(j) < 3: continue
     dg = j.gap - j.gap_l; dp = j.pct - j.pct_l
-    print(f"{a:6s} vs live (n {len(j)}): gap {dg.mean():+.2f} (se {dg.std(ddof=1)/np.sqrt(len(j)):.2f}), top100 cov {j.cov100.mean()-j.cov100_l.mean():+.3f}, pct {dp.mean():+.2f} (se {dp.std(ddof=1)/np.sqrt(len(j)):.2f})")
+    print(f"{a:6s} vs live (n {len(j)}): gap {dg.mean():+.2f} (se {dg.std(ddof=1)/np.sqrt(len(j)):.2f}), top100 cov {j.cov100.mean()-j.cov100_l.mean():+.3f}, pct {dp.mean():+.2f} (se {dp.std(ddof=1)/np.sqrt(len(j)):.2f}), p999 pct {(j.qpct-j.qpct_l).mean():+.2f}")
 l7, l11 = lv.xs(7, level="seed"), lv.xs(11, level="seed"); j = l7.join(l11, rsuffix="_b", how="inner")
 print(f"control live7 - live11 (n {len(j)}): gap {np.mean(j.gap - j.gap_b):+.2f} sd {np.std(j.gap - j.gap_b, ddof=1):.2f}, pct {np.mean(j.pct - j.pct_b):+.2f} sd {np.std(j.pct - j.pct_b, ddof=1):.2f}")

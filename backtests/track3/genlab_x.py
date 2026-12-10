@@ -1,4 +1,4 @@
-"""Q506: genlab_k with env ARM = z30 | z50 (jitter .30/.50) | low2 (2+ players under 5% projected own) | off5 | off10 (proj total <= proj-optimum - 5/10). Output _<ARM>.pkl. T3-75 helper: offline builder copy on the SaberSim Milly labs (lab_<cid>.pkl); W = contest id; argv: means (ss,props,avg) seeds.
+"""Q506: genlab_k with env ARM = z30 | z50 (jitter .30/.50) | low2 (2+ players under 5% projected own) | off5 | off10 (proj total <= proj-optimum - 5/10) | Q513 stacks: qb1 (QB+1 ok), bb0 (no bring-back), qb3 (QB+3), bb2 (2 bring-backs), mini (a second team with 3+ players) | Q514: cov05 / cov10 (objective + lambda x sum of same-game pair covariances, linearized). Output _<ARM>.pkl. T3-75 helper: offline builder copy on the SaberSim Milly labs (lab_<cid>.pkl); W = contest id; argv: means (ss,props,avg) seeds.
 T3-55 helper: roadmap/gen.py (offline builder generator, RM3) with the candidate randomness z as a 4th job field.
 Offline copy of the builder's candidate generator (jobs/build_lineups.py build loop) for the roadmap track, since the
 lab can't reach the database. Per candidate: score = (0.6*proj + 0.4*sim_p85) * (1 + 0.15*N(0,1)*sim_sd/proj), MILP with
@@ -9,7 +9,7 @@ import os, sys, pickle, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import paths  # noqa
 import numpy as np
 from scipy.optimize import milp, LinearConstraint, Bounds
-from scipy.sparse import csr_matrix, vstack
+from scipy.sparse import csr_matrix, vstack, hstack
 from multiprocessing import Pool
 LABD = os.environ.get("LABD", "/home/user/labx"); C = paths.cache("weekly"); OUTD = LABD + "/gen"; os.makedirs(OUTD + "/lab", exist_ok=True); ARM = os.environ.get("ARM", "live")
 
@@ -26,8 +26,8 @@ def gen(arg):
     for g in set(game): R.append((game == g).astype(float)); rl.append(0); rh.append(8)
     for q in np.nonzero(pos == "QB")[0]:
         e = (np.arange(n) == q).astype(float)
-        R.append(-2.0 * e + ((team == team[q]) & np.isin(pos, ["WR", "TE"]))); rl.append(0); rh.append(np.inf)
-        R.append(-1.0 * e + ((team == opp[q]) & np.isin(pos, ["RB", "WR", "TE"]))); rl.append(0); rh.append(np.inf)
+        R.append({"qb1": -1.0, "qb3": -3.0}.get(ARM, -2.0) * e + ((team == team[q]) & np.isin(pos, ["WR", "TE"]))); rl.append(0); rh.append(np.inf)
+        if ARM != "bb0": R.append({"bb2": -2.0}.get(ARM, -1.0) * e + ((team == opp[q]) & np.isin(pos, ["RB", "WR", "TE"]))); rl.append(0); rh.append(np.inf)
         if o.get("no_qb_rb"): R.append(1.0 * ((team == team[q]) & (pos == "RB")) + 3.0 * e); rl.append(-np.inf); rh.append(3)
     if o.get("no_dst_vs"):
         for d in np.nonzero(pos == "DST")[0]:
@@ -39,6 +39,19 @@ def gen(arg):
         Rt = csr_matrix(np.array(R)); r0 = milp(-proj, constraints=LinearConstraint(Rt, np.array(rl, float), np.array(rh, float)), integrality=np.ones(n), bounds=Bounds(0, 1))
         R.append(proj.copy()); rl.append(-np.inf); rh.append(float(proj @ (r0.x > .5)) - (5.0 if ARM == "off5" else 10.0))
     A0 = csr_matrix(np.array(R)); rl, rh = np.array(rl, float), np.array(rh, float)
+    m, xobj = 0, np.zeros(0)
+    if ARM == "mini":   # w_t <= (1/3) sum_{i in team t, not DST} x_i ; sum_t w_t >= 2 (the QB's team counts)
+        T = sorted(set(team)); m = len(T); E = np.zeros((m + 1, n + m))
+        for k, t in enumerate(T): E[k, :n] = -((team == t) & (pos != "DST")).astype(float) / 3.0; E[k, n + k] = 1.0
+        E[m, n:] = 1.0; El = np.r_[np.full(m, -np.inf), 2.0]; Eh = np.r_[np.zeros(m), np.inf]
+    if ARM in ("cov05", "cov10"):   # y_ij <= x_i, y_ij <= x_j for same-game pairs with positive covariance; objective + lam * 2 * cov_ij * y_ij
+        lam = .05 if ARM == "cov05" else .10; Cv = np.cov(X.T); pr = [(a, b) for a in range(n) for b in range(a + 1, n) if game[a] == game[b] and Cv[a, b] > 0]
+        m = len(pr); E = np.zeros((2 * m, n + m)); El = np.full(2 * m, -np.inf); Eh = np.zeros(2 * m)
+        for k, (a, b) in enumerate(pr): E[2 * k, n + k] = 1; E[2 * k, a] = -1; E[2 * k + 1, n + k] = 1; E[2 * k + 1, b] = -1
+        xobj = np.array([lam * 2 * Cv[a, b] for a, b in pr])
+    if m:
+        A0 = vstack([hstack([A0, csr_matrix((A0.shape[0], m))]), csr_matrix(E)]).tocsr(); rl = np.r_[rl, El]; rh = np.r_[rh, Eh]
+    pad = lambda v: np.r_[v, np.zeros(m)] if m else v
     rng = np.random.default_rng(seed); mu = 9 - int(o.get("min_uniq", 4)); ucap = max(1, round(0.35 * n_cand))
     prior, usage, ub = [], np.zeros(n), np.ones(n); out = []
     if os.path.exists(f + ".part"):   # resume from the checkpoint (new jitter stream from here on)
@@ -50,14 +63,14 @@ def gen(arg):
         sc = base * (1 + z * rng.standard_normal(n) * sd / np.maximum(proj, 1))
         act = []
         while True:   # lazy min-uniq: add only the prior candidates the current solution overlaps too much
-            A = vstack([A0] + ([csr_matrix(np.array([prior[j] for j in act]))] if act else [])); lo = np.concatenate([rl, np.full(len(act), -np.inf)]); hi = np.concatenate([rh, np.full(len(act), mu)])
-            r = milp(-sc, constraints=LinearConstraint(A, lo, hi), integrality=np.ones(n), bounds=Bounds(0, ub))
+            A = vstack([A0] + ([csr_matrix(np.array([pad(prior[j]) for j in act]))] if act else [])); lo = np.concatenate([rl, np.full(len(act), -np.inf)]); hi = np.concatenate([rh, np.full(len(act), mu)])
+            r = milp(-np.r_[sc, xobj], constraints=LinearConstraint(A, lo, hi), integrality=np.ones(n + m), bounds=Bounds(0, np.r_[ub, np.ones(m)]))
             if r.x is None: break
-            xx = (r.x > .5).astype(float); bad = [j for j, pv in enumerate(prior) if pv @ xx > mu and j not in act]
+            xx = (r.x[:n] > .5).astype(float); bad = [j for j, pv in enumerate(prior) if pv @ xx > mu and j not in act]
             if not bad: break
             act += bad
         if r.x is None: break
-        x = (r.x > .5).astype(float); prior.append(x); usage += x; ub[usage >= ucap] = 0
+        x = (r.x[:n] > .5).astype(float); prior.append(x); usage += x; ub[usage >= ucap] = 0
         out.append(tuple(ids[j] for j in np.nonzero(x)[0]))
         if (k + 1) % 250 == 0: print(f"  wk{W} seed {seed} n {n_cand}: {k+1} at {time.time()-t0:.0f}s", flush=True); pickle.dump(dict(week=W, seed=seed, n_cand=n_cand, cands=out, partial=True), open(f + ".part", "wb"))
     pickle.dump(dict(week=W, seed=seed, n_cand=n_cand, cands=out, secs=time.time() - t0), open(f, "wb"))
