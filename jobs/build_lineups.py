@@ -608,6 +608,11 @@ def parse_args(argv=None):
     ap.add_argument("--fee", type=float, default=20.0, help="entry fee for --objective ev")
     ap.add_argument("--payout", choices=["milly", "gpp", "se"], default="milly", help="payout curve for --objective ev")
     ap.add_argument("--field", type=int, default=4000, help="sampled opponent lineups for --objective ev")
+    ap.add_argument("--odds", default="", help="info-only field-odds report for the final lineups, e.g. pa:259115 (payout table:entries[:fee]). "
+                    "Plays each lineup against a field fitted to real DK fields over every sim draw: finish percentile, P(top 1%%), "
+                    "P(top 10), P(1st), expected prize, shrunk to the real-contest calibration (contest_sim.CAL_SHRINK). Never changes picks.")
+    ap.add_argument("--odds-top", type=int, default=20, help="--odds: report the first N lineups (default 20)")
+    ap.add_argument("--odds-field", type=int, default=20000, help="--odds: sampled field lineups (default 20000)")
     ap.add_argument("--exclude-q", action="store_true")
     ap.add_argument("--blend", type=float, default=0.0, help="weight on external projections if imported")
     ap.add_argument("--market", type=float, default=0.0,
@@ -899,6 +904,28 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     return lineups, lev, proj, own_map
 
 
+def field_odds_report(args, lineups, rows, proj, own_map, matrix, site):
+    """--odds: info-only report of each final lineup's odds against a simulated field (see contest_sim.field_odds)."""
+    from contest_sim import field_odds, fitted_field
+    spec = args.odds.split(":"); kind = spec[0]; entries = int(spec[1]) if len(spec) > 1 else 259115
+    fee = float(spec[2]) if len(spec) > 2 else None
+    pool = [r for r in rows if r["site_player_id"] in matrix and r.get("salary") and r["position"] in ("QB", "RB", "WR", "TE", "DST")]
+    rng = np.random.default_rng(args.seed or 0)
+    field = fitted_field(pool, own_map, site["cap"], args.odds_field, rng, proj=proj)
+    byid = {r["site_player_id"]: r for r in rows}
+    top = lineups[:max(1, args.odds_top)]
+    res = field_odds([tuple(L["ids"]) for L in top], field, matrix, lambda i: proj(byid[i]), entries, fee, kind)
+    print(f"field odds ({kind}, {entries:,} entries, {len(field):,} field lineups, {len(next(iter(matrix.values()))):,} draws; "
+        "calibrated to real 2024-25 Play-Action finishes; info only)", file=sys.stderr)
+    print(f"\nFIELD ODDS vs a simulated {entries:,}-entry field (calibrated; info only, picks unchanged)")
+    print(f"  {'#':>3} {'finish':>7} {'top 1%':>7} {'top 10':>8} {'1st':>9} {'E[prize]':>9}")
+    for n, (L, o) in enumerate(zip(top, res), 1):
+        L["odds"] = {k: (round(v, 6) if not isinstance(v, dict) else {kk: round(vv, 6) for kk, vv in v.items()}) for k, v in o.items()}
+        print(f"  {n:>3} {100 * o['finish_pct']:6.1f}% {100 * o['p_top1pct']:6.2f}% {100 * o['p_top10']:7.3f}% {100 * o['p_first']:8.4f}% ${o['e_prize']:8.2f}")
+    p10 = 1 - np.prod([1 - o["p_top10"] for o in res]); p1 = 1 - np.prod([1 - o["p_first"] for o in res])
+    print(f"  any of these {len(res)} distinct lineups: P(top 10) {100 * p10:.2f}% · P(1st) {100 * p1:.3f}% (entries in the room repeat some of them)")
+
+
 def main():
     args = parse_args()
     client = get_client()
@@ -911,6 +938,8 @@ def main():
         ownership.write(args.own_out, slate["slate_key"], rows, proj, own_map, eff_status, OUT_STATUSES)
         print(f"projected ownership -> {args.own_out}", file=sys.stderr)
 
+    if getattr(args, "odds", "") and matrix and args.contest == "gpp" and lineups:
+        field_odds_report(args, lineups, rows, proj, own_map, matrix, site)
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}
     for n, L in enumerate(lineups, 1):
         sim = f" · sim p10 {L['p10']} p50 {L['p50']} p90 {L['p90']}" if "p50" in L else ""

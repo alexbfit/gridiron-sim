@@ -29,6 +29,12 @@ PAYOUTS = {
     "gpp": {"entries": 100000, "table": [
         (1, 50_000), (2, 20_000), (3, 10_000), (5, 5_000), (10, 2_500), (25, 1_000), (50, 500), (100, 250),
         (250, 100), (1000, 50), (5000, 25), (20000, 10)]},
+    # DK "$700K Play-Action [20 Entry Max]" ($3, 259,115 entries, 1st $50K), the real 2026-10-11 board. Alex's main room.
+    "pa": {"entries": 259115, "table": [
+        (1, 50_000), (2, 30_000), (3, 20_000), (4, 15_000), (5, 12_500), (6, 10_000), (8, 7_500), (10, 5_000), (15, 4_000),
+        (20, 3_000), (25, 2_500), (30, 2_000), (35, 1_500), (40, 1_000), (45, 750), (50, 600), (60, 500), (70, 400), (85, 300),
+        (100, 250), (120, 200), (145, 150), (185, 100), (235, 75), (300, 60), (375, 50), (470, 40), (595, 30), (745, 25),
+        (1215, 20), (2220, 15), (5220, 10), (12245, 8), (27245, 6), (68930, 5)]},
     # single-entry / small field, ~25% cash
     "se": {"entries": 1000, "table": [
         (1, 1000), (2, 500), (3, 300), (5, 200), (10, 100), (25, 60), (50, 40), (100, 30), (250, 20)]},
@@ -193,4 +199,77 @@ def evaluate(cand_ids, field_ids, matrix, proj, entries, fee, payout="milly", du
                     "p_top1": round(float((beaten_frac >= 0.99).mean()), 4),
                     "p_top01": round(float((beaten_frac >= 0.999).mean()), 4),
                     "field_pct": round(float(beaten_frac.mean()), 3), "dups": round(dups, 1)})
+    return res
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Field odds report (info only; never changes which lineups are built or entered).
+# Backtest CS1 (backtests/contestsim, 12/10): 31 real Sundays 2024-25, the biggest $3 20-max room each (23 Play-Action
+# boards of 100K+), 10k draws x 3 sets, 5 pool seeds. Ranking BY these odds lost to k3 (top-1% t -3), so they are shown,
+# not used. The raw sim odds of the entered 20 ran high against the real finishes; CAL_SHRINK is real / predicted there:
+#   top 1%: 262 real vs 384 predicted (all rooms), 122 vs 281 in 100K+ rooms -> .45 for a big room
+#   top 0.1%: 25 vs 55 -> .45;  E[prize]: about half the predicted dollars -> .5;  finish percentile: ~.03-.07 high.
+# Top-10 / 1st had too few real hits to measure; they get the top-0.1% factor.
+CAL_SHRINK = {"p_top1pct": 0.45, "p_top01": 0.45, "p_top10": 0.45, "p_first": 0.45, "e_prize": 0.5}
+FIELD_FIT = dict(beta=1.5, beta2=0.0, gamma=0.5, floor=0.98, chalk=0.03)   # roadmap RM43, fit on real 2024 Millys
+
+
+def fitted_field(pool, own, salary_cap, n_field, rng, proj=None, **kw):
+    """Opponent lineups from projected ownership, fitted to real Millionaire fields (roadmap RM43; held out on 2025-26):
+    QB and DST drawn by own; RB x2, WR x3, TE, FLEX by Gumbel top-k on log own, with a log-boost for the QB's WR/TE
+    (beta) and the opponents' RB/WR/TE (gamma); salary floor 98% of the cap; ~3% of entries copied from a small pool of
+    chalk lineups (real fields carry duplicates). Matches real top-0.1%/1% score bars within ~1-3 points out of sample.
+    Returns an (n_field, 9) array of site_player_ids, slot order QB RB RB WR WR WR TE FLEX DST."""
+    prm = {**FIELD_FIT, **kw}
+    ids = np.array([p["site_player_id"] for p in pool]); pos = np.array([p["position"] for p in pool])
+    o = np.array([max(float(own.get(i, 0.0) or 0.0), 0.05) for i in ids]); team = np.array([p["team"] for p in pool])
+    opp = np.array([p.get("opponent") or "" for p in pool]); sal = np.array([float(p["salary"]) for p in pool])
+    pj = np.array([float(proj(p)) if proj else float(p.get("mean") or 0) for p in pool])
+    idx = {k: np.nonzero(pos == k)[0] for k in ("QB", "RB", "WR", "TE", "DST")}
+    flex = np.concatenate([idx["RB"], idx["WR"], idx["TE"]]); fp = pos[flex]; lw = np.log(o[flex])
+    out, M, tries = [], max(1000, int(n_field * 1.6)), 0
+    while sum(len(x) for x in out) < n_field and tries < 40:
+        tries += 1
+        def pick(k):
+            w = o[idx[k]]; return idx[k][rng.choice(len(w), M, p=w / w.sum())]
+        qb, dst = pick("QB"), pick("DST")
+        same = (team[flex][None, :] == team[qb][:, None]) & np.isin(fp, ["WR", "TE"])[None, :]
+        oppm = (team[flex][None, :] == opp[qb][:, None]) & np.isin(fp, ["RB", "WR", "TE"])[None, :]
+        sc = lw[None, :] + rng.gumbel(size=(M, len(flex))) + prm["beta"] * same + prm["gamma"] * oppm
+        L = np.zeros((M, 9), int); L[:, 0], L[:, 8] = qb, dst; used = np.zeros(sc.shape, bool); mates = np.zeros(M)
+        for k, c in (("RB", 1), ("RB", 2), ("WR", 3), ("WR", 4), ("WR", 5), ("TE", 6)):
+            v = np.where((fp[None, :] == k) & ~used, sc + prm["beta2"] * (same & (mates[:, None] >= 1)), -np.inf); j = v.argmax(1)
+            L[:, c] = flex[j]; used[np.arange(M), j] = True; mates += same[np.arange(M), j]
+        v = np.where(~used, sc - np.log(np.where(fp == "TE", 3.0, 1.0))[None, :], -np.inf); j = v.argmax(1); L[:, 7] = flex[j]
+        S = sal[L].sum(1); out.append(L[(S <= salary_cap) & (S >= prm["floor"] * salary_cap)])
+    L = np.concatenate(out)[:n_field]
+    if prm["chalk"] > 0 and len(L):
+        k = max(1, int(len(L) * prm["chalk"] / 4)); cand = L[np.argsort(-pj[L].sum(1))[:k * 3]]; ch = cand[rng.choice(len(cand), k, replace=False)]
+        m = int(len(L) * prm["chalk"]); L[rng.choice(len(L), m, replace=False)] = ch[rng.integers(0, k, m)]
+    return ids[L]
+
+
+def field_odds(cand_ids, field_ids, matrix, proj, entries, fee=None, payout="pa", tail_k=50, calibrate=True):
+    """Each candidate lineup vs the field in every sim draw: our rank in an `entries`-entry contest = entries x share of
+    the sampled field above us (exponential tail fitted to the field's top `tail_k` when we beat nearly all of it).
+    Returns per candidate: finish_pct (mean share of the field beaten), p_top1pct, p_top01, p_top10, p_first, e_prize
+    ($ per entry on the payout ladder), raw (uncalibrated) and, with calibrate, shrunk by CAL_SHRINK."""
+    n_sims = len(next(iter(matrix.values())))
+    F = lineup_totals([tuple(r) for r in field_ids], matrix, proj, n_sims); C = lineup_totals(cand_ids, matrix, proj, n_sims)
+    nf = F.shape[0]; k = min(tail_k, max(2, nf // 20)); kk = k * entries / nf
+    pay = payout_fn(payout, entries, fee); r01, r1 = .001 * entries, .01 * entries
+    acc = {x: np.zeros(len(C)) for x in ("finish_pct", "p_top1pct", "p_top01", "p_top10", "p_first", "e_prize")}
+    for s0 in range(0, n_sims, 1000):
+        Fs = np.sort(F[:, s0:s0 + 1000], 0); u = Fs[nf - k]; beta = np.maximum(Fs[nf - k + 1:].mean(0) - u, 1e-3)
+        for j in range(Fs.shape[1]):
+            t = C[:, s0 + j]; cnt = nf - np.searchsorted(Fs[:, j], t, side="right")
+            r = np.where(cnt >= k, cnt * entries / nf, kk * np.exp(-np.maximum(t - u[j], 0) / beta[j]))   # entries ahead of us
+            acc["finish_pct"] += 1 - r / entries; acc["p_top1pct"] += r < r1; acc["p_top01"] += r < r01
+            acc["p_top10"] += r < 10; acc["p_first"] += r < 1; acc["e_prize"] += pay(np.floor(r) + 1)
+    res = []
+    for c in range(len(C)):
+        d = {x: float(v[c] / n_sims) for x, v in acc.items()}
+        if calibrate:
+            d = {**{x: d[x] * CAL_SHRINK.get(x, 1.0) for x in d}, "raw": d}
+        res.append(d)
     return res
