@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       group:
-        description: "DraftKings DraftGroupId (classic slate)"
+        description: "DraftKings DraftGroupId (classic slate), or early / afternoon / sunmon to look up this week's group by its lobby suffix"
         required: true
       slate_type:
         description: "slate key suffix, e.g. thu, sat, tg (not main)"
@@ -53,12 +53,27 @@ jobs:
         run: |
           case "$STYPE" in main|"") echo "slate_type must not be main or empty"; exit 1;; esac
           echo "$STYPE" | grep -Eq '^[a-z0-9]{1,12}$' || { echo "slate_type: lowercase letters/digits only"; exit 1; }
+          case "$GROUP" in
+            early|afternoon|sunmon)
+              G=$(cd jobs && python - "$GROUP" <<'PY'
+          import sys
+          from fetch_dk_salaries import list_groups
+          want = {"early": "(Early Only)", "afternoon": "(Afternoon Only)", "sunmon": "(Sun-Mon)"}[sys.argv[1]]
+          gs = sorted([g for g in list_groups() if g["contest_type"] == 21 and g["suffix"] == want and g["start"]], key=lambda g: g["start"])
+          for g in gs: print(f"  candidate {g['id']} {g['suffix']} {g['start']} games {g['games']}", file=sys.stderr)
+          print(gs[0]["id"] if gs else "")
+          PY
+              )
+              [ -n "$G" ] || { echo "no $GROUP draft group in the lobby"; exit 1; }
+              echo "resolved $GROUP -> draft group $G"; GROUP=$G; echo "GROUP=$G" >> "$GITHUB_ENV";;
+          esac
           echo "$GROUP" | grep -Eq '^[0-9]{5,8}$' || { echo "group must be a DraftGroupId number"; exit 1; }
       - name: Download DraftKings salaries
         run: |
           mkdir -p "$RUNNER_TEMP/side"
           F="$RUNNER_TEMP/side/DKSalaries_${STYPE}_${GROUP}.csv"
           curl -sSf -A "Mozilla/5.0" "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=21&draftGroupId=${GROUP}" -o "$F"
+          sed -i '1s/^\xEF\xBB\xBF//' "$F"   # DraftKings now prefixes the CSV with a UTF-8 BOM
           head -1 "$F" | grep -q '^Position,' || { echo "unexpected CSV header:"; head -2 "$F"; exit 1; }
           if grep -q ',CPT,' "$F"; then echo "this is a Showdown (captain) slate - use the showdown workflow instead"; exit 1; fi
           echo "players: $(($(wc -l < "$F") - 1))"
@@ -102,8 +117,43 @@ jobs:
           SS=$(python jobs/ext_projections.py --slate-key "$KEY" --out-dir "$RUNNER_TEMP/side" --json "$RUNNER_TEMP/side/setup.json") || SS=""
           echo "projection setup flags: ${SS:-<none: props + sim defaults>}"
           python jobs/build_lineups.py --slate-key "$KEY" --contest gpp --n 50 --candidates 8 --stack 2 --bringback \
-            --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 $SS \
+            --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 $SS \
             --out "$RUNNER_TEMP/side/DK_${KEY}_lineups.csv" --json "$RUNNER_TEMP/side/DK_${KEY}_lineups.json" --save
+      - name: Print the lineups (cloud threads can't download artifacts)
+        if: ${{ always() }}
+        run: |
+          J="$RUNNER_TEMP/side/DK_${KEY}_lineups.json"
+          [ -f "$J" ] && python - "$J" <<'PY' || echo "no lineups json"
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          for i, l in enumerate(d.get("lineups", []), 1):
+              names = [p.get("name") or p.get("player_name") for p in l.get("players", [])]
+              print(f"LU {i:2} proj {l.get('proj', l.get('mean', 0)):.2f} sal {l.get('salary', 0)} | " + ", ".join(map(str, names)))
+          PY
+      - name: Entry files (t3x4+8 upload CSV) and the $3 20-max rooms for this draft group - nothing is entered
+        if: ${{ always() }}
+        run: |
+          C="$RUNNER_TEMP/side/DK_${KEY}_lineups.csv"
+          [ -f "$C" ] || { echo "no lineups csv"; exit 0; }
+          python - "$C" "$RUNNER_TEMP/side/DK_${KEY}_t3x4p8_upload.csv" <<'PY'
+          import csv, sys
+          rows = list(csv.reader(open(sys.argv[1]))); head, L = rows[0], rows[1:]
+          # t3x4+8 (PR 10 rule for a $3 20-max room): lineups #1-#3 four times each, then #4-#11 once = 20 rows, rank order kept
+          plan = [L[i] for i in (0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2)] + L[3:11]
+          with open(sys.argv[2], "w", newline="") as f: w = csv.writer(f); w.writerow(head); w.writerows(plan)
+          print(f"t3x4+8 upload file: {len(plan)} rows (DraftKings contest page -> Upload lineups)"); print(",".join(head))
+          for r in plan: print("UP " + ",".join(r))
+          PY
+          cd jobs && python - "$GROUP" <<'PY' || echo "contest list skipped"
+          import sys
+          from fetch_dk_salaries import lobby
+          dg = int(sys.argv[1]); cs = [c for c in lobby().get("Contests", []) if int(c.get("dg") or 0) == dg]
+          print(f"{len(cs)} lobby contests in draft group {dg}")
+          for c in sorted(cs, key=lambda c: (float(c.get("a") or 0), -int(c.get("m") or 0))):
+              fee, mx, mec = float(c.get("a") or 0), int(c.get("m") or 0), int(c.get("mec") or 0)
+              tag = "  <-- $3 20-max" if fee == 3 and mec == 20 else ""
+              if fee <= 5 or tag: print(f"ROOM {c.get('id')} ${fee:g} max {mx} per-user {mec} | {c.get('n')}{tag}")
+          PY
       - name: Upload the lineups (download from this run's Summary page -> Artifacts)
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

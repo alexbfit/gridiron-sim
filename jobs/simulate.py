@@ -43,7 +43,7 @@ DIAG = {}
 COMPONENTS = None      # set to {} to collect per-player mean stat lines (backtest diagnostics)
 STORE_SIMS = 2000
 DECAY, PRIOR_SEASON_W, MAX_GAMES = 0.90, 0.5, 20
-MARGIN_SD, TOTAL_SD, PLAYS_SD = 13.5, 10.5, 5.0
+MARGIN_SD, TOTAL_SD, PLAYS_SD = 12.5, 13.0, 5.0   # Q203 (12/9): real 2022-26 game residuals give margin SD ~12.5, total SD ~13 and team-score corr ~+0.05; the old 13.5 / 10.5 forced -0.25
 PTS_PER_TD = 8.8                   # calibrated on 2025 wk 5-18 backtest (QB pass-TD bias -> 0)
 SCRIPT_PASS_SLOPE = 0.005          # pass-rate change per point of deficit
 ACTIVE_PROB = {"OUT": 0.0, "IR": 0.0, "O": 0.0, "D": 0.5, "Q": 0.9}
@@ -73,6 +73,11 @@ def eff_status(site_status, report):
     player the team ruled Out on Friday (week 2: Kyler Murray Q/Out, Penix Q/Out, Darnold D/Out)."""
     a = (site_status or "").upper()
     b = INJURY_MAP.get(report or "", "")
+    if a == "IR" and b == "Q":
+        # DK's IR tag comes from the salary import early in the week; a Questionable on this week's official report
+        # means he was designated to return / practiced. 2026 wk 4-13: 21 of 31 such players played (Harvey 17.6,
+        # Bryant 15.6, Hollins 12.6, Cooper 25.3) and the IR tag zeroed every one of them.
+        return "Q"
     return a if SEVERITY.get(a, 0) >= SEVERITY.get(b, 0) else b
 
 

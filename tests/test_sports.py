@@ -200,7 +200,8 @@ def test_nba_daily_builds_twenty_valid_lineups_offline(tmp_path, monkeypatch):
     from sports import nba_daily
     monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY", raising=False)
     rc = nba_daily.main(["--dk", str(NBA_DK), "--props-json", str(NBA_PROPS), "--date", "2026-10-21", "--out-dir", str(tmp_path),
-                         "--seed", "3", "--sims", "600", "--props-sims", "2000", "--candidates", "2"])
+                         "--seed", "3", "--sims", "600", "--props-sims", "2000", "--candidates", "2",
+                         "--small-slate", "0"])     # the fixture is a small slate; this test checks the default caps
     assert rc == 0
     for f in ("DKSalaries_NBA_2026-10-21.csv", "projections.csv", "projections_info.json", "lineups.csv", "lineups.txt", "README.md"):
         assert (tmp_path / f).exists(), f
