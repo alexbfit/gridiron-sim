@@ -1,0 +1,41 @@
+name: nba-time150
+# Q602 lab timing: one stored <=4-game slate (2026-12-07), n 150 small-slate settings, uniq 3 vs 2. Commits lineups + timing back.
+on:
+  push:
+    branches: ["claude/nba-lab-time150"]
+    paths: [".github/workflows/nba-time150.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  time150:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        uniq: [3, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: nproc
+        run: nproc; python -c "import os; print(os.cpu_count())"
+      - name: build 150 (uniq ${{ matrix.uniq }})
+        run: |
+          D=data/sports/nba/2026-12-07
+          mkdir -p out
+          T0=$(date +%s)
+          python -u jobs/build_lineups_sport.py --sport NBA --dk $D/DKSalaries_NBA_2026-12-07.csv --proj $D/projections.csv \
+            --n 150 --sims 5000 --rank mean --max-exp 1.0 --min-uniq ${{ matrix.uniq }} --candidates 4 --stack 3 --seed 7 \
+            --out out/lineups_u${{ matrix.uniq }}.csv 2>&1 | while IFS= read -r l; do echo "[$(date +%T)] $l"; done | tee out/log_u${{ matrix.uniq }}.txt || true
+          T1=$(date +%s); echo "WALL_SECONDS $((T1-T0))" | tee -a out/log_u${{ matrix.uniq }}.txt
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp out/* data/sports/nba/time150/ || true
+          git add data/sports/nba/time150
+          git commit -m "nba-time150 uniq ${{ matrix.uniq }} results" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin claude/nba-lab-time150 && git push origin HEAD:claude/nba-lab-time150 && break; sleep $((i*5)); done
