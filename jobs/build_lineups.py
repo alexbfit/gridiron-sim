@@ -160,10 +160,18 @@ def apply_missing(rows, matrix, have, spec, overrides=(), min_team=4):
     for r in rows:
         if r["position"] in fac:
             by_team.setdefault(r["team"], []).append(r)
+    # Later-day games (MNF on a Sun-Mon slate): books post receiving lines last, so on Sunday morning a Monday team can
+    # show QB + rush/TD markets with no receiving line yet. Discounting then would cut its starting WRs/TEs to x.4/.5.
+    # For those teams the discount needs at least one posted WR/TE (a complete WR/TE props row = a receiving market).
+    days = [k.date() for k in (_kickoff(r) for r in rows) if k != dt.datetime.min]
+    first_day = min(days) if days else None
     n = 0
     for team, rs in by_team.items():
         posted = [r for r in rs if r["site_player_id"] in have]
         if len(posted) < min_team or not any(r["position"] == "QB" for r in posted):
+            continue
+        kick = max(_kickoff(r) for r in rs)
+        if first_day and kick != dt.datetime.min and kick.date() > first_day and not any(r["position"] in ("WR", "TE") for r in posted):
             continue
         for r in rs:
             i = r["site_player_id"]
