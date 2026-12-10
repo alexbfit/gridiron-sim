@@ -15,17 +15,5 @@ jobs:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
       - run: |
-          cd jobs && python - <<'PY'
-          import json
-          from fetch_dk_salaries import lobby, fetch
-          d = lobby("NFL"); c = [c for c in d["Contests"] if str(c.get("id")) == "198601993"]
-          print("PA", json.dumps(c[0])[:2500] if c else "missing")
-          for u in ("https://api.draftkings.com/contests/v1/contests/198601993?format=json",
-                    "https://www.draftkings.com/contest/detailspop?contestId=198601993"):
-              try:
-                  b = fetch(u).decode("utf-8", "replace"); i = b.find("1st")
-                  import re
-                  print("OK", u, len(b)); print("SNIP", re.sub(r"\s+", " ", b[max(0, i - 1500): i + 2500]))
-              except Exception as e:
-                  print("FAIL", u, e)
-          PY
+          cd jobs && python contest_terms.py --set-reference --no-log && sed 's/^/REF /' ../data/contest_terms/pa_reference.json
+          python contest_terms.py --no-log
