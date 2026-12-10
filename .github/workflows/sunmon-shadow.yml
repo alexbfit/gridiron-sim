@@ -6,8 +6,13 @@ name: sunmon-shadow
 # the ranking key differs. Default keys: proj (the live Sun-Mon key since PR 23; a reproduction check against the
 # entered lineups) and k3 (the shadow arm "sunmon_k3_shadow"). Log lines: "SH <key> <i> proj <p> k3 <k> | id:name, ..."
 # for lineups #1-#11 (the t3x4+8 set). Run right after the live build, before lock.
+# Not on main, so it can't be dispatched: trigger it by pushing backtests/live/shadow_request.txt on the research branch
+# (line 1 = slate key, optional line 2 = rank keys). workflow_dispatch is kept for when it lands on main.
 
 on:
+  push:
+    branches: [claude/project-thread-hnk60b]
+    paths: [backtests/live/shadow_request.txt]
   workflow_dispatch:
     inputs:
       slate_key:
@@ -37,6 +42,11 @@ jobs:
       - run: pip install -r jobs/requirements.txt
       - name: Shadow builds (no --save)
         run: |
+          if [ -z "$KEY" ] && [ -f backtests/live/shadow_request.txt ]; then
+            KEY=$(sed -n 1p backtests/live/shadow_request.txt | tr -d '[:space:]'); R2=$(sed -n 2p backtests/live/shadow_request.txt | tr -d '[:space:]')
+            RANKS=${R2:-proj,k3}
+          fi
+          [ -n "$RANKS" ] || RANKS=proj,k3
           case "$KEY" in DK-20[0-9][0-9]-[0-9][0-9]-[a-z0-9]*) ;; *) echo "bad slate key"; exit 1;; esac
           case "$KEY" in *-main) echo "refusing: main slate"; exit 1;; esac
           mkdir -p "$RUNNER_TEMP/sh"
