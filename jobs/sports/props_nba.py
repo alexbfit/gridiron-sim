@@ -6,9 +6,8 @@
 
 SOURCES
   The Odds API  (env ODDS_API_KEY; sport basketball_nba): one call to /events (free) and ONE per slate game to
-                /events/<id>/odds with the markets below (cost = markets x regions = 8 credits per game, ~80 per
-                10-game slate; the 500/month free tier covers ~6 slates, so --markets can trim the list and
-                --max-games caps the spend). Without a key the step is skipped and only Kalshi is used.
+                /events/<id>/odds with the markets below (cost = markets x regions = 6 credits per game, ~60 per
+                10-game slate; --markets can change the list and --max-games caps the spend). Without a key the step is skipped and only Kalshi is used.
   Kalshi        (free, no key): player ladders "Jalen Brunson: 25+ points" in series KXNBAPTS, KXNBAREB, KXNBAAST,
                 KXNBA3PT, KXNBASTL, KXNBABLK, KXNBAPRA (also KXNBA2D / KXNBA3D double/triple-double yes-no markets,
                 read for a sanity print only). jobs/kalshi.py's ladder math (survival-curve median, Poisson fit for
@@ -37,8 +36,12 @@ PER-PLAYER MONTE CARLO (DK points, percentiles, DD/TD probability)
 COVERAGE
   A player needs a POINTS line to get a props projection. Missing secondary markets are filled from position-typical
   ratios to points (FILL below, flagged source=props_partial) so a thin book early in the day does not zero a starter.
-  Players with no points line are left out of the CSV (build_lineups_sport treats them as 0 - never rostered) unless
-  --fallback-proj gives a (name, proj) CSV for them; those rows carry proj only and shapes.json supplies the curve.
+  Players with no points line get a fallback projection: --fallback-proj (name, proj) CSV if given, else their last-10
+  DraftKings average from ESPN box scores (sports.nba_minutes.recent_dk), only for players who played in their team's
+  most recent game (auto_fallback=False / nba_daily --no-box-fallback leaves them out = 0). Fallback rows carry proj
+  only and shapes.json supplies the curve. Props players are 100% props, as in the NFL pipeline.
+  The day's raw props (Odds API outcomes, Kalshi and merged means) are saved beside the CSV as props_raw.json, and
+  nba_daily writes each earlier slate's actuals.csv (ESPN box + DK points) so projections can be graded later.
   Names are matched to the DK file with common.norm_name (suffixes, accents, punctuation) then name_key (first
   initial + last name). Output rows use the DK file's exact Name so the builder's own join is exact.
 """
@@ -66,8 +69,9 @@ from common import name_key, norm_name  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 ODDS_API = "https://api.the-odds-api.com/v4/sports/basketball_nba"
-MARKETS = ["player_points", "player_rebounds", "player_assists", "player_threes", "player_blocks", "player_steals",
-           "player_turnovers", "player_points_rebounds_assists"]
+MARKETS = ["player_points", "player_rebounds", "player_assists", "player_threes", "player_blocks", "player_steals"]
+# 6 markets x 1 region = 6 credits per game (turnovers and PRA dropped 12/10 to save credits: TO fills from FILL ratios,
+# reb/ast are quoted directly). Pass --markets to add them back.
 MARKET_STAT = {"player_points": "pts", "player_rebounds": "reb", "player_assists": "ast", "player_threes": "fg3",
                "player_blocks": "blk", "player_steals": "stl", "player_turnovers": "tov", "player_points_rebounds_assists": "pra"}
 KALSHI_SERIES = {"KXNBAPTS": "pts", "KXNBAREB": "reb", "KXNBAAST": "ast", "KXNBA3PT": "fg3", "KXNBASTL": "stl", "KXNBABLK": "blk", "KXNBAPRA": "pra"}
@@ -443,7 +447,7 @@ def load_props_json(path: str) -> list:
 
 def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | None = None, use_odds_api: bool = True,
         use_kalshi: bool = True, markets: list[str] | None = None, max_games: int = 0, sims: int = 20000, seed: int = 0,
-        fallback_proj: str | None = None, log=print) -> dict:
+        fallback_proj: str | None = None, auto_fallback: bool = True, log=print) -> dict:
     dk_rows = list(csv.DictReader(open(dk_path, encoding="utf-8-sig")))
     games = dk_games(dk_rows)
     starts = [s for _, _, s in games.values() if s]
@@ -451,6 +455,7 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
     markets = markets or MARKETS
     info = {"date": day.isoformat(), "games": len(games), "sources": []}
     book_means, kal_means, kal_extra = {}, {}, {}
+    raw: dict = {}
     if props_json:
         book_means = collect_outcomes(load_props_json(props_json))
         info["sources"].append(f"file {Path(props_json).name} ({len(book_means)} players)")
@@ -460,6 +465,7 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
             try:
                 outcomes, oi = from_odds_api(key, games, markets, max_games, log)
                 book_means = collect_outcomes(outcomes)
+                raw["odds_api_outcomes"] = outcomes
                 info["sources"].append(f"odds api {oi['events']} games / {oi['credits']} credits ({len(book_means)} players)")
                 info["odds_api"] = oi
             except Exception as e:  # noqa: BLE001
@@ -473,10 +479,19 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
             except Exception as e:  # noqa: BLE001
                 log(f"  kalshi failed: {e}")
     means = merge_sources(book_means, kal_means)
+    if raw or kal_means:          # keep the day's raw props for grading later (props vs actuals)
+        raw.update(date=day.isoformat(), kalshi_means=kal_means, book_means=book_means, merged_means=means)
+        json.dump(raw, open(Path(out_path).with_name("props_raw.json"), "w"), default=str)
     fallback = None
     if fallback_proj and os.path.exists(fallback_proj):
         fallback = {norm_name(r.get("name") or r.get("Name") or ""): float(r.get("proj") or 0) for r in csv.DictReader(open(fallback_proj, encoding="utf-8-sig"))}
         fallback = {k: v for k, v in fallback.items() if v > 0}
+    elif not props_json and auto_fallback:
+        # players with no points prop: their last-10 DK average from ESPN box scores (only if they played in their
+        # team's last game), the way NFL keeps its existing projection for players without props
+        from sports.nba_minutes import recent_dk
+        fallback = {k: v for k, v in recent_dk(day, log=log).items() if v > 0}
+        info["fallback_source"] = f"espn last-10 DK avg ({len(fallback)} players available)"
     rows, stats = build_rows(dk_rows, means, sims, seed, fallback)
     # recent ESPN minutes per player (blank if unavailable): input for sports.nba_redistribute on late Outs
     from sports.nba_minutes import recent_minutes
