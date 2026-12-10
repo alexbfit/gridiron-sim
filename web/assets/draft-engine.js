@@ -6,7 +6,7 @@ function b64bytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i
 function BRData(recs) {
   var meta = recs.filter(function (r) { return r.kind === "meta"; })[0];
   var players = recs.filter(function (r) { return r.kind === "player"; }).map(function (p) {
-    return { n: p.n, p: p.p, t: p.t, o: p.o, adp: p.adp, proj: p.proj, p90: p.p90, x: b64bytes(p.x), pc: POS.indexOf(p.p), s: p.s || "", nos: !!p.nos };
+    return { n: p.n, p: p.p, t: p.t, o: p.o, adp: p.adp, proj: p.proj, p90: p.p90, x: b64bytes(p.x), pc: POS.indexOf(p.p), s: p.s || "", nos: !!p.nos, pl: p.pl == null ? null : p.pl, pi: p.pi };
   });
   var u16 = function (s) { var b = b64bytes(s), a = new Float32Array(b.length / 2); for (var i = 0; i < a.length; i++) a[i] = (b[2 * i] | (b[2 * i + 1] << 8)) / 10; return a; };
   var rooms = recs.filter(function (r) { return r.kind === "room"; }).map(function (r) {
@@ -80,7 +80,7 @@ function BREngine(D, room, seed) {
   }
   function countsOf(bySeat) { return bySeat.map(function (l) { var c = [0, 0, 0, 0]; l.forEach(function (i) { if (i >= 0) c[pos[i]]++; }); return c; }); }
   /* Players listed out with no numbers of ours: real drafters pass on them, so simulated drafters do too. */
-  var OUTISH = /^(OUT|O|IR|D|PUP|SUSP|NA|NFI|DND)$/i, skip = P.map(function (p) { return p.nos && OUTISH.test(p.s || ""); });
+  var OUTISH = /^(OUT|O|IR|D|PUP|SUSP|NA|NFI|DND)$/i, skip = P.map(function (p) { return OUTISH.test(p.s || "") || p.pl === 0; });   // the field passes on anyone who is out
   function noisyOrder(avail) {
     var live = [], key = new Float64Array(n);
     for (var i = 0; i < n; i++) if (avail[i] && !skip[i]) { live.push(i); key[i] = adp[i] + E.noise * (1 + E.adp_sd * adp[i]) * gauss(); }
