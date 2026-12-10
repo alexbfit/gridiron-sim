@@ -1,0 +1,50 @@
+name: lobby-scan
+
+# Research queue Q533: the week's target DraftKings rooms ($3 20-max on the NFL main and Sun-Mon slates, NBA too), fills and
+# rake, with a flag when a target room is missing or a room near lock looks short of max. Information only; lobby data is public.
+on:
+  schedule:
+    - cron: "0 23 * * 6"     # Sat ~6-7 PM ET: the weekly list (always posted)
+    - cron: "0 14 * * 0"     # Sun ~9-10 AM ET: flags only
+    - cron: "30 16 * * 0"    # Sun ~11:30 AM-12:30 PM ET: flags only (fill near lock)
+  workflow_dispatch:
+
+concurrency:
+  group: lobby-scan
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: jobs/requirements.txt
+      - run: pip install -r jobs/requirements.txt
+      - name: Scan
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          WEEKLY: ${{ github.event.schedule == '0 23 * * 6' || github.event_name == 'workflow_dispatch' }}
+        run: cd jobs && python lobby_scan.py --alert "$RUNNER_TEMP/alert.md" $([ "$WEEKLY" = "true" ] && echo --always)
+      - name: Alert (issue comment)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/alert.md" ]; then echo "nothing to flag"; exit 0; fi
+          T="Inactives watch alerts"
+          N=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$T\") | .number" | head -1)
+          if [ -z "$N" ]; then
+            N=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$T" -f body="Game-day alerts: inactives-watch.yml (Q530), prelock-alerts.yml (Q535), lobby-scan.yml (Q533)." --jq .number)
+          fi
+          { echo "@$OWNER"; echo; cat "$RUNNER_TEMP/alert.md"; } > "$RUNNER_TEMP/body.md"
+          gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" -F body=@"$RUNNER_TEMP/body.md" --jq .html_url

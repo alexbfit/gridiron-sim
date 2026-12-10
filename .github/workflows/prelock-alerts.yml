@@ -1,0 +1,60 @@
+name: prelock-alerts
+
+# Research queue Q535: weather and line-move alerts before each lock, plus a count of entered players whose sim mean moved
+# 20%+ since the lineups were saved. Information only. Names of OUR players go to the run log (task 'prelock-alerts'),
+# never to this public repository. Times are UTC; each pair covers EDT (ET+4) and EST (ET+5).
+on:
+  schedule:
+    - cron: "45 15 * * 0"   # Sun 11:45 AM EDT / 10:45 AM EST
+    - cron: "45 16 * * 0"   # Sun 11:45 AM EST
+    - cron: "30 19 * * 0"   # Sun 3:30 PM EDT / 2:30 PM EST
+    - cron: "30 20 * * 0"   # Sun 3:30 PM EST
+    - cron: "45 22 * * 0,1,4"  # night games (Sun / Mon / Thu ~6:45 PM EST)
+  workflow_dispatch:
+    inputs:
+      now:
+        description: "pretend it is this ET time (testing); empty = now"
+        required: false
+        default: ""
+
+concurrency:
+  group: prelock-alerts
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: jobs/requirements.txt
+      - run: pip install -r jobs/requirements.txt
+      - name: Check
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NOW: ${{ github.event.inputs.now }}
+        run: |
+          if [ -n "$NOW" ]; then python jobs/prelock_alerts.py --alert "$RUNNER_TEMP/alert.md" --now "$NOW"
+          else python jobs/prelock_alerts.py --alert "$RUNNER_TEMP/alert.md"; fi
+      - name: Alert (issue comment)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/alert.md" ]; then echo "nothing to flag"; exit 0; fi
+          T="Inactives watch alerts"
+          N=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$T\") | .number" | head -1)
+          if [ -z "$N" ]; then
+            N=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$T" -f body="Game-day alerts: inactives-watch.yml (Q530) and prelock-alerts.yml (Q535)." --jq .number)
+          fi
+          { echo "@$OWNER"; echo; cat "$RUNNER_TEMP/alert.md"; } > "$RUNNER_TEMP/body.md"
+          gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" -F body=@"$RUNNER_TEMP/body.md" --jq .html_url
