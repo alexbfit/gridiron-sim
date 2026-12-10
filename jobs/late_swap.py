@@ -86,9 +86,10 @@ def main():
     ap.add_argument("--max-team", type=int, default=4)
     ap.add_argument("--now", help="override the clock (ISO, ET) for tests")
     ap.add_argument("--entries", help="DraftKings 'Download entries' CSV — write an edit file for these Entry IDs")
-    ap.add_argument("--plan20", default="t3x4+8", choices=["t3x4+8", "distinct"],
+    ap.add_argument("--plan20", default="auto", choices=["auto", "t3x4+8", "distinct"],
                     help="with --entries: how to fill a $3 contest where we hold exactly 20 entries. t3x4+8 (Alex 12/9, roadmap Q262/Q264): "
-                         "lineups #1-#3 four times each + #4-#11 once. distinct: #1-#20 once each (the old rule)")
+                         "lineups #1-#3 four times each + #4-#11 once. distinct: #1-#20 once each. auto (default): distinct in the main-slate "
+                         "Play-Action (name has 'Play-Action' and not 'Sun-Mon'; roadmap Q499, big-hit odds), t3x4+8 in every other such contest")
     ap.add_argument("--out", help="CSV path (DK upload layout)")
     ap.add_argument("--json", help="swap report path")
     ap.add_argument("--save", action="store_true", help="replace the recorded lineups with the swapped ones (graded Monday)")
@@ -406,7 +407,13 @@ def main():
                         c = row[cid_col].strip() if cid_col < len(row) else ""
                         held[c] = held.get(c, 0) + 1
                         fee_of[c] = row[fee_col].strip() if fee_col < len(row) else ""
-                plan = {c for c, n in held.items() if args.plan20 == "t3x4+8" and n == 20 and fee_of[c].replace("$", "").strip() in ("3", "3.00")
+                name_of = {}
+                for row in ent[1:]:
+                    if row and row[0].strip().isdigit() and cid_col < len(row):
+                        name_of.setdefault(row[cid_col].strip(), row[1] if len(row) > 1 else "")
+                is_pa = lambda c: "play-action" in name_of.get(c, "").lower() and "sun-mon" not in name_of.get(c, "").lower()
+                use_t38 = lambda c: args.plan20 == "t3x4+8" or (args.plan20 == "auto" and not is_pa(c))
+                plan = {c for c, n in held.items() if use_t38(c) and n == 20 and fee_of[c].replace("$", "").strip() in ("3", "3.00")
                         and len(gpp_sets) >= 11}
                 T38 = [0, 1, 2] * 4 + list(range(3, 11))
                 for row in ent[1:]:

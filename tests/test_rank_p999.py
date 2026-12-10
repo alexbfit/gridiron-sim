@@ -39,7 +39,7 @@ def test_cover_order_prefers_draw_coverage_over_rank():
 
 
 def test_qb_cap_order_caps_the_leading_lineups_per_qb():
-    """q4 shadow rule (roadmap Q563): the first `top` hold at most `cap` per QB in kept order, pulling from the ranked rest if needed."""
+    """--qb-cap (roadmap Q563): the first `top` hold at most `cap` per QB in kept order, pulling from the ranked rest if needed."""
     byid = {q: {"position": "QB"} for q in ("q1", "q2", "q3")}
     byid.update({f"p{i}": {"position": "WR"} for i in range(20)})
     mk = lambda q, i: {"ids": [q, f"p{i}"]}

@@ -4,9 +4,9 @@ A failure here means a Sunday task would have crashed or produced invalid lineup
 (tests/fakedb.py); the whole file runs in a couple of minutes on a GitHub runner.
 """
 import csv
-import json
 import os
 import sys
+import json
 from collections import Counter
 
 import pytest
@@ -260,7 +260,7 @@ def test_full_swap_leaves_started_games_alone(db, monkeypatch, tmp_path):
 
 def test_entries_edit_file_fills_each_contest_from_lineup_1(db, monkeypatch, tmp_path):
     """Alex's real week-4 file shape: First Down x20, Millionaire x1, Play-Action x20 (in that order). Every contest must get
-    lineups in rank order — the Milly gets #1, the $1 20-max gets #1-20, the $3 20-max gets the t3x4+8 plan — and the instructions rows are skipped."""
+    lineups in rank order — the Milly gets #1, the $1 20-max gets #1-20, the main Play-Action gets #1-20 (auto), t3x4+8 elsewhere — and the instructions rows are skipped."""
     ss, _ = ext_flags(db, monkeypatch, tmp_path)
     ent = tmp_path / "DKEntries.csv"
     with open(ent, "w", newline="") as f:
@@ -282,14 +282,26 @@ def test_entries_edit_file_fills_each_contest_from_lineup_1(db, monkeypatch, tmp
     fd, milly, pa = [r[4:13] for r in rows[1:21]], rows[21][4:13], [r[4:13] for r in rows[22:42]]
     assert milly == fd[0], "the single Millionaire entry should be lineup #1"
     assert len({tuple(r) for r in fd}) == 20, "the $1 20-max contest should hold lineups #1-20 once each"
-    # the $3 20-max contest uses the concentrated plan (Alex 12/9): #1-#3 four times each, then #4-#11 once
-    assert pa == [fd[k] for k in [0, 1, 2] * 4 + list(range(3, 11))], "the $3 20-max contest should be filled t3x4+8"
-    out2 = tmp_path / "edit_distinct.csv"
+    # default auto: the main-slate Play-Action gets #1-#20 once each (roadmap Q499, big-hit odds)
+    assert pa == fd, "auto: the main-slate Play-Action should hold lineups #1-20 once each"
+    out2 = tmp_path / "edit_t38.csv"
     rc = run_main("late_swap", ["--contest", "all", "--stack", "2"] + ss + ["--entries", str(ent), "--out", str(out2),
-                                                                           "--now", "2026-09-27T09:40", "--plan20", "distinct"], monkeypatch)
+                                                                           "--now", "2026-09-27T09:40", "--plan20", "t3x4+8"], monkeypatch)
     assert rc == 0
     rows2 = list(csv.reader(open(out2)))
-    assert [r[4:13] for r in rows2[22:42]] == [r[4:13] for r in rows2[1:21]], "--plan20 distinct keeps the old #1-20 rule"
+    assert [r[4:13] for r in rows2[22:42]] == [rows2[1:21][k][4:13] for k in [0, 1, 2] * 4 + list(range(3, 11))], "--plan20 t3x4+8 forces #1-#3 x4 + #4-#11"
+    # auto keeps t3x4+8 in any other $3 20-entry contest (e.g. a Sun-Mon Play-Action)
+    ent3 = tmp_path / "DKEntries_sm.csv"
+    with open(ent3, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Entry ID", "Contest Name", "Contest ID", "Entry Fee"] + SLOTS + ["", "Instructions"])
+        for k in range(20):
+            w.writerow([f"54{k:08d}", "NFL $2.5K Play-Action [20 Entry Max] (Sun-Mon)", "196151359", "$3"] + [""] * 9 + ["", ""])
+    out3 = tmp_path / "edit_sm.csv"
+    rc = run_main("late_swap", ["--contest", "all", "--stack", "2"] + ss + ["--entries", str(ent3), "--out", str(out3),
+                                                                           "--now", "2026-09-27T09:40"], monkeypatch)
+    assert rc == 0
+    sm = [r[4:13] for r in list(csv.reader(open(out3)))[1:21]]
+    assert sm == [fd[k] for k in [0, 1, 2] * 4 + list(range(3, 11))], "auto: a Sun-Mon $3 20-max keeps t3x4+8"
     b = board(db)
     cash = [L for L in db.rows("slate_lineups") if L["contest"] == "cash"]
     if cash:
@@ -355,13 +367,52 @@ def test_build_gpp_own_out_writes_projected_ownership(db, monkeypatch, tmp_path)
     assert 90 < tot["QB"] < 101 and 330 < tot["WR"] < 341
 
 
+def test_build_gpp_select_cover_puts_the_greedy_top_end_first(db, monkeypatch, tmp_path):
+    """--select cover (roadmap Q550): #1-#20 are the greedy top-end picks (distinct, valid), #21-#50 follow by --rank k3."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    js = tmp_path / "cover.json"
+    rep = tmp_path / "cover_report.csv"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--select", "cover", "--json", str(js), "--cover-report", str(rep)], monkeypatch) == 0
+    lineups = json.load(open(js))["lineups"]
+    rows = list(csv.DictReader(open(rep)))
+    assert len(rows) == 50 and [int(r["cover_pick"]) for r in rows] == [1] * 20 + [0] * 30
+    cum = [float(r["cum_cov_pct"]) for r in rows]
+    assert cum == sorted(cum) and abs(sum(float(r["marginal_cov_pct"]) for r in rows) - cum[-1]) < 0.1
+    assert all(float(r["exp_dupes"]) >= 0 and r["qb"] for r in rows)
+    assert len((tmp_path / "cover_report_summary.txt").read_text().strip().splitlines()) == 5
+    assert len(lineups) == 50 and len({tuple(sorted(L["ids"])) for L in lineups}) == 50
+    b = board(db)
+    for L in lineups:
+        check_lineup(L["ids"], b, stack=2, max_te=1)
+    tail = [L["k3"] for L in lineups[20:]]
+    assert tail == sorted(tail, reverse=True)
+    js2 = tmp_path / "rank.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(js2)], monkeypatch) == 0
+    ranked = json.load(open(js2))["lineups"]
+    assert [L["ids"] for L in lineups[:20]] != [L["ids"] for L in ranked[:20]], "cover should change the top 20"
+
+
+def test_build_gpp_qb_cap_limits_the_distinct_20_per_qb(db, monkeypatch, tmp_path):
+    """--qb-cap 2 (roadmap Q563, live value 4): #1-#20 hold at most 2 lineups per QB; the build keeps 50 distinct valid lineups."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    js = tmp_path / "qbcap.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--qb-cap", "2", "--json", str(js)], monkeypatch) == 0
+    lineups = json.load(open(js))["lineups"]
+    b = board(db)
+    qbs = Counter(next(i for i in L["ids"] if b[i]["position"] == "QB") for L in lineups[:20])
+    assert max(qbs.values()) <= 2
+    assert len(lineups) == 50 and len({tuple(sorted(L["ids"])) for L in lineups}) == 50
+    for L in lineups:
+        check_lineup(L["ids"], b, stack=2, max_te=1)
+
+
 def test_build_gpp_shadow_out_writes_each_rule_and_grades(db, monkeypatch, tmp_path):
     """--shadow-out (roadmap Q569, info only): the 20 under each rule, gradable by backtests/live/shadow_grade.py on a standings CSV."""
     ss, _ = ext_flags(db, monkeypatch, tmp_path)
     sh = tmp_path / "shadow20.json"
-    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--shadow-out", str(sh)], monkeypatch) == 0
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--qb-cap", "4", "--shadow-out", str(sh)], monkeypatch) == 0
     z = json.load(open(sh))
-    assert z["entered"] == "rank_k3" and set(z["rules"]) == {"rank_k3", "q4", "g1.0"}
+    assert z["entered"] == "q4" and set(z["rules"]) == {"rank_k3", "q4", "g1.0"}
     assert all(len(v) == 20 and all(len(l) == 9 for l in v) for v in z["rules"].values())
     b = board(db)
     qbs = Counter(next(i for i in l if b[i]["position"] == "QB") for l in z["rule_ids"]["q4"])

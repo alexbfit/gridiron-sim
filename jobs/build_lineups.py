@@ -492,7 +492,7 @@ LAST_COVER_T, LAST_COVER_HIT = 0.0, 0.0
 
 
 def qb_cap_order(kept, ranked, byid, cap, top, log=lambda *a: None):
-    """Roadmap Q563 (the q4 shadow rule): the first `top` lineups hold at most `cap` per QB, taken in kept order, then from the rest of the
+    """Roadmap Q563 (--qb-cap): the first `top` lineups hold at most `cap` per QB, taken in kept order, then from the rest of the
     ranked candidates if the kept set runs short. The rest of the kept lineups follow in order; the list keeps its length."""
     qb = lambda L: next((i for i in L["ids"] if byid[i]["position"] == "QB"), None)
     order = kept + [L for L in ranked if not any(L is k for k in kept)]
@@ -507,7 +507,7 @@ def qb_cap_order(kept, ranked, byid, cap, top, log=lambda *a: None):
             break
     rest = [L for L in kept if not any(L is f for f in first)]
     out = (first + rest)[:len(kept)]
-    log(f"q4 shadow: first {len(first)} hold at most {cap} per QB ({len(cnt)} QBs); "
+    log(f"--qb-cap {cap}: first {len(first)} hold at most {cap} per QB ({len(cnt)} QBs); "
         f"{sum(1 for f in first if not any(f is k for k in kept))} taken from outside the kept set")
     return out
 
@@ -515,7 +515,7 @@ def qb_cap_order(kept, ranked, byid, cap, top, log=lambda *a: None):
 def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: None):
     """Roadmap Q569 (info only): the PA 20 under each candidate rule, from the same candidates and sim, so Monday's grading
     (backtests/live/shadow_grade.py) can compare the entered rule with the ones not picked. Rules: rank (the --rank top 20 under
-    the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (cover_order, the greedy 20). Writes JSON."""
+    the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (--select cover's greedy 20). Writes JSON."""
     n = min(20, len(ranked)); capn = max(1, int(np.ceil(args.max_exp * max(args.n, n)))); used, top = {}, []
     for L in ranked:
         if len(top) >= max(args.n, n):
@@ -528,7 +528,7 @@ def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: No
     t_keep, h_keep = LAST_COVER_T, LAST_COVER_HIT
     rules["g1.0"] = cover_order(ranked, matrix, proj, byid, n)
     globals().update(LAST_COVER_T=t_keep, LAST_COVER_HIT=h_keep)
-    entered = f"rank_{key}"   # entries are unchanged by this flag; the entered 20 come from t3x4+8 of the same ranking
+    entered = "g1.0" if getattr(args, "select", "rank") == "cover" else "q4" if getattr(args, "qb_cap", 0) == 4 else f"rank_{key}"
     out = {"slate": args.slate_key, "rank": key, "entered": entered,
            "rules": {r: [[byid[i]["player_name"] for i in L["ids"]] for L in Ls] for r, Ls in rules.items()},
            "rule_ids": {r: [list(L["ids"]) for L in Ls] for r, Ls in rules.items()},
@@ -560,6 +560,53 @@ def cover_order(lineups, matrix, proj, byid, n):
         out.append(j); cov |= H[:, j]
     LAST_COVER_T, LAST_COVER_HIT = t, float(cov.mean())
     return [lineups[j] for j in out]
+
+
+def cover_report(path, lineups, matrix, proj, byid, own, entries, n_cover=0):
+    """Roadmap Q558 (info only). Bar t = the build's --select cover bar when it ran, else the kept lineups' mean per-draw best.
+    Coverage is walked in rank order. Expected dupes = entries x product of the players' ownership shares (independence
+    approximation: a rough floor for chalky builds). Returns the summary lines."""
+    if not matrix or not lineups:
+        return []
+    ndraw = len(next(iter(matrix.values())))
+    T = np.zeros((ndraw, len(lineups)), dtype=np.float32)
+    for j, L in enumerate(lineups):
+        for i in L["ids"]:
+            a = matrix.get(i)
+            T[:, j] += a if a is not None else np.float32(proj(byid[i]))
+    t = LAST_COVER_T if n_cover and LAST_COVER_T else float(T.max(1).mean())
+    H = T >= t
+    cov = np.zeros(ndraw, bool)
+    out, dupes = [], []
+    for j, L in enumerate(lineups):
+        new = H[:, j] & ~cov
+        cov |= H[:, j]
+        ps = [byid[i] for i in L["ids"]]
+        qb = next((p for p in ps if p["position"] == "QB"), None)
+        teams = {}
+        for p in ps:
+            if p["position"] != "DST":
+                teams[p["team"]] = teams.get(p["team"], 0) + 1
+        stack = " + ".join(f"{k} {v}" for k, v in sorted(teams.items(), key=lambda kv: -kv[1]) if v >= 2)
+        d = float(entries * np.prod([max(own.get(i, 0.0), 0.0) / 100.0 for i in L["ids"]]))
+        dupes.append(d)
+        out.append([j + 1, int(j < n_cover), round(100 * new.mean(), 2), round(100 * cov.mean(), 2), qb["player_name"] if qb else "",
+                    qb["team"] if qb else "", stack, round(sum(proj(p) for p in ps), 1), round(float(T[:, j].mean()), 1),
+                    round(float(np.percentile(T[:, j], 99)), 1), round(d, 3)])
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["rank", "cover_pick", "marginal_cov_pct", "cum_cov_pct", "qb", "qb_team", "stack", "proj", "sim_mean", "sim_p99", "exp_dupes"])
+        w.writerows(out)
+    k = min(20, len(lineups))
+    cum20 = out[k - 1][3]
+    lines = [f"cover report: top-end bar t = {t:.1f} (mean per-draw best of {'the candidates (--select cover)' if n_cover else 'the kept lineups'}), {ndraw:,} draws",
+             f"#1-#{k}: {cum20:.1f}% of draws have an entry at or above t; #1 alone {out[0][2]:.1f}%",
+             f"#1-#{k}: {len({r[4] for r in out[:k]})} different QBs; most-used QB in {max(sum(1 for r in out[:k] if r[4] == q) for q in {r[4] for r in out[:k]})} of {k}",
+             f"#1-#{k}: mean proj {np.mean([r[7] for r in out[:k]]):.1f}, mean sim p99 {np.mean([r[9] for r in out[:k]]):.1f}",
+             f"#1-#{k}: expected field dupes (H2 own, {entries:,} entries) total {sum(dupes[:k]):.2f}, max {max(dupes[:k]):.2f} (rank {int(np.argmax(dupes[:k])) + 1})"]
+    with open(path[:-4] + "_summary.txt" if path.endswith(".csv") else path + "_summary.txt", "w") as f:
+        f.write("\n".join(lines) + "\n")
+    return lines
 
 
 def _kickoff(p):
@@ -676,8 +723,22 @@ def parse_args(argv=None):
                     help="gpp candidate ranking key from the sim: p90 (default), p98 (fatter tail), k3 (mean + 3 sd: the smoothed "
                          "top end, for top-3 hunting), p999 (99.9th percentile: the big-hit key, roadmap Q508), "
                          "cvar995 (mean of the top 0.5%%: steadier tail key, main Q512), proj")
-    ap.add_argument("--shadow-out", help="write the PA 20 under each candidate rule (--rank top 20, max 4 per QB, greedy cover g1.0) as "
+    ap.add_argument("--select", choices=["rank", "cover"], default="rank",
+                    help="gpp order of the kept lineups. rank (default): by --rank. cover: the first --cover-n are picked greedily from "
+                         "all candidates, each adding the most sim draws not yet covered where its total >= t, t = the candidates' mean "
+                         "per-draw best total (ties by --rank); the rest follow by --rank. Roadmap Q550/Q554: on the 2024-25 Play-Action "
+                         "boards the best entry landed ~6-9 pts closer to the real 10th than the --rank k3 top 20, in both years")
+    ap.add_argument("--qb-cap", type=int, default=0,
+                    help="gpp: the first --qb-cap-top lineups (the PA's distinct 20) hold at most this many per QB, in --rank order; "
+                         "0 = off. Roadmap Q563: 4 on the k3 order beat the k3 top 20 on 2026 wk 4-13 PA boards (gap to the real 10th "
+                         "+12 pts, t 2.3) and in the 2024 lab (+6.7, t 2.3); ~0 in the 2025 lab. Not with --select cover")
+    ap.add_argument("--qb-cap-top", type=int, default=20, help="--qb-cap: how many leading lineups the cap applies to")
+    ap.add_argument("--shadow-out", help="write the PA 20 under each candidate rule (--rank top 20, max 4 per QB, --select cover) as "
                                          "JSON for Monday's shadow grading (backtests/live/shadow_grade.py). Info only (roadmap Q569)")
+    ap.add_argument("--cover-n", type=int, default=20, help="--select cover: how many lineups the greedy picks (the PA's 20)")
+    ap.add_argument("--cover-report", help="write a per-lineup coverage report CSV (rank, marginal / cumulative share of sim draws at or "
+                                           "above the top-end bar, QB, stack, mean, p99, expected field dupes from H2 ownership) and a "
+                                           "5-line summary next to it (<path>_summary.txt). Info only (roadmap Q558)")
     ap.add_argument("--objective", choices=["default", "ev"], default="default",
                     help="ev: rank candidates by expected payout vs a simulated field (gpp only)")
     ap.add_argument("--entries", type=int, default=200000, help="contest size for --objective ev")
@@ -909,6 +970,12 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         lineups.sort(key=lambda L: -L.get(key, L["proj"]))
     if getattr(args, "shadow_out", None) and args.contest == "gpp" and matrix and not use_ev and len(lineups) > 1:
         write_shadows(args.shadow_out, args, lineups, matrix, proj, byid, key, log)
+    cover = []
+    if getattr(args, "select", "rank") == "cover" and args.contest == "gpp" and matrix and not use_ev and len(lineups) > 1:
+        cover = cover_order(lineups, matrix, proj, byid, min(getattr(args, "cover_n", 20), args.n))
+        lineups = cover + [L for L in lineups if not any(L is c for c in cover)]
+        log(f"--select cover: greedy top-end {len(cover)} from {len(lineups)} candidates (t = mean per-draw best {LAST_COVER_T:.1f}, "
+            f"{LAST_COVER_HIT:.1%} of draws covered); the rest follow by --rank {key}")
     cap, used, kept = max(1, int(np.ceil(args.max_exp * args.n))), {}, []
     def take(L):
         kept.append(L)
@@ -959,6 +1026,16 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         if matrix and len(kept) > args.n - short:
             key2 = "p50" if args.contest == "cash" else getattr(args, "rank", "p90")
             kept.sort(key=lambda L: -L.get(key2, L["proj"]))
+    if cover:
+        # greedy picks keep their greedy order at the top (#1..#cover-n), whatever the fill pass re-sorted
+        first = [c for c in cover if any(c is L for L in kept)]
+        kept = first + [L for L in kept if not any(L is c for c in first)]
+        if len(first) < len(cover):
+            log(f"--select cover: {len(cover) - len(first)} greedy picks dropped by the exposure cap (--max-exp)")
+    if getattr(args, "qb_cap", 0) and cover:
+        log("--qb-cap is ignored with --select cover (the greedy order stands)")
+    if getattr(args, "qb_cap", 0) and args.contest == "gpp" and not cover and len(kept) > 1:
+        kept = qb_cap_order(kept, lineups, byid, args.qb_cap, min(getattr(args, "qb_cap_top", 20), args.n), log)
     lineups = kept
     # leverage = your exposure - projected field ownership. Positive = a stand, negative = a fade.
     exp = {}
@@ -988,6 +1065,12 @@ def main():
         import ownership
         ownership.write(args.own_out, slate["slate_key"], rows, proj, own_map, eff_status, OUT_STATUSES)
         print(f"projected ownership -> {args.own_out}", file=sys.stderr)
+    if getattr(args, "cover_report", None) and args.contest == "gpp":
+        import ownership
+        h2 = ownership.h2_own(rows, proj, eff_status, OUT_STATUSES) or own_map
+        n_cov = min(getattr(args, "cover_n", 20), len(lineups)) if getattr(args, "select", "rank") == "cover" else 0
+        for line in cover_report(args.cover_report, lineups, matrix, proj, byid, h2, getattr(args, "entries", 200000), n_cov):
+            print(line, file=sys.stderr)
 
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}
     for n, L in enumerate(lineups, 1):

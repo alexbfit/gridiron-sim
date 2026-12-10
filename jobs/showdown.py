@@ -332,6 +332,8 @@ def main(argv=None):
     ap.add_argument("--min-sal", type=int, default=44000)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default="out/showdown")
+    ap.add_argument("--own-out", help="also write projected CPT/FLEX field ownership (jobs/ownership.py, roadmap Q542) to this CSV; "
+                                      "informational, nothing in selection reads it")
     ap.add_argument("--extra", default="", help="more flags as one string (the workflow's free-text input)")
     a = ap.parse_args(argv)
     if a.extra.strip():
@@ -384,6 +386,12 @@ def main(argv=None):
     for nm in names:
         p = P[nm]; print(f"  {nm:24} {p['pos']:3} {p['team']:3} ${p['sal']:>6} {p['proj']:5.1f}  {p['src']}")
     a.sims = X.shape[0]
+    if a.own_out:
+        import ownership
+        own = ownership.sd_write(a.own_out, f"{away}@{home} {date}", {n: P[n] for n in names})
+        print("projected ownership (CPT / FLEX):")
+        for n in sorted(own, key=lambda n: -sum(own[n]))[:12]:
+            print(f"  OWN {n:24} {own[n][0]:5.1f} / {own[n][1]:5.1f}")
     L, means, sals = enumerate_lineups(P, names, a.min_sal)
     print(f"{len(L):,} legal lineups")
 

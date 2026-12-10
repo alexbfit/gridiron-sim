@@ -72,3 +72,15 @@ def test_pipeline_mode(tmp_path, monkeypatch):
     assert players["K A"]["source"] == "implied" and players["QB A"]["source"] == "pipeline+props"
     assert abs(float(players["QB A"]["proj"]) - (0.15 * 14.8 + 0.85 * 17.8)) < 0.05   # apply_props at 0.85
     assert json.load(open(tmp_path / "p" / "build.json"))["mode"].startswith("full pipeline")
+
+
+def test_own_out(tmp_path):
+    sal, kal = _files(tmp_path)
+    own = tmp_path / "own.csv"
+    showdown.main(["--sal-file", sal, "--kalshi-file", kal, "--spread", "3", "--total", "47", "--date", "2026-12-07",
+                   "--n", "2", "--field", "100", "--sims", "500", "--out", str(tmp_path / "o"), "--own-out", str(own)])
+    rows = list(csv.DictReader(open(own)))
+    assert {r["player_name"] for r in rows} >= {"QB A", "K B", "DST A"}
+    cpt = sum(float(r["own_cpt"]) for r in rows); flex = sum(float(r["own_flex"]) for r in rows)
+    assert abs(cpt - 100) < 0.1 and 400 < flex <= 500.1          # FLEX cap 100 can only trim
+    assert all(float(r["own_total"]) == 0 for r in rows if float(r["proj"]) <= 0)
