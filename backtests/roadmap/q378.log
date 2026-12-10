@@ -1,0 +1,48 @@
+afternoon rooms 55 mean mult 1.93 median 0.60 | room-level Kelly f* 0.060 of bankroll per room
+early     rooms 49 mean mult 1.35 median 1.03 | room-level Kelly f* 0.245 of bankroll per room
+main      rooms 93 mean mult 1.38 median 0.88 | room-level Kelly f* 0.205 of bankroll per room
+
+B 25 units (lab edge): best by MEAN log growth with P(-50%) <= .10 (main / early / afternoon rooms per Sunday):
+  0 / 1 / 2: median +1.84%/Sunday, mean +4.62%, p10 final x0.69, P(-50%) 0.04
+  0 / 2 / 2: median +2.58%/Sunday, mean +4.55%, p10 final x0.67, P(-50%) 0.08
+  1 / 1 / 2: median +2.12%/Sunday, mean +4.52%, p10 final x0.66, P(-50%) 0.09
+  1 / 2 / 1: median +3.73%/Sunday, mean +4.46%, p10 final x0.85, P(-50%) 0.05
+  2 / 1 / 1: median +3.54%/Sunday, mean +4.37%, p10 final x0.81, P(-50%) 0.07
+
+B 50 units (lab edge): best by MEAN log growth with P(-50%) <= .10 (main / early / afternoon rooms per Sunday):
+  4 / 3 / 2: median +4.21%/Sunday, mean +4.58%, p10 final x0.78, P(-50%) 0.09
+  3 / 4 / 2: median +4.12%/Sunday, mean +4.46%, p10 final x0.85, P(-50%) 0.07
+  3 / 3 / 2: median +3.77%/Sunday, mean +4.41%, p10 final x0.83, P(-50%) 0.05
+  2 / 4 / 2: median +3.70%/Sunday, mean +4.38%, p10 final x0.85, P(-50%) 0.05
+  5 / 2 / 2: median +3.57%/Sunday, mean +4.31%, p10 final x0.78, P(-50%) 0.10
+
+B 100 units (lab edge): best by MEAN log growth with P(-50%) <= .10 (main / early / afternoon rooms per Sunday):
+  6 / 4 / 2: median +2.74%/Sunday, mean +3.38%, p10 final x0.92, P(-50%) 0.02
+  5 / 4 / 2: median +2.79%/Sunday, mean +3.30%, p10 final x0.91, P(-50%) 0.02
+  6 / 3 / 2: median +2.68%/Sunday, mean +3.30%, p10 final x0.89, P(-50%) 0.01
+  4 / 4 / 2: median +2.56%/Sunday, mean +3.23%, p10 final x0.91, P(-50%) 0.01
+  5 / 3 / 2: median +2.52%/Sunday, mean +3.23%, p10 final x0.88, P(-50%) 0.01
+afternoon rooms 55 mean mult 1.47 median 0.46 | room-level Kelly f* 0.025 of bankroll per room
+early     rooms 49 mean mult 1.18 median 0.90 | room-level Kelly f* 0.135 of bankroll per room
+main      rooms 93 mean mult 1.19 median 0.76 | room-level Kelly f* 0.105 of bankroll per room
+
+B 25 units (HALF edge): best by MEAN log growth with P(-50%) <= .10 (main / early / afternoon rooms per Sunday):
+  0 / 1 / 1: median +0.23%/Sunday, mean +1.93%, p10 final x0.64, P(-50%) 0.03
+  0 / 0 / 1: median -0.90%/Sunday, mean +1.78%, p10 final x0.67, P(-50%) 0.00
+  2 / 1 / 0: median +1.27%/Sunday, mean +0.85%, p10 final x0.65, P(-50%) 0.09
+  1 / 2 / 0: median +1.24%/Sunday, mean +0.78%, p10 final x0.69, P(-50%) 0.07
+  1 / 1 / 0: median +0.78%/Sunday, mean +0.70%, p10 final x0.78, P(-50%) 0.01
+
+B 50 units (HALF edge): best by MEAN log growth with P(-50%) <= .10 (main / early / afternoon rooms per Sunday):
+  0 / 2 / 2: median +0.49%/Sunday, mean +2.18%, p10 final x0.64, P(-50%) 0.03
+  0 / 3 / 2: median +1.09%/Sunday, mean +2.17%, p10 final x0.58, P(-50%) 0.08
+  0 / 1 / 2: median -0.24%/Sunday, mean +2.03%, p10 final x0.68, P(-50%) 0.00
+  1 / 2 / 2: median +0.40%/Sunday, mean +2.00%, p10 final x0.59, P(-50%) 0.07
+  1 / 0 / 2: median -0.22%/Sunday, mean +1.97%, p10 final x0.60, P(-50%) 0.02
+
+B 100 units (HALF edge): best by MEAN log growth with P(-50%) <= .10 (main / early / afternoon rooms per Sunday):
+  6 / 4 / 2: median +1.77%/Sunday, mean +1.90%, p10 final x0.65, P(-50%) 0.08
+  5 / 2 / 2: median +1.31%/Sunday, mean +1.86%, p10 final x0.67, P(-50%) 0.03
+  4 / 3 / 2: median +1.11%/Sunday, mean +1.83%, p10 final x0.73, P(-50%) 0.02
+  5 / 4 / 2: median +1.45%/Sunday, mean +1.81%, p10 final x0.64, P(-50%) 0.06
+  2 / 3 / 2: median +0.95%/Sunday, mean +1.77%, p10 final x0.76, P(-50%) 0.00

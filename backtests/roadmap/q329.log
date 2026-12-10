@@ -1,0 +1,17 @@
+slates 50, implied-total coverage 1.000
+/home/user/q182/injtags.py:22: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["use"] = d.targets.fillna(0) + np.where(d.position == "RB", d.carries.fillna(0), 0)
+/home/user/q182/injtags.py:22: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["use"] = d.targets.fillna(0) + np.where(d.position == "RB", d.carries.fillna(0), 0)
+tag counts {'clean': 9662, 'Q': 338, 'LP': 155, 'DNP': 46, 'O': 8, 'D': 1} promoted 104
+H2+tags coefs {'QB': [0.42, 0.47, -0.5, 0.15, 0.0], 'RB': [1.71, 0.42, -0.91, -0.37, 0.05], 'WR': [1.44, 0.35, -0.4, 0.27, -0.16], 'TE': [1.51, 0.27, -1.07, 0.07, 0.71], 'DST': [0.61, 0.03, 0.0, 0.0, 0.0]}
+2024 all      n 4722 | H2 mae 1.59 bias -0.03 r 0.854 | H2+tags mae 1.56 bias -0.03 r 0.860 | F mae 1.45 bias -0.03 r 0.871 | F+tags mae 1.44 bias -0.04 r 0.876 | SS mae 1.56 bias +0.00 r 0.871
+2024 Q        n  163 | H2 mae 1.86 bias +1.35 r 0.751 | H2+tags mae 1.08 bias +0.02 r 0.798 | F mae 1.87 bias +1.39 r 0.751 | F+tags mae 1.00 bias +0.02 r 0.813 | SS mae 1.54 bias +0.94 r 0.808
+2024 LP/DNP   n  112 | H2 mae 2.49 bias -0.59 r 0.792 | H2+tags mae 2.47 bias +0.03 r 0.844 | F mae 2.13 bias -0.61 r 0.863 | F+tags mae 1.84 bias +0.03 r 0.919 | SS mae 2.67 bias -0.30 r 0.798
+2024 promoted n   61 | H2 mae 3.64 bias -0.54 r 0.700 | H2+tags mae 3.31 bias -0.08 r 0.780 | F mae 2.93 bias -0.83 r 0.813 | F+tags mae 2.74 bias -0.08 r 0.856 | SS mae 3.96 bias +0.22 r 0.728
+2024 own>=5   n  957 | H2 mae 5.04 bias -2.26 r 0.724 | H2+tags mae 4.99 bias -2.18 r 0.732 | F mae 4.58 bias -2.12 r 0.751 | F+tags mae 4.59 bias -2.01 r 0.757 | SS mae 5.08 bias -0.85 r 0.751
+2025 all      n 5488 | H2 mae 1.60 bias -0.03 r 0.862 | H2+tags mae 1.59 bias -0.03 r 0.864 | F mae 1.55 bias -0.03 r 0.861 | F+tags mae 1.56 bias -0.03 r 0.863 | SS mae 1.43 bias -0.16 r 0.881
+2025 Q        n  175 | H2 mae 1.38 bias +1.08 r 0.888 | H2+tags mae 0.92 bias -0.24 r 0.838 | F mae 1.47 bias +1.21 r 0.870 | F+tags mae 0.89 bias -0.25 r 0.840 | SS mae 1.39 bias +0.80 r 0.856
+2025 LP/DNP   n   89 | H2 mae 2.19 bias -0.60 r 0.857 | H2+tags mae 2.24 bias +0.16 r 0.851 | F mae 2.40 bias -0.46 r 0.802 | F+tags mae 2.49 bias +0.34 r 0.801 | SS mae 2.39 bias -0.48 r 0.712
+2025 promoted n   43 | H2 mae 4.02 bias +1.21 r 0.874 | H2+tags mae 4.64 bias +1.28 r 0.849 | F mae 4.26 bias +2.01 r 0.838 | F+tags mae 4.54 bias +2.24 r 0.847 | SS mae 3.32 bias -0.94 r 0.865
+2025 own>=5   n 1105 | H2 mae 4.90 bias -2.75 r 0.741 | H2+tags mae 4.87 bias -2.72 r 0.747 | F mae 4.89 bias -2.51 r 0.723 | F+tags mae 4.88 bias -2.53 r 0.732 | SS mae 4.89 bias -1.36 r 0.755

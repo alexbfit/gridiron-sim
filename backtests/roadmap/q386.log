@@ -1,0 +1,7 @@
+rooms matched 197
+r_t3x4+8  2024 rooms  72 | ROI by shark tercile: low +40% mid +99% high +45% | within-slate slope per +10pt shark -0.10 mult (size-adj), spearman -0.01
+r_t3x4+8  2025 rooms  98 | ROI by shark tercile: low +21% mid +35% high +21% | within-slate slope per +10pt shark -0.29 mult (size-adj), spearman -0.17
+r_t3x4+8  2026 rooms  27 | ROI by shark tercile: low +351% mid +270% high +113% | within-slate slope per +10pt shark -2.87 mult (size-adj), spearman +0.01
+r_top20   2024 rooms  72 | ROI by shark tercile: low +28% mid +53% high +34% | within-slate slope per +10pt shark -0.15 mult (size-adj), spearman -0.06
+r_top20   2025 rooms  98 | ROI by shark tercile: low +21% mid +21% high +70% | within-slate slope per +10pt shark -0.21 mult (size-adj), spearman -0.09
+r_top20   2026 rooms  27 | ROI by shark tercile: low +368% mid +170% high +55% | within-slate slope per +10pt shark -2.62 mult (size-adj), spearman -0.47

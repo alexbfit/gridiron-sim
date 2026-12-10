@@ -32,6 +32,10 @@ on:
         description: "also fetch sportsbook player props (costs Odds API credits; Kalshi is always fetched, free)"
         required: false
         default: "false"
+      rank:
+        description: "lineup ranking key: auto (sunmon -> proj, roadmap Q495; else k3), or k3 / proj / p90 / p98"
+        required: false
+        default: "auto"
 
 permissions:
   contents: read
@@ -162,8 +166,16 @@ jobs:
             SS=$(python jobs/ext_projections.py --slate-key "$KEY" --out-dir "$RUNNER_TEMP/side" --json "$RUNNER_TEMP/side/setup.json") || SS=""
           fi
           echo "projection setup flags: ${SS:-<none: props + sim defaults>}"
+          RANK="${{ github.event.inputs.rank }}"
+          if [ -z "$RANK" ] || [ "$RANK" = "auto" ]; then
+            # Q495 (2024-25 Sun-Mon $3 20-max boards, 10k-draw lab): ranking by projected mean beat k3 in both years on two
+            # projection sets (ppfix +55% vs +32% ROI, SS +82% vs +43%; field pct +.02 to +.04); less ceiling weight is better
+            # in the ~2K-entry Sun-Mon field. Other side slates keep k3.
+            if [ "$GROUP" = "sunmon" ]; then RANK=proj; else RANK=k3; fi
+          fi
+          echo "rank key: $RANK"
           python jobs/build_lineups.py --slate-key "$KEY" --contest gpp --n 50 --candidates 8 --stack 2 --bringback \
-            --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 $SS \
+            --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank "$RANK" $SS \
             --out "$RUNNER_TEMP/side/DK_${KEY}_lineups.csv" --json "$RUNNER_TEMP/side/DK_${KEY}_lineups.json" --save
       - name: Print the lineups (cloud threads can't download artifacts)
         if: ${{ always() }}

@@ -1,0 +1,14 @@
+
+== 20-max rooms: 36 rooms, ROI -6.5%, ex-1st -11.0%, 1sts 1 (over 2 halves)
+  sz small     rooms 14 entries 1045-1188 ROI -7.3% ex-1st -18.9% 1sts 1 median room -11% P(room>0) 0.43
+  sz mid       rooms 10 entries 1189-3934 ROI +0.8% ex-1st +0.8% 1sts 0 median room -23% P(room>0) 0.30
+  sz big       rooms 12 entries 3935-3959 ROI -11.6% ex-1st -11.6% 1sts 0 median room -19% P(room>0) 0.25
+  tp flat      rooms 18 entries 1045-3958 ROI +4.1% ex-1st -4.9% 1sts 1 median room -14% P(room>0) 0.33
+  tp top-heavy rooms 18 entries 1185-3959 ROI -17.1% ex-1st -17.1% 1sts 0 median room -23% P(room>0) 0.33
+
+== 150-max rooms: 17 rooms, ROI +25.6%, ex-1st -21.1%, 1sts 4 (over 2 halves)
+  sz small     rooms  6 entries 5084-7107 ROI +30.5% ex-1st -28.8% 1sts 2 median room -40% P(room>0) 0.33
+  sz mid       rooms  6 entries 7122-9497 ROI +40.5% ex-1st -15.1% 1sts 1 median room -32% P(room>0) 0.33
+  sz big       rooms  5 entries 9503-11873 ROI +2.1% ex-1st -19.1% 1sts 1 median room -18% P(room>0) 0.40
+  tp flat      rooms  9 entries 6903-11873 ROI +27.7% ex-1st -23.5% 1sts 3 median room -36% P(room>0) 0.33
+  tp top-heavy rooms  8 entries 5084-9497 ROI +23.3% ex-1st -18.4% 1sts 1 median room -31% P(room>0) 0.38

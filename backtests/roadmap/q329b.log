@@ -1,0 +1,9 @@
+slates 50, implied-total coverage 1.000
+tag counts {'clean': 9662, 'Q': 338, 'LP': 155, 'DNP': 46, 'O': 8, 'D': 1} promoted 104
+{'QB': [0.42, 0.46, -0.5], 'RB': [1.74, 0.39, -0.89], 'WR': [1.41, 0.38, -0.42], 'TE': [1.61, 0.2, -1.07], 'DST': [0.61, 0.03, 0.0]}
+2024 all 4722 H2 mae 1.585 r 0.854 | H2+Q mae 1.565 r 0.858
+2024 Q 163 H2 mae 1.863 r 0.751 | H2+Q mae 1.079 r 0.799
+2024 Q teammates same pos 468 H2 mae 1.456 r 0.835 | H2+Q mae 1.456 r 0.835
+2025 all 5488 H2 mae 1.596 r 0.862 | H2+Q mae 1.588 r 0.864
+2025 Q 175 H2 mae 1.384 r 0.888 | H2+Q mae 0.911 r 0.843
+2025 Q teammates same pos 457 H2 mae 1.318 r 0.887 | H2+Q mae 1.314 r 0.888
