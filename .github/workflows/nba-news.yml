@@ -43,7 +43,10 @@ jobs:
         run: |
           CMD="${{ github.event.inputs.cmd }}"
           DATE="${{ github.event.inputs.date }}"
-          if [ "${{ github.event_name }}" = "push" ]; then read CMD DATE < data/sports/nba/NEWS_REQUEST; fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            [ -f data/sports/nba/NEWS_REQUEST ] || { echo "request file removed - nothing to do"; exit 0; }
+            read CMD DATE < data/sports/nba/NEWS_REQUEST
+          fi
           if [ -z "$CMD" ]; then
             if [ "${{ github.event.schedule }}" = "0 17 * * *" ]; then CMD=lobby; else CMD=watch; fi
           fi
