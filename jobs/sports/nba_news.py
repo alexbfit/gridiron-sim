@@ -73,6 +73,23 @@ def is_out(p: dict) -> bool:
     return (p.get("status") or "").upper() in OUT_TAGS
 
 
+# ---------- chance of playing (Q546: official injury status x hours to tip, 2021-23 reports joined to ESPN box) ----------
+PPLAY = {  # status: (at tip <= 30 min, 9h+ out); linear in between. Levels approximate (22% of report rows matched box scores).
+    "P": (0.95, 0.92), "Q": (0.78, 0.80), "GTD": (0.78, 0.80), "DTD": (0.78, 0.80), "D": (0.14, 0.40), "O": (0.04, 0.26), "OUT": (0.04, 0.26),
+}
+
+
+def p_play(status: str, hours_to_tip: float | None) -> float | None:
+    """P(plays) for a DK status tag, or None for no tag / unknown tag."""
+    v = PPLAY.get((status or "").upper())
+    if not v:
+        return None
+    if hours_to_tip is None:
+        return v[1]
+    w = min(max((hours_to_tip - 0.5) / 8.5, 0.0), 1.0)
+    return round(v[0] + w * (v[1] - v[0]), 2)
+
+
 # ---------- re-projection (placeholder for Q537) ----------
 def redistribute(players: dict[str, dict], proj: dict[str, float], out_ids: set[str], share: float = 0.0,
                  minutes: dict[str, float] | None = None) -> dict[str, float]:
@@ -231,7 +248,14 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
                    f"{sum(1 for p in players.values() if p['status'] in WARN_TAGS)} questionable")
     for e in events:
         mark = " **OUT**" if e["field"] == "status" and e["new"] in OUT_TAGS else ""
-        log.append(f"- {now:%I:%M %p} {e['name']} ({e['team']}) {e['field']}: '{e['old']}' -> '{e['new']}'{mark}")
+        pp = ""
+        if e["field"] == "status":
+            lk = players[e["id"]].get("lock")
+            hrs = (dt.datetime.fromisoformat(lk) - now).total_seconds() / 3600 if lk else None
+            v = p_play(e["new"], hrs)
+            if v is not None:
+                pp = f" (P(play) ~{v:.2f})"
+        log.append(f"- {now:%I:%M %p} {e['name']} ({e['team']}) {e['field']}: '{e['old']}' -> '{e['new']}'{mark}{pp}")
     new_out = {e["id"] for e in events if e["field"] == "status" and e["new"] in OUT_TAGS}
     if new_out:
         for pid in new_out:
