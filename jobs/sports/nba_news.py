@@ -80,7 +80,7 @@ def redistribute(players: dict[str, dict], proj: dict[str, float], out_ids: set[
     their projection, with double weight for the same position group (G / F / C). That placeholder lost to no change on
     held-out absences, so share defaults to 0. With per-player minutes and sports.nba_redistribute available, the tested
     minutes model is used instead."""
-    if minutes:
+    if minutes and any(v > 0 for v in minutes.values()):   # blank minutes column (download failed) -> no model
         try:
             from sports.nba_redistribute import redistribute as model
         except ImportError:

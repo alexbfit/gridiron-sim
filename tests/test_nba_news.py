@@ -90,3 +90,4 @@ def test_uses_minutes_model_when_available(monkeypatch):
     new = NN.redistribute(p, proj, {"1"}, minutes={k: 30.0 for k in p})
     assert new["1"] == 0 and new["2"] == 21.0
     assert NN.redistribute(p, proj, {"1"})["2"] == 20.0          # no minutes column -> model not used
+    assert NN.redistribute(p, proj, {"1"}, minutes={k: 0.0 for k in p})["2"] == 20.0   # blank column -> not used
