@@ -61,7 +61,9 @@ def test_dedup_and_after_kickoff(db, monkeypatch, tmp_path):
 
 def test_starters_from_feed():
     feed = {"1": {"full_name": "A", "team": "NE", "position": "WR", "depth_chart_position": "SWR", "depth_chart_order": 1},
-            "2": {"full_name": "B", "team": "NE", "position": "WR", "depth_chart_position": "LWR", "depth_chart_order": 2},
+            "2": {"full_name": "B", "team": "NE", "position": "WR", "depth_chart_position": "LWR", "depth_chart_order": 4},
+            "5": {"full_name": "E", "team": "NE", "position": "WR", "depth_chart_position": "RWR", "depth_chart_order": 3},
+            "6": {"full_name": "F", "team": "NE", "position": "TE", "depth_chart_position": "TE", "depth_chart_order": 1, "status": "Inactive"},
             "3": {"full_name": "C", "team": "NE", "position": "QB", "depth_chart_position": "QB", "depth_chart_order": 1},
             "4": {"full_name": "D", "team": "KC", "position": "QB", "depth_chart_position": "QB", "depth_chart_order": 1}}
-    assert sorted(s["name"] for s in pw.starters_from_feed(feed, {"NE"})) == ["A", "C"]
+    assert sorted(s["name"] for s in pw.starters_from_feed(feed, {"NE"})) == ["A", "C", "E"]

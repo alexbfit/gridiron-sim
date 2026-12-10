@@ -41,4 +41,4 @@ jobs:
               if p.get("team") in ("NE", "MIN") and p.get("position") in ("WR", "TE", "RB") and p.get("depth_chart_order") is not None and p["depth_chart_order"] <= 4:
                   print("DEPTH", p["team"], p["position"], p.get("depth_chart_position"), p["depth_chart_order"], p.get("status"), p.get("injury_status"))
           PY
-# r3
+# r4

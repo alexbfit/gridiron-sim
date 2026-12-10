@@ -10,7 +10,7 @@ kickoff in the next --horizon hours, this job diffs three things:
   status_flip      a player in the ENTERED lineups (#1-#11 of a main/sunmon slate) who is now Out or Doubtful (injury_reports as
                    refreshed by inactives.py first; DK board status when the draftables API answers, which it doesn't from
                    Actions as of 12/10, so the board falls back to the salary CSV) but wasn't at import.
-  starter_no_proj  a depth-chart starter (Sleeper: QB1, RB1, TE1, WR1-3) on a slate team, not ruled out (Sleeper, our injury report or DK), who is missing from
+  starter_no_proj  a depth-chart starter (Sleeper depth_chart_order: QB1, RB1, TE1, WR1-3) on a slate team, not ruled out (Sleeper, our injury report or DK), who is missing from
                    our pool or whose projection mean is under --min-mean (2.0).
 
 Every NEW event (slate x kind x player) goes to the run log (task_runs, task 'pool-watch', details.events), so later weeks
@@ -42,7 +42,7 @@ DRAFTABLES = "https://api.draftkings.com/draftgroups/v1/draftgroups/{dg}/draftab
 CSV_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=21&draftGroupId={dg}"
 SLEEPER = "https://api.sleeper.app/v1/players/nfl"
 SUFFIX = {"sunmon": "(Sun-Mon)", "early": "(Early Only)", "afternoon": "(Afternoon Only)"}
-STARTERS = {"QB": 1, "RB": 1, "TE": 1}            # depth_chart_order <= this; WR: order 1 at each of LWR/RWR/SWR
+STARTERS = {"QB": 1, "RB": 1, "TE": 1}            # depth_chart_order <= this; WR: orders 1-3
 DK_BAD = {"O": "Out", "OUT": "Out", "IR": "Out", "D": "Doubtful"}
 
 
@@ -98,8 +98,10 @@ def starters_from_feed(feed: dict, teams: set[str]) -> list[dict]:
         team, pos, dpos, order = norm_team(p.get("team")), p.get("position"), p.get("depth_chart_position"), p.get("depth_chart_order")
         if team not in teams or order is None or not p.get("full_name"):
             continue
-        if (pos in STARTERS and dpos == pos and order <= STARTERS[pos] or pos == "WR" and dpos in ("LWR", "RWR", "SWR") and order == 1
-                or pos == "WR" and dpos == "WR" and order <= 3):
+        if p.get("status") == "Inactive":
+            continue
+        # Sleeper numbers WRs 1..n across the group (the LWR / RWR / SWR label varies), so WR starters are orders 1-3
+        if pos in STARTERS and dpos == pos and order <= STARTERS[pos] or pos == "WR" and dpos in ("WR", "LWR", "RWR", "SWR") and order <= 3:
             out.append({"name": p["full_name"], "team": team, "position": pos, "injury_status": p.get("injury_status") or ""})
     return out
 
