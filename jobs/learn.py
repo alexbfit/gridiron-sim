@@ -2,7 +2,7 @@
 Weekly learning loop: grade every finished main slate, refit the tunable knobs on held-out weeks, and propose a
 change only when it beats the live setting out of sample.
 
-  python jobs/learn.py                              # Supabase (as-of lock) -> data/learn/{dataset.psv, scoreboard.json, report.md, proposals.json}
+  python jobs/learn.py                              # Supabase (as-of lock) -> data/learn/{dataset.psv, scoreboard.json, report.md, proposals.json, proj_error_by_pos.csv}
   python jobs/learn.py --from-file data/learn/dataset.psv      # same, from a saved dataset (no network)
   python jobs/learn.py --apply                      # also edit the source constants for every proposal that passed both gates
 
@@ -545,6 +545,29 @@ def grade(d, live, lineups=None):
     return weeks
 
 
+def pos_board(d, live):
+    """Q589 (info only): projection error by position for the live blend, the raw sim and props-only, each week and over the
+    trailing 4 weeks: Spearman, within-game Spearman (blank where too few players per game), MAE, bias (proj - actual), and top-5 hit (share of the 5 highest-projected at the
+    position who finish top 5 at it). All three arms are scored on the same rows (the accuracy metrics' relevant set)."""
+    arms = {"live": final_proj(d, live, live), "sim": d.sim0, "props_only": np.where(d.has_props, np.nan_to_num(d.props) * d.rbf, d.sim0)}
+    rel = relevant_mask(d, list(arms.values())); ws = sorted(d.weeks()); out = []
+    def one(p, m):
+        a = d.actual[m]; q = p[m]; t5 = set(np.argsort(-q)[:5]); a5 = set(np.argsort(-a)[:5])
+        rk = lambda v: np.argsort(np.argsort(v)).astype(float)
+        return dict(n=int(m.sum()), spearman=corr(rk(q), rk(a)), wg=wg_spearman(q, a, d.game[m]), mae=float(np.mean(np.abs(q - a))), bias=float(np.mean(q - a)), top5_hit=len(t5 & a5) / 5)
+    for i, w in enumerate(ws):
+        for pos in POS4 + ("DST",):
+            for arm, p in arms.items():
+                m = rel & (d.wk == w) & (d.pos == pos)
+                if m.sum() >= 5:
+                    out.append(dict(view="week", week=f"{w // 100}-{w % 100:02d}", pos=pos, arm=arm, **one(p, m)))
+                r4 = [one(p, rel & (d.wk == x) & (d.pos == pos)) for x in ws[max(0, i - 3):i + 1] if (rel & (d.wk == x) & (d.pos == pos)).sum() >= 5]
+                if r4:
+                    out.append(dict(view="r4", week=f"{w // 100}-{w % 100:02d}", pos=pos, arm=arm, n=sum(r["n"] for r in r4),
+                                    **{k: float(np.nanmean([r[k] for r in r4])) for k in ("spearman", "wg", "mae", "bias", "top5_hit")}))
+    return out
+
+
 def drift_flags(weeks, last=4):
     """Plain-language flags on the last `last` weeks: sim coverage outside its binomial 95% band, position bias."""
     ks = sorted(weeks)[-last:]
@@ -729,6 +752,12 @@ def run(rows, lineups=None, sims=None, challengers=None, out=OUT, apply=False, c
     (out / "proposals.json").write_text(json.dumps(_round(proposals), indent=1))
     md = report_md(live, weeks, fits, gates, flags, proposals, chs, gw)
     (out / "report.md").write_text(md)
+    pb = pos_board(d, live)
+    if pb:
+        cols = list(pb[0].keys())
+        with open(out / "proj_error_by_pos.csv", "w", newline="") as f:
+            wr = csv.DictWriter(f, fieldnames=cols); wr.writeheader()
+            wr.writerows({k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items()} for r in pb)
     if apply:
         for p in proposals:
             apply_proposal(p, repo)
