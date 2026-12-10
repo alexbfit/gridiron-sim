@@ -1,0 +1,29 @@
+name: lobby-probe
+on:
+  push:
+    branches: [claude/project-thread-hnk60b]
+    paths: [.github/workflows/lobby-probe.yml]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - run: |
+          cd jobs && python - <<'PY'
+          import json
+          from fetch_dk_salaries import lobby, fetch
+          d = lobby("NFL"); c = [c for c in d["Contests"] if str(c.get("id")) == "198601993"]
+          print("PA", json.dumps(c[0])[:2500] if c else "missing")
+          for u in ("https://api.draftkings.com/contests/v1/contests/198601993?format=json",
+                    "https://www.draftkings.com/contest/detailspop?contestId=198601993"):
+              try:
+                  b = fetch(u); print("OK", u, len(b), b[:1500])
+              except Exception as e:
+                  print("FAIL", u, e)
+          PY
