@@ -37,5 +37,8 @@ jobs:
           f = pw.iw_get_json(pw.SLEEPER)
           s = pw.starters_from_feed(f, {"NE", "MIN"})
           print("starters NE/MIN:", len(s), sorted((x["team"], x["position"]) for x in s))
+          for p in f.values():
+              if p.get("team") in ("NE", "MIN") and p.get("position") in ("WR", "TE", "RB") and p.get("depth_chart_order") is not None and p["depth_chart_order"] <= 4:
+                  print("DEPTH", p["team"], p["position"], p.get("depth_chart_position"), p["depth_chart_order"], p.get("status"), p.get("injury_status"))
           PY
-# r2
+# r3
