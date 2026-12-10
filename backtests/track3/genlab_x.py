@@ -51,6 +51,7 @@ def gen(arg):
         xobj = np.array([lam * 2 * Cv[a, b] for a, b in pr])
     if m:
         A0 = vstack([hstack([A0, csr_matrix((A0.shape[0], m))]), csr_matrix(E)]).tocsr(); rl = np.r_[rl, El]; rh = np.r_[rh, Eh]
+    if m and len(xobj) == 0: xobj = np.zeros(m)
     pad = lambda v: np.r_[v, np.zeros(m)] if m else v
     rng = np.random.default_rng(seed); mu = 9 - int(o.get("min_uniq", 4)); ucap = max(1, round(0.35 * n_cand))
     prior, usage, ub = [], np.zeros(n), np.ones(n); out = []
