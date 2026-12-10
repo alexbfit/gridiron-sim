@@ -488,6 +488,37 @@ def lineup_stats(ids, byid, proj, own, matrix):
     return out
 
 
+def _game(p):
+    g = (p.get("game_info") or "").split(" ")[0]
+    return g or p.get("team")
+
+
+def coboom_order(lineups, byid, matrix, key, q=0.85, w=2.0):
+    """--rerank coboom: reorder candidates by rank(key) + w * rank(summed same-game boom lift). Boom = above the player's
+    own sim q-quantile; lift = P(both boom) / (P(a) P(b)), only the part above 1 counts. Research rounds 16-19 (12/8):
+    on the live pool it cut the held-out gap to 1st (permutation p 0.013 at 150 entries; no gain at 20)."""
+    if not matrix or len(lineups) < 2:
+        return lineups
+    ids = sorted({i for L in lineups for i in L["ids"] if matrix.get(byid[i]["site_player_id"]) is not None})
+    if len(ids) < 2:
+        return lineups
+    X = np.stack([np.asarray(matrix[byid[i]["site_player_id"]], np.float32) for i in ids], 1)
+    B = (X > np.quantile(X, q, axis=0)).astype(np.float32)
+    pb = np.maximum(B.mean(0), 1e-3)
+    lift = np.maximum((B.T @ B) / len(B) / np.outer(pb, pb) - 1.0, 0.0)
+    ix = {i: k for k, i in enumerate(ids)}
+    def tot(L):
+        ks = [(ix[i], _game(byid[i])) for i in L["ids"] if i in ix]
+        return float(sum(lift[a, c] for n, (a, ga) in enumerate(ks) for c, gc in ks[n + 1:] if ga == gc))
+    lf = np.array([tot(L) for L in lineups])
+    kv = np.array([L.get(key, L["proj"]) for L in lineups], float)
+    rk = lambda v: np.argsort(np.argsort(v, kind="stable"), kind="stable").astype(float)
+    sc = rk(kv) + w * rk(lf)
+    for L, v in zip(lineups, lf):
+        L["coboom"] = round(float(v), 2)
+    return [lineups[j] for j in np.argsort(-sc, kind="stable")]
+
+
 def _kickoff(p):
     """Kickoff from the DraftKings game string ('BUF@NE 12/06/2026 04:25PM ET'); unknown sorts earliest (no change)."""
     m = re.search(r"(\d{2}/\d{2}/\d{4}) (\d{2}:\d{2}[AP]M)", p.get("game_info") or "")
@@ -602,6 +633,10 @@ def parse_args(argv=None):
                     help="gpp candidate ranking key from the sim: p90 (default), p98 (fatter tail), k3 (mean + 3 sd: the smoothed "
                          "top end, for top-3 hunting), p999 (99.9th percentile: the big-hit key, roadmap Q508), "
                          "cvar995 (mean of the top 0.5%%: steadier tail key, main Q512), proj")
+    ap.add_argument("--rerank", choices=["none", "coboom"], default="none",
+                    help="gpp test option: coboom = reorder candidates by rank(--rank key) + --coboom-w x rank(same-game boom lift)")
+    ap.add_argument("--coboom-q", type=float, default=0.85, help="--rerank coboom: boom threshold (player's own sim quantile)")
+    ap.add_argument("--coboom-w", type=float, default=2.0, help="--rerank coboom: weight on the lift rank")
     ap.add_argument("--objective", choices=["default", "ev"], default="default",
                     help="ev: rank candidates by expected payout vs a simulated field (gpp only)")
     ap.add_argument("--entries", type=int, default=200000, help="contest size for --objective ev")
@@ -831,6 +866,8 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         lineups.sort(key=lambda L: (-L[key], -L["ev"]))
     elif matrix:
         lineups.sort(key=lambda L: -L.get(key, L["proj"]))
+        if getattr(args, "rerank", "none") == "coboom" and args.contest == "gpp":
+            lineups = coboom_order(lineups, byid, matrix, key, args.coboom_q, args.coboom_w)
     cap, used, kept = max(1, int(np.ceil(args.max_exp * args.n))), {}, []
     def take(L):
         kept.append(L)

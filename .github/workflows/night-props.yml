@@ -1,0 +1,33 @@
+name: night-props
+
+# Q481 (Alex OK'd 12/10 00:02Z on a card: "Pull 2024-25 night games", ~8,500 Odds API credits): one-off pull of pre-kickoff player
+# props for 2024-25 TNF/SNF/MNF games (data/props_hist/pull_night_props.py), committed back to the branch that pushed this file.
+# Runs only on a push to a claude/* branch that changes this file.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/night-props.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Pull night-game props (stops below 2,500 credits left)
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python data/props_hist/pull_night_props.py 2024 2025
+      - name: Commit
+        if: ${{ always() }}
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/props_hist/props_*_night_core.csv.gz || true
+          git diff --cached --quiet || { git commit -m "props_hist: 2024-25 night-game pre-kickoff props (Q481) [skip ci]"; git pull --rebase; git push; }

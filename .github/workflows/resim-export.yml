@@ -1,0 +1,38 @@
+name: resim-export
+
+# Track 3 Q203: export-only re-sim of 2026 main slates, weeks 3-13, baseline SDs (13.5 / 10.5) vs candidate (12.5 / 13.0),
+# same seed per arm. simulate.py runs with --dry-run, which reads Supabase but writes nothing to tables or storage.
+# Commits the matrices to backtests/packed/resim/ on the branch that pushed it. Runs only on a push to a claude/* branch
+# that changes this file.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/resim-export.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  resim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Re-sim both arms (dry run, no writes)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          K="DK-2026-03-main DK-2026-04-main DK-2026-05-main DK-2026-06-main DK-2026-07-main DK-2026-08-main DK-2026-09-main DK-2026-10-main DK-2026-11-main DK-2026-12-main DK-2026-13-main"
+          python backtests/resim/resim.py base 13.5 10.5 20261209 $K
+          python backtests/resim/resim.py sd125_130 12.5 13.0 20261209 $K
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add backtests/packed/resim
+          git diff --cached --quiet || { git commit -m "Q203: re-sim matrices, base vs sd 12.5/13.0 [skip ci]"; git pull --rebase; git push; }
