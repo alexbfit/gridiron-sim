@@ -481,6 +481,10 @@ def lineup_stats(ids, byid, proj, own, matrix):
         # p999 = 99.9th percentile of the simulated total (the 10th-best of 10,000 draws): the big-hit key. Roadmap Q508/Q502
         # (2024-25 PA and Milly boards, 5 seeds x 3 draw sets): about 1.6-3.5x k3's top-0.1% rate, and best entry +3.8 pts closer to 10th
         out["p999"] = round(float(np.percentile(tot, 99.9)), 1)
+        # cvar995 = mean of the top 0.5% of simulated totals: a steadier tail key than p999 (main Q512: + vs k3 at 2k and 6k draws,
+        # where p999's edge did not reproduce at 6k)
+        k = max(1, int(round(0.005 * len(tot))))
+        out["cvar995"] = round(float(np.partition(tot, len(tot) - k)[-k:].mean()), 1)
     return out
 
 
@@ -594,9 +598,10 @@ def parse_args(argv=None):
     ap.add_argument("--ceil-weight", type=float, default=0.4, help="gpp score = (1-w)*proj + w*ceiling (default 0.4)")
     ap.add_argument("--ceil-q", default="p85", choices=["p85", "p95"], help="gpp: which percentile is the ceiling in the score")
     ap.add_argument("--rb-dst", action="store_true", help="gpp: pair the DST with one of its own team's RBs")
-    ap.add_argument("--rank", choices=["p90", "p98", "k3", "p999", "proj"], default="p90",
+    ap.add_argument("--rank", choices=["p90", "p98", "k3", "p999", "cvar995", "proj"], default="p90",
                     help="gpp candidate ranking key from the sim: p90 (default), p98 (fatter tail), k3 (mean + 3 sd: the smoothed "
-                         "top end, for top-3 hunting), p999 (99.9th percentile: the big-hit key, roadmap Q508), proj")
+                         "top end, for top-3 hunting), p999 (99.9th percentile: the big-hit key, roadmap Q508), "
+                         "cvar995 (mean of the top 0.5%%: steadier tail key, main Q512), proj")
     ap.add_argument("--objective", choices=["default", "ev"], default="default",
                     help="ev: rank candidates by expected payout vs a simulated field (gpp only)")
     ap.add_argument("--entries", type=int, default=200000, help="contest size for --objective ev")
@@ -806,9 +811,9 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
             if i not in locks and (usage[i] >= max(1, round(args.max_exp * n_cand)) or (qcap and usage[i] >= max(1, round(qcap * n_cand)))):
                 blocked.add(i)
     key = "p50" if args.contest == "cash" else getattr(args, "rank", "p90")
-    if key == "p999" and matrix and len(next(iter(matrix.values()))) < 5000:
-        log(f"WARNING: --rank p999 on only {len(next(iter(matrix.values())))} sim draws (the stored matrix, not --matrix full): "
-            "the 99.9th percentile is then the 2nd-3rd best draw, a noisy key")
+    if key in ("p999", "cvar995") and matrix and len(next(iter(matrix.values()))) < 5000:
+        log(f"WARNING: --rank {key} on only {len(next(iter(matrix.values())))} sim draws (the stored matrix, not --matrix full): "
+            "its far tail then rests on a handful of draws, a noisy key")
     if use_ev:
         from contest_sim import evaluate, sample_field
         rng = np.random.default_rng(args.seed)
