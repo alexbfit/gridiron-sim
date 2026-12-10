@@ -219,6 +219,7 @@ def score_slate(client, slate, write=True):
     sal = fetch_all(client.table("slate_salaries").select("*").eq("slate_id", sid), order="site_player_id")
     proj = fetch_all(client.table("slate_projections").select("*").eq("slate_id", sid), order=["site_player_id", "method"])
     best, by_method = {}, {}
+    proj = [p for p in proj if p["method"] != "props_partial"]   # shadow-only rows (props.py partial markets)
     for p in proj:                                   # prefer sim over baseline for the headline
         by_method.setdefault(p["method"], {})[p["site_player_id"]] = float(p["mean"]) if p["mean"] is not None else None
         cur = best.get(p["site_player_id"])
