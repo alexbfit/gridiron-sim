@@ -5,6 +5,8 @@ A failure here means a Sunday task would have crashed or produced invalid lineup
 """
 import csv
 import json
+import os
+import sys
 from collections import Counter
 
 import pytest
@@ -351,3 +353,31 @@ def test_build_gpp_own_out_writes_projected_ownership(db, monkeypatch, tmp_path)
     for r in rows:
         tot[r["position"]] += float(r["own_h2"])
     assert 90 < tot["QB"] < 101 and 330 < tot["WR"] < 341
+
+
+def test_build_gpp_shadow_out_writes_each_rule_and_grades(db, monkeypatch, tmp_path):
+    """--shadow-out (roadmap Q569, info only): the 20 under each rule, gradable by backtests/live/shadow_grade.py on a standings CSV."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    sh = tmp_path / "shadow20.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--shadow-out", str(sh)], monkeypatch) == 0
+    z = json.load(open(sh))
+    assert z["entered"] == "rank_k3" and set(z["rules"]) == {"rank_k3", "q4", "g1.0"}
+    assert all(len(v) == 20 and all(len(l) == 9 for l in v) for v in z["rules"].values())
+    b = board(db)
+    qbs = Counter(next(i for i in l if b[i]["position"] == "QB") for l in z["rule_ids"]["q4"])
+    assert max(qbs.values()) <= 4
+    # synthetic standings: 30 field entries + a player FPTS table covering every shadow player
+    names = sorted(z["players"])
+    st = tmp_path / "st.csv"
+    with open(st, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Rank", "EntryId", "EntryName", "TimeRemaining", "Points", "Lineup", "", "Player", "Roster Position", "%Drafted", "FPTS"])
+        for k in range(max(30, len(names))):
+            row = [k + 1, k, f"u{k}", 0, 200 - 3 * k, "QB " + " WR ".join(z["rules"]["g1.0"][0])] if k < 30 else ["", "", "", "", "", ""]
+            row += [""] + ([names[k], z["players"][names[k]]["pos"], "1%", 10 + k % 7] if k < len(names) else ["", "", "", ""])
+            w.writerow(row)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "backtests", "live"))
+    import shadow_grade
+    out = tmp_path / "grades.csv"
+    assert shadow_grade.main(["--shadow", str(sh), "--standings", str(st), "--out", str(out)]) == 0
+    rows = list(csv.DictReader(open(out)))
+    assert len(rows) == 3 and sum(int(r["entered"]) for r in rows) == 1 and all(int(r["best_rank"]) >= 1 for r in rows)

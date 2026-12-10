@@ -488,6 +488,80 @@ def lineup_stats(ids, byid, proj, own, matrix):
     return out
 
 
+LAST_COVER_T, LAST_COVER_HIT = 0.0, 0.0
+
+
+def qb_cap_order(kept, ranked, byid, cap, top, log=lambda *a: None):
+    """Roadmap Q563 (the q4 shadow rule): the first `top` lineups hold at most `cap` per QB, taken in kept order, then from the rest of the
+    ranked candidates if the kept set runs short. The rest of the kept lineups follow in order; the list keeps its length."""
+    qb = lambda L: next((i for i in L["ids"] if byid[i]["position"] == "QB"), None)
+    order = kept + [L for L in ranked if not any(L is k for k in kept)]
+    cnt, first = {}, []
+    for L in order:
+        q = qb(L)
+        if cnt.get(q, 0) >= cap:
+            continue
+        cnt[q] = cnt.get(q, 0) + 1
+        first.append(L)
+        if len(first) == top:
+            break
+    rest = [L for L in kept if not any(L is f for f in first)]
+    out = (first + rest)[:len(kept)]
+    log(f"q4 shadow: first {len(first)} hold at most {cap} per QB ({len(cnt)} QBs); "
+        f"{sum(1 for f in first if not any(f is k for k in kept))} taken from outside the kept set")
+    return out
+
+
+def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: None):
+    """Roadmap Q569 (info only): the PA 20 under each candidate rule, from the same candidates and sim, so Monday's grading
+    (backtests/live/shadow_grade.py) can compare the entered rule with the ones not picked. Rules: rank (the --rank top 20 under
+    the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (cover_order, the greedy 20). Writes JSON."""
+    n = min(20, len(ranked)); capn = max(1, int(np.ceil(args.max_exp * max(args.n, n)))); used, top = {}, []
+    for L in ranked:
+        if len(top) >= max(args.n, n):
+            break
+        if all(used.get(i, 0) < capn for i in L["ids"]):
+            top.append(L)
+            for i in L["ids"]:
+                used[i] = used.get(i, 0) + 1
+    rules = {f"rank_{key}": top[:n], "q4": qb_cap_order(top, ranked, byid, 4, n)[:n]}
+    t_keep, h_keep = LAST_COVER_T, LAST_COVER_HIT
+    rules["g1.0"] = cover_order(ranked, matrix, proj, byid, n)
+    globals().update(LAST_COVER_T=t_keep, LAST_COVER_HIT=h_keep)
+    entered = f"rank_{key}"   # entries are unchanged by this flag; the entered 20 come from t3x4+8 of the same ranking
+    out = {"slate": args.slate_key, "rank": key, "entered": entered,
+           "rules": {r: [[byid[i]["player_name"] for i in L["ids"]] for L in Ls] for r, Ls in rules.items()},
+           "rule_ids": {r: [list(L["ids"]) for L in Ls] for r, Ls in rules.items()},
+           "players": {r["player_name"]: {"pos": r["position"], "team": r["team"]} for r in byid.values()}}
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(out, f, indent=1)
+    log(f"shadow 20s ({', '.join(rules)}; entered {entered}) -> {path}")
+
+
+def cover_order(lineups, matrix, proj, byid, n):
+    """Greedy top-end set (roadmap Q550): t = mean over draws of the best candidate total; each step adds the candidate covering
+    the most draws not yet covered where its total >= t (ties keep the input order, i.e. --rank). Returns the picks in order."""
+    global LAST_COVER_T, LAST_COVER_HIT
+    ndraw = len(next(iter(matrix.values())))
+    T = np.zeros((ndraw, len(lineups)), dtype=np.float32)
+    for j, L in enumerate(lineups):
+        for i in L["ids"]:
+            a = matrix.get(i)
+            T[:, j] += a if a is not None else np.float32(proj(byid[i]))
+    t = float(T.max(1).mean())
+    H = T >= t
+    cov, out = np.zeros(ndraw, bool), []
+    tie = -np.arange(len(lineups)) * 1e-6        # earlier (better --rank) wins ties
+    for _ in range(min(n, len(lineups))):
+        g = (H & ~cov[:, None]).sum(0) + tie
+        g[out] = -np.inf
+        j = int(np.argmax(g))
+        out.append(j); cov |= H[:, j]
+    LAST_COVER_T, LAST_COVER_HIT = t, float(cov.mean())
+    return [lineups[j] for j in out]
+
+
 def _kickoff(p):
     """Kickoff from the DraftKings game string ('BUF@NE 12/06/2026 04:25PM ET'); unknown sorts earliest (no change)."""
     m = re.search(r"(\d{2}/\d{2}/\d{4}) (\d{2}:\d{2}[AP]M)", p.get("game_info") or "")
@@ -602,6 +676,8 @@ def parse_args(argv=None):
                     help="gpp candidate ranking key from the sim: p90 (default), p98 (fatter tail), k3 (mean + 3 sd: the smoothed "
                          "top end, for top-3 hunting), p999 (99.9th percentile: the big-hit key, roadmap Q508), "
                          "cvar995 (mean of the top 0.5%%: steadier tail key, main Q512), proj")
+    ap.add_argument("--shadow-out", help="write the PA 20 under each candidate rule (--rank top 20, max 4 per QB, greedy cover g1.0) as "
+                                         "JSON for Monday's shadow grading (backtests/live/shadow_grade.py). Info only (roadmap Q569)")
     ap.add_argument("--objective", choices=["default", "ev"], default="default",
                     help="ev: rank candidates by expected payout vs a simulated field (gpp only)")
     ap.add_argument("--entries", type=int, default=200000, help="contest size for --objective ev")
@@ -831,6 +907,8 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         lineups.sort(key=lambda L: (-L[key], -L["ev"]))
     elif matrix:
         lineups.sort(key=lambda L: -L.get(key, L["proj"]))
+    if getattr(args, "shadow_out", None) and args.contest == "gpp" and matrix and not use_ev and len(lineups) > 1:
+        write_shadows(args.shadow_out, args, lineups, matrix, proj, byid, key, log)
     cap, used, kept = max(1, int(np.ceil(args.max_exp * args.n))), {}, []
     def take(L):
         kept.append(L)
