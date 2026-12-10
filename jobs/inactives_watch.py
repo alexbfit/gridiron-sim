@@ -70,7 +70,7 @@ def active_slates(client, now: dt.datetime, horizon_h: float):
     return out
 
 
-def scan(client, slate, games, now, entered_slates):
+def scan(client, slate, games, now, entered_slates, test_out=()):
     sal = {r["site_player_id"]: r for r in fetch_all(client.table("slate_salaries").select(
         "site_player_id,player_id,player_name,team,position,game_id,status").eq("slate_id", slate["slate_id"]), order="site_player_id")}
     rep = {r["player_id"]: r["report_status"] for r in fetch_all(client.table("injury_reports").select("player_id,report_status")
@@ -86,7 +86,7 @@ def scan(client, slate, games, now, entered_slates):
             r = sal.get(pid)
             if not r:
                 continue
-            st = bad_status(r.get("status"), rep.get(r.get("player_id")))
+            st = "Out" if pid in test_out else bad_status(r.get("status"), rep.get(r.get("player_id")))
             ko = kickoff(games.get(r.get("game_id")))
             if not st or (ko and ko <= now):
                 continue
@@ -133,6 +133,8 @@ def main():
     ap.add_argument("--now", help="override the clock (ISO, ET) for tests")
     ap.add_argument("--no-refresh", action="store_true", help="skip jobs/inactives.py")
     ap.add_argument("--no-suggest", action="store_true", help="skip the late_swap suggestion")
+    ap.add_argument("--test-out", action="append", default=[], help="testing: treat this site_player_id as Out")
+    ap.add_argument("--no-log", action="store_true", help="testing: don't write the run log")
     args = ap.parse_args()
     now = dt.datetime.fromisoformat(args.now).replace(tzinfo=ET) if args.now else dt.datetime.now(ET)
     client = get_client(need_write=not args.dry_run)
@@ -148,14 +150,15 @@ def main():
     seen = logged_keys(client)
     fresh = []
     for s, games in slates:
-        ev = new_events(scan(client, s, games, now, [x.strip() for x in args.entered.split(",") if x.strip()]), seen)
+        ev = new_events(scan(client, s, games, now, [x.strip() for x in args.entered.split(",") if x.strip()], set(args.test_out)), seen)
         if ev and not args.no_suggest:
             sug = suggest(s["slate_key"], [e["player"] for e in ev])
             for e in ev:
                 e["suggested_swap"] = sug.get(e["player"], "")
         fresh += ev
     ent = [e for e in fresh if e["entered"] == "yes"]
-    print(f"  {len(fresh)} new ruled-out player(s) in recorded lineups, {len(ent)} in entered lineups (details in the run log)")
+    print(f"  {len(fresh)} new ruled-out player(s) in recorded lineups, {len(ent)} in entered lineups, "
+          f"{sum(bool(e.get('suggested_swap')) for e in fresh)} with a late_swap pick (details in the run log)")
     if args.dry_run:
         for e in fresh:                                # local dry runs only: the workflow never passes --dry-run
             print(f"    {e['slate_key']}: {e['player']} ({e['team']} {e['position']}) {e['status']}, kickoff {e['kickoff_et']}, "
@@ -163,7 +166,8 @@ def main():
         return
     if not fresh:
         return
-    log_events(fresh, now)
+    if not args.no_log:
+        log_events(fresh, now)
     if args.alert:
         open(args.alert, "w").write(alert_text(fresh, now))
 
