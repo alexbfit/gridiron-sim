@@ -1,0 +1,38 @@
+name: dryrun-main
+
+# Info only (Alex 12/10 "should we test lineup creation now?"): build the current main slate twice through the
+# Sunday-routine command, props weight 0.85 (main today) vs 1.0 (PR 41), and print a comparison. No --save, no
+# entries, nothing written to the database. Runs on a push to a claude/* branch that changes this file.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/dryrun-main.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  dryrun:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: https://hmckvrmsgmdsuyjsuvcq.supabase.co
+      SUPABASE_ANON_KEY: sb_publishable_45X4VDNlLYDp9yJERH40oA_yeTF4Jcz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Build 0.85 and 1.0
+        working-directory: jobs
+        run: |
+          SS=$(python ext_projections.py --setup props --out-dir "$RUNNER_TEMP")
+          echo "SS85: $SS"
+          SS100=$(echo "$SS" | sed 's/--ext-sim 0.85/--ext-sim 1.0/')
+          echo "SS100: $SS100"
+          BASE="--contest gpp --n 50 --candidates 8 --stack 2 --bringback --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 --matrix full"
+          python build_lineups.py $BASE $SS --json "$RUNNER_TEMP/a85.json" > "$RUNNER_TEMP/a85.out"
+          python build_lineups.py $BASE $SS100 --json "$RUNNER_TEMP/b100.json" > "$RUNNER_TEMP/b100.out"
+          echo "---- leverage (0.85) ----"; grep -A 25 -i "leverage" "$RUNNER_TEMP/a85.out" | head -30 || true
+          echo "---- leverage (1.0) ----"; grep -A 25 -i "leverage" "$RUNNER_TEMP/b100.out" | head -30 || true
+          python ../backtests/live/dryrun_cmp.py "$RUNNER_TEMP/a85.json" "$RUNNER_TEMP/b100.json" --labels 85 100
