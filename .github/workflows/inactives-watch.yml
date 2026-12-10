@@ -45,7 +45,11 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           NOW: ${{ github.event.inputs.now }}
         run: |
-          python jobs/inactives_watch.py --alert "$RUNNER_TEMP/alert.md" ${NOW:+--now "$NOW"}
+          if [ -n "$NOW" ]; then
+            python jobs/inactives_watch.py --alert "$RUNNER_TEMP/alert.md" --now "$NOW"
+          else
+            python jobs/inactives_watch.py --alert "$RUNNER_TEMP/alert.md"
+          fi
       - name: Alert (issue comment)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
