@@ -514,6 +514,53 @@ def cover_order(lineups, matrix, proj, byid, n):
     return [lineups[j] for j in out]
 
 
+def cover_report(path, lineups, matrix, proj, byid, own, entries, n_cover=0):
+    """Roadmap Q558 (info only). Bar t = the build's --select cover bar when it ran, else the kept lineups' mean per-draw best.
+    Coverage is walked in rank order. Expected dupes = entries x product of the players' ownership shares (independence
+    approximation: a rough floor for chalky builds). Returns the summary lines."""
+    if not matrix or not lineups:
+        return []
+    ndraw = len(next(iter(matrix.values())))
+    T = np.zeros((ndraw, len(lineups)), dtype=np.float32)
+    for j, L in enumerate(lineups):
+        for i in L["ids"]:
+            a = matrix.get(i)
+            T[:, j] += a if a is not None else np.float32(proj(byid[i]))
+    t = LAST_COVER_T if n_cover and LAST_COVER_T else float(T.max(1).mean())
+    H = T >= t
+    cov = np.zeros(ndraw, bool)
+    out, dupes = [], []
+    for j, L in enumerate(lineups):
+        new = H[:, j] & ~cov
+        cov |= H[:, j]
+        ps = [byid[i] for i in L["ids"]]
+        qb = next((p for p in ps if p["position"] == "QB"), None)
+        teams = {}
+        for p in ps:
+            if p["position"] != "DST":
+                teams[p["team"]] = teams.get(p["team"], 0) + 1
+        stack = " + ".join(f"{k} {v}" for k, v in sorted(teams.items(), key=lambda kv: -kv[1]) if v >= 2)
+        d = float(entries * np.prod([max(own.get(i, 0.0), 0.0) / 100.0 for i in L["ids"]]))
+        dupes.append(d)
+        out.append([j + 1, int(j < n_cover), round(100 * new.mean(), 2), round(100 * cov.mean(), 2), qb["player_name"] if qb else "",
+                    qb["team"] if qb else "", stack, round(sum(proj(p) for p in ps), 1), round(float(T[:, j].mean()), 1),
+                    round(float(np.percentile(T[:, j], 99)), 1), round(d, 3)])
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["rank", "cover_pick", "marginal_cov_pct", "cum_cov_pct", "qb", "qb_team", "stack", "proj", "sim_mean", "sim_p99", "exp_dupes"])
+        w.writerows(out)
+    k = min(20, len(lineups))
+    cum20 = out[k - 1][3]
+    lines = [f"cover report: top-end bar t = {t:.1f} (mean per-draw best of {'the candidates (--select cover)' if n_cover else 'the kept lineups'}), {ndraw:,} draws",
+             f"#1-#{k}: {cum20:.1f}% of draws have an entry at or above t; #1 alone {out[0][2]:.1f}%",
+             f"#1-#{k}: {len({r[4] for r in out[:k]})} different QBs; most-used QB in {max(sum(1 for r in out[:k] if r[4] == q) for q in {r[4] for r in out[:k]})} of {k}",
+             f"#1-#{k}: mean proj {np.mean([r[7] for r in out[:k]]):.1f}, mean sim p99 {np.mean([r[9] for r in out[:k]]):.1f}",
+             f"#1-#{k}: expected field dupes (H2 own, {entries:,} entries) total {sum(dupes[:k]):.2f}, max {max(dupes[:k]):.2f} (rank {int(np.argmax(dupes[:k])) + 1})"]
+    with open(path[:-4] + "_summary.txt" if path.endswith(".csv") else path + "_summary.txt", "w") as f:
+        f.write("\n".join(lines) + "\n")
+    return lines
+
+
 def _kickoff(p):
     """Kickoff from the DraftKings game string ('BUF@NE 12/06/2026 04:25PM ET'); unknown sorts earliest (no change)."""
     m = re.search(r"(\d{2}/\d{2}/\d{4}) (\d{2}:\d{2}[AP]M)", p.get("game_info") or "")
@@ -634,6 +681,9 @@ def parse_args(argv=None):
                          "per-draw best total (ties by --rank); the rest follow by --rank. Roadmap Q550/Q554: on the 2024-25 Play-Action "
                          "boards the best entry landed ~6-9 pts closer to the real 10th than the --rank k3 top 20, in both years")
     ap.add_argument("--cover-n", type=int, default=20, help="--select cover: how many lineups the greedy picks (the PA's 20)")
+    ap.add_argument("--cover-report", help="write a per-lineup coverage report CSV (rank, marginal / cumulative share of sim draws at or "
+                                           "above the top-end bar, QB, stack, mean, p99, expected field dupes from H2 ownership) and a "
+                                           "5-line summary next to it (<path>_summary.txt). Info only (roadmap Q558)")
     ap.add_argument("--objective", choices=["default", "ev"], default="default",
                     help="ev: rank candidates by expected payout vs a simulated field (gpp only)")
     ap.add_argument("--entries", type=int, default=200000, help="contest size for --objective ev")
@@ -954,6 +1004,12 @@ def main():
         import ownership
         ownership.write(args.own_out, slate["slate_key"], rows, proj, own_map, eff_status, OUT_STATUSES)
         print(f"projected ownership -> {args.own_out}", file=sys.stderr)
+    if getattr(args, "cover_report", None) and args.contest == "gpp":
+        import ownership
+        h2 = ownership.h2_own(rows, proj, eff_status, OUT_STATUSES) or own_map
+        n_cov = min(getattr(args, "cover_n", 20), len(lineups)) if getattr(args, "select", "rank") == "cover" else 0
+        for line in cover_report(args.cover_report, lineups, matrix, proj, byid, h2, getattr(args, "entries", 200000), n_cov):
+            print(line, file=sys.stderr)
 
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}
     for n, L in enumerate(lineups, 1):

@@ -369,8 +369,15 @@ def test_build_gpp_select_cover_puts_the_greedy_top_end_first(db, monkeypatch, t
     """--select cover (roadmap Q550): #1-#20 are the greedy top-end picks (distinct, valid), #21-#50 follow by --rank k3."""
     ss, _ = ext_flags(db, monkeypatch, tmp_path)
     js = tmp_path / "cover.json"
-    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--select", "cover", "--json", str(js)], monkeypatch) == 0
+    rep = tmp_path / "cover_report.csv"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--select", "cover", "--json", str(js), "--cover-report", str(rep)], monkeypatch) == 0
     lineups = json.load(open(js))["lineups"]
+    rows = list(csv.DictReader(open(rep)))
+    assert len(rows) == 50 and [int(r["cover_pick"]) for r in rows] == [1] * 20 + [0] * 30
+    cum = [float(r["cum_cov_pct"]) for r in rows]
+    assert cum == sorted(cum) and abs(sum(float(r["marginal_cov_pct"]) for r in rows) - cum[-1]) < 0.1
+    assert all(float(r["exp_dupes"]) >= 0 and r["qb"] for r in rows)
+    assert len((tmp_path / "cover_report_summary.txt").read_text().strip().splitlines()) == 5
     assert len(lineups) == 50 and len({tuple(sorted(L["ids"])) for L in lineups}) == 50
     b = board(db)
     for L in lineups:
