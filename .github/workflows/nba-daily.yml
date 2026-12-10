@@ -14,8 +14,8 @@ on:
         description: "Lineup ranking stat: p98 (backtest best for 20-max) | p90 | mean"
         required: false
         default: "p98"
-  # schedule:
-  #   - cron: "0 19 * * *"     # 3:00 PM ET daily (19:00 UTC; 20:00 UTC once DST ends) - enable at tip-off of the 2026-27 season (~Oct 21, 2026)
+  schedule:
+    - cron: "0 20 * * *"       # 3:00 PM ET daily in winter (20:00 UTC; use 19:00 UTC during daylight time)
 
 permissions:
   contents: write
