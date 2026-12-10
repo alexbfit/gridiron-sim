@@ -96,7 +96,7 @@ NAME_TO_ABBR = {
 ABBR_ALIASES = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "PHX": "PHO", "UTAH": "UTA", "BRK": "BKN", "CHO": "CHA", "WSH": "WAS"}
 QS = (25, 50, 75, 85, 95, 99)
 HEADER = ["name", "team", "opp", "pos", "salary", "proj", "p25", "p50", "p75", "p85", "p95", "p99", "p_dd", "p_td",
-          "pts", "reb", "ast", "fg3", "stl", "blk", "tov", "n_markets", "source"]
+          "pts", "reb", "ast", "fg3", "stl", "blk", "tov", "n_markets", "source", "minutes"]
 
 
 # ------------------------------------------------------------------ odds math
@@ -478,6 +478,12 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
         fallback = {norm_name(r.get("name") or r.get("Name") or ""): float(r.get("proj") or 0) for r in csv.DictReader(open(fallback_proj, encoding="utf-8-sig"))}
         fallback = {k: v for k, v in fallback.items() if v > 0}
     rows, stats = build_rows(dk_rows, means, sims, seed, fallback)
+    # recent ESPN minutes per player (blank if unavailable): input for sports.nba_redistribute on late Outs
+    from sports.nba_minutes import recent_minutes
+    mins = recent_minutes(day, log=log) if not props_json else {}
+    for r in rows:
+        r.append(mins.get(norm_name(r[0]), ""))
+    stats["with_minutes"] = sum(1 for r in rows if r[-1] != "")
     write_csv(out_path, rows)
     info.update(stats)
     log(f"  {stats['players']} projected players ({stats['full']} full props, {stats['partial']} partial, {stats['fallback']} fallback) "
