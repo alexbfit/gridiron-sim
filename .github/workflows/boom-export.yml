@@ -1,0 +1,24 @@
+name: boom-export
+# Boom-candidate research (thread omkwte): read-only export of 2026 snapshot history; commits gz files to this branch.
+on:
+  push:
+    branches: ["claude/project-thread-omkwte"]
+    paths: [".github/workflows/boom-export.yml", "backtests/boom/export.py"]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install supabase
+      - run: python backtests/boom/export.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add backtests/boom/raw; git commit -m "boom export [skip ci]"; git push
