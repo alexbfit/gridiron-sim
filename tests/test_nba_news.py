@@ -63,7 +63,7 @@ def test_watch_writes_log_and_swaps(tmp_path):
     r = NN.cmd_watch(a, now=now, csv_text=slate("O"))
     assert r["swaps"][0]["into"] == "I Guard"
     log = (tmp_path / "news.md").read_text()
-    assert "A Guard (BOS) status: '' -> 'O' **OUT**" in log and "I Guard" in log
+    assert "A Guard (BOS) status: '' -> 'O' **OUT** (P(play) ~0.08)" in log and "I Guard" in log
     assert (tmp_path / "swaps.csv").exists()
 
 
@@ -91,3 +91,10 @@ def test_uses_minutes_model_when_available(monkeypatch):
     assert new["1"] == 0 and new["2"] == 21.0
     assert NN.redistribute(p, proj, {"1"})["2"] == 20.0          # no minutes column -> model not used
     assert NN.redistribute(p, proj, {"1"}, minutes={k: 0.0 for k in p})["2"] == 20.0   # blank column -> not used
+
+
+def test_p_play_table():
+    assert NN.p_play("", 3) is None
+    assert NN.p_play("Q", 0.2) == 0.78 and NN.p_play("Q", 12) == 0.80
+    assert NN.p_play("D", 0.5) == 0.14 and NN.p_play("D", 9) == 0.40
+    assert 0.04 < NN.p_play("O", 4) < 0.26

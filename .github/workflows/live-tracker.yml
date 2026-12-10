@@ -1,0 +1,49 @@
+name: live-tracker
+
+# Research queue Q531: while a slate's games are on, score our entered lineups from ESPN's live box scores and estimate
+# each one's finish against a simulated field (jobs/live_tracker.py). Information only. Writes the private live_* tables
+# (supabase/pending/020_live_tracker.sql) that the owner's dashboard reads; the run log gets indices, never player names.
+# Times are UTC. Runs outside a slate's game window exit in seconds ("no slate is live now").
+on:
+  schedule:
+    - cron: "*/10 17-23 * * 0"   # Sunday afternoon games (1 PM ET on)
+    - cron: "*/10 0-5 * * 1"     # Sunday night game
+    - cron: "*/10 0-5 * * 2"     # Monday night
+    - cron: "*/10 0-5 * * 5"     # Thursday night
+  workflow_dispatch:
+    inputs:
+      slate:
+        description: "slate_key (empty = every slate whose games are on now)"
+        required: false
+        default: ""
+      entries:
+        description: "room size for ranks (empty = main 150000, sunmon 950)"
+        required: false
+        default: ""
+
+concurrency:
+  group: live-tracker
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: jobs/requirements.txt
+      - run: pip install -r jobs/requirements.txt
+      - name: Track
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SLATE: ${{ github.event.inputs.slate }}
+          ENTRIES: ${{ github.event.inputs.entries }}
+        run: python jobs/live_tracker.py --slate "$SLATE" --entries "$ENTRIES"
