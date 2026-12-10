@@ -1,0 +1,3 @@
+slate-seeds 145 rooms/slate 3.1
+2024 same ROI +47% (w/o best slate +11%) P(any room>=3x) 0.17 p10 slate -84% | shared ROI +25% (w/o best slate -3%) P(any room>=3x) 0.13 p10 slate -75% | slice ROI -1% (w/o best slate -12%) P(any room>=3x) 0.20 p10 slate -69%
+2025 same ROI +46% (w/o best slate -1%) P(any room>=3x) 0.11 p10 slate -89% | shared ROI +41% (w/o best slate -2%) P(any room>=3x) 0.12 p10 slate -76% | slice ROI +32% (w/o best slate +4%) P(any room>=3x) 0.21 p10 slate -65%

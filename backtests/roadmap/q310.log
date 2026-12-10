@@ -1,0 +1,26 @@
+slates with pools: {('afternoon', '2024'): 13, ('afternoon', '2025'): 17, ('afternoon', '2026'): 13, ('early', '2024'): 12, ('early', '2025'): 17, ('early', '2026'): 13, ('main', '2024'): 15, ('main', '2025'): 17}  $3 20-max rooms: {'afternoon': 75, 'early': 67, 'main': 93}
+             gap    top5    h1
+kind                          
+afternoon  35.60  148.40  0.21
+early      44.92  158.43  0.48
+main       55.21  164.14  0.34
+afternoon live20  2024: ROI +141.2% (rooms 24) | 2025: ROI -49.2% (rooms 31) | 2026: ROI -30.2% (rooms 20)
+afternoon r_t3x4+8 2024: ROI +235.2% (rooms 24) | 2025: ROI -16.7% (rooms 31) | 2026: ROI -8.0% (rooms 20)
+afternoon r_top20 2024: ROI +49.0% (rooms 24) | 2025: ROI -26.7% (rooms 31) | 2026: ROI -34.4% (rooms 20)
+afternoon t3x4+8  2024: ROI +223.2% (rooms 24) | 2025: ROI -36.3% (rooms 31) | 2026: ROI -32.1% (rooms 20)
+afternoon top4x5  2024: ROI +271.0% (rooms 24) | 2025: ROI -31.4% (rooms 31) | 2026: ROI -17.0% (rooms 20)
+early     live20  2024: ROI -26.2% (rooms 21) | 2025: ROI +9.9% (rooms 28) | 2026: ROI +61.2% (rooms 18)
+early     r_t3x4+8 2024: ROI +49.3% (rooms 21) | 2025: ROI +24.6% (rooms 28) | 2026: ROI +313.5% (rooms 18)
+early     r_top20 2024: ROI +42.1% (rooms 21) | 2025: ROI +42.6% (rooms 28) | 2026: ROI +211.1% (rooms 18)
+early     t3x4+8  2024: ROI -2.4% (rooms 21) | 2025: ROI +11.2% (rooms 28) | 2026: ROI +226.1% (rooms 18)
+early     top4x5  2024: ROI +4.0% (rooms 21) | 2025: ROI +12.6% (rooms 28) | 2026: ROI +246.5% (rooms 18)
+main      live20  2024: ROI -14.4% (rooms 39) | 2025: ROI -6.0% (rooms 54)
+main      r_t3x4+8 2024: ROI +73.8% (rooms 39) | 2025: ROI +12.9% (rooms 54)
+main      r_top20 2024: ROI +30.2% (rooms 39) | 2025: ROI +32.9% (rooms 54)
+main      t3x4+8  2024: ROI +41.1% (rooms 39) | 2025: ROI -1.0% (rooms 54)
+main      top4x5  2024: ROI +43.2% (rooms 39) | 2025: ROI +14.3% (rooms 54)
+ALL       live20  2024: ROI +27.1% (rooms 84) | 2025: ROI -13.9% (rooms 113) | 2026: ROI +13.1% (rooms 38) | total +5.1%
+ALL       r_t3x4+8 2024: ROI +113.8% (rooms 84) | 2025: ROI +7.7% (rooms 113) | 2026: ROI +144.3% (rooms 38) | total +67.7%
+ALL       r_top20 2024: ROI +38.6% (rooms 84) | 2025: ROI +19.0% (rooms 113) | 2026: ROI +81.9% (rooms 38) | total +36.1%
+ALL       t3x4+8  2024: ROI +82.3% (rooms 84) | 2025: ROI -7.7% (rooms 113) | 2026: ROI +90.2% (rooms 38) | total +40.3%
+ALL       top4x5  2024: ROI +98.5% (rooms 84) | 2025: ROI +1.3% (rooms 113) | 2026: ROI +107.8% (rooms 38) | total +53.3%

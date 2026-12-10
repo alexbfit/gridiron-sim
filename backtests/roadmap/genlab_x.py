@@ -61,7 +61,8 @@ WEEKS = (3, 4, 5, 6, 8, 10, 11, 12)
 JOBS = [(W, s, 400) for W in WEEKS for s in (7, 11, 13, 17, 19)] + [(W, 7, 2000) for W in WEEKS] + [(W, s, 2000) for W in WEEKS for s in (11, 13)]
 if __name__ == "__main__":
     import glob
-    labs = sorted(int(os.path.basename(f)[4:-4]) for f in glob.glob("/home/user/labx/lab_*.pkl"))
+    KF = os.environ.get("LABX_KIND")
+    labs = sorted(int(os.path.basename(f)[4:-4]) for f in glob.glob("/home/user/labx/lab_*.pkl") if (not KF or KF in pickle.load(open(f, "rb")).get("kind", "")) and (not os.environ.get("LABX_FLAG") or pickle.load(open(f, "rb")).get(os.environ["LABX_FLAG"])))
     meths = sys.argv[1].split(",") if len(sys.argv) > 1 else ["avg"]; seeds = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else [7, 11, 13]
     NC = int(sys.argv[3]) if len(sys.argv) > 3 else 400; jobs = [(W, s_, NC, m) for m in meths for s_ in seeds for W in labs]
     with Pool(4) as pool: list(pool.imap_unordered(gen, jobs))

@@ -1,0 +1,19 @@
+/home/user/gridiron-sim/backtests/roadmap/../sabersim/injtags.py:22: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["use"] = d.targets.fillna(0) + np.where(d.position == "RB", d.carries.fillna(0), 0)
+/home/user/gridiron-sim/backtests/roadmap/../sabersim/injtags.py:22: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d["use"] = d.targets.fillna(0) + np.where(d.position == "RB", d.carries.fillna(0), 0)
+players proj>=5: 3661 promoted: 82
+                   n   err    own   real
+pb       prom                           
+(5, 8]   False  1162  0.33   1.32   1.32
+         True     30  1.71   2.62   3.18
+(8, 11]  False   854  0.08   3.23   3.86
+         True     20  3.26   8.47   9.35
+(11, 15] False   858  0.13   6.93   7.41
+         True     21  0.58  10.85   9.87
+(15, 40] False   705 -0.38  15.66  14.42
+         True     11  1.91  21.21  23.02
+promoted mean err +1.83 (se 0.90) vs others +0.08; real/pre-lock own ratio promoted 1.07 vs others 1.00
+n20: none expo 0.27 cap20 expo 0.24 | cap20 - none: gap -0.22 top5 -0.05 h1 -0.019 (slates with promoted 28)
+n50: none expo 0.25 cap20 expo 0.18 | cap20 - none: gap +0.60 top5 -0.45 h1 -0.075 (slates with promoted 28)
+t3x4+8: none expo 0.29 cap20 expo 0.29 | cap20 - none: gap +0.00 top5 +0.00 h1 +0.000 (slates with promoted 28)
