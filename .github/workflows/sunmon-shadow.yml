@@ -1,0 +1,57 @@
+name: sunmon-shadow
+
+# Q548: no-entry rank shadow for a side slate (research branch only). Re-runs the side-slate build on the slate that
+# side-slate already imported and simulated, once per rank key, WITHOUT --save: nothing is written to slate_lineups,
+# nothing is entered. Same flags as side-slate's build (seed 7), so the candidate pool matches the live build and only
+# the ranking key differs. Default keys: proj (the live Sun-Mon key since PR 23; a reproduction check against the
+# entered lineups) and k3 (the shadow arm "sunmon_k3_shadow"). Log lines: "SH <key> <i> proj <p> k3 <k> | id:name, ..."
+# for lineups #1-#11 (the t3x4+8 set). Run right after the live build, before lock.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slate_key:
+        description: "side slate key, e.g. DK-2026-14-sunmon"
+        required: true
+      ranks:
+        description: "comma-separated rank keys"
+        required: false
+        default: "proj,k3"
+
+permissions:
+  contents: read
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      KEY: ${{ github.event.inputs.slate_key }}
+      RANKS: ${{ github.event.inputs.ranks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Shadow builds (no --save)
+        run: |
+          case "$KEY" in DK-20[0-9][0-9]-[0-9][0-9]-[a-z0-9]*) ;; *) echo "bad slate key"; exit 1;; esac
+          case "$KEY" in *-main) echo "refusing: main slate"; exit 1;; esac
+          mkdir -p "$RUNNER_TEMP/sh"
+          SS=$(python jobs/ext_projections.py --slate-key "$KEY" --out-dir "$RUNNER_TEMP/sh" --json "$RUNNER_TEMP/sh/setup.json") || SS=""
+          echo "projection setup flags: ${SS:-<none: props + sim defaults>}"
+          for R in $(echo "$RANKS" | tr ',' ' '); do
+            echo "$R" | grep -Eq '^(k3|proj|p90|p98|p999|cvar995)$' || { echo "bad rank $R"; exit 1; }
+            python jobs/build_lineups.py --slate-key "$KEY" --contest gpp --n 50 --candidates 8 --stack 2 --bringback \
+              --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank "$R" $SS \
+              --json "$RUNNER_TEMP/sh/$R.json" > "$RUNNER_TEMP/sh/$R.log" 2>&1 || { tail -20 "$RUNNER_TEMP/sh/$R.log"; exit 1; }
+            python - "$RUNNER_TEMP/sh/$R.json" "$R" <<'PY'
+          import json, sys
+          d = json.load(open(sys.argv[1]))
+          for i, l in enumerate(d.get("lineups", [])[:11], 1):
+              ps = [f"{p.get('site_player_id') or p.get('id')}:{p.get('name') or p.get('player_name')}" for p in l.get("players", [])]
+              print(f"SH {sys.argv[2]} {i:2} proj {l.get('proj', 0):.2f} k3 {l.get('k3') or 0} | " + ", ".join(ps))
+          PY
+          done

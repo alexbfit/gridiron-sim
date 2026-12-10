@@ -3,6 +3,7 @@ and print the Q407 / Q424 review status and the Q432 Bayes room count.
 
   python backtests/live/clock.py add --week 14 --slate sunmon --standings contest-standings-<id>.zip [--fee 3] [--me ablakes524]
   python backtests/live/clock.py status
+  python backtests/live/clock.py shadow --week 14 --standings <zip> --log sunmon-shadow.log    (Q548 k3 shadow vs live)
 
 Per room: our entries' mean field percentile (share of the OTHER entries we beat, ties half; .5 = no edge), top-1% count,
 and ROI on the contest_sim "gpp" payout curve at the room's size and fee (an estimate: DK's real payout table isn't in
@@ -124,6 +125,64 @@ def arm_add(a):
         w = csv.DictWriter(f, fieldnames=ACOLS); w.writeheader(); w.writerows(R)
 
 
+def read_player_points(path):
+    """DK standings export, right-hand block: Player, Roster Position, %Drafted, FPTS (one row per player)."""
+    text = (zipfile.ZipFile(path).read([n for n in zipfile.ZipFile(path).namelist() if n.endswith(".csv")][0]).decode("utf-8-sig")
+            if path.endswith(".zip") else open(path, encoding="utf-8-sig").read())
+    pts = {}
+    for r in csv.reader(io.StringIO(text)):
+        if len(r) >= 11 and r[7].strip() and r[7].strip() != "Player":
+            try: pts[r[7].strip()] = float(r[10] or 0)
+            except ValueError: pass
+    return pts
+
+
+def read_sh(path, key):
+    """'SH <key> <i> proj .. k3 .. | id:name, ...' lines from the sunmon-shadow log, in rank order -> list of name lists."""
+    out = []
+    for line in open(path):
+        m = re.match(r"\s*(?:\S+\s+)?SH (\S+)\s+(\d+) .*?\| (.*)$", line.rstrip())
+        if m and m.group(1) == key:
+            out.append((int(m.group(2)), [x.split(":", 1)[1].strip() for x in m.group(3).split(", ")]))
+    return [n for _, n in sorted(out)]
+
+
+PLAN20 = (0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 4, 5, 6, 7, 8, 9, 10)   # t3x4+8
+
+
+def shadow_pct(lineups, pts, field_pts):
+    """Mean field percentile of the t3x4+8 20 built from these (ranked) lineups, vs the real field (ties half)."""
+    import bisect
+    asc = sorted(field_pts); n = len(asc); miss = set()
+    sc = []
+    for L in lineups:
+        for nm in L:
+            if nm not in pts: miss.add(nm)
+        sc.append(sum(pts.get(nm, 0.0) for nm in L))
+    pc = []
+    for i in PLAN20[:sum(1 for i in PLAN20 if i < len(sc))]:
+        lo = bisect.bisect_left(asc, sc[i]); hi = bisect.bisect_right(asc, sc[i])
+        pc.append((lo + 0.5 * (hi - lo)) / n)
+    return sum(pc) / len(pc), sc, miss
+
+
+def shadow(a):
+    """Q548: grade a no-entry rank shadow (default k3) next to the live entries on the same room's standings."""
+    rows = read_standings(a.standings); pts = read_player_points(a.standings)
+    live = grade(rows, a.me, a.fee)
+    fp = [p for _, _, p in rows]
+    sh, sc, miss = shadow_pct(read_sh(a.log, a.key), pts, fp)
+    rb = read_sh(a.log, a.rebuild) if a.rebuild else []
+    rbp = shadow_pct(rb, pts, fp)[0] if rb else float("nan")
+    if miss: print(f"WARNING: {len(miss)} shadow players not in the standings player list (scored 0): {sorted(miss)[:8]}")
+    d = sh - live["mean_pct"]
+    print(f"week {a.week} {a.slate}: live mean pct {live['mean_pct']:.3f} | {a.key} shadow {sh:.3f} (diff {d:+.3f}) | {a.rebuild} rebuild {rbp:.3f}")
+    a.arm, a.metric, a.value, a.baseline = a.arm or f"{a.slate}_{a.key}_shadow", "mean_pct", round(sh, 4), round(live["mean_pct"], 4)
+    a.verdict = "above" if d > 0 else "below"
+    a.note = f"paired diff {d:+.4f}; {a.rebuild} rebuild {rbp:.4f}; shadow best pts {max(sc):.2f}" if sc else ""
+    arm_add(a); arm_status()
+
+
 def arm_status():
     """Q454: pooled grade per arm and metric across weeks (mean of arm - baseline, weeks above baseline, verdict counts)."""
     if not os.path.exists(ARMS):
@@ -135,7 +194,11 @@ def arm_status():
         d = [float(r["value"]) - float(r["baseline"]) for r in rs if r["baseline"] not in ("", None)]
         v = {}
         for r in rs: v[r["verdict"]] = v.get(r["verdict"], 0) + 1
-        print(f"{arm:24} {met:14} weeks {len(rs):2}  mean diff {sum(d) / len(d) if d else float('nan'):+.3f}  above {sum(x > 0 for x in d)}/{len(d)}  {v}")
+        md = sum(d) / len(d) if d else float("nan")
+        se = (sum((x - md) ** 2 for x in d) / (len(d) - 1) / len(d)) ** .5 if len(d) > 1 else float("nan")
+        ci = f"  90% CI {md - 1.645 * se:+.3f}..{md + 1.645 * se:+.3f}" if len(d) > 1 else ""
+        flag = "  <-- shadow leads (CI above 0 after 8+ weeks): review the live key" if len(d) >= 8 and md - 1.645 * se > 0 else ""
+        print(f"{arm:24} {met:14} weeks {len(rs):2}  mean diff {md:+.3f}  above {sum(x > 0 for x in d)}/{len(d)}{ci}  {v}{flag}")
 
 
 def main():
@@ -149,6 +212,12 @@ def main():
     b.add_argument("--metric", required=True, help="e.g. top1_picks, mean_pct, roi"); b.add_argument("--value", type=float, required=True)
     b.add_argument("--baseline", type=float); b.add_argument("--verdict", default=""); b.add_argument("--note", default="")
     sp.add_parser("arms")
+    c = sp.add_parser("shadow", help="Q548: grade a no-entry rank shadow (sunmon-shadow log SH lines) vs the live entries in that room")
+    c.add_argument("--week", type=int, required=True); c.add_argument("--slate", default="sunmon"); c.add_argument("--standings", required=True)
+    c.add_argument("--log", required=True, help="sunmon-shadow job log (text with SH lines)"); c.add_argument("--key", default="k3")
+    c.add_argument("--rebuild", default="proj", help="the live key's rebuild in the same log (reproduction check); '' to skip")
+    c.add_argument("--arm", default="", help="default <slate>_<key>_shadow, e.g. sunmon_k3_shadow")
+    c.add_argument("--fee", type=float, default=3.0); c.add_argument("--me", default=os.environ.get("DK_USERNAME", "ablakes524"))
     args = ap.parse_args()
     if args.cmd == "status":
         return status()
@@ -156,6 +225,8 @@ def main():
         return arm_add(args)
     if args.cmd == "arms":
         return arm_status()
+    if args.cmd == "shadow":
+        return shadow(args)
     g = grade(read_standings(args.standings), args.me, args.fee)
     if args.winnings is not None:
         g["winnings"], g["winnings_src"] = args.winnings, "real"
