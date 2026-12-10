@@ -46,8 +46,4 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           SLATE: ${{ github.event.inputs.slate }}
           ENTRIES: ${{ github.event.inputs.entries }}
-        run: |
-          ARGS=""
-          if [ -n "$SLATE" ]; then ARGS="$ARGS --slate $SLATE"; fi
-          if [ -n "$ENTRIES" ]; then ARGS="$ARGS --entries $ENTRIES"; fi
-          python jobs/live_tracker.py $ARGS
+        run: python jobs/live_tracker.py --slate "$SLATE" --entries "$ENTRIES"

@@ -229,12 +229,13 @@ def track(client, slate, room, n_field, n_sims, seed, dry_run=False):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slate", action="append", default=[], help="slate_key; default: every slate whose games are on now")
-    ap.add_argument("--entries", type=int, default=0, help="room size for ranks (default by slate type: main 150000, sunmon 950)")
+    ap.add_argument("--entries", type=lambda v: int(v) if str(v).strip().isdigit() else 0, default=0, help="room size for ranks (default by slate type: main 150000, sunmon 950)")
     ap.add_argument("--field", type=int, default=4000)
     ap.add_argument("--sims", type=int, default=600)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
+    a.slate = [x.strip() for x in a.slate if x and x.strip()]     # the workflow passes empty inputs as ""
     client = get_client(need_write=not a.dry_run)
     now = dt.datetime.now(ET)
     q = client.table("slates").select("slate_id,slate_key,slate_type,game_ids").order("created_at", desc=True).limit(40)
