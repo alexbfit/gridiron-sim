@@ -20,7 +20,7 @@ def job(f):
     X0 = np.stack([np.asarray(lab["X"][k]["ss"], np.float32) for k in keys]); ppm = np.array([float(np.mean(lab["X"][k]["props"])) for k in keys])
     D = {"d0": X0, "d1": z["ss2"].T.astype(np.float32), "d2": z["ss3"].T.astype(np.float32)}
     for s in SEEDS:
-        g = f"{pdir}/genlab_{cid}_{s}_400_avg.pkl"
+        g = f"{pdir}/genlab_{cid}_{s}_400_avg{os.environ.get('PT', '')}.pkl"
         if not os.path.exists(g): continue
         L = [tuple(c) for c in pickle.load(open(g, "rb"))["cands"]]; Lj = np.array([[pos_[i] for i in c] for c in L]); A = np.array([sum(act(i) for i in c) for c in L])
         for dn, Xd in D.items():
