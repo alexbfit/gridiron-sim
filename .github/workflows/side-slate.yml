@@ -171,12 +171,14 @@ jobs:
             # Q495 (2024-25 Sun-Mon $3 20-max boards, 10k-draw lab): ranking by projected mean beat k3 in both years on two
             # projection sets (ppfix +55% vs +32% ROI, SS +82% vs +43%; field pct +.02 to +.04); less ceiling weight is better
             # in the ~2K-entry Sun-Mon field. Other side slates keep k3.
-            if [ "$GROUP" = "sunmon" ]; then RANK=proj; else RANK=k3; fi
+            # GROUP is the resolved DraftGroupId by now (Check inputs writes it to GITHUB_ENV), so test the raw input.
+            if [ "${{ github.event.inputs.group }}" = "sunmon" ]; then RANK=proj; else RANK=k3; fi
           fi
           echo "rank key: $RANK"
           python jobs/build_lineups.py --slate-key "$KEY" --contest gpp --n 50 --candidates 8 --stack 2 --bringback \
             --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank "$RANK" $SS \
-            --out "$RUNNER_TEMP/side/DK_${KEY}_lineups.csv" --json "$RUNNER_TEMP/side/DK_${KEY}_lineups.json" --save
+            --out "$RUNNER_TEMP/side/DK_${KEY}_lineups.csv" --json "$RUNNER_TEMP/side/DK_${KEY}_lineups.json" --save \
+            --own-out "$RUNNER_TEMP/side/DK_${KEY}_own.csv"
       - name: Print the lineups (cloud threads can't download artifacts)
         if: ${{ always() }}
         run: |
@@ -188,6 +190,12 @@ jobs:
               names = [p.get("name") or p.get("player_name") for p in l.get("players", [])]
               print(f"LU {i:2} proj {l.get('proj', l.get('mean', 0)):.2f} sal {l.get('salary', 0)} | " + ", ".join(map(str, names)))
           PY
+      - name: Print projected ownership (OWN lines; roadmap Q534, grade with jobs/own_grade.py after the contest)
+        if: ${{ always() }}
+        run: |
+          O="$RUNNER_TEMP/side/DK_${KEY}_own.csv"
+          [ -f "$O" ] || { echo "no ownership csv"; exit 0; }
+          sed 's/^/OWN /' "$O"
       - name: Entry files (t3x4+8 upload CSV) and the $3 20-max rooms for this draft group - nothing is entered
         if: ${{ always() }}
         run: |

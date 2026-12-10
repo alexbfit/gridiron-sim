@@ -33,7 +33,8 @@ def test_parse_and_diff():
 def test_redistribute_conserves_share_and_favours_position():
     p = NN.parse_dk_csv(slate("O"))
     proj = {k: 20.0 for k in p}
-    new = NN.redistribute(p, proj, {"1"})
+    assert NN.redistribute(p, proj, {"1"}) == {**proj, "1": 0.0}     # default: no spread (placeholder lost on hold-out)
+    new = NN.redistribute(p, proj, {"1"}, share=0.5)
     assert new["1"] == 0
     bos = [k for k in p if p[k]["team"] == "BOS" and k != "1"]
     assert abs(sum(new[k] - 20 for k in bos) - 10.0) < 1e-6        # half of 20 redistributed
@@ -77,3 +78,16 @@ def test_lobby_flags_small_slates(tmp_path):
     assert [x["games"] for x in g] == [3, 9] and g[0]["small"] and not g[1]["small"]
     assert [r["kind"] for r in g[0]["rooms"]] == ["20-max"] and g[1]["rooms"][0]["kind"] == "MME"
     assert "SMALL - play" in (tmp_path / "lobby.md").read_text()
+
+
+def test_uses_minutes_model_when_available(monkeypatch):
+    import types
+    fake = types.ModuleType("sports.nba_redistribute")
+    fake.redistribute = lambda rows, out: {r["id"]: ((0.0, 0.0) if r["id"] in out else (r["minutes"], r["proj"] + 1)) for r in rows}
+    monkeypatch.setitem(sys.modules, "sports.nba_redistribute", fake)
+    p = NN.parse_dk_csv(slate("O"))
+    proj = {k: 20.0 for k in p}
+    new = NN.redistribute(p, proj, {"1"}, minutes={k: 30.0 for k in p})
+    assert new["1"] == 0 and new["2"] == 21.0
+    assert NN.redistribute(p, proj, {"1"})["2"] == 20.0          # no minutes column -> model not used
+    assert NN.redistribute(p, proj, {"1"}, minutes={k: 0.0 for k in p})["2"] == 20.0   # blank column -> not used
