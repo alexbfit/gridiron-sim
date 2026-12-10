@@ -1,0 +1,40 @@
+name: pool-watch-test
+on:
+  push:
+    branches: [claude/project-thread-hnk60b]
+    paths: [.github/workflows/pool-watch-test.yml]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: wk13 replay (dry)
+        run: python jobs/pool_watch.py --dry-run --now 2026-12-06T09:00 --horizon 8
+      - name: live board + Sleeper probe (wk14 main)
+        run: |
+          cd jobs && python - <<'PY'
+          import datetime as dt
+          import pool_watch as pw
+          from fetch_dk_salaries import list_groups
+          from zoneinfo import ZoneInfo
+          now = dt.datetime.now(ZoneInfo("America/New_York"))
+          gs = list_groups()
+          for suf in ("main", "sunmon", "early"):
+              dg = pw.draft_group(f"DK-2026-14-{suf}", gs, now)
+              b = pw.dk_board(dg) if dg else {}
+              st = {}
+              for v in b.values(): st[v["status"] or "-"] = st.get(v["status"] or "-", 0) + 1
+              print(suf, dg, len(b), st)
+          f = pw.iw_get_json(pw.SLEEPER)
+          s = pw.starters_from_feed(f, {"NE", "MIN"})
+          print("starters NE/MIN:", len(s), sorted((x["team"], x["position"]) for x in s))
+          PY
