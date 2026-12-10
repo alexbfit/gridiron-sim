@@ -23,10 +23,10 @@ for w in WF:
 R = pd.DataFrame(rows).sort_values("ts").drop_duplicates(["ts", "remaining"]).reset_index(drop=True)
 R["ts"] = pd.to_datetime(R.ts, utc=True); R = R.sort_values(["ts", "remaining"], ascending=[True, False]).reset_index(drop=True)
 # logs flush a job's lines in the same second out of order, so burn = drop in the running minimum within a billing period;
-# a rise of 1,000+ is a reset / new plan period (11/28 went 10 -> 19,998)
+# a rise of 300+ is a reset or a new key (Nov: a fresh 500-credit key most Sundays; 11/28 a 20K plan; 12/1 its monthly reset)
 mn, burn, reset = None, [], []
 for v in R.remaining:
-    if mn is None or v > mn + 1000: burn.append(0); reset.append(mn is not None); mn = v
+    if mn is None or v > mn + 300: burn.append(0); reset.append(mn is not None); mn = v
     else: burn.append(max(0, mn - v)); reset.append(False); mn = min(mn, v)
 R["burn"] = burn; R["reset"] = reset
 R.to_csv(f"{OUT}/odds_credits.csv", index=False)
