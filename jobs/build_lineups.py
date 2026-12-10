@@ -806,6 +806,9 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
             if i not in locks and (usage[i] >= max(1, round(args.max_exp * n_cand)) or (qcap and usage[i] >= max(1, round(qcap * n_cand)))):
                 blocked.add(i)
     key = "p50" if args.contest == "cash" else getattr(args, "rank", "p90")
+    if key == "p999" and matrix and len(next(iter(matrix.values()))) < 5000:
+        log(f"WARNING: --rank p999 on only {len(next(iter(matrix.values())))} sim draws (the stored matrix, not --matrix full): "
+            "the 99.9th percentile is then the 2nd-3rd best draw, a noisy key")
     if use_ev:
         from contest_sim import evaluate, sample_field
         rng = np.random.default_rng(args.seed)
