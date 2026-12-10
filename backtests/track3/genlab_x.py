@@ -1,4 +1,4 @@
-"""Q506: genlab_k with env ARM = z30 | z50 (jitter .30/.50) | low2 (2+ players under 5% projected own) | off5 | off10 (proj total <= proj-optimum - 5/10) | Q513 stacks: qb1 (QB+1 ok), bb0 (no bring-back), qb3 (QB+3), bb2 (2 bring-backs), mini (a second team with 3+ players) | Q514: cov05 / cov10 (objective + lambda x sum of same-game pair covariances, linearized). Output _<ARM>.pkl. T3-75 helper: offline builder copy on the SaberSim Milly labs (lab_<cid>.pkl); W = contest id; argv: means (ss,props,avg) seeds.
+"""Q506: genlab_k with env ARM = core2/core1 (Q529: <=2 / <=1 of the 5 most-owned) | ens/ens5 (Q527: team-correlated mean-error ensemble) | z30 | z50 (jitter .30/.50) | low2 (2+ players under 5% projected own) | off5 | off10 (proj total <= proj-optimum - 5/10) | Q513 stacks: qb1 (QB+1 ok), bb0 (no bring-back), qb3 (QB+3), bb2 (2 bring-backs), mini (a second team with 3+ players) | Q514: cov05 / cov10 (objective + lambda x sum of same-game pair covariances, linearized). Output _<ARM>.pkl. T3-75 helper: offline builder copy on the SaberSim Milly labs (lab_<cid>.pkl); W = contest id; argv: means (ss,props,avg) seeds.
 T3-55 helper: roadmap/gen.py (offline builder generator, RM3) with the candidate randomness z as a 4th job field.
 Offline copy of the builder's candidate generator (jobs/build_lineups.py build loop) for the roadmap track, since the
 lab can't reach the database. Per candidate: score = (0.6*proj + 0.4*sim_p85) * (1 + 0.15*N(0,1)*sim_sd/proj), MILP with
@@ -12,6 +12,7 @@ from scipy.optimize import milp, LinearConstraint, Bounds
 from scipy.sparse import csr_matrix, vstack, hstack
 from multiprocessing import Pool
 LABD = os.environ.get("LABD", "/home/user/labx"); C = paths.cache("weekly"); OUTD = LABD + "/gen"; os.makedirs(OUTD + "/lab", exist_ok=True); ARM = os.environ.get("ARM", "live")
+SLOW = {"mip_rel_gap": 0.002, "time_limit": 20.0} if ARM in ("mini", "cov05", "cov10", "bb2", "qb3") else {}   # these stall HiGHS (1000s+/lab); near-optimal is fine for an arm test
 
 def gen(arg):
     W, seed, n_cand = arg[:3]; meth = arg[3]; z = {"z30": .30, "z50": .50}.get(ARM, .15); f = f"{OUTD}/lab/genlab_{W}_{seed}_{n_cand}_{meth}_{ARM}.pkl"
@@ -35,6 +36,9 @@ def gen(arg):
     if ARM == "low2":
         ow = np.array([float(P[i].get("own")) if P[i].get("own") == P[i].get("own") and P[i].get("own") is not None else 0.0 for i in ids])
         R.append((ow < 5).astype(float)); rl.append(2); rh.append(np.inf)
+    if ARM in ("core2", "core1"):   # Q529 core-cap: at most 2 (1) of the field's 5 most-owned players per lineup
+        ow = np.array([float(P[i].get("own")) if P[i].get("own") == P[i].get("own") and P[i].get("own") is not None else 0.0 for i in ids])
+        R.append(np.isin(np.arange(n), np.argsort(-ow)[:5]).astype(float)); rl.append(0); rh.append(2 if ARM == "core2" else 1)
     if ARM in ("off5", "off10"):
         Rt = csr_matrix(np.array(R)); r0 = milp(-proj, constraints=LinearConstraint(Rt, np.array(rl, float), np.array(rh, float)), integrality=np.ones(n), bounds=Bounds(0, 1))
         R.append(proj.copy()); rl.append(-np.inf); rh.append(float(proj @ (r0.x > .5)) - (5.0 if ARM == "off5" else 10.0))
@@ -62,10 +66,13 @@ def gen(arg):
         ub[usage >= ucap] = 0; rng = np.random.default_rng(seed * 7919 + len(out)); print(f"  resume wk{W} seed {seed} n {n_cand} at {len(out)}", flush=True)
     for k in range(len(out), n_cand):
         sc = base * (1 + z * rng.standard_normal(n) * sd / np.maximum(proj, 1))
+        if ARM in ("ens", "ens5"):   # Q527 projection-world ensemble: mean error .3 (.5) x sim sd, half of it a team-level shock
+            tm = {t: rng.standard_normal() for t in set(team)}; ze = .3 if ARM == "ens" else .5
+            sc = base + ze * sd * (np.sqrt(.5) * rng.standard_normal(n) + np.sqrt(.5) * np.array([tm[t] for t in team]))
         act = []
         while True:   # lazy min-uniq: add only the prior candidates the current solution overlaps too much
             A = vstack([A0] + ([csr_matrix(np.array([pad(prior[j]) for j in act]))] if act else [])); lo = np.concatenate([rl, np.full(len(act), -np.inf)]); hi = np.concatenate([rh, np.full(len(act), mu)])
-            r = milp(-np.r_[sc, xobj], constraints=LinearConstraint(A, lo, hi), integrality=np.ones(n + m), bounds=Bounds(0, np.r_[ub, np.ones(m)]))
+            r = milp(-np.r_[sc, xobj], constraints=LinearConstraint(A, lo, hi), integrality=np.ones(n + m), bounds=Bounds(0, np.r_[ub, np.ones(m)]), options=SLOW)
             if r.x is None: break
             xx = (r.x[:n] > .5).astype(float); bad = [j for j, pv in enumerate(prior) if pv @ xx > mu and j not in act]
             if not bad: break

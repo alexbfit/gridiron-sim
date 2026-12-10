@@ -27,6 +27,7 @@ rows = []
 for c in sorted(os.path.basename(f)[4:-4] for f in glob.glob("/home/user/t375pa/lab_*.pkl")):
     l = pickle.load(open(f"{LD}/lab_{c}.pkl", "rb")); cid = int(l["cid"]); dt = str(l["date"])[:10]
     pf = f"/home/user/lb/pa/contest_{pa.loc[dt, 'contest_id']}.npz" if dt in pa.index else ""
+    pay = np.load(pf)["pay"] if os.path.exists(pf) else None
     pts = np.sort(np.load(pf)["pts"])[::-1] if os.path.exists(pf) else np.sort(np.asarray(l["pts"]))[::-1]; p10, p100 = (pts[9], pts[99]) if os.path.exists(pf) else (np.nan, np.nan)
     Hm = H.get(cid, np.nan); m01 = l["top01"]
     pct = lambda x: 100 * (1 - np.searchsorted(-pts, -np.asarray(x), side="left") / len(pts))
@@ -43,11 +44,24 @@ for c in sorted(os.path.basename(f)[4:-4] for f in glob.glob("/home/user/t375pa/
             r = dict(cid=cid, yr=dt[:4], arm=a, seed=s, n=len(L), best=A.max(), p10=p10, gapH=A.max() - Hm, cov01m=int(A.max() >= m01), cov10=float((A >= p10).any()) if p10 == p10 else np.nan, cov100=float((A >= p100).any()) if p100 == p100 else np.nan, n100=int((A >= p100).sum()))
             for t, MM in Ms.items():
                 T = tot(L, MM); k3s = T.mean(0) + 3 * T.std(0); r[f"g10_{t}"] = float(A[greedy(T >= T.max(1).mean(), k3s)].max() - p10); r[f"q4_{t}"] = float(A[q4(L, k3s, Pl)].max() - p10)
+                mp_ = np.sort(np.asarray(l["pts"]))[::-1]; kk_ = select(L, k3s, 50)
+                for sn, ix in (("q4", q4(L, k3s, Pl)), ("t3", np.r_[np.repeat(np.asarray(kk_[:3]), 4), np.asarray(kk_[3:11])])):   # same counts on the Milly board (all 32 labs)
+                    rk = np.searchsorted(-mp_, -A[ix], side="left"); r[f"{sn}m01_{t}"] = int((rk < max(int(.001 * len(mp_)), 1)).sum()); r[f"{sn}m100_{t}"] = int((rk < 100).sum())
+                if pay is not None:   # Q592 primary: real-board top-end counts / top-0.1% $ for the q4 20 and the t3x4+8 20 (copies count)
+                    kk = select(L, k3s, 50); n01 = max(int(.001 * len(pts)), 1)
+                    for sn, ix in (("q4", q4(L, k3s, Pl)), ("t3", np.r_[np.repeat(np.asarray(kk[:3]), 4), np.asarray(kk[3:11])])):
+                        rk = np.searchsorted(-pts, -A[ix], side="left")
+                        for nm, cut in (("c10", 10), ("c100", 100), ("c01", n01)): r[f"{sn}{nm}_{t}"] = int((rk < cut).sum())
+                        r[f"{sn}pay01_{t}"] = float(pay[rk[rk < n01]].sum())
                 for rk, sc in (("", T.mean(0) + 3 * T.std(0)), ("q", np.quantile(T, .999, axis=0))):
                     kept = select(L, sc, 50); ka = A[kept]
                     e = np.r_[np.repeat(ka[:3], 4), ka[3:11]]; r[f"{rk}pct_{t}"] = float(pct(e).mean()); r[f"{rk}e100_{t}"] = int((e >= p100).any())
             rows.append(r)
 R = pd.DataFrame(rows); R["gap"] = R.best - R.p10; R["pct"] = R[[c for c in R if c.startswith("pct_")]].mean(1); R["e100"] = R[[c for c in R if c.startswith("e100_")]].mean(1); R["qpct"] = R[[c for c in R if c.startswith("qpct_")]].mean(1); R["qe100"] = R[[c for c in R if c.startswith("qe100_")]].mean(1); R["g10"] = R[[c for c in R if c.startswith("g10_")]].mean(1); R["q4"] = R[[c for c in R if c.startswith("q4_")]].mean(1)
+for sn in ("q4", "t3"):
+    for nm in ("c10", "c100", "c01", "pay01", "m01", "m100"):
+        cs = [c for c in R if c.startswith(f"{sn}{nm}_")]
+        if cs: R[f"{sn}{nm}"] = R[cs].mean(1)
 R.to_pickle(os.environ.get("OUT", "/home/user/q506.pkl"))
 for yr in ("2024", "2025", "all"):
     r = R if yr == "all" else R[R.yr == yr]
