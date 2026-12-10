@@ -65,7 +65,7 @@ def job(arg):
                 if len(k50) < 20: continue
                 for pl, ix in PL.items():
                     a = A[np.array(k50[:20])][ix]
-                    for pts, pay in bds: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, draw=dn, means=mn, plan=pl, prize=prize(a, pts, pay).sum(), cost=60.0, mp=pct(a, pts).mean()))
+                    for pts, pay in bds: rows.append(dict(kind=kind, yr=str(lab["date"])[:4], date=str(lab["date"]), seed=s, draw=dn, means=mn, plan=pl, prize=prize(a, pts, pay).sum(), cost=60.0, mp=pct(a, pts).mean(), n=len(pts)))
     return rows
 if __name__ == "__main__":
     rows = []
