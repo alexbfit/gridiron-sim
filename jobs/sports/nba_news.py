@@ -176,17 +176,26 @@ def summarize_lobby(data: dict, day: dt.date, small: int = SMALL_GAMES) -> list[
     return out
 
 
+def room_tag(small: bool, kind: str) -> str:
+    """Backtest verdict for a room (ledger-nba N24/N32, hold-out 2025-27)."""
+    if not small:
+        return "-"
+    return {"MME": "TARGET", "small": "TARGET", "20-max": "weak (lottery)", "SE": "no top end"}.get(kind, "-")
+
+
 def lobby_md(day: dt.date, groups: list[dict]) -> str:
     lines = [f"# NBA lobby {day} (pulled {dt.datetime.now(ET):%I:%M %p ET})", "",
-             f"Backtests (ledger-nba N17/N24): our edge is on slates of <= {SMALL_GAMES} games; 8+ game slates lost in every room.", ""]
+             f"Backtests (ledger-nba N17/N24): our edge is on slates of <= {SMALL_GAMES} games; 8+ game slates lost in every room.",
+             f"Top-end odds per $ (N32, hold-out): on <= {SMALL_GAMES}-game slates, MME and small (<= 5 max) rooms give the most $5K+ hits per fee; 6-20-max rooms were a lottery; SE had no $1K+ hits.", ""]
     if not any(g["small"] for g in groups):
         lines += [f"**No Classic slate with <= {SMALL_GAMES} games today.**", ""]
     for g in groups:
         tag = "SMALL - play" if g["small"] else ("8+ games - skip" if g["games"] >= 8 else "5-7 games")
         lines += [f"## group {g['group']}: {g['games']} games {g['suffix']} - starts {dt.datetime.fromisoformat(g['start']):%I:%M %p ET} - {tag}", ""]
         if g["rooms"]:
-            lines += ["| fee | room | size | max | entered | name |", "|---|---|---|---|---|---|"]
-            lines += [f"| ${r['fee']:g} | {r['kind']} | {r['size']:,} | {r['max_entries']} | {r['entered'] or 0:,} | {r['name']} |" for r in g["rooms"][:25]]
+            lines += ["| fee | room | size | max | entered | backtest | name |", "|---|---|---|---|---|---|---|"]
+            rooms = sorted(g["rooms"], key=lambda r: room_tag(g["small"], r["kind"]) != "TARGET")
+            lines += [f"| ${r['fee']:g} | {r['kind']} | {r['size']:,} | {r['max_entries']} | {r['entered'] or 0:,} | {room_tag(g['small'], r['kind'])} | {r['name']} |" for r in rooms[:25]]
         else:
             lines.append("(no GPP rooms posted)")
         lines.append("")

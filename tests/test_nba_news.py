@@ -93,6 +93,11 @@ def test_uses_minutes_model_when_available(monkeypatch):
     assert NN.redistribute(p, proj, {"1"}, minutes={k: 0.0 for k in p})["2"] == 20.0   # blank column -> not used
 
 
+def test_room_tag():
+    assert NN.room_tag(True, "MME") == "TARGET" and NN.room_tag(True, "small") == "TARGET"
+    assert NN.room_tag(True, "SE") == "no top end" and NN.room_tag(False, "MME") == "-"
+
+
 def test_p_play_table():
     assert NN.p_play("", 3) is None
     assert NN.p_play("Q", 0.2) == 0.78 and NN.p_play("Q", 12) == 0.80
