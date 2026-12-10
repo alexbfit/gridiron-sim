@@ -33,6 +33,10 @@ def all_arms(L, T, P, A, pts, pay, rng, meta):
         out.append(dict(meta, arm=arm, nrand=NR, **m))
     return out
 def job(f):
+    pf = f"/home/user/q182/q601parts/{os.path.basename(f)}"
+    if os.path.exists(pf): return pickle.load(open(pf, "rb"))
+    rows = job_(f); os.makedirs(os.path.dirname(pf), exist_ok=True); pickle.dump(rows, open(pf + ".part", "wb")); os.replace(pf + ".part", pf); return rows
+def job_(f):
     lab = pickle.load(open(f, "rb")); rows = []; dd, pdir = "/home/user/q516/draws_b", "/home/user/t375p/pools"
     cid = str(lab["cid"]); P = lab["P"]; keys = list(P); pos_ = {k: j for j, k in enumerate(keys)}; me = d[d.contest_id == cid]
     if not len(me) or not os.path.exists(f"{dd}/draws_{cid}.npz"): return rows
