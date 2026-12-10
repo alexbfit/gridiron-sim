@@ -488,6 +488,32 @@ def lineup_stats(ids, byid, proj, own, matrix):
     return out
 
 
+LAST_COVER_T, LAST_COVER_HIT = 0.0, 0.0
+
+
+def cover_order(lineups, matrix, proj, byid, n):
+    """Greedy top-end set (roadmap Q550): t = mean over draws of the best candidate total; each step adds the candidate covering
+    the most draws not yet covered where its total >= t (ties keep the input order, i.e. --rank). Returns the picks in order."""
+    global LAST_COVER_T, LAST_COVER_HIT
+    ndraw = len(next(iter(matrix.values())))
+    T = np.zeros((ndraw, len(lineups)), dtype=np.float32)
+    for j, L in enumerate(lineups):
+        for i in L["ids"]:
+            a = matrix.get(i)
+            T[:, j] += a if a is not None else np.float32(proj(byid[i]))
+    t = float(T.max(1).mean())
+    H = T >= t
+    cov, out = np.zeros(ndraw, bool), []
+    tie = -np.arange(len(lineups)) * 1e-6        # earlier (better --rank) wins ties
+    for _ in range(min(n, len(lineups))):
+        g = (H & ~cov[:, None]).sum(0) + tie
+        g[out] = -np.inf
+        j = int(np.argmax(g))
+        out.append(j); cov |= H[:, j]
+    LAST_COVER_T, LAST_COVER_HIT = t, float(cov.mean())
+    return [lineups[j] for j in out]
+
+
 def _kickoff(p):
     """Kickoff from the DraftKings game string ('BUF@NE 12/06/2026 04:25PM ET'); unknown sorts earliest (no change)."""
     m = re.search(r"(\d{2}/\d{2}/\d{4}) (\d{2}:\d{2}[AP]M)", p.get("game_info") or "")
@@ -602,6 +628,12 @@ def parse_args(argv=None):
                     help="gpp candidate ranking key from the sim: p90 (default), p98 (fatter tail), k3 (mean + 3 sd: the smoothed "
                          "top end, for top-3 hunting), p999 (99.9th percentile: the big-hit key, roadmap Q508), "
                          "cvar995 (mean of the top 0.5%%: steadier tail key, main Q512), proj")
+    ap.add_argument("--select", choices=["rank", "cover"], default="rank",
+                    help="gpp order of the kept lineups. rank (default): by --rank. cover: the first --cover-n are picked greedily from "
+                         "all candidates, each adding the most sim draws not yet covered where its total >= t, t = the candidates' mean "
+                         "per-draw best total (ties by --rank); the rest follow by --rank. Roadmap Q550/Q554: on the 2024-25 Play-Action "
+                         "boards the best entry landed ~6-9 pts closer to the real 10th than the --rank k3 top 20, in both years")
+    ap.add_argument("--cover-n", type=int, default=20, help="--select cover: how many lineups the greedy picks (the PA's 20)")
     ap.add_argument("--objective", choices=["default", "ev"], default="default",
                     help="ev: rank candidates by expected payout vs a simulated field (gpp only)")
     ap.add_argument("--entries", type=int, default=200000, help="contest size for --objective ev")
@@ -831,6 +863,12 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         lineups.sort(key=lambda L: (-L[key], -L["ev"]))
     elif matrix:
         lineups.sort(key=lambda L: -L.get(key, L["proj"]))
+    cover = []
+    if getattr(args, "select", "rank") == "cover" and args.contest == "gpp" and matrix and not use_ev and len(lineups) > 1:
+        cover = cover_order(lineups, matrix, proj, byid, min(getattr(args, "cover_n", 20), args.n))
+        lineups = cover + [L for L in lineups if not any(L is c for c in cover)]
+        log(f"--select cover: greedy top-end {len(cover)} from {len(lineups)} candidates (t = mean per-draw best {LAST_COVER_T:.1f}, "
+            f"{LAST_COVER_HIT:.1%} of draws covered); the rest follow by --rank {key}")
     cap, used, kept = max(1, int(np.ceil(args.max_exp * args.n))), {}, []
     def take(L):
         kept.append(L)
@@ -881,6 +919,12 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         if matrix and len(kept) > args.n - short:
             key2 = "p50" if args.contest == "cash" else getattr(args, "rank", "p90")
             kept.sort(key=lambda L: -L.get(key2, L["proj"]))
+    if cover:
+        # greedy picks keep their greedy order at the top (#1..#cover-n), whatever the fill pass re-sorted
+        first = [c for c in cover if any(c is L for L in kept)]
+        kept = first + [L for L in kept if not any(L is c for c in first)]
+        if len(first) < len(cover):
+            log(f"--select cover: {len(cover) - len(first)} greedy picks dropped by the exposure cap (--max-exp)")
     lineups = kept
     # leverage = your exposure - projected field ownership. Positive = a stand, negative = a fade.
     exp = {}

@@ -363,3 +363,21 @@ def test_build_gpp_own_out_writes_projected_ownership(db, monkeypatch, tmp_path)
     for r in rows:
         tot[r["position"]] += float(r["own_h2"])
     assert 90 < tot["QB"] < 101 and 330 < tot["WR"] < 341
+
+
+def test_build_gpp_select_cover_puts_the_greedy_top_end_first(db, monkeypatch, tmp_path):
+    """--select cover (roadmap Q550): #1-#20 are the greedy top-end picks (distinct, valid), #21-#50 follow by --rank k3."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    js = tmp_path / "cover.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--select", "cover", "--json", str(js)], monkeypatch) == 0
+    lineups = json.load(open(js))["lineups"]
+    assert len(lineups) == 50 and len({tuple(sorted(L["ids"])) for L in lineups}) == 50
+    b = board(db)
+    for L in lineups:
+        check_lineup(L["ids"], b, stack=2, max_te=1)
+    tail = [L["k3"] for L in lineups[20:]]
+    assert tail == sorted(tail, reverse=True)
+    js2 = tmp_path / "rank.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(js2)], monkeypatch) == 0
+    ranked = json.load(open(js2))["lineups"]
+    assert [L["ids"] for L in lineups[:20]] != [L["ids"] for L in ranked[:20]], "cover should change the top 20"

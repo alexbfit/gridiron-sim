@@ -24,3 +24,15 @@ def test_cvar995_is_mean_of_top_half_percent():
     tot = np.sort(sum(m[str(i)] for i in range(9)))
     assert abs(out["cvar995"] - float(tot[-50:].mean())) < 0.11
     assert out["cvar995"] > out["p98"]
+
+
+def test_cover_order_prefers_draw_coverage_over_rank():
+    """Two near-copies that boom in the same draws vs. one that booms elsewhere: the greedy takes the best, then the other one."""
+    n = 1000
+    base = np.zeros(n, np.float32); boomA = base.copy(); boomA[:100] = 50; boomB = base.copy(); boomB[500:580] = 50
+    m = {"a": boomA, "a2": boomA * 0.99, "b": boomB, "x": np.full(n, 10, np.float32)}
+    byid = {k: {"site_player_id": k, "salary": 1, "proj": 1.0} for k in m}
+    L = [{"ids": ["a", "x"]}, {"ids": ["a2", "x"]}, {"ids": ["b", "x"]}]
+    out = b.cover_order(L, m, lambda p: p["proj"], byid, 2)
+    assert [o["ids"][0] for o in out] == ["a", "b"]
+    assert b.LAST_COVER_HIT == 0.18
