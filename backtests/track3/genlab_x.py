@@ -23,6 +23,9 @@ def gen(arg):
     pos = np.array([P[i]["pos"] for i in ids]); sal = np.array([float(P[i]["salary"]) for i in ids]); team = np.array([P[i]["team"] for i in ids])
     opp = np.array([P[i]["opp"] for i in ids]); game = np.array([P[i]["game"] for i in ids]); proj = np.array([P[i]["proj"] for i in ids])
     p85 = np.percentile(X, 85, 0); sd = X.std(0); base = 0.6 * proj + 0.4 * p85
+    if ARM in ("fill95", "fill95h"):   # T3-172: cheap fill-ins ($4-7K WR/RB/TE) scored by ceiling (p95) instead of mean
+        p95 = np.percentile(X, 95, 0); fm = np.isin(pos, ["WR", "RB", "TE"]) & (sal >= 4000) & (sal <= 7000); wv = .7 if ARM == "fill95" else .4
+        base = np.where(fm, (1 - wv) * proj + wv * p95 * (proj.sum() and (0.6 * proj + 0.4 * p85)[fm].sum() / max(((1 - wv) * proj + wv * p95)[fm].sum(), 1e-9)), base)
     R = [np.ones(n), sal] + [(pos == p).astype(float) for p in ("QB", "RB", "WR", "TE", "DST")]; rl = [9, 0, 1, 2, 3, 1, 1]; rh = [9, 50000, 1, 3, 4, o.get("max_te", 2), 1]
     for g in set(game): R.append((game == g).astype(float)); rl.append(0); rh.append(8)
     for q in np.nonzero(pos == "QB")[0]:

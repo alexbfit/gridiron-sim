@@ -24,9 +24,9 @@ for W in range(3, 14):
         lab = pickle.load(open(f"/home/user/lab26_{sd}/lab_{W}.pkl", "rb")); Pl = lab["P"]
         def A(c): return sum(ra.get(i, Pl[i]["act"] or 0) for i in c)
         for a in ARMS:
-            f = f"/home/user/lab26_{sd}/gen/lab/genlab_{W}_7_400_{a}_live.pkl"
+            f = f"/home/user/lab26_{sd}/gen/lab/genlab_{W}_7_400_{a.split(':')[0]}_{(a.split(':')+['live'])[1]}.pkl"
             if not os.path.exists(f): continue
-            L = pickle.load(open(f, "rb"))["cands"]; M = {i: lab["X"][i][a] for i in lab["X"]}
+            L = pickle.load(open(f, "rb"))["cands"]; M = {i: lab["X"][i][a.split(":")[0]] for i in lab["X"]}
             T = tot(L, M); k3 = T.mean(0) + 3 * T.std(0); av = np.array([A(c) for c in L]); kk = select(L, k3, 50)
             row = dict(W=W, seed=sd, arm=a, gap10=av.max() - t10, pool01=int((av >= t01).sum()), pool1=int((av >= t1).sum()))
             for sn, ix_ in (("q4", q4(L, k3, Pl)), ("t3", np.r_[np.repeat(np.asarray(kk[:3]), 4), np.asarray(kk[3:11])])):
