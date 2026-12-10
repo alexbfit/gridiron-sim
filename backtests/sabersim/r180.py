@@ -10,6 +10,7 @@ from select_lab import pick
 from near28 import near_multi
 import sdload
 from sdload import norm, NICK
+from cover import hits, cover_pick
 def cpt3(order, z):
     out, seen = [], set()
     for j in order:
@@ -44,11 +45,12 @@ for z in Z:
         X = v["X"][:, keepk]; L, sal = replay.enumerate_lineups(pl, 0); kp = sal >= min(42000, sal.max() - 8000); L, sal = L[kp], sal[kp]
         mu = np.array([p["proj"] for p in pl], np.float32); zz = dict(L=L, sal=sal, mean=1.5 * mu[L[:, 0]] + mu[L[:, 1:]].sum(1))
         lg = (zz["mean"] - zz["mean"].max()) / 4.0 - (50000 - sal) / 1000 * 1.0; pf = np.exp(lg - lg.max()); pf /= pf.sum()
-        nr, _ = near_multi(X, L, fracs=(.97,)); o97 = np.lexsort((-zz["mean"], -nr[.97].astype(float))); cache[ck] = (L, zz, pf, o97)
-    L, zz, pf, o97 = cache[ck]; ac = np.array(act, np.float32); A = 1.5 * ac[L[:, 0]] + ac[L[:, 1:]].sum(1); NF = z["NF"]
+        nr, _ = near_multi(X, L, fracs=(.97,)); o97 = np.lexsort((-zz["mean"], -nr[.97].astype(float))); cache[ck] = (L, zz, pf, o97, hits(X, L, o97))
+    L, zz, pf, o97, (cand, H) = cache[ck]; ac = np.array(act, np.float32); A = 1.5 * ac[L[:, 0]] + ac[L[:, 1:]].sum(1); NF = z["NF"]
     fee, mx, name = FEE.get(z["cid"], (0, 0, "?"))
     sets = {f"{n} near97": pick(o97, zz, None, n, min_uniq=1) for n in (3, 20, 150)}
     sets.update({f"{n} cap5": pick(o97, zz, None, n, min_uniq=1, mask=pf * NF <= 5) for n in (3, 20, 150)}); sets["3 cpt3"] = cpt3(o97, zz)
+    sets.update({f"{n} g1.0": cover_pick(cand, H, L, n) for n in (3, 20, 150)})  # Q576: roadmap g1.0 cover
     fA = z["pts"]; pay = np.concatenate([z["pay"], np.zeros(200)]); cp = np.concatenate([[0], np.cumsum(pay)])
     top = fA[0]; ntop = int((np.abs(fA - top) < .005).sum()); undup1 = float(z["pay"][:ntop].sum())
     print(f"{z['cid']} {z['slate'][11:50]:40} {name[:46]:46} ${fee} max{mx} NF {NF} 1st {top:.2f} x{ntop} realized1st ${z['pay'][0]:.0f} (pool for 1st-tie ${undup1:.0f}); n players {len(pl)}/{len(v['pl'])}; best possible {A.max():.2f}", flush=True)
@@ -56,6 +58,11 @@ for z in Z:
         Ap = A[np.asarray(p)]; above = np.searchsorted(-fA, -Ap - 0.005, side="right"); tie = np.searchsorted(-fA, -Ap + 0.005, side="right") - above
         prize = (cp[np.minimum(above + tie + 1, len(cp) - 1)] - cp[np.minimum(above, len(cp) - 1)]) / (tie + 1)
         res[k].append(dict(cid=z["cid"], NF=NF, fee=fee, mx=mx, best=int(above.min()) + 1, maxprize=float(prize.max()), prize=float(prize.sum()), n=len(p),
-                           top1=int((above < .01 * NF).sum()), solo3=int(((above < 3) & (tie == 0)).any())))
+                           top1=int((above < .01 * NF).sum()), solo3=int(((above < 3) & (tie == 0)).any()), solo1=int(((above == 0) & (tie == 0)).any()),
+                           top3=int((above < 3).any()), top10=int((above < 10).any())))
         print(f"   {k:12} best {int(above.min()) + 1:7}  top1% {res[k][-1]['top1']:4}  max single prize ${prize.max():8.0f}  total ${prize.sum():8.0f}", flush=True)
-pickle.dump(dict(res), open(os.path.join(sdload.CACHE, "r180.pkl"), "wb"))
+pickle.dump(dict(res), open(os.path.join(sdload.CACHE, os.environ.get("OUTPKL", "r180.pkl")), "wb"))
+print("summary per room-week (real field, real tie-split payouts): mean max single prize | P(max >= $1K) | P(solo 1st) | P(any top 3) | P(any top 10) | mean total prize / cost")
+for k in sorted(res, key=lambda k: (int(k.split()[0]), k)):
+    r = res[k]; m = lambda f: np.mean([x[f] for x in r]); cost = sum(x["fee"] * x["n"] for x in r)
+    print(f"  {k:12} n {len(r):3}  max ${m('maxprize'):8.0f}  P(>=1K) {np.mean([x['maxprize'] >= 1000 for x in r]):.3f}  solo1 {m('solo1'):.3f}  top3 {m('top3'):.3f}  top10 {m('top10'):.3f}  return {sum(x['prize'] for x in r) / max(cost, 1e-9):.2f}x")

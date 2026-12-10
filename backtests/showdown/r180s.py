@@ -8,6 +8,7 @@ import numpy as np
 import replay, price_fit
 from select_lab import pick
 from near28 import near_multi
+from cover import hits, cover_pick
 SEASON = int(sys.argv[1]); NFS = (65000, 79000, 142000); acc = {}
 for kind in ("sc", "night"):
     G = pickle.load(open(os.path.join(paths.cache("showdown"), f"props_synthk2_{kind}_{SEASON}.pkl"), "rb"))
@@ -18,10 +19,12 @@ for kind in ("sc", "night"):
         mu = np.array([p["proj"] for p in pl], np.float32); act = np.array([p["act"] for p in pls], np.float32)
         z = dict(L=L, sal=sal, mean=1.5 * mu[L[:, 0]] + mu[L[:, 1:]].sum(1)); A = 1.5 * act[L[:, 0]] + act[L[:, 1:]].sum(1)
         lg = (z["mean"] - z["mean"].max()) / 4.0 - (50000 - sal) / 1000 * 1.0; pf = np.exp(lg - lg.max()); pf /= pf.sum()
-        nr, _ = near_multi(v["X"], L, fracs=(.97,)); on = np.lexsort((-z["mean"], -nr[.97].astype(float)))
+        nr, _ = near_multi(v["X"], L, fracs=(.97,)); on = np.lexsort((-z["mean"], -nr[.97].astype(float))); cand, H = hits(v["X"], L, on)
         for NF in NFS:
             sets = {f"{n} near97": pick(on, z, None, n, min_uniq=1) for n in (3, 20, 150)}
             sets.update({f"{n} cap5": pick(on, z, None, n, min_uniq=1, mask=pf * NF <= 5) for n in (3, 20, 150)})
+            if NF == NFS[0]: gsets = {f"{n} g1.0": cover_pick(cand, H, L, n) for n in (3, 20, 150)}  # Q576 (field-free, same for every NF)
+            sets.update(gsets)
             for fs in range(3):
                 cnt = np.bincount(np.random.default_rng(1000 * fs + 7 + zlib.crc32(g.encode()) % 997).choice(len(pf), size=NF, p=pf), minlength=len(pf)); fA = np.sort(np.repeat(A, cnt))[::-1]
                 top = fA[0]; ntop = int((np.abs(fA - top) < .005).sum()); a0 = acc.setdefault(("field", NF), [0, 0, 0]); a0[0] += ntop > 1; a0[1] += ntop; a0[2] += 1
