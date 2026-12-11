@@ -43,6 +43,7 @@ sys.path.insert(0, str(JOBS))
 
 CAP = 50000
 SHOWDOWN_FALLBACK = 81          # DraftKings' NBA "Showdown Captain Mode" game type id; discovered from the lobby when posted
+OUT_STATUSES = {"O", "OUT", "INJ", "SUSP"}      # DK Status column: dropped. Q / GTD players stay in and are flagged in lineups.md
 CSV_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId={ct}&draftGroupId={dg}"
 DEFAULTS = dict(n=20, rank="mean", sims=10000, field=5000, temp=10.0, min_sal=44000, cash_pct=0.22, max_cpt=1000)
 RANK_NOTE = ("mean = highest projected score first (default; the NBA classic small-slate rule and the best rule in the 2026-12-11 "
@@ -119,6 +120,9 @@ def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set
     for r in rows:
         if r["Roster Position"] == "CPT" or r["Name"] not in cpt or norm_name(r["Name"]) in exclude:
             continue
+        status = (r.get("Status") or "").strip().upper()
+        if status in OUT_STATUSES and r["Name"] not in overrides:
+            continue
         q = pr.get(norm_name(r["Name"]))
         name = r["Name"]
         if name in overrides:
@@ -131,7 +135,7 @@ def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set
         if mu < 1.0:
             continue
         P[name] = dict(team=r["TeamAbbrev"], opp="", pos=r.get("Position") or "", sal=int(r["Salary"]), csal=int(cpt[name]["Salary"]),
-                       proj=float(mu), q=qs, id=r["ID"], cid=cpt[name]["ID"], src=src)
+                       proj=float(mu), q=qs, id=r["ID"], cid=cpt[name]["ID"], src=src, status=status)
     teams = sorted({p["team"] for p in P.values()})
     for p in P.values():
         p["opp"] = next((t for t in teams if t != p["team"]), "")
@@ -231,10 +235,15 @@ def build_game(rows: list[dict], out_dir: Path, date: str, a, log) -> dict:
     md.append(f"\nCaptains: " + ", ".join(f"{k} x{v}" for k, v in cpts.most_common()))
     md.append(f"Chance one of these {len(picks)} wins the stand-in field (ties split): {set_win:.2%} (one random entry: {1 / a.field:.3%}).")
     md.append("The field is a stand-in (no NBA Showdown fields to fit it to), so treat win/cash/copies as rough.")
+    q = [f"{n} ({P[n]['status']})" for n in names if P[n]["status"]]
+    if q:
+        used = Counter(x for o in out for x in [o["cpt"]] + o["util"])
+        md.append("**Injury tags at build time:** " + ", ".join(f"{x}, in {used[x.split(' (')[0]]} of {len(out)} lineups" for x in q)
+                  + ". Re-run after news (push data/sports/nba/SHOWDOWN_REQUEST or dispatch with --exclude \"Name\").")
     md.append("\n## Players\n\n| player | team | pos | salary | CPT salary | proj | p90 | p99 | source |\n|---|---|---|---|---|---|---|---|---|")
     for i, n in enumerate(names):
         p = P[n]
-        md.append(f"| {n} | {p['team']} | {p['pos']} | {p['sal']} | {p['csal']} | {p['proj']:.1f} | {np.quantile(X[:, i], .9):.1f} | "
+        md.append(f"| {n} | {p['team']} | {p['pos']} | {p['status']} | {p['sal']} | {p['csal']} | {p['proj']:.1f} | {np.quantile(X[:, i], .9):.1f} | "
                   f"{np.quantile(X[:, i], .99):.1f} | {p['src']} |")
     (out_dir / "lineups.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     with open(out_dir / "dk_upload.csv", "w", newline="") as f:

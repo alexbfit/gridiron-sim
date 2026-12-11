@@ -22,11 +22,12 @@ def _files(tmp_path):
     outcomes, i = [], 1000
     with open(sal, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["Position", "Name + ID", "Name", "ID", "Roster Position", "Salary", "Game Info", "TeamAbbrev", "AvgPointsPerGame"])
+        w.writerow(["Position", "Name + ID", "Name", "ID", "Roster Position", "Salary", "Game Info", "TeamAbbrev", "AvgPointsPerGame", "Status"])
         for n, p, t, s, pts, reb, ast in PL:
             for rp, m in (("CPT", 1.5), ("UTIL", 1)):
                 i += 1
-                w.writerow([p, f"{n} ({i})", n, i, rp, int(s * m), "AAA@BBB 12/12/2026 07:30PM ET", t, "20.0"])
+                w.writerow([p, f"{n} ({i})", n, i, rp, int(s * m), "AAA@BBB 12/12/2026 07:30PM ET", t, "20.0",
+                            {"Bench A": "O", "Big B": "Q"}.get(n, "")])
             if pts:
                 for mk, v in (("player_points", pts), ("player_rebounds", reb), ("player_assists", ast)):
                     outcomes += [(n, mk, "Over", -110, v, "dk"), (n, mk, "Under", -110, v, "dk")]
@@ -50,14 +51,16 @@ def test_build_is_legal(tmp_path):
     for lu in b["lineups"]:
         ids = lu["ids"]
         assert sal_of[("CPT", ids[0])] + sum(sal_of[("UTIL", x)] for x in ids[1:]) == lu["salary"] <= 50000
-        assert len(set([lu["cpt"]] + lu["util"])) == 6 and "Out B" not in [lu["cpt"]] + lu["util"]
+        assert len(set([lu["cpt"]] + lu["util"])) == 6
+        assert "Out B" not in [lu["cpt"]] + lu["util"] and "Bench A" not in [lu["cpt"]] + lu["util"]     # no props / DK Out
         assert len({team_of[x] for x in ids}) == 2
         key = (lu["cpt"], frozenset(lu["util"]))
         assert key not in seen; seen.add(key)
     # default rank = mean: lineups come in non-increasing projected mean
     means = [lu["mean"] for lu in b["lineups"]]
     assert means == sorted(means, reverse=True)
-    assert (out / "lineups.md").read_text().startswith("# NBA Showdown AAA @ BBB")
+    md = (out / "lineups.md").read_text()
+    assert md.startswith("# NBA Showdown AAA @ BBB") and "Injury tags at build time:** Big B (Q)" in md
 
 
 def test_near_rank_and_exclude(tmp_path):
@@ -80,3 +83,10 @@ def test_find_groups_picks_single_game_showdowns():
                 {"DraftGroupId": 4, "ContestTypeId": 81, "StartDateEst": "2026-12-13T19:00:00.0000000", "GameCount": 1}]}
     assert NS.showdown_type_id(data) == 81
     assert [g["id"] for g in NS.find_groups(dt.date(2026, 12, 12), data)] == [2, 3]
+
+
+def test_dk_games_uses_odds_api_abbreviations():
+    """DK writes SAS/GSW/NOP/NYK/PHX; The Odds API names map to SA/GS/NO/NY/PHO. Without the alias those games got no book props."""
+    from sports.props_nba import dk_games
+    g = dk_games([{"Game Info": "SAS@BOS 12/11/2026 08:00PM ET"}, {"Game Info": "GSW@NYK 12/11/2026 07:30PM ET"}])
+    assert frozenset(("SA", "BOS")) in g and frozenset(("GS", "NY")) in g

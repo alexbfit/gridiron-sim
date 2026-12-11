@@ -203,7 +203,7 @@ def dk_games(dk_rows: list[dict]) -> dict:
         gi = r.get("Game Info") or ""
         m = re.match(r"(\w+)@(\w+)\s+(\d\d/\d\d/\d{4})\s+(\d\d:\d\d[AP]M)", gi)
         if m:
-            a, h = m.group(1), m.group(2)
+            a, h = ABBR_ALIASES.get(m.group(1), m.group(1)), ABBR_ALIASES.get(m.group(2), m.group(2))   # DK "SAS" = Odds API "SA"
             try:
                 start = dt.datetime.strptime(m.group(3) + " " + m.group(4), "%m/%d/%Y %I:%M%p").replace(tzinfo=ET)
             except ValueError:
