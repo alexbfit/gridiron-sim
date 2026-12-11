@@ -46,10 +46,38 @@ def test_cleared_only_when_final_report_has_no_status():
 
 
 def test_outside_mean_is_if_he_plays():
+    """Default (lift off): the tagged player's sit-outs stay; his played draws average the outside number."""
+    x = np.r_[np.zeros(32), np.full(68, 10.0)].astype(np.float32)
+    r = {"site_player_id": "a", "mean": float(x.mean()), "components": {"play": 0.68}}
+    m = {"a": x.copy()}
+    bl.apply_ext([r], m, {"a": {"mean": 15.0}}, 1.0)
+    assert abs(float((m["a"] > 0).mean()) - 0.68) < 1e-6 and abs(float(m["a"][m["a"] > 0].mean()) - 15.0) < 1e-4
+    assert abs(r["mean"] - 15.0 * 0.68) < 1e-4
+
+
+def test_book_lift_when_on(monkeypatch):
+    monkeypatch.setattr(bl, "BOOK_PLAY", 0.90)
     x = np.r_[np.zeros(32), np.full(68, 10.0)].astype(np.float32)          # sat in 32% of sims, 10 when he plays
     rows = [{"site_player_id": "a", "mean": float(x.mean()), "components": {"play": 0.68}},
-            {"site_player_id": "b", "mean": 10.0}]
-    m = {"a": x.copy(), "b": np.full(100, 10.0, np.float32)}
-    bl.apply_ext(rows, m, {"a": {"mean": 15.0}, "b": {"mean": 15.0}}, 1.0)
-    assert abs(float(m["a"][m["a"] > 0].mean()) - 15.0) < 1e-4                # played draws = the outside number
-    assert abs(rows[0]["mean"] - 15.0 * 0.68) < 1e-4 and abs(rows[1]["mean"] - 15.0) < 1e-4
+            {"site_player_id": "b", "mean": 10.0},
+            {"site_player_id": "d", "mean": float(np.r_[np.zeros(98), np.full(2, 10.0)].mean()), "components": {"play": 0.02}}]
+    m = {"a": x.copy(), "b": np.full(100, 10.0, np.float32), "d": np.r_[np.zeros(98), np.full(2, 10.0)].astype(np.float32)}
+    bl.apply_ext(rows, m, {"a": {"mean": 15.0}, "b": {"mean": 15.0}, "d": {"mean": 15.0}}, 1.0)
+    # a Questionable player with a book number plays BOOK_PLAY (90%) of the sims, and his played draws average the number
+    assert abs(float((m["a"] > 0).mean()) - bl.BOOK_PLAY) < 1e-6
+    assert abs(float(m["a"][m["a"] > 0].mean()) - 15.0) < 1e-4
+    assert abs(rows[0]["mean"] - 15.0 * bl.BOOK_PLAY) < 1e-4 and abs(rows[1]["mean"] - 15.0) < 1e-4
+    # a Doubtful player keeps his 2% (no lift; at a ~0 sim mean he is left alone, as before)
+    assert abs(float((m["d"] > 0).mean()) - 0.02) < 1e-6
+
+
+def test_lift_is_deterministic(monkeypatch):
+    monkeypatch.setattr(bl, "BOOK_PLAY", 0.90)
+    x = np.r_[np.zeros(320), np.linspace(1, 30, 680)].astype(np.float32)
+    outs = []
+    for _ in range(2):
+        r = {"site_player_id": "777", "mean": float(x.mean()), "components": {"play": 0.68}}
+        m = {"777": x.copy()}
+        bl.lift_play(r, m, 12.0)
+        outs.append(m["777"])
+    assert np.array_equal(outs[0], outs[1])
