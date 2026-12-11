@@ -503,7 +503,7 @@ def practice(out: Path, st: dict, h: str, ids: IdMap, now: dt.datetime) -> str:
         p.parent.mkdir(parents=True, exist_ok=True)
         new_file = not p.exists()
         with p.open("a", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=PRACTICE_COLS)
+            w = csv.DictWriter(f, fieldnames=PRACTICE_COLS, lineterminator="\n")
             if new_file:
                 w.writeheader()
             w.writerows({k: r.get(k) for k in PRACTICE_COLS} for r in changed)
