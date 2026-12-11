@@ -332,16 +332,16 @@ def sleeper_changes(players: dict, prev: dict) -> tuple[list[dict], dict]:
     With an empty prev (first run) it only records the baseline."""
     state, out = {}, []
     for pid, p in players.items():
-        if p.get("position") not in SKILL or not p.get("active"):
-            continue
+        if p.get("position") not in SKILL or not p.get("active") or not (p.get("team") or prev.get(pid)):
+            continue                                          # free agents are skipped until they sign (then: a team change)
         cur = [p.get("team"), p.get("injury_status"), p.get("injury_body_part"), p.get("depth_chart_position"), p.get("depth_chart_order")]
-        state[pid] = [h10(cur)] + cur[:2]                     # hash of all fields + team/status kept readable
+        state[pid] = [h10(cur)] + cur[:2] if p.get("team") else [h10(cur)]   # hash of all fields (+ team/status, readable)
         old = prev.get(pid)
         if not prev or (old and old[0] == state[pid][0]):
             continue
         names = ["team", "status", "injury", "depth_pos", "depth_order"]
         ch = [f"{n}: {o if o is not None else '-'} -> {c if c is not None else '-'}"
-              for n, o, c in zip(names[:2], (old or [None, None, None])[1:], cur[:2]) if o != c]
+              for n, o, c in zip(names[:2], ((old or [])[1:] + [None, None])[:2], cur[:2]) if o != c]
         ch += [f"{n}: {c if c is not None else '-'}" for n, c in zip(names[2:], cur[2:])]
         nu = p.get("news_updated")
         out.append(item("sleeper", f"{pid}|{'|'.join(str(x) for x in cur)}", player=p.get("full_name"), team=norm_team(p.get("team")),
