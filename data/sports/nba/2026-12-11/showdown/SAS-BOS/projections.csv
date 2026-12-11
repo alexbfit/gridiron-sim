@@ -1,0 +1,23 @@
+name,team,opp,pos,salary,proj,p25,p50,p75,p85,p95,p99,p_dd,p_td,pts,reb,ast,fg3,stl,blk,tov,n_markets,source,minutes
+Victor Wembanyama,SA,SAS,C,13000,61.14,50.75,60.5,70.5,76.25,86.5,99.25,0.738,0.016,31.26,12.7,3.05,2.21,1.15,3.26,3.13,7,props_partial,34.1
+Jayson Tatum,BOS,SAS,SF/PF,11400,49.77,40.0,48.75,58.5,64.0,74.0,86.0,0.367,0.053,26.22,7.54,6.2,2.85,1.02,0.92,2.36,6,props_partial,36.2
+Stephon Castle,SA,SAS,SG,9400,39.11,30.5,38.0,46.5,51.5,60.76,72.25,0.262,0.031,18.54,5.61,6.65,2.25,1.11,0.37,2.04,6,props_partial,33.3
+Paul George,BOS,SAS,SF/PF,8400,34.54,26.5,33.5,41.5,46.25,54.5,65.25,0.105,0.004,18.07,5.06,3.47,2.4,1.51,0.63,1.63,6,props_partial,31.0
+Dylan Harper,SA,SAS,PG/SF,8000,33.02,25.25,32.0,39.75,44.25,52.5,62.25,0.102,0.005,18.29,4.78,4.13,1.48,0.96,0.37,2.01,6,props_partial,28.1
+De'Aaron Fox,SA,SAS,PG,7400,30.05,22.5,29.0,36.5,41.0,48.5,58.75,0.124,0.006,14.0,3.75,5.74,1.26,1.13,0.28,1.54,6,props_partial,29.8
+Derrick White,BOS,SAS,PG/SG,7600,27.2,20.0,26.25,33.25,37.25,45.0,54.0,0.064,0.002,13.09,3.44,4.56,2.0,1.05,0.26,1.44,6,props_partial,30.9
+Payton Pritchard,BOS,SAS,PG/SG,6600,27.05,20.25,26.25,33.0,37.0,44.5,53.0,0.048,0.001,14.49,3.04,4.12,2.27,0.8,0.29,1.59,5,props_partial,30.1
+Devin Vassell,SA,SAS,PF,7000,26.15,19.25,25.25,32.0,36.0,43.5,52.25,0.041,0.0,13.14,4.0,2.82,1.94,1.22,0.46,1.18,6,props_partial,32.3
+Julian Champagnie,SA,SAS,PF,6000,25.68,,,,,,,,,,,,,,,,0,fallback,29.8
+Neemias Queta,BOS,SAS,C,5400,24.63,18.0,23.5,30.25,34.5,41.75,50.25,0.147,0.001,10.23,7.09,1.87,0.31,0.48,0.93,1.02,6,props_partial,25.7
+Keldon Johnson,SA,SAS,SG/SF,4000,17.88,,,,,,,,,,,,,,,,0,fallback,22.5
+Mitchell Robinson,BOS,SAS,C,4400,17.73,12.25,16.75,22.25,25.5,31.75,40.0,0.047,0.0,5.66,7.08,0.79,0.17,0.23,0.88,0.57,3,props_partial,17.6
+Sam Hauser,BOS,SAS,SF/PF,3600,14.88,,,,,,,,,,,,,,,,0,fallback,20.5
+Carter Bryant,SA,SAS,PF,2400,12.62,,,,,,,,,,,,,,,,0,fallback,17.8
+Baylor Scheierman,BOS,SAS,SG/SF,2800,11.71,7.25,10.75,15.5,18.25,23.0,30.25,0.003,0.0,4.88,2.96,1.46,0.97,0.27,0.1,0.54,3,props_partial,16.7
+Jordan Walsh,BOS,SAS,SG/SF,3200,11.41,7.0,10.5,15.0,17.75,22.75,29.25,0.004,0.0,4.66,3.04,1.4,0.83,0.26,0.09,0.51,3,props_partial,13.1
+Hugo Gonzalez,BOS,SAS,SG,2200,11.22,,,,,,,,,,,,,,,,0,fallback,15.6
+Jordan McLaughlin,SA,SAS,PG,2000,10.45,,,,,,,,,,,,,,,,0,fallback,12.7
+Harrison Barnes,SA,SAS,SF/PF,1200,8.68,,,,,,,,,,,,,,,,0,fallback,13.2
+Tarris Reed Jr.,SA,SAS,C,1600,6.75,,,,,,,,,,,,,,,,0,fallback,8.1
+David Jones-Garcia,SA,SAS,PG/SG,1000,1.82,,,,,,,,,,,,,,,,0,fallback,3.0
