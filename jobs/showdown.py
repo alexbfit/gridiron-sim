@@ -327,6 +327,10 @@ def main(argv=None):
     ap.add_argument("--cpt-cap", type=int, default=2)
     ap.add_argument("--max-copies", type=float, default=3.0)
     ap.add_argument("--temp", type=float, default=4.0, help="field softness (points)")
+    ap.add_argument("--field-model", choices=["softmax", "trained"], default="softmax",
+                    help="softmax = the --temp field (default, picks unchanged); trained = jobs/field_model.py (LightGBM fitted to real "
+                         "Showdown fields) for the field draws, the copies cap and copies tie-breaks. Trained copies are shown either way.")
+    ap.add_argument("--max-entries", type=int, default=150, help="the contest's max entries per user (a trained-field-model input)")
     ap.add_argument("--sims", type=int, default=10000)
     ap.add_argument("--pool", type=int, default=4000)
     ap.add_argument("--min-sal", type=int, default=44000)
@@ -391,6 +395,18 @@ def main(argv=None):
     logit = (means - means.max()) / a.temp - (CAP - sals) / 1000 * 0.25
     pf = np.exp(logit - logit.max()); pf /= pf.sum()
     rivals = a.field - 1
+    copies_t = None
+    try:
+        import field_model
+        pl = [dict(pos=P[n]["pos"], team=P[n]["team"], sal=P[n]["sal"], proj=P[n]["proj"]) for n in names]
+        pf_t = field_model.lineup_pf(pl, L, means, sals, a.field, a.max_entries)
+        copies_t = pf_t * rivals
+        if a.field_model == "trained":
+            pf = pf_t
+    except Exception as e:  # lightgbm missing or a model file problem: the softmax field still works
+        if a.field_model == "trained":
+            raise
+        print(f"trained field model unavailable ({e}); copies column shows the softmax only")
     copies = pf * rivals
     fidx = rng.choice(len(L), size=rivals, p=pf)
     FS = scores(X, L[fidx])                                  # sims x rivals
@@ -435,19 +451,24 @@ def main(argv=None):
     out, md = [], []
     md.append(f"# Showdown {away} @ {home} ({date}), field {a.field:,}, cash line top {a.cash_pct:.0%}\n")
     md.append(f"Line: {home} {-spread:+g}, total {total:g}. Sims {a.sims:,}. Projections: {mode}. Lineups in pick order.\n")
-    md.append(f"| # | CPT | FLEX | Salary | Mean | p{round(a.ceil_q * 100)} | Win % | Cash % | Est. copies |")
-    md.append("|---|---|---|---|---|---|---|---|---|")
+    tcol = copies_t is not None and a.field_model == "softmax"
+    md.append(f"| # | CPT | FLEX | Salary | Mean | p{round(a.ceil_q * 100)} | Win % | Cash % | Est. copies |" + (" Copies (trained) |" if tcol else ""))
+    md.append("|---|---|---|---|---|---|---|---|---|" + ("---|" if tcol else ""))
     for r, j in enumerate(picks, 1):
         li = L[order[j]]; nm = [names[i] for i in li]
         wr, cr = float(win[:, j].mean()), float(cash[:, j].mean())
         out.append(dict(rank=r, cpt=nm[0], flex=nm[1:], salary=int(sals[order[j]]), mean=round(float(means[order[j]]), 1),
                         win=wr, cash=cr, copies=round(float(copies[order[j]]), 2), ceiling=round(float(ceil[j]), 1),
+                        copies_trained=None if copies_t is None else round(float(copies_t[order[j]]), 1),
                         ids=[P[nm[0]]["cid"]] + [P[x]["id"] for x in nm[1:]]))
         md.append(f"| {r} | {nm[0]} | {', '.join(nm[1:])} | ${int(sals[order[j]]):,} | {means[order[j]]:.1f} | {ceil[j]:.1f} | "
-                  f"{wr:.2%} | {cr:.1%} | {copies[order[j]]:.1f} |")
+                  f"{wr:.2%} | {cr:.1%} | {copies[order[j]]:.1f} |" + (f" {copies_t[order[j]]:.0f} |" if tcol else ""))
     set_win = float(win[:, picks].max(1).mean()) if picks else 0.0
     md.append(f"\nChance one of these {len(picks)} wins (ties split): {set_win:.2%} (one random entry: {1 / a.field:.2%}).")
-    md.append("Field and correlations are models, not fitted to this contest; treat rates as rough.")
+    md.append(f"Field model: {a.field_model}. Field and correlations are models, not fitted to this contest; treat rates as rough.")
+    if tcol:
+        md.append("Copies (trained): jobs/field_model.py, fitted to real Showdown fields. On TNF 12/10 it put our 32 lineups at 3,372 copies"
+                  " vs 5,934 real (the softmax column said 509), so read it as a floor. Win % still uses the softmax field.")
     with open(os.path.join(a.out, "lineups.md"), "w") as f:
         f.write("\n".join(md) + "\n")
     with open(os.path.join(a.out, "dk_upload.csv"), "w", newline="") as f:
