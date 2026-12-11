@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>RotoWire.com Latest NFL News</title>
+    <copyright>Copyright (c) 2026 Roto Sports, Inc, All rights reserved.</copyright>
+    <description>Fantasy Sports from RotoWire.com</description>
+    <category>Fantasy Sports</category>
+    <language>en-us</language>
+    <ttl>10</ttl>
+    <image>
+      <title>RotoWire.com Fantasy Sports</title>
+      <width>120</width>
+      <height>30</height>
+      <link>https://www.rotowire.com</link>
+      <url>https://assets.rotowire.com/images/logo_roto_small.gif</url>
+    </image>
+    <link>https://www.rotowire.com</link>
+    <item>
+        <guid>nfl652623</guid>
+        <title>Jahmyr Gibbs: Feeling 'good' about Week 14 prospects</title>
+        <link>https://www.rotowire.com//football/player/jahmyr-gibbs-16808</link>
+        <description>Gibbs (ankle) said that he was "full speed" at Friday's practice and "feels good" ahead of Sunday's game against the Titans, Eric Woodyard of ESPN.com reports.
+
+        Visit RotoWire.com for more analysis on this update.</description>
+        <pubDate>Fri, 11 Dec 2026 11:37:00 AM PST</pubDate>
+    </item>
+    <item>
+        <guid>nfl652618</guid>
+        <title>D'Andre Swift: Listed as questionable</title>
+        <link>https://www.rotowire.com//football/player/dandre-swift-14394</link>
+        <description>Swift (knee) is listed as questionable for Sunday's contest at Miami.
+
+        Visit RotoWire.com for more analysis on this update.</description>
+        <pubDate>Fri, 11 Dec 2026 11:27:00 AM PST</pubDate>
+    </item>
+    <item>
+        <guid>nfl652613</guid>
+        <title>Rico Dowdle: At practice Friday</title>
+        <link>https://www.rotowire.com//football/player/rico-dowdle-14657</link>
+        <description>Dowdle (concussion) was present for Friday's practice, Chris Adamski of TribLive reports.
+
+        Visit RotoWire.com for more analysis on this update.</description>
+        <pubDate>Fri, 11 Dec 2026 11:01:00 AM PST</pubDate>
+    </item>
+    <item>
+        <guid>nfl652611</guid>
+        <title>Brock Bowers: Continues to practice Friday</title>
+        <link>https://www.rotowire.com//football/player/brock-bowers-17693</link>
+        <description>Bowers (ankle) was present for Friday's practice, Sam Warren of The Athletic reports.
+
+        Visit RotoWire.com for more analysis on this update.</description>
+        <pubDate>Fri, 11 Dec 2026 10:55:00 AM PST</pubDate>
+    </item>
+    <item>
+        <guid>nfl652609</guid>
+        <title>Denzel Boston: Expected to handle normal workload</title>
+        <link>https://www.rotowire.com//football/player/denzel-boston-19298</link>
+        <description>Browns coach Todd Monken said Friday that he doesn't expect to manage Boston's (quad) reps Sunday against the Falcons, Scott Petrak of the Elyria Chronicle-Telegram reports.
+
+        Visit RotoWire.com for more analysis on this update.</description>
+        <pubDate>Fri, 11 Dec 2026 10:50:00 AM PST</pubDate>
+    </item>
+  </channel>
+</rss>
