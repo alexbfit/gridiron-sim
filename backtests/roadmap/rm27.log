@@ -1,0 +1,22 @@
+Q85/Q88 descriptive (seed 7 pools)
+  flag: n=57 resid -0.90 (se 1.12) zero rate 0.035 mean cand share 0.227 kept share 0.240
+  rest: n=1352 resid +0.17 (se 0.21) zero rate 0.048 mean cand share 0.055 kept share 0.055
+ wk 3: Adonai Mitchell WR $4300 proj 9.8 st 'Q' cand 14% kept 12%; Oronde Gadsden II TE $3500 proj 9.6 st '' cand 18% kept 20%
+ wk 4: Kenyon Sadiq TE $4000 proj 10.6 st 'Q' cand 15% kept 10%; Greg Dulcich TE $3200 proj 9.1 st '' cand 3% kept 0%
+ wk 5: Roman Wilson WR $3700 proj 9.0 st '' cand 10% kept 16%; Isaac TeSlaa WR $3400 proj 6.0 st '' cand 5% kept 4%; Oronde Gadsden II TE $3600 proj 10.1 st '' cand 6% kept 10%
+ wk 6: Juwan Johnson TE $4500 proj 10.8 st '' cand 2% kept 2%
+ wk 7: Ted Hurst III WR $3000 proj 8.9 st '' cand 35% kept 36%; Cade Otton TE $3100 proj 11.1 st '' cand 16% kept 16% FLAG
+ wk 8: Zay Flowers WR $7200 proj 18.2 st '' cand 14% kept 10%; Chris Godwin Jr. WR $4800 proj 11.7 st '' cand 14% kept 14%; Cade Otton TE $3400 proj 9.1 st '' cand 6% kept 10%
+ wk 9: Adonai Mitchell WR $4500 proj 11.4 st '' cand 22% kept 18%; Chris Bell WR $3300 proj 6.4 st '' cand 10% kept 14%
+ wk 10: Xavier Worthy WR $4300 proj 8.2 st '' cand 10% kept 14%
+ wk 11: Elijah Mitchell RB $4000 proj 6.5 st '' cand 0% kept 0% FLAG; Ja'Kobi Lane WR $3400 proj 6.7 st '' cand 4% kept 2%
+ wk 13: Michael Penix Jr. QB $5100 proj 14.1 st 'Q' cand 23% kept 28%
+150   base   tune -37.7+/-3.3 top01  5 wk+ 0 wk- 0 | hold -39.6+/-1.1 top01  8 wk+ 0 wk- 0
+150   drop   tune -39.7+/-2.4 top01  4 wk+ 1 wk- 3 | hold -46.7+/-2.3 top01  5 wk+ 0 wk- 4
+150   shrink tune -39.8+/-3.8 top01  5 wk+ 1 wk- 3 | hold -41.6+/-0.6 top01  7 wk+ 2 wk- 2
+50    base   tune -41.5+/-3.8 top01  2 wk+ 0 wk- 0 | hold -40.6+/-1.7 top01  6 wk+ 0 wk- 0
+50    drop   tune -51.4+/-2.8 top01  1 wk+ 1 wk- 3 | hold -54.7+/-3.0 top01  2 wk+ 0 wk- 4
+50    shrink tune -49.7+/-1.1 top01  2 wk+ 0 wk- 4 | hold -56.6+/-1.6 top01  1 wk+ 0 wk- 4
+sun20 base   tune -50.0+/-0.5 top01  1 wk+ 0 wk- 0 | hold -48.3+/-4.5 top01  2 wk+ 0 wk- 0
+sun20 drop   tune -57.3+/-4.2 top01  1 wk+ 1 wk- 3 | hold -65.8+/-5.7 top01  1 wk+ 1 wk- 3
+sun20 shrink tune -63.2+/-4.1 top01  0 wk+ 1 wk- 3 | hold -66.4+/-2.4 top01  1 wk+ 0 wk- 4

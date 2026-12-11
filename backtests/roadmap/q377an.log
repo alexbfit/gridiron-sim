@@ -1,0 +1,16 @@
+early     r_t3x4+8  2024 rooms  21 slates 12 ROI +49% ex-top3 -9% top3 share 39% median slate +26% P(slate>0) 0.67 boot P(ROI>0) 0.91
+early     r_t3x4+8  2025 rooms  28 slates 17 ROI +25% ex-top3 -26% top3 share 40% median slate -42% P(slate>0) 0.35 boot P(ROI>0) 0.71
+early     r_t3x4+8  2026 rooms  18 slates 13 ROI +314% ex-top3 +18% top3 share 72% median slate +62% P(slate>0) 0.62 boot P(ROI>0) 0.98
+early     r_top20   2024 rooms  21 slates 12 ROI +42% ex-top3 -22% top3 share 45% median slate -0% P(slate>0) 0.50 boot P(ROI>0) 0.77
+early     r_top20   2025 rooms  28 slates 17 ROI +43% ex-top3 -8% top3 share 36% median slate -40% P(slate>0) 0.41 boot P(ROI>0) 0.85
+early     r_top20   2026 rooms  18 slates 13 ROI +211% ex-top3 +13% top3 share 64% median slate +0% P(slate>0) 0.46 boot P(ROI>0) 0.96
+main      r_t3x4+8  2024 rooms  39 slates 15 ROI +74% ex-top3 +7% top3 share 38% median slate -28% P(slate>0) 0.40 boot P(ROI>0) 0.88
+main      r_t3x4+8  2025 rooms  54 slates 17 ROI +13% ex-top3 -14% top3 share 24% median slate +2% P(slate>0) 0.53 boot P(ROI>0) 0.67
+main      r_top20   2024 rooms  39 slates 15 ROI +30% ex-top3 -12% top3 share 33% median slate -31% P(slate>0) 0.40 boot P(ROI>0) 0.77
+main      r_top20   2025 rooms  54 slates 17 ROI +33% ex-top3 -11% top3 share 33% median slate +7% P(slate>0) 0.53 boot P(ROI>0) 0.81
+sunmon    r_t3x4+8  2024 rooms  12 slates 12 ROI +43% ex-top3 -64% top3 share 75% median slate -66% P(slate>0) 0.42 boot P(ROI>0) 0.78
+sunmon    r_t3x4+8  2025 rooms  16 slates 16 ROI +69% ex-top3 -17% top3 share 51% median slate +28% P(slate>0) 0.56 boot P(ROI>0) 0.97
+sunmon    r_t3x4+8  2026 rooms   9 slates  9 ROI +107% ex-top3 -31% top3 share 67% median slate +43% P(slate>0) 0.67 boot P(ROI>0) 0.98
+sunmon    r_top20   2024 rooms  12 slates 12 ROI +58% ex-top3 -51% top3 share 69% median slate -18% P(slate>0) 0.42 boot P(ROI>0) 0.84
+sunmon    r_top20   2025 rooms  16 slates 16 ROI +45% ex-top3 -11% top3 share 39% median slate +30% P(slate>0) 0.62 boot P(ROI>0) 0.98
+sunmon    r_top20   2026 rooms   9 slates  9 ROI +171% ex-top3 -15% top3 share 69% median slate +108% P(slate>0) 0.78 boot P(ROI>0) 0.99

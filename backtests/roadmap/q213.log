@@ -1,0 +1,46 @@
+           top     paid  top1pct
+count  406.000  406.000  406.000
+mean     0.141    0.171    0.512
+std      0.092    0.089    0.155
+min      0.025    0.007    0.320
+25%      0.100    0.085    0.377
+50%      0.100    0.212    0.458
+75%      0.133    0.232    0.643
+max      0.444    0.317    1.000
+
+ROI of live 20 by top tercile (all rooms)
+yr     2024   2025
+b                 
+low   0.014  0.207
+mid   0.101 -0.063
+high -0.347  1.052
+ same, $3 20-max rooms only
+yr     2024   2025
+b                 
+low   0.036  0.247
+mid   0.182 -0.030
+high    NaN -0.617
+
+ROI of live 20 by top1pct tercile (all rooms)
+yr     2024   2025
+b                 
+low  -0.030  0.191
+mid  -0.276  1.457
+high -0.416 -0.484
+ same, $3 20-max rooms only
+yr    2024   2025
+b                
+low -0.009  0.251
+mid  0.216  0.081
+
+ROI of live 20 by paid tercile (all rooms)
+yr     2024   2025
+b                 
+low  -0.231  2.827
+mid  -0.404 -0.064
+high -0.098 -0.005
+ same, $3 20-max rooms only
+yr     2024   2025
+b                 
+mid     NaN -0.625
+high  0.084  0.216

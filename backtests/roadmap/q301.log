@@ -1,0 +1,18 @@
+noown player corr with actual (mean over slates): {'2024': {'c_ss': 0.708, 'c_props': 0.703, 'c_dist': 0.706, 'c_davg': 0.706}, '2025': {'c_ss': 0.71, 'c_props': 0.703, 'c_dist': 0.707, 'c_davg': 0.707}}
+noown davg  live20  2024: ROI +13.1% | 2025: ROI +20.7%
+noown davg  t3x4+8  2024: ROI +11.4% | 2025: ROI +55.6%
+noown davg  top4x5  2024: ROI +21.4% | 2025: ROI +34.3%
+noown dist  live20  2024: ROI +12.0% | 2025: ROI +32.5%
+noown dist  t3x4+8  2024: ROI -7.6% | 2025: ROI +72.5%
+noown dist  top4x5  2024: ROI -11.7% | 2025: ROI +83.7%
+own player corr with actual (mean over slates): {'2024': {'c_ss': 0.708, 'c_props': 0.703, 'c_dist': 0.709, 'c_davg': 0.708}, '2025': {'c_ss': 0.71, 'c_props': 0.703, 'c_dist': 0.709, 'c_davg': 0.708}}
+own   davg  live20  2024: ROI +4.8% | 2025: ROI +51.9%
+own   davg  t3x4+8  2024: ROI +4.1% | 2025: ROI +84.4%
+own   davg  top4x5  2024: ROI +2.0% | 2025: ROI +63.0%
+own   dist  live20  2024: ROI +88.1% | 2025: ROI +8.7%
+own   dist  t3x4+8  2024: ROI +59.5% | 2025: ROI +37.6%
+own   dist  top4x5  2024: ROI +17.0% | 2025: ROI +46.5%
+t3x4+8 2024 {'ss': np.float64(23.1), 'avg': np.float64(15.2), 'props': np.float64(12.1)} SS minus props $/room 6.6 per Sunday at 2/3/4 rooms [13, 20, 26]
+t3x4+8 2025 {'ss': np.float64(45.6), 'avg': np.float64(63.5), 'props': np.float64(26.6)} SS minus props $/room 11.4 per Sunday at 2/3/4 rooms [23, 34, 45]
+live20 2024 {'ss': np.float64(6.4), 'avg': np.float64(10.4), 'props': np.float64(10.3)} SS minus props $/room -2.3 per Sunday at 2/3/4 rooms [-5, -7, -9]
+live20 2025 {'ss': np.float64(15.6), 'avg': np.float64(20.8), 'props': np.float64(20.0)} SS minus props $/room -2.6 per Sunday at 2/3/4 rooms [-5, -8, -11]

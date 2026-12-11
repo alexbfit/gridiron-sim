@@ -1,0 +1,5 @@
+room pct [0,0.001): n     4  share with field ties 0.00  mean ties 0.00  prize with dupes $5010 vs without $5010 (+0.0%)
+room pct [0.001,0.01): n    27  share with field ties 0.11  mean ties 0.74  prize with dupes $4265 vs without $4265 (+0.0%)
+room pct [0.01,0.05): n   142  share with field ties 0.11  mean ties 1.33  prize with dupes $6014 vs without $6014 (+0.0%)
+room pct [0.05,1): n  1222  share with field ties 0.31  mean ties 9.42  prize with dupes $9256 vs without $9257 (-0.0%)
+all top-3 x4 entries: prize with dupes 24545 without 24546

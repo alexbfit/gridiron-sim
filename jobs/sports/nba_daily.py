@@ -17,6 +17,11 @@ Lineup settings come from the multisport backtest (data/sports_backtest/SUMMARY.
 real DK fields): for 20-max contests the p98 ranking (+71% ROI) beat the game stack (+46%) and base p90 (+29%), and
 p98 was the only mode above water in the flagship (+2.6%); the stack was second there. Default here: --rank p98 with
 a 3-player game stack, exposure cap .35, min 3 unique players between lineups - all overridable.
+
+Small slates (<= 4 games, --small-slate): rank by projected mean with no exposure cap. The 2026-12-09 replay of
+385 SaberSim slates in the real DK fields (research/ledger-nba.md N15-N17, 3 seeds, fit 2024-25 / hold-out 2025-27)
+found this beats the p98 + 35%-cap default on 2-4 game slates (hold-out top-1% rate +1.1pp, best finish ~1.5x
+better, more top-3s) and does not help on 5+ games, so bigger slates keep the default. Explicit --rank / --max-exp win.
 """
 from __future__ import annotations
 
@@ -39,6 +44,15 @@ ET = ZoneInfo("America/New_York")
 sys.path.insert(0, str(JOBS))
 
 DEFAULTS = dict(n=20, rank="p98", stack="3", max_exp=0.35, min_uniq=3, sims=5000, candidates=4, ctx=0.0, own_tie=0.0)
+SMALL = dict(games=4, rank="mean", max_exp=1.0)      # small-slate settings (see docstring)
+
+
+def slate_settings(n_games: int, rank: str | None, max_exp: float | None, small_games: int = SMALL["games"]) -> tuple[str, float]:
+    """(rank, max_exp) for a slate: explicit values win, else the small-slate settings on <= small_games games, else DEFAULTS."""
+    small = 0 < n_games <= small_games
+    r = rank or (SMALL["rank"] if small else DEFAULTS["rank"])
+    m = max_exp if max_exp is not None else (SMALL["max_exp"] if small else DEFAULTS["max_exp"])
+    return r, m
 
 
 def today_et() -> str:
@@ -77,13 +91,37 @@ def step_lines(date: str, out_dir: Path, a, log) -> Path | None:
     return out
 
 
+def step_actuals(date: str, log, days_back: int = 3) -> list[str]:
+    """Write actuals.csv (ESPN box lines + DK points) into the last few slate folders that have projections but no
+    actuals yet, so props projections can be graded against what happened. Never fails the run."""
+    from sports.nba_minutes import actuals
+    done = []
+    try:
+        d0 = dt.date.fromisoformat(date)
+        for k in range(1, days_back + 1):
+            d = d0 - dt.timedelta(days=k)
+            folder = ROOT / "data" / "sports" / "nba" / d.isoformat()
+            if not (folder / "projections.csv").exists() or (folder / "actuals.csv").exists():
+                continue
+            rows = actuals(d, log=lambda *x: log("   ", *x))
+            if not rows:
+                continue
+            with open(folder / "actuals.csv", "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0]))
+                w.writeheader(); w.writerows(rows)
+            done.append(f"{d} ({len(rows)} players)")
+    except Exception as e:  # noqa: BLE001
+        log(f"   actuals step failed: {e}")
+    return done
+
+
 def step_props(date: str, dk_csv: Path, out_dir: Path, a, log) -> tuple[Path, dict]:
     from sports.props_nba import run as props_run
     out = out_dir / "projections.csv"
     log("[2/4] projections from props")
     info = props_run(str(dk_csv), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
                      use_kalshi=not a.no_kalshi, max_games=a.max_games, sims=a.props_sims, seed=a.seed,
-                     fallback_proj=a.fallback_proj, log=lambda *x: log("   ", *x))
+                     fallback_proj=a.fallback_proj, auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x))
     json.dump(info, open(out_dir / "projections_info.json", "w"), indent=1)
     if info.get("players", 0) < 16:
         raise SystemExit(f"only {info.get('players', 0)} projected players - not enough for lineups")
@@ -188,11 +226,13 @@ def main(argv=None):
     ap.add_argument("--no-kalshi", action="store_true")
     ap.add_argument("--max-games", type=int, default=0, help="cap Odds API per-game calls")
     ap.add_argument("--fallback-proj", help="CSV (name, proj) for players without props")
+    ap.add_argument("--no-box-fallback", action="store_true", help="leave players without props unprojected (no ESPN last-10 fallback)")
     ap.add_argument("--props-sims", type=int, default=20000)
     ap.add_argument("--n", type=int, default=DEFAULTS["n"])
-    ap.add_argument("--rank", default=DEFAULTS["rank"], help="p98 (default) | p90 | mean | p50; '' = default")
+    ap.add_argument("--rank", default="", help="p98 (default) | p90 | mean | p50; '' = default (mean on small slates)")
     ap.add_argument("--stack", default=DEFAULTS["stack"], help="game stack size (0 = none)")
-    ap.add_argument("--max-exp", type=float, default=DEFAULTS["max_exp"])
+    ap.add_argument("--max-exp", type=float, default=None, help="default .35 (1.0 on small slates)")
+    ap.add_argument("--small-slate", type=int, default=SMALL["games"], help="games at or below which the small-slate settings apply (0 = off)")
     ap.add_argument("--min-uniq", type=int, default=DEFAULTS["min_uniq"])
     ap.add_argument("--sims", type=int, default=DEFAULTS["sims"])
     ap.add_argument("--candidates", type=int, default=DEFAULTS["candidates"])
@@ -204,14 +244,15 @@ def main(argv=None):
     ap.add_argument("--own-tie", type=float, default=DEFAULTS["own_tie"], help="ownership tie-break window in DK points (0 = off)")
     ap.add_argument("--no-supabase", action="store_true")
     a = ap.parse_args(argv)
-    a.rank = a.rank or DEFAULTS["rank"]
-    if a.rank not in ("p90", "p98", "mean", "p50"):
+    if a.rank and a.rank not in ("p90", "p98", "mean", "p50"):
         ap.error(f"--rank must be p90 | p98 | mean | p50, not {a.rank!r}")
     date = a.date or today_et()
     out_dir = Path(a.out_dir) if a.out_dir else ROOT / "data" / "sports" / "nba" / date
     out_dir.mkdir(parents=True, exist_ok=True)
     log = lambda *x: print(*x, flush=True)
     log(f"NBA daily {date} -> {out_dir}")
+    if not a.props_json:
+        log("actuals for earlier slates: " + (", ".join(step_actuals(date, log)) or "none new"))
     dk_csv = step_fetch(date, out_dir, a.dk, a.group, log)
     try:
         lines = step_lines(date, out_dir, a, log)
@@ -219,6 +260,8 @@ def main(argv=None):
         log(f"   game lines failed: {e}")
         lines = None
     proj, info = step_props(date, dk_csv, out_dir, a, log)
+    a.rank, a.max_exp = slate_settings(int(info.get("games") or 0), a.rank, a.max_exp, a.small_slate)
+    log(f"    builder: rank {a.rank}, max exposure {a.max_exp} ({info.get('games')} games)")
     lineups, txt = step_lineups(dk_csv, proj, out_dir, a, log, lines)
     rep = step_report(date, out_dir, dk_csv, proj, info, txt, a, lines)
     log(f"[4/4] report {rep}")

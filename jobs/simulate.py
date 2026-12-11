@@ -33,6 +33,7 @@ import gzip
 import json
 import math
 from collections import defaultdict
+from zoneinfo import ZoneInfo
 
 import numpy as np
 
@@ -40,13 +41,18 @@ from common import chunked, fetch_all, get_client, slate_started
 
 N_SIMS = 10000
 DIAG = {}
+PLAY_USED = {}       # site_player_id -> play chance the sim used (written to components.play; edges.py reads it)
 COMPONENTS = None      # set to {} to collect per-player mean stat lines (backtest diagnostics)
 STORE_SIMS = 2000
 DECAY, PRIOR_SEASON_W, MAX_GAMES = 0.90, 0.5, 20
-MARGIN_SD, TOTAL_SD, PLAYS_SD = 13.5, 10.5, 5.0
+MARGIN_SD, TOTAL_SD, PLAYS_SD = 12.5, 13.0, 5.0   # Q203 (12/9): real 2022-26 game residuals give margin SD ~12.5, total SD ~13 and team-score corr ~+0.05; the old 13.5 / 10.5 forced -0.25
 PTS_PER_TD = 8.8                   # calibrated on 2025 wk 5-18 backtest (QB pass-TD bias -> 0)
 SCRIPT_PASS_SLOPE = 0.005          # pass-rate change per point of deficit
-ACTIVE_PROB = {"OUT": 0.0, "IR": 0.0, "O": 0.0, "D": 0.5, "Q": 0.9}
+# Chance a tagged QB/RB/WR/TE plays (12/11, same fit as the Battle Royale builder, PR 5): 2023-25 regular seasons, nflverse
+# injury reports x snap counts, fantasy regulars. Questionable 70% overall (585 player-weeks), Doubtful ~1% (80). 2026 hold-out
+# (wk 1-14, regulars): Q full 92% (24), limited 71% (62), DNP 43% (23); Doubtful 0 of 18 played (0 of 66 incl. part-timers).
+# The old numbers (Q 90%, D 50%; 100/85/55% by practice) played Doubtful players in half the sims.
+ACTIVE_PROB = {"OUT": 0.0, "IR": 0.0, "O": 0.0, "D": 0.02, "Q": 0.70}
 INJURY_MAP = {"Out": "OUT", "Doubtful": "D", "Questionable": "Q"}   # official report -> site-style status
 FUMBLE_RATE = 0.010                # lost fumbles per touch
 OTHER_TGT = (0.05, 0.15)           # share of targets left for players not on the slate (min, max)
@@ -73,14 +79,51 @@ def eff_status(site_status, report):
     player the team ruled Out on Friday (week 2: Kyler Murray Q/Out, Penix Q/Out, Darnold D/Out)."""
     a = (site_status or "").upper()
     b = INJURY_MAP.get(report or "", "")
+    if a == "IR" and b == "Q":
+        # DK's IR tag comes from the salary import early in the week; a Questionable on this week's official report
+        # means he was designated to return / practiced. 2026 wk 4-13: 21 of 31 such players played (Harvey 17.6,
+        # Bryant 15.6, Hollins 12.6, Cooper 25.3) and the IR tag zeroed every one of them.
+        return "Q"
     return a if SEVERITY.get(a, 0) >= SEVERITY.get(b, 0) else b
 
 
 QB_DEFAULT = {"pos": "QB", "n": 0, "n_team": 0, "tgt_share": 0.0, "tgt_share_sd": 0.01, "carry_share": 0.10,
               "carry_share_sd": 0.05, "att_share": 0.0, "att_share_recent": 0.0, "qb_carries": 3.0,
               "catch_rate": 0.6, "ypr": 8.0, "ypc": 4.5, "rec_td": 0.03, "rush_td": QB_TD_PRIOR}   # a QB with no NFL logs (rookie / long-time backup)
-PRACTICE_PROB = {"Full Participation in Practice": 1.0, "Limited Participation in Practice": 0.85,
-                 "Did Not Participate In Practice": 0.55}   # play probability for Questionable players by Friday practice
+PRACTICE_PROB = {"Full Participation in Practice": 0.91, "Limited Participation in Practice": 0.68,
+                 "Did Not Participate In Practice": 0.53}   # play probability for Questionable players by last practice of the week
+_PRACTICE_PREFIX = (("full", 0.91), ("limited", 0.68), ("did not", 0.53))
+
+
+FINAL_REPORT_HOURS = 42   # every final injury report (Fri for Sun, Sat for Mon, Wed for Thu) is out by kickoff - 42h
+
+
+def cleared(site_status, inj, game, now=None):
+    """DraftKings says Q, but this week's official report lists him (a practice line) with NO game status, and that report is
+    final (kickoff within FINAL_REPORT_HOURS, or past). Such players play ~99% of the time (2024-26 regulars with a Full or
+    Limited last practice: 1,433 player-weeks, 98-100% each season); DK's tag is left over from earlier in the week."""
+    if (site_status or "").upper() != "Q" or not isinstance(inj, dict) or inj.get("status") or not inj.get("practice"):
+        return False
+    pr = str(inj["practice"]).strip().lower()
+    if not (pr.startswith("full") or pr.startswith("limited")):
+        return False
+    if not game or not game.get("gameday"):
+        return False
+    et = ZoneInfo("America/New_York")
+    h, m = ((game.get("gametime") or "13:00").split(":") + ["0"])[:2]
+    ko = dt.datetime.combine(dt.date.fromisoformat(str(game["gameday"])[:10]), dt.time(int(h), int(m)), et)
+    return (ko - (now or dt.datetime.now(et))).total_seconds() <= FINAL_REPORT_HOURS * 3600
+
+
+def play_prob(status, practice=None):
+    """Chance a player with this (resolved) injury tag plays: 0 for Out/IR, Doubtful 2%, Questionable by his last practice
+    of the week (Full 91%, Limited 68%, Did Not Participate 53%, no practice line 70%), 1 for everyone else."""
+    st = (status or "").upper()
+    p = ACTIVE_PROB.get(st, 1.0)
+    if st == "Q" and practice:
+        pr = str(practice).strip().lower()
+        p = next((v for k, v in _PRACTICE_PREFIX if pr.startswith(k)), p)
+    return p
 # weather (outdoor games only): wind cuts passing efficiency and pass rate; cold trims yards slightly
 WIND_PASS_RATE = 0.004             # pass-rate drop per mph above WIND_FLOOR
 WIND_YPT = 0.006                   # yards-per-target / passing-yards drop per mph above WIND_FLOOR
@@ -347,6 +390,7 @@ LAST_SEED = None     # the seed of the most recent simulate() call; main() recor
 
 def simulate(slate, salaries, ctx, n_sims, seed=None):
     global LAST_SEED
+    PLAY_USED.clear()
     LAST_SEED = int(seed) % 2 ** 31 if seed is not None else int(dt.datetime.now().timestamp()) % 2 ** 31
     np.random.seed(LAST_SEED)
     season, week, site = slate["season"], slate["week"], slate["site"]
@@ -439,9 +483,11 @@ def simulate(slate, salaries, ctx, n_sims, seed=None):
                 inj = ctx.get("injuries", {}).get(s["player_id"])
                 rep = inj["status"] if isinstance(inj, dict) else inj
                 st = eff_status(s["status"], rep)
-                p_act = ACTIVE_PROB.get(st, 1.0)
-                if st == "Q" and isinstance(inj, dict) and inj.get("practice") in PRACTICE_PROB:
-                    p_act = PRACTICE_PROB[inj["practice"]]
+                if st == "Q" and cleared(s["status"], inj, g):
+                    st = ""                                  # DK's Q is stale: the final report gave him no game status
+                p_act = play_prob(st, inj.get("practice") if isinstance(inj, dict) else None)
+                if p_act < 1 or (s["status"] or "").upper() in ("Q", "D"):
+                    PLAY_USED[s["site_player_id"]] = p_act
                 act[s["site_player_id"]] = (np.random.random(N) < p_act) if p_act < 1 else np.ones(N, bool)
 
             # ---- receiving shares
@@ -588,6 +634,7 @@ def summarize(slate, salaries, scores):
             "p95": round(float(q[5]), 2), "floor": round(float(q[0]), 2), "ceiling": round(float(q[4]), 2),
             "boom_prob": round(float((x >= BOOM[pos]).mean()), 3), "bust_prob": round(float((x <= BUST[pos]).mean()), 3),
             "games_used": None, "components": {"n_sims": int(x.size), "status": s["status"],
+                                               **({"play": PLAY_USED[pid]} if PLAY_USED.get(pid, 1.0) < 1 else {}),
                                                **({"stats": {k: round(float(v), 2) for k, v in COMPONENTS[pid].items()}}
                                                   if COMPONENTS and pid in COMPONENTS else {})},
             "updated_at": now,

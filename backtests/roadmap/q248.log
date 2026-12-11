@@ -1,0 +1,20 @@
+2026-12-03 field 70024 entries, field ROI -10.8% (pool/fees)
+  u1cap5 n150 ROI full -47% blocks [-65, -33, -37, -26] mean -42% | top-1% multiple full 1.33 blocks mean 1.33
+  u1cap5 n 20 ROI full -22% blocks [-92, -30, -62, -54] mean -52% | top-1% multiple full 5.00 blocks mean 2.50
+  u1cap5 n  3 ROI full -100% blocks [-100, -33, -100, -100] mean -87% | top-1% multiple full 0.00 blocks mean 0.00
+  u1     n150 ROI full +36% blocks [-6, -7, 20, 125] mean +34% | top-1% multiple full 4.67 blocks mean 3.50
+  u1     n 20 ROI full +67% blocks [-28, 23, 23, 100] mean +37% | top-1% multiple full 5.00 blocks mean 3.75
+  u1     n  3 ROI full -17% blocks [-50, 17, 33, 117] mean +20% | top-1% multiple full 0.00 blocks mean 0.00
+  u2cap5 n150 ROI full -39% blocks [-62, -34, -45, -47] mean -45% | top-1% multiple full 1.33 blocks mean 1.00
+  u2cap5 n 20 ROI full -28% blocks [-92, -30, -52, -54] mean -51% | top-1% multiple full 5.00 blocks mean 2.50
+  u2cap5 n  3 ROI full -100% blocks [-100, -33, -100, -100] mean -87% | top-1% multiple full 0.00 blocks mean 0.00
+2026-12-07 field 65123 entries, field ROI -8.3% (pool/fees)
+  u1cap5 n150 ROI full +10% blocks [-38, -23, 12, -4] mean -9% | top-1% multiple full 4.00 blocks mean 3.00
+  u1cap5 n 20 ROI full +27% blocks [-33, -58, 203, 22] mean +33% | top-1% multiple full 5.00 blocks mean 6.25
+  u1cap5 n  3 ROI full -100% blocks [-100, -100, -17, -50] mean -73% | top-1% multiple full 0.00 blocks mean 0.00
+  u1     n150 ROI full -38% blocks [-55, -55, -30, -56] mean -47% | top-1% multiple full 0.67 blocks mean 0.67
+  u1     n 20 ROI full -37% blocks [-70, -40, -42, -37] mean -45% | top-1% multiple full 0.00 blocks mean 0.00
+  u1     n  3 ROI full -16% blocks [-16, 51, 51, -16] mean +11% | top-1% multiple full 0.00 blocks mean 0.00
+  u2cap5 n150 ROI full -30% blocks [-11, -27, -40, -32] mean -28% | top-1% multiple full 2.67 blocks mean 2.17
+  u2cap5 n 20 ROI full +15% blocks [-52, -58, 111, 17] mean +7% | top-1% multiple full 5.00 blocks mean 5.00
+  u2cap5 n  3 ROI full -100% blocks [-100, -100, -17, -50] mean -73% | top-1% multiple full 0.00 blocks mean 0.00

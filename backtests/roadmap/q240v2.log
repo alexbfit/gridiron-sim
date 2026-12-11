@@ -1,0 +1,22 @@
+
+== n 150 in 150-max rooms (units = entry fees): our return per entry 1.256 (ROI +25.6%); field return per entry 0.845
+band         our rate field rate     x | our $/hit field $/hit | our $/entry field $/entry
+1st           0.0784%    0.0334%  2.35 |    595.83      484.57 |       0.467         0.162
+2-10          0.0588%    0.1160%  0.51 |    222.78       74.25 |       0.131         0.086
+11-top0.5%    0.3922%    0.3756%  1.04 |     11.83       13.10 |       0.046         0.049
+0.5-1%        0.8627%    0.5214%  1.65 |      7.51        7.14 |       0.065         0.037
+1-5%          4.2353%    4.0404%  1.05 |      3.79        3.78 |       0.160         0.153
+5-25%        21.4314%   20.0454%  1.07 |      1.80        1.79 |       0.387         0.358
+rest         72.9412%   74.8678%  0.97 |      0.00        0.00 |       0.000         0.000
+tie-split cost to us: 288.7 fees per half-set (9.0% of prize)
+
+== n 20 in 20-max rooms (units = entry fees): our return per entry 0.967 (ROI -3.3%); field return per entry 0.858
+band         our rate field rate     x | our $/hit field $/hit | our $/entry field $/entry
+1st           0.0694%    0.0649%  1.07 |     64.63      164.14 |       0.045         0.107
+2-10          0.9722%    0.4231%  2.30 |     18.57       33.98 |       0.181         0.144
+11-top0.5%    0.2778%    0.1588%  1.75 |     15.77       18.80 |       0.044         0.030
+0.5-1%        0.4861%    0.4914%  0.99 |     10.56        9.78 |       0.051         0.048
+1-5%          6.0417%    4.0301%  1.50 |      3.65        3.63 |       0.220         0.146
+5-25%        22.3611%   20.0044%  1.12 |      1.88        1.84 |       0.420         0.369
+rest         70.0694%   74.9038%  0.94 |      0.01        0.02 |       0.006         0.015
+tie-split cost to us: 16.7 fees per half-set (2.4% of prize)

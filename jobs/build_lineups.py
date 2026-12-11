@@ -37,6 +37,8 @@ import re
 import sys
 import urllib.request
 
+import zlib
+
 import numpy as np
 import pulp
 
@@ -113,7 +115,10 @@ def heuristic_own(rows, proj, model):
 
 
 def eff_status(r):
-    return (r.get("status") or "").upper() or INJ_MAP.get(r.get("injury_report") or "", "")
+    site, rep = (r.get("status") or "").upper(), INJ_MAP.get(r.get("injury_report") or "", "")
+    if site == "IR" and rep == "Q":      # back off IR: this week's official report is newer than DK's tag (see simulate.eff_status)
+        return "Q"
+    return site or rep
 
 
 def read_own_file(path, byname):
@@ -176,6 +181,47 @@ def apply_missing(rows, matrix, have, spec, overrides=(), min_team=4):
     return n
 
 
+def play_used(r):
+    """The chance simulate.py played this player in (components.play, written for injury-tagged players since 12/11), else 1.
+    Sportsbook props and outside projections are 'if he plays' numbers (a prop is void if he sits), so a tagged player's
+    target mean is the outside number x this chance: his played draws then average the outside number and his sit-out
+    sims stay at 0. Before 12/11 the rescale lifted his played draws to cover the sit-outs (a Limited Q x 1.18)."""
+    try:
+        return min(max(float(((r.get("components") or {}).get("play")) or 1.0), 0.0), 1.0)
+    except (TypeError, ValueError):
+        return 1.0
+
+
+# A Questionable player who still has a sportsbook number at build time played ~90% of the time in 2026 (books pull lines for
+# players expected out). lift_play() can raise his sims to that, but it is OFF (0): on 2026 wk 3-13 (as-of 10k re-sims, 3 seeds,
+# real Milly top-0.1% lineups) it calibrated tagged players better (Brier -.019, t -3.6) yet separated the real top lineups less
+# than leaving his sit-outs at the practice rate (-.034, t -2.2), and the .90 was fitted on those same weeks. Set 0.90 to turn on.
+BOOK_PLAY = 0.0
+
+
+def lift_play(r, matrix, outside):
+    """(Off while BOOK_PLAY is 0.) A Questionable player with an outside 'if he plays' number: raise his play
+    chance from the sim's (e.g. Limited 68%) to BOOK_PLAY by turning some of his sit-out sims (zeros) into played draws resampled
+    from his own played draws. 2026 wk 3-13 main pools (proj >= 3): book-propped Q players played 66 of 71 (Limited 39/43,
+    DNP 8/8, Full 17/18) vs 6 of 8 Limited with no line. Doubtful players (sim 2%) are left alone. Returns the play chance to use."""
+    p = play_used(r)
+    pid = r["site_player_id"]
+    if not (0.05 < p < BOOK_PLAY) or outside is None or outside <= 0 or matrix is None or pid not in matrix:
+        return p
+    x = np.asarray(matrix[pid], dtype=np.float32).copy()
+    zeros = np.flatnonzero(x == 0)
+    played = np.flatnonzero(x != 0)
+    k = min(len(zeros), int(round((BOOK_PLAY - p) * len(x))))
+    if k <= 0 or len(played) == 0:
+        return p
+    rng = np.random.default_rng(zlib.crc32(str(pid).encode()))
+    x[rng.choice(zeros, k, replace=False)] = x[rng.choice(played, k)]
+    matrix[pid] = x
+    q = np.percentile(x, [10, 15, 50, 85, 90, 95])            # same quantiles as simulate.summarize
+    r.update(mean=float(x.mean()), floor=float(q[0]), p15=float(q[1]), median=float(q[2]), p85=float(q[3]), ceiling=float(q[4]), p95=float(q[5]))
+    return BOOK_PLAY
+
+
 def apply_props(rows, matrix, weight, overrides=()):
     """Pull each player's board mean toward his props projection (weight 0..1) and rescale his quantiles and sim
     draws by the same factor, so correlations survive. Shared by the builder, late_swap and flashback."""
@@ -186,7 +232,8 @@ def apply_props(rows, matrix, weight, overrides=()):
         pv = r.get("props")
         if pv is None or r["site_player_id"] in overrides or r["mean"] is None or eff_status(r) in OUT_STATUSES:
             continue
-        new = (1 - weight) * r["mean"] + weight * pv
+        p = lift_play(r, matrix, pv)
+        new = (1 - weight) * r["mean"] + weight * pv * p
         f = new / r["mean"] if r["mean"] > 0.5 else 1.0
         f = min(max(f, 0.25), 4.0)
         for k in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):
@@ -259,7 +306,8 @@ def apply_ext(rows, matrix, ext, weight, overrides=()):
         if not e or r["site_player_id"] in overrides or r["mean"] is None:
             continue
         # an outside 0 means "not playing" (SaberSim zeroes inactives) - zero him at any blend weight
-        new = (1 - weight) * r["mean"] + weight * e["mean"] if e["mean"] > 0 else 0.0
+        p = lift_play(r, matrix, e["mean"]) if r["mean"] > 0.3 else play_used(r)
+        new = (1 - weight) * r["mean"] + weight * e["mean"] * p if e["mean"] > 0 else 0.0
         if r["mean"] > 0.3:
             f = max(new / r["mean"], 0.0)
             for k in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):
@@ -475,7 +523,88 @@ def lineup_stats(ids, byid, proj, own, matrix):
         # k3 = mean + 3 standard deviations of the simulated total: a smoother read of the far top end than a raw percentile
         # of 2,000 draws (the top-3 re-score, 2026-12-01)
         out["k3"] = round(float(tot.mean()) + 3.0 * float(tot.std()), 1)
+        # p999 = 99.9th percentile of the simulated total (the 10th-best of 10,000 draws): the big-hit key. Roadmap Q508/Q502
+        # (2024-25 PA and Milly boards, 5 seeds x 3 draw sets): about 1.6-3.5x k3's top-0.1% rate, and best entry +3.8 pts closer to 10th
+        out["p999"] = round(float(np.percentile(tot, 99.9)), 1)
+        # cvar995 = mean of the top 0.5% of simulated totals: a steadier tail key than p999 (main Q512: + vs k3 at 2k and 6k draws,
+        # where p999's edge did not reproduce at 6k)
+        k = max(1, int(round(0.005 * len(tot))))
+        out["cvar995"] = round(float(np.partition(tot, len(tot) - k)[-k:].mean()), 1)
     return out
+
+
+LAST_COVER_T, LAST_COVER_HIT = 0.0, 0.0
+
+
+def qb_cap_order(kept, ranked, byid, cap, top, log=lambda *a: None):
+    """Roadmap Q563 (the q4 shadow rule): the first `top` lineups hold at most `cap` per QB, taken in kept order, then from the rest of the
+    ranked candidates if the kept set runs short. The rest of the kept lineups follow in order; the list keeps its length."""
+    qb = lambda L: next((i for i in L["ids"] if byid[i]["position"] == "QB"), None)
+    order = kept + [L for L in ranked if not any(L is k for k in kept)]
+    cnt, first = {}, []
+    for L in order:
+        q = qb(L)
+        if cnt.get(q, 0) >= cap:
+            continue
+        cnt[q] = cnt.get(q, 0) + 1
+        first.append(L)
+        if len(first) == top:
+            break
+    rest = [L for L in kept if not any(L is f for f in first)]
+    out = (first + rest)[:len(kept)]
+    log(f"q4 shadow: first {len(first)} hold at most {cap} per QB ({len(cnt)} QBs); "
+        f"{sum(1 for f in first if not any(f is k for k in kept))} taken from outside the kept set")
+    return out
+
+
+def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: None):
+    """Roadmap Q569 (info only): the PA 20 under each candidate rule, from the same candidates and sim, so Monday's grading
+    (backtests/live/shadow_grade.py) can compare the entered rule with the ones not picked. Rules: rank (the --rank top 20 under
+    the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (cover_order, the greedy 20). Writes JSON."""
+    n = min(20, len(ranked)); capn = max(1, int(np.ceil(args.max_exp * max(args.n, n)))); used, top = {}, []
+    for L in ranked:
+        if len(top) >= max(args.n, n):
+            break
+        if all(used.get(i, 0) < capn for i in L["ids"]):
+            top.append(L)
+            for i in L["ids"]:
+                used[i] = used.get(i, 0) + 1
+    rules = {f"rank_{key}": top[:n], "q4": qb_cap_order(top, ranked, byid, 4, n)[:n]}
+    t_keep, h_keep = LAST_COVER_T, LAST_COVER_HIT
+    rules["g1.0"] = cover_order(ranked, matrix, proj, byid, n)
+    globals().update(LAST_COVER_T=t_keep, LAST_COVER_HIT=h_keep)
+    entered = f"rank_{key}"   # entries are unchanged by this flag; the entered 20 come from t3x4+8 of the same ranking
+    out = {"slate": args.slate_key, "rank": key, "entered": entered,
+           "rules": {r: [[byid[i]["player_name"] for i in L["ids"]] for L in Ls] for r, Ls in rules.items()},
+           "rule_ids": {r: [list(L["ids"]) for L in Ls] for r, Ls in rules.items()},
+           "players": {r["player_name"]: {"pos": r["position"], "team": r["team"]} for r in byid.values()}}
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(out, f, indent=1)
+    log(f"shadow 20s ({', '.join(rules)}; entered {entered}) -> {path}")
+
+
+def cover_order(lineups, matrix, proj, byid, n):
+    """Greedy top-end set (roadmap Q550): t = mean over draws of the best candidate total; each step adds the candidate covering
+    the most draws not yet covered where its total >= t (ties keep the input order, i.e. --rank). Returns the picks in order."""
+    global LAST_COVER_T, LAST_COVER_HIT
+    ndraw = len(next(iter(matrix.values())))
+    T = np.zeros((ndraw, len(lineups)), dtype=np.float32)
+    for j, L in enumerate(lineups):
+        for i in L["ids"]:
+            a = matrix.get(i)
+            T[:, j] += a if a is not None else np.float32(proj(byid[i]))
+    t = float(T.max(1).mean())
+    H = T >= t
+    cov, out = np.zeros(ndraw, bool), []
+    tie = -np.arange(len(lineups)) * 1e-6        # earlier (better --rank) wins ties
+    for _ in range(min(n, len(lineups))):
+        g = (H & ~cov[:, None]).sum(0) + tie
+        g[out] = -np.inf
+        j = int(np.argmax(g))
+        out.append(j); cov |= H[:, j]
+    LAST_COVER_T, LAST_COVER_HIT = t, float(cov.mean())
+    return [lineups[j] for j in out]
 
 
 def _kickoff(p):
@@ -586,11 +715,17 @@ def parse_args(argv=None):
     ap.add_argument("--ev-key", default="ev", choices=["ev", "p_top1", "p_top01"], help="--objective ev: rank candidates by expected profit or by P(top 1%%) / P(top 0.1%%) vs the simulated field")
     ap.add_argument("--max-qb-exp", type=float, default=0, help="gpp: separate (lower) exposure cap for QBs, e.g. 0.12 spreads 50 lineups over 9+ QBs")
     ap.add_argument("--ceil-weight", type=float, default=0.4, help="gpp score = (1-w)*proj + w*ceiling (default 0.4)")
+    ap.add_argument("--boom-lift", type=float, default=0.0,
+                    help="gpp + sim matrix, DK: scale each cheap flex's (RB/WR/TE <= $7K, proj >= 3) candidate score by "
+                         "1 + a*(pct rank of sim P(draw >= max(15, 4x salary/1K)) - .5). Test option, off by default (lab: a .2)")
     ap.add_argument("--ceil-q", default="p85", choices=["p85", "p95"], help="gpp: which percentile is the ceiling in the score")
     ap.add_argument("--rb-dst", action="store_true", help="gpp: pair the DST with one of its own team's RBs")
-    ap.add_argument("--rank", choices=["p90", "p98", "k3", "proj"], default="p90",
+    ap.add_argument("--rank", choices=["p90", "p98", "k3", "p999", "cvar995", "proj"], default="p90",
                     help="gpp candidate ranking key from the sim: p90 (default), p98 (fatter tail), k3 (mean + 3 sd: the smoothed "
-                         "top end, for top-3 hunting), proj")
+                         "top end, for top-3 hunting), p999 (99.9th percentile: the big-hit key, roadmap Q508), "
+                         "cvar995 (mean of the top 0.5%%: steadier tail key, main Q512), proj")
+    ap.add_argument("--shadow-out", help="write the PA 20 under each candidate rule (--rank top 20, max 4 per QB, greedy cover g1.0) as "
+                                         "JSON for Monday's shadow grading (backtests/live/shadow_grade.py). Info only (roadmap Q569)")
     ap.add_argument("--objective", choices=["default", "ev"], default="default",
                     help="ev: rank candidates by expected payout vs a simulated field (gpp only)")
     ap.add_argument("--entries", type=int, default=200000, help="contest size for --objective ev")
@@ -629,13 +764,15 @@ def parse_args(argv=None):
     ap.add_argument("--own-file", help="CSV of projected (or, for backtests, actual) ownership: any file with a player-name "
                                        "column and a %%-drafted/ownership column, incl. a DK contest-standings export "
                                        "(slot rows are summed). Replaces the heuristic for players it covers.")
+    ap.add_argument("--own-out", help="write projected ownership per player (the ownership this build used + the H2 model, "
+                                      "jobs/ownership.py) to this CSV; informational, grade it with jobs/own_grade.py")
     ap.add_argument("--exposure", action="append", default=[],
                     help='"Name=pct" target exposure across the final set, e.g. "Trey McBride=10" (repeatable). '
                          'A stand: the player is forced into at least that share of lineups. Use 0 to fade entirely.')
     ap.add_argument("--leverage", type=int, default=12, help="rows to show in the leverage table (exposure - projected ownership)")
     ap.add_argument("--seed", type=int, default=None)
-    ap.add_argument("--matrix", choices=["stored", "full"], default="stored",
-                    help="sim draws to rank on: stored = the file the site uses (2,000 draws); full = every draw the sim made, when simulate.py stored it (falls back to stored)")
+    ap.add_argument("--matrix", choices=["stored", "full"], default="full",
+                    help="sim draws to rank on: full (default since 12/8) = every draw the sim made, when simulate.py stored it (falls back to stored); stored = the file the site uses (2,000 draws)")
     ap.add_argument("--out", help="DK/FD upload CSV path")
     ap.add_argument("--json", help="lineup details JSON path")
     ap.add_argument("--save", action="store_true", help="record the lineups in the DB (slate_lineups) so Monday's scoring grades them")
@@ -647,6 +784,26 @@ def parse_args(argv=None):
     args.no_qb_rb = args.contest == "gpp" and not args.allow_qb_rb
     args.no_dst_vs = args.contest == "gpp" and not args.allow_dst_vs
     return args
+
+
+def boom_lift(pool, proj, matrix, a, site):
+    """--boom-lift: {site_player_id: score multiplier} for cheap flex (RB/WR/TE, salary <= $7K, proj >= 3) on DK.
+    Each gets 1 + a * (pct rank of its sim P(draw >= max(15, 4 x salary/1K)) among them - .5), so a = .2 spans x.90-x1.10.
+    Nobody is cut. Boom track 12/10-11: the sim's own tail odds were the best held-out boom ranker, and on the 2026 wk 3-13
+    real Milly boards a .2 lift raised top-0.1% hits (gen seeds 7 and 11); a .4 lift did worse. Empty when off."""
+    if not a or not matrix or site != "DK":
+        return {}
+    odds = {}
+    for p in pool:
+        i = p["site_player_id"]
+        if p["position"] not in ("RB", "WR", "TE") or (p["salary"] or 0) > 7000 or proj(p) < 3 or i not in matrix:
+            continue
+        odds[i] = float((np.asarray(matrix[i]) >= max(15.0, 4.0 * p["salary"] / 1000.0)).mean())
+    if len(odds) < 2:
+        return {}
+    v = np.array(list(odds.values()))
+    pct = {i: (np.sum(v < x) + (np.sum(v == x) + 1) / 2.0) / len(v) for i, x in odds.items()}  # pandas rank(pct=True)
+    return {i: 1.0 + a * (r - 0.5) for i, r in pct.items()}
 
 
 def build(args, slate, rows, ext, own_model, matrix, quiet=False):
@@ -764,6 +921,9 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     cand_mult = max(args.candidates, 6.0) if use_ev else args.candidates
     n_cand = int(min(600, max(args.n, round(args.n * (cand_mult if matrix else 1)))))
     lineups, usage, blocked = [], {}, set()
+    lift = boom_lift(pool, proj, matrix, getattr(args, "boom_lift", 0.0), slate["site"]) if args.contest == "gpp" else {}
+    if lift:
+        log(f"boom lift {args.boom_lift:g}: {len(lift)} cheap flex scored by sim value-boom odds (x{min(lift.values()):.3f}-{max(lift.values()):.3f})")
     # Test option --cand-draw: mix one simulated outcome into each candidate's score. Off (0) nothing below changes and no
     # random number is drawn for it. It uses its own generator, so the jitter stream is the same with or without it.
     global LAST_CAND_DRAWS
@@ -784,7 +944,7 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
             cw, cq = getattr(args, "ceil_weight", 0.4), getattr(args, "ceil_q", "p85")
             base = 0.8 * m + 0.2 * (p["floor"] or 0) if args.contest == "cash" else (1 - cw) * m + cw * ((p.get(cq) or p["p85"] or m) * (m / max(p["mean"] or 0.1, 0.1)))
             jit = 1 + (rand_k * random.gauss(0, 1) * ((p["stdev"] or 5) / max(m, 1)) if args.contest == "gpp" else 0)
-            score[p["site_player_id"]] = base * jit - (fade_k * 0.06 * own_map[p["site_player_id"]] if args.contest == "gpp" else 0)
+            score[p["site_player_id"]] = base * lift.get(p["site_player_id"], 1.0) * jit - (fade_k * 0.06 * own_map[p["site_player_id"]] if args.contest == "gpp" else 0)
             if cd_w > 0:
                 a = matrix.get(p["site_player_id"])
                 dv = float(a[LAST_CAND_DRAWS[k]].mean()) if a is not None else m
@@ -800,6 +960,9 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
             if i not in locks and (usage[i] >= max(1, round(args.max_exp * n_cand)) or (qcap and usage[i] >= max(1, round(qcap * n_cand)))):
                 blocked.add(i)
     key = "p50" if args.contest == "cash" else getattr(args, "rank", "p90")
+    if key in ("p999", "cvar995") and matrix and len(next(iter(matrix.values()))) < 5000:
+        log(f"WARNING: --rank {key} on only {len(next(iter(matrix.values())))} sim draws (the stored matrix, not --matrix full): "
+            "its far tail then rests on a handful of draws, a noisy key")
     if use_ev:
         from contest_sim import evaluate, sample_field
         rng = np.random.default_rng(args.seed)
@@ -815,6 +978,8 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         lineups.sort(key=lambda L: (-L[key], -L["ev"]))
     elif matrix:
         lineups.sort(key=lambda L: -L.get(key, L["proj"]))
+    if getattr(args, "shadow_out", None) and args.contest == "gpp" and matrix and not use_ev and len(lineups) > 1:
+        write_shadows(args.shadow_out, args, lineups, matrix, proj, byid, key, log)
     cap, used, kept = max(1, int(np.ceil(args.max_exp * args.n))), {}, []
     def take(L):
         kept.append(L)
@@ -854,7 +1019,7 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
                 cw, cq = getattr(args, "ceil_weight", 0.4), getattr(args, "ceil_q", "p85")
                 base = 0.8 * m + 0.2 * (p["floor"] or 0) if args.contest == "cash" else (1 - cw) * m + cw * ((p.get(cq) or p["p85"] or m) * (m / max(p["mean"] or 0.1, 0.1)))
                 jit = 1 + (args.rand * random.gauss(0, 1) * ((p["stdev"] or 5) / max(m, 1)) if args.contest == "gpp" else 0)
-                score[p["site_player_id"]] = base * jit - (args.fade * 0.06 * own_map[p["site_player_id"]] if args.contest == "gpp" else 0)
+                score[p["site_player_id"]] = base * lift.get(p["site_player_id"], 1.0) * jit - (args.fade * 0.06 * own_map[p["site_player_id"]] if args.contest == "gpp" else 0)
             ids = solve(pool, score, site, args, [L["ids"] for L in kept], capped, locks, own_map)
             if not ids:
                 break
@@ -890,6 +1055,10 @@ def main():
     site = SITES[slate["site"]]
     byid = {r["site_player_id"]: r for r in rows}
     lineups, lev, proj, own_map = build(args, slate, rows, ext, own_model, matrix)
+    if getattr(args, "own_out", None):
+        import ownership
+        ownership.write(args.own_out, slate["slate_key"], rows, proj, own_map, eff_status, OUT_STATUSES)
+        print(f"projected ownership -> {args.own_out}", file=sys.stderr)
 
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}
     for n, L in enumerate(lineups, 1):

@@ -1,0 +1,4 @@
+slates 33 (2024 15, 2025 18); props coverage of owned players (actual >= 2%): 1.000
+props refit coefs {'QB': [0.28, 0.48], 'RB': [1.6, 0.49], 'WR': [1.34, 0.47], 'TE': [1.35, 0.25]}
+2024: | props live-form mae 1.66 corr 0.775 | props refit mae 1.55 corr 0.823 | SSproj refit mae 1.44 corr 0.839 | SS own mae 1.45 corr 0.852
+2025: | props live-form mae 1.61 corr 0.797 | props refit mae 1.58 corr 0.824 | SSproj refit mae 1.44 corr 0.853 | SS own mae 1.33 corr 0.863

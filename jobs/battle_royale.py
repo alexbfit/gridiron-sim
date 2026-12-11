@@ -186,7 +186,8 @@ def make_pool(rows, matrix, fmt, raw_means=None, exclude=(), dk_status=None, pla
         "p90": np.percentile(X, 90, axis=1), "X": X, "status": [status_of(r) for r in keep],
         "salary": np.array([float(r.get("salary") or 0.0) for r in keep]),
         # injuries: the tag in our data, Friday practice, the sims simulate.py sat him in, and his if-he-plays draws
-        "status_base": [status_of(r) for r in keep], "practice": [r.get("practice_status") or "" for r in keep],
+        "status_base": [status_of(r) for r in keep], "report": [report_of(r) for r in keep],
+        "practice": [r.get("practice_status") or "" for r in keep],
         "sat_up": [r.get("_sat_up") for r in keep], "X_if": X.copy(),
         "proj_if": np.array([r["mean"] for r in keep], dtype=np.float64) * fac,
     }
@@ -199,7 +200,7 @@ def make_pool(rows, matrix, fmt, raw_means=None, exclude=(), dk_status=None, pla
 # seasons (nflverse injury reports x snap counts, fantasy regulars only: 50%+ of snaps over their last three games):
 #   Questionable 70% (585 player-weeks): full practice 91% (100), limited 68% (364), did not practice 53% (103)
 #   Doubtful 1% (80)
-# simulate.py plays them more often (Q 90%, D 50%; 100/85/55% by practice), so the Battle Royale sits them more.
+# simulate.py uses the same numbers since 12/11 (it played them more often before: Q 90%, D 50%; 100/85/55% by practice).
 # A questionable player who does play averages 90% of his usual snaps (median 96%): ROLE_IF_PLAYS.
 PLAY = {"Q": 0.70, "D": 0.02}
 PLAY_PRACTICE = {"full": 0.91, "limited": 0.68, "did not": 0.53}
@@ -219,10 +220,26 @@ def worst(*tags):
     return max(tags, key=lambda t: SEVERITY.get(t, 0), default="") if tags else ""
 
 
+def resolve(site, report):
+    """The most severe of DraftKings' tag and the official report, except that a DraftKings IR yields to this week's
+    official Questionable, as in simulate.eff_status and build_lineups.eff_status (PR 18): DraftKings' IR tag comes
+    from its early-week import, and a Q on the report means he was designated to return. 2026 wk 4-13: 21 of 31 such
+    players played (167 DK points) and the IR tag zeroed every one of them."""
+    if tag(site) == "IR" and tag(report) == "Q":
+        return "Q"
+    return worst(site, report)
+
+
+def report_of(r):
+    """A board row's official-report tag ("Q", "D", "OUT" or "")."""
+    return sim.INJURY_MAP.get(r.get("injury_report") or "", "")
+
+
 def status_of(r):
     """A board row's tag: the most severe of DraftKings' tag and the official report, like simulate.py (DraftKings
-    often still shows Q for a player the team ruled out on Friday)."""
-    return worst(r.get("status"), sim.INJURY_MAP.get(r.get("injury_report") or "", ""))
+    often still shows Q for a player the team ruled out on Friday), with a stale DraftKings IR yielding to an
+    official Q (resolve)."""
+    return resolve(r.get("status"), report_of(r))
 
 
 def play_chance(status, practice="", override=None):
@@ -241,11 +258,10 @@ def play_chance(status, practice="", override=None):
 
 def _upstream_play(r):
     """The play chance simulate.py used for this row (its sit-outs are baked into the stored draws)."""
-    st = status_of(r)
-    p = sim.ACTIVE_PROB.get(st, 1.0)
-    if st == "Q" and r.get("practice_status") in sim.PRACTICE_PROB:
-        p = sim.PRACTICE_PROB[r["practice_status"]]
-    return p
+    c = r.get("components") or {}
+    if c.get("play") is not None:                    # written by simulate.py since 12/11 (includes its "cleared" rule)
+        return float(c["play"])
+    return sim.play_prob(status_of(r), r.get("practice_status"))
 
 
 def if_plays(rows, matrix, seed=0):
@@ -334,7 +350,8 @@ def apply_injuries(pool, dk_status=None, play_players=None, play=None, seed=0):
     status = list(pool["status_base"])
     for i in range(P):
         key = (norm_name(pool["name"][i]), str(pool["pos"][i]))
-        st = worst(pool["status_base"][i], dk_status.get(key, ""))
+        rep = pool["report"][i] if "report" in pool else ""
+        st = worst(pool["status_base"][i], resolve(dk_status.get(key, ""), rep))     # DraftKings' IR yields to an official Q
         status[i] = st
         named = norm_name(pool["name"][i]) in play_players
         if named:

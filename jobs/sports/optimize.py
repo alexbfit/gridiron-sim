@@ -225,6 +225,9 @@ def _stats(L, ps, draws, w=0.0, fill=False):
             "salary": int(sum(ps[k]["salary"] for k in L)), "w": w, "fill": fill}
 
 
+DUP_STOP = 25   # stop after this many duplicate solves in a row (N36: 1,200 solves made ~220 lineups at n 150)
+
+
 def candidate_pool(slate, ps, opts: Opts):
     sport = slate["sport"]
     mean = np.array([p["proj"] for p in ps])
@@ -249,8 +252,8 @@ def candidates(slate: dict, ps: list[dict], draws: np.ndarray, opts: Opts, want:
     pool, mean, p85 = candidate_pool(slate, ps, opts)
     cands, seen, prior = [], set(), []
     want = want or max(opts.n * opts.candidates, opts.n + 4)
-    tries = 0
-    while len(cands) < want and tries < want * 2:
+    tries = dups = 0
+    while len(cands) < want and tries < want * 2 and dups < DUP_STOP:
         w = opts.upside[tries % len(opts.upside)]
         score = mean + w * (p85 - mean)
         if opts.rand > 0:
@@ -261,8 +264,10 @@ def candidates(slate: dict, ps: list[dict], draws: np.ndarray, opts: Opts, want:
             break
         prior.append(L)
         key = tuple(L)
-        if key in seen:
+        if key in seen:          # the cut window is prior[-200:]: past ~200 distinct lineups the solver cycles
+            dups += 1
             continue
+        dups = 0
         seen.add(key)
         cands.append(_stats(L, ps, draws, w))
     if log:

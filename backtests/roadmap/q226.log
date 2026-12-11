@@ -1,0 +1,3 @@
+rows 1561 nonzero 0.96 corr(res, x) by pos: {'RB': np.float64(0.023), 'TE': np.float64(0.015), 'WR': np.float64(-0.033)}
+fit 4-9: slopes {'RB': np.float64(6.8), 'TE': np.float64(-3.4), 'WR': np.float64(-9.4)}  hold Spearman 0.5386 -> 0.5351 (-0.0036)
+fit 4-9: slopes {'RB': np.float64(-0.8), 'TE': np.float64(6.5), 'WR': np.float64(-2.3)}  hold Spearman 0.4908 -> 0.4953 (+0.0046)

@@ -1,0 +1,70 @@
+"""Q304 (researcher): lower-variance room metric. For each lab Sunday, 200 outcome worlds: each game's players get proj + residual of the
+same role (team side, pos, rank-in-team by proj) from a random donor game drawn from 2024 lab Sundays (other dates), so team/game residual
+blocks keep their correlation. Our lineups (seeds 7-19, live20 / t3x4+8 / top4x5) are scored against a 20K subsample of the REAL Milly field
+lineups under the same world, mapped to the Sunday's biggest $3 20-max room size and payouts (q145 merge-and-pay). Expected ROI per arm."""
+import os, sys, glob, pickle, numpy as np, pandas as pd
+from multiprocessing import Pool
+sys.path.insert(0, "../sabersim"); import ssload
+from q279 import selc, board, prize, d
+W = 200; I = np.arange(20); PL = {"live20": I, "t3x4+8": np.r_[np.tile(I[:3], 4), I[3:11]], "top4x5": np.tile(I[:4], 5)}
+FILES = sorted(glob.glob("/home/user/t375b/labs/lab_*.pkl"))
+def roles(P):
+    act = lambda i: (P[i].get("act_fix") if P[i].get("act_fix") is not None else P[i]["act"]) or 0
+    R = {}
+    for i, p in P.items():
+        rk = sum(1 for j, q in P.items() if q["team"] == p["team"] and q["pos"] == p["pos"] and q["proj"] > p["proj"])
+        R[i] = (p["game"], p["team"], p["pos"], min(rk, 3))
+    return R, act
+DON = []  # (date, {(side, pos, rk): resid}) per 2024 game, side 0/1
+for f in FILES:
+    lab = pickle.load(open(f, "rb"))
+    if not str(lab["date"]).startswith("2024"): continue
+    P = lab["P"]; R, act = roles(P); games = {}
+    for i, (g, t, pos, rk) in R.items(): games.setdefault(g, {}).setdefault(t, {})[(pos, rk)] = act(i) - P[i]["proj"]
+    for g, tm in games.items():
+        if len(tm) == 2: DON.append((str(lab["date"]), list(tm.values())))
+def job(f):
+    lab = pickle.load(open(f, "rb")); cid = str(lab["cid"]); P = lab["P"]; keys = list(P); pos_ = {k: j for j, k in enumerate(keys)}; rows = []
+    me = d[d.contest_id == cid]
+    if not len(me): return rows
+    rooms = d[(d.slate_id == me.slate_id.iloc[0]) & (d.max_per_user == 20) & (d.entry_fee == 3)]
+    bds = [board(c) for c in rooms.contest_id]; bds = [b for b in bds if len(b[0]) >= 100]
+    if not bds: return rows
+    rp = max(bds, key=lambda b: len(b[0]))[1]; NR = len(rp)
+    z = ssload.field(next(r for r in ssload.index() if r["contest_id"] == cid)); rng = np.random.default_rng(int(cid) % 2**31)
+    Fp = z["P"][rng.choice(len(z["P"]), min(20000, len(z["P"])), replace=False)]; npl = len(z["pl"])
+    R, act = roles(P); date = str(lab["date"]); don = [x for x in DON if x[0] != date]
+    games = sorted({R[i][0] for i in R}); teams = {g: sorted({R[i][1] for i in R if R[i][0] == g}) for g in games}
+    proj = np.zeros(npl); 
+    for i in P: proj[i] = P[i]["proj"]
+    X = np.stack([np.asarray(lab["X"][k]["ss"], np.float32) for k in keys])
+    sets = {}
+    for s in (7, 11, 13, 17, 19):
+        g = f"/home/user/t375p/pools/genlab_{cid}_{s}_400_avg.pkl"
+        if not os.path.exists(g): continue
+        L = [tuple(c) for c in pickle.load(open(g, "rb"))["cands"]]; Lj = np.array([[pos_[i] for i in c] for c in L])
+        T = sum(X[Lj[:, c]] for c in range(9)).T; k3 = T.mean(0) + 3 * T.std(0); live = selc(L, k3, 50)[0:40:2]
+        Lv = np.array([list(L[j]) for j in live])
+        for nm, ix in PL.items(): sets[(s, nm)] = Lv[ix]
+    for w in range(1):
+        v = proj.copy()
+        for i in P: v[i] = act(i)
+        games_ = games; games = []
+        for gm in games:
+            dn = don[rng.integers(len(don))][1]; o = rng.integers(2)
+            for side, t in enumerate(teams[gm]):
+                src = dn[(side + o) % 2]
+                for i in R:
+                    if R[i][1] == t: v[i] = max(proj[i] + src.get(R[i][2:], 0.0), -4 if R[i][2] == "DST" else 0)
+        games = games_
+        fs = np.sort(v[Fp].sum(1))[::-1]; pts = np.quantile(fs, np.linspace(1, 0, NR))
+        for (s, nm), Lv in sets.items():
+            rows.append(dict(yr=date[:4], date=date, w=w, seed=s, arm=nm, prize=prize(v[Lv].sum(1), pts, rp).sum(), real=sum(prize(v[Lv].sum(1), b[0], b[1]).sum() for b in bds) / len(bds), cost=60.0))
+    return rows
+if __name__ == "__main__":
+    rows = []
+    with Pool(4) as p:
+        for r in p.imap_unordered(job, FILES): rows += r
+    df = pd.DataFrame(rows)
+    for (y, nm), g in df.groupby(["yr", "arm"]): print(y, nm, f"actual world via Milly-mapped field ROI {g.prize.sum()/g.cost.sum()-1:+.1%}  real rooms (avg room) ROI {g.real.sum()/g.cost.sum()-1:+.1%}")
+    m = pd.DataFrame([dict(date=x["date"]) for x in rows])

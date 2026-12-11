@@ -1,0 +1,9 @@
+150   base  tune k=12 gap -32.8 (d +0.0) d_avg +0.0 (+0/-0) top01  9 5+game 0.04 | hold k=12 gap -38.8 (d +0.0) d_avg +0.0 (+0/-0) top01  5 5+game 0.11
+150   gf22  tune k=12 gap -37.7 (d -4.9) d_avg -1.1 (+5/-7) top01  7 5+game 0.06 | hold k=12 gap -37.7 (d +1.1) d_avg -0.9 (+4/-8) top01  3 5+game 0.12
+150   gf15  tune k=12 gap -37.4 (d -4.6) d_avg -0.5 (+3/-9) top01  7 5+game 0.05 | hold k=12 gap -38.6 (d +0.3) d_avg -0.6 (+5/-7) top01  2 5+game 0.11
+50    base  tune k=12 gap -40.6 (d +0.0) d_avg +0.0 (+0/-0) top01  4 5+game 0.04 | hold k=12 gap -45.2 (d +0.0) d_avg +0.0 (+0/-0) top01  1 5+game 0.14
+50    gf22  tune k=12 gap -45.8 (d -5.2) d_avg -1.0 (+6/-6) top01  2 5+game 0.06 | hold k=12 gap -42.3 (d +2.9) d_avg -0.9 (+5/-7) top01  1 5+game 0.17
+50    gf15  tune k=12 gap -46.6 (d -6.0) d_avg +0.1 (+8/-4) top01  1 5+game 0.05 | hold k=12 gap -45.4 (d -0.2) d_avg -0.9 (+4/-8) top01  0 5+game 0.14
+sun20 base  tune k=12 gap -51.0 (d +0.0) d_avg +0.0 (+0/-0) top01  2 5+game 0.07 | hold k=12 gap -50.0 (d +0.0) d_avg +0.0 (+0/-0) top01  1 5+game 0.13
+sun20 gf22  tune k=12 gap -51.3 (d -0.3) d_avg -2.8 (+4/-8) top01  0 5+game 0.08 | hold k=12 gap -54.3 (d -4.3) d_avg -0.8 (+6/-6) top01  0 5+game 0.20
+sun20 gf15  tune k=12 gap -57.3 (d -6.3) d_avg -0.7 (+5/-7) top01  0 5+game 0.07 | hold k=12 gap -52.4 (d -2.4) d_avg -2.4 (+6/-6) top01  0 5+game 0.17

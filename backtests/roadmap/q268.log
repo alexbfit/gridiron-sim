@@ -1,0 +1,4 @@
+single t3x4+8  2024: ROI +23.1% trim -38.6% t1/set 0.57 | 2025: ROI +45.6% trim -33.7% t1/set 0.50
+single top20   2024: ROI +6.4% trim -46.3% t1/set 0.42 | 2025: ROI +15.6% trim -33.2% t1/set 0.48
+union  t3x4+8  2024: ROI +50.7% trim -26.3% t1/set 0.68 | 2025: ROI +76.7% trim -35.9% t1/set 0.41
+union  top20   2024: ROI +19.5% trim -37.0% t1/set 0.45 | 2025: ROI +11.2% trim -35.7% t1/set 0.31

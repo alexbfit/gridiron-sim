@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "built_at": "2026-12-08T10:01:30.311668+00:00",
+ "built_at": "2026-12-11T10:01:20.501945+00:00",
  "source": "claude/gpp",
  "weeks": [
   {
@@ -1698,10 +1698,119 @@
     ]
    },
    "recap": "recap_2026_wk13.md"
+  },
+  {
+   "season": 2026,
+   "week": 14,
+   "slate_key": "DK-2026-14-sdminne",
+   "site": "DK",
+   "scored_at": "2026-12-11T10:01:14.140196+00:00",
+   "lineups": {
+    "n": null,
+    "avg_pts": null,
+    "best_pts": null,
+    "avg_proj": null,
+    "beat_pct": null,
+    "best_beat_pct": null,
+    "sim_pct": null,
+    "best_rank": null,
+    "entries": null,
+    "field_median_pts": null,
+    "top1_lineups": null,
+    "cash_pct": null,
+    "real_roi": null,
+    "avg_vs_field_median": null
+   },
+   "flashback": {
+    "present": false,
+    "consensus_roi": null,
+    "field_mean_roi": null,
+    "field_median_roi": null,
+    "field_p90_roi": null,
+    "beats_pct": null,
+    "consensus_cash": null,
+    "consensus_top1": null,
+    "model_roi": null,
+    "model_beats_pct": null,
+    "model_top1": null,
+    "fee": null,
+    "payout": null,
+    "sims": null
+   },
+   "dupes": null,
+   "real_money": null,
+   "accuracy": {
+    "n": 12,
+    "r": 0.063,
+    "mae": 3.78,
+    "bias": 1.85,
+    "coverage": {
+     "p10": 0.083,
+     "p90": 1.0
+    },
+    "actual_source": "stats"
+   },
+   "news": null,
+   "what_won": null,
+   "misses": {
+    "over": [
+     {
+      "player": "Tommy DeVito",
+      "pos": "QB",
+      "team": "NE",
+      "proj": 14.72,
+      "actual": 4.82,
+      "diff": -9.9
+     },
+     {
+      "player": "Kirk Cousins",
+      "pos": "QB",
+      "team": "MIN",
+      "proj": 16.62,
+      "actual": 7.54,
+      "diff": -9.08
+     },
+     {
+      "player": "Rhamondre Stevenson",
+      "pos": "RB",
+      "team": "NE",
+      "proj": 13.21,
+      "actual": 7.5,
+      "diff": -5.71
+     }
+    ],
+    "under": [
+     {
+      "player": "T.J. Hockenson",
+      "pos": "TE",
+      "team": "MIN",
+      "proj": 10.14,
+      "actual": 9.8,
+      "diff": -0.34
+     },
+     {
+      "player": "Justin Jefferson",
+      "pos": "WR",
+      "team": "MIN",
+      "proj": 16.64,
+      "actual": 15.3,
+      "diff": -1.34
+     },
+     {
+      "player": "Aaron Jones Sr.",
+      "pos": "RB",
+      "team": "MIN",
+      "proj": 11.18,
+      "actual": 9.7,
+      "diff": -1.48
+     }
+    ]
+   },
+   "recap": "recap_2026_wk14.md"
   }
  ],
  "totals": {
-  "weeks": 13,
+  "weeks": 14,
   "weeks_with_flashback": 6,
   "lineups": 570,
   "consensus_roi": 0.1138,

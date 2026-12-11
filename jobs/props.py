@@ -96,6 +96,20 @@ def fill_receiving(pos: str, lines: dict) -> dict:
     return lines
 
 
+def partial_row(slate: dict, c: dict, lines: dict, td: float, src: list, stamp: str) -> dict:
+    """A player whose core markets are incomplete (e.g. an RB with a rush line and anytime TD but no receiving line).
+    The builder never reads these: they are kept (method "props_partial", every posted market) so that a
+    calibrated rush + TD projection can be shadow-graded against the live sim x --ext-missing discount (Q486, 12/9).
+    2024-25 hold-out: for partial RBs, rush + TD alone ties SaberSim (2025 r .305 vs .311)."""
+    raw = raw_points(lines, td)
+    return {"slate_id": slate["slate_id"], "site_player_id": c["site_player_id"], "player_id": c["player_id"],
+            "player_name": c["player_name"], "position": c["position"], "team": c["team"], "salary": c["salary"],
+            "method": "props_partial", "mean": round(calibrated(c["position"], raw), 2), "median": round(raw, 2),
+            "components": {"lines": {k.replace("player_", ""): v for k, v in lines.items()}, "td_prob": round(td, 3),
+                           "raw": round(raw, 2), "src": src, "partial": True},
+            "updated_at": stamp}
+
+
 def raw_points(lines: dict, td_prob: float) -> float:
     L = lambda m: lines.get(m, 0.0)
     pts = (L("player_pass_yds") * 0.04 + L("player_pass_tds") * 4 - L("player_pass_interceptions")
@@ -468,6 +482,8 @@ def main():
             print(f"  QB gap context unavailable ({e}) — QBs get the plain props projection")
             args.no_qb_gap = True
     out, matched, unmatched, partial = [], 0, [], 0
+    shadow = []   # partial players: stored as method "props_partial" for a shadow grade only (no live use)
+    now_iso = args.as_of.replace("Z", "+00:00") if args.as_of else dt.datetime.now(dt.timezone.utc).isoformat()
     for n, (lines, td) in props.items():
         cands = idx.get(n)
         if not cands:
@@ -478,6 +494,7 @@ def main():
             continue
         if not complete(c["position"], lines):
             partial += 1
+            shadow.append(partial_row(slate, c, lines, td, [x for x, names in (("odds", odds_names), ("kalshi", kal_names)) if n in names], now_iso))
             continue
         lines = fill_receiving(c["position"], lines)
         raw = raw_points(lines, td)
@@ -521,6 +538,13 @@ def main():
     for batch in chunked(out):
         client.table("slate_projections").insert(batch).execute()
     print(f"done — {len(out)} props projections for {slate['slate_key']} ({new_books} sportsbook-sourced)")
+    try:
+        client.table("slate_projections").delete().eq("slate_id", slate["slate_id"]).eq("method", "props_partial").execute()
+        for batch in chunked(shadow):
+            client.table("slate_projections").insert(batch).execute()
+        print(f"  {len(shadow)} partial-market players stored as props_partial (shadow only, not used by the builder)")
+    except Exception as e:
+        print(f"  props_partial shadow rows not stored ({why(e)})")
     if args.ensure and new_books < need:
         print(f"STILL SHORT: {new_books} sportsbook rows, the Sunday build needs {need}")
         return 1

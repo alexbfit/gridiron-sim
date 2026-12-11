@@ -5,6 +5,8 @@ A failure here means a Sunday task would have crashed or produced invalid lineup
 """
 import csv
 import json
+import os
+import sys
 from collections import Counter
 
 import pytest
@@ -55,7 +57,7 @@ def test_ext_projections_props_file(db, tmp_path):
     import ext_projections
     flags, info = ext_projections.choose(ext_projections.Rest(), "DK-2026-03-main", "props", str(tmp_path))
     assert info["setup"] == "props" and info["players"] >= 150 and info["rbs_adjusted"] >= 30
-    assert "--ext-sim 0.55" in flags and "--max-te 1" in flags and "--min-uniq 3" in flags
+    assert "--ext-sim 1.0" in flags and "--max-te 1" in flags and "--min-uniq 3" in flags
     rows = list(csv.DictReader(open(tmp_path / "props_rbadj.csv")))
     assert set(rows[0]) == {"Name", "Team", "Pos", "Proj"}
     # the RB rule is bounded to +/-15%
@@ -258,7 +260,7 @@ def test_full_swap_leaves_started_games_alone(db, monkeypatch, tmp_path):
 
 def test_entries_edit_file_fills_each_contest_from_lineup_1(db, monkeypatch, tmp_path):
     """Alex's real week-4 file shape: First Down x20, Millionaire x1, Play-Action x20 (in that order). Every contest must get
-    lineups #1..n in rank order — the Milly gets #1, both 20-max contests get #1-20 — and the instructions rows are skipped."""
+    lineups in rank order — the Milly gets #1, the $1 20-max gets #1-20, the $3 20-max gets the t3x4+8 plan — and the instructions rows are skipped."""
     ss, _ = ext_flags(db, monkeypatch, tmp_path)
     ent = tmp_path / "DKEntries.csv"
     with open(ent, "w", newline="") as f:
@@ -278,9 +280,16 @@ def test_entries_edit_file_fills_each_contest_from_lineup_1(db, monkeypatch, tmp
     assert len(rows) == 42 and [r[0] for r in rows[1:]] == [f"51{k:08d}" for k in range(20)] + ["5200000000"] + [f"53{k:08d}" for k in range(20)]
     assert all(all(c.strip() for c in r[4:13]) for r in rows[1:]), "an entry was left without a player"
     fd, milly, pa = [r[4:13] for r in rows[1:21]], rows[21][4:13], [r[4:13] for r in rows[22:42]]
-    assert fd == pa, "both 20-max contests should hold lineups #1-20"
     assert milly == fd[0], "the single Millionaire entry should be lineup #1"
-    assert len({tuple(r) for r in fd}) == 20, "a lineup was entered twice in the same contest"
+    assert len({tuple(r) for r in fd}) == 20, "the $1 20-max contest should hold lineups #1-20 once each"
+    # the $3 20-max contest uses the concentrated plan (Alex 12/9): #1-#3 four times each, then #4-#11 once
+    assert pa == [fd[k] for k in [0, 1, 2] * 4 + list(range(3, 11))], "the $3 20-max contest should be filled t3x4+8"
+    out2 = tmp_path / "edit_distinct.csv"
+    rc = run_main("late_swap", ["--contest", "all", "--stack", "2"] + ss + ["--entries", str(ent), "--out", str(out2),
+                                                                           "--now", "2026-09-27T09:40", "--plan20", "distinct"], monkeypatch)
+    assert rc == 0
+    rows2 = list(csv.reader(open(out2)))
+    assert [r[4:13] for r in rows2[22:42]] == [r[4:13] for r in rows2[1:21]], "--plan20 distinct keeps the old #1-20 rule"
     b = board(db)
     cash = [L for L in db.rows("slate_lineups") if L["contest"] == "cash"]
     if cash:
@@ -330,3 +339,45 @@ def test_full_swap_keeps_recorded_lineups_unless_gain_is_real(db, monkeypatch, t
     rep = json.load(open(js))
     changed = [L for L in rep["lineups"] if set(L["ids"]) != set(L["original_ids"])]
     assert not changed, f"{len(changed)} lineups rebuilt with an impossible gain bar"
+
+
+def test_build_gpp_own_out_writes_projected_ownership(db, monkeypatch, tmp_path):
+    """--own-out writes one row per board player with the build's projection, the ownership it used and the H2 model's
+    (jobs/ownership.py, roadmap Q534). H2 sums to the roster slots per position; nothing about the lineups changes."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    js, own = tmp_path / "a.json", tmp_path / "own.csv"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(js), "--own-out", str(own)], monkeypatch) == 0
+    rows = list(csv.DictReader(open(own)))
+    assert len(rows) == len(board(db))
+    tot = Counter()
+    for r in rows:
+        tot[r["position"]] += float(r["own_h2"])
+    assert 90 < tot["QB"] < 101 and 330 < tot["WR"] < 341
+
+
+def test_build_gpp_shadow_out_writes_each_rule_and_grades(db, monkeypatch, tmp_path):
+    """--shadow-out (roadmap Q569, info only): the 20 under each rule, gradable by backtests/live/shadow_grade.py on a standings CSV."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    sh = tmp_path / "shadow20.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--shadow-out", str(sh)], monkeypatch) == 0
+    z = json.load(open(sh))
+    assert z["entered"] == "rank_k3" and set(z["rules"]) == {"rank_k3", "q4", "g1.0"}
+    assert all(len(v) == 20 and all(len(l) == 9 for l in v) for v in z["rules"].values())
+    b = board(db)
+    qbs = Counter(next(i for i in l if b[i]["position"] == "QB") for l in z["rule_ids"]["q4"])
+    assert max(qbs.values()) <= 4
+    # synthetic standings: 30 field entries + a player FPTS table covering every shadow player
+    names = sorted(z["players"])
+    st = tmp_path / "st.csv"
+    with open(st, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Rank", "EntryId", "EntryName", "TimeRemaining", "Points", "Lineup", "", "Player", "Roster Position", "%Drafted", "FPTS"])
+        for k in range(max(30, len(names))):
+            row = [k + 1, k, f"u{k}", 0, 200 - 3 * k, "QB " + " WR ".join(z["rules"]["g1.0"][0])] if k < 30 else ["", "", "", "", "", ""]
+            row += [""] + ([names[k], z["players"][names[k]]["pos"], "1%", 10 + k % 7] if k < len(names) else ["", "", "", ""])
+            w.writerow(row)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "backtests", "live"))
+    import shadow_grade
+    out = tmp_path / "grades.csv"
+    assert shadow_grade.main(["--shadow", str(sh), "--standings", str(st), "--out", str(out)]) == 0
+    rows = list(csv.DictReader(open(out)))
+    assert len(rows) == 3 and sum(int(r["entered"]) for r in rows) == 1 and all(int(r["best_rank"]) >= 1 for r in rows)

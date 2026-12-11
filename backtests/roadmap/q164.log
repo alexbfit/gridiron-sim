@@ -1,0 +1,4 @@
+  b = np.polyfit(g.salary, g.actual, 1); N.loc[N.pos == pos, "sal"] = np.maximum(np.polyval(b, N.loc[N.pos == pos, "salary"]), 0)
+no-props skill players: 250 (3% of skill players); share of 15+ games 0.028; owned 2%+ share 0.024
+2024 (n 49, booms 0): | min corr -0.332 MAE 2.07 boom-pct nan | sal_pp corr 0.490 MAE 1.97 boom-pct nan | sal corr 0.556 MAE 1.98 boom-pct nan | ss corr 0.714 MAE 1.55 boom-pct nan
+2025 (n 201, booms 7): | min corr -0.086 MAE 3.10 boom-pct 0.603 | sal_pp corr 0.292 MAE 3.08 boom-pct 0.741 | sal corr 0.196 MAE 2.93 boom-pct 0.675 | ss corr 0.460 MAE 2.63 boom-pct 0.808

@@ -1,0 +1,71 @@
+name: nba-news
+
+# NBA slate day, info-only: (1) lobby scan - tonight's Classic slates by game count with their GPP rooms, flagging
+# <= 4-game slates (where the NBA backtests found our edge); (2) late-news watcher - re-pulls the slate's DK statuses every
+# 10 minutes, logs Out/Q changes to data/sports/nba/<date>/news.md and suggests late swaps for our lineups (swaps.csv).
+# Nothing is entered or changed in lineups.csv. See jobs/sports/nba_news.py.
+# (3) NBA Showdown late news: any of the day's Showdown builds whose player turns Out (or comes back) before lock is rebuilt
+# on the full pipeline (jobs/sports/nba_showdown.py --recheck); the change and the rebuild are logged in the game's news.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      cmd:
+        description: "watch | lobby"
+        required: false
+        default: "watch"
+      date:
+        description: "Slate date (ET, YYYY-MM-DD); blank = today"
+        required: false
+        default: ""
+  push:                               # test hook: push data/sports/nba/NEWS_REQUEST ("<cmd> <date>") from a claude/* branch
+    branches: ["claude/**"]
+    paths: ["data/sports/nba/NEWS_REQUEST"]
+  schedule:
+    - cron: "0 17 * * *"              # lobby scan, noon ET
+    - cron: "*/10 22-23,0-3 * * *"    # watcher, ~5 PM - 11 PM ET
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Run
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}     # a Showdown rebuild re-pulls that game's props (~6 credits)
+        run: |
+          CMD="${{ github.event.inputs.cmd }}"
+          DATE="${{ github.event.inputs.date }}"
+          if [ "${{ github.event_name }}" = "push" ]; then
+            [ -f data/sports/nba/NEWS_REQUEST ] || { echo "request file removed - nothing to do"; exit 0; }
+            read CMD DATE < data/sports/nba/NEWS_REQUEST
+          fi
+          if [ -z "$CMD" ]; then
+            if [ "${{ github.event.schedule }}" = "0 17 * * *" ]; then CMD=lobby; else CMD=watch; fi
+          fi
+          if [ -z "$DATE" ]; then DATE=$(TZ=America/New_York date -d '-6 hours' +%F); fi   # past midnight UTC still counts as the ET slate day
+          if [ "$CMD" = "lobby" ]; then
+            python jobs/sports/nba_news.py lobby --date "$DATE" || echo "nba_news lobby failed (DK unreachable?)"
+          else
+            python jobs/sports/nba_news.py watch --date "$DATE" || echo "nba_news watch failed (no slate or DK unreachable)"
+            python jobs/sports/nba_showdown.py --recheck --date "$DATE" || echo "showdown recheck failed"
+          fi
+      - name: Commit
+        run: |
+          git config user.name "gridiron-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sports/nba || true
+          git diff --cached --quiet || git commit -m "nba-news: $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git pull --rebase --autostash || true
+          git push || echo "push failed"

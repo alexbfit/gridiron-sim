@@ -1,0 +1,19 @@
+player level (act vs base proj vs overridden)
+  boost   n 109 base 11.84 news 13.67 act 12.66 | MAE base 7.44 news 7.88  played-0 rate 0.09
+  exclude n  27 base  1.48 news  0.00 act  0.57 | MAE base 2.05 news 0.57  played-0 rate 0.96
+  cut     n  23 base  9.79 news  8.11 act  8.11 | MAE base 5.12 news 4.29  played-0 rate 0.04
+150   none  tune gap -37.7+/-3.3 avg  131.2 top01  5 wk+ 0 wk- 0 | hold gap -39.6+/-1.1 avg  137.0 top01  8 wk+ 0 wk- 0
+150   all   tune gap -34.6+/-1.2 avg  131.6 top01  9 wk+ 2 wk- 0 | hold gap -36.5+/-0.8 avg  136.3 top01 10 wk+ 2 wk- 0
+150   boost tune gap -35.6+/-2.6 avg  131.5 top01  7 wk+ 1 wk- 0 | hold gap -37.1+/-1.6 avg  135.3 top01 10 wk+ 2 wk- 0
+150   cut   tune gap -36.7+/-3.2 avg  131.4 top01  6 wk+ 1 wk- 0 | hold gap -37.6+/-0.8 avg  137.6 top01  8 wk+ 1 wk- 0
+150   half  tune gap -36.5+/-2.9 avg  131.6 top01  8 wk+ 2 wk- 0 | hold gap -36.5+/-0.8 avg  136.7 top01 10 wk+ 2 wk- 0
+50    none  tune gap -41.5+/-3.8 avg  132.9 top01  2 wk+ 0 wk- 0 | hold gap -40.6+/-1.7 avg  138.4 top01  6 wk+ 0 wk- 0
+50    all   tune gap -42.3+/-6.2 avg  133.8 top01  2 wk+ 2 wk- 2 | hold gap -42.0+/-2.5 avg  138.8 top01  2 wk+ 1 wk- 3
+50    boost tune gap -42.3+/-6.2 avg  133.6 top01  3 wk+ 2 wk- 2 | hold gap -43.2+/-3.6 avg  137.1 top01  2 wk+ 1 wk- 3
+50    cut   tune gap -41.5+/-3.8 avg  132.9 top01  2 wk+ 1 wk- 0 | hold gap -40.6+/-1.7 avg  139.2 top01  6 wk+ 0 wk- 0
+50    half  tune gap -40.4+/-6.1 avg  132.5 top01  3 wk+ 1 wk- 1 | hold gap -44.5+/-0.8 avg  138.6 top01  4 wk+ 0 wk- 2
+sun20 none  tune gap -50.0+/-0.5 avg  134.5 top01  1 wk+ 0 wk- 0 | hold gap -48.3+/-4.5 avg  145.0 top01  2 wk+ 0 wk- 0
+sun20 all   tune gap -45.4+/-4.3 avg  136.9 top01  1 wk+ 3 wk- 1 | hold gap -54.5+/-1.6 avg  144.3 top01  1 wk+ 1 wk- 3
+sun20 boost tune gap -51.8+/-1.1 avg  134.3 top01  0 wk+ 1 wk- 2 | hold gap -55.0+/-2.5 avg  141.6 top01  0 wk+ 0 wk- 4
+sun20 cut   tune gap -51.1+/-3.8 avg  135.2 top01  1 wk+ 1 wk- 2 | hold gap -48.9+/-5.3 avg  145.0 top01  2 wk+ 0 wk- 1
+sun20 half  tune gap -50.4+/-3.2 avg  135.8 top01  1 wk+ 3 wk- 1 | hold gap -50.4+/-3.9 avg  144.7 top01  3 wk+ 1 wk- 3

@@ -1,0 +1,48 @@
+2024-09-08 contests 9
+2024-09-15 contests 9
+2024-09-22 contests 8
+2024-09-29 contests 9
+2024-10-06 contests 4
+2024-10-13 contests 7
+2024-10-27 contests 7
+2024-11-03 contests 8
+2024-11-10 contests 7
+2024-11-17 contests 10
+2024-11-24 contests 9
+2024-12-01 contests 7
+2024-12-08 contests 8
+2024-12-15 contests 6
+2024-12-29 contests 6
+2025-09-07 contests 13
+2025-09-14 contests 16
+2025-09-21 contests 17
+2025-09-28 contests 17
+2025-10-05 contests 21
+2025-10-12 skip (no own)
+2025-10-19 contests 19
+2025-10-26 contests 18
+2025-11-02 contests 18
+2025-11-09 contests 17
+2025-11-16 contests 17
+2025-11-23 contests 18
+2025-11-30 contests 16
+2025-12-07 contests 17
+2025-12-14 contests 19
+2025-12-21 contests 14
+2025-12-28 contests 17
+
+paired vs live: sum prize difference / cost, w/l by contest-seed, by type x n x year
+Millionaire  n  20 ev_own   2024 roi -0.43 vs live +0.02 w15/l21 cash -0.050 top1% -0.003 | 2025 roi -0.42 vs live -0.22 w9/l21 cash -0.066 top1% -0.013
+Millionaire  n 150 ev_own   2024 roi -0.23 vs live -0.23 w20/l17 cash -0.007 top1% -0.001 | 2025 roi -0.33 vs live -0.30 w13/l17 cash -0.023 top1% +0.000
+Play-Action  n  20 ev_milly 2024 roi -0.23 vs live +1.11 w33/l62 cash -0.037 top1% -0.011 | 2025 roi -0.21 vs live +0.22 w18/l75 cash -0.066 top1% -0.009
+Play-Action  n  20 ev_own   2024 roi +0.61 vs live +1.11 w36/l72 cash -0.047 top1% -0.003 | 2025 roi -0.13 vs live +0.22 w35/l67 cash -0.039 top1% -0.006
+high$ Milly  n  20 ev_milly 2024 roi -0.62 vs live +0.08 w6/l16 cash -0.090 top1% -0.017 | 2025 roi -0.23 vs live +1.67 w4/l14 cash -0.073 top1% -0.004
+high$ Milly  n  20 ev_own   2024 roi -0.43 vs live +0.08 w6/l20 cash -0.079 top1% -0.013 | 2025 roi -0.55 vs live +1.67 w5/l17 cash -0.067 top1% -0.009
+high$ Milly  n 100 ev_milly 2024 roi -0.50 vs live -0.52 w1/l1 cash +0.013 top1% +0.000 | 2025 roi +0.80 vs live +1.17 w0/l2 cash -0.065 top1% -0.010
+high$ Milly  n 100 ev_own   2024 roi -0.50 vs live -0.52 w1/l1 cash -0.002 top1% +0.010 | 2025 roi +0.70 vs live +1.17 w0/l2 cash -0.085 top1% -0.010
+high$ Milly  n 150 ev_milly 2024 roi -0.51 vs live -0.42 w6/l15 cash -0.024 top1% -0.004 | 2025 roi -0.36 vs live -0.37 w7/l11 cash -0.024 top1% +0.004
+high$ Milly  n 150 ev_own   2024 roi -0.53 vs live -0.42 w8/l18 cash -0.034 top1% -0.004 | 2025 roi +0.33 vs live -0.37 w11/l9 cash -0.016 top1% +0.004
+mini-MAX     n  20 ev_milly 2024 roi -0.25 vs live +0.37 w50/l73 cash -0.053 top1% -0.005 | 2025 roi -0.39 vs live +0.00 w73/l220 cash -0.037 top1% -0.012
+mini-MAX     n  20 ev_own   2024 roi -0.13 vs live +0.37 w48/l94 cash -0.050 top1% -0.004 | 2025 roi -0.42 vs live +0.00 w85/l253 cash -0.034 top1% -0.008
+mini-MAX     n 150 ev_milly 2024 roi +0.18 vs live +0.04 w66/l60 cash -0.001 top1% +0.000 | 2025 roi -0.20 vs live -0.25 w136/l208 cash -0.008 top1% +0.000
+mini-MAX     n 150 ev_own   2024 roi +0.08 vs live +0.04 w67/l80 cash -0.013 top1% -0.002 | 2025 roi -0.15 vs live -0.25 w181/l179 cash -0.011 top1% -0.002

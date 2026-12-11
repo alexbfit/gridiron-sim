@@ -1,0 +1,30 @@
+name: roadmap-full-matrix
+
+# Roadmap backtest track: exports week 13's full 10k-draw sim matrix (public 'sims' bucket) for the players in the cached
+# replay pool, so the cloud lab can test ranking on 10k vs 2k draws (idea-queue Q66). Commits to the branch that pushed it.
+# Runs only on a push to a claude/* branch that changes this file. No secrets are used.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/roadmap-full-matrix.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install numpy
+      - name: Export week 13 (10k and stored 2k)
+        run: python backtests/roadmap/export_full.py 13
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add backtests/packed/weekly/full_13.npz backtests/packed/weekly/stored_13.npz
+          git diff --cached --quiet || { git commit -m "roadmap: week 13 full sim matrix for the lab [skip ci]"; git push; }

@@ -1,0 +1,6 @@
+n 20 seed 7: 2024: ROI +25% (rooms 19, ex-top3 -26%) | 2025: ROI -6% (rooms 23, ex-top3 -48%) | 2026: ROI +90% (rooms 23, ex-top3 -25%)
+n 20 seed 11: 2024: ROI +71% (rooms 19, ex-top3 -27%) | 2025: ROI -6% (rooms 23, ex-top3 -44%) | 2026: ROI +52% (rooms 23, ex-top3 -25%)
+n 50 seed 7: 2024: ROI +2% (rooms 19, ex-top3 -30%) | 2025: ROI -18% (rooms 23, ex-top3 -44%) | 2026: ROI +60% (rooms 23, ex-top3 -20%)
+n 50 seed 11: 2024: ROI +22% (rooms 19, ex-top3 -35%) | 2025: ROI -11% (rooms 23, ex-top3 -39%) | 2026: ROI +43% (rooms 23, ex-top3 -21%)
+n150 seed 7: 2024: ROI -20% (rooms 10, ex-top3 -50%) | 2025: ROI -22% (rooms 6, ex-top3 -72%) | 2026: ROI -12% (rooms 13, ex-top3 -41%)
+n150 seed 11: 2024: ROI +6% (rooms 3, ex-top3 -100%) | 2025: ROI -35% (rooms 9, ex-top3 -63%) | 2026: ROI -30% (rooms 9, ex-top3 -65%)

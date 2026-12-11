@@ -1,13 +1,34 @@
 /* GameTime Win: live draft board for DraftKings Battle Royale. Owner-only page.
    Reads data/draft_board.json (jobs/battle_royale_board.py) and runs the pick engine in assets/draft-engine.js. */
 (function () {
-  var D, eng, room, state = { pod: 6, seat: 0, picks: [] }, filter = "", armed = false, KEY = "gs_draft_board";
+  var D, eng, room, state = { pod: 6, seat: 0, picks: [], out: [] }, filter = "", armed = false, marking = false, KEY = "gs_draft_board";
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ slate: D.meta.slate, s: state })); } catch (e) { /* storage is optional */ } }
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && v.slate === D.meta.slate && v.s && Array.isArray(v.s.picks)) state = v.s; } catch (e) { /* start fresh */ } }
 
+  /* Late news: players marked out here score zero in every sim and the simulated field passes on them. Their
+     teammates keep their numbers (the next data refresh re-sims with the news and moves their share). */
+  function applyOut() {
+    if (!Array.isArray(state.out)) state.out = [];
+    D.players.forEach(function (p, i) {
+      if (p.x0 === undefined) { p.x0 = p.x; p.s0 = p.s; p.proj0 = p.proj; p.pl0 = p.pl; }
+      var o = state.out.indexOf(i) >= 0;
+      p.x = o ? new Uint8Array(p.x0.length) : p.x0; p.s = o ? "OUT" : p.s0; p.proj = o ? 0 : p.proj0; p.pl = o ? 0 : p.pl0; p.news = o;
+    });
+    var box = $("outList");
+    box.hidden = !state.out.length;
+    box.innerHTML = state.out.length ? "<span>Marked out:</span>" + state.out.map(function (i) {
+      return '<button class="chip" type="button" data-o="' + i + '" title="Tap to undo">' + esc(D.players[i].n) + " ×</button>"; }).join("") : "";
+  }
+  function toggleOut(i) {
+    var j = state.out.indexOf(i);
+    if (j >= 0) state.out.splice(j, 1); else state.out.push(i);
+    marking = false; $("outBtn").setAttribute("aria-pressed", "false"); $("outBtn").textContent = "Mark a player out";
+    setRoom(); save(); render();
+  }
   function setRoom() {
+    applyOut();
     room = D.rooms.filter(function (r) { return r.teams === state.pod; })[0] || D.rooms[0];
     state.pod = room.teams;
     if (state.seat >= room.teams) state.seat = 0;
@@ -84,10 +105,10 @@
       if (!d.avail[i] || (pf && p.p !== pf) || (q && p.n.toLowerCase().indexOf(q) < 0)) return;
       rows.push('<button class="db-row" type="button" data-i="' + i + '"><span class="rk">' + Math.round(p.adp) + '</span><span class="nm">' + label(i) +
         '</span><span class="val">' + (p.nos ? "–" : p.proj.toFixed(1)) + '</span><span class="meta">' + esc(p.t) + " v " + esc(p.o) +
-        (p.nos ? " · no numbers yet: our data had him out when this was built" : (p.pl != null ? " · plays " + Math.round(100 * p.pl) + "%, " + p.pi.toFixed(1) + " if he does" : "") + " · best case " + p.p90.toFixed(0) + " · our rank " + Math.round(room.rank[i])) + "</span></button>");
+        (p.news ? " · you marked him out" : p.nos ? " · no numbers yet: our data had him out when this was built" : (p.pl != null ? " · plays " + Math.round(100 * p.pl) + "%, " + p.pi.toFixed(1) + " if he does" : "") + " · best case " + p.p90.toFixed(0) + " · our rank " + Math.round(room.rank[i])) + "</span></button>");
     });
     $("poolList").innerHTML = rows.join("") || '<p class="db-note">Nobody left matches. Clear the search, or use "Pick was someone not listed".</p>';
-    $("poolSub").textContent = d.done ? "" : "tap a player when " + (d.onSeat === state.seat ? "you take him" : "spot " + (d.onSeat + 1) + " takes him");
+    $("poolSub").textContent = marking ? "tap the player who was ruled out" : d.done ? "" : "tap a player when " + (d.onSeat === state.seat ? "you take him" : "spot " + (d.onSeat + 1) + " takes him");
   }
   function renderAdvice(d) {
     var mineTurn = d.onSeat === state.seat, mine = d.bySeat[state.seat].filter(function (i) { return i >= 0; }), list = $("advList");
@@ -154,7 +175,15 @@
     document.querySelectorAll(".db-tools .chip").forEach(function (b) {
       b.onclick = function () { document.querySelectorAll(".db-tools .chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); renderPool(derive()); };
     });
-    $("poolList").onclick = $("advList").onclick = function (e) { var r = e.target.closest("button.db-row"); if (r) pick(+r.dataset.i); };
+    $("outBtn").onclick = function () {
+      marking = !marking; this.setAttribute("aria-pressed", marking ? "true" : "false");
+      this.textContent = marking ? "Cancel: tap a player to mark him out" : "Mark a player out"; renderPool(derive());
+    };
+    $("outList").onclick = function (e) { var c = e.target.closest("button[data-o]"); if (c) toggleOut(+c.dataset.o); };
+    $("poolList").onclick = $("advList").onclick = function (e) {
+      var r = e.target.closest("button.db-row"); if (!r) return;
+      if (marking && this.id === "poolList") toggleOut(+r.dataset.i); else pick(+r.dataset.i);
+    };
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "z" && document.activeElement !== $("q")) { e.preventDefault(); $("undo").click(); }
       else if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }

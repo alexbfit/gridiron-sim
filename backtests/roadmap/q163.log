@@ -1,0 +1,7 @@
+  S["k"] = S.player_display_name.map(nm); A = S.groupby(["gameday", "k"]).fantasy_points_ppr.sum(); A.index.names = ["date", "k"]
+dates ['2025-09-21', '2025-10-19', '2025-11-16', '2025-12-14'] players 1013
+7am: corr 0.6819  MAE 3.978  top-24 capture 0.396
+12:45: corr 0.6799  MAE 3.983  top-24 capture 0.396
+players whose props moved > 0.5 pt: 76 (7.5%); on them corr 7am 0.385 vs 12:45 0.309; mean |move| 1.91; direction right 0.55
+players in 7am but not 12:45 (pulled lines, often inactives): 37
+  of those: 37 have no stat line (did not play), median actual of the rest nan vs their 7am props median 0.5

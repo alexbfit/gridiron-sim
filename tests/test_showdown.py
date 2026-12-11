@@ -70,5 +70,34 @@ def test_pipeline_mode(tmp_path, monkeypatch):
     assert "WR B2" not in used                                 # OUT on the board
     players = {r["name"]: r for r in csv.DictReader(open(tmp_path / "p" / "players.csv"))}
     assert players["K A"]["source"] == "implied" and players["QB A"]["source"] == "pipeline+props"
-    assert abs(float(players["QB A"]["proj"]) - (0.15 * 14.8 + 0.85 * 17.8)) < 0.05   # apply_props at 0.85
+    assert abs(float(players["QB A"]["proj"]) - 17.8) < 0.05   # apply_props at 1.0 (PR 41)
     assert json.load(open(tmp_path / "p" / "build.json"))["mode"].startswith("full pipeline")
+
+
+def test_trained_field_model(tmp_path):
+    """The trained copies column is filled by default; --field-model trained runs and concentrates the field more than the softmax."""
+    sal, kal = _files(tmp_path)
+    base = ["--sal-file", sal, "--kalshi-file", kal, "--spread", "3", "--total", "47", "--date", "2026-12-07",
+            "--n", "4", "--field", "20000", "--sims", "1000", "--max-copies", "1e9", "--max-entries", "20"]
+    out = showdown.main(base + ["--out", str(tmp_path / "s")])
+    assert all(lu["copies_trained"] is not None and lu["copies_trained"] >= 0 for lu in out)
+    assert "Copies (trained)" in (tmp_path / "s" / "lineups.md").read_text()
+    out_t = showdown.main(base + ["--field-model", "trained", "--out", str(tmp_path / "t")])
+    assert len(out_t) == 4 and all(abs(lu["copies"] - lu["copies_trained"]) < 0.1 for lu in out_t)
+
+
+def test_field_model_probabilities():
+    import itertools
+    import numpy as np
+    import field_model
+    pl = [dict(pos=p, team=t, sal=s, proj=max(1.0, y / 5 + (3 if p in ("K", "DST") else 0))) for _, p, t, s, y in PLAYERS[:-1]]
+    L = np.array([(c,) + f for c in range(len(pl)) for f in itertools.combinations([i for i in range(len(pl)) if i != c], 5)])
+    sals = np.array([pl[r[0]]["sal"] * 1.5 + sum(pl[i]["sal"] for i in r[1:]) for r in L])
+    keep = sals <= 50000; L, sals = L[keep], sals[keep]
+    means = np.array([1.5 * pl[r[0]]["proj"] + sum(pl[i]["proj"] for i in r[1:]) for r in L])
+    pf = field_model.lineup_pf(pl, L, means, sals, field=50000, max_entries=150)
+    assert pf.shape == (len(L),) and abs(pf.sum() - 1) < 1e-9 and (pf > 0).all()
+    oc, of = field_model.player_own(pl, 50000, 150)
+    assert abs(oc.sum() - 1) < 1e-9 and abs(of.sum() - 5) < 1e-9
+    # the field leans to spending the cap: the mean probability at $50K beats lineups with $5K+ left
+    assert pf[sals == sals.max()].mean() > pf[sals <= 45000].mean()

@@ -1,0 +1,58 @@
+166405283 3934 cov 0.91 dups 20 top dup count 28 {'ss_mean': 0.5, 'ss_p85': 0.5, 'own_prod': 0.3, 'split_mean': 0.35}
+166405285 6903 cov 0.92 dups 20 top dup count 26 {'ss_mean': 0.35, 'ss_p85': 0.25, 'own_prod': 0.35, 'split_mean': 0.3}
+166405308 1585 cov 0.91 dups 20 top dup count 8 {'ss_mean': 0.2, 'ss_p85': 0.25, 'own_prod': 0.05, 'split_mean': 0.25}
+166405328 1188 cov 0.97 dups 20 top dup count 13 {'ss_mean': 0.4, 'ss_p85': 0.35, 'own_prod': 0.0, 'split_mean': 0.3}
+166468385 3935 cov 0.93 dups 20 top dup count 23 {'ss_mean': 0.2, 'ss_p85': 0.25, 'own_prod': 0.05, 'split_mean': 0.3}
+166468393 7127 cov 0.94 dups 20 top dup count 23 {'ss_mean': 0.25, 'ss_p85': 0.15, 'own_prod': 0.1, 'split_mean': 0.15}
+166808627 1186 cov 0.93 dups 20 top dup count 11 {'ss_mean': 0.25, 'ss_p85': 0.25, 'own_prod': 0.1, 'split_mean': 0.25}
+166896805 3958 cov 0.98 dups 20 top dup count 28 {'ss_mean': 0.3, 'ss_p85': 0.4, 'own_prod': 0.15, 'split_mean': 0.3}
+166896807 9503 cov 0.96 dups 20 top dup count 108 {'ss_mean': 0.15, 'ss_p85': 0.2, 'own_prod': 0.1, 'split_mean': 0.1}
+166896827 1189 cov 0.97 dups 20 top dup count 21 {'ss_mean': 0.2, 'ss_p85': 0.2, 'own_prod': 0.05, 'split_mean': 0.2}
+166896839 1189 cov 0.99 dups 20 top dup count 14 {'ss_mean': 0.3, 'ss_p85': 0.25, 'own_prod': 0.1, 'split_mean': 0.2}
+167279115 3959 cov 0.98 dups 20 top dup count 34 {'ss_mean': 0.45, 'ss_p85': 0.35, 'own_prod': 0.05, 'split_mean': 0.35}
+167279117 9497 cov 0.97 dups 20 top dup count 159 {'ss_mean': 0.25, 'ss_p85': 0.3, 'own_prod': 0.1, 'split_mean': 0.15}
+167279137 1169 cov 0.99 dups 20 top dup count 30 {'ss_mean': 0.7, 'ss_p85': 0.8, 'own_prod': 0.65, 'split_mean': 0.6}
+167331736 1183 cov 0.89 dups 20 top dup count 8 {'ss_mean': 0.5, 'ss_p85': 0.5, 'own_prod': 0.25, 'split_mean': 0.35}
+167331748 3940 cov 0.96 dups 20 top dup count 73 {'ss_mean': 0.45, 'ss_p85': 0.55, 'own_prod': 0.05, 'split_mean': 0.4}
+167331750 7132 cov 0.96 dups 20 top dup count 64 {'ss_mean': 0.35, 'ss_p85': 0.4, 'own_prod': 0.0, 'split_mean': 0.35}
+167503548 1188 cov 0.96 dups 20 top dup count 11 {'ss_mean': 0.3, 'ss_p85': 0.25, 'own_prod': 0.05, 'split_mean': 0.25}
+167659840 3938 cov 0.88 dups 20 top dup count 56 {'ss_mean': 0.5, 'ss_p85': 0.6, 'own_prod': 0.1, 'split_mean': 0.5}
+167659842 11866 cov 0.91 dups 20 top dup count 372 {'ss_mean': 0.35, 'ss_p85': 0.4, 'own_prod': 0.2, 'split_mean': 0.35}
+167659872 1186 cov 0.77 dups 20 top dup count 26 {'ss_mean': 0.2, 'ss_p85': 0.25, 'own_prod': 0.05, 'split_mean': 0.3}
+167688582 3951 cov 0.96 dups 20 top dup count 43 {'ss_mean': 0.3, 'ss_p85': 0.3, 'own_prod': 0.15, 'split_mean': 0.2}
+167688584 7020 cov 0.97 dups 20 top dup count 150 {'ss_mean': 0.35, 'ss_p85': 0.3, 'own_prod': 0.1, 'split_mean': 0.2}
+167884733 1930 cov 0.85 dups 20 top dup count 25 {'ss_mean': 0.4, 'ss_p85': 0.45, 'own_prod': 0.1, 'split_mean': 0.45}
+168027064 3955 cov 0.99 dups 20 top dup count 49 {'ss_mean': 0.7, 'ss_p85': 0.75, 'own_prod': 0.4, 'split_mean': 0.4}
+168027066 11873 cov 0.99 dups 20 top dup count 150 {'ss_mean': 0.45, 'ss_p85': 0.45, 'own_prod': 0.35, 'split_mean': 0.2}
+168027084 1188 cov 0.98 dups 20 top dup count 20 {'ss_mean': 0.55, 'ss_p85': 0.6, 'own_prod': 0.15, 'split_mean': 0.45}
+168071775 1186 cov 0.94 dups 20 top dup count 17 {'ss_mean': 0.3, 'ss_p85': 0.45, 'own_prod': 0.05, 'split_mean': 0.25}
+168258049 1187 cov 0.99 dups 20 top dup count 14 {'ss_mean': 0.55, 'ss_p85': 0.65, 'own_prod': 0.35, 'split_mean': 0.25}
+168371719 3953 cov 0.97 dups 20 top dup count 51 {'ss_mean': 0.9, 'ss_p85': 0.8, 'own_prod': 0.45, 'split_mean': 0.7}
+168371721 9350 cov 0.97 dups 20 top dup count 164 {'ss_mean': 0.75, 'ss_p85': 0.7, 'own_prod': 0.25, 'split_mean': 0.6}
+168371740 1187 cov 0.96 dups 20 top dup count 20 {'ss_mean': 0.25, 'ss_p85': 0.3, 'own_prod': 0.15, 'split_mean': 0.3}
+168403541 3957 cov 0.98 dups 20 top dup count 30 {'ss_mean': 0.2, 'ss_p85': 0.25, 'own_prod': 0.25, 'split_mean': 0.15}
+168403544 7122 cov 0.97 dups 20 top dup count 152 {'ss_mean': 0.3, 'ss_p85': 0.15, 'own_prod': 0.2, 'split_mean': 0.25}
+168621693 5094 cov 0.96 dups 20 top dup count 153 {'ss_mean': 0.2, 'ss_p85': 0.2, 'own_prod': 0.2, 'split_mean': 0.2}
+168635118 1580 cov 0.98 dups 20 top dup count 16 {'ss_mean': 0.3, 'ss_p85': 0.3, 'own_prod': 0.2, 'split_mean': 0.25}
+168722587 1186 cov 0.93 dups 20 top dup count 13 {'ss_mean': 0.35, 'ss_p85': 0.1, 'own_prod': 0.05, 'split_mean': 0.4}
+168722601 1045 cov 0.99 dups 20 top dup count 26 {'ss_mean': 0.55, 'ss_p85': 0.7, 'own_prod': 0.3, 'split_mean': 0.3}
+168774788 3947 cov 0.95 dups 20 top dup count 46 {'ss_mean': 0.5, 'ss_p85': 0.45, 'own_prod': 0.25, 'split_mean': 0.35}
+168774790 7124 cov 0.96 dups 20 top dup count 172 {'ss_mean': 0.5, 'ss_p85': 0.4, 'own_prod': 0.15, 'split_mean': 0.35}
+168979820 1569 cov 0.96 dups 20 top dup count 12 {'ss_mean': 0.45, 'ss_p85': 0.3, 'own_prod': 0.15, 'split_mean': 0.3}
+169078236 3955 cov 0.92 dups 20 top dup count 59 {'ss_mean': 0.8, 'ss_p85': 0.5, 'own_prod': 0.3, 'split_mean': 0.6}
+169078238 9503 cov 0.89 dups 20 top dup count 71 {'ss_mean': 0.4, 'ss_p85': 0.2, 'own_prod': 0.2, 'split_mean': 0.4}
+169138691 1185 cov 0.98 dups 20 top dup count 21 {'ss_mean': 0.45, 'ss_p85': 0.45, 'own_prod': 0.45, 'split_mean': 0.4}
+169138722 3545 cov 0.93 dups 20 top dup count 26 {'ss_mean': 0.35, 'ss_p85': 0.45, 'own_prod': 0.1, 'split_mean': 0.35}
+169138724 7107 cov 0.95 dups 20 top dup count 41 {'ss_mean': 0.3, 'ss_p85': 0.4, 'own_prod': 0.15, 'split_mean': 0.25}
+169461496 3955 cov 0.91 dups 20 top dup count 22 {'ss_mean': 0.65, 'ss_p85': 0.6, 'own_prod': 0.2, 'split_mean': 0.55}
+169461498 9504 cov 0.91 dups 20 top dup count 151 {'ss_mean': 0.2, 'ss_p85': 0.2, 'own_prod': 0.0, 'split_mean': 0.15}
+169461515 1187 cov 0.98 dups 20 top dup count 20 {'ss_mean': 0.5, 'ss_p85': 0.45, 'own_prod': 0.1, 'split_mean': 0.4}
+169522078 3932 cov 0.94 dups 20 top dup count 21 {'ss_mean': 0.15, 'ss_p85': 0.1, 'own_prod': 0.05, 'split_mean': 0.2}
+169522080 7098 cov 0.94 dups 20 top dup count 150 {'ss_mean': 0.0, 'ss_p85': 0.0, 'own_prod': 0.05, 'split_mean': 0.0}
+169692474 1969 cov 0.92 dups 20 top dup count 11 {'ss_mean': 0.15, 'ss_p85': 0.05, 'own_prod': 0.0, 'split_mean': 0.0}
+169694505 5084 cov 0.91 dups 20 top dup count 28 {'ss_mean': 0.2, 'ss_p85': 0.2, 'own_prod': 0.0, 'split_mean': 0.25}
+
+contests 53, field coverage 0.95, top-20 dupes hold 0.105 of entries
+N 20: ss_mean 0.24  split_mean 0.18  ss_p85 0.24  own_prod 0.08
+N 50: ss_mean 0.38  split_mean 0.31  ss_p85 0.37  own_prod 0.16
+N 200: ss_mean 0.58  split_mean 0.58  ss_p85 0.58  own_prod 0.31

@@ -13,10 +13,19 @@ The rules are the ones the three Sunday tasks carried as pasted scripts until 9/
        -> "--ext-file <out>/ss_rbadj.csv --ext-sim 1.0"                                    (setup: sabersim)
   2. else >= 150 sportsbook-sourced props rows (components.src has 'odds'; with --fresh-since, updated after
      that ET time today) -> props file with the RB rule -> <out>/props_rbadj.csv (Name, Team, Pos, Proj)
-       -> "--props 0 --props-missing= --ext-file <out>/props_rbadj.csv --ext-sim 0.55
+       -> "--props 0 --props-missing= --ext-file <out>/props_rbadj.csv --ext-sim 1.0
            --ext-missing QB=0.15,RB=0.8,WR=0.4,TE=0.5 --max-te 1 --min-uniq 3"               (setup: props)
      (fewer than 100 players in the file -> falls through to 3)
   3. else "" — props + sim defaults, weakest setup                                          (setup: none)
+
+Props weight 0.85 (was 0.55, changed 12/9): on 2026 wk 4-13 (2,231 player-weeks) the within-game rank correlation
+with actual DK points peaks at 0.85 (live .703 -> .708; flat from 0.75 to 1.0); re-ranking the live pools at 0.85 is
+pick-neutral to slightly positive (research/projections/rr.py).
+Props weight 1.0 (12/10, track 3 T3-164/165): players WITH a sportsbook line use the props mean only; players without one keep
+the --ext-missing discounts. On 2026 wk 3-13 (3 as-of 10k sim seeds, 30K real Milly entries a week) the sim's separation of the
+real top-0.1% lineups goes 1.40 (0.85) -> 1.51 (1.0), vs 1.38 with SaberSim's means for the same players. On regenerated 2026
+pools graded on the real Millys, 1.0 vs 0.85: pool best vs the 10th +4.6 (t 1.7), entered-20 field pct +3 to +4 (all 3 seeds up),
+top-1% hits flat. Not significant on 11 weeks; the learn loop's ext_sim refit (GRID_W .50-1.0) keeps checking it weekly.
 
 RB implied-total rule (adopted 9/26): RB proj x clip(1 + 0.0115 * (team implied total - 22.5), 0.85, 1.15),
 implied = total/2 +/- spread/2 (nflverse spread_line > 0 = home favoured).
@@ -40,7 +49,7 @@ ALIAS = {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}
 MIN_BOOKS = 150             # 12-game slate; the live threshold is preflight.min_book_props(games on the slate)
 MIN_PROPS_FILE = 100
 RB_K, RB_BASE, RB_LO, RB_HI = 0.0115, 22.5, 0.85, 1.15
-PROPS_FLAGS = "--props 0 --props-missing= --ext-file {f} --ext-sim 0.55 --ext-missing QB=0.15,RB=0.8,WR=0.4,TE=0.5 --max-te 1 --min-uniq 3"
+PROPS_FLAGS = "--props 0 --props-missing= --ext-file {f} --ext-sim 1.0 --ext-missing QB=0.15,RB=0.8,WR=0.4,TE=0.5 --max-te 1 --min-uniq 3"
 SABERSIM_FLAGS = "--ext-file {f} --ext-sim 1.0"
 REPO = Path(__file__).resolve().parent.parent
 

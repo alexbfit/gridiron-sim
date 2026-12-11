@@ -1,0 +1,15 @@
+matched 1211, unmatched 111
+
+all
+  tune 4-8: Q1 n 126 r +0.42±0.66 p90 0.135 | Q2 n 127 r +0.35±0.63 p90 0.094 | Q3 n 125 r -0.46±0.68 p90 0.072 | Q4 n 123 r +1.23±0.73 p90 0.146 | Q5 n 124 r +0.22±0.70 p90 0.145
+  hold 9-13: Q1 n 127 r +0.42±0.76 p90 0.094 | Q2 n 123 r +0.68±0.58 p90 0.106 | Q3 n 130 r +0.74±0.65 p90 0.123 | Q4 n  98 r -0.70±0.61 p90 0.051 | Q5 n 108 r -0.32±0.56 p90 0.056
+  tune corr(d_snap, resid) +0.017  corr(d_snap, beat p90) +0.062
+  hold corr(d_snap, resid) -0.061  corr(d_snap, beat p90) -0.056
+
+own<5%
+  tune 4-8: Q1 n  99 r +0.92±0.72 p90 0.152 | Q2 n  96 r +0.76±0.64 p90 0.094 | Q3 n  90 r +0.31±0.75 p90 0.078 | Q4 n  81 r +1.19±0.75 p90 0.148 | Q5 n  86 r +1.09±0.70 p90 0.151
+  hold 9-13: Q1 n  90 r +0.32±0.82 p90 0.089 | Q2 n  85 r +0.77±0.52 p90 0.118 | Q3 n  92 r +0.28±0.63 p90 0.098 | Q4 n  67 r -1.38±0.53 p90 0.015 | Q5 n  80 r -0.58±0.55 p90 0.062
+  tune corr(d_snap, resid) +0.015  corr(d_snap, beat p90) +0.049
+  hold corr(d_snap, resid) -0.066  corr(d_snap, beat p90) -0.059
+
+quintile cuts (tune) [-0.08  -0.003  0.06   0.14 ]

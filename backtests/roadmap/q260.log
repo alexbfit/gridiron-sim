@@ -1,0 +1,7 @@
+Q260: 150 near97 u2 vs greedy max-P(any win) u2, 53 real 2024 Showdown contests
+half a: sim P(any win) near97 0.110 vs maxwin 0.337
+   150 near97 u2  all 53: top1% 1.33% wins 10 solo3 8 | $0.5 150-max (17): ROI +10.7% wins 1
+   150 maxwin u2  all 53: top1% 0.89% wins 2 solo3 6 | $0.5 150-max (17): ROI -47.0% wins 0
+half b: sim P(any win) near97 0.115 vs maxwin 0.337
+   150 near97 u2  all 53: top1% 1.58% wins 10 solo3 11 | $0.5 150-max (17): ROI +40.6% wins 3
+   150 maxwin u2  all 53: top1% 1.06% wins 8 solo3 10 | $0.5 150-max (17): ROI +25.1% wins 2
