@@ -70,7 +70,7 @@ def test_pipeline_mode(tmp_path, monkeypatch):
     assert "WR B2" not in used                                 # OUT on the board
     players = {r["name"]: r for r in csv.DictReader(open(tmp_path / "p" / "players.csv"))}
     assert players["K A"]["source"] == "implied" and players["QB A"]["source"] == "pipeline+props"
-    assert abs(float(players["QB A"]["proj"]) - (0.15 * 14.8 + 0.85 * 17.8)) < 0.05   # apply_props at 0.85
+    assert abs(float(players["QB A"]["proj"]) - 17.8) < 0.05   # apply_props at 1.0 (PR 41)
     assert json.load(open(tmp_path / "p" / "build.json"))["mode"].startswith("full pipeline")
 
 

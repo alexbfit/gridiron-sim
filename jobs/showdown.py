@@ -24,7 +24,8 @@ Steps
  7. Portfolio: greedy, each pick adds the most sims where the set wins outright; --cpt-cap per captain;
     --max-copies drops lineups the field model expects to be duplicated.
  8. Each lineup's win rate (beats every rival; ties split) and cash rate (at or above the field's
-    --cash-pct line) in the sim. Output: DK upload CSV, lineups.md, players.csv, build.json.
+    --cash-pct line) in the sim. Default ranking (12/11): --rank near (near97), min-uniq 1, no captain or copies cap, props 1.0.
+    Output: DK upload CSV, lineups.md, players.csv, build.json.
 """
 from __future__ import annotations
 
@@ -301,6 +302,17 @@ def enumerate_lineups(P, names, min_sal):
     return L, means, sals
 
 
+def near_counts(X, L, frac=0.97, chunk=4000):
+    """Per legal lineup: the number of sims in which it scores at least `frac` of that sim's best legal lineup."""
+    best = np.full(X.shape[0], -1e9, np.float32)
+    for a in range(0, len(L), chunk):
+        best = np.maximum(best, scores(X, L[a:a + chunk]).max(1))
+    out = np.zeros(len(L), np.int32)
+    for a in range(0, len(L), chunk):
+        out[a:a + chunk] = (scores(X, L[a:a + chunk]) >= frac * best[:, None]).sum(0)
+    return out
+
+
 def scores(X, L):
     return 1.5 * X[:, L[:, 0]] + X[:, L[:, 1]] + X[:, L[:, 2]] + X[:, L[:, 3]] + X[:, L[:, 4]] + X[:, L[:, 5]]
 
@@ -315,27 +327,34 @@ def main(argv=None):
     ap.add_argument("--total", type=float)
     ap.add_argument("--set", action="append", default=[], help='"Name=points" projection override')
     ap.add_argument("--slate-key", help="use the full pipeline's board + sim matrix for this imported slate")
-    ap.add_argument("--props", type=float, default=0.85, help="with --slate-key: props pull weight (Sunday build default)")
+    ap.add_argument("--props", type=float, default=1.0, help="with --slate-key: props pull weight for propped players (PR 41: 1.0, same as the Sunday build)")
     ap.add_argument("--books", action="store_true", help="also use sportsbook props (Odds API, ~6 credits)")
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--field", type=int, default=1111, help="contest size (entries)")
     ap.add_argument("--cash-pct", type=float, default=0.22, help="share of the field that cashes")
-    ap.add_argument("--rank", choices=["cover", "ceiling"], default="cover",
-                    help="cover = each pick adds the most simulated wins; ceiling = highest --ceil-q score first, copies break ties")
+    ap.add_argument("--rank", choices=["cover", "ceiling", "near"], default="near",
+                    help="cover = each pick adds the most simulated wins; ceiling = highest --ceil-q score first, copies break ties; "
+                         "near = most sims in which the lineup scores within --near of that sim's best legal lineup (all legal "
+                         "lineups are candidates, not only the --pool best by mean)")
+    ap.add_argument("--near", type=float, default=0.97, help="--rank near: share of the sim's best legal score that counts")
     ap.add_argument("--ceil-q", type=float, default=0.99, help="ceiling percentile for --rank ceiling")
-    ap.add_argument("--min-uniq", type=int, default=2, help="--rank ceiling: players that must differ from every earlier pick")
-    ap.add_argument("--cpt-cap", type=int, default=2)
-    ap.add_argument("--max-copies", type=float, default=3.0)
+    ap.add_argument("--min-uniq", type=int, default=1, help="--rank ceiling: players that must differ from every earlier pick")
+    ap.add_argument("--cpt-cap", type=int, default=1000, help="most lineups per captain (default: no limit)")
+    ap.add_argument("--one-cpt-per-set", action="store_true",
+                    help="--rank ceiling/near: at most one captain choice per set of six players (backtest R66-R69: more top-10s on "
+                         "synthetic tune and hold, 12/7 median best finish 309th -> 81st, 12/3 unchanged)")
+    ap.add_argument("--max-copies", type=float, default=1e9, help="skip lineups the field model expects more copies of (default: no cap; it underrates real dupes ~5-20x, TNF 12/10)")
     ap.add_argument("--temp", type=float, default=4.0, help="field softness (points)")
     ap.add_argument("--field-model", choices=["softmax", "trained"], default="softmax",
                     help="softmax = the --temp field (default, picks unchanged); trained = jobs/field_model.py (LightGBM fitted to real "
                          "Showdown fields) for the field draws, the copies cap and copies tie-breaks. Trained copies are shown either way.")
     ap.add_argument("--max-entries", type=int, default=150, help="the contest's max entries per user (a trained-field-model input)")
     ap.add_argument("--sims", type=int, default=10000)
-    ap.add_argument("--pool", type=int, default=4000)
+    ap.add_argument("--pool", type=int, default=20000)
     ap.add_argument("--min-sal", type=int, default=44000)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default="out/showdown")
+    ap.add_argument("--actual", default="", help='diag: "Name=pts;Name=pts" real DK points, prints where they fell in the sim')
     ap.add_argument("--extra", default="", help="more flags as one string (the workflow's free-text input)")
     a = ap.parse_args(argv)
     if a.extra.strip():
@@ -414,18 +433,81 @@ def main(argv=None):
     cash_rank = max(1, int(round(a.cash_pct * a.field)))
     cash_line = np.partition(FS, rivals - cash_rank, axis=1)[:, rivals - cash_rank]   # rival at that rank
 
-    order = np.argsort(-means)[: a.pool]
+    if a.rank == "near":
+        near = near_counts(X, L, a.near)
+        order = np.lexsort((-means, -near))[: a.pool]
+    else:
+        order = np.argsort(-means)[: a.pool]
     CS = scores(X, L[order])                                 # sims x pool
     n_top = (FS == fmax[:, None]).sum(1)                     # rivals sharing the top score (duplicates)
     win = (CS > fmax[:, None]).astype(np.float32) + (CS == fmax[:, None]) / (n_top[:, None] + 1.0)   # tie = split
     cash = CS >= cash_line[:, None]
     ceil = np.quantile(CS, a.ceil_q, axis=0)
 
+    if os.environ.get("SD_DIAG"):
+        # captain diagnostics: who captains the sim-optimal lineup, field captain share, near97 mass and cap filtering by captain
+        best = np.full(X.shape[0], -1e9, np.float32); arg = np.zeros(X.shape[0], int)
+        for s0 in range(0, len(L), 4000):
+            T = scores(X, L[s0:s0 + 4000]); m = T.max(1); u = m > best; best[u] = m[u]; arg[u] = s0 + T.argmax(1)[u]
+        optc = Counter(L[arg, 0].tolist())
+        nr = near if a.rank == "near" else np.zeros(len(L))
+        for i, nm in enumerate(names):
+            m = L[:, 0] == i
+            if not m.any():
+                continue
+            top = order[:300]; tc = (L[top, 0] == i).sum()
+            capped = ((L[order, 0] == i) & (copies[order] > a.max_copies)).sum()
+            xs = X[:, i]
+            print(f"DIAG {nm:22} mean {xs.mean():5.1f} p90 {np.quantile(xs,.9):5.1f} p99 {np.quantile(xs,.99):5.1f} | optimal-CPT {optc[i]/X.shape[0]:6.1%} "
+                  f"| near97 mass as CPT {nr[m].sum()/max(1,nr.sum()):6.1%} | field CPT {pf[m].sum():6.1%} | in top300 {tc:3d} | pool cpt-lineups over cap {capped}/{(L[order,0]==i).sum()}")
+    if os.environ.get("SD_DIAG"):
+        # game-script diagnostics: team fantasy totals as a score proxy, conditional means by script
+        tm = np.array([P[n]["team"] for n in names]); ps = np.array([P[n]["pos"] for n in names])
+        off = ps != "DST"
+        teams2 = sorted(set(tm))
+        T = {t: X[:, (tm == t) & off].sum(1) for t in teams2}
+        hm = home; aw = [t for t in teams2 if t != hm][0]
+        d = T[aw] - T[hm]
+        qs = np.quantile(d, [0.2, 0.4, 0.6, 0.8])
+        bins = np.digitize(d, qs)
+        print(f"SCRIPT bins by {aw} minus {hm} offensive fantasy pts, quintile cuts {np.round(qs,1)}")
+        for nm in names[:17]:
+            i = names.index(nm)
+            ms = [X[bins == b, i].mean() for b in range(5)]
+            c = {o: np.corrcoef(X[:, i], X[:, names.index(o)])[0, 1] for o in names[:6] if o != nm}
+            print(f"SCRIPT {nm:22} " + " ".join(f"{m:5.1f}" for m in ms) + " | corr " + ", ".join(f"{k.split()[-1]} {v:+.2f}" for k, v in c.items()))
+    if a.actual:
+        act = {k.strip(): float(v) for k, v in (x.split("=") for x in a.actual.split(";") if "=" in x)}
+        idx = [names.index(n) for n in act if n in names]
+        av = np.array([act[names[i]] for i in idx])
+        for i in idx:
+            xs = X[:, i]; v = act[names[i]]
+            print(f"ACT {names[i]:22} real {v:5.1f} sim mean {xs.mean():5.1f} p10 {np.quantile(xs,.1):5.1f} p90 {np.quantile(xs,.9):5.1f} pctile {(xs < v).mean() + .5 * (xs == v).mean():.2f}")
+        tm = np.array([P[names[i]]["team"] for i in idx]); ps = np.array([P[names[i]]["pos"] for i in idx])
+        for t in sorted(set(tm)):
+            sel = (tm == t) & (ps != "DST") & (ps != "K")
+            S = X[:, np.array(idx)[sel]].sum(1); A = av[sel].sum()
+            print(f"ACT team {t} skill+QB real {A:.1f} sim mean {S.mean():.1f} pctile {(S < A).mean():.2f}")
+        Xa = X[:, idx]
+        close = np.zeros(X.shape[0], bool); rough = np.ones(X.shape[0], bool); ok = np.ones(X.shape[0], bool)
+        for t in sorted(set(tm)):
+            sel = (tm == t) & (ps != "DST") & (ps != "K")
+            S = Xa[:, sel].sum(1); A = av[sel].sum(); e = np.abs(S - A) / max(A, 1)
+            ok &= e <= .15; rough &= e <= .30
+        print(f"ACT runs with both teams' skill totals within 15%: {ok.mean():.1%}, within 30%: {rough.mean():.1%}")
+        key = np.argsort(-Xa.mean(0))[:8]
+        w = (np.abs(Xa[:, key] - av[key]) <= np.maximum(5, .25 * av[key])).sum(1)
+        print(f"ACT top-8 players within 25%/5pts: >=6 of 8 {(w >= 6).mean():.1%}, >=7 {(w >= 7).mean():.1%}, all 8 {(w == 8).mean():.1%}")
+        # real optimal lineup and where it ranked in our pool / near counts
+        real = 1.5 * av[:, None]
+        print("ACT done")
     picks, cpt_n = [], Counter()
-    if a.rank == "ceiling":
-        # highest potential outcome first (the lineup's --ceil-q score in the sim); field copies only break ties
-        sets = []
-        for j in np.lexsort((copies[order], -np.round(ceil, 1))):
+    if a.rank in ("ceiling", "near"):
+        # ceiling: highest potential outcome first (the lineup's --ceil-q score in the sim); field copies only break ties.
+        # near: order already sorted by near-optimal count (mean breaks ties)
+        sets, six = [], set()
+        seq = np.lexsort((copies[order], -np.round(ceil, 1))) if a.rank == "ceiling" else range(len(order))
+        for j in seq:
             if len(picks) >= a.n:
                 break
             c = L[order[j], 0]
@@ -434,7 +516,10 @@ def main(argv=None):
             sj = set(L[order[j], 1:].tolist()) | {(-1, int(c))}
             if any(len(sj - sk) < a.min_uniq for sk in sets):
                 continue
-            picks.append(int(j)); sets.append(sj); cpt_n[c] += 1
+            s6 = frozenset(int(x) for x in L[order[j]])
+            if a.one_cpt_per_set and s6 in six:
+                continue
+            picks.append(int(j)); sets.append(sj); six.add(s6); cpt_n[c] += 1
     else:
         covered = np.zeros(a.sims, bool)
         for _ in range(a.n):
