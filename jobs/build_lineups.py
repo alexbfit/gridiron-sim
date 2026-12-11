@@ -37,6 +37,8 @@ import re
 import sys
 import urllib.request
 
+import zlib
+
 import numpy as np
 import pulp
 
@@ -179,6 +181,47 @@ def apply_missing(rows, matrix, have, spec, overrides=(), min_team=4):
     return n
 
 
+def play_used(r):
+    """The chance simulate.py played this player in (components.play, written for injury-tagged players since 12/11), else 1.
+    Sportsbook props and outside projections are 'if he plays' numbers (a prop is void if he sits), so a tagged player's
+    target mean is the outside number x this chance: his played draws then average the outside number and his sit-out
+    sims stay at 0. Before 12/11 the rescale lifted his played draws to cover the sit-outs (a Limited Q x 1.18)."""
+    try:
+        return min(max(float(((r.get("components") or {}).get("play")) or 1.0), 0.0), 1.0)
+    except (TypeError, ValueError):
+        return 1.0
+
+
+# A Questionable player who still has a sportsbook number at build time played ~90% of the time in 2026 (books pull lines for
+# players expected out). lift_play() can raise his sims to that, but it is OFF (0): on 2026 wk 3-13 (as-of 10k re-sims, 3 seeds,
+# real Milly top-0.1% lineups) it calibrated tagged players better (Brier -.019, t -3.6) yet separated the real top lineups less
+# than leaving his sit-outs at the practice rate (-.034, t -2.2), and the .90 was fitted on those same weeks. Set 0.90 to turn on.
+BOOK_PLAY = 0.0
+
+
+def lift_play(r, matrix, outside):
+    """(Off while BOOK_PLAY is 0.) A Questionable player with an outside 'if he plays' number: raise his play
+    chance from the sim's (e.g. Limited 68%) to BOOK_PLAY by turning some of his sit-out sims (zeros) into played draws resampled
+    from his own played draws. 2026 wk 3-13 main pools (proj >= 3): book-propped Q players played 66 of 71 (Limited 39/43,
+    DNP 8/8, Full 17/18) vs 6 of 8 Limited with no line. Doubtful players (sim 2%) are left alone. Returns the play chance to use."""
+    p = play_used(r)
+    pid = r["site_player_id"]
+    if not (0.05 < p < BOOK_PLAY) or outside is None or outside <= 0 or matrix is None or pid not in matrix:
+        return p
+    x = np.asarray(matrix[pid], dtype=np.float32).copy()
+    zeros = np.flatnonzero(x == 0)
+    played = np.flatnonzero(x != 0)
+    k = min(len(zeros), int(round((BOOK_PLAY - p) * len(x))))
+    if k <= 0 or len(played) == 0:
+        return p
+    rng = np.random.default_rng(zlib.crc32(str(pid).encode()))
+    x[rng.choice(zeros, k, replace=False)] = x[rng.choice(played, k)]
+    matrix[pid] = x
+    q = np.percentile(x, [10, 15, 50, 85, 90, 95])            # same quantiles as simulate.summarize
+    r.update(mean=float(x.mean()), floor=float(q[0]), p15=float(q[1]), median=float(q[2]), p85=float(q[3]), ceiling=float(q[4]), p95=float(q[5]))
+    return BOOK_PLAY
+
+
 def apply_props(rows, matrix, weight, overrides=()):
     """Pull each player's board mean toward his props projection (weight 0..1) and rescale his quantiles and sim
     draws by the same factor, so correlations survive. Shared by the builder, late_swap and flashback."""
@@ -189,7 +232,8 @@ def apply_props(rows, matrix, weight, overrides=()):
         pv = r.get("props")
         if pv is None or r["site_player_id"] in overrides or r["mean"] is None or eff_status(r) in OUT_STATUSES:
             continue
-        new = (1 - weight) * r["mean"] + weight * pv
+        p = lift_play(r, matrix, pv)
+        new = (1 - weight) * r["mean"] + weight * pv * p
         f = new / r["mean"] if r["mean"] > 0.5 else 1.0
         f = min(max(f, 0.25), 4.0)
         for k in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):
@@ -262,7 +306,8 @@ def apply_ext(rows, matrix, ext, weight, overrides=()):
         if not e or r["site_player_id"] in overrides or r["mean"] is None:
             continue
         # an outside 0 means "not playing" (SaberSim zeroes inactives) - zero him at any blend weight
-        new = (1 - weight) * r["mean"] + weight * e["mean"] if e["mean"] > 0 else 0.0
+        p = lift_play(r, matrix, e["mean"]) if r["mean"] > 0.3 else play_used(r)
+        new = (1 - weight) * r["mean"] + weight * e["mean"] * p if e["mean"] > 0 else 0.0
         if r["mean"] > 0.3:
             f = max(new / r["mean"], 0.0)
             for k in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):
