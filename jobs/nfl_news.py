@@ -27,7 +27,9 @@ Output (committed by .github/workflows/nfl-news.yml):
         headline, text, reporter, url
   <out>/<season>/practice/wk<NN>.csv        seen_at, season, week, game_day, team, player, pos, gsis_id, injury,
         practice_status, game_status
-  <out>/state.json                          dedupe state (seen ids, last states)
+  <out>/state.json                          last-seen state for the snapshot feeds (Sleeper, ESPN injuries, NFL.com), as
+        short hashes; it is only rewritten when something changed. Feed items are deduped against the last 7 days of
+        news files, so the committed state stays small.
 For backtests, filter on seen_at <= lock: `load_news(out, until=...)`.
 """
 from __future__ import annotations
@@ -59,7 +61,6 @@ BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 SKILL = {"QB", "RB", "WR", "TE", "K", "FB"}
 NICK2TEAM = {v.lower(): k for k, v in DST_NAMES.items()}
 TEXT_MAX = 1200
-SEEN_KEEP = 4000
 
 URLS = {
     "rotoworld": "https://www.nbcsports.com/fantasy/football/player-news",
@@ -334,13 +335,14 @@ def sleeper_changes(players: dict, prev: dict) -> tuple[list[dict], dict]:
         if p.get("position") not in SKILL or not p.get("active"):
             continue
         cur = [p.get("team"), p.get("injury_status"), p.get("injury_body_part"), p.get("depth_chart_position"), p.get("depth_chart_order")]
-        state[pid] = cur
+        state[pid] = [h10(cur)] + cur[:2]                     # hash of all fields + team/status kept readable
         old = prev.get(pid)
-        if not prev or old == cur:
+        if not prev or (old and old[0] == state[pid][0]):
             continue
-        old = old or [None] * 5
         names = ["team", "status", "injury", "depth_pos", "depth_order"]
-        ch = [f"{n}: {o if o is not None else '-'} -> {c if c is not None else '-'}" for n, o, c in zip(names, old, cur) if o != c]
+        ch = [f"{n}: {o if o is not None else '-'} -> {c if c is not None else '-'}"
+              for n, o, c in zip(names[:2], (old or [None, None, None])[1:], cur[:2]) if o != c]
+        ch += [f"{n}: {c if c is not None else '-'}" for n, c in zip(names[2:], cur[2:])]
         nu = p.get("news_updated")
         out.append(item("sleeper", f"{pid}|{'|'.join(str(x) for x in cur)}", player=p.get("full_name"), team=norm_team(p.get("team")),
                         pos=p.get("position"), espn_id=str(p["espn_id"]) if p.get("espn_id") else None, sleeper_id=pid,
@@ -375,9 +377,28 @@ def load_state(out: Path) -> dict:
 
 
 def save_state(out: Path, st: dict) -> None:
-    for k, v in st.get("seen", {}).items():
-        st["seen"][k] = v[-SEEN_KEEP:]
-    (out / "state.json").write_text(json.dumps(st, separators=(",", ":"), sort_keys=True))
+    p = out / "state.json"
+    txt = json.dumps(st, separators=(",", ":"), sort_keys=True)
+    if not p.exists() or p.read_text() != txt:                # unchanged state = no file change = no commit
+        p.write_text(txt)
+
+
+def h10(x) -> str:
+    return hashlib.sha1(json.dumps(x, sort_keys=True, default=str).encode()).hexdigest()[:10]
+
+
+def recent_ids(out: Path, now: dt.datetime, days: int = 7) -> set[tuple[str, str]]:
+    """(source, id) of items saved in the last `days` ET days (feed dedupe without a growing state file)."""
+    d0 = now.astimezone(ET).date()
+    seen = set()
+    for k in range(days + 1):
+        d = d0 - dt.timedelta(days=k)
+        p = out / str(season_of(dt.datetime(d.year, d.month, d.day, 12, tzinfo=ET))) / "news" / f"{d}.jsonl"
+        if p.exists():
+            for line in p.open():
+                r = json.loads(line)
+                seen.add((r["source"], r["id"]))
+    return seen
 
 
 def finalize(rows: list[dict], ids: IdMap, now: dt.datetime) -> list[dict]:
@@ -411,7 +432,9 @@ def collect(out: Path, only: list[str] | None = None, now: dt.datetime | None = 
     season = season_of(now)
     out.mkdir(parents=True, exist_ok=True)
     st = load_state(out)
-    st.setdefault("seen", {})
+    st.pop("seen", None)
+    st.pop("last_run", None)
+    seen_ids = recent_ids(out, now)
     ids = ids or IdMap.load(season)
     new, report = [], {}
     for src in only or SOURCES:
@@ -436,16 +459,22 @@ def collect(out: Path, only: list[str] | None = None, now: dt.datetime | None = 
         except Exception as e:
             report[src] = f"error: {type(e).__name__}: {str(e)[:120]}"
             continue
-        seen = st["seen"].setdefault(src, [])
-        seen_set = set(seen)
-        fresh = [r for r in rows if r["id"] not in seen_set]
-        seen.extend(r["id"] for r in fresh)
+        if src == "espn_inj":                                  # a snapshot feed: new row when a player's entry changes
+            prev = st.get("espn_inj") or {}
+            cur = {(r.get("espn_id") or r.get("player") or ""): h10([r["kind"], r["headline"], r["text"], r["published_at"]]) for r in rows}
+            fresh = [r for r in rows if prev.get(r.get("espn_id") or r.get("player") or "") != cur[r.get("espn_id") or r.get("player") or ""]]
+            st["espn_inj"] = cur
+        else:
+            fresh, ids_now = [], set()
+            for r in rows:
+                if (src, r["id"]) not in seen_ids and r["id"] not in ids_now:
+                    fresh.append(r)
+                    ids_now.add(r["id"])
         new.extend(fresh)
         report[src] = f"{len(rows)} items, {len(fresh)} new"
     final = finalize(new, ids, now)
     if final:
         append_jsonl(out / str(season) / "news" / f"{now.astimezone(ET).date()}.jsonl", final)
-    st["last_run"] = iso(now)
     save_state(out, st)
     matched = sum(1 for r in final if r.get("gsis_id"))
     with_player = sum(1 for r in final if r.get("player"))
