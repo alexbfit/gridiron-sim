@@ -3,7 +3,7 @@
  "game": "SAS@BOS",
  "rank": "mean",
  "sims": 10000,
- "legal": 45358,
+ "legal": 36028,
  "lineups": [
   {
    "rank": 1,
@@ -16,11 +16,11 @@
     "Harrison Barnes"
    ],
    "salary": 49900,
-   "mean": 227.6,
-   "p90": 267.5,
-   "win": 0.00135,
-   "cash": 0.5403,
-   "copies": 2.07,
+   "mean": 224.7,
+   "p90": 264.1,
+   "win": 0.0037,
+   "cash": 0.5663,
+   "copies": 2.87,
    "ids": [
     "45291079",
     "45291046",
@@ -36,27 +36,52 @@
    "util": [
     "Jayson Tatum",
     "Paul George",
-    "Neemias Queta",
-    "Keldon Johnson",
-    "Harrison Barnes"
+    "Julian Champagnie",
+    "Carter Bryant",
+    "Hugo Gonzalez"
    ],
    "salary": 49900,
-   "mean": 227.2,
-   "p90": 267.4,
-   "win": 0.00155,
-   "cash": 0.531,
-   "copies": 1.99,
+   "mean": 223.6,
+   "p90": 262.8,
+   "win": 0.0015,
+   "cash": 0.5409,
+   "copies": 2.58,
    "ids": [
     "45291079",
     "45291046",
     "45291048",
-    "45291055",
-    "45291057",
-    "45291066"
+    "45291054",
+    "45291062",
+    "45291063"
    ]
   },
   {
    "rank": 3,
+   "cpt": "Victor Wembanyama",
+   "util": [
+    "Jayson Tatum",
+    "Stephon Castle",
+    "Julian Champagnie",
+    "Hugo Gonzalez",
+    "Harrison Barnes"
+   ],
+   "salary": 49700,
+   "mean": 223.3,
+   "p90": 262.9,
+   "win": 0.0004333333333333333,
+   "cash": 0.5307,
+   "copies": 2.37,
+   "ids": [
+    "45291079",
+    "45291046",
+    "45291047",
+    "45291054",
+    "45291063",
+    "45291066"
+   ]
+  },
+  {
+   "rank": 4,
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
@@ -66,11 +91,11 @@
     "Jordan McLaughlin"
    ],
    "salary": 49900,
-   "mean": 226.9,
-   "p90": 266.8,
-   "win": 0.0016,
-   "cash": 0.5255,
-   "copies": 1.93,
+   "mean": 223.2,
+   "p90": 263.4,
+   "win": 0.0002857142857142857,
+   "cash": 0.5278,
+   "copies": 2.46,
    "ids": [
     "45291079",
     "45291046",
@@ -81,7 +106,32 @@
    ]
   },
   {
-   "rank": 4,
+   "rank": 5,
+   "cpt": "Victor Wembanyama",
+   "util": [
+    "Jayson Tatum",
+    "Paul George",
+    "Julian Champagnie",
+    "Carter Bryant",
+    "Jordan McLaughlin"
+   ],
+   "salary": 49700,
+   "mean": 222.9,
+   "p90": 262.3,
+   "win": 0.0002666666666666666,
+   "cash": 0.5186,
+   "copies": 2.27,
+   "ids": [
+    "45291079",
+    "45291046",
+    "45291048",
+    "45291054",
+    "45291062",
+    "45291064"
+   ]
+  },
+  {
+   "rank": 6,
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
@@ -91,66 +141,16 @@
     "Harrison Barnes"
    ],
    "salary": 49300,
-   "mean": 226.5,
-   "p90": 266.7,
-   "win": 0.0007,
-   "cash": 0.5117,
-   "copies": 1.6,
+   "mean": 222.8,
+   "p90": 262.6,
+   "win": 0.0011,
+   "cash": 0.5178,
+   "copies": 2.04,
    "ids": [
     "45291079",
     "45291046",
     "45291047",
     "45291055",
-    "45291062",
-    "45291066"
-   ]
-  },
-  {
-   "rank": 5,
-   "cpt": "Victor Wembanyama",
-   "util": [
-    "Jayson Tatum",
-    "Stephon Castle",
-    "Julian Champagnie",
-    "Hugo Gonzalez",
-    "Harrison Barnes"
-   ],
-   "salary": 49700,
-   "mean": 226.2,
-   "p90": 265.9,
-   "win": 0.000425,
-   "cash": 0.5051,
-   "copies": 1.71,
-   "ids": [
-    "45291079",
-    "45291046",
-    "45291047",
-    "45291054",
-    "45291063",
-    "45291066"
-   ]
-  },
-  {
-   "rank": 6,
-   "cpt": "Victor Wembanyama",
-   "util": [
-    "Jayson Tatum",
-    "Dylan Harper",
-    "De'Aaron Fox",
-    "Carter Bryant",
-    "Harrison Barnes"
-   ],
-   "salary": 49900,
-   "mean": 225.9,
-   "p90": 265.4,
-   "win": 0.0005,
-   "cash": 0.5021,
-   "copies": 1.74,
-   "ids": [
-    "45291079",
-    "45291046",
-    "45291049",
-    "45291051",
     "45291062",
     "45291066"
    ]
@@ -160,23 +160,23 @@
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
-    "Dylan Harper",
-    "Neemias Queta",
-    "Keldon Johnson",
+    "Paul George",
+    "De'Aaron Fox",
+    "Jordan McLaughlin",
     "Harrison Barnes"
    ],
-   "salary": 49500,
-   "mean": 225.7,
-   "p90": 265.6,
-   "win": 0.0014,
-   "cash": 0.4939,
-   "copies": 1.55,
+   "salary": 49900,
+   "mean": 222.6,
+   "p90": 262.7,
+   "win": 0.000875,
+   "cash": 0.5151,
+   "copies": 2.33,
    "ids": [
     "45291079",
     "45291046",
-    "45291049",
-    "45291055",
-    "45291057",
+    "45291048",
+    "45291051",
+    "45291064",
     "45291066"
    ]
   },
@@ -186,22 +186,22 @@
    "util": [
     "Jayson Tatum",
     "Stephon Castle",
-    "Neemias Queta",
-    "Baylor Scheierman",
+    "Julian Champagnie",
+    "Jordan McLaughlin",
     "Harrison Barnes"
    ],
-   "salary": 49700,
-   "mean": 225.6,
-   "p90": 265.8,
-   "win": 0.0005333333333333333,
-   "cash": 0.4941,
-   "copies": 1.62,
+   "salary": 49500,
+   "mean": 222.5,
+   "p90": 261.8,
+   "win": 0.000475,
+   "cash": 0.5098,
+   "copies": 2.09,
    "ids": [
     "45291079",
     "45291046",
     "45291047",
-    "45291055",
-    "45291061",
+    "45291054",
+    "45291064",
     "45291066"
    ]
   },
@@ -210,24 +210,24 @@
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
-    "Paul George",
-    "Julian Champagnie",
+    "Dylan Harper",
+    "De'Aaron Fox",
     "Carter Bryant",
-    "Hugo Gonzalez"
+    "Harrison Barnes"
    ],
    "salary": 49900,
-   "mean": 225.5,
-   "p90": 265.3,
-   "win": 0.00125,
-   "cash": 0.4903,
-   "copies": 1.69,
+   "mean": 222.2,
+   "p90": 262.0,
+   "win": 0.0007,
+   "cash": 0.4994,
+   "copies": 2.24,
    "ids": [
     "45291079",
     "45291046",
-    "45291048",
-    "45291054",
+    "45291049",
+    "45291051",
     "45291062",
-    "45291063"
+    "45291066"
    ]
   },
   {
@@ -235,24 +235,24 @@
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
-    "Dylan Harper",
+    "Paul George",
     "Neemias Queta",
-    "Mitchell Robinson",
-    "Harrison Barnes"
+    "Carter Bryant",
+    "Hugo Gonzalez"
    ],
-   "salary": 49900,
-   "mean": 225.5,
-   "p90": 265.7,
-   "win": 0.00065,
-   "cash": 0.4906,
-   "copies": 1.69,
+   "salary": 49300,
+   "mean": 221.7,
+   "p90": 261.7,
+   "win": 0.0003,
+   "cash": 0.4944,
+   "copies": 1.83,
    "ids": [
     "45291079",
     "45291046",
-    "45291049",
+    "45291048",
     "45291055",
-    "45291056",
-    "45291066"
+    "45291062",
+    "45291063"
    ]
   },
   {
@@ -260,23 +260,23 @@
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
-    "Stephon Castle",
-    "Julian Champagnie",
-    "Jordan McLaughlin",
+    "Paul George",
+    "Payton Pritchard",
+    "Carter Bryant",
     "Harrison Barnes"
    ],
    "salary": 49500,
-   "mean": 225.4,
-   "p90": 265.1,
-   "win": 0.0001333333333333333,
-   "cash": 0.4822,
-   "copies": 1.5,
+   "mean": 221.7,
+   "p90": 261.3,
+   "win": 0.0003,
+   "cash": 0.4865,
+   "copies": 1.91,
    "ids": [
     "45291079",
     "45291046",
-    "45291047",
-    "45291054",
-    "45291064",
+    "45291048",
+    "45291053",
+    "45291062",
     "45291066"
    ]
   },
@@ -285,24 +285,24 @@
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
-    "De'Aaron Fox",
-    "Neemias Queta",
-    "Keldon Johnson",
-    "Hugo Gonzalez"
+    "Paul George",
+    "Julian Champagnie",
+    "Hugo Gonzalez",
+    "Jordan McLaughlin"
    ],
-   "salary": 49900,
-   "mean": 225.3,
-   "p90": 265.7,
-   "win": 0.0007,
-   "cash": 0.4867,
-   "copies": 1.64,
+   "salary": 49500,
+   "mean": 221.5,
+   "p90": 260.6,
+   "win": 0.000275,
+   "cash": 0.4858,
+   "copies": 1.88,
    "ids": [
     "45291079",
     "45291046",
-    "45291051",
-    "45291055",
-    "45291057",
-    "45291063"
+    "45291048",
+    "45291054",
+    "45291063",
+    "45291064"
    ]
   },
   {
@@ -311,52 +311,27 @@
    "util": [
     "Jayson Tatum",
     "Paul George",
-    "De'Aaron Fox",
-    "Jordan McLaughlin",
+    "Neemias Queta",
+    "Sam Hauser",
     "Harrison Barnes"
    ],
-   "salary": 49900,
-   "mean": 225.2,
-   "p90": 265.3,
-   "win": 0.00055,
-   "cash": 0.4799,
-   "copies": 1.63,
+   "salary": 49500,
+   "mean": 221.4,
+   "p90": 261.5,
+   "win": 0.0016,
+   "cash": 0.4792,
+   "copies": 1.87,
    "ids": [
     "45291079",
     "45291046",
     "45291048",
-    "45291051",
-    "45291064",
+    "45291055",
+    "45291058",
     "45291066"
    ]
   },
   {
    "rank": 14,
-   "cpt": "Victor Wembanyama",
-   "util": [
-    "Jayson Tatum",
-    "Stephon Castle",
-    "Neemias Queta",
-    "Hugo Gonzalez",
-    "Harrison Barnes"
-   ],
-   "salary": 49100,
-   "mean": 225.1,
-   "p90": 265.4,
-   "win": 5e-05,
-   "cash": 0.4765,
-   "copies": 1.32,
-   "ids": [
-    "45291079",
-    "45291046",
-    "45291047",
-    "45291055",
-    "45291063",
-    "45291066"
-   ]
-  },
-  {
-   "rank": 15,
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
@@ -366,11 +341,11 @@
     "Baylor Scheierman"
    ],
    "salary": 49900,
-   "mean": 225.0,
-   "p90": 265.1,
-   "win": 0.0005,
-   "cash": 0.4738,
-   "copies": 1.59,
+   "mean": 221.4,
+   "p90": 261.7,
+   "win": 0.000325,
+   "cash": 0.4772,
+   "copies": 2.06,
    "ids": [
     "45291079",
     "45291046",
@@ -381,28 +356,53 @@
    ]
   },
   {
-   "rank": 16,
+   "rank": 15,
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
     "Stephon Castle",
-    "Keldon Johnson",
-    "Mitchell Robinson",
+    "Neemias Queta",
+    "Hugo Gonzalez",
     "Harrison Barnes"
    ],
-   "salary": 49900,
-   "mean": 224.9,
-   "p90": 264.7,
-   "win": 0.0005,
-   "cash": 0.4723,
-   "copies": 1.58,
+   "salary": 49100,
+   "mean": 221.4,
+   "p90": 261.4,
+   "win": 0.00025,
+   "cash": 0.4783,
+   "copies": 1.69,
    "ids": [
     "45291079",
     "45291046",
     "45291047",
-    "45291057",
-    "45291056",
+    "45291055",
+    "45291063",
     "45291066"
+   ]
+  },
+  {
+   "rank": 16,
+   "cpt": "Jayson Tatum",
+   "util": [
+    "Victor Wembanyama",
+    "Stephon Castle",
+    "Julian Champagnie",
+    "Carter Bryant",
+    "Jordan McLaughlin"
+   ],
+   "salary": 49900,
+   "mean": 221.2,
+   "p90": 260.4,
+   "win": 0.0005666666666666666,
+   "cash": 0.4739,
+   "copies": 2.02,
+   "ids": [
+    "45291080",
+    "45291045",
+    "45291047",
+    "45291054",
+    "45291062",
+    "45291064"
    ]
   },
   {
@@ -410,24 +410,24 @@
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
-    "Paul George",
-    "Julian Champagnie",
-    "Carter Bryant",
-    "Jordan McLaughlin"
+    "Dylan Harper",
+    "Neemias Queta",
+    "Mitchell Robinson",
+    "Harrison Barnes"
    ],
-   "salary": 49700,
-   "mean": 224.8,
-   "p90": 264.8,
-   "win": 0.0013,
-   "cash": 0.4807,
-   "copies": 1.49,
+   "salary": 49900,
+   "mean": 221.2,
+   "p90": 261.4,
+   "win": 0.0026,
+   "cash": 0.4751,
+   "copies": 2.02,
    "ids": [
     "45291079",
     "45291046",
-    "45291048",
-    "45291054",
-    "45291062",
-    "45291064"
+    "45291049",
+    "45291055",
+    "45291056",
+    "45291066"
    ]
   },
   {
@@ -435,24 +435,24 @@
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
-    "Payton Pritchard",
-    "Julian Champagnie",
-    "Keldon Johnson",
-    "Carter Bryant"
+    "Stephon Castle",
+    "Neemias Queta",
+    "Baylor Scheierman",
+    "Harrison Barnes"
    ],
-   "salary": 49900,
-   "mean": 224.7,
-   "p90": 264.4,
-   "win": 0.00039999999999999996,
-   "cash": 0.477,
-   "copies": 1.55,
+   "salary": 49700,
+   "mean": 221.1,
+   "p90": 260.9,
+   "win": 0.0016,
+   "cash": 0.4777,
+   "copies": 1.9,
    "ids": [
     "45291079",
     "45291046",
-    "45291053",
-    "45291054",
-    "45291057",
-    "45291062"
+    "45291047",
+    "45291055",
+    "45291061",
+    "45291066"
    ]
   },
   {
@@ -460,24 +460,24 @@
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
-    "Dylan Harper",
-    "Payton Pritchard",
+    "Paul George",
+    "Julian Champagnie",
     "Carter Bryant",
-    "Jordan McLaughlin"
+    "Harrison Barnes"
    ],
-   "salary": 49900,
-   "mean": 224.6,
-   "p90": 264.0,
-   "win": 0.00036666666666666667,
-   "cash": 0.4749,
-   "copies": 1.54,
+   "salary": 48900,
+   "mean": 221.1,
+   "p90": 260.4,
+   "win": 0.0001333333333333333,
+   "cash": 0.4752,
+   "copies": 1.56,
    "ids": [
     "45291079",
     "45291046",
-    "45291049",
-    "45291053",
+    "45291048",
+    "45291054",
     "45291062",
-    "45291064"
+    "45291066"
    ]
   },
   {
@@ -485,39 +485,39 @@
    "cpt": "Victor Wembanyama",
    "util": [
     "Jayson Tatum",
-    "Stephon Castle",
-    "Neemias Queta",
+    "Dylan Harper",
+    "Julian Champagnie",
     "Carter Bryant",
-    "Tarris Reed Jr."
+    "Hugo Gonzalez"
    ],
-   "salary": 49700,
-   "mean": 224.6,
-   "p90": 264.4,
-   "win": 8e-05,
-   "cash": 0.4649,
-   "copies": 1.46,
+   "salary": 49500,
+   "mean": 221.1,
+   "p90": 260.3,
+   "win": 0.00135,
+   "cash": 0.477,
+   "copies": 1.81,
    "ids": [
     "45291079",
     "45291046",
-    "45291047",
-    "45291055",
+    "45291049",
+    "45291054",
     "45291062",
-    "45291065"
+    "45291063"
    ]
   }
  ],
- "set_win": 0.014189999999999998,
+ "set_win": 0.017529761904761902,
  "props": {
   "date": "2026-12-11",
   "games": 1,
   "sources": [
-   "odds api 0 games / 0 credits (0 players)",
+   "odds api 1 games / 6 credits (13 players)",
    "kalshi (13 players)"
   ],
   "odds_api": {
-   "events": 0,
-   "credits": 0,
-   "remaining": "11420"
+   "events": 1,
+   "credits": 6,
+   "remaining": "11414"
   },
   "fallback_source": "espn last-10 DK avg (323 players available)",
   "players": 22,
@@ -529,12 +529,12 @@
   "with_minutes": 22,
   "dd_check": {
    "n": 11,
-   "mean_abs_diff": 0.03
+   "mean_abs_diff": 0.029
   }
  },
  "args": {
   "date": "",
-  "game": "",
+  "game": "SAS@BOS",
   "group": null,
   "sal_file": null,
   "out_dir": null,
@@ -556,6 +556,6 @@
   "set": [],
   "exclude": [],
   "seed": 7,
-  "extra": ""
+  "extra": "--n 20  --game SAS@BOS  "
  }
 }

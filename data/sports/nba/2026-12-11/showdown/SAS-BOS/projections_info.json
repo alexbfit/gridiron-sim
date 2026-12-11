@@ -2,13 +2,13 @@
  "date": "2026-12-11",
  "games": 1,
  "sources": [
-  "odds api 0 games / 0 credits (0 players)",
+  "odds api 1 games / 6 credits (13 players)",
   "kalshi (13 players)"
  ],
  "odds_api": {
-  "events": 0,
-  "credits": 0,
-  "remaining": "11420"
+  "events": 1,
+  "credits": 6,
+  "remaining": "11414"
  },
  "fallback_source": "espn last-10 DK avg (323 players available)",
  "players": 22,
@@ -20,6 +20,6 @@
  "with_minutes": 22,
  "dd_check": {
   "n": 11,
-  "mean_abs_diff": 0.03
+  "mean_abs_diff": 0.029
  }
 }
