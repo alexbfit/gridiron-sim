@@ -1,0 +1,97 @@
+name: nba-showdown
+
+# NBA Showdown (DK Captain Mode) lineups on the full pipeline: DraftKings Showdown salaries -> player props (The Odds API
+# for that game + Kalshi) -> projections -> 10,000-draw sim -> 20 captain lineups, committed under
+# data/sports/nba/<date>/showdown/<AWAY>-<HOME>/ (dk_upload.csv, lineups.md, players.csv, projections.csv, build.json).
+# Dispatch: gh api -X POST repos/alexbfit/gridiron-sim/actions/workflows/nba-showdown.yml/dispatches \
+#   -f ref=main -f inputs[game]=LAL@BOS    (blank game = every NBA Showdown in the day's lobby; ~6 Odds API credits per game)
+
+on:
+  push:
+    paths: ["data/sports/nba/SHOWDOWN_REQUEST"]     # push hook: the file holds "<date|today> [game] [n]", e.g. "today LAL@BOS 20"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Game date (ET, YYYY-MM-DD); blank = today"
+        required: false
+        default: ""
+      game:
+        description: "Game, e.g. LAL@BOS or one team (LAL); blank = every Showdown of the day"
+        required: false
+        default: ""
+      group:
+        description: "DraftKings Showdown DraftGroupId (overrides date/game lookup)"
+        required: false
+        default: ""
+      n:
+        description: "Lineups"
+        required: false
+        default: "20"
+      extra:
+        description: "More flags for jobs/sports/nba_showdown.py, e.g. --rank near --exclude \"Name\""
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-showdown
+  cancel-in-progress: false
+
+jobs:
+  showdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Run log (start)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python jobs/runlog.py --task nba-showdown --status started
+      - name: Salaries, props, projections, sim, lineups
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          DATE_IN: ${{ github.event.inputs.date }}
+          GAME_IN: ${{ github.event.inputs.game }}
+          GROUP_IN: ${{ github.event.inputs.group }}
+          N_IN: ${{ github.event.inputs.n }}
+          EXTRA_IN: ${{ github.event.inputs.extra }}
+        run: |
+          set -o pipefail
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            read -r D G N < data/sports/nba/SHOWDOWN_REQUEST || true
+            [ "$D" = "today" ] && D=""
+            DATE_IN="$D"; GAME_IN="$G"; N_IN="$N"; GROUP_IN=""; EXTRA_IN=""
+            echo "push request: date '${DATE_IN:-today}' game '${GAME_IN:-all}' n '${N_IN:-20}'"
+          fi
+          echo "$DATE_IN" | grep -Eq '^([0-9]{4}-[0-9]{2}-[0-9]{2})?$' || { echo "bad date"; exit 1; }
+          ARGS=(--n "${N_IN:-20}")
+          [ -n "$DATE_IN" ] && ARGS+=(--date "$DATE_IN")
+          [ -n "$GAME_IN" ] && ARGS+=(--game "$GAME_IN")
+          if [ -n "$GROUP_IN" ]; then
+            echo "$GROUP_IN" | grep -Eq '^[0-9]+$' || { echo "group must be a number"; exit 1; }
+            ARGS+=(--group "$GROUP_IN")
+          fi
+          python jobs/sports/nba_showdown.py "${ARGS[@]}" --extra "$EXTRA_IN" 2>&1 | tee "$RUNNER_TEMP/showdown.log"
+      - name: Commit the Showdown folders
+        if: ${{ always() }}
+        run: |
+          git config user.name "gridiron-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sports/nba
+          git diff --cached --quiet || git commit -m "nba-showdown: $(date -u +%Y-%m-%d) lineups"
+          git pull --rebase --autostash || true
+          git push || echo "push failed (nothing lost: lineups are in the job log)"
+      - name: Run log (finish)
+        if: ${{ always() }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          S=$([ "${{ job.status }}" = "success" ] && echo ok || echo failed)
+          python jobs/runlog.py --task nba-showdown --status $S --summary "${{ github.event.inputs.game || 'all games' }} ${{ github.event.inputs.date }}"
