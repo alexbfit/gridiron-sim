@@ -200,7 +200,7 @@ def make_pool(rows, matrix, fmt, raw_means=None, exclude=(), dk_status=None, pla
 # seasons (nflverse injury reports x snap counts, fantasy regulars only: 50%+ of snaps over their last three games):
 #   Questionable 70% (585 player-weeks): full practice 91% (100), limited 68% (364), did not practice 53% (103)
 #   Doubtful 1% (80)
-# simulate.py plays them more often (Q 90%, D 50%; 100/85/55% by practice), so the Battle Royale sits them more.
+# simulate.py uses the same numbers since 12/11 (it played them more often before: Q 90%, D 50%; 100/85/55% by practice).
 # A questionable player who does play averages 90% of his usual snaps (median 96%): ROLE_IF_PLAYS.
 PLAY = {"Q": 0.70, "D": 0.02}
 PLAY_PRACTICE = {"full": 0.91, "limited": 0.68, "did not": 0.53}
@@ -258,11 +258,7 @@ def play_chance(status, practice="", override=None):
 
 def _upstream_play(r):
     """The play chance simulate.py used for this row (its sit-outs are baked into the stored draws)."""
-    st = status_of(r)
-    p = sim.ACTIVE_PROB.get(st, 1.0)
-    if st == "Q" and r.get("practice_status") in sim.PRACTICE_PROB:
-        p = sim.PRACTICE_PROB[r["practice_status"]]
-    return p
+    return sim.play_prob(status_of(r), r.get("practice_status"))
 
 
 def if_plays(rows, matrix, seed=0):

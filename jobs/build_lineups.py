@@ -179,6 +179,17 @@ def apply_missing(rows, matrix, have, spec, overrides=(), min_team=4):
     return n
 
 
+def play_used(r):
+    """The chance simulate.py played this player in (components.play, written for injury-tagged players since 12/11), else 1.
+    Sportsbook props and outside projections are 'if he plays' numbers (a prop is void if he sits), so a tagged player's
+    target mean is the outside number x this chance: his played draws then average the outside number and his sit-out
+    sims stay at 0. Before 12/11 the rescale lifted his played draws to cover the sit-outs (a Limited Q x 1.18)."""
+    try:
+        return min(max(float(((r.get("components") or {}).get("play")) or 1.0), 0.0), 1.0)
+    except (TypeError, ValueError):
+        return 1.0
+
+
 def apply_props(rows, matrix, weight, overrides=()):
     """Pull each player's board mean toward his props projection (weight 0..1) and rescale his quantiles and sim
     draws by the same factor, so correlations survive. Shared by the builder, late_swap and flashback."""
@@ -189,7 +200,7 @@ def apply_props(rows, matrix, weight, overrides=()):
         pv = r.get("props")
         if pv is None or r["site_player_id"] in overrides or r["mean"] is None or eff_status(r) in OUT_STATUSES:
             continue
-        new = (1 - weight) * r["mean"] + weight * pv
+        new = (1 - weight) * r["mean"] + weight * pv * play_used(r)
         f = new / r["mean"] if r["mean"] > 0.5 else 1.0
         f = min(max(f, 0.25), 4.0)
         for k in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):
@@ -262,7 +273,7 @@ def apply_ext(rows, matrix, ext, weight, overrides=()):
         if not e or r["site_player_id"] in overrides or r["mean"] is None:
             continue
         # an outside 0 means "not playing" (SaberSim zeroes inactives) - zero him at any blend weight
-        new = (1 - weight) * r["mean"] + weight * e["mean"] if e["mean"] > 0 else 0.0
+        new = (1 - weight) * r["mean"] + weight * e["mean"] * play_used(r) if e["mean"] > 0 else 0.0
         if r["mean"] > 0.3:
             f = max(new / r["mean"], 0.0)
             for k in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):

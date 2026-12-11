@@ -1,0 +1,60 @@
+name: qfix-resim
+
+# Questionable/Doubtful fix (12/11): export-only as-of re-sims of 2026 main slates wk 3-13 (simulate.py --dry-run reads Supabase,
+# writes nothing there), 10k draws, seeds 7 / 11 / 13, with this branch's jobs/simulate.py (new play chances) patched by
+# backtests/track3/resim_patch.py. Arms: qnew (new chances), qrole (new chances + 93% role if he plays), oldq (old chances, seed 7 only:
+# should reproduce track 3's live10k_asof). Matrices land in backtests/packed/resim/<arm>[_s<seed>]/. Research only; delete before merge.
+
+on:
+  push:
+    branches: ["claude/project-thread-xe83xi"]
+    paths: [".github/workflows/qfix-resim.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  resim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {arm: qnew, patch: base_asof, seed: 7}
+          - {arm: qnew, patch: base_asof, seed: 11}
+          - {arm: qnew, patch: base_asof, seed: 13}
+          - {arm: qrole, patch: qrole_asof, seed: 7}
+          - {arm: qrole, patch: qrole_asof, seed: 11}
+          - {arm: qrole, patch: qrole_asof, seed: 13}
+          - {arm: oldq, patch: oldq_asof, seed: 7}
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Re-sim
+        run: |
+          ARM=${{ matrix.arm }}; [ ${{ matrix.seed }} != 7 ] && ARM=${ARM}_s${{ matrix.seed }}
+          mkdir -p backtests/packed/resim/$ARM
+          python backtests/track3/resim_patch.py jobs/simulate.py "jobs/simulate_q.py" ${{ matrix.patch }}
+          for W in 03 04 05 06 07 08 09 10 11 12 13; do
+            K="DK-2026-$W-main"
+            ( cd "$RUNNER_TEMP" && python "$GITHUB_WORKSPACE/jobs/simulate_q.py" --slate-key "$K" --dry-run --seed ${{ matrix.seed }} --sims 10000 > "log_$K.txt" 2>&1 ) || { echo "fail $K"; tail -20 "$RUNNER_TEMP/log_$K.txt"; continue; }
+            cp "$RUNNER_TEMP/sim_${K}_full.json.gz" "backtests/packed/resim/$ARM/sim_$K.json.gz"; tail -1 "$RUNNER_TEMP/log_$K.txt"
+          done
+          rm -f jobs/simulate_q.py
+          echo "ARM=$ARM" >> $GITHUB_ENV
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add backtests/packed/resim/$ARM
+          git diff --cached --quiet && exit 0
+          git commit -q -m "qfix resim: $ARM wk 3-13 [skip ci]"
+          for i in 1 2 3 4 5 6; do git pull --rebase -q origin claude/project-thread-xe83xi && git push -q origin HEAD:claude/project-thread-xe83xi && exit 0; sleep $((i * 7)); done
+          exit 1
