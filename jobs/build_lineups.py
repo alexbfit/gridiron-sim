@@ -670,6 +670,9 @@ def parse_args(argv=None):
     ap.add_argument("--ev-key", default="ev", choices=["ev", "p_top1", "p_top01"], help="--objective ev: rank candidates by expected profit or by P(top 1%%) / P(top 0.1%%) vs the simulated field")
     ap.add_argument("--max-qb-exp", type=float, default=0, help="gpp: separate (lower) exposure cap for QBs, e.g. 0.12 spreads 50 lineups over 9+ QBs")
     ap.add_argument("--ceil-weight", type=float, default=0.4, help="gpp score = (1-w)*proj + w*ceiling (default 0.4)")
+    ap.add_argument("--boom-lift", type=float, default=0.0,
+                    help="gpp + sim matrix, DK: scale each cheap flex's (RB/WR/TE <= $7K, proj >= 3) candidate score by "
+                         "1 + a*(pct rank of sim P(draw >= max(15, 4x salary/1K)) - .5). Test option, off by default (lab: a .2)")
     ap.add_argument("--ceil-q", default="p85", choices=["p85", "p95"], help="gpp: which percentile is the ceiling in the score")
     ap.add_argument("--rb-dst", action="store_true", help="gpp: pair the DST with one of its own team's RBs")
     ap.add_argument("--rank", choices=["p90", "p98", "k3", "p999", "cvar995", "proj"], default="p90",
@@ -736,6 +739,26 @@ def parse_args(argv=None):
     args.no_qb_rb = args.contest == "gpp" and not args.allow_qb_rb
     args.no_dst_vs = args.contest == "gpp" and not args.allow_dst_vs
     return args
+
+
+def boom_lift(pool, proj, matrix, a, site):
+    """--boom-lift: {site_player_id: score multiplier} for cheap flex (RB/WR/TE, salary <= $7K, proj >= 3) on DK.
+    Each gets 1 + a * (pct rank of its sim P(draw >= max(15, 4 x salary/1K)) among them - .5), so a = .2 spans x.90-x1.10.
+    Nobody is cut. Boom track 12/10-11: the sim's own tail odds were the best held-out boom ranker, and on the 2026 wk 3-13
+    real Milly boards a .2 lift raised top-0.1% hits (gen seeds 7 and 11); a .4 lift did worse. Empty when off."""
+    if not a or not matrix or site != "DK":
+        return {}
+    odds = {}
+    for p in pool:
+        i = p["site_player_id"]
+        if p["position"] not in ("RB", "WR", "TE") or (p["salary"] or 0) > 7000 or proj(p) < 3 or i not in matrix:
+            continue
+        odds[i] = float((np.asarray(matrix[i]) >= max(15.0, 4.0 * p["salary"] / 1000.0)).mean())
+    if len(odds) < 2:
+        return {}
+    v = np.array(list(odds.values()))
+    pct = {i: (np.sum(v < x) + (np.sum(v == x) + 1) / 2.0) / len(v) for i, x in odds.items()}  # pandas rank(pct=True)
+    return {i: 1.0 + a * (r - 0.5) for i, r in pct.items()}
 
 
 def build(args, slate, rows, ext, own_model, matrix, quiet=False):
@@ -853,6 +876,9 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     cand_mult = max(args.candidates, 6.0) if use_ev else args.candidates
     n_cand = int(min(600, max(args.n, round(args.n * (cand_mult if matrix else 1)))))
     lineups, usage, blocked = [], {}, set()
+    lift = boom_lift(pool, proj, matrix, getattr(args, "boom_lift", 0.0), slate["site"]) if args.contest == "gpp" else {}
+    if lift:
+        log(f"boom lift {args.boom_lift:g}: {len(lift)} cheap flex scored by sim value-boom odds (x{min(lift.values()):.3f}-{max(lift.values()):.3f})")
     # Test option --cand-draw: mix one simulated outcome into each candidate's score. Off (0) nothing below changes and no
     # random number is drawn for it. It uses its own generator, so the jitter stream is the same with or without it.
     global LAST_CAND_DRAWS
@@ -873,7 +899,7 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
             cw, cq = getattr(args, "ceil_weight", 0.4), getattr(args, "ceil_q", "p85")
             base = 0.8 * m + 0.2 * (p["floor"] or 0) if args.contest == "cash" else (1 - cw) * m + cw * ((p.get(cq) or p["p85"] or m) * (m / max(p["mean"] or 0.1, 0.1)))
             jit = 1 + (rand_k * random.gauss(0, 1) * ((p["stdev"] or 5) / max(m, 1)) if args.contest == "gpp" else 0)
-            score[p["site_player_id"]] = base * jit - (fade_k * 0.06 * own_map[p["site_player_id"]] if args.contest == "gpp" else 0)
+            score[p["site_player_id"]] = base * lift.get(p["site_player_id"], 1.0) * jit - (fade_k * 0.06 * own_map[p["site_player_id"]] if args.contest == "gpp" else 0)
             if cd_w > 0:
                 a = matrix.get(p["site_player_id"])
                 dv = float(a[LAST_CAND_DRAWS[k]].mean()) if a is not None else m
@@ -948,7 +974,7 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
                 cw, cq = getattr(args, "ceil_weight", 0.4), getattr(args, "ceil_q", "p85")
                 base = 0.8 * m + 0.2 * (p["floor"] or 0) if args.contest == "cash" else (1 - cw) * m + cw * ((p.get(cq) or p["p85"] or m) * (m / max(p["mean"] or 0.1, 0.1)))
                 jit = 1 + (args.rand * random.gauss(0, 1) * ((p["stdev"] or 5) / max(m, 1)) if args.contest == "gpp" else 0)
-                score[p["site_player_id"]] = base * jit - (args.fade * 0.06 * own_map[p["site_player_id"]] if args.contest == "gpp" else 0)
+                score[p["site_player_id"]] = base * lift.get(p["site_player_id"], 1.0) * jit - (args.fade * 0.06 * own_map[p["site_player_id"]] if args.contest == "gpp" else 0)
             ids = solve(pool, score, site, args, [L["ids"] for L in kept], capped, locks, own_map)
             if not ids:
                 break
