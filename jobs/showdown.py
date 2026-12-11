@@ -24,7 +24,8 @@ Steps
  7. Portfolio: greedy, each pick adds the most sims where the set wins outright; --cpt-cap per captain;
     --max-copies drops lineups the field model expects to be duplicated.
  8. Each lineup's win rate (beats every rival; ties split) and cash rate (at or above the field's
-    --cash-pct line) in the sim. Output: DK upload CSV, lineups.md, players.csv, build.json.
+    --cash-pct line) in the sim. Default ranking (12/11): --rank near (near97), min-uniq 1, no captain or copies cap, props 1.0.
+    Output: DK upload CSV, lineups.md, players.csv, build.json.
 """
 from __future__ import annotations
 
@@ -326,26 +327,26 @@ def main(argv=None):
     ap.add_argument("--total", type=float)
     ap.add_argument("--set", action="append", default=[], help='"Name=points" projection override')
     ap.add_argument("--slate-key", help="use the full pipeline's board + sim matrix for this imported slate")
-    ap.add_argument("--props", type=float, default=0.85, help="with --slate-key: props pull weight (Sunday build default)")
+    ap.add_argument("--props", type=float, default=1.0, help="with --slate-key: props pull weight for propped players (PR 41: 1.0, same as the Sunday build)")
     ap.add_argument("--books", action="store_true", help="also use sportsbook props (Odds API, ~6 credits)")
     ap.add_argument("--n", type=int, default=5)
     ap.add_argument("--field", type=int, default=1111, help="contest size (entries)")
     ap.add_argument("--cash-pct", type=float, default=0.22, help="share of the field that cashes")
-    ap.add_argument("--rank", choices=["cover", "ceiling", "near"], default="cover",
+    ap.add_argument("--rank", choices=["cover", "ceiling", "near"], default="near",
                     help="cover = each pick adds the most simulated wins; ceiling = highest --ceil-q score first, copies break ties; "
                          "near = most sims in which the lineup scores within --near of that sim's best legal lineup (all legal "
                          "lineups are candidates, not only the --pool best by mean)")
     ap.add_argument("--near", type=float, default=0.97, help="--rank near: share of the sim's best legal score that counts")
     ap.add_argument("--ceil-q", type=float, default=0.99, help="ceiling percentile for --rank ceiling")
-    ap.add_argument("--min-uniq", type=int, default=2, help="--rank ceiling: players that must differ from every earlier pick")
-    ap.add_argument("--cpt-cap", type=int, default=2)
+    ap.add_argument("--min-uniq", type=int, default=1, help="--rank ceiling: players that must differ from every earlier pick")
+    ap.add_argument("--cpt-cap", type=int, default=1000, help="most lineups per captain (default: no limit)")
     ap.add_argument("--one-cpt-per-set", action="store_true",
                     help="--rank ceiling/near: at most one captain choice per set of six players (backtest R66-R69: more top-10s on "
                          "synthetic tune and hold, 12/7 median best finish 309th -> 81st, 12/3 unchanged)")
-    ap.add_argument("--max-copies", type=float, default=3.0)
+    ap.add_argument("--max-copies", type=float, default=1e9, help="skip lineups the field model expects more copies of (default: no cap; it underrates real dupes ~5-20x, TNF 12/10)")
     ap.add_argument("--temp", type=float, default=4.0, help="field softness (points)")
     ap.add_argument("--sims", type=int, default=10000)
-    ap.add_argument("--pool", type=int, default=4000)
+    ap.add_argument("--pool", type=int, default=20000)
     ap.add_argument("--min-sal", type=int, default=44000)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default="out/showdown")
