@@ -328,6 +328,8 @@ def recheck(date: str, a, log, data: dict | None = None, fetch_rows=None, now: d
         new = {r["Name"]: (r.get("Status") or "").strip().upper() for r in rows if r["Roster Position"] != "CPT"}
         changes = [(n, old.get(n, ""), st) for n, st in new.items() if st != old.get(n, "")]
         if not changes or (lock and now >= lock):        # nothing new, or the game has locked (lineups can't change)
+            tags = ", ".join(f"{n} {st}" for n, st in new.items() if st) or "none"
+            log(f"showdown recheck {away}@{home}: {'locked' if changes else 'no status changes'} (DK tags: {tags})")
             continue
         stamp = now.strftime("%m/%d %I:%M %p ET")
         flips = [n for n, o, st in changes if (o in OUT_STATUSES) != (st in OUT_STATUSES)]
