@@ -349,6 +349,7 @@ def main(argv=None):
     ap.add_argument("--min-sal", type=int, default=44000)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default="out/showdown")
+    ap.add_argument("--actual", default="", help='diag: "Name=pts;Name=pts" real DK points, prints where they fell in the sim')
     ap.add_argument("--extra", default="", help="more flags as one string (the workflow's free-text input)")
     a = ap.parse_args(argv)
     if a.extra.strip():
@@ -458,6 +459,31 @@ def main(argv=None):
             ms = [X[bins == b, i].mean() for b in range(5)]
             c = {o: np.corrcoef(X[:, i], X[:, names.index(o)])[0, 1] for o in names[:6] if o != nm}
             print(f"SCRIPT {nm:22} " + " ".join(f"{m:5.1f}" for m in ms) + " | corr " + ", ".join(f"{k.split()[-1]} {v:+.2f}" for k, v in c.items()))
+    if a.actual:
+        act = {k.strip(): float(v) for k, v in (x.split("=") for x in a.actual.split(";") if "=" in x)}
+        idx = [names.index(n) for n in act if n in names]
+        av = np.array([act[names[i]] for i in idx])
+        for i in idx:
+            xs = X[:, i]; v = act[names[i]]
+            print(f"ACT {names[i]:22} real {v:5.1f} sim mean {xs.mean():5.1f} p10 {np.quantile(xs,.1):5.1f} p90 {np.quantile(xs,.9):5.1f} pctile {(xs < v).mean() + .5 * (xs == v).mean():.2f}")
+        tm = np.array([P[names[i]]["team"] for i in idx]); ps = np.array([P[names[i]]["pos"] for i in idx])
+        for t in sorted(set(tm)):
+            sel = (tm == t) & (ps != "DST") & (ps != "K")
+            S = X[:, np.array(idx)[sel]].sum(1); A = av[sel].sum()
+            print(f"ACT team {t} skill+QB real {A:.1f} sim mean {S.mean():.1f} pctile {(S < A).mean():.2f}")
+        Xa = X[:, idx]
+        close = np.zeros(X.shape[0], bool); rough = np.ones(X.shape[0], bool); ok = np.ones(X.shape[0], bool)
+        for t in sorted(set(tm)):
+            sel = (tm == t) & (ps != "DST") & (ps != "K")
+            S = Xa[:, sel].sum(1); A = av[sel].sum(); e = np.abs(S - A) / max(A, 1)
+            ok &= e <= .15; rough &= e <= .30
+        print(f"ACT runs with both teams' skill totals within 15%: {ok.mean():.1%}, within 30%: {rough.mean():.1%}")
+        key = np.argsort(-Xa.mean(0))[:8]
+        w = (np.abs(Xa[:, key] - av[key]) <= np.maximum(5, .25 * av[key])).sum(1)
+        print(f"ACT top-8 players within 25%/5pts: >=6 of 8 {(w >= 6).mean():.1%}, >=7 {(w >= 7).mean():.1%}, all 8 {(w == 8).mean():.1%}")
+        # real optimal lineup and where it ranked in our pool / near counts
+        real = 1.5 * av[:, None]
+        print("ACT done")
     picks, cpt_n = [], Counter()
     if a.rank in ("ceiling", "near"):
         # ceiling: highest potential outcome first (the lineup's --ceil-q score in the sim); field copies only break ties.

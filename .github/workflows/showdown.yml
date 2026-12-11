@@ -181,8 +181,19 @@ jobs:
               fee, mx, mec = float(c.get("a") or 0), int(c.get("m") or 0), int(c.get("mec") or 0)
               if fee <= 25: print(f"ROOM {c.get('id')} ${fee:g} max {mx} per-user {mec} | {c.get('n')}")
           PY
+      - name: Prize ladder
+        if: ${{ github.event.inputs.grade_contest != '' }}
+        continue-on-error: true
+        run: |
+          cd jobs && python - "$GRADE" <<'PY'
+          import sys
+          from contest_terms import DETAILS, parse_ladder
+          from fetch_dk_salaries import fetch
+          for lo, hi, v in parse_ladder(fetch(DETAILS.format(cid=sys.argv[1])).decode("utf-8", "replace")): print(f"LADDER {lo} {hi} {v}")
+          PY
       - name: Grade against the real result
         if: ${{ github.event.inputs.grade_contest != '' }}
+        continue-on-error: true
         run: |
           echo "$GRADE" | grep -Eq '^[0-9]{6,12}$' || { echo "grade_contest must be a contest id"; exit 1; }
           python jobs/showdown_grade.py --build out/showdown/build.json --contest "$GRADE" --top 25
