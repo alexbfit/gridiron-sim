@@ -4,7 +4,7 @@ name: nfl-news
 # practice news can be backtested against booms later ("what did we know at lock?"). Nothing here changes picks.
 # Sources: Rotoworld, RotoWire, FantasyPros, ESPN (injuries + news), ProFootballTalk, Sleeper, NFL.com injury report.
 # Output: data/news/nfl/<season>/news/<date>.jsonl and data/news/nfl/<season>/practice/wk<NN>.csv. See jobs/nfl_news.py.
-# Times are UTC; ET = UTC-5 in season (UTC-4 in September / early November).
+# Cron times are UTC; ET = UTC-5 in season (UTC-4 in September / early November).
 
 on:
   workflow_dispatch:
