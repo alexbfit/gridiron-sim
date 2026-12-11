@@ -1,0 +1,11 @@
+name: news-probe
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/news_probe.py"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/news_probe.py
