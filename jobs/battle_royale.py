@@ -258,6 +258,9 @@ def play_chance(status, practice="", override=None):
 
 def _upstream_play(r):
     """The play chance simulate.py used for this row (its sit-outs are baked into the stored draws)."""
+    c = r.get("components") or {}
+    if c.get("play") is not None:                    # written by simulate.py since 12/11 (includes its "cleared" rule)
+        return float(c["play"])
     return sim.play_prob(status_of(r), r.get("practice_status"))
 
 

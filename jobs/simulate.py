@@ -33,6 +33,7 @@ import gzip
 import json
 import math
 from collections import defaultdict
+from zoneinfo import ZoneInfo
 
 import numpy as np
 
@@ -92,6 +93,26 @@ QB_DEFAULT = {"pos": "QB", "n": 0, "n_team": 0, "tgt_share": 0.0, "tgt_share_sd"
 PRACTICE_PROB = {"Full Participation in Practice": 0.91, "Limited Participation in Practice": 0.68,
                  "Did Not Participate In Practice": 0.53}   # play probability for Questionable players by last practice of the week
 _PRACTICE_PREFIX = (("full", 0.91), ("limited", 0.68), ("did not", 0.53))
+
+
+FINAL_REPORT_HOURS = 42   # every final injury report (Fri for Sun, Sat for Mon, Wed for Thu) is out by kickoff - 42h
+
+
+def cleared(site_status, inj, game, now=None):
+    """DraftKings says Q, but this week's official report lists him (a practice line) with NO game status, and that report is
+    final (kickoff within FINAL_REPORT_HOURS, or past). Such players play ~99% of the time (2024-26 regulars with a Full or
+    Limited last practice: 1,433 player-weeks, 98-100% each season); DK's tag is left over from earlier in the week."""
+    if (site_status or "").upper() != "Q" or not isinstance(inj, dict) or inj.get("status") or not inj.get("practice"):
+        return False
+    pr = str(inj["practice"]).strip().lower()
+    if not (pr.startswith("full") or pr.startswith("limited")):
+        return False
+    if not game or not game.get("gameday"):
+        return False
+    et = ZoneInfo("America/New_York")
+    h, m = ((game.get("gametime") or "13:00").split(":") + ["0"])[:2]
+    ko = dt.datetime.combine(dt.date.fromisoformat(str(game["gameday"])[:10]), dt.time(int(h), int(m)), et)
+    return (ko - (now or dt.datetime.now(et))).total_seconds() <= FINAL_REPORT_HOURS * 3600
 
 
 def play_prob(status, practice=None):
@@ -462,8 +483,11 @@ def simulate(slate, salaries, ctx, n_sims, seed=None):
                 inj = ctx.get("injuries", {}).get(s["player_id"])
                 rep = inj["status"] if isinstance(inj, dict) else inj
                 st = eff_status(s["status"], rep)
+                if st == "Q" and cleared(s["status"], inj, g):
+                    st = ""                                  # DK's Q is stale: the final report gave him no game status
                 p_act = play_prob(st, inj.get("practice") if isinstance(inj, dict) else None)
-                PLAY_USED[s["site_player_id"]] = p_act
+                if p_act < 1 or (s["status"] or "").upper() in ("Q", "D"):
+                    PLAY_USED[s["site_player_id"]] = p_act
                 act[s["site_player_id"]] = (np.random.random(N) < p_act) if p_act < 1 else np.ones(N, bool)
 
             # ---- receiving shares

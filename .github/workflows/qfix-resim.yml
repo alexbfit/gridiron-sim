@@ -3,7 +3,7 @@ name: qfix-resim
 # Questionable/Doubtful fix (12/11): export-only as-of re-sims of 2026 main slates wk 3-13 (simulate.py --dry-run reads Supabase,
 # writes nothing there), 10k draws, seeds 7 / 11 / 13, with this branch's jobs/simulate.py (new play chances) patched by
 # backtests/track3/resim_patch.py. Arms: qnew (new chances), qrole (new chances + 93% role if he plays), oldq (old chances, seed 7 only:
-# should reproduce track 3's live10k_asof). Matrices land in backtests/packed/resim/<arm>[_s<seed>]/. Research only; delete before merge.
+# should reproduce track 3's live10k_asof; run 2 adds the cleared rule). Matrices land in backtests/packed/resim/<arm>[_s<seed>]/. Research only; delete before merge.
 
 on:
   push:

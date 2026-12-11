@@ -188,5 +188,8 @@ if arm == "oldq":
     a1 = 'ACTIVE_PROB = {"OUT": 0.0, "IR": 0.0, "O": 0.0, "D": 0.02, "Q": 0.70}'
     a2 = '_PRACTICE_PREFIX = (("full", 0.91), ("limited", 0.68), ("did not", 0.53))'
     assert a1 in s and a2 in s
+    c1 = '                if st == "Q" and cleared(s["status"], inj, g):\n'
+    assert c1 in s
+    s = s.replace(c1, '                if False:\n')
     s = s.replace(a1, 'ACTIVE_PROB = {"OUT": 0.0, "IR": 0.0, "O": 0.0, "D": 0.5, "Q": 0.9}').replace(a2, '_PRACTICE_PREFIX = (("full", 1.0), ("limited", 0.85), ("did not", 0.55))')
 open(dst, "w").write(s)
