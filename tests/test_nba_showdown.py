@@ -90,3 +90,44 @@ def test_dk_games_uses_odds_api_abbreviations():
     from sports.props_nba import dk_games
     g = dk_games([{"Game Info": "SAS@BOS 12/11/2026 08:00PM ET"}, {"Game Info": "GSW@NYK 12/11/2026 07:30PM ET"}])
     assert frozenset(("SA", "BOS")) in g and frozenset(("GS", "NY")) in g
+
+
+def test_recheck_rebuilds_when_a_player_goes_out(tmp_path):
+    import datetime as dt
+    sal, props = _files(tmp_path)
+    base = tmp_path / "showdown"
+    NS.main(["--sal-file", sal, "--props-json", props, "--date", "2026-12-12", "--n", "5", "--sims", "1500",
+             "--field", "200", "--out-dir", str(base / "AAA-BBB")])
+    first = json.load(open(base / "AAA-BBB" / "build.json"))
+    assert any("Star A" in [lu["cpt"]] + lu["util"] for lu in first["lineups"])
+    rows = list(csv.DictReader(open(sal)))
+    a = NS.parser().parse_args(["--props-json", props])
+    before_lock = dt.datetime(2026, 12, 12, 18, 0, tzinfo=NS.ET)
+    # no status change -> nothing happens
+    assert NS.recheck("2026-12-12", a, lambda *x: None, fetch_rows={7: rows}, now=before_lock, base=base) == []
+    out_rows = [dict(r, Status="O") if r["Name"] == "Star A" else r for r in rows]
+    # after lock: nothing (lineups can't change)
+    after = dt.datetime(2026, 12, 12, 19, 45, tzinfo=NS.ET)
+    assert NS.recheck("2026-12-12", a, lambda *x: None, fetch_rows={7: out_rows}, now=after, base=base) == []
+    assert not (base / "AAA-BBB" / "news.md").exists()
+    # before lock: rebuilt without him, same settings (n 5)
+    assert NS.recheck("2026-12-12", a, lambda *x: None, fetch_rows={7: out_rows}, now=before_lock, base=base) == ["AAA@BBB"]
+    b = json.load(open(base / "AAA-BBB" / "build.json"))
+    assert len(b["lineups"]) == 5 and all("Star A" not in [lu["cpt"]] + lu["util"] for lu in b["lineups"])
+    assert "REBUILT" in (base / "AAA-BBB" / "news.md").read_text()
+
+
+def test_out_player_minutes_go_to_teammates_on_fallback(tmp_path):
+    """A fallback-projected teammate gets the Out player's minutes; props-projected ones keep the market number."""
+    proj = tmp_path / "p.csv"
+    with open(proj, "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["name", "proj", "p25", "p50", "p75", "p85", "p95", "p99", "source", "minutes"])
+        w.writerow(["Star", 0, "", "", "", "", "", "", "props_nba", 34]); w.writerow(["Mate", 20, 12, 19, 26, 30, 36, 44, "props_nba", 30])
+        w.writerow(["Bench", 10, "", "", "", "", "", "", "fallback", 14]); w.writerow(["Opp", 30, "", "", "", "", "", "", "props_nba", 34])
+    rows = []
+    for i, (n, t, st) in enumerate([("Star", "AAA", "O"), ("Mate", "AAA", ""), ("Bench", "AAA", ""), ("Opp", "BBB", "")]):
+        for rp in ("CPT", "UTIL"):
+            rows.append({"Name": n, "ID": f"{i}{rp}", "Roster Position": rp, "Salary": "5000", "TeamAbbrev": t, "Position": "SF", "Status": st})
+    P = NS.players_from(rows, proj, {}, set(), log=lambda *x: None)
+    assert "Star" not in P and P["Bench"]["proj"] > 10 and P["Opp"]["proj"] == 30
+    assert P["Mate"]["proj"] == 20          # Star had no live prop (proj 0 = books pulled it): market already re-priced

@@ -4,6 +4,8 @@ name: nba-news
 # <= 4-game slates (where the NBA backtests found our edge); (2) late-news watcher - re-pulls the slate's DK statuses every
 # 10 minutes, logs Out/Q changes to data/sports/nba/<date>/news.md and suggests late swaps for our lineups (swaps.csv).
 # Nothing is entered or changed in lineups.csv. See jobs/sports/nba_news.py.
+# (3) NBA Showdown late news: any of the day's Showdown builds whose player turns Out (or comes back) before lock is rebuilt
+# on the full pipeline (jobs/sports/nba_showdown.py --recheck); the change and the rebuild are logged in the game's news.md.
 
 on:
   workflow_dispatch:
@@ -40,6 +42,8 @@ jobs:
           python-version: "3.11"
       - run: pip install -r jobs/requirements.txt
       - name: Run
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}     # a Showdown rebuild re-pulls that game's props (~6 credits)
         run: |
           CMD="${{ github.event.inputs.cmd }}"
           DATE="${{ github.event.inputs.date }}"
@@ -55,6 +59,7 @@ jobs:
             python jobs/sports/nba_news.py lobby --date "$DATE" || echo "nba_news lobby failed (DK unreachable?)"
           else
             python jobs/sports/nba_news.py watch --date "$DATE" || echo "nba_news watch failed (no slate or DK unreachable)"
+            python jobs/sports/nba_showdown.py --recheck --date "$DATE" || echo "showdown recheck failed"
           fi
       - name: Commit
         run: |
