@@ -111,20 +111,35 @@ def step_props(rows: list[dict], out_dir: Path, date: str, a, log) -> tuple[Path
     return out, info
 
 
-def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set) -> dict:
-    """{name: dict(team, opp, pos, sal, csal, proj, q, id, cid, src)} for every DK player with a projection >= 1."""
+def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set, log=print) -> dict:
+    """{name: dict(team, opp, pos, sal, csal, proj, q, id, cid, src, status)} for every DK player with a projection >= 1.
+
+    DK Out players (and --exclude) are dropped. Their minutes go to teammates through sports.nba_redistribute (the tested
+    minutes model the classic watcher uses): teammates projected from the ESPN fallback always get the bump; teammates with
+    props get it only while the Out player still has a live prop (the books have not re-priced the game yet), so a
+    market that already moved is not counted twice."""
     from common import norm_name
+    from sports.nba_redistribute import redistribute
     pr = {norm_name(r["name"]): r for r in csv.DictReader(open(proj_csv, encoding="utf-8"))}
     cpt = {r["Name"]: r for r in rows if r["Roster Position"] == "CPT"}
-    P = {}
+    P, mins_rows, outs, stale = {}, [], set(), set()
     for r in rows:
-        if r["Roster Position"] == "CPT" or r["Name"] not in cpt or norm_name(r["Name"]) in exclude:
+        if r["Roster Position"] == "CPT" or r["Name"] not in cpt:
             continue
-        status = (r.get("Status") or "").strip().upper()
-        if status in OUT_STATUSES and r["Name"] not in overrides:
-            continue
-        q = pr.get(norm_name(r["Name"]))
         name = r["Name"]
+        status = (r.get("Status") or "").strip().upper()
+        q = pr.get(norm_name(name))
+        m = float(q["minutes"]) if q and (q.get("minutes") or "") not in ("",) else 0.0
+        is_out = (status in OUT_STATUSES or norm_name(name) in exclude) and name not in overrides
+        if m > 0:
+            mins_rows.append(dict(id=name, team=r["TeamAbbrev"], pos=r.get("Position") or "", minutes=m,
+                                  proj=float(q.get("proj") or 0) if q else 0.0))
+        if is_out:
+            if m > 0:
+                outs.add(name)
+                if q and float(q.get("proj") or 0) > 0 and (q.get("source") or "").startswith("props"):
+                    stale.add(r["TeamAbbrev"])
+            continue
         if name in overrides:
             mu, qs, src = overrides[name], {}, "set"
         elif q and float(q.get("proj") or 0) > 0:
@@ -136,6 +151,21 @@ def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set
             continue
         P[name] = dict(team=r["TeamAbbrev"], opp="", pos=r.get("Position") or "", sal=int(r["Salary"]), csal=int(cpt[name]["Salary"]),
                        proj=float(mu), q=qs, id=r["ID"], cid=cpt[name]["ID"], src=src, status=status)
+    if outs:
+        new = redistribute(mins_rows, outs)
+        bumped = []
+        for n, p in P.items():
+            if n not in new or p["src"] == "set":
+                continue
+            m0 = next(x["minutes"] for x in mins_rows if x["id"] == n)
+            k = new[n][0] / m0 if m0 > 0 else 1.0
+            if k <= 1.0001 or not (p["src"] == "fallback" or p["team"] in stale):
+                continue
+            p["proj"] *= k
+            p["q"] = {kk: v * k for kk, v in p["q"].items()}
+            p["src"] += f" +{(k - 1) * 100:.0f}% min"
+            bumped.append(f"{n} +{(k - 1) * 100:.0f}%")
+        log(f"   out: {', '.join(sorted(outs))}; minutes redistributed: {', '.join(bumped) or 'none (market already re-priced)'}")
     teams = sorted({p["team"] for p in P.values()})
     for p in P.values():
         p["opp"] = next((t for t in teams if t != p["team"]), "")
@@ -192,7 +222,7 @@ def build_game(rows: list[dict], out_dir: Path, date: str, a, log) -> dict:
     proj, info = step_props(rows, out_dir, date, a, log)
     overrides = {s.split("=")[0].strip(): float(s.split("=")[1]) for s in a.set}
     from common import norm_name
-    P = players_from(rows, proj, overrides, {norm_name(x) for x in a.exclude})
+    P = players_from(rows, proj, overrides, {norm_name(x) for x in a.exclude}, log)
     if len(P) < 8 or len({p["team"] for p in P.values()}) < 2:
         raise SystemExit(f"only {len(P)} projected players for {away}@{home} - not enough for Showdown lineups")
     names = sorted(P, key=lambda n: -P[n]["proj"])
@@ -261,7 +291,76 @@ def build_game(rows: list[dict], out_dir: Path, date: str, a, log) -> dict:
     return dict(game=f"{away}@{home}", dir=str(out_dir), lineups=len(out))
 
 
-def main(argv=None):
+def recheck(date: str, a, log, data: dict | None = None, fetch_rows=None, now: dt.datetime | None = None,
+            base: Path | None = None) -> list[str]:
+    """Late news for the day's Showdown builds: re-pull each built game's DK salaries (Status column) and, when a player
+    turns Out (or comes back) before lock, rebuild that game on the full pipeline with the same settings. Every status
+    change is logged to <game folder>/news.md. Returns the games rebuilt. Run every 10 minutes by nba-news.yml."""
+    base = base or ROOT / "data" / "sports" / "nba" / date / "showdown"
+    folders = {f.name: f for f in sorted(base.glob("*-*")) if (f / "salaries.csv").exists() and (f / "build.json").exists()}
+    if not folders:
+        log(f"showdown recheck {date}: no Showdown builds")
+        return []
+    if fetch_rows is None:
+        from fetch_dk_salaries import lobby
+        data = data if data is not None else lobby("NBA")
+        ct = showdown_type_id(data)
+        fetch_rows = lambda gid: load_salaries(gid, None, ct)
+        groups = [g["id"] for g in find_groups(dt.date.fromisoformat(date), data)]
+    else:
+        groups = list(fetch_rows.keys()) if isinstance(fetch_rows, dict) else []
+        fetch_rows = fetch_rows.get if isinstance(fetch_rows, dict) else fetch_rows
+    now = now or dt.datetime.now(ET)
+    rebuilt = []
+    for gid in groups:
+        rows = fetch_rows(gid)
+        if not rows:
+            continue
+        away, home = game_of(rows)
+        f = folders.get(f"{away}-{home}")
+        if not f:
+            continue
+        gi = next((r.get("Game Info") or "" for r in rows if r.get("Game Info")), "")
+        m = re.search(r"(\d\d/\d\d/\d{4})\s+(\d\d:\d\d[AP]M)", gi)
+        lock = dt.datetime.strptime(f"{m.group(1)} {m.group(2)}", "%m/%d/%Y %I:%M%p").replace(tzinfo=ET) if m else None
+        old = {r["Name"]: (r.get("Status") or "").strip().upper() for r in csv.DictReader(open(f / "salaries.csv", encoding="utf-8"))
+               if r["Roster Position"] != "CPT"}
+        new = {r["Name"]: (r.get("Status") or "").strip().upper() for r in rows if r["Roster Position"] != "CPT"}
+        changes = [(n, old.get(n, ""), st) for n, st in new.items() if st != old.get(n, "")]
+        if not changes or (lock and now >= lock):        # nothing new, or the game has locked (lineups can't change)
+            tags = ", ".join(f"{n} {st}" for n, st in new.items() if st) or "none"
+            log(f"showdown recheck {away}@{home}: {'locked' if changes else 'no status changes'} (DK tags: {tags})")
+            continue
+        stamp = now.strftime("%m/%d %I:%M %p ET")
+        flips = [n for n, o, st in changes if (o in OUT_STATUSES) != (st in OUT_STATUSES)]
+        lines = [f"- {stamp}: {n} {o or 'active'} -> {st or 'active'}" for n, o, st in changes]
+        if flips:
+            b = json.load(open(f / "build.json"))
+            ns = parser().parse_args([])
+            for k, v in (b.get("args") or {}).items():
+                if hasattr(ns, k) and k not in ("date", "game", "group", "sal_file", "out_dir", "extra"):
+                    setattr(ns, k, v)
+            for k in ("props_json", "no_odds_api", "no_kalshi"):
+                setattr(ns, k, getattr(a, k))
+            log(f"showdown recheck: {away}@{home} rebuild ({', '.join(flips)} changed Out status)")
+            try:
+                build_game(rows, f, date, ns, log)
+                lines.append(f"- {stamp}: REBUILT the lineups ({', '.join(flips)}); upload the new dk_upload.csv")
+                rebuilt.append(f"{away}@{home}")
+            except SystemExit as e:
+                lines.append(f"- {stamp}: rebuild failed: {e}")
+        else:
+            with open(f / "salaries.csv", "w", newline="", encoding="utf-8") as fh:      # keep the latest tags as the baseline
+                w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        news = f / "news.md"
+        head = "" if news.exists() else f"# {away} @ {home} Showdown late news\n\n"
+        with open(news, "a", encoding="utf-8") as fh:
+            fh.write(head + "\n".join(lines) + "\n")
+        log("\n".join(lines))
+    return rebuilt
+
+
+def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--date", default="", help="slate date (ET), default today")
     ap.add_argument("--game", default="", help="only this game, e.g. LAL@BOS or LAL (any team in it); blank = every Showdown of the day")
@@ -287,6 +386,12 @@ def main(argv=None):
     ap.add_argument("--exclude", action="append", default=[], help="leave this player out (late scratch)")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--extra", default="", help="more flags as one string (the workflow's free-text input)")
+    ap.add_argument("--recheck", action="store_true", help="late news: rebuild any of the day's built Showdowns whose players changed Out status")
+    return ap
+
+
+def main(argv=None):
+    ap = parser()
     a = ap.parse_args(argv)
     if a.extra.strip():
         import shlex
@@ -294,6 +399,8 @@ def main(argv=None):
     log = lambda *x: print(*x, flush=True)
     date = a.date or dt.datetime.now(ET).date().isoformat()
     base = ROOT / "data" / "sports" / "nba" / date / "showdown"
+    if a.recheck:
+        return recheck(date, a, log)
     done = []
     if a.sal_file or a.group:
         rows = load_salaries(a.group, a.sal_file)

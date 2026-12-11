@@ -8,7 +8,7 @@
  "odds_api": {
   "events": 1,
   "credits": 6,
-  "remaining": "11408"
+  "remaining": "11402"
  },
  "fallback_source": "espn last-10 DK avg (323 players available)",
  "players": 22,
@@ -20,6 +20,6 @@
  "with_minutes": 22,
  "dd_check": {
   "n": 11,
-  "mean_abs_diff": 0.026
+  "mean_abs_diff": 0.028
  }
 }
