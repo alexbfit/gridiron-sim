@@ -185,6 +185,11 @@ def load_context(client, season, week, player_ids):
         for r in fetch_all(client.table("injury_reports").select("player_id,report_status,practice_status")
                            .eq("season", season).eq("week", week).eq("season_type", "REG"), order="player_id"):
             ctx["injuries"][r["player_id"]] = {"status": r["report_status"], "practice": r["practice_status"]}
+        ctx["inj_out"] = set()   # (player_id, season, week) on the injury report (Out/Doubtful/Questionable): injury absences
+        for r in fetch_all(client.table("injury_reports").select("player_id,season,week,report_status")
+                           .in_("season", [season, season - 1]).eq("season_type", "REG")
+                           .in_("report_status", ["Out", "Doubtful", "Questionable"]), order=["player_id", "season", "week"]):
+            ctx["inj_out"].add((r["player_id"], r["season"], r["week"]))
     except Exception as e:
         print(f"  (snaps/injuries unavailable: {e})")
     ctx["weather"] = {}
@@ -253,7 +258,7 @@ def team_params(team_rows, season):
     return out, games_by_key
 
 
-def player_params(logs, games_by_key, season, current_team, snaps=None, depth=None):
+def player_params(logs, games_by_key, season, current_team, snaps=None, depth=None, inj_out=None):
     team_latest = {}
     for (t, se, wk) in games_by_key:
         if (se, wk) > team_latest.get(t, (0, 0)):
@@ -296,9 +301,13 @@ def player_params(logs, games_by_key, season, current_team, snaps=None, depth=No
                 mult = float(np.clip((snap_recent + 0.05) / (snap_hist + 0.05), 0.5, 1.6)) ** SNAP_ALPHA[pos]
                 tsm, csm = tsm * mult, csm * mult
         # bench haircut: shares from scattered fill-in weeks overstate a player's role once the
-        # starters are all active. If he didn't appear in the team's most recent game, halve it.
+        # starters are all active. If he didn't appear in the team's most recent game, halve it,
+        # unless he was on that game's injury report: an injury absence, not a demotion.
+        # 2024-26 (nflverse): players who returned from a listed absence scored .95x their prior
+        # 4-game average (snap share >= .6, n 146) and .92x part-time (n 137), not 0.5x.
         latest = team_latest.get(team)
-        if latest and (usage_rows[0]["season"], usage_rows[0]["week"]) != latest:
+        if latest and (usage_rows[0]["season"], usage_rows[0]["week"]) != latest \
+                and not (inj_out and (pid, latest[0], latest[1]) in inj_out):
             tsm, csm = 0.5 * tsm, 0.5 * csm
         # depth chart: pull usage toward what this week's chart implies (starter vs backup)
         if depth and DEPTH_STRENGTH > 0 and pid in depth:
@@ -396,7 +405,7 @@ def simulate(slate, salaries, ctx, n_sims, seed=None):
     season, week, site = slate["season"], slate["week"], slate["site"]
     tp, gkey = team_params(ctx["team"], season)
     pp = player_params(ctx["logs"], gkey, season, {s["player_id"]: s["team"] for s in salaries if s["player_id"]},
-                       snaps=ctx.get("snaps"), depth=ctx.get("depth"))
+                       snaps=ctx.get("snaps"), depth=ctx.get("depth"), inj_out=ctx.get("inj_out"))
     dvp = dvp_factors(ctx["dvp"], season)
 
     games = [g for g in ctx["games"] if g["season"] == season and g["week"] == week
