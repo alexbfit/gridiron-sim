@@ -60,6 +60,8 @@ jobs:
           else
             python jobs/sports/nba_news.py watch --date "$DATE" || echo "nba_news watch failed (no slate or DK unreachable)"
             python jobs/sports/nba_showdown.py --recheck --date "$DATE" || echo "showdown recheck failed"
+            # save-only props re-pull 75-5 min before first tip (once per slate, 6 credits per game) + 3 PM vs near-lock grade
+            python jobs/sports/nba_lock_props.py --date "$DATE" || echo "near-lock props step failed"
           fi
       - name: Commit
         run: |
