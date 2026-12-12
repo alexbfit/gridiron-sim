@@ -9,7 +9,7 @@ every single-game Showdown of a day, on the same full pipeline as the nightly cl
 Steps per game (folder data/sports/nba/<date>/showdown/<AWAY>-<HOME>/):
   1. salaries   DraftKings' public CSV for the Showdown draft group (lobby GameType "Showdown Captain Mode")
   2. props      jobs/sports/props_nba.py on the UTIL rows: Odds API (6 markets, this game only) + Kalshi -> per-player
-                stat Monte Carlo -> mean + p25..p99; players without props get the ESPN last-10 DK fallback
+                stat Monte Carlo -> mean + p25..p99; players without props get the ESPN box-score fallback model
   3. sim        jobs/sports/sim.py, 10,000 draws from each player's quantile curve (NBA: independent draws; the NBA
                 backtests found correlation is not a pick lever, research/ledger-nba.md N26)
   4. lineups    every legal Captain lineup (jobs/showdown.py enumerate_lineups), ranked by --rank, 20 distinct picks

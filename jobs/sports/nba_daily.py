@@ -226,7 +226,7 @@ def main(argv=None):
     ap.add_argument("--no-kalshi", action="store_true")
     ap.add_argument("--max-games", type=int, default=0, help="cap Odds API per-game calls")
     ap.add_argument("--fallback-proj", help="CSV (name, proj) for players without props")
-    ap.add_argument("--no-box-fallback", action="store_true", help="leave players without props unprojected (no ESPN last-10 fallback)")
+    ap.add_argument("--no-box-fallback", action="store_true", help="leave players without props unprojected (no ESPN box-score fallback)")
     ap.add_argument("--props-sims", type=int, default=20000)
     ap.add_argument("--n", type=int, default=DEFAULTS["n"])
     ap.add_argument("--rank", default="", help="p98 (default) | p90 | mean | p50; '' = default (mean on small slates)")

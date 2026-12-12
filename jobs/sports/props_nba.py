@@ -36,9 +36,10 @@ PER-PLAYER MONTE CARLO (DK points, percentiles, DD/TD probability)
 COVERAGE
   A player needs a POINTS line to get a props projection. Missing secondary markets are filled from position-typical
   ratios to points (FILL below, flagged source=props_partial) so a thin book early in the day does not zero a starter.
-  Players with no points line get a fallback projection: --fallback-proj (name, proj) CSV if given, else their last-10
-  DraftKings average from ESPN box scores (sports.nba_minutes.recent_dk), only for players who played in their team's
-  most recent game (auto_fallback=False / nba_daily --no-box-fallback leaves them out = 0). Fallback rows carry proj
+  Players with no points line get a fallback projection: --fallback-proj (name, proj) CSV if given, else the trained
+  box-score model (sports.nba_minutes.fallback_dk: rolling DK points / minutes / usage / starts + DK salary; the plain
+  last-10 average over-projected these players by ~35%), only for players who played in their team's most recent game
+  (auto_fallback=False / nba_daily --no-box-fallback leaves them out = 0). Fallback rows carry proj
   only and shapes.json supplies the curve. Props players are 100% props, as in the NFL pipeline.
   The day's raw props (Odds API outcomes, Kalshi and merged means) are saved beside the CSV as props_raw.json, and
   nba_daily writes each earlier slate's actuals.csv (ESPN box + DK points) so projections can be graded later.
@@ -489,9 +490,15 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
     elif not props_json and auto_fallback:
         # players with no points prop: their last-10 DK average from ESPN box scores (only if they played in their
         # team's last game), the way NFL keeps its existing projection for players without props
-        from sports.nba_minutes import recent_dk
-        fallback = {k: v for k, v in recent_dk(day, log=log).items() if v > 0}
-        info["fallback_source"] = f"espn last-10 DK avg ({len(fallback)} players available)"
+        from sports.nba_minutes import fallback_dk
+        sal = {}
+        for r in dk_rows:
+            try:
+                sal[norm_name(r.get("Name") or "")] = float(r.get("Salary") or 0)
+            except ValueError:
+                pass
+        fallback = {k: v for k, v in fallback_dk(day, sal, log=log).items() if v > 0}
+        info["fallback_source"] = f"espn box-score fallback model ({len(fallback)} players available)"
     rows, stats = build_rows(dk_rows, means, sims, seed, fallback)
     # recent ESPN minutes per player (blank if unavailable): input for sports.nba_redistribute on late Outs
     from sports.nba_minutes import recent_minutes
