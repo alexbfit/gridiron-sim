@@ -1,22 +1,22 @@
 name,team,pos,salary,cpt_salary,proj,source
-Victor Wembanyama,SAS,C,13000,19500,60.38,props_partial
-Jayson Tatum,BOS,SF/PF,11400,17100,49.0,props_partial
-Stephon Castle,SAS,SG,9400,14100,36.98,props_partial
-Paul George,BOS,SF/PF,8400,12600,34.28,props_partial
-Dylan Harper,SAS,PG/SF,8000,12000,30.73,props_partial
-De'Aaron Fox,SAS,PG,7400,11100,28.66,props_partial
-Derrick White,BOS,PG/SG,7600,11400,27.48,props_partial
-Payton Pritchard,BOS,PG/SG,6600,9900,26.62,props_partial
-Devin Vassell,SAS,PF,7000,10500,24.71,props_partial
-Neemias Queta,BOS,C,5400,8100,22.87,props_partial
-Julian Champagnie,SAS,PF,6000,9000,20.06,props_partial
-Mitchell Robinson,BOS,C,4400,6600,16.26,props_partial
-Sam Hauser,BOS,SF/PF,3600,5400,14.88,fallback
+Victor Wembanyama,SAS,C,13000,19500,60.67,props_partial
+Jayson Tatum,BOS,SF/PF,11400,17100,48.91,props_partial
+Stephon Castle,SAS,SG,9400,14100,36.31,props_partial
+Paul George,BOS,SF/PF,8400,12600,33.96,props_partial
+Dylan Harper,SAS,PG/SF,8000,12000,28.84,props_partial
+De'Aaron Fox,SAS,PG,7400,11100,28.07,props_partial
+Derrick White,BOS,PG/SG,7600,11400,27.36,props_partial
+Payton Pritchard,BOS,PG/SG,6600,9900,25.86,props_partial
+Devin Vassell,SAS,PF,7000,10500,24.81,props_partial
+Neemias Queta,BOS,C,5400,8100,22.48,props_partial
+Julian Champagnie,SAS,PF,6000,9000,21.94,props_partial
+Mitchell Robinson,BOS,C,4400,6600,16.09,props_partial
 Carter Bryant,SAS,PF,2400,3600,14.54,fallback +15% min
 Jordan McLaughlin,SAS,PG,2000,3000,12.97,fallback +24% min
 Hugo Gonzalez,BOS,SG,2200,3300,11.22,fallback
-Baylor Scheierman,BOS,SG/SF,2800,4200,10.89,props_partial
-Jordan Walsh,BOS,SG/SF,3200,4800,10.44,props_partial
+Baylor Scheierman,BOS,SG/SF,2800,4200,10.98,props_partial
+Jordan Walsh,BOS,SG/SF,3200,4800,10.58,props_partial
 Harrison Barnes,SAS,SF/PF,1200,1800,10.34,fallback +19% min
+Sam Hauser,BOS,SF/PF,3600,5400,9.42,props_partial
 Tarris Reed Jr.,SAS,C,1600,2400,8.27,fallback +23% min
 David Jones-Garcia,SAS,PG/SG,1000,1500,3.88,fallback +113% min
