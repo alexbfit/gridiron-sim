@@ -124,10 +124,12 @@ def test_out_player_minutes_go_to_teammates_on_fallback(tmp_path):
         w = csv.writer(f); w.writerow(["name", "proj", "p25", "p50", "p75", "p85", "p95", "p99", "source", "minutes"])
         w.writerow(["Star", 0, "", "", "", "", "", "", "props_nba", 34]); w.writerow(["Mate", 20, 12, 19, 26, 30, 36, 44, "props_nba", 30])
         w.writerow(["Bench", 10, "", "", "", "", "", "", "fallback", 14]); w.writerow(["Opp", 30, "", "", "", "", "", "", "props_nba", 34])
+        w.writerow(["Deep", 2, "", "", "", "", "", "", "fallback", 3])
     rows = []
-    for i, (n, t, st) in enumerate([("Star", "AAA", "O"), ("Mate", "AAA", ""), ("Bench", "AAA", ""), ("Opp", "BBB", "")]):
+    for i, (n, t, st) in enumerate([("Star", "AAA", "O"), ("Mate", "AAA", ""), ("Bench", "AAA", ""), ("Opp", "BBB", ""), ("Deep", "AAA", "")]):
         for rp in ("CPT", "UTIL"):
             rows.append({"Name": n, "ID": f"{i}{rp}", "Roster Position": rp, "Salary": "5000", "TeamAbbrev": t, "Position": "SF", "Status": st})
     P = NS.players_from(rows, proj, {}, set(), log=lambda *x: None)
-    assert "Star" not in P and P["Bench"]["proj"] > 10 and P["Opp"]["proj"] == 30
+    assert "Star" not in P and 10 < P["Bench"]["proj"] <= 13.5 and P["Opp"]["proj"] == 30
+    assert P["Deep"]["proj"] == 2          # a 3-minute player gets no bump (it doubled a $1,000 player on 12/11)
     assert P["Mate"]["proj"] == 20          # Star had no live prop (proj 0 = books pulled it): market already re-priced
