@@ -53,8 +53,10 @@ ast 1.7, 3PM 1.35, stl 1.15, blk 1.2, TO 1.25; all stats share a latent minutes/
 projects 51.1 (P(DD) .50, P(TD) .12), a 26/12.5/9.5 big 61.7 (P(DD) .83, P(TD) .35).
 
 Coverage: a player needs a **points** line; missing secondary markets are filled from position ratios to points
-(`source = props_partial`). Players with no points line are left out (never rostered) unless `--fallback-proj` supplies a
-(name, proj) CSV for them — those rows carry `proj` only and `shapes.json` gives their curve in the builder. Names match
+(`source = props_partial`). Players with no points line get the box-score fallback model (`sports.nba_minutes.fallback_dk`: rolling DK points,
+minutes, usage, starts and DK salary, trained on players the books do not list; only for players who played in their
+team's last game; `--no-box-fallback` leaves them out), or the values in a `--fallback-proj` (name, proj) CSV. Those rows
+carry `proj` only and `shapes.json` gives their curve in the builder. Names match
 the DK file via `common.norm_name`, then first-initial + last-name; output rows use DK's exact Name.
 
 Output columns: `name, team, opp, pos, salary, proj, p25, p50, p75, p85, p95, p99, p_dd, p_td, pts, reb, ast, fg3, stl,

@@ -100,3 +100,88 @@ def actuals(day: dt.date, log=print) -> list[dict]:
     return [dict(name=r["athlete_display_name"], team=r["team_abbreviation"], minutes=r["minutes"], pts=r["points"],
                  reb=r["rebounds"], ast=r["assists"], fg3=r["three_point_field_goals_made"], stl=r["steals"],
                  blk=r["blocks"], tov=r["turnovers"], dk=round(r["dk"], 2)) for r in out.iter_rows(named=True)]
+
+
+# ---------- trained fallback for players without props (jobs/models/nba_fallback.txt) ----------
+# The last-10 average over-projects the bench players the books do not list: on 2025-27 hold-out slates the players it put
+# at 15+ DK (about 9 per slate, 88% priced <= $4K) averaged 18.3 projected and 13.5 actual. The model below (LightGBM on
+# rolling DK points / minutes / usage / starts plus DK salary, fitted on no-props-like players = 8th or lower on their team
+# by projection, 2024-25 season; refitted on 2024-27 for the shipped file) is level (16.7 vs 15.4) and ranks them better
+# (r .35-.39 vs .32), which cuts the whole-slate rank-correlation cost of having no props from -.027/-.033 to -.018.
+# Lines, rest, opponent defence and teammates-out features added nothing held out. Research: project files research/nba/projx/.
+FB_FEATS = ["dk3", "dk5", "dk10", "dk30", "min3", "min5", "min10", "min30", "dk10sd", "dk10max", "dkpm10", "dkpm30", "st5",
+            "use10", "last_dk", "last_min", "salary"]
+FB_MODEL = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models", "nba_fallback.txt")
+FB_COLS = ["athlete_display_name", "team_abbreviation", "game_date", "season_type", "minutes", "points", "rebounds", "assists",
+           "three_point_field_goals_made", "steals", "blocks", "turnovers", "starter", "field_goals_attempted", "free_throws_attempted"]
+_FBBOX: dict = {}
+_fb_booster = None
+
+
+def fallback_features(games: list[dict], salary: float) -> dict:
+    """Model inputs from a player's games PLAYED before the slate, oldest first. Each game: dk, minutes, starter (0/1),
+    use (FGA + .44 FTA + TO). Means run over his last 3/5/10/30 games played (fewer if he has fewer)."""
+    def mean(key, n):
+        v = [g[key] for g in games[-n:]]
+        return sum(v) / len(v)
+    f = {}
+    for n in (3, 5, 10, 30):
+        f[f"dk{n}"], f[f"min{n}"] = mean("dk", n), mean("minutes", n)
+    d10 = [g["dk"] for g in games[-10:]]
+    m10 = sum(d10) / len(d10)
+    f["dk10sd"] = (sum((x - m10) ** 2 for x in d10) / (len(d10) - 1)) ** 0.5 if len(d10) > 1 else float("nan")
+    f["dk10max"] = max(d10)
+    f["dkpm10"], f["dkpm30"] = f["dk10"] / max(f["min10"], 1.0), f["dk30"] / max(f["min30"], 1.0)
+    f["st5"], f["use10"] = mean("starter", 5), mean("use", 10)
+    f["last_dk"], f["last_min"], f["salary"] = games[-1]["dk"], games[-1]["minutes"], float(salary)
+    return f
+
+
+def _fb_games(day: dt.date, log=print) -> dict:
+    """{norm_name: [games played before `day`, oldest first]} from this season's and last season's ESPN box scores."""
+    import polars as pl
+    out: dict = {}
+    for season in (season_of(day) - 1, season_of(day)):
+        if season not in _FBBOX:
+            try:
+                raw = urllib.request.urlopen(URL.format(season=season), timeout=90).read()
+                _FBBOX[season] = pl.read_parquet(io.BytesIO(raw), columns=FB_COLS)
+            except Exception as e:  # noqa: BLE001
+                log(f"  box scores {season} unavailable: {e}")
+                _FBBOX[season] = None
+        df = _FBBOX[season]
+        if df is None:
+            continue
+        df = df.with_columns(pl.col("game_date").cast(pl.Utf8).str.slice(0, 10).alias("d"))
+        df = df.filter((pl.col("d") < day.isoformat()) & (pl.col("minutes").fill_null(0) > 0) & pl.col("season_type").is_in([2, 3, 5])).sort("d")
+        for r in df.iter_rows(named=True):
+            g = dict(dk=dk_points(r), minutes=float(r["minutes"] or 0), starter=1.0 if r["starter"] else 0.0,
+                     use=float(r["field_goals_attempted"] or 0) + 0.44 * float(r["free_throws_attempted"] or 0) + float(r["turnovers"] or 0))
+            out.setdefault(norm_name(r["athlete_display_name"]), []).append(g)
+    return out
+
+
+def fallback_dk(day: dt.date, salaries: dict, log=print) -> dict:
+    """{norm_name: projected DK points} for players without props: the trained fallback model for everyone recent_dk()
+    passes (played in his team's last game, 3+ games this season) who is in `salaries` ({norm_name: DK salary}).
+    Anything missing (model file, lightgbm, box scores, salary) falls back to recent_dk's last-10 average."""
+    global _fb_booster
+    base = recent_dk(day, log=log)
+    if not base:
+        return base
+    try:
+        if _fb_booster is None:
+            import lightgbm as lgb
+            _fb_booster = lgb.Booster(model_file=FB_MODEL)
+        games = _fb_games(day, log)
+    except Exception as e:  # noqa: BLE001
+        log(f"  trained fallback unavailable ({e}) - using the last-10 average")
+        return base
+    names = [n for n in base if n in salaries and games.get(n)]
+    out = dict(base)
+    if names:
+        X = [[fallback_features(games[n], salaries[n])[k] for k in FB_FEATS] for n in names]
+        for n, v in zip(names, _fb_booster.predict(X)):
+            out[n] = round(max(float(v), 0.0), 2)
+    log(f"  fallback: trained model for {len(names)} of {len(base)} eligible players (the rest keep the last-10 average)")
+    return out
