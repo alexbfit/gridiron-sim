@@ -9,3 +9,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 05:10 PM Deandre Ayton (WAS) status: '' -> 'Q' (P(play) ~0.78)
 - 05:10 PM Felix Okpara (WAS) status: 'OUT' -> ''
   - re-projection: Keshad Johnson +5.9, Nick Richards +4.4, Dru Smith +3.2, Myron Gardner +3.1
+- 06:10 PM Alex Morales (ORL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Jalen Suggs +0.0
