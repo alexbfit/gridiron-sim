@@ -30,7 +30,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from sports import Field, Opts, field_kinds, load_slate, slate_dates, sim_matrix
-from sports.optimize import candidates, select
+from sports.optimize import _stats, candidates, select
 
 STRUCT = {       # the sport's natural stack structure for the "stack" modes
     "MLB": dict(stacks=[5, 3], no_opp=True),
@@ -44,6 +44,9 @@ STRUCT = {       # the sport's natural stack structure for the "stack" modes
     "LOL": dict(stacks=[4]),
     "SOCCER": dict(stacks=[3]),
 }
+# "ctx<k>_<mode>" runs <mode> on a sim built with the NBA game-context correlation table scaled by k (ctx1_, ctx2_);
+# plain modes use no context (ctx 0), so one run compares them on the same slates and fields.
+CTX_DEFAULT = 0.0
 RANK = {"base": "p90", "stack": "p90", "mean": "mean", "p98": "p98", "stack_mean": "mean", "stack_p98": "p98"}
 STRUCT_OF = {"base": "none", "mean": "none", "p98": "none", "stack": "stack", "stack_mean": "stack", "stack_p98": "stack"}
 
@@ -117,7 +120,13 @@ def run_slate(args):
         kinds = field_kinds(slate)
         if not kinds:
             return date, None, "no field"
-        ps, D = sim_matrix(slate, sims, seed=seed)
+        sims_by_ctx = {}
+
+        def sim_for(ctx):
+            if ctx not in sims_by_ctx:
+                sims_by_ctx[ctx] = sim_matrix(slate, sims, seed=seed, ctx=ctx)
+            return sims_by_ctx[ctx]
+        ps, D = sim_for(CTX_DEFAULT)
         if len(ps) < 2 * len(__import__("sports").RULES[sport]["slots"]):
             return date, None, f"only {len(ps)} projected players"
         fields = {k: Field(slate, k) for k in kinds}
@@ -127,14 +136,29 @@ def run_slate(args):
         results = {}
         cache = {}
         for mode in modes:
-            st = STRUCT_OF[mode]
+            ctx, base_mode, own_tie = CTX_DEFAULT, mode, 0.0
+            if mode.startswith("ctx"):
+                head, base_mode = mode.split("_", 1)
+                ctx = float(head[3:] or 1)
+            if "_ot" in base_mode:                 # "<mode>_ot<k>": ownership tie-break within k DK points
+                base_mode, k = base_mode.rsplit("_ot", 1)
+                own_tie = float(k or 1)
+                if not any("own_pred" in p for p in slate["players"]):
+                    from sports.nba_own import predict
+                    predict(slate["players"])
+            ps, D = sim_for(ctx)
+            st = STRUCT_OF[base_mode]
             kw = STRUCT.get(sport, {}) if st == "stack" else {}
             if st == "stack" and not kw:
                 continue
-            opts = Opts(n=n, rank=RANK[mode], max_exp=0.5, min_uniq=3, candidates=3, seed=seed, **kw)
+            opts = Opts(n=n, rank=RANK[base_mode], max_exp=0.5, min_uniq=3, candidates=3, seed=seed, own_tie=own_tie, **kw)
+            # candidates depend only on mean / p85, not the sim: solve once per structure, re-score per ctx sim
             if st not in cache:
                 cache[st] = candidates(slate, ps, D, opts)
-            lineups = select(slate, ps, D, cache[st], opts)
+            ck = (st, ctx)
+            if ck not in cache:
+                cache[ck] = [_stats(c["idx"], ps, D, c["w"]) for c in cache[st]]
+            lineups = select(slate, ps, D, cache[ck], opts)
             if len(lineups) < max(3, n // 2):
                 results[mode] = {"error": f"only {len(lineups)} lineups"}
                 continue
