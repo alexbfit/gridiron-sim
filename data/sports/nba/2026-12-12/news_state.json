@@ -23,7 +23,7 @@
 "name": "Anthony Davis",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300327": {
 "name": "Anthony Edwards",
@@ -149,19 +149,19 @@
 "name": "Trae Young",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300394": {
 "name": "Naz Reid",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300398": {
 "name": "AJ Dybantsa",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300402": {
 "name": "Lauri Markkanen",
@@ -179,13 +179,13 @@
 "name": "Brandon Miller",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300413": {
 "name": "Kyshawn George",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300416": {
 "name": "Jonathan Kuminga",
@@ -239,7 +239,7 @@
 "name": "Coby White",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300450": {
 "name": "OG Anunoby",
@@ -323,7 +323,7 @@
 "name": "Moussa Diabate",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300498": {
 "name": "Jalen Suggs",
@@ -401,7 +401,7 @@
 "name": "Grayson Allen",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300547": {
 "name": "Jaxson Hayes",
@@ -419,7 +419,7 @@
 "name": "Alexandre Sarr",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300555": {
 "name": "Tristan da Silva",
@@ -460,7 +460,7 @@
 "45300572": {
 "name": "Meleek Thomas",
 "team": "CLE",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45300577": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T18:20:56.065524-05:00"
+"checked": "2026-12-12T18:40:50.195222-05:00"
 }

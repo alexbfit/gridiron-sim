@@ -11,3 +11,14 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - re-projection: Keshad Johnson +5.9, Nick Richards +4.4, Dru Smith +3.2, Myron Gardner +3.1
 - 06:10 PM Alex Morales (ORL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
   - re-projection: Jalen Suggs +0.0
+- 06:40 PM Anthony Davis (WAS) starting: '' -> 'Starter'
+- 06:40 PM Trae Young (WAS) starting: '' -> 'Starter'
+- 06:40 PM Naz Reid (CHA) starting: '' -> 'Starter'
+- 06:40 PM AJ Dybantsa (WAS) starting: '' -> 'Starter'
+- 06:40 PM Brandon Miller (CHA) starting: '' -> 'Starter'
+- 06:40 PM Kyshawn George (WAS) starting: '' -> 'Starter'
+- 06:40 PM Coby White (CHA) starting: '' -> 'Starter'
+- 06:40 PM Moussa Diabate (CHA) starting: '' -> 'Starter'
+- 06:40 PM Grayson Allen (CHA) starting: '' -> 'Starter'
+- 06:40 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
+- 06:40 PM Meleek Thomas (CLE) status: 'Q' -> ''
