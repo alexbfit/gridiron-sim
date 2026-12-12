@@ -44,6 +44,7 @@ sys.path.insert(0, str(JOBS))
 CAP = 50000
 SHOWDOWN_FALLBACK = 81          # DraftKings' NBA "Showdown Captain Mode" game type id; discovered from the lobby when posted
 OUT_STATUSES = {"O", "OUT", "INJ", "SUSP"}      # DK Status column: dropped. Q / GTD players stay in and are flagged in lineups.md
+MIN_BUMP_MINUTES, MAX_BUMP = 10.0, 1.35     # Out-minutes bump: only for players with a real role, and at most +35%
 CSV_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId={ct}&draftGroupId={dg}"
 DEFAULTS = dict(n=20, rank="mean", sims=10000, field=5000, temp=10.0, min_sal=44000, cash_pct=0.22, max_cpt=1000)
 RANK_NOTE = ("mean = highest projected score first (default; the NBA classic small-slate rule and the best rule in the 2026-12-11 "
@@ -159,6 +160,9 @@ def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set
                 continue
             m0 = next(x["minutes"] for x in mins_rows if x["id"] == n)
             k = new[n][0] / m0 if m0 > 0 else 1.0
+            # the minutes model is fitted on rotation players: a deep-bench player (3 min a night) gaining 3 minutes is
+            # "+113%", which made a $1,000 player the best value on the board (12/11 SAS@BOS, David Jones-Garcia)
+            k = 1.0 if m0 < MIN_BUMP_MINUTES else min(k, MAX_BUMP)
             if k <= 1.0001 or not (p["src"] == "fallback" or p["team"] in stale):
                 continue
             p["proj"] *= k
