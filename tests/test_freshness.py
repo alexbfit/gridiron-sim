@@ -113,3 +113,14 @@ def test_nfl_lock_day_sim_and_props():
 def test_nfl_after_lock_is_frozen():
     cs = fr.nfl_checks(nfl_rest("2026-12-12T23:40:00+00:00", 0, "2026-12-12T23:40:00+00:00"), at("2026-12-13T14:00"), 5000)
     assert [c.status for c in cs] == ["locked"]
+
+
+def test_save_sends_uniform_rows_and_keeps_state():
+    sent = []
+    st = fr.Store(None)
+    st._post = lambda table, rows, upsert=False: sent.extend(rows)
+    prev = {"nfl.sim": {"key": "nfl.sim", "heals_since_ok": 1, "last_heal_at": "2026-12-12T05:00:00+00:00"}}
+    st.save([{"key": "nfl.sim", "status": "stale"}, {"key": "watchdog", "status": "ok", "checked_at": "x"}], prev)
+    assert len({tuple(sorted(r)) for r in sent}) == 1
+    assert sent[0]["heals_since_ok"] == 1 and sent[0]["last_heal_at"].startswith("2026-12-12T05:00")
+    assert sent[1]["heals_since_ok"] == 0
