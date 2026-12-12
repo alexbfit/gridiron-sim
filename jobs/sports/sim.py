@@ -20,9 +20,19 @@ measured on the archive itself (jobs/sports/corr_est.py):
         2025-26 + 2026-27 hold-out (212 slates, 20-max prize/cost -0.35 +- 0.21 vs the live build), so it is OFF.
   UFL / NFL   DST vs the opposing offense -.15; NFL QB with his own pass catchers +.3 (from the NFL engine)
 
+NBA game shock (2026-12-12, research/nba/gameshock/): opposing stars boom together more than independent draws allow
+(real field lineups beat the independent sim's q99.9 6x too often). Per game and draw, with probability NBA_SHOCK_P a
+shootout/overtime shock lifts the latent normal of each team's top-3 projected players by NBA_SHOCK_D (next 3: x0.6,
+bench: 0). Uniforms come from the mixture CDF, so every player's marginal (and mean) is unchanged; only joint tails move.
+Replay of the live NBA builder on 239 5+ game slates, 5 seeds + re-draw control: biggest-GPP top-1% 1.64 -> 2.15%
+(2024-25) and 1.19 -> 1.68% (2025-27 hold-out); <= 4-game slates and NBA Showdown rank by mean and are unaffected.
+Env SIM_NBA_SHOCK=0 turns it off.
+
 sim_matrix(slate, n) -> (idx array of simulated players, draws[n_players, n]) ; players with proj 0 are skipped.
 """
 from __future__ import annotations
+
+import os
 
 import numpy as np
 
@@ -155,6 +165,34 @@ def corr_matrix(sport: str, ps: list[dict], ctx: float = 0.0) -> np.ndarray:
     return R
 
 
+NBA_SHOCK_P, NBA_SHOCK_D = 0.08, 1.5
+NBA_SHOCK_ROLE = (1.0, 0.6, 0.0)      # top-3 projected on the team, 4th-6th, rest
+
+
+def _shock_weights(ps: list[dict]) -> tuple[np.ndarray, list[np.ndarray]]:
+    """Per-row shock weight (by the base player's projection rank on his team) and row groups per game."""
+    base_proj = {}
+    for p in ps:
+        v = p["proj"] / 1.5 if p.get("cpt") else p["proj"]
+        if not p.get("cpt") or p["base"] not in base_proj:
+            base_proj[p["base"]] = v
+    team_of = {p["base"]: p["team"] or "" for p in ps}
+    by_team = {}
+    for b, t in team_of.items():
+        by_team.setdefault(t, []).append(b)
+    role = {}
+    for t, bs in by_team.items():
+        for j, b in enumerate(sorted(bs, key=lambda b: -base_proj[b])):
+            role[b] = NBA_SHOCK_ROLE[0 if j < 3 else 1 if j < 6 else 2] if t else 0.0
+    w = np.array([role[p["base"]] for p in ps]) * NBA_SHOCK_D
+    games = {}
+    for k, p in enumerate(ps):
+        g = p.get("game") or ("@".join(sorted([p["team"], p["opp"]])) if p.get("team") and p.get("opp") else "")
+        if g:
+            games.setdefault(g, []).append(k)
+    return w, [np.array(ks) for ks in games.values()]
+
+
 def _norm_cdf(z: np.ndarray) -> np.ndarray:
     from math import erf
     return 0.5 * (1.0 + np.vectorize(erf)(z / np.sqrt(2.0)))
@@ -197,7 +235,15 @@ def sim_matrix(slate: dict, n: int = 10000, seed: int | None = None, players: li
     L = _chol(R)
     # one normal per BASE player so CPT rows reuse their driver's / player's draw exactly
     Z = L @ rng.standard_normal((len(ps), n))
-    U = _norm_cdf(Z)
+    if slate["sport"] == "NBA" and NBA_SHOCK_P > 0 and os.environ.get("SIM_NBA_SHOCK", "1") != "0":
+        w, groups = _shock_weights(ps)
+        J = np.zeros((len(ps), n))
+        for ks in groups:
+            J[ks] = (rng.random(n) < NBA_SHOCK_P)[None, :]
+        X = Z + J * w[:, None]
+        U = (1 - NBA_SHOCK_P) * _norm_cdf(X) + NBA_SHOCK_P * _norm_cdf(X - w[:, None])
+    else:
+        U = _norm_cdf(Z)
     out = np.empty((len(ps), n), dtype=np.float32)
     for k, p in enumerate(ps):
         probs, vals = quantile_curve(p)
