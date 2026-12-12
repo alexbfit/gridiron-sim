@@ -274,7 +274,7 @@
 "45300464": {
 "name": "Terrence Shannon Jr.",
 "team": "MIN",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45300468": {
@@ -394,7 +394,7 @@
 "45300540": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45300544": {
@@ -436,7 +436,7 @@
 "45300562": {
 "name": "Pelle Larsson",
 "team": "MIA",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45300565": {
@@ -814,7 +814,7 @@
 "45300782": {
 "name": "Deandre Ayton",
 "team": "WAS",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45300784": {
@@ -1096,7 +1096,7 @@
 "45300936": {
 "name": "Felix Okpara",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300938": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T06:44:59.098234-05:00"
+"checked": "2026-12-12T17:10:55.809921-05:00"
 }

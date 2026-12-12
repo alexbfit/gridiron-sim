@@ -3,3 +3,9 @@
 DK status changes for our slate (info-only; swaps are suggestions, untested).
 
 - 06:44 AM first snapshot: 209 players, 26 Out, 13 questionable
+- 05:10 PM Terrence Shannon Jr. (MIN) status: '' -> 'Q' (P(play) ~0.79)
+- 05:10 PM Draymond Green (GSW) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.10)
+- 05:10 PM Pelle Larsson (MIA) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.11)
+- 05:10 PM Deandre Ayton (WAS) status: '' -> 'Q' (P(play) ~0.78)
+- 05:10 PM Felix Okpara (WAS) status: 'OUT' -> ''
+  - re-projection: Keshad Johnson +5.9, Nick Richards +4.4, Dru Smith +3.2, Myron Gardner +3.1
