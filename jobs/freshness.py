@@ -466,6 +466,7 @@ def row(c: Check, now, extra) -> dict:
 
 
 def run_schedule(gh: GitHub, store: Store, now: dt.datetime) -> list[dict]:
+    run_schedule.sent = set()
     rows = []
     mine = store.own_dispatches(now - dt.timedelta(hours=3))
     for s in SCHEDULE:
@@ -481,6 +482,7 @@ def run_schedule(gh: GitHub, store: Store, now: dt.datetime) -> list[dict]:
         if gh.dispatch(s.workflow, s.inputs):
             store.log(f"sched.{s.key}", "dispatch", tag)
             mine.append({"key": f"sched.{s.key}", "detail": tag})
+            run_schedule.sent.add((s.workflow, json.dumps(s.inputs, sort_keys=True)))
             rows.append({"key": f"sched.{s.key}", "area": "Schedule", "consumers": s.workflow, "status": "ok",
                          "detail": f"dispatched slot {slot:%a %-I:%M %p ET}", "updated_at": now.isoformat(), "age_min": 0,
                          "checked_at": now.isoformat(), "heal_workflow": s.workflow})
@@ -496,12 +498,12 @@ def tick(dry=False, now=None):
     credits = odds_credits()
     checks = collect(rest, now, credits)
     state = store.load()
-    rows, alerts, healed = [], [], set()
+    rows, alerts, healed = [], [], set(run_schedule.sent)
     for c in checks:
         action, extra = decide(c, state.get(c.key), now, credits)
         if action == "heal":
             wf = (c.heal[0], json.dumps(c.heal[1], sort_keys=True))
-            if wf in healed or gh.dispatch(*c.heal):          # one dispatch per workflow+inputs per tick
+            if wf in healed or (wf[0] in {w for w, _ in healed} and not c.heal[1]) or gh.dispatch(*c.heal):          # one dispatch per workflow+inputs per tick
                 healed.add(wf)
                 store.log(c.key, "dispatch", f"{c.heal[0]} {c.heal[1]} - {c.status}: {c.detail}")
                 extra["last_action"] = f"refresh {c.heal[0]} {now.astimezone(ET):%-I:%M %p}"
