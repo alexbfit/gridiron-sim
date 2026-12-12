@@ -213,11 +213,22 @@ class Store:
                                               "Prefer": "resolution=merge-duplicates,return=minimal" if upsert else "return=minimal"})
         try:
             urllib.request.urlopen(req, timeout=30).read()
+        except urllib.error.HTTPError as e:
+            print(f"  (write {table} failed: {e.code} {e.read()[:300]!r})")
         except Exception as e:
             print(f"  (write {table} failed: {e})")
 
-    def save(self, rows: list[dict]):
-        self._post("data_freshness", rows, upsert=True)
+    COLS = ("key", "area", "consumers", "status", "detail", "updated_at", "age_min", "count", "need", "heal_workflow",
+            "heals_since_ok", "last_heal_at", "last_alert_at", "last_action", "checked_at")
+
+    def save(self, rows: list[dict], prev: dict | None = None):
+        """PostgREST bulk upserts need every row to carry the same keys: fill each row's gaps from its stored state."""
+        prev = prev or {}
+        full = []
+        for r in rows:
+            old = prev.get(r["key"]) or {}
+            full.append({c: r[c] if c in r else old.get(c, 0 if c == "heals_since_ok" else None) for c in self.COLS})
+        self._post("data_freshness", full, upsert=True)
 
     def log(self, key, action, detail=""):
         self._post("watchdog_log", [{"key": key, "action": action, "detail": str(detail)[:500]}])
@@ -518,7 +529,7 @@ def tick(dry=False, now=None):
         rows.append(row(c, now, extra))
     rows.append({"key": "watchdog", "area": "Ops", "consumers": "everything", "status": "ok", "detail": f"{len(checks)} inputs checked",
                  "updated_at": now.isoformat(), "age_min": 0, "checked_at": now.isoformat()})
-    store.save(rows + sched_rows)
+    store.save(rows + sched_rows, state)
     if alerts:
         gh.alert("Still stale after automatic refreshes:\n\n" + "\n".join(alerts) +
                  "\n\nThe watchdog refreshed each of these up to twice. Check the linked workflow's last run.")
