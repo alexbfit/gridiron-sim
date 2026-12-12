@@ -22,3 +22,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:40 PM Grayson Allen (CHA) starting: '' -> 'Starter'
 - 06:40 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
 - 06:40 PM Meleek Thomas (CLE) status: 'Q' -> ''
+- 06:50 PM Terrence Shannon Jr. (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.08)
+- 06:50 PM Deandre Ayton (WAS) status: 'Q' -> ''
+- 06:50 PM Craig Porter Jr. (CLE) status: 'Q' -> ''
+  - re-projection: Zyon Pullin +5.9, Bones Hyland +5.7, Jaden McDaniels +3.8, Ayo Dosunmu +3.7

@@ -274,7 +274,7 @@
 "45300464": {
 "name": "Terrence Shannon Jr.",
 "team": "MIN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45300468": {
@@ -814,7 +814,7 @@
 "45300782": {
 "name": "Deandre Ayton",
 "team": "WAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45300784": {
@@ -886,7 +886,7 @@
 "45300822": {
 "name": "Craig Porter Jr.",
 "team": "CLE",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45300825": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T18:40:50.195222-05:00"
+"checked": "2026-12-12T18:50:47.559596-05:00"
 }
