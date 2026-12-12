@@ -1,0 +1,9 @@
+date,away_team,home_team,home_spread,total,home_ml,away_ml,source
+2026-12-12,MIL,MEM,-9.0,226.25,-390,306,odds_api_median_12books
+2026-12-12,CHA,WAS,-0.75,217.25,-114.0,-105.0,odds_api_median_12books
+2026-12-12,ORL,PHI,-3.5,215.0,-150,129,odds_api_median_12books
+2026-12-12,GSW,CLE,-3.0,233.5,-145,125,odds_api_median_12books
+2026-12-12,NYK,MIA,-2.5,224.0,-136,115,odds_api_median_12books
+2026-12-12,MIN,PHX,2.5,216.0,110,-132,odds_api_median_12books
+2026-12-12,DEN,UTA,5.5,235.5,180,-218,odds_api_median_12books
+2026-12-12,ATL,POR,-1.5,228.0,-120,100,odds_api_median_12books
