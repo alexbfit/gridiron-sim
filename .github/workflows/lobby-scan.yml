@@ -8,6 +8,11 @@ on:
     - cron: "0 14 * * 0"     # Sun ~9-10 AM ET: flags only
     - cron: "30 16 * * 0"    # Sun ~11:30 AM-12:30 PM ET: flags only (fill near lock)
   workflow_dispatch:
+    inputs:
+      weekly:
+        description: "true = post the weekly list; false = flags only (the watchdog's Sunday runs); blank = weekly"
+        required: false
+        default: ""
 
 concurrency:
   group: lobby-scan
@@ -33,7 +38,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          WEEKLY: ${{ github.event.schedule == '0 23 * * 6' || github.event_name == 'workflow_dispatch' }}
+          WEEKLY: ${{ github.event.schedule == '0 23 * * 6' || (github.event_name == 'workflow_dispatch' && inputs.weekly != 'false') }}
         run: cd jobs && python lobby_scan.py --alert "$RUNNER_TEMP/alert.md" $([ "$WEEKLY" = "true" ] && echo --always)
       - name: Contest terms (Q552, PA prize ladder vs the lab reference)
         if: ${{ always() }}

@@ -33,7 +33,9 @@ DEFAULT_URL = "https://hmckvrmsgmdsuyjsuvcq.supabase.co"
 DEFAULT_ANON = "sb_publishable_45X4VDNlLYDp9yJERH40oA_yeTF4Jcz"      # public read-only key (also in web/config.js)
 
 MIN_BOOK_PROPS = 150        # the Sunday build's BOOKS threshold on a 12-game slate
-BOOK_PROPS_PER_GAME = 12.5  # scales with the slate: 11 games -> 138, 10 -> 125 (books post ~13-14 players per game)
+BOOK_PROPS_PER_GAME = 11.5  # scales with the slate: 12 games -> 138, 11 -> 127, 10 -> 115 (books post ~13-14 players per game).
+                            # Was 12.5 until 12/12: wk14's 12-game pull came back with 149 of 150 and the BR board and the
+                            # build would fall back to the 85% blend over one missing row. A failed pull lands at 0-60.
 
 
 def min_book_props(n_games: int) -> int:

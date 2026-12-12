@@ -35,6 +35,8 @@ def sunday(db, monkeypatch):
     """Week 3 on Sunday morning: not kicked off, Kalshi offline, no real waiting, a key in the environment."""
     monkeypatch.setattr(props, "slate_started", lambda client, slate: False)
     monkeypatch.setattr(props.time, "sleep", lambda s: None)
+    # "today" = the last 12 h, so rows stamped minutes ago don't land on yesterday when CI runs just after ET midnight
+    monkeypatch.setattr(props, "et_midnight", lambda now: now - dt.timedelta(hours=12))
     monkeypatch.setenv("ODDS_API_KEY", "test-key")
 
     def no_kalshi(p, games):
