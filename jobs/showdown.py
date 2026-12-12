@@ -567,6 +567,12 @@ def main(argv=None):
     with open(os.path.join(a.out, "build.json"), "w") as f:
         json.dump(dict(date=str(date), group=a.group, mode=mode, line=dict(home=home, spread=spread, total=total), field=a.field,
                        args=vars(a), lineups=out, set_win=set_win), f, indent=1)
+    try:   # info only: the sim draws behind this build, so backtests/showdown/shadow_salary.py can re-rank it after the game
+        import gzip
+        with gzip.open(os.path.join(a.out, "X.npy.gz"), "wb") as f:
+            np.save(f, np.asarray(X, np.float32))
+    except Exception as e:
+        print(f"sim draws not saved: {e}")
     print("\n".join(md))
     return out
 
