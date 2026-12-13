@@ -108,3 +108,6 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:40 PM Nae'Qwan Tomlin (CLE) status: 'OUT' -> ''
 - 10:40 PM Kristaps Porzingis (GSW) status: 'OUT' -> ''
 - 10:40 PM Moses Moody (GSW) status: 'OUT' -> ''
+- 11:10 PM Pelle Larsson (MIA) status: 'OUT' -> ''
+- 11:10 PM Miles McBride (NYK) status: 'OUT' -> ''
+- 11:10 PM Jordan Clarkson (NYK) status: 'OUT' -> ''

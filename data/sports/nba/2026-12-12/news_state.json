@@ -436,7 +436,7 @@
 "45300562": {
 "name": "Pelle Larsson",
 "team": "MIA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300565": {
@@ -658,7 +658,7 @@
 "45300690": {
 "name": "Miles McBride",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300694": {
@@ -940,7 +940,7 @@
 "45300854": {
 "name": "Jordan Clarkson",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300859": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T23:00:52.830493-05:00"
+"checked": "2026-12-12T23:10:58.538525-05:00"
 }
