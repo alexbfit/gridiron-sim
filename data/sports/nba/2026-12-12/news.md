@@ -65,3 +65,10 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 08:20 PM Luke Kennard (PHX) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
   - re-projection: Rasheer Fleming +0.0
   - re-projection: Zyon Pullin +5.9, Bones Hyland +5.7, Jaden McDaniels +3.8, Ayo Dosunmu +3.7
+- 08:50 PM Jaden McDaniels (MIN) starting: '' -> 'Starter'
+- 08:50 PM Ayo Dosunmu (MIN) starting: '' -> 'Starter'
+- 08:50 PM Jonathan Kuminga (MIN) starting: '' -> 'Starter'
+- 08:50 PM Rudy Gobert (MIN) starting: '' -> 'Starter'
+- 08:50 PM Jusuf Nurkic (UTA) status: 'Q' -> ''
+- 08:50 PM Bones Hyland (MIN) starting: '' -> 'Starter'
+- 08:50 PM Svi Mykhailiuk (UTA) status: 'Q' -> ''
