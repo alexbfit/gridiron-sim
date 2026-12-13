@@ -56,3 +56,12 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 08:10 PM Davion Mitchell (MIA) starting: '' -> 'Starter'
 - 08:10 PM Klay Thompson (MIA) starting: '' -> 'Starter'
 - 08:10 PM Myron Gardner (MIA) starting: '' -> 'Starter'
+- 08:20 PM Karl-Anthony Towns (NYK) starting: '' -> 'Starter'
+- 08:20 PM Jalen Brunson (NYK) starting: '' -> 'Starter'
+- 08:20 PM OG Anunoby (NYK) starting: '' -> 'Starter'
+- 08:20 PM Josh Hart (NYK) starting: '' -> 'Starter'
+- 08:20 PM Mikal Bridges (NYK) starting: '' -> 'Starter'
+- 08:20 PM Joan Beringer (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 08:20 PM Luke Kennard (PHX) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+  - re-projection: Rasheer Fleming +0.0
+  - re-projection: Zyon Pullin +5.9, Bones Hyland +5.7, Jaden McDaniels +3.8, Ayo Dosunmu +3.7

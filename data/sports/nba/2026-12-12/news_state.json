@@ -35,7 +35,7 @@
 "name": "Karl-Anthony Towns",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300332": {
 "name": "Joel Embiid",
@@ -53,7 +53,7 @@
 "name": "Jalen Brunson",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300340": {
 "name": "Devin Booker",
@@ -245,7 +245,7 @@
 "name": "OG Anunoby",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300453": {
 "name": "Rudy Gobert",
@@ -263,7 +263,7 @@
 "name": "Josh Hart",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300462": {
 "name": "Jusuf Nurkic",
@@ -371,7 +371,7 @@
 "name": "Mikal Bridges",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300528": {
 "name": "Cameron Johnson",
@@ -448,7 +448,7 @@
 "45300568": {
 "name": "Joan Beringer",
 "team": "MIN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45300570": {
@@ -682,7 +682,7 @@
 "45300706": {
 "name": "Luke Kennard",
 "team": "PHX",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45300711": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T20:10:55.152997-05:00"
+"checked": "2026-12-12T20:20:50.718204-05:00"
 }
