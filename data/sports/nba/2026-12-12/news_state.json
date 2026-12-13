@@ -5,7 +5,7 @@
 "name": "Nikola Jokic",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300316": {
 "name": "Giannis Antetokounmpo",
@@ -59,13 +59,13 @@
 "name": "Devin Booker",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300343": {
 "name": "Jamal Murray",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300346": {
 "name": "LaMelo Ball",
@@ -221,7 +221,7 @@
 "name": "Miles Bridges",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300437": {
 "name": "Evan Mobley",
@@ -311,7 +311,7 @@
 "name": "Christian Braun",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300491": {
 "name": "Brice Sensabaugh",
@@ -335,7 +335,7 @@
 "name": "Dillon Brooks",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300505": {
 "name": "De'Anthony Melton",
@@ -353,7 +353,7 @@
 "name": "Aaron Gordon",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300517": {
 "name": "Peyton Watson",
@@ -365,7 +365,7 @@
 "name": "Collin Gillespie",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300525": {
 "name": "Mikal Bridges",
@@ -377,7 +377,7 @@
 "name": "Cameron Johnson",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300533": {
 "name": "Klay Thompson",
@@ -533,7 +533,7 @@
 "name": "Khaman Maluach",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300620": {
 "name": "Christian Anderson",
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T20:50:50.767863-05:00"
+"checked": "2026-12-12T21:11:02.052255-05:00"
 }
