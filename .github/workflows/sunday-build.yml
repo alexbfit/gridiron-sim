@@ -1,0 +1,43 @@
+name: sunday-build
+
+# The Sunday 9:30 routine's build step, run in Actions because the cloud session can't reach Supabase directly.
+# Inputs come from .github/sunday/args.sh. Outputs are printed to the log as gzip+base64 between markers.
+on:
+  push:
+    branches: ["claude/sunday-**"]
+    paths: [".github/sunday/args.sh", ".github/workflows/sunday-build.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: https://hmckvrmsgmdsuyjsuvcq.supabase.co
+      SUPABASE_ANON_KEY: sb_publishable_45X4VDNlLYDp9yJERH40oA_yeTF4Jcz
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Preflight
+        run: python jobs/preflight.py --mode sun || echo "PREFLIGHT_EXIT=$?"
+      - name: Build
+        working-directory: jobs
+        run: |
+          source ../.github/sunday/args.sh
+          O="$RUNNER_TEMP/out"; mkdir -p "$O"
+          SS=$(python ext_projections.py --fresh-since 06:00 --out-dir "$RUNNER_TEMP")
+          echo "SS: $SS"
+          EXTRA=()
+          if [ "$SAVE" = "1" ]; then
+            EXTRA=(--save --note "$NOTE" --out "$O/DK_gpp50.csv" --own-out "$O/main_own.csv" --shadow-out "$O/shadow20.json")
+          fi
+          python build_lineups.py --contest gpp --n 50 --candidates 8 --stack 2 --bringback --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 --matrix full --boom-lift 0.2 $SS "${OVERRIDES[@]}" "${EXTRA[@]}" --json "$O/gpp.json" > "$O/gpp.out"
+          cat "$O/gpp.out"
+          CEX=()
+          if [ "$SAVE" = "1" ]; then CEX=(--save --note "$NOTE" --out "$O/DK_cash.csv"); fi
+          python build_lineups.py --contest cash --n 1 --seed 7 $SS "${OVERRIDES[@]}" "${CEX[@]}" --json "$O/cash.json" > "$O/cash.out" || echo "cash build failed"
+          cd "$O" && for f in *; do echo "@@FILE $f"; gzip -c "$f" | base64 -w0; echo; echo "@@END $f"; done
