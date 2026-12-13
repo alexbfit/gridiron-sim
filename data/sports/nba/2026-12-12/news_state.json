@@ -100,7 +100,7 @@
 "45300361": {
 "name": "Paolo Banchero",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300364": {
@@ -142,7 +142,7 @@
 "45300386": {
 "name": "Jaylen Brown",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300391": {
@@ -556,7 +556,7 @@
 "45300628": {
 "name": "Dean Wade",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300632": {
@@ -1198,7 +1198,7 @@
 "45300985": {
 "name": "Ariel Hukporti",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300987": {
@@ -1240,21 +1240,21 @@
 "45301003": {
 "name": "Noah Penda",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45301006": {
 "name": "Izaiyah Nelson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45301008": {
 "name": "Jonathan Isaac",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-12T22:00:51.552569-05:00"
+"checked": "2026-12-12T22:10:51.755475-05:00"
 }

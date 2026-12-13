@@ -93,3 +93,10 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 09:40 PM Justin Champagnie (WAS) status: 'OUT' -> ''
 - 09:40 PM Jamir Watkins (WAS) status: 'OUT' -> ''
   - re-projection: Kevin Porter Jr. +4.0, Jalen Suggs +3.4, Goga Bitadze +3.3, Desmond Bane +3.1
+- 10:10 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 10:10 PM Jaylen Brown (PHI) status: 'OUT' -> ''
+- 10:10 PM Dean Wade (PHI) status: 'OUT' -> ''
+- 10:10 PM Ariel Hukporti (PHI) status: 'OUT' -> ''
+- 10:10 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 10:10 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 10:10 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
