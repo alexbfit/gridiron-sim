@@ -28,7 +28,7 @@
 "45300327": {
 "name": "Anthony Edwards",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300330": {
@@ -70,7 +70,7 @@
 "45300346": {
 "name": "LaMelo Ball",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300349": {
@@ -274,7 +274,7 @@
 "45300464": {
 "name": "Terrence Shannon Jr.",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300468": {
@@ -292,7 +292,7 @@
 "45300475": {
 "name": "Jaren Jackson Jr.",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300479": {
@@ -448,7 +448,7 @@
 "45300568": {
 "name": "Joan Beringer",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300570": {
@@ -508,7 +508,7 @@
 "45300605": {
 "name": "Mark Williams",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300607": {
@@ -682,7 +682,7 @@
 "45300706": {
 "name": "Luke Kennard",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300711": {
@@ -694,7 +694,7 @@
 "45300713": {
 "name": "Josh Green",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300716": {
@@ -952,7 +952,7 @@
 "45300862": {
 "name": "Jaylen Clark",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300865": {
@@ -970,7 +970,7 @@
 "45300872": {
 "name": "Spencer Jones",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300875": {
@@ -1210,7 +1210,7 @@
 "45300989": {
 "name": "Donte DiVincenzo",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300992": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T23:20:57.795417-05:00"
+"checked": "2026-12-13T04:30:15.216426-05:00"
 }
