@@ -82,3 +82,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 09:11 PM Collin Gillespie (PHX) starting: '' -> 'Starter'
 - 09:11 PM Cameron Johnson (DEN) starting: '' -> 'Starter'
 - 09:11 PM Khaman Maluach (PHX) starting: '' -> 'Starter'
+- 09:20 PM Keyonte George (UTA) starting: '' -> 'Starter'
+- 09:20 PM Darryn Peterson (UTA) starting: '' -> 'Starter'
+- 09:20 PM Lauri Markkanen (UTA) starting: '' -> 'Starter'
+- 09:20 PM Ace Bailey (UTA) starting: '' -> 'Starter'
+- 09:20 PM Jusuf Nurkic (UTA) starting: '' -> 'Starter'

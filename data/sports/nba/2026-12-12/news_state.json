@@ -113,7 +113,7 @@
 "name": "Keyonte George",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300371": {
 "name": "Ayo Dosunmu",
@@ -125,7 +125,7 @@
 "name": "Darryn Peterson",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300380": {
 "name": "LeBron James",
@@ -167,7 +167,7 @@
 "name": "Lauri Markkanen",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300405": {
 "name": "Davion Mitchell",
@@ -209,7 +209,7 @@
 "name": "Ace Bailey",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300430": {
 "name": "VJ Edgecombe",
@@ -269,7 +269,7 @@
 "name": "Jusuf Nurkic",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300464": {
 "name": "Terrence Shannon Jr.",
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T21:11:02.052255-05:00"
+"checked": "2026-12-12T21:20:52.418048-05:00"
 }
