@@ -83,13 +83,13 @@
 "name": "Stephen Curry",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300355": {
 "name": "Yaxel Lendeborg",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300359": {
 "name": "Bam Adebayo",
@@ -197,7 +197,7 @@
 "name": "Brandin Podziemski",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300424": {
 "name": "Kon Knueppel",
@@ -388,8 +388,8 @@
 "45300538": {
 "name": "Charles Bassey",
 "team": "GSW",
-"status": "Q",
-"starting": ""
+"status": "",
+"starting": "Starter"
 },
 "45300540": {
 "name": "Draymond Green",
@@ -413,7 +413,7 @@
 "name": "Gui Santos",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300553": {
 "name": "Alexandre Sarr",
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T19:40:57.142304-05:00"
+"checked": "2026-12-12T19:50:51.711167-05:00"
 }
