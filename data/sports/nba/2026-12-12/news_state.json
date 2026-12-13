@@ -11,7 +11,7 @@
 "name": "Giannis Antetokounmpo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300319": {
 "name": "Franz Wagner",
@@ -95,7 +95,7 @@
 "name": "Bam Adebayo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300361": {
 "name": "Paolo Banchero",
@@ -173,7 +173,7 @@
 "name": "Davion Mitchell",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300408": {
 "name": "Brandon Miller",
@@ -383,7 +383,7 @@
 "name": "Klay Thompson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300538": {
 "name": "Charles Bassey",
@@ -785,7 +785,7 @@
 "name": "Myron Gardner",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300769": {
 "name": "Jose Alvarado",
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T19:50:51.711167-05:00"
+"checked": "2026-12-12T20:10:55.152997-05:00"
 }

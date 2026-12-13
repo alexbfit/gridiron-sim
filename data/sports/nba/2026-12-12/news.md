@@ -51,3 +51,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:50 PM Charles Bassey (GSW) status: 'Q' -> ''
 - 07:50 PM Charles Bassey (GSW) starting: '' -> 'Starter'
 - 07:50 PM Gui Santos (GSW) starting: '' -> 'Starter'
+- 08:10 PM Giannis Antetokounmpo (MIA) starting: '' -> 'Starter'
+- 08:10 PM Bam Adebayo (MIA) starting: '' -> 'Starter'
+- 08:10 PM Davion Mitchell (MIA) starting: '' -> 'Starter'
+- 08:10 PM Klay Thompson (MIA) starting: '' -> 'Starter'
+- 08:10 PM Myron Gardner (MIA) starting: '' -> 'Starter'
