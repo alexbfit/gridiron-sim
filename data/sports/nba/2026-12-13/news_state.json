@@ -4,7 +4,7 @@
 "45315731": {
 "name": "Victor Wembanyama",
 "team": "SAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45315795": {
@@ -46,7 +46,7 @@
 "45315773": {
 "name": "Dylan Harper",
 "team": "SAS",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45315605": {
@@ -160,7 +160,7 @@
 "45315575": {
 "name": "Tobias Harris",
 "team": "SAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45315648": {
@@ -428,5 +428,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-13T18:10:53.116425-05:00"
+"checked": "2026-12-13T18:20:52.300853-05:00"
 }
