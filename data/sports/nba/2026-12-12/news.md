@@ -40,3 +40,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:10 PM Goga Bitadze (ORL) starting: '' -> 'Starter'
 - 07:10 PM Jaylen Clark (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
   - re-projection: Zyon Pullin +5.9, Bones Hyland +5.7, Jaden McDaniels +3.8, Ayo Dosunmu +3.7
+- 07:40 PM Donovan Mitchell (CLE) starting: '' -> 'Starter'
+- 07:40 PM James Harden (CLE) starting: '' -> 'Starter'
+- 07:40 PM Evan Mobley (CLE) starting: '' -> 'Starter'
+- 07:40 PM Jarrett Allen (CLE) starting: '' -> 'Starter'
+- 07:40 PM Meleek Thomas (CLE) starting: '' -> 'Starter'
