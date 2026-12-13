@@ -1,0 +1,27 @@
+#1   $49800  mean  278.4  p90  325.6  p98  366.5  own  352%  PG: Josh Giddey | SG: Stephon Castle | SF: Julian Champagnie | PF: Alperen Sengun | C: Ivica Zubac | G: Brandon Ingram | F: Maliq Brown | UTIL: Luke Kornet
+#2   $50000  mean  278.2  p90  323.7  p98  377.3  own  351%  PG: Darius Garland | SG: Stephon Castle | SF: Julian Champagnie | PF: Zion Williamson | C: Domantas Sabonis | G: Brandon Ingram | F: Maliq Brown | UTIL: Luke Kornet
+#3   $50000  mean  275.5  p90  318.5  p98  354.1  own  342%  PG: Darius Acuff Jr. | SG: Stephon Castle | SF: Julian Champagnie | PF: Zion Williamson | C: Ivica Zubac | G: Brandon Ingram | F: Obi Toppin | UTIL: Maliq Brown
+#4   $50000  mean  275.0  p90  319.7  p98  358.3  own  323%  PG: Darius Acuff Jr. | SG: Stephon Castle | SF: Julian Champagnie | PF: Devin Vassell | C: Domantas Sabonis | G: Josh Giddey | F: Maliq Brown | UTIL: Luke Kornet
+#5   $50000  mean  274.5  p90  320.4  p98  360.3  own  330%  PG: Josh Giddey | SG: Stephon Castle | SF: Julian Champagnie | PF: Zion Williamson | C: Ivica Zubac | G: Darius Garland | F: Devin Vassell | UTIL: Maliq Brown
+#6   $50000  mean  274.0  p90  319.2  p98  360.7  own  332%  PG: Darius Acuff Jr. | SG: Stephon Castle | SF: Julian Champagnie | PF: Pascal Siakam | C: Luke Kornet | G: Amen Thompson | F: Maliq Brown | UTIL: Brandon Ingram
+#7   $50000  mean  273.2  p90  322.1  p98  375.5  own  334%  PG: Darius Garland | SG: Stephon Castle | SF: Julian Champagnie | PF: Devin Vassell | C: Alperen Sengun | G: Brandon Ingram | F: Tari Eason | UTIL: Maliq Brown
+#8   $49900  mean  273.0  p90  318.0  p98  355.4  own  320%  PG: Josh Giddey | SG: Stephon Castle | SF: Kevin Durant | PF: Zion Williamson | C: Luke Kornet | G: Brandon Ingram | F: Devin Vassell | UTIL: Maliq Brown
+#9   $50000  mean  273.0  p90  316.9  p98  353.9  own  314%  PG: Darius Acuff Jr. | SG: Stephon Castle | SF: Michael Porter Jr. | PF: Devin Vassell | C: Ivica Zubac | G: Brandon Ingram | F: Maliq Brown | UTIL: Luke Kornet
+#10  $49700  mean  272.9  p90  317.4  p98  356.8  own  320%  PG: Darius Acuff Jr. | SG: Stephon Castle | SF: Kevin Durant | PF: Maliq Brown | C: Ivica Zubac | G: Darius Garland | F: Julian Champagnie | UTIL: Luke Kornet
+#11  $49900  mean  272.6  p90  321.1  p98  375.7  own  323%  PG: Jalen Green | SG: Stephon Castle | SF: Isaiah Joe | PF: Maliq Brown | C: Victor Wembanyama | G: Brandon Ingram | F: Julian Champagnie | UTIL: Luke Kornet
+#12  $50000  mean  272.5  p90  321.6  p98  367.5  own  327%  PG: Darius Garland | SG: Stephon Castle | SF: Isaiah Joe | PF: Pascal Siakam | C: Ivica Zubac | G: Brandon Ingram | F: Julian Champagnie | UTIL: Maliq Brown
+#13  $50000  mean  272.1  p90  316.6  p98  355.2  own  321%  PG: Josh Giddey | SG: Stephon Castle | SF: Kevin Durant | PF: Maliq Brown | C: Domantas Sabonis | G: Brandon Ingram | F: Julian Champagnie | UTIL: Tolu Smith
+#14  $49800  mean  272.0  p90  317.1  p98  359.7  own  331%  PG: Jeremiah Fears | SG: Stephon Castle | SF: Julian Champagnie | PF: Devin Vassell | C: Domantas Sabonis | G: Brandon Ingram | F: Maliq Brown | UTIL: Ivica Zubac
+#15  $49600  mean  271.8  p90  317.4  p98  357.7  own  331%  PG: Jalen Green | SG: Stephon Castle | SF: Julian Champagnie | PF: Zion Williamson | C: Alperen Sengun | G: Brandon Ingram | F: Maliq Brown | UTIL: Isaiah Jackson
+#16  $49900  mean  271.7  p90  317.4  p98  353.4  own  328%  PG: Josh Giddey | SG: Stephon Castle | SF: Isaiah Joe | PF: Zion Williamson | C: John Collins | G: Brandon Ingram | F: Julian Champagnie | UTIL: Maliq Brown
+#17  $50000  mean  271.6  p90  318.2  p98  359.5  own  301%  PG: Darius Garland | SG: Stephon Castle | SF: Kevin Durant | PF: Alperen Sengun | C: Tolu Smith | G: Brandon Ingram | F: Maliq Brown | UTIL: Luke Kornet
+#18  $49800  mean  271.4  p90  317.1  p98  357.2  own  319%  PG: Darius Acuff Jr. | SG: Stephon Castle | SF: Julian Champagnie | PF: John Collins | C: Domantas Sabonis | G: Brandon Ingram | F: Maliq Brown | UTIL: Isaiah Jackson
+#19  $50000  mean  270.8  p90  320.8  p98  378.9  own  306%  PG: Darius Garland | SG: Stephon Castle | SF: Julian Champagnie | PF: Devin Vassell | C: Victor Wembanyama | G: De'Andre Hunter | F: Maliq Brown | UTIL: Luke Kornet
+#20  $50000  mean  270.7  p90  312.0  p98  340.5  own  290%  PG: Darius Acuff Jr. | SG: Stephon Castle | SF: Aaron Nesmith | PF: Zion Williamson | C: Ivica Zubac | G: Josh Giddey | F: Maliq Brown | UTIL: Luke Kornet
+
+--- stderr ---
+52 DK players without a projection (treated as 0): Cade Cunningham, Jalen Duren, Caleb Wilson, Paul Reed, Keldon Johnson, Javonte Green, Bryce McGowens, Jaylin Sellers, Bradley Beal, Braden Smith, Jordan Hawkins, Dylan Cardwell ...
+game lines: 140 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-13/lines.csv
+NBA live: 80 candidates from 80 solves (pool 88)
+NBA live: 20 lineups (0 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-13/lineups.csv
