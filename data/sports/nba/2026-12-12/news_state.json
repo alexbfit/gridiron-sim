@@ -298,7 +298,7 @@
 "45300479": {
 "name": "Jimmy Butler",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300482": {
@@ -394,7 +394,7 @@
 "45300540": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300544": {
@@ -802,7 +802,7 @@
 "45300775": {
 "name": "Norchad Omier",
 "team": "CLE",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300779": {
@@ -1180,7 +1180,7 @@
 "45300975": {
 "name": "Nae'Qwan Tomlin",
 "team": "CLE",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300979": {
@@ -1216,13 +1216,13 @@
 "45300992": {
 "name": "Kristaps Porzingis",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300994": {
 "name": "Moses Moody",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300997": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T22:20:51.842095-05:00"
+"checked": "2026-12-12T22:40:50.138325-05:00"
 }
