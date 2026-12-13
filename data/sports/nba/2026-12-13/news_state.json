@@ -5,7 +5,7 @@
 "name": "Victor Wembanyama",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315795": {
 "name": "Darius Acuff Jr.",
@@ -23,7 +23,7 @@
 "name": "Stephon Castle",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315639": {
 "name": "Zion Williamson",
@@ -41,7 +41,7 @@
 "name": "Darius Garland",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315773": {
 "name": "Dylan Harper",
@@ -53,7 +53,7 @@
 "name": "Brandon Ingram",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315788": {
 "name": "Jeremiah Fears",
@@ -89,13 +89,13 @@
 "name": "Rui Hachimura",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315642": {
 "name": "Devin Vassell",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315662": {
 "name": "Saddiq Bey",
@@ -107,7 +107,7 @@
 "name": "Brook Lopez",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315704": {
 "name": "Jalen Green",
@@ -125,13 +125,13 @@
 "name": "Julian Champagnie",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315608": {
 "name": "Derrick Jones Jr.",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315762": {
 "name": "Yves Missi",
@@ -287,7 +287,7 @@
 "name": "Harrison Barnes",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45315599": {
 "name": "Terance Mann",
@@ -428,5 +428,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-13T18:20:52.300853-05:00"
+"checked": "2026-12-13T18:41:04.176398-05:00"
 }
