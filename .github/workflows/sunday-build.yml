@@ -35,7 +35,7 @@ jobs:
           if [ "$SAVE" = "1" ]; then
             EXTRA=(--save --note "$NOTE" --out "$O/DK_gpp50.csv" --own-out "$O/main_own.csv" --shadow-out "$O/shadow20.json")
           fi
-          python build_lineups.py --contest gpp --n 50 --candidates 8 --stack 2 --bringback --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 --matrix full --boom-lift 0.2 $SS "${OVERRIDES[@]}" "${EXTRA[@]}" --json "$O/gpp.json" > "$O/gpp.out"
+          python build_lineups.py --contest gpp --n ${N:-50} --candidates 8 --stack 2 --bringback --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 --matrix full --boom-lift 0.2 $SS "${OVERRIDES[@]}" "${EXTRA[@]}" --json "$O/gpp.json" > "$O/gpp.out"
           cat "$O/gpp.out"
           CEX=()
           if [ "$SAVE" = "1" ]; then CEX=(--save --note "$NOTE" --out "$O/DK_cash.csv"); fi
