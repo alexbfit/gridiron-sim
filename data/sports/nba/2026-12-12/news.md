@@ -87,3 +87,9 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 09:20 PM Lauri Markkanen (UTA) starting: '' -> 'Starter'
 - 09:20 PM Ace Bailey (UTA) starting: '' -> 'Starter'
 - 09:20 PM Jusuf Nurkic (UTA) starting: '' -> 'Starter'
+- 09:40 PM Franz Wagner (ORL) status: '' -> 'OUT' **OUT** (P(play) ~0.26)
+- 09:40 PM Kon Knueppel (CHA) status: 'OUT' -> ''
+- 09:40 PM Tristan Vukcevic (WAS) status: 'OUT' -> ''
+- 09:40 PM Justin Champagnie (WAS) status: 'OUT' -> ''
+- 09:40 PM Jamir Watkins (WAS) status: 'OUT' -> ''
+  - re-projection: Kevin Porter Jr. +4.0, Jalen Suggs +3.4, Goga Bitadze +3.3, Desmond Bane +3.1

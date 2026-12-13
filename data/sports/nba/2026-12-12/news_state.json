@@ -16,7 +16,7 @@
 "45300319": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "",
+"status": "OUT",
 "starting": "Starter"
 },
 "45300323": {
@@ -202,7 +202,7 @@
 "45300424": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300427": {
@@ -562,7 +562,7 @@
 "45300632": {
 "name": "Tristan Vukcevic",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300634": {
@@ -1078,7 +1078,7 @@
 "45300928": {
 "name": "Justin Champagnie",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300931": {
@@ -1192,7 +1192,7 @@
 "45300982": {
 "name": "Jamir Watkins",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300985": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T21:30:50.396299-05:00"
+"checked": "2026-12-12T21:40:53.262112-05:00"
 }
