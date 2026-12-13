@@ -100,3 +100,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:10 PM Noah Penda (ORL) status: 'OUT' -> ''
 - 10:10 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
 - 10:10 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 10:20 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 10:20 PM Alex Morales (ORL) status: 'OUT' -> ''

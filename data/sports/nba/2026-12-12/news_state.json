@@ -16,7 +16,7 @@
 "45300319": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": "Starter"
 },
 "45300323": {
@@ -964,7 +964,7 @@
 "45300868": {
 "name": "Alex Morales",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45300872": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T22:10:51.755475-05:00"
+"checked": "2026-12-12T22:20:51.842095-05:00"
 }
