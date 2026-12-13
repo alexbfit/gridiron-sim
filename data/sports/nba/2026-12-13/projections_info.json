@@ -2,24 +2,24 @@
  "date": "2026-12-13",
  "games": 4,
  "sources": [
-  "odds api 4 games / 24 credits (54 players)",
-  "kalshi (73 players)"
+  "odds api 4 games / 24 credits (55 players)",
+  "kalshi (78 players)"
  ],
  "odds_api": {
   "events": 4,
   "credits": 24,
-  "remaining": "10814"
+  "remaining": "9898"
  },
- "fallback_source": "espn box-score fallback model (320 players available)",
+ "fallback_source": "espn box-score fallback model (321 players available)",
  "players": 88,
  "full": 0,
  "partial": 56,
  "fallback": 32,
  "dk_rows": 140,
- "unmatched_props": 23,
+ "unmatched_props": 26,
  "with_minutes": 87,
  "dd_check": {
-  "n": 31,
-  "mean_abs_diff": 0.023
+  "n": 46,
+  "mean_abs_diff": 0.019
  }
 }
