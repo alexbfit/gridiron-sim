@@ -26,3 +26,17 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:50 PM Deandre Ayton (WAS) status: 'Q' -> ''
 - 06:50 PM Craig Porter Jr. (CLE) status: 'Q' -> ''
   - re-projection: Zyon Pullin +5.9, Bones Hyland +5.7, Jaden McDaniels +3.8, Ayo Dosunmu +3.7
+- 07:10 PM Franz Wagner (ORL) starting: '' -> 'Starter'
+- 07:10 PM Joel Embiid (PHI) starting: '' -> 'Starter'
+- 07:10 PM Tyrese Maxey (PHI) starting: '' -> 'Starter'
+- 07:10 PM LeBron James (PHI) starting: '' -> 'Starter'
+- 07:10 PM VJ Edgecombe (PHI) starting: '' -> 'Starter'
+- 07:10 PM Desmond Bane (ORL) starting: '' -> 'Starter'
+- 07:10 PM OG Anunoby (NYK) status: 'Q' -> ''
+- 07:10 PM Wendell Carter Jr. (ORL) starting: '' -> 'Starter'
+- 07:10 PM Jalen Suggs (ORL) starting: '' -> 'Starter'
+- 07:10 PM De'Anthony Melton (GSW) status: 'Q' -> ''
+- 07:10 PM Dominick Barlow (PHI) starting: '' -> 'Starter'
+- 07:10 PM Goga Bitadze (ORL) starting: '' -> 'Starter'
+- 07:10 PM Jaylen Clark (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+  - re-projection: Zyon Pullin +5.9, Bones Hyland +5.7, Jaden McDaniels +3.8, Ayo Dosunmu +3.7

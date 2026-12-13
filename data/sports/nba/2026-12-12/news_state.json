@@ -17,7 +17,7 @@
 "name": "Franz Wagner",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300323": {
 "name": "Anthony Davis",
@@ -41,7 +41,7 @@
 "name": "Joel Embiid",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300334": {
 "name": "Donovan Mitchell",
@@ -77,7 +77,7 @@
 "name": "Tyrese Maxey",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300352": {
 "name": "Stephen Curry",
@@ -131,7 +131,7 @@
 "name": "LeBron James",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300383": {
 "name": "James Harden",
@@ -215,7 +215,7 @@
 "name": "VJ Edgecombe",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300434": {
 "name": "Miles Bridges",
@@ -233,7 +233,7 @@
 "name": "Desmond Bane",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300446": {
 "name": "Coby White",
@@ -244,7 +244,7 @@
 "45300450": {
 "name": "OG Anunoby",
 "team": "NYK",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45300453": {
@@ -305,7 +305,7 @@
 "name": "Wendell Carter Jr.",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300486": {
 "name": "Christian Braun",
@@ -329,7 +329,7 @@
 "name": "Jalen Suggs",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300501": {
 "name": "Dillon Brooks",
@@ -340,7 +340,7 @@
 "45300505": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45300509": {
@@ -485,7 +485,7 @@
 "name": "Dominick Barlow",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300595": {
 "name": "Bobby Portis",
@@ -503,7 +503,7 @@
 "name": "Goga Bitadze",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45300605": {
 "name": "Mark Williams",
@@ -952,7 +952,7 @@
 "45300862": {
 "name": "Jaylen Clark",
 "team": "MIN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45300865": {
@@ -1256,5 +1256,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-12T18:50:47.559596-05:00"
+"checked": "2026-12-12T19:10:56.923432-05:00"
 }
