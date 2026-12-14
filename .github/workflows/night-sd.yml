@@ -1,0 +1,176 @@
+name: night-sd
+# One-off thread copy of showdown.yml, run on push, with FORCE_ACTIVE players counted as playing (confirmed active at inactives).
+on:
+  push:
+    branches: ["claude/project-thread-m7wdks"]
+    paths: [".github/night/sd.sh"]
+
+permissions:
+  contents: read
+
+jobs:
+  showdown:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+      GROUP_IN: 157868
+      GDATE: 2026-12-14
+      N: 20
+      FIELD: 78000
+      EXTRA: --spread 6 --total 37.5
+      SLATE_KEY: 
+      GRADE: 
+      PLAYED: 
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Force-active patch (one-off)
+        run: |
+          source .github/night/sd.sh
+          python - "$FORCE_ACTIVE" <<'PY'
+          import sys
+          p = "jobs/simulate.py"; s = open(p).read()
+          old = '                p_act = play_prob(st, inj.get("practice") if isinstance(inj, dict) else None)\n'
+          assert old in s
+          names = [n.strip() for n in sys.argv[1].split(";") if n.strip()]
+          s = s.replace(old, old + f'                if s["player_name"] in {names!r}: p_act = 1.0\n')
+          open(p, "w").write(s); print("forced active:", names)
+          PY
+      - name: Run log (start)
+        run: python jobs/runlog.py --task showdown --status started || true
+      - name: Resolve "tnf" / "auto" to today's single-game Showdown draft group
+        run: |
+          case "$GROUP_IN" in tnf|auto) ;; *) echo "GROUP=$GROUP_IN" >> "$GITHUB_ENV"; exit 0;; esac
+          cd jobs && G=$(python - "$GDATE" <<'PY'
+          import datetime as dt, sys
+          from fetch_dk_salaries import list_groups
+          d = dt.date.fromisoformat(sys.argv[1]) if sys.argv[1] else (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()
+          gs = [g for g in list_groups() if g["contest_type"] == 96 and g["start"] and g["start"].date() == d and g["games"] == 1]
+          for g in gs: print(g, file=sys.stderr)
+          gs.sort(key=lambda g: (g["tag"] != "Featured", g["start"]))
+          print(gs[0]["id"] if gs else "")
+          PY
+          )
+          [ -n "$G" ] || { echo "no single-game Showdown draft group in the lobby for that date"; exit 1; }
+          echo "resolved $GROUP_IN -> draft group $G"; echo "GROUP=$G" >> "$GITHUB_ENV"
+      - name: Check inputs
+        run: |
+          echo "$GROUP" | grep -Eq '^[0-9]{5,8}$' || { echo "group must be a DraftGroupId number"; exit 1; }
+          [ -z "$GDATE" ] || echo "$GDATE" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' || { echo "date must be YYYY-MM-DD"; exit 1; }
+          echo "$N$FIELD" | grep -Eq '^[0-9]+$' || { echo "n and field must be numbers"; exit 1; }
+          [ -z "$SLATE_KEY" ] || echo "$SLATE_KEY" | grep -Eq '^DK-[0-9]{4}-[0-9]{2}-sd[a-z]+$' || { echo "slate_key must be a Showdown side slate key"; exit 1; }
+          mkdir -p out/showdown
+      - name: Download DraftKings Showdown salaries
+        run: |
+          F="$RUNNER_TEMP/DKSalaries_sd_${GROUP}.csv"
+          curl -sSf -A "Mozilla/5.0" "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=96&draftGroupId=${GROUP}" -o "$F"
+          head -1 "$F" | sed 's/^\xEF\xBB\xBF//' | grep -q '^Position,' || { echo "unexpected CSV header:"; head -2 "$F"; exit 1; }
+          grep -q ',CPT,' "$F" || { echo "no CPT rows: not a Showdown draft group (use side-slate)"; exit 1; }
+          python - "$F" "$RUNNER_TEMP/flex.csv" <<'PY'
+          import csv, sys
+          rows = list(csv.DictReader(open(sys.argv[1], encoding="utf-8-sig")))
+          keep = [r for r in rows if r["Roster Position"] == "FLEX" and r["Position"] != "K"]
+          with open(sys.argv[2], "w", newline="", encoding="utf-8") as fh:
+              w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(keep)
+          teams = sorted({r["TeamAbbrev"] for r in rows})
+          gi = next((r.get("Game Info", "") for r in rows if "@" in (r.get("Game Info") or "")), "")
+          away, home = (gi.split("@")[0], gi.split("@")[1].split()[0]) if "@" in gi else (teams[0], teams[1])
+          print(f"{len(keep)} FLEX rows (no kickers) for import; {away}@{home}")
+          PY
+          python - "$RUNNER_TEMP/flex.csv" >> "$GITHUB_ENV" <<'PY'
+          import csv, sys
+          with open(sys.argv[1], encoding="utf-8-sig") as fh:
+              rows = list(csv.DictReader(fh))
+          gi = next((r.get("Game Info", "") for r in rows if "@" in (r.get("Game Info") or "")), "")   # after lock DK may show a status instead
+          teams = sorted({r["TeamAbbrev"] for r in rows})
+          away, home = (gi.split("@")[0], gi.split("@")[1].split()[0]) if gi else (teams[0], teams[1])
+          print(f"STYPE=sd{away.lower()}{home.lower()}")
+          PY
+          echo "CSV=$F" >> "$GITHUB_ENV"
+      - name: Full pipeline - import as a side slate (back-dated), lines, weather, props, project, simulate
+        id: pipe
+        if: ${{ true }}
+        continue-on-error: true
+        run: |
+          echo "$STYPE" | grep -Eq '^[a-z0-9]{1,12}$' || { echo "bad slate type $STYPE"; exit 1; }
+          python jobs/import_salaries.py "$RUNNER_TEMP/flex.csv" --slate-type "$STYPE" | tee "$RUNNER_TEMP/import.log"
+          KEY=$(grep -oE 'slate DK-[0-9]{4}-[0-9]{2}-[a-z0-9]+' "$RUNNER_TEMP/import.log" | tail -1 | cut -d' ' -f2)
+          [ -n "$KEY" ] || { echo "could not read the slate key from the import"; exit 1; }
+          case "$KEY" in *-main) echo "refusing: resolved to a main slate key"; exit 1;; esac
+          python - "$KEY" <<'PY'
+          import json, os, sys, urllib.request
+          key = sys.argv[1]
+          U, K = os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_ROLE_KEY"]
+          h = {"apikey": K, "Authorization": f"Bearer {K}", "Content-Type": "application/json", "Prefer": "return=representation"}
+          req = urllib.request.Request(f"{U}/rest/v1/slates?slate_key=eq.{key}", method="PATCH", headers=h,
+                                       data=json.dumps({"imported_at": "2000-01-01T00:00:00+00:00"}).encode())
+          rows = json.load(urllib.request.urlopen(req))
+          assert len(rows) == 1, rows
+          latest = json.load(urllib.request.urlopen(urllib.request.Request(
+              f"{U}/rest/v1/slates?select=slate_key&order=imported_at.desc&limit=1", headers=h)))[0]["slate_key"]
+          print(f"{key} back-dated; latest slate is still {latest}")
+          assert latest != key
+          PY
+          echo "KEY=$KEY" >> "$GITHUB_ENV"
+          python jobs/odds.py || echo "odds skipped"
+          python jobs/weather.py || echo "weather skipped"
+          python jobs/props.py --slate-key "$KEY" --source both --force || echo "props skipped"
+          python jobs/project.py --slate-key "$KEY"
+          python jobs/simulate.py --slate-key "$KEY"
+      - name: Build Showdown lineups
+        run: |
+          if [ -n "$SLATE_KEY" ]; then
+            echo "> Rebuilt from the saved slate $SLATE_KEY (no pipeline re-run)." >> "$GITHUB_STEP_SUMMARY"
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/showdown --slate-key "$SLATE_KEY" --extra "$EXTRA"
+          elif [ "${{ steps.pipe.outcome }}" = "success" ]; then
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/showdown --slate-key "$KEY" --extra "$EXTRA"
+          else
+            echo "::warning::full pipeline failed - quick build (market lines only)"
+            echo "> **Full pipeline failed; these lineups are the quick build (Kalshi + sportsbook lines, stand-alone sim).**" >> "$GITHUB_STEP_SUMMARY"
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/showdown --books --extra "$EXTRA"
+          fi
+          cat out/showdown/lineups.md >> "$GITHUB_STEP_SUMMARY"
+          for f in out/showdown/dk_upload.csv out/showdown/lineups.md; do [ -f "$f" ] && sed "s|^|OUT $(basename $f) |" "$f"; done
+          cd jobs && python - "$GROUP" <<'PY' || echo "contest list skipped"
+          import sys
+          from fetch_dk_salaries import lobby
+          dg = int(sys.argv[1]); cs = [c for c in lobby().get("Contests", []) if int(c.get("dg") or 0) == dg]
+          print(f"{len(cs)} lobby contests in draft group {dg}")
+          for c in sorted(cs, key=lambda c: (float(c.get("a") or 0), -int(c.get("m") or 0))):
+              fee, mx, mec = float(c.get("a") or 0), int(c.get("m") or 0), int(c.get("mec") or 0)
+              if fee <= 25: print(f"ROOM {c.get('id')} ${fee:g} max {mx} per-user {mec} | {c.get('n')}")
+          PY
+      - name: Prize ladder
+        if: ${{ github.event.inputs.grade_contest != '' }}
+        continue-on-error: true
+        run: |
+          cd jobs && python - "$GRADE" <<'PY'
+          import sys
+          from contest_terms import DETAILS, parse_ladder
+          from fetch_dk_salaries import fetch
+          for lo, hi, v in parse_ladder(fetch(DETAILS.format(cid=sys.argv[1])).decode("utf-8", "replace")): print(f"LADDER {lo} {hi} {v}")
+          PY
+      - name: Grade against the real result
+        if: ${{ github.event.inputs.grade_contest != '' }}
+        continue-on-error: true
+        run: |
+          echo "$GRADE" | grep -Eq '^[0-9]{6,12}$' || { echo "grade_contest must be a contest id"; exit 1; }
+          python jobs/showdown_grade.py --build out/showdown/build.json --contest "$GRADE" --top 25
+          cat out/showdown/grade.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: showdown-157868
+          path: out/showdown/
+      - name: Run log (finish)
+        if: always()
+        run: |
+          S=ok; M="pipeline ${{ steps.pipe.outcome }}"
+          [ "${{ job.status }}" = "success" ] || S=failed
+          [ "${{ steps.pipe.outcome }}" = "success" ] || { [ "$S" = ok ] && S=warn; }
+          python jobs/runlog.py --task showdown --status $S --summary "$M (${KEY:-no slate} group $GROUP)" || true
