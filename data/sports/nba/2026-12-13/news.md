@@ -17,3 +17,15 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:41 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
 - 06:41 PM Derrick Jones Jr. (LAC) starting: '' -> 'Starter'
 - 06:41 PM Harrison Barnes (SAS) starting: '' -> 'Starter'
+- 08:40 PM Darius Acuff Jr. (SAC) starting: '' -> 'Starter'
+- 08:40 PM Domantas Sabonis (SAC) starting: '' -> 'Starter'
+- 08:40 PM Zion Williamson (NOP) starting: '' -> 'Starter'
+- 08:40 PM Michael Porter Jr. (NOP) starting: '' -> 'Starter'
+- 08:40 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
+- 08:40 PM Zach LaVine (SAC) starting: '' -> 'Starter'
+- 08:40 PM De'Andre Hunter (SAC) starting: '' -> 'Starter'
+- 08:40 PM Jalen Green (NOP) starting: '' -> 'Starter'
+- 08:40 PM Yves Missi (NOP) starting: '' -> 'Starter'
+- 08:40 PM Leaky Black (SAC) starting: '' -> 'Starter'
+- 08:40 PM Bennedict Mathurin (NOP) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 08:40 PM Karlo Matkovic (NOP) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
