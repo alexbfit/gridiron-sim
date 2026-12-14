@@ -27,3 +27,15 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 05:40 PM Jalen Duren (DET) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 05:40 PM Collin Murray-Boyles (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Tolu Smith +3.9, Ebuka Okorie +2.8, Ronald Holland II +2.7, Ausar Thompson +2.7
+  - re-projection: Scottie Barnes +5.5, Immanuel Quickley +4.3, Allen Graves +4.2, Jamison Battle +3.5
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 4 PF: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 5 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 6 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
