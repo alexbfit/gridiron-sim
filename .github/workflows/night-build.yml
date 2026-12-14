@@ -1,0 +1,28 @@
+name: night-build
+# One-off thread build: NBA night slate (3 games) for a DK single-entry room. Prints outputs to the log.
+on:
+  push:
+    branches: ["claude/project-thread-m7wdks"]
+    paths: [".github/night/**", ".github/workflows/night-build.yml"]
+permissions:
+  contents: read
+jobs:
+  nba:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Build
+        run: |
+          O="$RUNNER_TEMP/out"; mkdir -p "$O"
+          source .github/night/args.sh
+          python .github/night/find_group.py 45321831 "$O/DKSalaries_night.csv"
+          python jobs/sports/nba_daily.py --date 2026-12-14 --dk "$O/DKSalaries_night.csv" --out-dir "$O/nba" --n 20 --seed 7 --no-supabase $NBA_EXTRA 2>&1 | tee "$O/nba.log"
+          cd "$O" && for f in $(find . -type f); do echo "@@FILE $f"; gzip -c "$f" | base64 -w0; echo; echo "@@END $f"; done
