@@ -124,17 +124,22 @@ jobs:
           python jobs/simulate.py --slate-key "$KEY"
       - name: Build Showdown lineups
         run: |
+          source .github/night/sd.sh
           if [ -n "$SLATE_KEY" ]; then
             echo "> Rebuilt from the saved slate $SLATE_KEY (no pipeline re-run)." >> "$GITHUB_STEP_SUMMARY"
-            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/showdown --slate-key "$SLATE_KEY" --extra "$EXTRA"
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/showdown --slate-key "$SLATE_KEY" --extra "$EXTRA $SD_EXTRA"
           elif [ "${{ steps.pipe.outcome }}" = "success" ]; then
-            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/showdown --slate-key "$KEY" --extra "$EXTRA"
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/showdown --slate-key "$KEY" --extra "$EXTRA $SD_EXTRA"
           else
             echo "::warning::full pipeline failed - quick build (market lines only)"
             echo "> **Full pipeline failed; these lineups are the quick build (Kalshi + sportsbook lines, stand-alone sim).**" >> "$GITHUB_STEP_SUMMARY"
-            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/showdown --books --extra "$EXTRA"
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/showdown --books --extra "$EXTRA $SD_EXTRA"
           fi
           cat out/showdown/lineups.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.pipe.outcome }}" = "success" ]; then
+            python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "20" --field "78000" --out out/base --slate-key "$KEY" --extra "$EXTRA" > /dev/null
+            for f in out/base/dk_upload.csv out/base/lineups.md; do sed "s|^|BASE $(basename $f) |" "$f"; done
+          fi
           for f in out/showdown/dk_upload.csv out/showdown/lineups.md; do [ -f "$f" ] && sed "s|^|OUT $(basename $f) |" "$f"; done
           cd jobs && python - "$GROUP" <<'PY' || echo "contest list skipped"
           import sys
