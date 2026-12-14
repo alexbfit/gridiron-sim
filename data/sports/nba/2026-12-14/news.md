@@ -68,3 +68,28 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 06:41 PM Scottie Barnes (TOR) starting: '' -> 'Starter'
+- 06:41 PM Jalen Brunson (NYK) status: 'Q' -> ''
+- 06:41 PM Joel Embiid (PHI) status: 'Q' -> ''
+- 06:41 PM Julius Randle (BKN) starting: '' -> 'Starter'
+- 06:41 PM Immanuel Quickley (TOR) starting: '' -> 'Starter'
+- 06:41 PM Naz Reid (CHA) starting: '' -> 'Starter'
+- 06:41 PM Brandon Miller (CHA) starting: '' -> 'Starter'
+- 06:41 PM Day'Ron Sharpe (BKN) starting: '' -> 'Starter'
+- 06:41 PM Coby White (CHA) starting: '' -> 'Starter'
+- 06:41 PM Jakob Poeltl (TOR) starting: '' -> 'Starter'
+- 06:41 PM Moussa Diabate (CHA) starting: '' -> 'Starter'
+- 06:41 PM Mikel Brown Jr. (BKN) starting: '' -> 'Starter'
+- 06:41 PM Danny Wolf (BKN) starting: '' -> 'Starter'
+- 06:41 PM Grayson Allen (CHA) starting: '' -> 'Starter'
+- 06:41 PM Ja'Kobe Walter (TOR) starting: '' -> 'Starter'
+- 06:41 PM Noah Clowney (BKN) starting: '' -> 'Starter'
+- 06:41 PM Jamison Battle (TOR) starting: '' -> 'Starter'
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)

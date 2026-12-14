@@ -17,7 +17,7 @@
 "name": "Scottie Barnes",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45320902": {
 "name": "Cooper Flagg",
@@ -58,13 +58,13 @@
 "45320924": {
 "name": "Jalen Brunson",
 "team": "NYK",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45320927": {
 "name": "Joel Embiid",
 "team": "PHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45320929": {
@@ -137,7 +137,7 @@
 "name": "Julius Randle",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45320965": {
 "name": "Ty Jerome",
@@ -173,7 +173,7 @@
 "name": "Immanuel Quickley",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45320984": {
 "name": "Jaylen Brown",
@@ -191,7 +191,7 @@
 "name": "Naz Reid",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45320996": {
 "name": "Trae Young",
@@ -203,7 +203,7 @@
 "name": "Brandon Miller",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321004": {
 "name": "Amen Thompson",
@@ -281,13 +281,13 @@
 "name": "Day'Ron Sharpe",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321051": {
 "name": "Coby White",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321055": {
 "name": "VJ Edgecombe",
@@ -365,7 +365,7 @@
 "name": "Jakob Poeltl",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321101": {
 "name": "Josh Hart",
@@ -401,7 +401,7 @@
 "name": "Moussa Diabate",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321122": {
 "name": "Anthony Black",
@@ -449,7 +449,7 @@
 "name": "Mikel Brown Jr.",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321150": {
 "name": "Brayden Burries",
@@ -467,7 +467,7 @@
 "name": "Danny Wolf",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321160": {
 "name": "De'Anthony Melton",
@@ -485,7 +485,7 @@
 "name": "Grayson Allen",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321169": {
 "name": "Neemias Queta",
@@ -545,7 +545,7 @@
 "name": "Ja'Kobe Walter",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321206": {
 "name": "Goga Bitadze",
@@ -653,13 +653,13 @@
 "name": "Noah Clowney",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321269": {
 "name": "Jamison Battle",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45321273": {
 "name": "Reed Sheppard",
@@ -1688,5 +1688,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-14T18:20:55.410288-05:00"
+"checked": "2026-12-14T18:41:05.388427-05:00"
 }
