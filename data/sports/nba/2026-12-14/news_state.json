@@ -238,7 +238,7 @@
 "45321024": {
 "name": "Kyshawn George",
 "team": "WAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321027": {
@@ -616,7 +616,7 @@
 "45321244": {
 "name": "Dominick Barlow",
 "team": "PHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321248": {
@@ -1688,5 +1688,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-14T18:10:55.500769-05:00"
+"checked": "2026-12-14T18:20:55.410288-05:00"
 }
