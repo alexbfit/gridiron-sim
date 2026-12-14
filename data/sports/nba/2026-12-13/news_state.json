@@ -82,7 +82,7 @@
 "45315680": {
 "name": "Keegan Murray",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45315619": {
@@ -244,7 +244,7 @@
 "45315688": {
 "name": "Bennedict Mathurin",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45315698": {
@@ -298,7 +298,7 @@
 "45315602": {
 "name": "Ben Simmons",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45315635": {
@@ -352,7 +352,7 @@
 "45315723": {
 "name": "Karlo Matkovic",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45315727": {
@@ -428,5 +428,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-13T23:21:03.053819-05:00"
+"checked": "2026-12-14T04:54:21.016470-05:00"
 }

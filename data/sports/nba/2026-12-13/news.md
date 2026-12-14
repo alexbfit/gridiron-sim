@@ -36,3 +36,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 09:50 PM Jordan Miller (LAC) status: 'OUT' -> ''
 - 09:50 PM Yanic Konan Niederhauser (LAC) status: 'Q' -> ''
 - 09:50 PM Jayden Quaintance (SAS) status: 'OUT' -> ''
+- 04:54 AM Keegan Murray (SAC) status: 'OUT' -> ''
+- 04:54 AM Bennedict Mathurin (NOP) status: 'OUT' -> ''
+- 04:54 AM Ben Simmons (SAC) status: 'OUT' -> ''
+- 04:54 AM Karlo Matkovic (NOP) status: 'OUT' -> ''
