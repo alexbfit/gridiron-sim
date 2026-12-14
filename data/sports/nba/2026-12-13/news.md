@@ -29,3 +29,10 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 08:40 PM Leaky Black (SAC) starting: '' -> 'Starter'
 - 08:40 PM Bennedict Mathurin (NOP) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
 - 08:40 PM Karlo Matkovic (NOP) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 09:50 PM Dylan Harper (SAS) status: 'OUT' -> ''
+- 09:50 PM De'Aaron Fox (SAS) status: 'OUT' -> ''
+- 09:50 PM Keldon Johnson (SAS) status: 'OUT' -> ''
+- 09:50 PM Bradley Beal (LAC) status: 'OUT' -> ''
+- 09:50 PM Jordan Miller (LAC) status: 'OUT' -> ''
+- 09:50 PM Yanic Konan Niederhauser (LAC) status: 'Q' -> ''
+- 09:50 PM Jayden Quaintance (SAS) status: 'OUT' -> ''

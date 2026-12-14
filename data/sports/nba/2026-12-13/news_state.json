@@ -46,7 +46,7 @@
 "45315773": {
 "name": "Dylan Harper",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45315605": {
@@ -70,7 +70,7 @@
 "45315622": {
 "name": "De'Aaron Fox",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45315616": {
@@ -166,7 +166,7 @@
 "45315648": {
 "name": "Keldon Johnson",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45315581": {
@@ -202,7 +202,7 @@
 "45315578": {
 "name": "Bradley Beal",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45315708": {
@@ -310,7 +310,7 @@
 "45315645": {
 "name": "Jordan Miller",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45315656": {
@@ -376,7 +376,7 @@
 "45315746": {
 "name": "Yanic Konan Niederhauser",
 "team": "LAC",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45315748": {
@@ -424,9 +424,9 @@
 "45315782": {
 "name": "Jayden Quaintance",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-13T21:41:12.621405-05:00"
+"checked": "2026-12-13T21:50:57.950733-05:00"
 }
