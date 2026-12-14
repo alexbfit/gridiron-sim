@@ -38,7 +38,9 @@ jobs:
           old = '                p_act = play_prob(st, inj.get("practice") if isinstance(inj, dict) else None)\n'
           assert old in s
           names = [n.strip() for n in sys.argv[1].split(";") if n.strip()]
-          s = s.replace(old, old + f'                if s["player_name"] in {names!r}: p_act = 1.0\n')
+          outs = [n[1:] for n in names if n.startswith("!")]; names = [n for n in names if not n.startswith("!")]
+          s = s.replace(old, old + f'                if s["player_name"] in {names!r}: p_act = 1.0\n' + f'                if s["player_name"] in {outs!r}: p_act = 0.0\n')
+          print("forced out:", outs)
           open(p, "w").write(s); print("forced active:", names)
           PY
       - name: Run log (start)
