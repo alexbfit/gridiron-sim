@@ -166,7 +166,7 @@
 "45320978": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45320981": {
@@ -1258,7 +1258,7 @@
 "45321613": {
 "name": "Moussa Cisse",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321615": {
@@ -1688,5 +1688,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-14T17:51:00.520330-05:00"
+"checked": "2026-12-14T18:10:55.500769-05:00"
 }

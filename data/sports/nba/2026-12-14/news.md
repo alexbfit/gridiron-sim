@@ -47,3 +47,14 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 06:10 PM Kyrie Irving (DAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+- 06:10 PM Moussa Cisse (DAL) status: 'Q' -> ''
+  - re-projection: Max Christie +3.5, Cooper Flagg +3.2, Zaccharie Risacher +2.9, Santi Aldama +2.8
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
