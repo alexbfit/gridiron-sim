@@ -1,0 +1,44 @@
+ts_utc,stage,name,team,salary,minutes,proj,source
+2026-12-15T18:50:53Z,lock,Victor Wembanyama,SA,11700,35.0,65.65,props_partial
+2026-12-15T18:50:53Z,lock,Nikola Jokic,DEN,11200,36.0,60.6,props_partial
+2026-12-15T18:50:53Z,lock,Deni Avdija,POR,9200,32.9,50.36,props_partial
+2026-12-15T18:50:53Z,lock,Stephon Castle,SA,8400,34.5,42.92,props_partial
+2026-12-15T18:50:53Z,lock,Jamal Murray,DEN,8200,36.0,42.61,props_partial
+2026-12-15T18:50:53Z,lock,Donovan Mitchell,CLE,8300,34.5,42.07,props_partial
+2026-12-15T18:50:53Z,lock,Donovan Clingan,POR,7200,30.0,37.36,props_partial
+2026-12-15T18:50:53Z,lock,Ja Morant,POR,6500,29.1,36.66,props_partial
+2026-12-15T18:50:53Z,lock,James Harden,CLE,7300,34.7,36.17,props_partial
+2026-12-15T18:50:53Z,lock,Evan Mobley,CLE,6700,30.7,33.35,props_partial
+2026-12-15T18:50:53Z,lock,Devin Vassell,SA,5500,33.5,28.53,props_partial
+2026-12-15T18:50:53Z,lock,Jarrett Allen,CLE,5800,29.9,28.42,props_partial
+2026-12-15T18:50:53Z,lock,Scoot Henderson,POR,5100,27.8,26.47,props_partial
+2026-12-15T18:50:53Z,lock,Toumani Camara,POR,5300,33.7,25.05,props_partial
+2026-12-15T18:50:53Z,lock,Julian Champagnie,SA,4900,30.4,24.01,props_partial
+2026-12-15T18:50:53Z,lock,Christian Braun,DEN,5200,32.3,23.95,props_partial
+2026-12-15T18:50:53Z,lock,Peyton Watson,CLE,5000,27.4,23.34,props_partial
+2026-12-15T18:50:53Z,lock,Cameron Johnson,DEN,4700,28.3,21.1,props_partial
+2026-12-15T18:50:53Z,lock,Aaron Gordon,DEN,4800,27.4,20.88,props_partial
+2026-12-15T18:50:53Z,lock,Sidy Cissoko,POR,3900,27.3,18.45,props_partial
+2026-12-15T18:50:53Z,lock,Meleek Thomas,CLE,4400,23.0,17.66,props_partial
+2026-12-15T18:50:53Z,lock,DeMar DeRozan,DEN,3900,20.9,17.35,props_partial
+2026-12-15T18:50:53Z,lock,Tobias Harris,SA,4100,15.0,17.07,props_partial
+2026-12-15T18:50:53Z,lock,Sam Merrill,CLE,3900,24.1,16.16,props_partial
+2026-12-15T18:50:53Z,lock,Julian Strawther,DEN,3300,18.6,15.42,props_partial
+2026-12-15T18:50:53Z,lock,Carter Bryant,SA,4000,19.8,14.59,props_partial
+2026-12-15T18:50:53Z,lock,Robert Williams,POR,3800,16.7,14.26,fallback
+2026-12-15T18:50:53Z,lock,Marvin Bagley III,DEN,3100,12.9,12.84,fallback
+2026-12-15T18:50:53Z,lock,Harrison Barnes,SA,3600,13.9,12.66,props_partial
+2026-12-15T18:50:53Z,lock,Norchad Omier,CLE,3200,13.0,11.96,fallback
+2026-12-15T18:50:53Z,lock,Trevon Brazile,DEN,3400,15.3,11.77,fallback
+2026-12-15T18:50:53Z,lock,Ja'Kobi Gillespie,SA,4000,8.8,11.31,fallback
+2026-12-15T18:50:53Z,lock,Ryan Nembhard,DEN,3200,12.5,10.98,fallback
+2026-12-15T18:50:53Z,lock,Jayson Kent,POR,3600,12.9,9.99,fallback
+2026-12-15T18:50:53Z,lock,Jordan McLaughlin,SA,3400,11.5,8.27,fallback
+2026-12-15T18:50:53Z,lock,Luke Kornet,SA,3500,15.0,7.25,fallback
+2026-12-15T18:50:53Z,lock,Tyrese Proctor,CLE,3700,19.7,7.2,fallback
+2026-12-15T18:50:53Z,lock,Micah Potter,POR,3100,10.0,7.13,fallback
+2026-12-15T18:50:53Z,lock,Zack Austin,CLE,3000,5.2,4.26,fallback
+2026-12-15T18:50:53Z,lock,Tarris Reed Jr.,SA,3000,8.1,3.99,fallback
+2026-12-15T18:50:53Z,lock,Tyus Jones,DEN,3000,9.2,3.6,fallback
+2026-12-15T18:50:53Z,lock,Alpha Diallo,DEN,3000,6.8,3.58,fallback
+2026-12-15T18:50:53Z,lock,Zeke Nnaji,DEN,3000,3.6,3.17,fallback
