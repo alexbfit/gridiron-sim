@@ -34,7 +34,7 @@
 "45320911": {
 "name": "Cade Cunningham",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45320914": {
@@ -130,7 +130,7 @@
 "45320959": {
 "name": "RJ Barrett",
 "team": "TOR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45320962": {
@@ -274,7 +274,7 @@
 "45321044": {
 "name": "Trey Murphy III",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321049": {
@@ -328,7 +328,7 @@
 "45321078": {
 "name": "Jalen Duren",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321080": {
@@ -442,7 +442,7 @@
 "45321144": {
 "name": "Paul Reed",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321146": {
@@ -568,7 +568,7 @@
 "45321214": {
 "name": "Nolan Traore",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321218": {
@@ -586,7 +586,7 @@
 "45321225": {
 "name": "Collin Murray-Boyles",
 "team": "TOR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321229": {
@@ -688,7 +688,7 @@
 "45321288": {
 "name": "Javonte Green",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321291": {
@@ -820,7 +820,7 @@
 "45321366": {
 "name": "Moritz Wagner",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321368": {
@@ -1486,7 +1486,7 @@
 "45321735": {
 "name": "Taurean Prince",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321738": {
@@ -1688,5 +1688,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-14T21:40:58.695544-05:00"
+"checked": "2026-12-14T21:50:46.798073-05:00"
 }

@@ -241,3 +241,13 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 09:50 PM Cade Cunningham (DET) status: 'OUT' -> ''
+- 09:50 PM RJ Barrett (TOR) status: 'Q' -> ''
+- 09:50 PM Trey Murphy III (BKN) status: 'OUT' -> ''
+- 09:50 PM Jalen Duren (DET) status: 'OUT' -> ''
+- 09:50 PM Paul Reed (DET) status: 'OUT' -> ''
+- 09:50 PM Nolan Traore (BKN) status: 'OUT' -> ''
+- 09:50 PM Collin Murray-Boyles (TOR) status: 'Q' -> ''
+- 09:50 PM Javonte Green (DET) status: 'OUT' -> ''
+- 09:50 PM Moritz Wagner (BKN) status: 'OUT' -> ''
+- 09:50 PM Taurean Prince (DET) status: 'OUT' -> ''
