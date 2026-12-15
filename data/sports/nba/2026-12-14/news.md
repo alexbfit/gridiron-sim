@@ -117,3 +117,65 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 08:30 PM Giannis Antetokounmpo (MIA) starting: '' -> 'Starter'
+- 08:30 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 08:30 PM Alperen Sengun (HOU) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 08:30 PM Anthony Davis (WAS) starting: '' -> 'Starter'
+- 08:30 PM Karl-Anthony Towns (NYK) starting: '' -> 'Starter'
+- 08:30 PM Jalen Brunson (NYK) starting: '' -> 'Starter'
+- 08:30 PM Yaxel Lendeborg (GSW) starting: '' -> 'Starter'
+- 08:30 PM Stephen Curry (GSW) starting: '' -> 'Starter'
+- 08:30 PM Bam Adebayo (MIA) starting: '' -> 'Starter'
+- 08:30 PM Josh Giddey (CHI) starting: '' -> 'Starter'
+- 08:30 PM Paul George (BOS) starting: '' -> 'Starter'
+- 08:30 PM Tyler Herro (MIL) starting: '' -> 'Starter'
+- 08:30 PM Kevin Durant (HOU) starting: '' -> 'Starter'
+- 08:30 PM Cedric Coward (MEM) starting: '' -> 'Starter'
+- 08:30 PM Trae Young (WAS) starting: '' -> 'Starter'
+- 08:30 PM Amen Thompson (HOU) starting: '' -> 'Starter'
+- 08:30 PM Davion Mitchell (MIA) starting: '' -> 'Starter'
+- 08:30 PM Brandin Podziemski (GSW) starting: '' -> 'Starter'
+- 08:30 PM Kel'el Ware (MIL) starting: '' -> 'Starter'
+- 08:30 PM Kyshawn George (WAS) starting: '' -> 'Starter'
+- 08:30 PM AJ Dybantsa (WAS) starting: '' -> 'Starter'
+- 08:30 PM Matas Buzelis (CHI) starting: '' -> 'Starter'
+- 08:30 PM OG Anunoby (NYK) starting: '' -> 'Starter'
+- 08:30 PM Ryan Rollins (MIL) starting: '' -> 'Starter'
+- 08:30 PM Jalen Smith (CHI) starting: '' -> 'Starter'
+- 08:30 PM Norman Powell (CHI) starting: '' -> 'Starter'
+- 08:30 PM Cam Spencer (MEM) starting: '' -> 'Starter'
+- 08:30 PM Derrick White (BOS) starting: '' -> 'Starter'
+- 08:30 PM Jabari Smith Jr. (HOU) starting: '' -> 'Starter'
+- 08:30 PM Josh Hart (NYK) starting: '' -> 'Starter'
+- 08:30 PM Mikal Bridges (NYK) starting: '' -> 'Starter'
+- 08:30 PM PJ Washington (DAL) starting: '' -> 'Starter'
+- 08:30 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 08:30 PM Neemias Queta (BOS) starting: '' -> 'Starter'
+- 08:30 PM Klay Thompson (MIA) starting: '' -> 'Starter'
+- 08:30 PM Zach Edey (MEM) starting: '' -> 'Starter'
+- 08:30 PM Draymond Green (GSW) status: 'Q' -> ''
+- 08:30 PM Draymond Green (GSW) starting: '' -> 'Starter'
+- 08:30 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
+- 08:30 PM Tari Eason (HOU) starting: '' -> 'Starter'
+- 08:30 PM Kris Murray (MEM) starting: '' -> 'Starter'
+- 08:30 PM Pelle Larsson (MIA) starting: '' -> 'Starter'
+- 08:30 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
+- 08:30 PM Gui Santos (GSW) starting: '' -> 'Starter'
+- 08:30 PM Jaylen Wells (MEM) starting: '' -> 'Starter'
+- 08:30 PM Sam Hauser (BOS) starting: '' -> 'Starter'
+- 08:30 PM Jordan Walsh (BOS) starting: '' -> 'Starter'
+- 08:30 PM Andre Drummond (NYK) status: 'Q' -> ''
+- 08:30 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+- 08:30 PM Marcus Smart (HOU) starting: '' -> 'Starter'
+- 08:30 PM Santi Aldama (DAL) starting: '' -> 'Starter'
+- 08:30 PM Nate Ament (MIL) starting: '' -> 'Starter'
+- 08:30 PM Caris LeVert (MIL) starting: '' -> 'Starter'
+  - re-projection: Reed Sheppard +11.4, Kevin Durant +9.7, Amen Thompson +9.3, Tari Eason +7.9
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
