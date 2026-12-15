@@ -130,7 +130,7 @@
 "45320959": {
 "name": "RJ Barrett",
 "team": "TOR",
-"status": "OUT",
+"status": "Q",
 "starting": ""
 },
 "45320962": {
@@ -250,7 +250,7 @@
 "45321031": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321034": {
@@ -586,7 +586,7 @@
 "45321225": {
 "name": "Collin Murray-Boyles",
 "team": "TOR",
-"status": "OUT",
+"status": "Q",
 "starting": ""
 },
 "45321229": {
@@ -1198,7 +1198,7 @@
 "45321583": {
 "name": "Trayce Jackson-Davis",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321585": {
@@ -1688,5 +1688,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-14T21:30:50.661465-05:00"
+"checked": "2026-12-14T21:40:58.695544-05:00"
 }
