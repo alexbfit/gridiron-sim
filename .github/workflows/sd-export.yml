@@ -1,0 +1,20 @@
+name: sd-export (research, Q631)
+on:
+  push:
+    branches: [claude/project-thread-hnk60b]
+    paths: [.github/workflows/sd-export.yml, backtests/live/sd_export.py]
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: git fetch origin main && git checkout origin/main -- jobs
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -r jobs/requirements.txt
+      - run: python backtests/live/sd_export.py DK-2026-14-sdpitjax 21.75:15.75 JAX PIT "Cam Little:JAX:5400" "Chris Boswell:PIT:5000"
+      - run: python backtests/live/sd_export.py DK-2026-14-sdminne 17.75:22.25 NE MIN "Will Reichard:MIN:5000" "Andy Borregales:NE:4800"
