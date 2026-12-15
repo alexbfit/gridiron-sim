@@ -1,36 +1,36 @@
 # Week 14 recap — 2026 DK main slate
 
-_0 GPP lineups built before kickoff, graded against the real DraftKings field. Scored 2026-12-11._
+_50 GPP lineups built before kickoff, graded against the real DraftKings field. Scored 2026-12-15._
 
 ## Headline numbers
 
-- Average lineup: **– pts** vs field median –
+- Average lineup: **147.4 pts** vs field median –
 - Beat **–** of real entries on average
 - Best finish: **–** of –
 - Flashback: not run for this week (no standings export), so no expected-value numbers
-- Projections: r 0.063, MAE 3.78, bias +1.85 on 12 relevant players
+- Projections: r 0.625, MAE 5.91, bias -1.39 on 154 relevant players
 
 ## What won
 
-Not derivable this week (no lineup/board data).
+Cam Ward (TEN) was in 6 of our top 10 lineups and scored 21.5.
 
 ## What missed
 
 Biggest over-projections (relevant players who played):
 
-- Tommy DeVito (QB, NE): projected 14.7, scored 4.8 (-9.9)
-- Kirk Cousins (QB, MIN): projected 16.6, scored 7.5 (-9.1)
-- Rhamondre Stevenson (RB, NE): projected 13.2, scored 7.5 (-5.7)
+- DeVonta Smith (WR, PHI): projected 18.1, scored 0.0 (-18.1)
+- Joe Milton III (QB, PHI): projected 18.4, scored 3.0 (-15.4)
+- Kyren Williams (RB, LA): projected 13.4, scored 3.5 (-9.9)
 
 Biggest under-projections:
 
-- T.J. Hockenson (TE, MIN): projected 10.1, scored 9.8 (-0.3)
-- Justin Jefferson (WR, MIN): projected 16.6, scored 15.3 (-1.3)
-- Aaron Jones Sr. (RB, MIN): projected 11.2, scored 9.7 (-1.5)
+- Jaxon Smith-Njigba (WR, SEA): projected 19.6, scored 45.1 (+25.6)
+- Jameson Williams (WR, DET): projected 11.5, scored 34.5 (+23.0)
+- Chuba Hubbard (RB, CAR): projected 20.9, scored 42.5 (+21.6)
 
 ## Honest read
 
-- Projection accuracy this week: r 0.06, MAE 3.8 DK points on 12 relevant players.
-- Season so far: 16 scored weeks, consensus ROI +11% vs field −22%, 6/6 weeks above the field median on points. Give it a full season before reading anything into it.
+- Projection accuracy this week: r 0.62, MAE 5.9 DK points on 154 relevant players.
+- Season so far: 18 scored weeks, consensus ROI +11% vs field −22%, 6/6 weeks above the field median on points. Give it a full season before reading anything into it.
 
 _Every number above is read from the database by `jobs/recap.py`; nothing is typed in. Methodology on the Track Record page._
