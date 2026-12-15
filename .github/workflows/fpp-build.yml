@@ -1,0 +1,21 @@
+name: fpp-build
+# One-off thread build: NBA 12/15 2-game slate, $4 Four Point Play 20-max. Prints outputs to the log.
+on:
+  push:
+    branches: ["claude/project-thread-bh7m08"]
+    paths: [".github/fpp/**", ".github/workflows/fpp-build.yml"]
+permissions:
+  contents: read
+jobs:
+  nba:
+    runs-on: ubuntu-latest
+    env:
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Build
+        run: bash .github/fpp/build.sh
