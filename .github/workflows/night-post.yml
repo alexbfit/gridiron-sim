@@ -1,0 +1,26 @@
+name: night-post
+on:
+  push:
+    branches: ["claude/project-thread-m7wdks"]
+    paths: [".github/night/post.py", ".github/workflows/night-post.yml"]
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r jobs/requirements.txt
+      - name: Analyse
+        run: |
+          F="$RUNNER_TEMP/sd.csv"
+          curl -sSf -A "Mozilla/5.0" "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=96&draftGroupId=157868" -o "$F" || echo "salary fetch failed"
+          python jobs/showdown.py --sal-file "$F" --date 2026-12-14 --n 3000 --field 78000 --out out/big --slate-key DK-2026-14-sdpitjax --spread 5.5 --total 37.5 > out_big.log 2>&1 || tail -30 out_big.log
+          grep -E "pool|lineups" out_big.log | head -5
+          python .github/night/post.py DK-2026-14-sdpitjax "$F" out/big/dk_upload.csv .github/night/final20.csv
