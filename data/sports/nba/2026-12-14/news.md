@@ -257,3 +257,17 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:11 PM Tristan Vukcevic (WAS) status: 'OUT' -> ''
 - 10:11 PM Justin Champagnie (WAS) status: 'OUT' -> ''
 - 10:11 PM Jamir Watkins (WAS) status: 'OUT' -> ''
+- 10:41 PM Jayson Tatum (BOS) status: '' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Kyrie Irving (DAL) status: 'OUT' -> ''
+- 10:41 PM Caleb Wilson (CHI) status: 'OUT' -> ''
+- 10:41 PM Payton Pritchard (BOS) status: '' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Jaime Jaquez Jr. (MIL) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Kyle Kuzma (MIL) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Myles Turner (MIL) status: 'OUT' -> ''
+- 10:41 PM Mitchell Robinson (BOS) status: '' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Sergio de Larrea (DAL) status: 'OUT' -> ''
+- 10:41 PM Mohamed Diawara (NYK) status: '' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Leonard Miller (CHI) status: 'OUT' -> ''
+- 10:41 PM Jett Howard (DAL) status: 'Q' -> ''
+- 10:41 PM Tarik Biberovic (DAL) status: 'OUT' -> ''
+- 10:41 PM Dereck Lively II (DAL) status: 'OUT' -> ''

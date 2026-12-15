@@ -10,7 +10,7 @@
 "45320893": {
 "name": "Jayson Tatum",
 "team": "BOS",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45320897": {
@@ -166,7 +166,7 @@
 "45320978": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45320981": {
@@ -358,7 +358,7 @@
 "45321096": {
 "name": "Caleb Wilson",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321099": {
@@ -424,7 +424,7 @@
 "45321133": {
 "name": "Payton Pritchard",
 "team": "BOS",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45321137": {
@@ -436,7 +436,7 @@
 "45321141": {
 "name": "Jaime Jaquez Jr.",
 "team": "MIL",
-"status": "OUT",
+"status": "Q",
 "starting": ""
 },
 "45321144": {
@@ -508,7 +508,7 @@
 "45321181": {
 "name": "Kyle Kuzma",
 "team": "MIL",
-"status": "OUT",
+"status": "Q",
 "starting": ""
 },
 "45321184": {
@@ -526,7 +526,7 @@
 "45321190": {
 "name": "Myles Turner",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321192": {
@@ -706,7 +706,7 @@
 "45321298": {
 "name": "Mitchell Robinson",
 "team": "BOS",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45321300": {
@@ -832,7 +832,7 @@
 "45321373": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321377": {
@@ -1114,7 +1114,7 @@
 "45321539": {
 "name": "Mohamed Diawara",
 "team": "NYK",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45321542": {
@@ -1222,7 +1222,7 @@
 "45321592": {
 "name": "Leonard Miller",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321594": {
@@ -1402,7 +1402,7 @@
 "45321690": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321693": {
@@ -1636,13 +1636,13 @@
 "45321808": {
 "name": "Tarik Biberovic",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321811": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321813": {
@@ -1688,5 +1688,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-14T22:20:52.523559-05:00"
+"checked": "2026-12-14T22:41:07.426012-05:00"
 }
