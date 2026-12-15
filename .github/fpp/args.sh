@@ -1,2 +1,2 @@
-# run 1 (~4 PM ET): sit morning-Q players (DK Status Q at 10 AM)
-EXCL=("Dylan Harper" "Damian Lillard" "Toumani Camara")
+# run 2 (~4:15 PM ET): sit Questionable (Harper, Camara, Mobley downgraded 17:49Z) + Lillard (Out per ESPN 20:08Z)
+EXCL=("Dylan Harper" "Damian Lillard" "Toumani Camara" "Evan Mobley")
