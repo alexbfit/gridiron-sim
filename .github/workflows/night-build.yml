@@ -24,5 +24,5 @@ jobs:
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
           source .github/night/args.sh
           python .github/night/find_group.py 45321831 "$O/DKSalaries_night.csv"
-          python jobs/sports/nba_daily.py --date 2026-12-14 --dk "$O/DKSalaries_night.csv" --out-dir "$O/nba" --n 20 --seed 7 --no-supabase $NBA_EXTRA 2>&1 | tee "$O/nba.log"
+          python jobs/sports/nba_daily.py --date 2026-12-14 --dk "$O/DKSalaries_night.csv" --out-dir "$O/nba" --n 20 --seed 7 --no-supabase "${NBA_X[@]}" 2>&1 | tee "$O/nba.log"
           cd "$O" && for f in $(find . -type f); do echo "@@FILE $f"; gzip -c "$f" | base64 -w0; echo; echo "@@END $f"; done
