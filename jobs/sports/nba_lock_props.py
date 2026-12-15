@@ -86,6 +86,11 @@ def snapshot(date: str, now: dt.datetime | None = None, min_credits: int = 3000,
     info["min_before_tip"] = round((tip - now).total_seconds() / 60.0, 1)
     json.dump(info, open(out.with_name("projections_info.json"), "w"), indent=1, default=str)
     log(f"  near-lock props saved {info['min_before_tip']} min before tip -> {out}")
+    try:  # timestamped minutes log (info only, Q632)
+        from sports.nba_minutes_grade import log_minutes
+        log_minutes(folder, "lock", out, now)
+    except Exception as e:  # noqa: BLE001
+        log(f"  minutes log failed: {e}")
     return "saved"
 
 

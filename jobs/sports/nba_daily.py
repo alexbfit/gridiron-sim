@@ -253,6 +253,11 @@ def main(argv=None):
     log(f"NBA daily {date} -> {out_dir}")
     if not a.props_json:
         log("actuals for earlier slates: " + (", ".join(step_actuals(date, log)) or "none new"))
+        try:  # predicted vs box minutes by bucket (info only, Q632)
+            from sports.nba_minutes_grade import grade as minutes_grade
+            minutes_grade(log=log)
+        except Exception as e:  # noqa: BLE001
+            log(f"   minutes grade failed: {e}")
     dk_csv = step_fetch(date, out_dir, a.dk, a.group, log)
     try:
         lines = step_lines(date, out_dir, a, log)
@@ -260,6 +265,11 @@ def main(argv=None):
         log(f"   game lines failed: {e}")
         lines = None
     proj, info = step_props(date, dk_csv, out_dir, a, log)
+    try:  # timestamped minutes log (info only, Q632)
+        from sports.nba_minutes_grade import log_minutes
+        log(f"   minutes log: {log_minutes(out_dir, '3pm', proj)} rows")
+    except Exception as e:  # noqa: BLE001
+        log(f"   minutes log failed: {e}")
     a.rank, a.max_exp = slate_settings(int(info.get("games") or 0), a.rank, a.max_exp, a.small_slate)
     log(f"    builder: rank {a.rank}, max exposure {a.max_exp} ({info.get('games')} games)")
     lineups, txt = step_lineups(dk_csv, proj, out_dir, a, log, lines)
