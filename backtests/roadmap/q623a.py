@@ -7,7 +7,7 @@ for arm in ("t3x4+8","q4","g1.0"):
     s=g.groupby(["cid","set"])[M].mean().unstack("set"); out=[]
     for m in M:
       t=f"{m} ctl {s[(m,'ctl')].mean():.2f}"
-      for c in [c for c in ("rn0.65","rn0.67","rn0.7","rnusage") if (m,c) in s]:
+      for c in [c for c in ("rn0.67","rnusage","rnutd","rnuypo","rnuscr") if (m,c) in s]:
         x=(s[(m,c)]-s[(m,"ctl")]).dropna(); se=x.std()/np.sqrt(len(x)); t+=f" {c}(n{len(x)}) {x.mean():+.2f}[{x.mean()-1.645*se:+.2f},{x.mean()+1.645*se:+.2f}]"
       out.append(t)
     print(arm,yr,"\n  "+"\n  ".join(out))

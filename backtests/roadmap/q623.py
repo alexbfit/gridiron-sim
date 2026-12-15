@@ -30,7 +30,7 @@ def gen():
     os.environ.setdefault("MINU", "3"); os.environ.setdefault("MAXTE", "1")
     import genlab_orc as g
     from multiprocessing import Pool
-    jobs = [(int(os.path.basename(f)[4:-4]), SEED, 400, m) for m in ("rnusage", "rn0.7", "rn0.65", "rn0.67") for f in LABS] + [(int(os.path.basename(f)[4:-4]), SEED, 400, "orc0") for f in LABS]
+    jobs = [(int(os.path.basename(f)[4:-4]), SEED, 400, m) for m in os.environ.get("ARMS", "rnusage,rn0.7,rn0.65,rn0.67").split(",") for f in LABS] + [(int(os.path.basename(f)[4:-4]), SEED, 400, "orc0") for f in LABS]
     with Pool(4) as p: list(p.imap_unordered(g.gen, jobs))
 def job(f):
     from q279 import selc, board, prize, d
@@ -42,7 +42,7 @@ def job(f):
     bds = sorted([b for b in (board(c) for c in rooms.contest_id) if len(b[0]) >= 100], key=lambda b: -len(b[0]))
     if not bds: return rows
     pts, pay = bds[0]; n = len(pts); c01 = pts[max(int(.001 * n) - 1, 0)]; z = np.load(f"/home/user/q516/draws_b/draws_{cid}.npz")
-    for arm_set in ["ctl"] + [f"rn{r}" for r in RHOS] + ["rnusage"]:
+    for arm_set in ["ctl"] + [f"rn{r}" for r in RHOS] + ["rnusage", "rnutd", "rnuypo", "rnuscr"]:
         pf = f"{PD}/genlab_{cid}_{SEED}_400_{'orc0' if arm_set == 'ctl' else arm_set}_u3t1.pkl"
         if not os.path.exists(pf): continue
         if arm_set == "ctl": mu = pm
