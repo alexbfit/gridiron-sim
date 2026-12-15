@@ -10,7 +10,7 @@
 "45320893": {
 "name": "Jayson Tatum",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45320897": {
@@ -424,7 +424,7 @@
 "45321133": {
 "name": "Payton Pritchard",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321137": {
@@ -706,7 +706,7 @@
 "45321298": {
 "name": "Mitchell Robinson",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321300": {
@@ -790,7 +790,7 @@
 "45321351": {
 "name": "Tristan Vukcevic",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321353": {
@@ -1474,7 +1474,7 @@
 "45321730": {
 "name": "Justin Champagnie",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321733": {
@@ -1672,7 +1672,7 @@
 "45321823": {
 "name": "Jamir Watkins",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321826": {
@@ -1688,5 +1688,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-14T21:50:46.798073-05:00"
+"checked": "2026-12-14T22:11:01.885489-05:00"
 }
