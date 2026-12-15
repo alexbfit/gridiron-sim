@@ -40,6 +40,14 @@ def test_monday_team_with_receiving_markets_keeps_the_discount():
     rows, n = build({"QB": 1, "RB": 1, "WR": 2})
     assert means(rows, "PIT", "WR") == [10.0, 10.0, 4.0, 4.0]
     assert means(rows, "PIT", "TE") == [5.0, 5.0]
+    assert means(rows, "PIT", "RB") == [10.0, 8.0, 8.0]          # one RB posted: the other two keep the x.8
+
+
+def test_monday_team_without_rb_markets_keeps_its_rbs():
+    rows, n = build({"QB": 1, "WR": 3, "TE": 1})               # Q624: wk14 JAX had QB/WR/TE lines but no complete RB market
+    assert means(rows, "PIT", "RB") == [10.0] * 3
+    assert means(rows, "PIT", "WR") == [10.0, 10.0, 10.0, 4.0] and means(rows, "PIT", "TE") == [10.0, 5.0]
+    assert means(rows, "BUF", "RB") == [10.0, 10.0, 8.0]         # Sunday team unchanged
 
 
 def test_single_day_slate_unchanged():

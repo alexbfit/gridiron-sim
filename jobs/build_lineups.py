@@ -173,11 +173,18 @@ def apply_missing(rows, matrix, have, spec, overrides=(), min_team=4):
         if len(posted) < min_team or not any(r["position"] == "QB" for r in posted):
             continue
         kick = max(_kickoff(r) for r in rs)
-        if first_day and kick != dt.datetime.min and kick.date() > first_day and not any(r["position"] in ("WR", "TE") for r in posted):
+        later = bool(first_day and kick != dt.datetime.min and kick.date() > first_day)
+        if later and not any(r["position"] in ("WR", "TE") for r in posted):
             continue
+        # RBs the same way (Q624, 12/15): MNF RB rush/receiving lines post late (wk14 JAX: Tuten ATD only, Dobbins none, both cut
+        # to x.8). 2024-25 night RBs with complete markets, scored as if only rush + TD were posted: trailing usage x.8 ran
+        # 2.6-2.9 pts low (x1.0 bias -0.1/-0.2), and real backups with partial markets were not over-rated at x1.0 either.
+        rb_posted = any(r["position"] == "RB" for r in posted)
         for r in rs:
             i = r["site_player_id"]
             if i in have or i in overrides or r["mean"] is None or r["mean"] < 1.0:
+                continue
+            if later and r["position"] == "RB" and not rb_posted:
                 continue
             f = fac.get(r["position"], 1.0)
             for k in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):
