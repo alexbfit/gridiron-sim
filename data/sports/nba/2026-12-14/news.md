@@ -212,3 +212,20 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
     - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 09:30 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 09:30 PM Jalen Brunson (NYK) status: 'Q' -> ''
+- 09:30 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 09:30 PM Jaylen Brown (PHI) status: 'OUT' -> ''
+- 09:30 PM Dean Wade (PHI) status: 'OUT' -> ''
+- 09:30 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 09:30 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 09:30 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 09:30 PM Ariel Hukporti (PHI) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
