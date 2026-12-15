@@ -1,0 +1,54 @@
+name: freshness-watch
+
+# Data freshness watchdog + on-time scheduler (jobs/freshness.py tick). Supabase pg_cron dispatches this every 5 minutes
+# (supabase/pending/021_freshness.sql), because GitHub's own schedules on this repo fire hours late or not at all. Each tick:
+#   1. dispatches the time-critical workflows whose slot is due and hasn't run (nfl-news, nba-daily, nba-news watcher,
+#      inactives-watch, live-tracker, prelock-alerts, pool-watch, lobby-scan, boom-board, learn-loop);
+#   2. checks every pipeline input (slate, sim, lines, weather, injuries, sportsbook props, BR board, news, NBA build,
+#      Odds API credits) and dispatches the refresh for anything stale (max 2 tries per input, 40 min apart);
+#   3. comments on the "Data freshness alerts" issue (@ mentions the owner) when an input is still stale after that;
+#   4. writes table data_freshness, which the dashboard's Freshness panel shows.
+# The hourly GitHub schedule below is only a backup for the case where the Supabase job itself stops.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = print what it would do, dispatch and write nothing"
+        required: false
+        default: "false"
+  schedule:
+    - cron: "17 * * * *"
+  push:                    # test hook: a change to the watchdog on a claude/* branch runs one dry tick there
+    branches: ["claude/**"]
+    paths: ["jobs/freshness.py", ".github/workflows/freshness-watch.yml"]
+
+concurrency:
+  group: freshness-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write          # workflow_dispatch of the refresh / scheduled workflows
+  issues: write           # the alert comment
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0       # git log per path = when each repo-stored input last changed
+          filter: blob:none    # history without file contents: fast
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Tick
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then python jobs/freshness.py tick --dry-run
+          else python jobs/freshness.py tick; fi

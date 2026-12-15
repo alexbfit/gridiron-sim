@@ -78,7 +78,7 @@ from common import fetch_all, get_client, norm_name
 PROPS_W = 0.85                    # weight on the sportsbook-implied mean when a sportsbook line exists
 SIM_ONLY_SHRINK = 0.5             # sim-only players: weight on the Kalshi-implied mean (see docstring)
 BIG_EDGE = 25.0                   # |edge| above this = the sim is missing news, flagged on the page
-ACTIVE_PROB = {"OUT": 0.0, "IR": 0.0, "O": 0.0, "D": 0.5, "Q": 0.9}   # mirrors simulate.py
+ACTIVE_PROB = {"OUT": 0.0, "IR": 0.0, "O": 0.0, "D": 0.02, "Q": 0.70}   # mirrors simulate.py (fallback when components.play is missing)
 MIN_EDGE = 3.0                    # probability points
 KELLY_FRAC, KELLY_CAP = 0.25, 0.02
 KALSHI_FEE = 0.07                 # taker fee = KALSHI_FEE * p * (1 - p) per $1 contract (series fee_type "quadratic")
@@ -258,7 +258,7 @@ def player_inputs(sal: list[dict], sim_rows: list[dict], props_rows: list[dict],
         sr, pr = sim.get(pid), props.get(pid)
         stats = ((sr or {}).get("components") or {}).get("stats") or {}
         status = (((sr or {}).get("components") or {}).get("status") or s.get("status") or "").upper()
-        p_act = ACTIVE_PROB.get(status, 1.0)
+        p_act = float(((sr or {}).get("components") or {}).get("play") or ACTIVE_PROB.get(status, 1.0))   # the chance simulate.py used
         if p_act <= 0 or (not stats and not pr):
             continue
         comp = (pr or {}).get("components") or {}

@@ -1,0 +1,14 @@
+{
+ "note": "Q552 reference: the wk14 (12/13/2026) NFL $450K Play-Action [20 Entry Max] terms, read 12/10 04:14Z. They match the big-win objective's ladder (1st $50K). Re-set with jobs/contest_terms.py --set-reference only when the lab ladder changes.",
+ "id": 198601993,
+ "name": "NFL $450K Play-Action [20 Entry Max]",
+ "fee": 3.0,
+ "max": 178359,
+ "pool": 450000.0,
+ "first": 50000.0,
+ "top10": 114000.0,
+ "paid": 46370,
+ "paid_share": 0.26,
+ "ladder_rows": 29,
+ "set_at": "2026-12-09T23:14-05:00"
+}

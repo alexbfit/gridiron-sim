@@ -3,3 +3,5 @@ polars>=1.0
 supabase>=2.4
 numpy>=1.26
 pulp>=2.8,<4      # pulp 4.0 (Oct 2026) renamed LpVariable args and breaks build_lineups.solve
+lightgbm>=4.0       # jobs/field_model.py (trained Showdown field model)
+scipy>=1.11

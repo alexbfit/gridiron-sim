@@ -6,6 +6,7 @@
 
 Steps (each one a separate module, so any of them can be re-run by hand):
   1. jobs/sports/fetch_dk.py        the main Classic slate CSV            -> <out>/DKSalaries_NBA_<date>.csv
+  1b. jobs/sports/nba_lines.py      game lines: spread / total / ML     -> <out>/lines.csv (Odds API median, ESPN fallback)
   2. jobs/sports/props_nba.py       props (Odds API + Kalshi) -> MC       -> <out>/projections.csv (+ projections_info.json)
   3. jobs/build_lineups_sport.py    --sport NBA with the NBA settings     -> <out>/lineups.csv (DK upload) + lineups.txt
   4. <out>/README.md                a short slate report
@@ -42,7 +43,7 @@ ROOT = JOBS.parent
 ET = ZoneInfo("America/New_York")
 sys.path.insert(0, str(JOBS))
 
-DEFAULTS = dict(n=20, rank="p98", stack="3", max_exp=0.35, min_uniq=3, sims=5000, candidates=4)
+DEFAULTS = dict(n=20, rank="p98", stack="3", max_exp=0.35, min_uniq=3, sims=5000, candidates=4, ctx=0.0, own_tie=0.0)
 SMALL = dict(games=4, rank="mean", max_exp=1.0)      # small-slate settings (see docstring)
 
 
@@ -73,24 +74,67 @@ def step_fetch(date: str, out_dir: Path, dk: str | None, group: int | None, log)
     return dst
 
 
+def step_lines(date: str, out_dir: Path, a, log) -> Path | None:
+    """Spread / total for every game (feeds the game-context correlations and the ownership model)."""
+    from sports.nba_lines import live, read_csv, write_csv
+    out = out_dir / "lines.csv"
+    if a.lines:
+        rows = read_csv(a.lines)
+    elif a.props_json:          # offline run (tests / replays): no live pulls
+        return None
+    else:
+        log("[1b] game lines")
+        rows = live(date, log=lambda *x: log("   ", *x))
+    if not rows:
+        return None
+    write_csv(str(out), rows)
+    return out
+
+
+def step_actuals(date: str, log, days_back: int = 3) -> list[str]:
+    """Write actuals.csv (ESPN box lines + DK points) into the last few slate folders that have projections but no
+    actuals yet, so props projections can be graded against what happened. Never fails the run."""
+    from sports.nba_minutes import actuals
+    done = []
+    try:
+        d0 = dt.date.fromisoformat(date)
+        for k in range(1, days_back + 1):
+            d = d0 - dt.timedelta(days=k)
+            folder = ROOT / "data" / "sports" / "nba" / d.isoformat()
+            if not (folder / "projections.csv").exists() or (folder / "actuals.csv").exists():
+                continue
+            rows = actuals(d, log=lambda *x: log("   ", *x))
+            if not rows:
+                continue
+            with open(folder / "actuals.csv", "w", newline="", encoding="utf-8") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0]))
+                w.writeheader(); w.writerows(rows)
+            done.append(f"{d} ({len(rows)} players)")
+    except Exception as e:  # noqa: BLE001
+        log(f"   actuals step failed: {e}")
+    return done
+
+
 def step_props(date: str, dk_csv: Path, out_dir: Path, a, log) -> tuple[Path, dict]:
     from sports.props_nba import run as props_run
     out = out_dir / "projections.csv"
     log("[2/4] projections from props")
     info = props_run(str(dk_csv), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
                      use_kalshi=not a.no_kalshi, max_games=a.max_games, sims=a.props_sims, seed=a.seed,
-                     fallback_proj=a.fallback_proj, log=lambda *x: log("   ", *x))
+                     fallback_proj=a.fallback_proj, auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x))
     json.dump(info, open(out_dir / "projections_info.json", "w"), indent=1)
     if info.get("players", 0) < 16:
         raise SystemExit(f"only {info.get('players', 0)} projected players - not enough for lineups")
     return out, info
 
 
-def step_lineups(dk_csv: Path, proj: Path, out_dir: Path, a, log) -> tuple[Path, str]:
+def step_lineups(dk_csv: Path, proj: Path, out_dir: Path, a, log, lines: Path | None = None) -> tuple[Path, str]:
     out = out_dir / "lineups.csv"
     cmd = [sys.executable, str(JOBS / "build_lineups_sport.py"), "--sport", "NBA", "--dk", str(dk_csv), "--proj", str(proj),
            "--n", str(a.n), "--sims", str(a.sims), "--rank", a.rank, "--max-exp", str(a.max_exp), "--min-uniq", str(a.min_uniq),
-           "--candidates", str(a.candidates), "--out", str(out)]
+           "--candidates", str(a.candidates), "--ctx", str(a.ctx), "--own-tie", str(a.own_tie), "--out", str(out)]
+    if lines:
+        cmd += ["--lines", str(lines)]
     if a.stack and a.stack not in ("0", "none"):
         cmd += ["--stack", a.stack]
     if a.seed is not None:
@@ -108,7 +152,7 @@ def step_lineups(dk_csv: Path, proj: Path, out_dir: Path, a, log) -> tuple[Path,
     return out, r.stdout
 
 
-def step_report(date: str, out_dir: Path, dk_csv: Path, proj: Path, info: dict, lineups_txt: str, a) -> Path:
+def step_report(date: str, out_dir: Path, dk_csv: Path, proj: Path, info: dict, lineups_txt: str, a, lines: Path | None = None) -> Path:
     rows = list(csv.DictReader(open(proj, encoding="utf-8")))
     top = sorted(rows, key=lambda r: -float(r["proj"] or 0))[:15]
     n_lineups = max(0, sum(1 for _ in open(out_dir / "lineups.csv")) - 1)
@@ -116,8 +160,16 @@ def step_report(date: str, out_dir: Path, dk_csv: Path, proj: Path, info: dict, 
           f"- DK file: `{dk_csv.name}` ({info.get('dk_rows')} rows, {info.get('games')} games)",
           f"- Sources: {', '.join(info.get('sources') or []) or 'none'}",
           f"- Projected: {info.get('players')} players ({info.get('full')} full props, {info.get('partial')} partial, {info.get('fallback')} fallback)",
-          f"- Builder: rank {a.rank}, game stack {a.stack or 'none'}, max exposure {a.max_exp}, min uniq {a.min_uniq}, {a.sims} sims",
+          f"- Builder: rank {a.rank}, game stack {a.stack or 'none'}, max exposure {a.max_exp}, min uniq {a.min_uniq}, {a.sims} sims, "
+          f"game-context correlation x{a.ctx}, ownership tie-break {a.own_tie or 'off'}",
           ""]
+    if lines:
+        md += ["## Game lines", "", "| game | home spread | total |", "|---|---|---|"]
+        for r in csv.DictReader(open(lines, encoding="utf-8")):
+            md.append(f"| {r['away_team']}@{r['home_team']} | {r['home_spread']} | {r['total']} |")
+        md.append("")
+    else:
+        md += ["- Game lines: none found (sim ran with role correlations at the average spread)", ""]
     if info.get("dd_check"):
         md.append(f"- Double-double check vs Kalshi: {info['dd_check']['n']} players, mean |dP| {info['dd_check']['mean_abs_diff']}")
         md.append("")
@@ -174,6 +226,7 @@ def main(argv=None):
     ap.add_argument("--no-kalshi", action="store_true")
     ap.add_argument("--max-games", type=int, default=0, help="cap Odds API per-game calls")
     ap.add_argument("--fallback-proj", help="CSV (name, proj) for players without props")
+    ap.add_argument("--no-box-fallback", action="store_true", help="leave players without props unprojected (no ESPN box-score fallback)")
     ap.add_argument("--props-sims", type=int, default=20000)
     ap.add_argument("--n", type=int, default=DEFAULTS["n"])
     ap.add_argument("--rank", default="", help="p98 (default) | p90 | mean | p50; '' = default (mean on small slates)")
@@ -186,6 +239,9 @@ def main(argv=None):
     ap.add_argument("--lock", action="append", default=[])
     ap.add_argument("--exclude", action="append", default=[])
     ap.add_argument("--seed", type=int)
+    ap.add_argument("--lines", help="game lines CSV to use instead of fetching (nba_lines.py format)")
+    ap.add_argument("--ctx", type=float, default=DEFAULTS["ctx"], help="game-context correlation scale (0 = off)")
+    ap.add_argument("--own-tie", type=float, default=DEFAULTS["own_tie"], help="ownership tie-break window in DK points (0 = off)")
     ap.add_argument("--no-supabase", action="store_true")
     a = ap.parse_args(argv)
     if a.rank and a.rank not in ("p90", "p98", "mean", "p50"):
@@ -195,12 +251,19 @@ def main(argv=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     log = lambda *x: print(*x, flush=True)
     log(f"NBA daily {date} -> {out_dir}")
+    if not a.props_json:
+        log("actuals for earlier slates: " + (", ".join(step_actuals(date, log)) or "none new"))
     dk_csv = step_fetch(date, out_dir, a.dk, a.group, log)
+    try:
+        lines = step_lines(date, out_dir, a, log)
+    except Exception as e:  # noqa: BLE001 - lines are an input to the sim, never a reason to skip the slate
+        log(f"   game lines failed: {e}")
+        lines = None
     proj, info = step_props(date, dk_csv, out_dir, a, log)
     a.rank, a.max_exp = slate_settings(int(info.get("games") or 0), a.rank, a.max_exp, a.small_slate)
     log(f"    builder: rank {a.rank}, max exposure {a.max_exp} ({info.get('games')} games)")
-    lineups, txt = step_lineups(dk_csv, proj, out_dir, a, log)
-    rep = step_report(date, out_dir, dk_csv, proj, info, txt, a)
+    lineups, txt = step_lineups(dk_csv, proj, out_dir, a, log, lines)
+    rep = step_report(date, out_dir, dk_csv, proj, info, txt, a, lines)
     log(f"[4/4] report {rep}")
     if not a.no_supabase:
         log("supabase: " + step_supabase(date, proj, log))

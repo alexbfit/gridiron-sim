@@ -5,8 +5,11 @@ players as active after they were ruled out (9/27: Adonai Mitchell stayed in 14 
 public feeds and upgrades the report for the latest slate's week:
   * Sleeper's player feed (one call, every team): injury_status Out / IR / PUP / Sus / DNR, Doubtful
   * ESPN's game summaries for the slate's games: game-day "Out" entries (includes coach's-decision inactives)
-It only ever makes a status MORE severe (Questionable -> Doubtful -> Out), never clears one, and never touches a
-player whose game has already kicked off. Run it right after ingest.py (which rewrites the nflverse reports).
+It only ever makes a status MORE severe (Questionable -> Doubtful -> Out), and never touches a player whose game
+has already kicked off. One exception: an "Out" this job wrote from Sleeper alone (no official-report row, so no
+practice status) is cleared on a later run once Sleeper no longer lists the player as Out/IR/PUP/Sus/DNR/Doubtful.
+The Monday run otherwise carries last week's Sleeper "Out" into the new week and nothing ever clears it:
+2026 wk 4-13, 20 of 521 Monday-written Outs played (Croskey-Merritt 15.7, Estime 14.7, Tolbert 12.9), 0 of 70 Sunday ones. Run it right after ingest.py (which rewrites the nflverse reports).
 
   python inactives.py              # latest slate, writes (needs SUPABASE_SERVICE_ROLE_KEY)
   python inactives.py --dry-run    # print what would change (anon key is enough)
@@ -36,13 +39,15 @@ def get_json(url, timeout=60):
         return json.load(r)
 
 
-def sleeper_statuses(max_age_days: float, as_of: dt.datetime | None = None) -> dict:
+def sleeper_statuses(max_age_days: float, as_of: dt.datetime | None = None, raw: dict | None = None) -> dict:
     """{(norm_name, team): (status, injury, source)} from Sleeper. With as_of (testing), entries whose news is
     newer than as_of are dropped (an in-game injury at 4 PM must not look like a morning inactive)."""
     now_ms = (as_of or dt.datetime.now(dt.timezone.utc)).timestamp() * 1000
     out = {}
     for p in get_json(SLEEPER, timeout=120).values():
         st, team, name = p.get("injury_status"), p.get("team"), p.get("full_name")
+        if raw is not None and team and name:
+            raw[(norm_name(name), norm_team(team))] = st          # current status, any age (None = healthy)
         if not st or not team or not name:
             continue
         if as_of and (p.get("news_updated") or 0) > now_ms:
@@ -57,6 +62,23 @@ def sleeper_statuses(max_age_days: float, as_of: dt.datetime | None = None) -> d
         else:
             continue
         out[(norm_name(name), norm_team(team))] = (status, p.get("injury_body_part") or st, f"sleeper:{st}")
+    return out
+
+
+def stale_sleeper_outs(existing: dict, raw: dict, sal: list, feed: dict, kicked_off) -> list:
+    """player_ids whose report row is a Sleeper-only "Out" (no practice status = not on the official report) that
+    Sleeper itself has since dropped and no other feed (ESPN game-day, Doubtful) supports. Players Sleeper doesn't
+    list at all are left alone."""
+    keep = OUT_STATUSES | {"Doubtful"}
+    out = []
+    for r in sal:
+        cur = existing.get(r.get("player_id"))
+        if not cur or cur.get("report_status") != "Out" or cur.get("practice_status"):
+            continue
+        k = (norm_name(r["player_name"]), norm_team(r["team"]))
+        if k not in raw or raw[k] in keep or k in feed or kicked_off(r.get("game_id")):
+            continue
+        out.append(r["player_id"])
     return out
 
 
@@ -119,7 +141,8 @@ def main():
         return now_et >= ko
 
     teams = {norm_team(r["team"]) for r in sal if r.get("team")}
-    feed = sleeper_statuses(args.max_age_days, now_et if args.as_of else None)
+    raw = {}
+    feed = sleeper_statuses(args.max_age_days, now_et if args.as_of else None, raw)
     print(f"{slate['slate_key']}: sleeper statuses {len(feed)}")
     if not args.no_espn and not args.as_of:          # ESPN's list can't be rewound to an earlier time
         dates = {g["gameday"] for g in games.values() if g.get("gameday")}
@@ -157,12 +180,23 @@ def main():
         })
         changes.append(f"{r['player_name']} ({r['team']} {r['position']}): {cur.get('report_status') or '-'} -> {status} [{src}]")
 
+    cleared = [] if args.as_of else stale_sleeper_outs(existing, raw, sal, feed, kicked_off)
+    names = {r["player_id"]: r["player_name"] for r in sal}
+    for pid in cleared:
+        changes.append(f"{names.get(pid)}: Out -> - [sleeper no longer lists him out]")
     for c in changes:
         print("  " + c)
     for u in unmatched:
         print(f"  (no player_id, not written) {u}")
     print(f"  {len(changes)} slate players upgraded")
-    if args.dry_run or not upserts:
+    if args.dry_run or not (upserts or cleared):
+        return
+    for pid in cleared:
+        client.table("injury_reports").update({"report_status": None}).eq("player_id", pid).eq("season", season) \
+            .eq("week", week).eq("season_type", "REG").is_("practice_status", "null").eq("report_status", "Out").execute()
+    if cleared:
+        print(f"  cleared {len(cleared)} stale Sleeper Outs")
+    if not upserts:
         return
     for part in chunked(upserts, 200):
         client.table("injury_reports").upsert(part, on_conflict="player_id,season,week,season_type").execute()

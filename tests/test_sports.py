@@ -195,6 +195,65 @@ def test_props_nba_csv_format_and_matching(tmp_path):
     assert info["fallback"] == 1 and any(r["name"] == "Trey Booker" and r["source"] == "fallback" and r["p50"] == "" for r in rows)
 
 
+def test_props_nba_auto_fallback_and_raw_props(tmp_path, monkeypatch):
+    """Players without a points prop get their ESPN last-10 DK average; the day's raw props are saved for grading."""
+    import csv, json
+    from sports import nba_minutes, props_nba
+    from common import norm_name
+    monkeypatch.setattr(nba_minutes, "recent_dk", lambda day, log=print: {norm_name("Trey Booker"): 14.2})
+    monkeypatch.setattr(nba_minutes, "recent_minutes", lambda day, log=print: {})
+    monkeypatch.setattr(nba_minutes, "_fb_games", lambda day, log=print: {})        # no box history: keeps the last-10 value
+    monkeypatch.setattr(props_nba, "from_kalshi", lambda day, log=print: ({norm_name("Nikola Jokic"): {"pts": 28.0}}, {}))
+    out = tmp_path / "proj.csv"
+    info = props_nba.run(str(NBA_DK), str(out), date="2026-10-21", use_odds_api=False, sims=500, log=lambda *a: None)
+    rows = {r["name"]: r for r in csv.DictReader(open(out))}
+    assert rows["Trey Booker"]["source"] == "fallback" and float(rows["Trey Booker"]["proj"]) == 14.2
+    assert rows["Nikola Jokic"]["source"].startswith("props") and info["fallback"] == 1
+    raw = json.load(open(tmp_path / "props_raw.json"))
+    assert raw["date"] == "2026-10-21" and norm_name("Nikola Jokic") in raw["merged_means"]
+    # --no-box-fallback equivalent: nobody without props is projected
+    props_nba.run(str(NBA_DK), str(tmp_path / "p2.csv"), date="2026-10-21", use_odds_api=False, sims=500, auto_fallback=False, log=lambda *a: None)
+    assert "Trey Booker" not in {r["name"] for r in csv.DictReader(open(tmp_path / "p2.csv"))}
+
+
+def test_nba_trained_fallback_shrinks_cheap_bench_players(monkeypatch):
+    """No-props players: the trained model replaces the last-10 average (which over-projects cheap bench players)."""
+    import datetime as dt
+    import pytest
+    from sports import nba_minutes as nm
+    g = lambda dk, mins, st=0.0, use=5.0: dict(dk=dk, minutes=mins, starter=st, use=use)
+    hot = [g(22, 30, 1.0, 14)] * 7 + [g(12, 16), g(8, 12), g(6, 9)]         # role shrinking: started, now 9 minutes
+    f = nm.fallback_features(hot, 3300)
+    assert set(f) == set(nm.FB_FEATS)
+    assert f["dk10"] == pytest.approx(18.0) and f["dk3"] == pytest.approx(26 / 3) and f["last_min"] == 9 and f["dk10max"] == 22
+    assert f["st5"] == pytest.approx(0.4) and f["dkpm10"] == pytest.approx(18.0 / 24.7) and f["salary"] == 3300.0
+    one = nm.fallback_features([g(10, 12)], 3000)
+    assert one["dk10sd"] != one["dk10sd"] and one["dk30"] == 10                      # a single game: sd is NaN, means are that game
+    steady = [g(15, 24, 0.0, 9)] * 10
+    monkeypatch.setattr(nm, "recent_dk", lambda day, log=print: {"hot": 18.0, "steady": 15.0, "nosalary": 12.0, "nogames": 9.0})
+    monkeypatch.setattr(nm, "_fb_games", lambda day, log=print: {"hot": hot, "steady": steady, "nosalary": steady})
+    out = nm.fallback_dk(dt.date(2026, 12, 7), {"hot": 3300, "steady": 4000, "nogames": 3000}, log=lambda *a: None)
+    assert out["hot"] < 14.0                                # last-10 says 18; his last game was 9 minutes at $3,300
+    assert abs(out["steady"] - 15.0) < 3.0                  # a stable 24-minute player stays near his average
+    assert out["nosalary"] == 12.0 and out["nogames"] == 9.0    # not scoreable: the last-10 average is kept
+    monkeypatch.setattr(nm, "_fb_games", lambda day, log=print: (_ for _ in ()).throw(OSError("offline")))
+    assert nm.fallback_dk(dt.date(2026, 12, 7), {"hot": 3300}, log=lambda *a: None)["hot"] == 18.0     # any failure: old behaviour
+
+
+def test_nba_dk_points_and_actuals_step(tmp_path, monkeypatch):
+    import csv, datetime as dt
+    from sports import nba_minutes, nba_daily
+    assert nba_minutes.dk_points(dict(points=20, rebounds=10, assists=5, steals=1, blocks=1, three_point_field_goals_made=2, turnovers=3)) == 20 + 1 + 12.5 + 7.5 + 2 + 2 - 1.5 + 1.5
+    assert nba_minutes.dk_points(dict(points=10, rebounds=10, assists=10)) == 10 + 12.5 + 15 + 1.5 + 3
+    monkeypatch.setattr(nba_daily, "ROOT", tmp_path)
+    prev = tmp_path / "data" / "sports" / "nba" / "2026-12-07"; prev.mkdir(parents=True)
+    (prev / "projections.csv").write_text("name,proj\nX,1\n")
+    monkeypatch.setattr(nba_minutes, "actuals", lambda d, log=print: [dict(name="X", team="MIA", minutes=30, dk=25.5)] if d == dt.date(2026, 12, 7) else [])
+    done = nba_daily.step_actuals("2026-12-08", lambda *a: None)
+    assert done == ["2026-12-07 (1 players)"] and list(csv.DictReader(open(prev / "actuals.csv")))[0]["dk"] == "25.5"
+    assert nba_daily.step_actuals("2026-12-08", lambda *a: None) == []          # already written: not redone
+
+
 def test_nba_daily_builds_twenty_valid_lineups_offline(tmp_path, monkeypatch):
     import csv
     from sports import nba_daily

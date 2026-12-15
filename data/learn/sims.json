@@ -1,0 +1,80 @@
+{
+ "202602": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-02-main.json.gz",
+  "run_at": "2026-09-17T14:14:27.281166+00:00",
+  "lock": "2026-09-20T13:00:00-04:00",
+  "pre_lock": true
+ },
+ "202603": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-03-main.json.gz",
+  "run_at": "2026-09-27T15:42:40.169096+00:00",
+  "lock": "2026-09-27T13:00:00-04:00",
+  "pre_lock": true
+ },
+ "202604": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-04-main.json.gz",
+  "run_at": "2026-10-04T16:06:09.476281+00:00",
+  "lock": "2026-10-04T13:00:00-04:00",
+  "pre_lock": true
+ },
+ "202605": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-05-main.json.gz",
+  "run_at": "2026-10-11T16:36:57.072346+00:00",
+  "lock": "2026-10-11T13:00:00-04:00",
+  "pre_lock": true
+ },
+ "202606": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-06-main.json.gz",
+  "run_at": "2026-10-18T16:05:57.969742+00:00",
+  "lock": "2026-10-18T13:00:00-04:00",
+  "pre_lock": true
+ },
+ "202607": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-07-main.json.gz",
+  "run_at": "2026-10-25T16:06:05.554006+00:00",
+  "lock": "2026-10-25T13:00:00-04:00",
+  "pre_lock": true
+ },
+ "202608": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-08-main.json.gz",
+  "run_at": "2026-11-01T17:06:21.702331+00:00",
+  "lock": "2026-11-01T13:00:00-05:00",
+  "pre_lock": true
+ },
+ "202609": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-09-main.json.gz",
+  "run_at": "2026-11-08T17:06:07.327843+00:00",
+  "lock": "2026-11-08T13:00:00-05:00",
+  "pre_lock": true
+ },
+ "202610": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-10-main.json.gz",
+  "run_at": "2026-11-15T17:38:54.979348+00:00",
+  "lock": "2026-11-15T13:00:00-05:00",
+  "pre_lock": true
+ },
+ "202611": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-11-main.json.gz",
+  "run_at": "2026-11-22T17:06:15.340250+00:00",
+  "lock": "2026-11-22T13:00:00-05:00",
+  "pre_lock": true
+ },
+ "202612": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-12-main.json.gz",
+  "run_at": "2026-11-29T17:37:06.406034+00:00",
+  "lock": "2026-11-29T13:00:00-05:00",
+  "pre_lock": true
+ },
+ "202613": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-13-main.json.gz",
+  "run_at": "2026-12-06T17:46:35.407989+00:00",
+  "lock": "2026-12-06T13:00:00-05:00",
+  "pre_lock": true
+ },
+ "202614": {
+  "url": "https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims/DK-2026-14-main.json.gz",
+  "run_at": "2026-12-13T17:06:03.422861+00:00",
+  "lock": "2026-12-13T13:00:00-05:00",
+  "pre_lock": true
+ }
+}

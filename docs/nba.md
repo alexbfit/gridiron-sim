@@ -5,6 +5,7 @@ Monte Carlo, MIP optimizer). Nothing here touches the NFL engine.
 
 ```
 DraftKings lobby ──► jobs/sports/fetch_dk.py ──► data/sports/nba/<date>/DKSalaries_NBA_<date>.csv
+The Odds API / ESPN ──► jobs/sports/nba_lines.py ──► lines.csv (spread, total, ML per game)
 The Odds API + Kalshi ──► jobs/sports/props_nba.py ──► projections.csv (+ projections_info.json)
 projections.csv ──► jobs/build_lineups_sport.py --sport NBA ──► lineups.csv (DK upload), lineups.txt, README.md
                                                                 └─► Supabase sport_projections (source 'props_nba', optional)
@@ -53,8 +54,10 @@ ast 1.7, 3PM 1.35, stl 1.15, blk 1.2, TO 1.25; all stats share a latent minutes/
 projects 51.1 (P(DD) .50, P(TD) .12), a 26/12.5/9.5 big 61.7 (P(DD) .83, P(TD) .35).
 
 Coverage: a player needs a **points** line; missing secondary markets are filled from position ratios to points
-(`source = props_partial`). Players with no points line are left out (never rostered) unless `--fallback-proj` supplies a
-(name, proj) CSV for them — those rows carry `proj` only and `shapes.json` gives their curve in the builder. Names match
+(`source = props_partial`). Players with no points line get the box-score fallback model (`sports.nba_minutes.fallback_dk`: rolling DK points,
+minutes, usage, starts and DK salary, trained on players the books do not list; only for players who played in their
+team's last game; `--no-box-fallback` leaves them out), or the values in a `--fallback-proj` (name, proj) CSV. Those rows
+carry `proj` only and `shapes.json` gives their curve in the builder. Names match
 the DK file via `common.norm_name`, then first-initial + last-name; output rows use DK's exact Name.
 
 Output columns: `name, team, opp, pos, salary, proj, p25, p50, p75, p85, p95, p99, p_dd, p_td, pts, reb, ast, fg3, stl,
@@ -68,6 +71,25 @@ Defaults in `nba_daily.py`, from the multisport backtest (`data/sports_backtest/
 the real DK fields): for 20-max contests the **p98** ranking (+71 % ROI) beat the 3-player game stack (+46 %) and base
 p90 (+29 %), and p98 was the only mode above water in the flagship (+2.6 %). So: `--rank p98 --stack 3 --max-exp 0.35
 --min-uniq 3 --n 20 --sims 5000`. `--rank p90` reproduces the "base" mode. Locks/excludes pass through (`--lock`, `--exclude`).
+
+### 3b. Game lines, role correlations and ownership (Dec 2026)
+- `jobs/sports/nba_lines.py` pulls the day's spread / total / moneyline (Odds API `h2h,spreads,totals`, one call = 3
+  credits for every game; ESPN's free scoreboard as fallback) into `lines.csv`; the report lists them and the builder
+  attaches `spread / total / team_total` to every player. `--history START END` pulls ESPN closing lines (workflow
+  `nba-lines`; this season's are in `data/sports/nba/lines/`). 2024-25 and 2025-26 closing lines for every game are in
+  `E:\My Backups\SaberSim_Archive\grok_extras\lines_nba_<season>.csv`.
+- `jobs/sports/nba_own.py` projects ownership per player (conditional logit on value, salary, ceiling, slate ranks,
+  team total, spread; `nba_own.json`), fitted on 2024-25 real field ownership. Hold-out 2025-26: corr .88 / rank corr
+  .94 / MAE 2.5 points vs the real field, SaberSim's pre-lock projection .90 / .93 / 2.3. Shown in lineups.txt (`own`).
+- Tested on the SaberSim archive (374 DK main slates 2024-10 to 2026-12, real 150-max / 20-max / SE fields, fit
+  2024-25, hold out 2025-26 + 2026-27) and both left OFF in the live build:
+  - Role correlation table `sim.NBA_CTX` (`--ctx 1`): teammates' bench vs stars about -.10, opposing benches +.05,
+    opposing stars +.02, replicated across seasons; spread size and game total showed no stable effect. Lineup results:
+    neutral on 2024-25 (119 slates), slightly worse on the hold-out (212 slates, 20-max prize/cost -0.35 +- 0.21).
+  - Ownership tie-break (`--own-tie 1`: lineups within 1 point of the p98 ceiling rank by lower total ownership):
+    neutral in both (hold-out 20-max -0.05 +- 0.04 prize/cost, average finish +0.2 pct points).
+  Re-test with `python jobs/sports/backtest.py --sport NBA --modes stack_p98,ctx1_stack_p98,stack_p98_ot1 ...` on an
+  archive built by `/mnt/project-files/research/nba/scripts/build_archive.py`.
 
 ### 4. Supabase
 `supabase/pending/018_sport_slates.sql` creates `sport_projections (sport, slate_date, player_name, team, opp, proj,

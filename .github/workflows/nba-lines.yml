@@ -1,0 +1,36 @@
+name: nba-lines
+
+# NBA closing game lines (ESPN) for a date range -> data/sports/nba/lines/lines_nba_<start>_<end>.csv, committed back.
+# Runs on dispatch, or on a push that edits data/sports/nba/lines/REQUEST (one line: START END).
+
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: "first date (YYYY-MM-DD)", required: true}
+      end: {description: "last date (YYYY-MM-DD)", required: true}
+  push:
+    paths: ["data/sports/nba/lines/REQUEST"]
+
+permissions:
+  contents: write
+
+jobs:
+  lines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Fetch
+        run: |
+          S="${{ github.event.inputs.start }}"; E="${{ github.event.inputs.end }}"
+          if [ -z "$S" ]; then read S E < data/sports/nba/lines/REQUEST; fi
+          python jobs/sports/nba_lines.py --history "$S" "$E" --out "data/sports/nba/lines/lines_nba_${S}_${E}.csv"
+      - name: Commit
+        run: |
+          git config user.name "gridiron-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sports/nba/lines
+          git diff --cached --quiet || git commit -m "nba-lines: closing lines [skip ci]"
+          git pull --rebase --autostash || true
+          git push || echo "push failed"

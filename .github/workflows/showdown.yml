@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       group:
-        description: "DraftKings DraftGroupId (Showdown)"
+        description: "DraftKings DraftGroupId (Showdown), or tnf / auto = today's single-game Showdown from the lobby"
         required: true
       date:
         description: "game date ET, YYYY-MM-DD (blank = today)"
@@ -62,7 +62,7 @@ jobs:
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
-      GROUP: ${{ github.event.inputs.group }}
+      GROUP_IN: ${{ github.event.inputs.group }}
       GDATE: ${{ github.event.inputs.date }}
       N: ${{ github.event.inputs.n }}
       FIELD: ${{ github.event.inputs.field }}
@@ -78,6 +78,21 @@ jobs:
       - run: pip install -r jobs/requirements.txt
       - name: Run log (start)
         run: python jobs/runlog.py --task showdown --status started || true
+      - name: Resolve "tnf" / "auto" to today's single-game Showdown draft group
+        run: |
+          case "$GROUP_IN" in tnf|auto) ;; *) echo "GROUP=$GROUP_IN" >> "$GITHUB_ENV"; exit 0;; esac
+          cd jobs && G=$(python - "$GDATE" <<'PY'
+          import datetime as dt, sys
+          from fetch_dk_salaries import list_groups
+          d = dt.date.fromisoformat(sys.argv[1]) if sys.argv[1] else (dt.datetime.utcnow() - dt.timedelta(hours=5)).date()
+          gs = [g for g in list_groups() if g["contest_type"] == 96 and g["start"] and g["start"].date() == d and g["games"] == 1]
+          for g in gs: print(g, file=sys.stderr)
+          gs.sort(key=lambda g: (g["tag"] != "Featured", g["start"]))
+          print(gs[0]["id"] if gs else "")
+          PY
+          )
+          [ -n "$G" ] || { echo "no single-game Showdown draft group in the lobby for that date"; exit 1; }
+          echo "resolved $GROUP_IN -> draft group $G"; echo "GROUP=$G" >> "$GITHUB_ENV"
       - name: Check inputs
         run: |
           echo "$GROUP" | grep -Eq '^[0-9]{5,8}$' || { echo "group must be a DraftGroupId number"; exit 1; }
@@ -155,8 +170,29 @@ jobs:
             python jobs/showdown.py --sal-file "$CSV" --date "$GDATE" --n "${{ github.event.inputs.n }}" --field "${{ github.event.inputs.field }}" --out out/showdown --books --extra "$EXTRA"
           fi
           cat out/showdown/lineups.md >> "$GITHUB_STEP_SUMMARY"
+          for f in out/showdown/dk_upload.csv out/showdown/lineups.md; do [ -f "$f" ] && sed "s|^|OUT $(basename $f) |" "$f"; done
+          cd jobs && python - "$GROUP" <<'PY' || echo "contest list skipped"
+          import sys
+          from fetch_dk_salaries import lobby
+          dg = int(sys.argv[1]); cs = [c for c in lobby().get("Contests", []) if int(c.get("dg") or 0) == dg]
+          print(f"{len(cs)} lobby contests in draft group {dg}")
+          for c in sorted(cs, key=lambda c: (float(c.get("a") or 0), -int(c.get("m") or 0))):
+              fee, mx, mec = float(c.get("a") or 0), int(c.get("m") or 0), int(c.get("mec") or 0)
+              if fee <= 25: print(f"ROOM {c.get('id')} ${fee:g} max {mx} per-user {mec} | {c.get('n')}")
+          PY
+      - name: Prize ladder
+        if: ${{ github.event.inputs.grade_contest != '' }}
+        continue-on-error: true
+        run: |
+          cd jobs && python - "$GRADE" <<'PY'
+          import sys
+          from contest_terms import DETAILS, parse_ladder
+          from fetch_dk_salaries import fetch
+          for lo, hi, v in parse_ladder(fetch(DETAILS.format(cid=sys.argv[1])).decode("utf-8", "replace")): print(f"LADDER {lo} {hi} {v}")
+          PY
       - name: Grade against the real result
         if: ${{ github.event.inputs.grade_contest != '' }}
+        continue-on-error: true
         run: |
           echo "$GRADE" | grep -Eq '^[0-9]{6,12}$' || { echo "grade_contest must be a contest id"; exit 1; }
           python jobs/showdown_grade.py --build out/showdown/build.json --contest "$GRADE" --top 25

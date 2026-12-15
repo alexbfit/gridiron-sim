@@ -1,0 +1,27 @@
+#1   $49900  mean  274.1  p90  321.9  p98  360.9  own  217%  PG: Trae Young | SG: Coby White | SF: DeMar DeRozan | PF: Naz Reid | C: Nikola Jokic | G: Grayson Allen | F: Andrew Wiggins | UTIL: Moussa Diabate
+#2   $49900  mean  273.0  p90  317.9  p98  359.2  own  191%  PG: Trae Young | SG: Coby White | SF: AJ Dybantsa | PF: Anthony Davis | C: Karl-Anthony Towns | G: Ryan Conwell | F: Andrew Wiggins | UTIL: Khaman Maluach
+#3   $50000  mean  274.9  p90  320.1  p98  356.6  own  199%  PG: Coby White | SG: Bones Hyland | SF: Andrew Wiggins | PF: Anthony Davis | C: Karl-Anthony Towns | G: Grayson Allen | F: Naz Reid | UTIL: Khaman Maluach
+#4   $49700  mean  273.3  p90  318.0  p98  355.0  own  190%  PG: Jalen Brunson | SG: Coby White | SF: Dillon Brooks | PF: Anthony Davis | C: Moussa Diabate | G: Trae Young | F: Andrew Wiggins | UTIL: Khaman Maluach
+#5   $50000  mean  274.9  p90  320.2  p98  354.8  own  212%  PG: Coby White | SG: Brandon Miller | SF: Dillon Brooks | PF: Naz Reid | C: Nikola Jokic | G: Ryan Conwell | F: Andrew Wiggins | UTIL: Moussa Diabate
+#6   $50000  mean  274.8  p90  320.1  p98  354.4  own  210%  PG: Coby White | SG: Bones Hyland | SF: AJ Dybantsa | PF: Naz Reid | C: Nikola Jokic | G: Myron Gardner | F: Andrew Wiggins | UTIL: Moussa Diabate
+#7   $50000  mean  273.8  p90  318.8  p98  353.0  own  215%  PG: Trae Young | SG: Coby White | SF: Andrew Wiggins | PF: Anthony Davis | C: Nikola Jokic | G: Grayson Allen | F: Mario Hezonja | UTIL: Khaman Maluach
+#8   $50000  mean  267.6  p90  309.8  p98  338.8  own  165%  PG: Bones Hyland | SG: Grayson Allen | SF: Dillon Brooks | PF: LeBron James | C: Nikola Jokic | G: Ryan Conwell | F: Naz Reid | UTIL: Khaman Maluach
+#9   $50000  mean  265.7  p90  307.9  p98  335.6  own  151%  PG: James Harden | SG: Grayson Allen | SF: Myron Gardner | PF: LeBron James | C: Karl-Anthony Towns | G: Trae Young | F: Naz Reid | UTIL: Khaman Maluach
+#10  $49900  mean  265.4  p90  308.7  p98  340.1  own  144%  PG: Jalen Brunson | SG: Grayson Allen | SF: Dillon Brooks | PF: LeBron James | C: Moussa Diabate | G: Trae Young | F: Naz Reid | UTIL: Khaman Maluach
+#11  $50000  mean  264.9  p90  305.2  p98  332.3  own  164%  PG: Ryan Conwell | SG: Grayson Allen | SF: Dillon Brooks | PF: Giannis Antetokounmpo | C: Karl-Anthony Towns | G: Myron Gardner | F: LeBron James | UTIL: Moussa Diabate
+#12  $50000  mean  263.5  p90  303.8  p98  329.1  own  162%  PG: Bones Hyland | SG: Ryan Conwell | SF: Dillon Brooks | PF: Giannis Antetokounmpo | C: Nikola Jokic | G: Brandon Williams | F: Myron Gardner | UTIL: Moussa Diabate
+#13  $50000  mean  261.4  p90  301.6  p98  330.1  own  145%  PG: James Harden | SG: Bones Hyland | SF: Dillon Brooks | PF: LeBron James | C: Nikola Jokic | G: Ryan Conwell | F: Dominick Barlow | UTIL: Goga Bitadze
+#14  $50000  mean  259.9  p90  300.3  p98  324.9  own  121%  PG: Jalen Brunson | SG: Ryan Conwell | SF: Myron Gardner | PF: Giannis Antetokounmpo | C: Charles Bassey | G: Trae Young | F: LeBron James | UTIL: Goga Bitadze
+#15  $49900  mean  258.4  p90  300.0  p98  328.9  own  129%  PG: Jalen Brunson | SG: Bones Hyland | SF: Landry Shamet | PF: LeBron James | C: Karl-Anthony Towns | G: James Harden | F: Myron Gardner | UTIL: Goga Bitadze
+#16  $50000  mean  256.7  p90  297.7  p98  325.6  own  127%  PG: Jalen Brunson | SG: Bones Hyland | SF: Mikal Bridges | PF: Giannis Antetokounmpo | C: Karl-Anthony Towns | G: Julian Strawther | F: Myron Gardner | UTIL: Goga Bitadze
+#17  $50000  mean  253.4  p90  296.3  p98  328.0  own  112%  PG: Jalen Brunson | SG: Landry Shamet | SF: Mikal Bridges | PF: AJ Dybantsa | C: Karl-Anthony Towns | G: James Harden | F: DeMar DeRozan | UTIL: Charles Bassey
+#18  $50000  mean  252.6  p90  292.3  p98  319.0  own   95%  PG: James Harden | SG: Josh Hart | SF: AJ Dybantsa | PF: Giannis Antetokounmpo | C: Charles Bassey | G: Landry Shamet | F: Mikal Bridges | UTIL: Goga Bitadze
+#19  $50000  mean  253.2  p90  292.9  p98  319.4  own   99%  PG: Jalen Brunson | SG: Landry Shamet | SF: AJ Dybantsa | PF: Giannis Antetokounmpo | C: Rudy Gobert | G: Brandon Williams | F: Mikal Bridges | UTIL: Goga Bitadze
+#20  $50000  mean  251.9  p90  292.7  p98  322.5  own   85%  PG: James Harden | SG: Kyshawn George | SF: AJ Dybantsa | PF: Anthony Davis | C: Rudy Gobert | G: Landry Shamet | F: Mikal Bridges | UTIL: Goga Bitadze
+
+--- stderr ---
+75 DK players without a projection (treated as 0): Anthony Edwards, LaMelo Ball, Paolo Banchero, Jaylen Brown, Kon Knueppel, Jaren Jackson Jr., Jimmy Butler, De'Anthony Melton, Draymond Green, Joan Beringer, Meleek Thomas, Mark Williams ...
+game lines: 209 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-12/lines.csv
+NBA live: 80 candidates from 80 solves (pool 96)
+NBA live: 20 lineups (13 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-12/lineups.csv

@@ -660,3 +660,23 @@ def test_main_reports_questionable_players_on_week3(db, monkeypatch, tmp_path):
     assert "Daniels" not in " ".join(rows)                           # doubtful + ruled out: never in the pool
     md = (out / "battle_royale_DK-2026-03-main_dk.md").read_text(encoding="utf-8")
     assert "## Questionable and doubtful players" in md and "| Jaylen Warren | RB | PIT | Q | 68% |" in md
+
+
+def test_stale_draftkings_ir_yields_to_an_official_questionable():
+    """PR 18 for the Battle Royale: DraftKings' early-week IR tag no longer zeroes a player this week's official report
+    lists as Questionable (in our data or in the Snake pool's tags). A real IR with no report row still sits him."""
+    S = 2000
+    rows = [inj_row("q", "Back Off Ir", status="IR", mean=10.0), inj_row("i", "Real Ir", status="IR", mean=9.0)]
+    rows[0]["injury_report"], rows[1]["injury_report"] = "Questionable", None
+    assert br.status_of(rows[0]) == "Q" and br.status_of(rows[1]) == "IR"
+    assert br.resolve("IR", "Q") == "Q" and br.resolve("IR", "") == "IR" and br.resolve("Q", "OUT") == "OUT"
+    m = {"q": np.full(S, 10.0, dtype=np.float32), "i": np.full(S, 9.0, dtype=np.float32)}
+    br.if_plays(rows, m)
+    fmt = br.Format(6, br.FORMATS["dk"]["slots"], "dk")
+    pool = br.make_pool(rows, m, fmt)
+    assert pool["name"] == ["Back Off Ir"]                               # the real IR is not in the pool
+    assert pool["status"][0] == "Q" and abs(pool["play"][0] - br.PLAY["Q"]) < 1e-9
+    late = br.apply_injuries(pool, {(br.norm_name("Back Off Ir"), "WR"): "IR"})  # the Snake pool still says IR
+    assert late["status"][0] == "Q" and late["play"][0] > 0 and late["proj"][0] > 0
+    out = br.apply_injuries(pool, {(br.norm_name("Back Off Ir"), "WR"): "O"})    # ruled out later: still zero
+    assert out["proj"][0] == 0

@@ -1,0 +1,63 @@
+name: pool-watch
+
+# Research queue Q549: Sunday-morning pool watcher. At ~9:00, 11:00 and 12:30 PM ET, diff the live DraftKings board and the
+# Sleeper depth charts against our imported pool and the entered lineups: new board players (elevations), Out/Doubtful flips
+# for entered players, starters with no projection. Info-only. The repository is public, so the issue comment and the job log
+# carry counts only; names go to the run log (task_runs, task 'pool-watch').
+# Times are UTC for EST (ET+5; the NFL Sunday season after early November). GitHub's schedules can run late.
+on:
+  schedule:
+    - cron: "0 14 * * 0"     # Sun 9:00 AM ET
+    - cron: "0 16 * * 0"     # Sun 11:00 AM ET
+    - cron: "30 17 * * 0"    # Sun 12:30 PM ET
+  workflow_dispatch:
+    inputs:
+      now:
+        description: "pretend it is this ET time (testing), e.g. 2026-12-13T09:00; empty = now"
+        required: false
+        default: ""
+
+concurrency:
+  group: pool-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: jobs/requirements.txt
+      - run: pip install -r jobs/requirements.txt
+      - name: Watch
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NOW: ${{ github.event.inputs.now }}
+        run: |
+          if [ -n "$NOW" ]; then
+            python jobs/pool_watch.py --alert "$RUNNER_TEMP/alert.md" --now "$NOW"
+          else
+            python jobs/pool_watch.py --alert "$RUNNER_TEMP/alert.md"
+          fi
+      - name: Alert (issue comment)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          if [ ! -s "$RUNNER_TEMP/alert.md" ]; then echo "no new events"; exit 0; fi
+          T="Inactives watch alerts"
+          N=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq ".[] | select(.title == \"$T\") | .number" | head -1)
+          if [ -z "$N" ]; then
+            N=$(gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$T" -f body="Alerts from .github/workflows/inactives-watch.yml (Q530) and pool-watch.yml (Q549). Counts only; names are in the run log." --jq .number)
+          fi
+          { echo "@$OWNER"; echo; cat "$RUNNER_TEMP/alert.md"; } > "$RUNNER_TEMP/body.md"
+          gh api "repos/$GITHUB_REPOSITORY/issues/$N/comments" -F body=@"$RUNNER_TEMP/body.md" --jq .html_url

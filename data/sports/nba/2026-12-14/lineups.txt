@@ -1,0 +1,27 @@
+#1   $50000  mean  296.4  p90  345.6  p98  385.2  own  228%  PG: Cooper Flagg | SG: Kyshawn George | SF: Paul George | PF: AJ Dybantsa | C: Daniel Gafford | G: Derrick White | F: Javonte Green | UTIL: Andrew Wiggins
+#2   $49900  mean  297.9  p90  346.2  p98  380.2  own  244%  PG: Cooper Flagg | SG: Kyshawn George | SF: Paul George | PF: PJ Washington | C: Daniel Gafford | G: Cam Spencer | F: Andrew Wiggins | UTIL: Neemias Queta
+#3   $50000  mean  291.3  p90  338.0  p98  377.9  own  216%  PG: Cooper Flagg | SG: Kyshawn George | SF: Mikal Bridges | PF: Paul George | C: Neemias Queta | G: Derrick White | F: Andrew Wiggins | UTIL: Mikel Brown Jr.
+#4   $49800  mean  299.1  p90  344.7  p98  377.8  own  258%  PG: Cooper Flagg | SG: Cedric Coward | SF: Paul George | PF: Javonte Green | C: Neemias Queta | G: Cam Spencer | F: Andrew Wiggins | UTIL: Derrick White
+#5   $49900  mean  290.0  p90  336.3  p98  376.6  own  196%  PG: Coby White | SG: Kyshawn George | SF: AJ Dybantsa | PF: Giannis Antetokounmpo | C: Neemias Queta | G: Derrick White | F: Javonte Green | UTIL: Andrew Wiggins
+#6   $49800  mean  296.3  p90  341.9  p98  375.8  own  225%  PG: Cooper Flagg | SG: Kyshawn George | SF: Andrew Wiggins | PF: PJ Washington | C: Karl-Anthony Towns | G: Derrick White | F: Javonte Green | UTIL: Neemias Queta
+#7   $49800  mean  289.5  p90  336.0  p98  375.4  own  210%  PG: Cam Spencer | SG: Kyshawn George | SF: Paul George | PF: Julius Randle | C: Kel'el Ware | G: Derrick White | F: Andrew Wiggins | UTIL: Neemias Queta
+#8   $49600  mean  289.4  p90  335.9  p98  371.4  own  208%  PG: Cam Spencer | SG: Kyshawn George | SF: Cooper Flagg | PF: Kel'el Ware | C: Daniel Gafford | G: Derrick White | F: Javonte Green | UTIL: Neemias Queta
+#9   $49700  mean  289.6  p90  333.6  p98  364.7  own  208%  PG: Cooper Flagg | SG: Cam Spencer | SF: Paul George | PF: PJ Washington | C: Karl-Anthony Towns | G: Marcus Smart | F: Javonte Green | UTIL: Naji Marshall
+#10  $50000  mean  284.8  p90  326.5  p98  359.5  own  179%  PG: Tyler Herro | SG: Cam Spencer | SF: Paul George | PF: Giannis Antetokounmpo | C: Daniel Gafford | G: Kevin Porter Jr. | F: Javonte Green | UTIL: Naji Marshall
+#11  $50000  mean  279.8  p90  323.4  p98  354.8  own  150%  PG: Coby White | SG: Cam Spencer | SF: Naji Marshall | PF: Giannis Antetokounmpo | C: Bam Adebayo | G: Marcus Smart | F: PJ Washington | UTIL: Daniel Gafford
+#12  $49800  mean  277.2  p90  320.3  p98  350.9  own  131%  PG: Kevin Porter Jr. | SG: Cedric Coward | SF: Naji Marshall | PF: Giannis Antetokounmpo | C: Karl-Anthony Towns | G: Marcus Smart | F: PJ Washington | UTIL: Daniel Gafford
+#13  $49900  mean  273.6  p90  315.0  p98  343.2  own  123%  PG: Coby White | SG: Zaccharie Risacher | SF: AJ Dybantsa | PF: Giannis Antetokounmpo | C: Karl-Anthony Towns | G: Marcus Smart | F: Naji Marshall | UTIL: Daniel Gafford
+#14  $49800  mean  272.3  p90  313.7  p98  343.6  own  116%  PG: Coby White | SG: Anthony Black | SF: Naji Marshall | PF: Giannis Antetokounmpo | C: Karl-Anthony Towns | G: Kevin Porter Jr. | F: PJ Washington | UTIL: Ousmane Dieng
+#15  $50000  mean  271.5  p90  313.1  p98  341.7  own  107%  PG: Coby White | SG: Cedric Coward | SF: Naji Marshall | PF: Julius Randle | C: Karl-Anthony Towns | G: Marcus Smart | F: Kel'el Ware | UTIL: PJ Washington
+#16  $49900  mean  268.6  p90  310.1  p98  337.8  own  105%  PG: Kevin Porter Jr. | SG: Josh Hart | SF: AJ Dybantsa | PF: Giannis Antetokounmpo | C: Karl-Anthony Towns | G: Marcus Smart | F: Mikal Bridges | UTIL: Ousmane Dieng
+#17  $50000  mean  264.5  p90  306.2  p98  334.9  own   84%  PG: Anthony Black | SG: Cedric Coward | SF: Kevin Durant | PF: Julius Randle | C: Joel Embiid | G: Kevin Porter Jr. | F: Mikal Bridges | UTIL: Marcus Smart
+#18  $50000  mean  263.6  p90  305.0  p98  334.5  own   79%  PG: Coby White | SG: Anthony Black | SF: Mikal Bridges | PF: Julius Randle | C: Joel Embiid | G: Kevin Porter Jr. | F: Ousmane Dieng | UTIL: Bam Adebayo
+#19  $50000  mean  263.1  p90  304.3  p98  330.6  own   77%  PG: Coby White | SG: Cedric Coward | SF: AJ Dybantsa | PF: Kel'el Ware | C: Joel Embiid | G: Kevin Porter Jr. | F: Mikal Bridges | UTIL: Goga Bitadze
+#20  $49900  mean  260.0  p90  302.0  p98  330.5  own   73%  PG: Tyler Herro | SG: Cedric Coward | SF: Mikal Bridges | PF: Julius Randle | C: Kel'el Ware | G: Anthony Black | F: Ousmane Dieng | UTIL: Moussa Diabate
+
+--- stderr ---
+107 DK players without a projection (treated as 0): Cade Cunningham, Cameron Boozer, Paolo Banchero, Kawhi Leonard, Ty Jerome, Jaylen Brown, Kon Knueppel, Trey Murphy III, Jalen Duren, Caleb Wilson, Jimmy Butler, Payton Pritchard ...
+game lines: 281 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-14/lines.csv
+NBA live: 80 candidates from 80 solves (pool 93)
+NBA live: 20 lineups (11 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-14/lineups.csv

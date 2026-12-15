@@ -1,0 +1,153 @@
+name,team,minutes,pts,reb,ast,fg3,stl,blk,tov,dk
+Jayson Tatum,BOS,38.0,36,6,11,5,1,0,6,63.0
+Mitchell Robinson,BOS,28.0,7,7,0,0,1,2,2,20.75
+Derrick White,BOS,36.0,22,0,4,3,1,0,2,30.5
+Ron Harper Jr.,BOS,13.0,6,1,0,2,0,0,0,8.25
+Jordan Walsh,BOS,13.0,5,3,1,1,1,0,0,12.75
+Sam Hauser,BOS,30.0,16,3,3,4,0,1,0,28.25
+Amari Williams,BOS,3.0,0,0,0,0,0,0,1,-0.5
+Luka Garza,BOS,17.0,2,3,1,0,0,0,1,6.75
+Mike Conley,BOS,15.0,6,1,5,2,0,0,1,15.25
+Baylor Scheierman,BOS,30.0,12,5,3,4,1,0,3,25.25
+Hugo Gonzalez,BOS,17.0,3,6,0,0,0,0,0,10.5
+Dillon Mitchell,BOS,0.0,0,0,0,0,0,0,0,0.0
+Chris Cenac Jr.,BOS,0.0,0,0,0,0,0,0,0,0.0
+Devin Carter,BOS,0.0,0,0,0,0,0,0,0,0.0
+Julius Randle,BKN,32.0,26,8,4,2,0,0,6,40.0
+Trey Murphy III,BKN,34.0,12,4,3,2,0,0,2,21.5
+Danny Wolf,BKN,32.0,8,6,4,2,0,0,3,21.0
+Day'Ron Sharpe,BKN,27.0,13,9,1,1,2,1,0,32.25
+Mikel Brown Jr.,BKN,30.0,18,5,4,4,0,0,3,30.75
+Josh Minott,BKN,8.0,3,0,0,1,1,0,0,5.5
+Noah Clowney,BKN,28.0,9,3,2,2,1,2,1,22.25
+Tyler Bilodeau,BKN,5.0,0,2,0,0,0,0,0,2.5
+Chaney Johnson,BKN,9.0,3,1,1,1,0,0,1,5.75
+Jordan Poole,BKN,8.0,3,1,2,1,0,0,0,7.75
+Keon Ellis,BKN,10.0,0,1,0,0,0,0,1,0.75
+Egor Demin,BKN,17.0,10,0,4,2,1,0,2,18.0
+RJ Barrett,TOR,29.0,16,2,5,2,1,0,3,27.5
+Scottie Barnes,TOR,35.0,24,14,6,0,2,0,2,55.0
+Jakob Poeltl,TOR,33.0,14,13,1,0,1,2,1,38.75
+Immanuel Quickley,TOR,33.0,12,5,11,1,0,0,1,36.25
+Ja'Kobe Walter,TOR,36.0,21,6,1,3,0,0,1,31.0
+Jamison Battle,TOR,17.0,7,4,1,1,0,0,0,14.0
+Allen Graves,TOR,13.0,0,3,0,0,0,0,0,3.75
+Nate Bittle,TOR,7.0,2,1,0,0,0,0,2,2.25
+Jamal Shead,TOR,20.0,9,1,3,1,1,0,2,16.25
+Alijah Martin,TOR,17.0,5,4,1,1,1,0,0,14.0
+Kyle Anderson,TOR,0.0,0,0,0,0,0,0,0,0.0
+Collin Murray-Boyles,TOR,0.0,0,0,0,0,0,0,0,0.0
+Aday Mara,OKC,33.0,17,12,4,0,0,4,1,47.0
+Alex Caruso,OKC,30.0,11,7,4,1,1,0,1,27.75
+Shai Gilgeous-Alexander,OKC,36.0,32,1,4,0,2,0,2,42.25
+Jared McCain,OKC,30.0,17,2,3,4,1,0,1,27.5
+Ajay Mitchell,OKC,35.0,14,5,3,1,2,1,1,30.75
+Jaylin Williams,OKC,15.0,4,5,1,0,1,0,3,12.25
+Kenrich Williams,OKC,25.0,6,6,2,1,0,0,0,17.0
+Nique Clifford,OKC,3.0,0,0,0,0,0,0,0,0.0
+Nikola Topic,OKC,9.0,4,1,0,0,0,0,0,5.25
+Bennett Stirtz,OKC,24.0,11,3,1,3,0,0,0,17.75
+Brooks Barnhizer,OKC,0.0,0,0,0,0,0,0,0,0.0
+Isaiah Hartenstein,OKC,0.0,0,0,0,0,0,0,0,0.0
+Duncan Robinson,DET,32.0,18,3,2,3,1,0,2,27.25
+John Collins,DET,33.0,19,9,2,2,2,2,1,41.75
+Isaiah Joe,DET,32.0,5,3,4,1,0,1,3,15.75
+Ausar Thompson,DET,30.0,9,8,2,0,0,5,4,30.0
+Daniss Jenkins,DET,33.0,23,2,4,5,1,0,2,35.0
+Tolu Smith,DET,21.0,6,8,4,0,0,1,0,24.0
+Ronald Holland II,DET,19.0,5,5,2,0,1,0,1,15.75
+Isaac Jones,DET,0.0,0,0,0,0,0,0,0,0.0
+Kevin Huerter,DET,25.0,10,1,2,2,0,2,3,17.75
+Elijah Harkless,DET,0.0,0,0,0,0,0,0,0,0.0
+Chaz Lanier,DET,0.0,0,0,0,0,0,0,0,0.0
+Ebuka Okorie,DET,15.0,13,1,1,0,1,0,0,17.75
+Pascal Siakam,IND,30.0,19,5,3,2,2,2,1,38.25
+Ivica Zubac,IND,36.0,28,16,3,0,0,0,1,53.5
+Andrew Nembhard,IND,38.0,11,3,10,3,1,0,4,32.75
+Aaron Nesmith,IND,34.0,32,6,3,6,0,0,0,47.0
+Braden Smith,IND,9.0,2,3,1,0,1,1,1,10.75
+Larry Nance Jr.,IND,10.0,0,0,2,0,1,0,0,5.0
+Obi Toppin,IND,18.0,9,4,3,1,3,0,1,24.5
+Jalen Slawson,IND,14.0,5,2,0,1,0,0,0,8.0
+Jay Huff,IND,2.0,0,0,0,0,0,0,0,0.0
+T.J. McConnell,IND,18.0,8,3,2,0,2,0,2,17.75
+Kelly Oubre Jr.,IND,31.0,8,4,2,2,2,3,1,26.5
+Jarace Walker,IND,0.0,0,0,0,0,0,0,0,0.0
+Tyrese Haliburton,IND,0.0,0,0,0,0,0,0,0,0.0
+Kevin Durant,HOU,38.0,26,3,6,1,1,1,1,42.75
+Jabari Smith Jr.,HOU,34.0,9,9,1,0,1,0,1,23.25
+Alperen Sengun,HOU,33.0,18,8,11,0,1,0,6,45.0
+Fred VanVleet,HOU,34.0,3,1,7,1,5,0,1,24.75
+Amen Thompson,HOU,38.0,31,7,1,2,0,1,0,44.25
+Tari Eason,HOU,23.0,10,4,1,0,0,0,3,15.0
+Clint Capela,HOU,4.0,0,0,0,0,0,2,0,4.0
+Marcus Smart,HOU,23.0,10,3,3,1,1,0,1,20.25
+Reed Sheppard,HOU,13.0,0,0,2,0,0,1,0,5.0
+Jae'Sean Tate,HOU,0.0,0,0,0,0,0,0,0,0.0
+Isaiah Crawford,HOU,0.0,0,0,0,0,0,0,0,0.0
+Steven Adams,HOU,0.0,0,0,0,0,0,0,0,0.0
+Bogdan Bogdanovic,HOU,0.0,0,0,0,0,0,0,0,0.0
+Bruce Thornton,HOU,0.0,0,0,0,0,0,0,0,0.0
+Jalen Smith,CHI,24.0,4,10,4,0,1,0,0,24.5
+Isaac Okoro,CHI,28.0,18,7,2,3,0,0,1,30.75
+Matas Buzelis,CHI,37.0,18,8,2,3,0,2,4,34.5
+Buddy Hield,CHI,18.0,14,3,1,4,0,0,1,20.75
+Josh Giddey,CHI,26.0,9,3,11,1,0,0,3,28.25
+Patrick Williams,CHI,16.0,3,0,2,1,1,0,1,8.0
+Noa Essengue,CHI,15.0,4,3,1,0,1,0,1,10.75
+Nic Claxton,CHI,24.0,15,5,0,0,1,1,1,24.75
+Tre Jones,CHI,25.0,11,0,5,0,1,0,5,18.0
+Jordan Hawkins,CHI,28.0,19,1,0,3,3,0,0,27.75
+Zach Collins,CHI,0.0,0,0,0,0,0,0,0,0.0
+Drew Peterson,CHI,0.0,0,0,0,0,0,0,0,0.0
+Dailyn Swain,CHI,0.0,0,0,0,0,0,0,0,0.0
+Brandon Ingram,LAC,41.0,22,6,6,1,0,1,3,39.5
+Derrick Jones Jr.,LAC,32.0,16,3,0,4,1,0,1,23.25
+Rui Hachimura,LAC,33.0,14,8,1,2,1,1,1,30.0
+Brook Lopez,LAC,27.0,0,2,2,0,1,0,0,7.5
+Darius Garland,LAC,38.0,28,4,7,1,1,0,8,42.0
+Isaiah Jackson,LAC,25.0,6,6,2,0,2,0,1,20.0
+Baba Miller,LAC,0.0,0,0,0,0,1,0,0,2.0
+Kris Dunn,LAC,14.0,4,0,1,0,0,0,1,5.0
+Max Strus,LAC,24.0,3,9,1,1,1,0,2,17.25
+Kobe Sanders,LAC,14.0,6,3,1,2,1,0,1,13.75
+Keaton Wagler,LAC,17.0,7,2,3,1,1,0,1,16.0
+Jalen Pickett,LAC,0.0,0,0,0,0,0,0,0,0.0
+Gradey Dick,LAC,0.0,0,0,0,0,0,0,0,0.0
+Harrison Barnes,SA,19.0,4,2,1,0,1,0,1,9.5
+Julian Champagnie,SA,30.0,2,4,0,0,0,0,0,7.0
+Victor Wembanyama,SA,39.0,46,15,8,2,3,3,2,90.25
+Devin Vassell,SA,38.0,12,5,1,2,3,0,2,25.75
+Stephon Castle,SA,40.0,17,6,6,1,2,1,4,38.0
+Tobias Harris,SA,15.0,6,4,1,1,1,1,2,16.0
+Carter Bryant,SA,31.0,6,6,2,1,1,0,1,18.5
+Luke Kornet,SA,11.0,0,0,1,0,0,0,0,1.5
+Tarris Reed Jr.,SA,3.0,0,1,0,0,0,0,0,1.25
+Jordan McLaughlin,SA,15.0,1,2,3,0,0,0,2,7.0
+Ja'Kobi Gillespie,SA,24.0,17,1,2,5,5,1,1,35.25
+David Jones Garcia,SA,0.0,0,0,0,0,0,0,0,0.0
+Michael Porter Jr.,NO,34.0,28,7,1,3,1,0,1,41.25
+Zion Williamson,NO,35.0,23,3,3,0,0,3,4,35.25
+Yves Missi,NO,19.0,8,10,2,0,0,2,0,27.5
+Jalen Green,NO,26.0,4,3,2,0,2,1,2,15.75
+Jeremiah Fears,NO,23.0,12,5,4,2,0,1,2,26.25
+Herbert Jones,NO,24.0,8,3,1,1,2,0,1,17.25
+Saddiq Bey,NO,16.0,7,3,2,1,0,0,0,14.25
+Trendon Watford,NO,11.0,5,3,1,1,0,1,1,12.25
+Derik Queen,NO,28.0,14,10,5,0,1,2,2,40.5
+Bryce McGowens,NO,23.0,13,2,3,2,3,0,1,26.5
+DeAndre Jordan,NO,0.0,0,0,0,0,0,0,0,0.0
+Terance Mann,NO,0.0,0,0,0,0,0,0,0,0.0
+Domantas Sabonis,SAC,19.0,6,7,1,0,0,2,2,19.25
+De'Andre Hunter,SAC,34.0,14,2,1,3,1,0,2,20.5
+Leaky Black,SAC,19.0,1,4,4,0,0,3,0,18.0
+Zach LaVine,SAC,32.0,20,8,3,3,1,1,2,39.0
+Darius Acuff Jr.,SAC,38.0,36,5,5,7,2,0,3,55.75
+Precious Achiuwa,SAC,25.0,8,6,0,0,0,0,1,15.0
+Dylan Cardwell,SAC,5.0,2,0,0,0,1,0,1,3.5
+Maxime Raynaud,SAC,24.0,16,6,5,2,0,1,2,33.0
+Gabe Vincent,SAC,15.0,0,4,1,0,0,1,3,7.0
+Malik Monk,SAC,8.0,0,0,0,0,0,0,1,-0.5
+Daeqwon Plowden,SAC,2.0,5,1,0,0,0,0,0,6.25
+Emanuel Sharp,SAC,19.0,2,1,1,0,1,1,1,8.25
+Alex Karaban,SAC,0.0,0,0,0,0,0,0,0,0.0

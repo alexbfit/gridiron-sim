@@ -1,0 +1,7 @@
+{
+  "about": "Forward tests for the weekly learning loop (jobs/learn.py). A research track adds a challenger here when a lab result looks good; the loop scores it ONLY on weeks on or after from_week (YYYYWW), so the weeks it was tuned on never count. When it has >= 5 forward weeks and passes the accuracy and contest gates, the loop proposes it in a PR. params override the live knobs: ext_sim, missing {POS: factor}, calib {POS: [a, b]}.",
+  "challengers": [
+    {"name": "props-weight-0.90", "why": "walk-forward fit on 2026 wk 3-13 lands on 0.90 (flat 0.75-1.0 per the projections track)", "from_week": 202614, "params": {"ext_sim": 0.90}},
+    {"name": "rb-missing-0.55", "why": "no-market RB discount: walk-forward fit 0.55 vs live 0.80, better in 5 of 7 held-out weeks but t 0.4", "from_week": 202614, "params": {"missing": {"RB": 0.55}}}
+  ]
+}

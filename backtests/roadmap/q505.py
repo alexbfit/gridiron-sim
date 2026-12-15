@@ -1,0 +1,43 @@
+"""Q505 (q508 copy with exposure caps .35/.5/.65/none): k3 vs p999 vs pb1.25, 5 seeds, top-100 metric. Q498: top-end grader on the biggest $3 20-max main room per slate (the PA, 100K+ where it exists). Props means, avg pools, seeds x 3 draw sets.
+Ranking arms: k3/k4/k5 (mean + k sd), p99/p999 (sim quantiles), pb_r (P(sim > r x pool max mean), r grid; r fit on one year, held out on the other).
+Per arm row: t3x4+8 20 actual points, real 1st/10th scores, per-entry sim P(beat real 10th / 1st) (proxy only), prize and field pct."""
+import os, sys, glob, pickle, numpy as np, pandas as pd
+from multiprocessing import Pool
+from q279 import selc, board, prize, d
+from q424 import pct
+SEEDS = [int(x) for x in (sys.argv[1] if len(sys.argv) > 1 else "7,11,13").split(",")]
+I = np.arange(20); T38 = np.r_[np.tile(I[:3], 4), I[3:11]]; RG = (1.25,)
+def job(f):
+    lab = pickle.load(open(f, "rb")); rows = []; dd, pdir = "/mnt/project-files/research/t375/draws", "/home/user/t375p/pools"
+    cid = str(lab["cid"]); P = lab["P"]; keys = list(P); pos_ = {k: j for j, k in enumerate(keys)}; me = d[d.contest_id == cid]
+    if not len(me) or not os.path.exists(f"{dd}/draws_{cid}.npz"): return rows
+    z = np.load(f"{dd}/draws_{cid}.npz"); assert list(z["ids"]) == keys
+    rooms = d[(d.slate_id == me.slate_id.iloc[0]) & (d.max_per_user == 20) & (d.entry_fee == 3)]
+    bds = sorted([b for b in (board(c) for c in rooms.contest_id) if len(b[0]) >= 100], key=lambda b: -len(b[0]))
+    if not bds: return rows
+    pts, pay = bds[0]; first, tenth = pts[0], pts[9]
+    act = lambda i: (P[i].get("act_fix") if P[i].get("act_fix") is not None else P[i]["act"]) or 0
+    X0 = np.stack([np.asarray(lab["X"][k]["ss"], np.float32) for k in keys]); ppm = np.array([float(np.mean(lab["X"][k]["props"])) for k in keys])
+    D = {"d0": X0, "d1": z["ss2"].T.astype(np.float32), "d2": z["ss3"].T.astype(np.float32)}
+    for s in SEEDS:
+        g = f"{pdir}/genlab_{cid}_{s}_400_avg{os.environ.get('PT', '')}.pkl"
+        if not os.path.exists(g): continue
+        L = [tuple(c) for c in pickle.load(open(g, "rb"))["cands"]]; Lj = np.array([[pos_[i] for i in c] for c in L]); A = np.array([sum(act(i) for i in c) for c in L])
+        for dn, Xd in D.items():
+            X = Xd * (ppm / np.maximum(Xd.mean(1), 1e-6))[:, None]; T = sum(X[Lj[:, c]] for c in range(9)).T
+            m, sd = T.mean(0), T.std(0); mx = m.max(); q = np.quantile(T, [.99, .999], axis=0)
+            SC = {"k3": m + 3 * sd, "p999": q[1]}
+            for r in RG: SC[f"pb{r}"] = (T > r * mx).mean(0) + 1e-9 * m
+            for (arm0, sc), cp in [(x, c) for x in SC.items() for c in (.35, .5, .65, 1.0)]:
+                arm = f"{arm0}_c{cp}"
+                k50 = selc(L, sc, 50, cap=cp)
+                if len(k50) < 20: continue
+                ix = np.array(k50[:20])[T38]; a = A[ix]
+                rows.append(dict(yr=str(lab["date"])[:4], date=str(lab["date"]), cid=cid, n=len(pts), seed=s, draw=dn, arm=arm, first=first, tenth=tenth, h100=pts[99], h1k=pts[999], mx=mx, a=a,
+                                 pb10=(T[:, ix] > tenth).mean(0), pb1=(T[:, ix] > first).mean(0), prize=prize(a, pts, pay).sum(), mp=pct(a, pts).mean()))
+    return rows
+if __name__ == "__main__":
+    rows = []
+    with Pool(int(os.environ.get("NP", 2))) as p:
+        for r in p.imap_unordered(job, sorted(glob.glob("/home/user/t375b/labs/lab_*.pkl"))): rows += r
+    pd.DataFrame(rows).to_pickle(os.environ.get("OUT", "/home/user/q182/q498.pkl")); print("rows", len(rows))

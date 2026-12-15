@@ -1,0 +1,5 @@
+Sundays 68, rooms per Sunday 5.0, lab room mean 1.32
+N  4: lab median +26% p10 -37% | half-edge median +10% | no-edge median -17%; P(no-edge ROI < lab p10) = 0.29, P(half-edge < lab p10) = 0.14
+N  8: lab median +29% p10 -18% | half-edge median +13% | no-edge median -15%; P(no-edge ROI < lab p10) = 0.45, P(half-edge < lab p10) = 0.17
+N 16: lab median +31% p10 -4% | half-edge median +15% | no-edge median -14%; P(no-edge ROI < lab p10) = 0.69, P(half-edge < lab p10) = 0.22
+N 32: lab median +32% p10 +6% | half-edge median +15% | no-edge median -14%; P(no-edge ROI < lab p10) = 0.90, P(half-edge < lab p10) = 0.31

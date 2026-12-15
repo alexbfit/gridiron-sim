@@ -88,7 +88,9 @@ def board_players(pool, adp, snake=None):
         if i in seen:
             i = -1
         seen.add(i)
-        out.append((i, r["name"], r["pos"], r["team"], r["opp"], r["status"]))
+        # our resolved tag where we have numbers (DraftKings' raw one can be a stale IR over an official Q, PR 45)
+        st = r["status"] if i < 0 else str(pool["status"][i] or "")
+        out.append((i, r["name"], r["pos"], r["team"], r["opp"], st))
     return out, np.arange(1, len(out) + 1, dtype=np.float64)
 
 
@@ -129,10 +131,17 @@ def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=
     if snake:
         log(f"  board lists all {len(listed)} DraftKings players; {len(missing)} without our numbers"
             + (f": {', '.join(missing[:12])}{' ...' if len(missing) > 12 else ''}" if missing else ""))
+    # The field does not draft a player who is out: real drafters see DraftKings' tag. Without this the simulated
+    # rooms spent picks on zeroed players, which lowered the lines and moved everyone else down the board.
+    fadp = np.asarray(adp, dtype=np.float64).copy()
+    gone = np.flatnonzero(np.asarray(pool.get("play", np.ones(P))) <= 0)
+    fadp[gone] = fadp.max() + 1000.0 + np.arange(len(gone))
+    if len(gone):
+        log(f"  field skips {len(gone)} players who are out: {', '.join(str(pool['name'][i]) for i in gone[:8])}{' ...' if len(gone) > 8 else ''}")
     rooms_out = []
     for T in pods:
         fmt = br.Format(T, br.FORMATS["dk"]["slots"], "dk")
-        ro = br.draft_rooms(pool, adp, fmt, int(np.ceil(field_size / T)), np.random.default_rng(seed + T),
+        ro = br.draft_rooms(pool, fadp, fmt, int(np.ceil(field_size / T)), np.random.default_rng(seed + T),
                             noise=eng.FIELD["noise"], stack_pull=eng.FIELD["stack_pull"])
         field = br.field_report(pool, ro, fmt, contest)
         flat = np.sort(local[ro.reshape(-1, fmt.rounds)], axis=1)

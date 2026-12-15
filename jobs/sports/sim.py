@@ -9,12 +9,30 @@ measured on the archive itself (jobs/sports/corr_est.py):
   MLB   hitters of one team +.12 (adjacent batting-order spots +.15), hitter vs the opposing pitcher -.05
   NHL   same even-strength line F-F +.25 / D-F +.06 / D-D +.08, same team skaters +.03..+.05, G vs opposing skaters -.2 (F) / -.14 (D)
   TEN / MMA   opponents -.85 / -.80 (one wins)        LOL  teammates +.58, players vs the opposing TEAM slot -.5
-  F1    teammates +.15                                NBA / WNBA / CBB / CFB  ~0 (measured -.01..+.03; not modelled)
+  F1    teammates +.15                                WNBA / CBB / CFB  ~0 (measured -.01..+.03; not modelled)
+  NBA   ~0 by default. Optional (ctx > 0): role table NBA_CTX (below): pairs by team (same / opponent) x role (S = top-3 projection on his team,
+        R = 4th-6th, B = the rest) x the game's closing |spread| (close <= 4, mid <= 8, big). Measured as copula
+        correlations of SaberSim quantile-curve normal scores on the 2024-25 archive (backtests/nba/copula.py):
+        same-team bench vs star -.11, bench vs rotation -.07, opponents' stars +.02 and opponents' benches +.05
+        (minutes trade-offs: one side's starters sitting is the bench's gain). Replicated on 2025-26; the |spread|
+        gradient and the game total (pace) showed no stable pair effect, so the table is flat across spreads.
+        Real-field backtest (backtest.py ctx1_* modes): neutral on 2024-25 (119 slates) and slightly worse on the
+        2025-26 + 2026-27 hold-out (212 slates, 20-max prize/cost -0.35 +- 0.21 vs the live build), so it is OFF.
   UFL / NFL   DST vs the opposing offense -.15; NFL QB with his own pass catchers +.3 (from the NFL engine)
+
+NBA game shock (2026-12-12, research/nba/gameshock/): opposing stars boom together more than independent draws allow
+(real field lineups beat the independent sim's q99.9 6x too often). Per game and draw, with probability NBA_SHOCK_P a
+shootout/overtime shock lifts the latent normal of each team's top-3 projected players by NBA_SHOCK_D (next 3: x0.6,
+bench: 0). Uniforms come from the mixture CDF, so every player's marginal (and mean) is unchanged; only joint tails move.
+Replay of the live NBA builder on 239 5+ game slates, 5 seeds + re-draw control: biggest-GPP top-1% 1.64 -> 2.15%
+(2024-25) and 1.19 -> 1.68% (2025-27 hold-out); <= 4-game slates and NBA Showdown rank by mean and are unaffected.
+Env SIM_NBA_SHOCK=0 turns it off.
 
 sim_matrix(slate, n) -> (idx array of simulated players, draws[n_players, n]) ; players with proj 0 are skipped.
 """
 from __future__ import annotations
+
+import os
 
 import numpy as np
 
@@ -37,7 +55,53 @@ def _bucket(sport, p):
     return "X"
 
 
-def corr_matrix(sport: str, ps: list[dict]) -> np.ndarray:
+# NBA: (same team?, sorted role pair) -> correlation at |spread| close / mid / big. Fitted on 2024-25 only.
+# The per-bucket 2024-25 values differed (e.g. opposing stars -.02 / +.02 / +.06), but on the 2025-26 hold-out the
+# spread gradient did not repeat (opposing stars +.06 / +.04 / +.05) while the role pattern did, so every bucket now
+# carries the 2024-25 average. Keep the shape: re-split it if a later season shows a stable gradient.
+NBA_CTX = {
+    (True, "SS"): (0.04, 0.04, 0.04), (True, "RS"): (-0.02, -0.02, -0.02), (True, "BS"): (-0.11, -0.11, -0.11),
+    (True, "RR"): (-0.03, -0.03, -0.03), (True, "BR"): (-0.07, -0.07, -0.07), (True, "BB"): (0.03, 0.03, 0.03),
+    (False, "SS"): (0.02, 0.02, 0.02), (False, "RS"): (0.00, 0.00, 0.00), (False, "BS"): (-0.06, -0.06, -0.06),
+    (False, "RR"): (0.00, 0.00, 0.00), (False, "BR"): (-0.02, -0.02, -0.02), (False, "BB"): (0.05, 0.05, 0.05),
+}
+SPREAD_CUTS = (4.0, 8.0)
+
+
+def nba_roles(ps: list[dict]) -> list[str]:
+    """S / R / B by projection rank inside each team (top 3 / 4-6 / rest)."""
+    by = {}
+    for k, p in enumerate(ps):
+        by.setdefault(p["team"], []).append(k)
+    role = ["B"] * len(ps)
+    for ks in by.values():
+        for r, k in enumerate(sorted(ks, key=lambda k: -ps[k]["proj"])):
+            role[k] = "S" if r < 3 else ("R" if r < 6 else "B")
+    return role
+
+
+def _nba_ctx(ps: list[dict], R: np.ndarray, same_team: np.ndarray, opp_m: np.ndarray, table: dict, scale: float = 1.0) -> None:
+    role = nba_roles(ps)
+    sb = []
+    for p in ps:
+        sp = p.get("spread")
+        sb.append(1 if sp is None else (0 if abs(sp) <= SPREAD_CUTS[0] else (1 if abs(sp) <= SPREAD_CUTS[1] else 2)))
+    n = len(ps)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if same_team[i, j]:
+                key = (True, "".join(sorted(role[i] + role[j])))
+            elif opp_m[i, j]:
+                key = (False, "".join(sorted(role[i] + role[j])))
+            else:
+                continue
+            v = table.get(key)
+            if v:
+                R[i, j] = R[j, i] = scale * v[sb[i]]
+
+
+def corr_matrix(sport: str, ps: list[dict], ctx: float = 0.0) -> np.ndarray:
+    """ctx scales the NBA role table NBA_CTX (0 = off, the default: it did not improve real-field results)."""
     n = len(ps)
     R = np.eye(n, dtype=np.float64)
     if n < 2:
@@ -78,6 +142,8 @@ def corr_matrix(sport: str, ps: list[dict]) -> np.ndarray:
         R[opp_m & ((G[:, None] & F[None, :]) | (F[:, None] & G[None, :]))] = -0.20
         R[opp_m & ((G[:, None] & D[None, :]) | (D[:, None] & G[None, :]))] = -0.14
         R[opp_m & G[:, None] & G[None, :]] = -0.30
+    elif sport == "NBA" and ctx:
+        _nba_ctx(ps, R, same_team, opp_m, NBA_CTX, float(ctx))
     elif sport == "LOL":
         P = b == "P"; T = b == "TEAM"
         R[same_team & P[:, None] & P[None, :]] = 0.58
@@ -97,6 +163,34 @@ def corr_matrix(sport: str, ps: list[dict]) -> np.ndarray:
     dup = (base[:, None] == base[None, :])
     R[dup] = 1.0
     return R
+
+
+NBA_SHOCK_P, NBA_SHOCK_D = 0.08, 1.5
+NBA_SHOCK_ROLE = (1.0, 0.6, 0.0)      # top-3 projected on the team, 4th-6th, rest
+
+
+def _shock_weights(ps: list[dict]) -> tuple[np.ndarray, list[np.ndarray]]:
+    """Per-row shock weight (by the base player's projection rank on his team) and row groups per game."""
+    base_proj = {}
+    for p in ps:
+        v = p["proj"] / 1.5 if p.get("cpt") else p["proj"]
+        if not p.get("cpt") or p["base"] not in base_proj:
+            base_proj[p["base"]] = v
+    team_of = {p["base"]: p["team"] or "" for p in ps}
+    by_team = {}
+    for b, t in team_of.items():
+        by_team.setdefault(t, []).append(b)
+    role = {}
+    for t, bs in by_team.items():
+        for j, b in enumerate(sorted(bs, key=lambda b: -base_proj[b])):
+            role[b] = NBA_SHOCK_ROLE[0 if j < 3 else 1 if j < 6 else 2] if t else 0.0
+    w = np.array([role[p["base"]] for p in ps]) * NBA_SHOCK_D
+    games = {}
+    for k, p in enumerate(ps):
+        g = p.get("game") or ("@".join(sorted([p["team"], p["opp"]])) if p.get("team") and p.get("opp") else "")
+        if g:
+            games.setdefault(g, []).append(k)
+    return w, [np.array(ks) for ks in games.values()]
 
 
 def _norm_cdf(z: np.ndarray) -> np.ndarray:
@@ -131,17 +225,25 @@ def quantile_curve(p: dict) -> tuple[np.ndarray, np.ndarray]:
     return probs, vals
 
 
-def sim_matrix(slate: dict, n: int = 10000, seed: int | None = None, players: list[dict] | None = None):
+def sim_matrix(slate: dict, n: int = 10000, seed: int | None = None, players: list[dict] | None = None, ctx: float = 0.0):
     """Correlated score draws for every projected player. Returns (players_simulated, draws[np, n], mean_shift)."""
     rng = np.random.default_rng(seed)
     ps = players if players is not None else [p for p in slate["players"] if p["proj"] > 0]
     if not ps:
         return ps, np.zeros((0, n), dtype=np.float32)
-    R = corr_matrix(slate["sport"], ps)
+    R = corr_matrix(slate["sport"], ps, ctx=ctx)
     L = _chol(R)
     # one normal per BASE player so CPT rows reuse their driver's / player's draw exactly
     Z = L @ rng.standard_normal((len(ps), n))
-    U = _norm_cdf(Z)
+    if slate["sport"] == "NBA" and NBA_SHOCK_P > 0 and os.environ.get("SIM_NBA_SHOCK", "1") != "0":
+        w, groups = _shock_weights(ps)
+        J = np.zeros((len(ps), n))
+        for ks in groups:
+            J[ks] = (rng.random(n) < NBA_SHOCK_P)[None, :]
+        X = Z + J * w[:, None]
+        U = (1 - NBA_SHOCK_P) * _norm_cdf(X) + NBA_SHOCK_P * _norm_cdf(X - w[:, None])
+    else:
+        U = _norm_cdf(Z)
     out = np.empty((len(ps), n), dtype=np.float32)
     for k, p in enumerate(ps):
         probs, vals = quantile_curve(p)

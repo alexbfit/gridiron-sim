@@ -1,0 +1,296 @@
+# NBA late news 2026-12-14
+
+DK status changes for our slate (info-only; swaps are suggestions, untested).
+
+- 05:00 PM first snapshot: 281 players, 43 Out, 13 questionable
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 4 PF: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 5 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 6 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 4 PF: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 5 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 6 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 4 PF: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 5 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 6 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 05:40 PM Jalen Duren (DET) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 05:40 PM Collin Murray-Boyles (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Tolu Smith +3.9, Ebuka Okorie +2.8, Ronald Holland II +2.7, Ausar Thompson +2.7
+  - re-projection: Scottie Barnes +5.5, Immanuel Quickley +4.3, Allen Graves +4.2, Jamison Battle +3.5
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 4 PF: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 5 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 6 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 4 PF: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 5 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 6 F: Javonte Green -> Ousmane Dieng ($4000, proj 26.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 06:10 PM Kyrie Irving (DAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+- 06:10 PM Moussa Cisse (DAL) status: 'Q' -> ''
+  - re-projection: Max Christie +3.5, Cooper Flagg +3.2, Zaccharie Risacher +2.9, Santi Aldama +2.8
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 06:20 PM Kyshawn George (WAS) status: 'Q' -> ''
+- 06:20 PM Dominick Barlow (PHI) status: 'Q' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 06:41 PM Scottie Barnes (TOR) starting: '' -> 'Starter'
+- 06:41 PM Jalen Brunson (NYK) status: 'Q' -> ''
+- 06:41 PM Joel Embiid (PHI) status: 'Q' -> ''
+- 06:41 PM Julius Randle (BKN) starting: '' -> 'Starter'
+- 06:41 PM Immanuel Quickley (TOR) starting: '' -> 'Starter'
+- 06:41 PM Naz Reid (CHA) starting: '' -> 'Starter'
+- 06:41 PM Brandon Miller (CHA) starting: '' -> 'Starter'
+- 06:41 PM Day'Ron Sharpe (BKN) starting: '' -> 'Starter'
+- 06:41 PM Coby White (CHA) starting: '' -> 'Starter'
+- 06:41 PM Jakob Poeltl (TOR) starting: '' -> 'Starter'
+- 06:41 PM Moussa Diabate (CHA) starting: '' -> 'Starter'
+- 06:41 PM Mikel Brown Jr. (BKN) starting: '' -> 'Starter'
+- 06:41 PM Danny Wolf (BKN) starting: '' -> 'Starter'
+- 06:41 PM Grayson Allen (CHA) starting: '' -> 'Starter'
+- 06:41 PM Ja'Kobe Walter (TOR) starting: '' -> 'Starter'
+- 06:41 PM Noah Clowney (BKN) starting: '' -> 'Starter'
+- 06:41 PM Jamison Battle (TOR) starting: '' -> 'Starter'
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 06:51 PM Joel Embiid (PHI) starting: '' -> 'Starter'
+- 06:51 PM Tyrese Maxey (PHI) starting: '' -> 'Starter'
+- 06:51 PM LeBron James (PHI) starting: '' -> 'Starter'
+- 06:51 PM Ausar Thompson (DET) starting: '' -> 'Starter'
+- 06:51 PM Desmond Bane (ORL) starting: '' -> 'Starter'
+- 06:51 PM Daniss Jenkins (DET) starting: '' -> 'Starter'
+- 06:51 PM VJ Edgecombe (PHI) starting: '' -> 'Starter'
+- 06:51 PM Jalen Suggs (ORL) starting: '' -> 'Starter'
+- 06:51 PM Wendell Carter Jr. (ORL) starting: '' -> 'Starter'
+- 06:51 PM Isaiah Joe (DET) starting: '' -> 'Starter'
+- 06:51 PM John Collins (DET) starting: '' -> 'Starter'
+- 06:51 PM Tristan da Silva (ORL) starting: '' -> 'Starter'
+- 06:51 PM Duncan Robinson (DET) starting: '' -> 'Starter'
+- 06:51 PM Goga Bitadze (ORL) starting: '' -> 'Starter'
+- 06:51 PM Kentavious Caldwell-Pope (PHI) starting: '' -> 'Starter'
+- 06:51 PM Gary Payton II (GSW) status: 'Q' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 08:30 PM Giannis Antetokounmpo (MIA) starting: '' -> 'Starter'
+- 08:30 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 08:30 PM Alperen Sengun (HOU) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 08:30 PM Anthony Davis (WAS) starting: '' -> 'Starter'
+- 08:30 PM Karl-Anthony Towns (NYK) starting: '' -> 'Starter'
+- 08:30 PM Jalen Brunson (NYK) starting: '' -> 'Starter'
+- 08:30 PM Yaxel Lendeborg (GSW) starting: '' -> 'Starter'
+- 08:30 PM Stephen Curry (GSW) starting: '' -> 'Starter'
+- 08:30 PM Bam Adebayo (MIA) starting: '' -> 'Starter'
+- 08:30 PM Josh Giddey (CHI) starting: '' -> 'Starter'
+- 08:30 PM Paul George (BOS) starting: '' -> 'Starter'
+- 08:30 PM Tyler Herro (MIL) starting: '' -> 'Starter'
+- 08:30 PM Kevin Durant (HOU) starting: '' -> 'Starter'
+- 08:30 PM Cedric Coward (MEM) starting: '' -> 'Starter'
+- 08:30 PM Trae Young (WAS) starting: '' -> 'Starter'
+- 08:30 PM Amen Thompson (HOU) starting: '' -> 'Starter'
+- 08:30 PM Davion Mitchell (MIA) starting: '' -> 'Starter'
+- 08:30 PM Brandin Podziemski (GSW) starting: '' -> 'Starter'
+- 08:30 PM Kel'el Ware (MIL) starting: '' -> 'Starter'
+- 08:30 PM Kyshawn George (WAS) starting: '' -> 'Starter'
+- 08:30 PM AJ Dybantsa (WAS) starting: '' -> 'Starter'
+- 08:30 PM Matas Buzelis (CHI) starting: '' -> 'Starter'
+- 08:30 PM OG Anunoby (NYK) starting: '' -> 'Starter'
+- 08:30 PM Ryan Rollins (MIL) starting: '' -> 'Starter'
+- 08:30 PM Jalen Smith (CHI) starting: '' -> 'Starter'
+- 08:30 PM Norman Powell (CHI) starting: '' -> 'Starter'
+- 08:30 PM Cam Spencer (MEM) starting: '' -> 'Starter'
+- 08:30 PM Derrick White (BOS) starting: '' -> 'Starter'
+- 08:30 PM Jabari Smith Jr. (HOU) starting: '' -> 'Starter'
+- 08:30 PM Josh Hart (NYK) starting: '' -> 'Starter'
+- 08:30 PM Mikal Bridges (NYK) starting: '' -> 'Starter'
+- 08:30 PM PJ Washington (DAL) starting: '' -> 'Starter'
+- 08:30 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 08:30 PM Neemias Queta (BOS) starting: '' -> 'Starter'
+- 08:30 PM Klay Thompson (MIA) starting: '' -> 'Starter'
+- 08:30 PM Zach Edey (MEM) starting: '' -> 'Starter'
+- 08:30 PM Draymond Green (GSW) status: 'Q' -> ''
+- 08:30 PM Draymond Green (GSW) starting: '' -> 'Starter'
+- 08:30 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
+- 08:30 PM Tari Eason (HOU) starting: '' -> 'Starter'
+- 08:30 PM Kris Murray (MEM) starting: '' -> 'Starter'
+- 08:30 PM Pelle Larsson (MIA) starting: '' -> 'Starter'
+- 08:30 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
+- 08:30 PM Gui Santos (GSW) starting: '' -> 'Starter'
+- 08:30 PM Jaylen Wells (MEM) starting: '' -> 'Starter'
+- 08:30 PM Sam Hauser (BOS) starting: '' -> 'Starter'
+- 08:30 PM Jordan Walsh (BOS) starting: '' -> 'Starter'
+- 08:30 PM Andre Drummond (NYK) status: 'Q' -> ''
+- 08:30 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+- 08:30 PM Marcus Smart (HOU) starting: '' -> 'Starter'
+- 08:30 PM Santi Aldama (DAL) starting: '' -> 'Starter'
+- 08:30 PM Nate Ament (MIL) starting: '' -> 'Starter'
+- 08:30 PM Caris LeVert (MIL) starting: '' -> 'Starter'
+  - re-projection: Reed Sheppard +11.4, Kevin Durant +9.7, Amen Thompson +9.3, Tari Eason +7.9
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 09:21 PM Jalen Brunson (NYK) status: '' -> 'Q' (P(play) ~0.80)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 09:30 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 09:30 PM Jalen Brunson (NYK) status: 'Q' -> ''
+- 09:30 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 09:30 PM Jaylen Brown (PHI) status: 'OUT' -> ''
+- 09:30 PM Dean Wade (PHI) status: 'OUT' -> ''
+- 09:30 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 09:30 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 09:30 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 09:30 PM Ariel Hukporti (PHI) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 09:40 PM RJ Barrett (TOR) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 09:40 PM Kon Knueppel (CHA) status: 'OUT' -> ''
+- 09:40 PM Collin Murray-Boyles (TOR) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 09:40 PM Trayce Jackson-Davis (TOR) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 4 PF: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 5 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 6 F: Javonte Green -> Naji Marshall ($4100, proj 27.4)
+    - lineup 8 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 9 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+    - lineup 10 F: Javonte Green -> Andrew Wiggins ($3900, proj 30.2)
+- 09:50 PM Cade Cunningham (DET) status: 'OUT' -> ''
+- 09:50 PM RJ Barrett (TOR) status: 'Q' -> ''
+- 09:50 PM Trey Murphy III (BKN) status: 'OUT' -> ''
+- 09:50 PM Jalen Duren (DET) status: 'OUT' -> ''
+- 09:50 PM Paul Reed (DET) status: 'OUT' -> ''
+- 09:50 PM Nolan Traore (BKN) status: 'OUT' -> ''
+- 09:50 PM Collin Murray-Boyles (TOR) status: 'Q' -> ''
+- 09:50 PM Javonte Green (DET) status: 'OUT' -> ''
+- 09:50 PM Moritz Wagner (BKN) status: 'OUT' -> ''
+- 09:50 PM Taurean Prince (DET) status: 'OUT' -> ''
+- 10:11 PM Jayson Tatum (BOS) status: 'OUT' -> ''
+- 10:11 PM Payton Pritchard (BOS) status: 'OUT' -> ''
+- 10:11 PM Mitchell Robinson (BOS) status: 'OUT' -> ''
+- 10:11 PM Tristan Vukcevic (WAS) status: 'OUT' -> ''
+- 10:11 PM Justin Champagnie (WAS) status: 'OUT' -> ''
+- 10:11 PM Jamir Watkins (WAS) status: 'OUT' -> ''
+- 10:41 PM Jayson Tatum (BOS) status: '' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Kyrie Irving (DAL) status: 'OUT' -> ''
+- 10:41 PM Caleb Wilson (CHI) status: 'OUT' -> ''
+- 10:41 PM Payton Pritchard (BOS) status: '' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Jaime Jaquez Jr. (MIL) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Kyle Kuzma (MIL) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Myles Turner (MIL) status: 'OUT' -> ''
+- 10:41 PM Mitchell Robinson (BOS) status: '' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Sergio de Larrea (DAL) status: 'OUT' -> ''
+- 10:41 PM Mohamed Diawara (NYK) status: '' -> 'Q' (P(play) ~0.80)
+- 10:41 PM Leonard Miller (CHI) status: 'OUT' -> ''
+- 10:41 PM Jett Howard (DAL) status: 'Q' -> ''
+- 10:41 PM Tarik Biberovic (DAL) status: 'OUT' -> ''
+- 10:41 PM Dereck Lively II (DAL) status: 'OUT' -> ''
+- 10:50 PM Jayson Tatum (BOS) status: 'Q' -> ''
+- 10:50 PM Cameron Boozer (MEM) status: 'OUT' -> ''
+- 10:50 PM Ty Jerome (MEM) status: 'OUT' -> ''
+- 10:50 PM Jimmy Butler (GSW) status: 'OUT' -> ''
+- 10:50 PM Payton Pritchard (BOS) status: 'Q' -> ''
+- 10:50 PM Jaime Jaquez Jr. (MIL) status: 'Q' -> ''
+- 10:50 PM Kyle Kuzma (MIL) status: 'Q' -> ''
+- 10:50 PM Mitchell Robinson (BOS) status: 'Q' -> ''
+- 10:50 PM Gregory Jackson (MEM) status: 'OUT' -> ''
+- 10:50 PM Karim Lopez (MEM) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 10:50 PM Richie Saunders (MEM) status: 'OUT' -> ''
+- 10:50 PM Kristaps Porzingis (GSW) status: 'OUT' -> ''
+- 10:50 PM Moses Moody (GSW) status: 'OUT' -> ''
+- 11:11 PM Alperen Sengun (HOU) status: 'OUT' -> ''
+- 11:11 PM Kyrie Irving (DAL) status: '' -> 'Q' (P(play) ~0.80)
+- 11:11 PM Fred VanVleet (HOU) status: 'OUT' -> ''
+- 11:11 PM PJ Washington (DAL) status: '' -> 'Q' (P(play) ~0.80)
+- 11:11 PM Miles McBride (NYK) status: 'OUT' -> ''
+- 11:11 PM Mohamed Diawara (NYK) status: 'Q' -> ''
+- 11:11 PM Jordan Clarkson (NYK) status: 'OUT' -> ''
+- 11:11 PM Karim Lopez (MEM) status: 'Q' -> ''
+- 11:20 PM Kyrie Irving (DAL) status: 'Q' -> ''
+- 11:20 PM PJ Washington (DAL) status: 'Q' -> ''

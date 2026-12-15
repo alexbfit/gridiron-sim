@@ -118,7 +118,9 @@ footer { color: var(--muted); font-size: 12.5px; padding: 0 16px 10px; }
       <input id="q" type="search" placeholder="Type a name, press Enter to mark him picked" autocomplete="off">
       <button class="pf" type="button" data-p="" aria-pressed="true">All</button><button class="pf" type="button" data-p="QB" aria-pressed="false">QB</button><button class="pf" type="button" data-p="RB" aria-pressed="false">RB</button><button class="pf" type="button" data-p="WR" aria-pressed="false">WR</button><button class="pf" type="button" data-p="TE" aria-pressed="false">TE</button>
       <button class="btn" id="other" type="button">Pick was someone not listed</button>
+      <button class="btn" id="outBtn" type="button" aria-pressed="false">Mark a player out</button>
     </div>
+    <div id="outList" hidden></div>
     <div class="scroll" id="poolList"></div>
   </section>
 </main>
@@ -131,7 +133,7 @@ function b64bytes(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i
 function BRData(recs) {
   var meta = recs.filter(function (r) { return r.kind === "meta"; })[0];
   var players = recs.filter(function (r) { return r.kind === "player"; }).map(function (p) {
-    return { n: p.n, p: p.p, t: p.t, o: p.o, adp: p.adp, proj: p.proj, p90: p.p90, x: b64bytes(p.x), pc: POS.indexOf(p.p), s: p.s || "", nos: !!p.nos };
+    return { n: p.n, p: p.p, t: p.t, o: p.o, adp: p.adp, proj: p.proj, p90: p.p90, x: b64bytes(p.x), pc: POS.indexOf(p.p), s: p.s || "", nos: !!p.nos, pl: p.pl == null ? null : p.pl, pi: p.pi };
   });
   var u16 = function (s) { var b = b64bytes(s), a = new Float32Array(b.length / 2); for (var i = 0; i < a.length; i++) a[i] = (b[2 * i] | (b[2 * i + 1] << 8)) / 10; return a; };
   var rooms = recs.filter(function (r) { return r.kind === "room"; }).map(function (r) {
@@ -205,7 +207,7 @@ function BREngine(D, room, seed) {
   }
   function countsOf(bySeat) { return bySeat.map(function (l) { var c = [0, 0, 0, 0]; l.forEach(function (i) { if (i >= 0) c[pos[i]]++; }); return c; }); }
   /* Players listed out with no numbers of ours: real drafters pass on them, so simulated drafters do too. */
-  var OUTISH = /^(OUT|O|IR|D|PUP|SUSP|NA|NFI|DND)$/i, skip = P.map(function (p) { return p.nos && OUTISH.test(p.s || ""); });
+  var OUTISH = /^(OUT|O|IR|D|PUP|SUSP|NA|NFI|DND)$/i, skip = P.map(function (p) { return OUTISH.test(p.s || "") || p.pl === 0; });   // the field passes on anyone who is out
   function noisyOrder(avail) {
     var live = [], key = new Float64Array(n);
     for (var i = 0; i < n; i++) if (avail[i] && !skip[i]) { live.push(i); key[i] = adp[i] + E.noise * (1 + E.adp_sd * adp[i]) * gauss(); }
@@ -287,12 +289,33 @@ if (typeof module !== "undefined") module.exports = { BRData: BRData, BREngine: 
 
 <script>
 (function () {
-  var D, eng, room, state = { pod: 6, seat: 0, picks: [] }, filter = "", armed = false, KEY = "br-board";
+  var D, eng, room, state = { pod: 6, seat: 0, picks: [], out: [] }, filter = "", armed = false, marking = false, KEY = "br-board";
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   function save() { try { localStorage.setItem(KEY, JSON.stringify({ slate: D.meta.slate, s: state })); } catch (e) { /* storage is optional */ } }
   function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || "null"); if (v && v.slate === D.meta.slate && v.s && Array.isArray(v.s.picks)) state = v.s; } catch (e) { /* start fresh */ } }
+  /* Late news: players marked out here score zero in every sim and the simulated field passes on them. Their
+     teammates keep their numbers (the next data refresh re-sims with the news and moves their share). */
+  function applyOut() {
+    if (!Array.isArray(state.out)) state.out = [];
+    D.players.forEach(function (p, i) {
+      if (p.x0 === undefined) { p.x0 = p.x; p.s0 = p.s; p.proj0 = p.proj; p.pl0 = p.pl; }
+      var o = state.out.indexOf(i) >= 0;
+      p.x = o ? new Uint8Array(p.x0.length) : p.x0; p.s = o ? "OUT" : p.s0; p.proj = o ? 0 : p.proj0; p.pl = o ? 0 : p.pl0; p.news = o;
+    });
+    var box = $("outList");
+    box.hidden = !state.out.length;
+    box.innerHTML = state.out.length ? "<span>Marked out:</span> " + state.out.map(function (i) {
+      return '<button class="btn" type="button" data-o="' + i + '" title="Tap to undo">' + esc(D.players[i].n) + " ×</button>"; }).join(" ") : "";
+  }
+  function toggleOut(i) {
+    var j = state.out.indexOf(i);
+    if (j >= 0) state.out.splice(j, 1); else state.out.push(i);
+    marking = false; $("outBtn").setAttribute("aria-pressed", "false"); $("outBtn").textContent = "Mark a player out";
+    setRoom(); save(); render();
+  }
   function setRoom() {
+    applyOut();
     room = D.rooms.filter(function (r) { return r.teams === state.pod; })[0] || D.rooms[0];
     state.pod = room.teams;
     if (state.seat >= room.teams) state.seat = 0;
@@ -363,10 +386,10 @@ if (typeof module !== "undefined") module.exports = { BRData: BRData, BREngine: 
       shown++;
       rows.push('<button class="row" type="button" data-i="' + i + '"><span class="rk num">' + Math.round(p.adp) + '</span><span class="nm">' + label(i) +
         '</span><span class="val num">' + (p.nos ? "–" : p.proj.toFixed(1)) + '</span><span class="meta">' + esc(p.t) + " v " + esc(p.o) +
-        (p.nos ? " · no numbers yet: our data had him out when this was built" : (p.pl != null ? " · plays " + Math.round(100 * p.pl) + "%, " + p.pi.toFixed(1) + " if he does" : "") + " · best case " + p.p90.toFixed(0) + " · our rank " + Math.round(room.rank[i])) + "</span></button>");
+        (p.news ? " · you marked him out" : p.nos ? " · no numbers yet: our data had him out when this was built" : (p.pl != null ? " · plays " + Math.round(100 * p.pl) + "%, " + p.pi.toFixed(1) + " if he does" : "") + " · best case " + p.p90.toFixed(0) + " · our rank " + Math.round(room.rank[i])) + "</span></button>");
     });
     $("poolList").innerHTML = rows.join("") || '<p class="note">Nobody left matches. Clear the search, or use "Pick was someone not listed".</p>';
-    $("poolSub").textContent = d.done ? "" : "tap a player when " + (d.onSeat === state.seat ? "you take him" : "spot " + (d.onSeat + 1) + " takes him");
+    $("poolSub").textContent = marking ? "tap the player who was ruled out" : d.done ? "" : "tap a player when " + (d.onSeat === state.seat ? "you take him" : "spot " + (d.onSeat + 1) + " takes him");
   }
   function renderAdvice(d) {
     var mineTurn = d.onSeat === state.seat, mine = d.bySeat[state.seat].filter(function (i) { return i >= 0; }), list = $("advList");
@@ -423,7 +446,15 @@ if (typeof module !== "undefined") module.exports = { BRData: BRData, BREngine: 
     $("q").oninput = function () { filter = this.value.trim(); renderPool(derive()); };
     $("q").onkeydown = function (e) { if (e.key === "Enter") { var first = $("poolList").querySelector("button.row"); if (first && filter) pick(+first.dataset.i); } };
     document.querySelectorAll(".pf").forEach(function (b) { b.onclick = function () { document.querySelectorAll(".pf").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); renderPool(derive()); }; });
-    $("poolList").onclick = $("advList").onclick = function (e) { var r = e.target.closest("button.row"); if (r) pick(+r.dataset.i); };
+    $("outBtn").onclick = function () {
+      marking = !marking; this.setAttribute("aria-pressed", marking ? "true" : "false");
+      this.textContent = marking ? "Cancel: tap a player to mark him out" : "Mark a player out"; renderPool(derive());
+    };
+    $("outList").onclick = function (e) { var c = e.target.closest("button[data-o]"); if (c) toggleOut(+c.dataset.o); };
+    $("poolList").onclick = $("advList").onclick = function (e) {
+      var r = e.target.closest("button.row"); if (!r) return;
+      if (marking && this.id === "poolList") toggleOut(+r.dataset.i); else pick(+r.dataset.i);
+    };
     document.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "z") { e.preventDefault(); $("undo").click(); } else if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); } });
     render();
   }

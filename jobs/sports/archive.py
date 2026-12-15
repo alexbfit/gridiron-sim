@@ -82,6 +82,10 @@ def load_slate(sport: str, date: str, root: str = DEFAULT_ROOT) -> dict:
             "own": own, "ss_own": _f(r.get("ssOwn"), None) if r.get("ssOwn") not in ("", None) else None,
             "status": r.get("status") or "", "line": (r.get("linePosition") or "").strip(),
             "order": (r.get("order") or "").strip(), "tee": r.get("tee_time") or "",
+            # game lines (NBA archive built with the grok_extras closing lines): team-perspective spread, game total
+            "spread": _f(r.get("spread"), None) if r.get("spread") not in ("", None) else None,
+            "total": _f(r.get("total"), None) if r.get("total") not in ("", None) else None,
+            "team_total": _f(r.get("team_total"), None) if r.get("team_total") not in ("", None) else None,
         })
     return {"sport": sport, "date": date, "players": players, "meta": meta, "root": root}
 

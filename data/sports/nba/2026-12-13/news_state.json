@@ -1,0 +1,432 @@
+{
+"group": 158238,
+"players": {
+"45315731": {
+"name": "Victor Wembanyama",
+"team": "SAS",
+"status": "",
+"starting": "Starter"
+},
+"45315795": {
+"name": "Darius Acuff Jr.",
+"team": "SAC",
+"status": "",
+"starting": "Starter"
+},
+"45315593": {
+"name": "Domantas Sabonis",
+"team": "SAC",
+"status": "",
+"starting": "Starter"
+},
+"45315767": {
+"name": "Stephon Castle",
+"team": "SAS",
+"status": "",
+"starting": "Starter"
+},
+"45315639": {
+"name": "Zion Williamson",
+"team": "NOP",
+"status": "",
+"starting": "Starter"
+},
+"45315632": {
+"name": "Michael Porter Jr.",
+"team": "NOP",
+"status": "",
+"starting": "Starter"
+},
+"45315653": {
+"name": "Darius Garland",
+"team": "LAC",
+"status": "",
+"starting": "Starter"
+},
+"45315773": {
+"name": "Dylan Harper",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315605": {
+"name": "Brandon Ingram",
+"team": "LAC",
+"status": "",
+"starting": "Starter"
+},
+"45315788": {
+"name": "Jeremiah Fears",
+"team": "NOP",
+"status": "",
+"starting": "Starter"
+},
+"45315585": {
+"name": "Zach LaVine",
+"team": "SAC",
+"status": "",
+"starting": "Starter"
+},
+"45315622": {
+"name": "De'Aaron Fox",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315616": {
+"name": "De'Andre Hunter",
+"team": "SAC",
+"status": "",
+"starting": "Starter"
+},
+"45315680": {
+"name": "Keegan Murray",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315619": {
+"name": "Rui Hachimura",
+"team": "LAC",
+"status": "",
+"starting": "Starter"
+},
+"45315642": {
+"name": "Devin Vassell",
+"team": "SAS",
+"status": "",
+"starting": "Starter"
+},
+"45315662": {
+"name": "Saddiq Bey",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315567": {
+"name": "Brook Lopez",
+"team": "LAC",
+"status": "",
+"starting": "Starter"
+},
+"45315704": {
+"name": "Jalen Green",
+"team": "NOP",
+"status": "",
+"starting": "Starter"
+},
+"45315778": {
+"name": "Derik Queen",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315671": {
+"name": "Julian Champagnie",
+"team": "SAS",
+"status": "",
+"starting": "Starter"
+},
+"45315608": {
+"name": "Derrick Jones Jr.",
+"team": "LAC",
+"status": "",
+"starting": "Starter"
+},
+"45315762": {
+"name": "Yves Missi",
+"team": "NOP",
+"status": "",
+"starting": "Starter"
+},
+"45315667": {
+"name": "Precious Achiuwa",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315611": {
+"name": "Max Strus",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315721": {
+"name": "Maxime Raynaud",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315575": {
+"name": "Tobias Harris",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315648": {
+"name": "Keldon Johnson",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315581": {
+"name": "Kris Dunn",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315625": {
+"name": "Malik Monk",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315791": {
+"name": "Keaton Wagler",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315629": {
+"name": "Herbert Jones",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315696": {
+"name": "Isaiah Jackson",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315578": {
+"name": "Bradley Beal",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315708": {
+"name": "Bryce McGowens",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315784": {
+"name": "Carter Bryant",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315588": {
+"name": "Luke Kornet",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315659": {
+"name": "Leaky Black",
+"team": "SAC",
+"status": "",
+"starting": "Starter"
+},
+"45315740": {
+"name": "Emanuel Sharp",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315590": {
+"name": "Jordan McLaughlin",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315688": {
+"name": "Bennedict Mathurin",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315698": {
+"name": "Dylan Cardwell",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315736": {
+"name": "Baba Miller",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315595": {
+"name": "Gabe Vincent",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315676": {
+"name": "Trendon Watford",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315684": {
+"name": "Kobe Sanders",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315569": {
+"name": "DeAndre Jordan",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315571": {
+"name": "Harrison Barnes",
+"team": "SAS",
+"status": "",
+"starting": "Starter"
+},
+"45315599": {
+"name": "Terance Mann",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315602": {
+"name": "Ben Simmons",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315635": {
+"name": "Daeqwon Plowden",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315645": {
+"name": "Jordan Miller",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315656": {
+"name": "Jalen Pickett",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315691": {
+"name": "Jaron Pierre Jr.",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315700": {
+"name": "David Jones-Garcia",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315713": {
+"name": "Julian Reese",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315715": {
+"name": "Blake Wesley",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315718": {
+"name": "Sean Pedulla",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315723": {
+"name": "Karlo Matkovic",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315727": {
+"name": "Alex Karaban",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315733": {
+"name": "Ja'Kobi Gillespie",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315744": {
+"name": "Jonathan Mogbo",
+"team": "SAC",
+"status": "",
+"starting": ""
+},
+"45315746": {
+"name": "Yanic Konan Niederhauser",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315748": {
+"name": "Nick Martinelli",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315751": {
+"name": "Malik Dia",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315753": {
+"name": "Maliq Brown",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315756": {
+"name": "Tarris Reed Jr.",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45315758": {
+"name": "Gradey Dick",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315764": {
+"name": "Cam Christie",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45315770": {
+"name": "AJ Johnson",
+"team": "NOP",
+"status": "",
+"starting": ""
+},
+"45315782": {
+"name": "Jayden Quaintance",
+"team": "SAS",
+"status": "",
+"starting": ""
+}
+},
+"checked": "2026-12-14T04:54:21.016470-05:00"
+}

@@ -1,0 +1,163 @@
+player,pos,team,salary,status,proj,proj_mon,proj_move,team_total,total_move,rec_yds_line,rec_yds_move,has_prop,flag
+Jaxon Smith-Njigba,WR,SEA,9400,,19.4,22.4,-2.9,24.8,1.0,98.9,0.9,True,
+Christian McCaffrey,RB,SF,8600,,19.0,20.9,-1.9,25.8,-0.2,34.5,1.7,True,UP
+Amon-Ra St. Brown,WR,DET,8400,,20.3,20.9,-0.7,31.5,-1.0,85.0,3.3,True,UP
+Ja'Marr Chase,WR,CIN,8300,,16.6,19.9,-3.2,23.5,0.0,84.2,-1.2,True,
+Kenneth Walker III,RB,KC,8200,,18.4,17.7,0.7,26.0,1.0,17.9,0.5,True,
+Bucky Irving,RB,TB,7900,,20.6,19.5,1.1,20.5,-0.3,19.4,1.6,True,UP
+Bijan Robinson,RB,ATL,7700,,17.9,18.6,-0.7,17.0,0.5,28.8,1.7,True,UP
+Zay Flowers,WR,BAL,7400,,16.6,14.9,1.6,23.0,0.2,80.0,11.9,True,UP
+Tee Higgins,WR,CIN,7300,,12.9,0.0,12.9,23.5,0.0,61.1,1.6,True,UP
+Chuba Hubbard,RB,CAR,7200,,21.1,21.3,-0.2,25.2,-0.3,21.4,0.4,True,
+Malik Nabers,WR,NYG,7100,Q,6.8,14.9,-8.1,15.2,-1.6,61.7,6.5,True,UP
+Jonathan Taylor,RB,IND,7000,,20.6,17.8,2.8,19.2,-0.6,17.6,-0.3,True,
+Nico Collins,WR,HOU,7000,,12.9,12.9,-0.0,24.0,0.2,63.0,1.2,True,
+Jonah Coleman,RB,DEN,6900,,14.3,14.3,0.0,23.2,0.7,13.9,0.1,True,
+DeVonta Smith,WR,PHI,6900,Q,17.8,18.4,-0.6,22.2,-1.0,70.0,7.0,True,UP
+Blake Corum,RB,LA,6800,,12.2,12.4,-0.2,20.8,-0.7,15.6,0.4,True,
+Brock Bowers,TE,LV,6800,Q,7.6,5.3,2.3,23.2,-0.8,65.5,-1.0,True,
+Tony Pollard,RB,TEN,6700,,14.9,15.3,-0.4,22.0,-0.5,17.6,0.5,True,
+Drake London,WR,ATL,6700,,13.8,15.8,-2.0,17.0,0.5,56.2,-12.4,True,
+Chris Olave,WR,NO,6600,,13.9,13.1,0.9,19.8,-0.2,62.8,9.8,True,UP
+Derrick Henry,RB,BAL,6500,,16.3,15.7,0.5,23.0,0.2,10.5,0.7,True,
+Carnell Tate,WR,TEN,6500,,18.3,20.8,-2.5,22.0,-0.5,79.2,4.2,True,UP
+George Kittle,TE,SF,6500,,13.2,6.8,6.4,25.8,-0.2,50.0,2.0,True,UP
+Zach Charbonnet,RB,SEA,6400,,13.0,13.0,0.0,24.8,1.0,12.9,1.3,True,
+Garrett Wilson,WR,NYJ,6400,,10.0,9.9,0.1,20.2,1.2,53.8,6.9,True,UP
+Chase Brown,RB,CIN,6300,,12.5,14.0,-1.5,23.5,0.0,21.3,2.8,True,UP
+Mike Evans,WR,SF,6300,Q,7.5,12.6,-5.1,25.8,-0.2,55.5,0.7,True,
+Breece Hall,RB,NYJ,6200,,10.5,10.2,0.3,20.2,1.2,14.9,-2.9,True,
+Jameson Williams,WR,DET,6200,,13.0,12.9,0.1,31.5,-1.0,62.0,2.5,True,UP
+Saquon Barkley,RB,PHI,6100,,10.2,11.8,-1.6,22.2,-1.0,6.7,-1.8,True,
+Tetairoa McMillan,WR,CAR,6100,,13.7,14.9,-1.2,25.2,-0.3,68.7,5.9,True,UP
+Cam Skattebo,RB,NYG,6000,Q,10.2,0.0,10.2,15.2,-1.6,9.5,0.0,True,
+Luther Burden III,WR,CHI,6000,,12.2,11.3,0.9,28.0,-2.0,56.1,2.5,True,UP
+Ashton Jeanty,RB,LV,5900,,17.7,17.6,0.2,23.2,-0.8,26.5,-1.2,True,
+Isaiah Likely,TE,NYG,5900,,13.7,7.2,6.5,15.2,-1.6,43.9,-4.8,True,
+Kyren Williams,RB,LA,5800,Q,13.5,13.3,0.2,20.8,-0.7,16.5,2.0,True,UP
+Omarion Hampton,RB,LAC,5800,,12.4,12.9,-0.5,20.2,0.2,8.0,-0.1,True,
+Stefon Diggs,WR,WAS,5800,,11.5,12.3,-0.8,21.0,0.8,50.2,1.4,True,
+Emmett Johnson,RB,KC,5700,,9.8,9.3,0.6,26.0,1.0,16.6,0.7,True,
+Rome Odunze,WR,CHI,5700,,12.1,11.5,0.5,28.0,-2.0,51.6,-2.4,True,
+Kyle Monangai,RB,CHI,5600,,13.8,9.7,4.1,28.0,-2.0,8.1,0.0,True,
+Deebo Samuel Sr.,WR,SF,5600,Q,7.1,0.0,7.1,25.8,-0.2,29.5,0.0,True,
+Travis Etienne Jr.,RB,NO,5500,,10.5,9.4,1.1,19.8,-0.2,9.7,0.7,True,
+Jacory Croskey-Merritt,RB,WAS,5500,,9.3,9.4,-0.0,21.0,0.8,9.5,0.0,True,
+Omar Cooper Jr.,WR,NYJ,5500,,9.3,4.4,4.9,20.2,1.2,32.7,4.0,True,UP
+RJ Harvey,RB,DEN,5400,,10.6,10.9,-0.3,23.2,0.7,24.9,5.2,True,UP
+Jaylen Waddle,WR,DEN,5400,,8.2,8.8,-0.6,23.2,0.7,36.5,-2.1,True,
+Devin Singletary,RB,NYG,5300,,4.3,7.1,-2.8,15.2,-1.6,,,False,
+Woody Marks,RB,HOU,5300,,11.1,8.7,2.4,24.0,0.2,15.1,1.1,True,
+KC Concepcion Jr.,WR,CLE,5300,Q,11.7,10.8,0.9,20.0,-0.5,34.9,-2.7,True,
+Braelon Allen,RB,NYJ,5200,,9.2,8.9,0.3,20.2,1.2,7.9,-0.7,True,
+Rashee Rice,WR,KC,5200,,10.0,9.5,0.5,26.0,1.0,44.0,2.1,True,UP
+Emeka Egbuka,WR,TB,5200,,12.3,10.5,1.9,20.5,-0.3,45.0,0.0,True,
+Travis Kelce,TE,KC,5200,,11.6,11.0,0.6,26.0,1.0,47.9,3.5,True,UP
+Ladd McConkey,WR,LAC,5100,,10.4,10.6,-0.2,20.2,0.2,56.4,7.7,True,UP
+Jalen Coker,WR,CAR,5100,,10.1,10.9,-0.7,25.2,-0.3,49.6,4.2,True,UP
+Harold Fannin Jr.,TE,CLE,5100,Q,11.7,5.9,5.8,20.0,-0.5,40.8,-1.7,True,
+Justice Hill,RB,BAL,5000,,8.8,8.4,0.4,23.0,0.2,17.3,-5.0,True,
+Denzel Boston,WR,CLE,5000,Q,8.2,8.1,0.1,20.0,-0.5,30.7,-0.8,True,
+Adonai Mitchell,WR,NYJ,5000,,7.1,7.0,0.1,20.2,1.2,28.5,2.5,True,UP
+Mike Washington Jr.,RB,LV,4900,,5.7,5.7,-0.0,23.2,-0.8,,,False,
+Dylan Sampson,RB,CLE,4900,,10.3,7.8,2.5,20.0,-0.5,19.9,0.0,True,
+Josh Downs,WR,KC,4900,,7.5,7.2,0.3,26.0,1.0,48.7,1.2,True,
+Pat Bryant,WR,DEN,4900,,7.6,8.1,-0.5,23.2,0.7,36.0,6.7,True,UP
+Alvin Kamara,RB,NO,4800,,6.0,6.8,-0.8,19.8,-0.2,6.6,0.0,True,
+Keenan Allen,WR,SF,4800,,8.0,8.8,-0.9,25.8,-0.2,30.4,0.0,True,
+Sione Vaki,RB,DET,4700,,7.8,5.5,2.4,31.5,-1.0,,,False,
+Jonathon Brooks,RB,CAR,4700,,5.4,5.6,-0.2,25.2,-0.3,,,False,
+Elic Ayomanor,WR,TEN,4700,,7.4,8.2,-0.8,22.0,-0.5,31.7,-1.9,True,
+Jordyn Tyson,WR,NO,4700,,8.6,7.8,0.7,19.8,-0.2,33.4,2.4,True,UP
+Sam LaPorta,TE,DET,4700,,11.3,5.6,5.7,31.5,-1.0,42.7,2.0,True,UP
+Jaylen Wright,RB,MIA,4600,,6.1,3.7,2.4,11.5,-1.0,8.7,0.0,True,
+Kaelon Black,RB,SF,4600,,5.5,6.0,-0.4,25.8,-0.2,,,False,
+Makai Lemon,WR,PHI,4600,,9.0,9.3,-0.3,22.2,-1.0,36.4,-0.7,True,
+Malachi Fields,WR,NYG,4600,,9.0,9.3,-0.3,15.2,-1.6,30.9,-2.3,True,
+Rachaad White,RB,WAS,4500,,4.5,5.8,-1.3,21.0,0.8,,,False,
+Austin Ekeler,RB,WAS,4500,,6.2,6.6,-0.4,21.0,0.8,12.6,-0.5,True,
+Tre Tucker,WR,LV,4500,,10.1,9.7,0.4,23.2,-0.8,30.1,0.8,True,
+Konata Mumpfield,WR,LA,4500,,7.0,6.9,0.1,20.8,-0.7,48.1,-2.3,True,
+Tyler Warren,TE,IND,4500,,11.9,9.6,2.3,19.2,-0.6,38.8,-0.5,True,
+Emanuel Wilson,RB,SEA,4400,Q,11.2,6.3,4.9,24.8,1.0,,,False,
+Tank Dell,WR,HOU,4400,Q,4.6,8.4,-3.7,24.0,0.2,32.9,0.8,True,
+Caleb Douglas,WR,MIA,4400,,11.7,11.6,0.0,11.5,-1.0,47.2,0.0,True,
+Samaje Perine,RB,CIN,4300,,6.5,7.0,-0.5,23.5,0.0,6.6,-0.9,True,
+Keaton Mitchell,RB,LAC,4300,,6.1,6.5,-0.3,20.2,0.2,11.0,-0.2,True,
+Devaughn Vele,WR,NO,4300,,9.3,8.7,0.6,19.8,-0.2,29.3,1.3,True,
+Treylon Burks,WR,WAS,4300,,6.5,6.9,-0.4,21.0,0.8,33.5,2.3,True,UP
+Chig Okonkwo,TE,WAS,4300,,9.4,4.8,4.6,21.0,0.8,39.6,0.9,True,
+Audric Estime,RB,NO,4200,,7.4,6.4,1.0,19.8,-0.2,,,False,
+Xavier Hutchinson,WR,HOU,4200,,8.3,8.1,0.2,24.0,0.2,32.5,1.4,True,
+Courtland Sutton,WR,DEN,4200,,3.1,3.3,-0.2,23.2,0.7,22.0,-2.1,True,
+Tyler Higbee,TE,LA,4200,,8.3,8.2,0.2,20.8,-0.7,28.3,2.2,True,UP
+Tre' Harris,WR,LAC,4100,Q,4.1,8.6,-4.5,20.2,0.2,29.8,-0.2,True,
+Cooper Kupp,WR,SEA,4100,,5.6,6.2,-0.6,24.8,1.0,20.4,0.1,True,
+Dameon Pierce,RB,CHI,4000,,7.2,5.2,2.0,28.0,-2.0,,,False,
+Raheim Sanders,RB,CLE,4000,,4.7,4.1,0.6,20.0,-0.5,,,False,
+Marvin Harrison Jr.,WR,HOU,4000,,6.9,7.0,-0.1,24.0,0.2,28.8,-5.8,True,
+Kyle Pitts Sr.,TE,ATL,4000,Q,5.9,4.9,1.0,17.0,0.5,21.6,-6.4,True,
+Xavier Worthy,WR,KC,3900,,6.5,6.2,0.2,26.0,1.0,19.6,-1.3,True,
+Jack Bech,WR,LV,3900,,7.5,7.3,0.1,23.2,-0.8,12.6,0.0,True,
+Mark Andrews,TE,BAL,3900,,7.6,6.9,0.7,23.0,0.2,25.7,0.7,True,
+Darius Cooper,WR,PHI,3800,,6.4,6.5,-0.2,22.2,-1.0,27.5,-4.3,True,
+Andrei Iosivas,WR,CIN,3800,,5.6,6.7,-1.1,23.5,0.0,18.3,-1.4,True,
+AJ Barner,TE,SEA,3800,,7.7,7.8,-0.2,24.8,1.0,23.3,0.5,True,
+Calvin Ridley,WR,TEN,3700,,2.5,3.3,-0.9,22.0,-0.5,14.9,-0.1,True,
+Ted Hurst III,WR,TB,3700,,8.6,7.2,1.3,20.5,-0.3,31.7,8.1,True,UP
+Colby Parkinson,TE,LA,3700,,8.6,8.3,0.3,20.8,-0.7,21.8,1.3,True,
+Darnell Mooney,WR,NYG,3600,,5.4,5.8,-0.4,15.2,-1.6,15.9,0.0,True,
+Quentin Johnston,WR,LAC,3600,,6.2,6.4,-0.2,20.2,0.2,22.2,0.7,True,
+Rashid Shaheed,WR,SEA,3600,,5.2,4.9,0.3,24.8,1.0,18.6,0.4,True,
+Jalen McMillan,WR,TB,3600,,3.8,4.0,-0.2,20.5,-0.3,11.8,0.0,True,
+Mike Gesicki,TE,CIN,3600,,4.3,3.9,0.4,23.5,0.0,18.3,-3.7,True,
+Jahan Dotson,WR,ATL,3500,Q,6.3,0.0,6.3,17.0,0.5,19.9,0.0,True,
+Kalif Raymond,WR,CHI,3500,,6.4,6.0,0.4,28.0,-2.0,20.4,-1.2,True,
+Jerry Jeudy,WR,CLE,3500,Q,7.1,7.2,-0.1,20.0,-0.5,13.7,0.0,True,
+Laquon Treadwell,WR,IND,3500,,5.2,4.2,0.9,19.2,-0.6,19.4,-0.1,True,
+Sam Roush,TE,CHI,3500,,5.0,2.7,2.4,28.0,-2.0,12.4,-1.5,True,
+Juwan Johnson,TE,NO,3500,,4.0,3.0,1.0,19.8,-0.2,13.9,1.8,True,UP
+Deion Burks,WR,IND,3400,,3.5,2.9,0.6,19.2,-0.6,11.4,-1.1,True,
+Jalen Nailor,WR,LV,3400,,3.2,3.1,0.1,23.2,-0.8,9.6,0.0,True,
+Chris Bell,WR,MIA,3400,,6.6,6.1,0.6,11.5,-1.0,18.3,0.0,True,
+Ja'Kobi Lane,WR,BAL,3400,,2.5,2.3,0.2,23.0,0.2,24.3,6.6,True,UP
+Greg Dulcich,TE,MIA,3400,,8.3,4.1,4.2,11.5,-1.0,24.4,0.0,True,
+Anthony Gould,WR,IND,3300,,3.6,2.9,0.7,19.2,-0.6,19.1,0.6,True,
+Tutu Atwell,WR,LA,3300,,3.5,4.1,-0.6,20.8,-0.7,5.8,0.8,True,
+Jordan Watkins,WR,SF,3300,,4.3,6.0,-1.7,25.8,-0.2,9.7,0.0,True,
+Dyami Brown,WR,WAS,3300,,3.0,3.7,-0.8,21.0,0.8,18.0,0.0,True,
+Michael Mayer,TE,LV,3300,,10.2,10.0,0.3,23.2,-0.8,23.7,0.0,True,
+Dalton Schultz,TE,HOU,3300,,7.8,4.0,3.8,24.0,0.2,20.8,0.8,True,
+Zachariah Branch,WR,ATL,3200,Q,3.1,3.6,-0.5,17.0,0.5,10.5,0.0,True,
+Isaac TeSlaa,WR,DET,3200,,5.0,5.2,-0.2,31.5,-1.0,17.3,0.0,True,
+Xavier Restrepo,WR,TEN,3200,,5.7,6.5,-0.8,22.0,-0.5,34.7,1.8,True,UP
+Cyrus Allen,WR,KC,3200,,2.7,3.2,-0.5,26.0,1.0,12.0,2.1,True,UP
+John Metchie III,WR,CAR,3200,,3.7,4.0,-0.3,25.2,-0.3,9.5,0.0,True,
+Devontez Walker,WR,BAL,3200,,2.5,2.8,-0.3,23.0,0.2,13.3,0.0,True,
+Cade Otton,TE,TB,3200,,8.7,3.9,4.7,20.5,-0.3,25.5,-1.0,True,
+Max Klare,TE,LA,3200,,6.5,6.3,0.3,20.8,-0.7,10.6,0.8,True,
+Zavion Thomas,WR,CHI,3100,,2.8,3.3,-0.5,28.0,-2.0,16.8,0.7,True,
+Ashton Dulin,WR,IND,3100,,3.5,3.5,0.0,19.2,-0.6,14.0,0.0,True,
+Kevin Coleman Jr.,WR,MIA,3100,,5.1,4.7,0.4,11.5,-1.0,13.0,0.0,True,
+Tory Horton,WR,SEA,3100,,1.6,2.2,-0.6,24.8,1.0,6.8,0.0,True,
+Van Jefferson,WR,WAS,3100,,3.2,5.5,-2.2,21.0,0.8,11.8,0.0,True,
+Mason Taylor,TE,NYJ,3100,,6.7,6.8,-0.1,20.2,1.2,18.6,-1.4,True,
+CJ Daniels,WR,LA,3000,,5.0,4.8,0.2,20.8,-0.7,7.7,-1.3,True,
+Xavier Smith,WR,LA,3000,,3.2,3.1,0.1,20.8,-0.7,6.2,-2.7,True,
+Gunnar Helm,TE,TEN,3000,,7.3,3.6,3.7,22.0,-0.5,20.7,2.4,True,UP
+Noah Fant,TE,NO,3000,,4.9,2.7,2.1,19.8,-0.2,11.7,0.5,True,
+Evan Engram,TE,DEN,2900,,4.6,2.7,1.9,23.2,0.7,18.4,-0.5,True,
+Tommy Tremble,TE,CAR,2900,Q,7.0,3.5,3.5,25.2,-0.3,20.6,3.7,True,UP
+Kenyon Sadiq,TE,NYJ,2800,,5.4,5.4,-0.0,20.2,1.2,16.3,-1.6,True,
+David Njoku,TE,LAC,2700,Q,8.1,3.9,4.2,20.2,0.2,20.5,0.7,True,
+Noah Gray,TE,KC,2700,,4.2,4.0,0.3,26.0,1.0,15.4,-1.9,True,
+Eli Stowers,TE,PHI,2600,,4.4,2.3,2.1,22.2,-1.0,15.4,0.0,True,
+Daniel Bellinger,TE,TEN,2500,,5.2,2.9,2.4,22.0,-0.5,10.0,0.6,True,
+Marlin Klein,TE,HOU,2500,,6.0,2.6,3.5,24.0,0.2,13.3,0.0,True,
+Stephen Carlson,TE,CHI,2500,,5.5,2.7,2.8,28.0,-2.0,10.6,-0.5,True,
+Drew Sample,TE,CIN,2500,,3.5,2.4,1.1,23.5,0.0,8.9,0.0,True,
+Jack Endries,TE,CIN,2500,,6.0,3.9,2.1,23.5,0.0,10.7,0.9,True,
+Charlie Kolar,TE,LAC,2500,,4.6,2.5,2.1,20.2,0.2,7.5,0.0,True,
+Mitchell Evans,TE,CAR,2500,,5.0,3.0,2.0,25.2,-0.3,13.3,0.0,True,
+Matt Hibner,TE,BAL,2500,,5.3,5.0,0.3,23.0,0.2,11.1,1.1,True,
+Josh Cuevas,TE,BAL,2500,,1.8,1.6,0.2,23.0,0.2,9.7,0.0,True,

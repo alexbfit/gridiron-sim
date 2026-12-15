@@ -39,6 +39,8 @@ class Opts:
     excludes: set = field(default_factory=set)
     time_limit: int = 20
     seed: int | None = None
+    own_tie: float = 0.0         # > 0: lineups whose ranking stat is within this many DK points rank by LOWER summed
+                                 # projected ownership (p['own_pred']); the ceiling stat always comes first
 
 
 def stack_group(sport: str, p: dict) -> str | None:
@@ -223,6 +225,9 @@ def _stats(L, ps, draws, w=0.0, fill=False):
             "salary": int(sum(ps[k]["salary"] for k in L)), "w": w, "fill": fill}
 
 
+DUP_STOP = 25   # stop after this many duplicate solves in a row (N36: 1,200 solves made ~220 lineups at n 150)
+
+
 def candidate_pool(slate, ps, opts: Opts):
     sport = slate["sport"]
     mean = np.array([p["proj"] for p in ps])
@@ -247,8 +252,8 @@ def candidates(slate: dict, ps: list[dict], draws: np.ndarray, opts: Opts, want:
     pool, mean, p85 = candidate_pool(slate, ps, opts)
     cands, seen, prior = [], set(), []
     want = want or max(opts.n * opts.candidates, opts.n + 4)
-    tries = 0
-    while len(cands) < want and tries < want * 2:
+    tries = dups = 0
+    while len(cands) < want and tries < want * 2 and dups < DUP_STOP:
         w = opts.upside[tries % len(opts.upside)]
         score = mean + w * (p85 - mean)
         if opts.rand > 0:
@@ -259,8 +264,10 @@ def candidates(slate: dict, ps: list[dict], draws: np.ndarray, opts: Opts, want:
             break
         prior.append(L)
         key = tuple(L)
-        if key in seen:
+        if key in seen:          # the cut window is prior[-200:]: past ~200 distinct lineups the solver cycles
+            dups += 1
             continue
+        dups = 0
         seen.add(key)
         cands.append(_stats(L, ps, draws, w))
     if log:
@@ -273,7 +280,11 @@ def select(slate: dict, ps: list[dict], draws: np.ndarray, cands: list[dict], op
     sport = slate["sport"]
     slots = len(RULES[sport]["slots"])
     keyf = {"p90": lambda c: c["p90"], "p98": lambda c: c["p98"], "mean": lambda c: c["mean"], "p50": lambda c: c["p50"]}[opts.rank]
-    cands = sorted(cands, key=keyf, reverse=True)
+    if opts.own_tie > 0:
+        own = lambda c: sum(ps[k].get("own_pred") or 0.0 for k in c["idx"])
+        cands = sorted(cands, key=lambda c: (-int(keyf(c) // opts.own_tie), own(c)))
+    else:
+        cands = sorted(cands, key=keyf, reverse=True)
     cap = max(1, int(round(opts.max_exp * opts.n)))
     chosen, count = [], {}
     for c in cands:
