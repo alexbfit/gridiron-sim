@@ -1,0 +1,3 @@
+date,away_team,home_team,home_spread,total,home_ml,away_ml,source
+2026-12-15,SAS,CLE,4.5,224.5,162.5,-190.0,odds_api_median_12books
+2026-12-15,DEN,POR,1.5,233.5,105.0,-125.0,odds_api_median_12books
