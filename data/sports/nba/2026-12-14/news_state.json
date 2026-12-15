@@ -10,7 +10,7 @@
 "45320893": {
 "name": "Jayson Tatum",
 "team": "BOS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45320897": {
@@ -70,7 +70,7 @@
 "45320929": {
 "name": "Cameron Boozer",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45320931": {
@@ -142,7 +142,7 @@
 "45320965": {
 "name": "Ty Jerome",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45320968": {
@@ -394,7 +394,7 @@
 "45321117": {
 "name": "Jimmy Butler",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321120": {
@@ -424,7 +424,7 @@
 "45321133": {
 "name": "Payton Pritchard",
 "team": "BOS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321137": {
@@ -436,7 +436,7 @@
 "45321141": {
 "name": "Jaime Jaquez Jr.",
 "team": "MIL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321144": {
@@ -508,7 +508,7 @@
 "45321181": {
 "name": "Kyle Kuzma",
 "team": "MIL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321184": {
@@ -706,7 +706,7 @@
 "45321298": {
 "name": "Mitchell Robinson",
 "team": "BOS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321300": {
@@ -1312,7 +1312,7 @@
 "45321645": {
 "name": "Gregory Jackson",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321648": {
@@ -1420,7 +1420,7 @@
 "45321698": {
 "name": "Karim Lopez",
 "team": "MEM",
-"status": "OUT",
+"status": "Q",
 "starting": ""
 },
 "45321701": {
@@ -1630,7 +1630,7 @@
 "45321805": {
 "name": "Richie Saunders",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321808": {
@@ -1678,15 +1678,15 @@
 "45321826": {
 "name": "Kristaps Porzingis",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321828": {
 "name": "Moses Moody",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-14T22:41:07.426012-05:00"
+"checked": "2026-12-14T22:50:52.218812-05:00"
 }
