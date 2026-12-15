@@ -1,0 +1,32 @@
+name: t3-fetch
+
+# Track 3: copy the stored pre-lock live sim matrices (public sims bucket) into backtests/packed/live/ for held-out grading.
+# Read-only on Supabase. Runs on a push to a claude/* branch that changes this file.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/t3-fetch.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch wk14 main matrices (full 10k + per-run snapshots)
+        run: |
+          mkdir -p backtests/packed/live
+          B=https://hmckvrmsgmdsuyjsuvcq.supabase.co/storage/v1/object/public/sims
+          for K in DK-2026-14-main; do
+            curl -sf -o "backtests/packed/live/${K}_full.json.gz" "$B/${K}_full.json.gz" && ls -la backtests/packed/live/
+          done
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add backtests/packed/live
+          git diff --cached --quiet || { git commit -m "t3 fetch: wk14 live matrix [skip ci]"; git pull --rebase -q || true; git push; }
