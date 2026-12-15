@@ -101,3 +101,16 @@ def test_field_model_probabilities():
     assert abs(oc.sum() - 1) < 1e-9 and abs(of.sum() - 5) < 1e-9
     # the field leans to spending the cap: the mean probability at $50K beats lineups with $5K+ left
     assert pf[sals == sals.max()].mean() > pf[sals <= 45000].mean()
+
+
+def test_game_line_keeps_the_salary_file_team_abbrev(monkeypatch):
+    """12/14 PIT @ JAX: DK now writes JAX, the games table says JAX, and mapping it back to the old DK spelling JAC
+    left PIT out of the implied totals (KeyError: 'PIT'). The home team must come back as the file's own abbrev."""
+    import io
+    monkeypatch.setenv("SUPABASE_URL", "https://db.example")
+    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "k")
+    body = json.dumps([{"home_team": "JAX", "away_team": "PIT", "spread_line": 6.0, "total_line": 37.5}]).encode()
+    monkeypatch.setattr(showdown.urllib.request, "urlopen", lambda req, timeout=None: io.BytesIO(body))
+    import datetime as dt
+    assert showdown.game_line(["JAX", "PIT"], dt.date(2026, 12, 14)) == ("JAX", 6.0, 37.5)
+    assert showdown.game_line(["JAC", "PIT"], dt.date(2026, 12, 14))[0] == "JAC"     # older files still map back

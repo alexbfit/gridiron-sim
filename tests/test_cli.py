@@ -35,6 +35,8 @@ def workflow_commands():
         for line in wf.read_text().splitlines():
             for m in re.finditer(r"python3? (jobs/[\w_/]+\.py)([^|;&\n]*)", line):
                 args = re.sub(r"\$\{\{\s*([^}]+?)\s*\}\}", lambda g: SAMPLE.get(g.group(1), "x"), m.group(2))
+                args = re.split(r"\s\d*[<>]", " " + args)[0]                       # drop `> log`, `2>&1`, `< in`
+                args = re.sub(r'"?\$\{[A-Za-z_]\w*\[[@*]\]\}"?', "", args)          # "${ARR[@]}": extra flags, may be empty
                 args = re.sub(r"\$\{?[A-Za-z_][A-Za-z0-9_]*\}?", "ok", args)        # shell vars ($S = ok/warn/failed)
                 args = args.split("#")[0].strip().rstrip("\\").strip()
                 out.append((wf.name, m.group(1), args))

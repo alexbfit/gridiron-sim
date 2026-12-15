@@ -71,7 +71,7 @@ def game_line(teams: list[str], date: dt.date) -> tuple[str, float, float] | Non
     U, K = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     if not (U and K):
         return None
-    inv = {v: k for k, v in NFLVERSE.items()}
+    inv = {NFLVERSE.get(x, x): x for x in teams}   # back to the abbrev this salary file uses (DK now writes JAX, not JAC)
     t = [NFLVERSE.get(x, x) for x in teams]
     q = (f"{U}/rest/v1/games?select=home_team,away_team,spread_line,total_line&gameday=eq.{date.isoformat()}"
          f"&home_team=in.({','.join(t)})&away_team=in.({','.join(t)})")
