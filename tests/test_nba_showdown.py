@@ -61,6 +61,9 @@ def test_build_is_legal(tmp_path):
     assert means == sorted(means, reverse=True)
     md = (out / "lineups.md").read_text()
     assert md.startswith("# NBA Showdown AAA @ BBB") and "Injury tags at build time:** Big B (Q)" in md
+    # trained copies (info only): a column in lineups.md and a number per lineup in build.json
+    assert "Copies (trained)" in md
+    assert all(lu["copies_trained"] is not None and lu["copies_trained"] >= 0 for lu in b["lineups"])
 
 
 def test_near_rank_and_exclude(tmp_path):
@@ -133,3 +136,19 @@ def test_out_player_minutes_go_to_teammates_on_fallback(tmp_path):
     assert "Star" not in P and 10 < P["Bench"]["proj"] <= 13.5 and P["Opp"]["proj"] == 30
     assert P["Deep"]["proj"] == 2          # a 3-minute player gets no bump (it doubled a $1,000 player on 12/11)
     assert P["Mate"]["proj"] == 20          # Star had no live prop (proj 0 = books pulled it): market already re-priced
+
+
+def test_nba_field_model_probabilities():
+    import itertools
+    import numpy as np
+    import field_model
+    pl = [dict(pos=p, team=t, sal=s, proj=pts * 1.6, mins=10 + pts, p99=pts * 2.8) for n, p, t, s, pts, _, _ in PL if pts]
+    L = np.array([(c,) + f for c in range(len(pl)) for f in itertools.combinations([i for i in range(len(pl)) if i != c], 5)])
+    sals = np.array([pl[r[0]]["sal"] * 1.5 + sum(pl[i]["sal"] for i in r[1:]) for r in L])
+    keep = sals <= 50000; L, sals = L[keep], sals[keep]
+    means = np.array([1.5 * pl[r[0]]["proj"] + sum(pl[i]["proj"] for i in r[1:]) for r in L])
+    pf = field_model.nba_lineup_pf(pl, L, means, sals, field=5000, max_entries=150)
+    assert pf.shape == (len(L),) and abs(pf.sum() - 1) < 1e-9 and (pf > 0).all()
+    oc, of = field_model.nba_player_own(pl, 5000, 150)
+    assert abs(oc.sum() - 1) < 1e-9 and abs(of.sum() - 5) < 1e-9
+    assert oc.argmax() == 0 or oc.argmax() == 6        # a star is the most-owned captain
