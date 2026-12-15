@@ -1,7 +1,7 @@
 """Print latest player status for tonight's slate: DK draft group CSV (if reachable) + ESPN injuries. Writes fresh DK CSV if fetched."""
 import json, sys, urllib.request, csv, io
 out = sys.argv[1]
-H = {"User-Agent": "Mozilla/5.0"}
+H = {}
 def get(u):
     try:
         with urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30) as r: return r.read()
