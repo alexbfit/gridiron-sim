@@ -166,7 +166,7 @@
 "45320978": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45320981": {
@@ -430,7 +430,7 @@
 "45321137": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45321141": {
@@ -1688,5 +1688,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-14T23:11:06.764470-05:00"
+"checked": "2026-12-14T23:20:51.780717-05:00"
 }

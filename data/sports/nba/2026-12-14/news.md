@@ -292,3 +292,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 11:11 PM Mohamed Diawara (NYK) status: 'Q' -> ''
 - 11:11 PM Jordan Clarkson (NYK) status: 'OUT' -> ''
 - 11:11 PM Karim Lopez (MEM) status: 'Q' -> ''
+- 11:20 PM Kyrie Irving (DAL) status: 'Q' -> ''
+- 11:20 PM PJ Washington (DAL) status: 'Q' -> ''
