@@ -28,7 +28,7 @@
 "45320907": {
 "name": "Alperen Sengun",
 "team": "HOU",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45320911": {
@@ -166,7 +166,7 @@
 "45320978": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45320981": {
@@ -376,7 +376,7 @@
 "45321106": {
 "name": "Fred VanVleet",
 "team": "HOU",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321109": {
@@ -430,7 +430,7 @@
 "45321137": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45321141": {
@@ -928,7 +928,7 @@
 "45321427": {
 "name": "Miles McBride",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321431": {
@@ -1114,7 +1114,7 @@
 "45321539": {
 "name": "Mohamed Diawara",
 "team": "NYK",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321542": {
@@ -1270,7 +1270,7 @@
 "45321618": {
 "name": "Jordan Clarkson",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45321623": {
@@ -1420,7 +1420,7 @@
 "45321698": {
 "name": "Karim Lopez",
 "team": "MEM",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45321701": {
@@ -1688,5 +1688,5 @@
 "starting": ""
 }
 },
-"checked": "2026-12-14T22:50:52.218812-05:00"
+"checked": "2026-12-14T23:11:06.764470-05:00"
 }

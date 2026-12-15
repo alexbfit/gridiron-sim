@@ -284,3 +284,11 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:50 PM Richie Saunders (MEM) status: 'OUT' -> ''
 - 10:50 PM Kristaps Porzingis (GSW) status: 'OUT' -> ''
 - 10:50 PM Moses Moody (GSW) status: 'OUT' -> ''
+- 11:11 PM Alperen Sengun (HOU) status: 'OUT' -> ''
+- 11:11 PM Kyrie Irving (DAL) status: '' -> 'Q' (P(play) ~0.80)
+- 11:11 PM Fred VanVleet (HOU) status: 'OUT' -> ''
+- 11:11 PM PJ Washington (DAL) status: '' -> 'Q' (P(play) ~0.80)
+- 11:11 PM Miles McBride (NYK) status: 'OUT' -> ''
+- 11:11 PM Mohamed Diawara (NYK) status: 'Q' -> ''
+- 11:11 PM Jordan Clarkson (NYK) status: 'OUT' -> ''
+- 11:11 PM Karim Lopez (MEM) status: 'Q' -> ''
