@@ -44,11 +44,13 @@ jobs:
           python-version: "3.11"
       - name: Collect
         run: python jobs/nfl_news.py collect --only "${{ github.event.inputs.only }}"
+      - name: Fantasy Alarm ownership articles (info only, hourly sitemap check; Q621)
+        run: python jobs/fa_ownership.py || echo "fa_ownership failed"
       - name: Commit
         run: |
           git config user.name "gridiron-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/news/nfl || true
+          git add data/news/nfl data/news/fa_own || true
           git diff --cached --quiet && exit 0
           git commit -qm "nfl-news: $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done
