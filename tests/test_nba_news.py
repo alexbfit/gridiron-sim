@@ -100,6 +100,6 @@ def test_room_tag():
 
 def test_p_play_table():
     assert NN.p_play("", 3) is None
-    assert NN.p_play("Q", 0.2) == 0.78 and NN.p_play("Q", 12) == 0.80
-    assert NN.p_play("D", 0.5) == 0.14 and NN.p_play("D", 9) == 0.40
+    assert NN.p_play("Q", 0.2) == 0.62 and NN.p_play("Q", 12) == 0.80
+    assert NN.p_play("D", 0.5) == 0.03 and NN.p_play("D", 9) == 0.40
     assert 0.04 < NN.p_play("O", 4) < 0.26

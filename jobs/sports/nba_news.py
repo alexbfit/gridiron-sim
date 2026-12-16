@@ -74,8 +74,10 @@ def is_out(p: dict) -> bool:
 
 
 # ---------- chance of playing (Q546: official injury status x hours to tip, 2021-23 reports joined to ESPN box) ----------
-PPLAY = {  # status: (at tip <= 30 min, 9h+ out); linear in between. Levels approximate (22% of report rows matched box scores).
-    "P": (0.95, 0.92), "Q": (0.78, 0.80), "GTD": (0.78, 0.80), "DTD": (0.78, 0.80), "D": (0.14, 0.40), "O": (0.04, 0.26), "OUT": (0.04, 0.26),
+# Q629 (12/16): the at-tip Q/D levels are refit on N40 (official reports 2024-26, status = last report before slate lock, joined
+# to box scores by name): Questionable at lock played 62.9% / 61.3% (n 526 / 398), Doubtful 2% (n 101). Was Q .78, D .14.
+PPLAY = {  # status: (at tip <= 30 min, 9h+ out); linear in between.
+    "P": (0.95, 0.92), "Q": (0.62, 0.80), "GTD": (0.62, 0.80), "DTD": (0.62, 0.80), "D": (0.03, 0.40), "O": (0.04, 0.26), "OUT": (0.04, 0.26),
 }
 
 
