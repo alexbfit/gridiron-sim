@@ -132,7 +132,13 @@ jobs:
           python jobs/build_lineups.py --slate-key "$KEY" --contest gpp --n 50 --candidates 8 --stack 2 --bringback \
             --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank "$RANK" $SS \
             --out "$RUNNER_TEMP/side/DK_${KEY}_lineups.csv" --json "$RUNNER_TEMP/side/DK_${KEY}_lineups.json" --save \
-            --own-out "$RUNNER_TEMP/side/DK_${KEY}_own.csv"
+            --own-out "$RUNNER_TEMP/side/DK_${KEY}_own.csv" --shadow-out "$RUNNER_TEMP/side/DK_${KEY}_shadow20.json"
+      - name: Print the shadow 20s (Q662; Monday shadow_grade.py / digest.py grade them on the real board - info only)
+        if: ${{ always() }}
+        run: |
+          J="$RUNNER_TEMP/side/DK_${KEY}_shadow20.json"
+          [ -f "$J" ] || { echo "no shadow json"; exit 0; }
+          echo "SHADOWJSON $(gzip -c "$J" | base64 -w0)"
       - name: Print the lineups (cloud threads can't download artifacts)
         if: ${{ always() }}
         run: |

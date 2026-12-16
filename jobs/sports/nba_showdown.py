@@ -13,8 +13,8 @@ Steps per game (folder data/sports/nba/<date>/showdown/<AWAY>-<HOME>/):
   3. sim        jobs/sports/sim.py, 10,000 draws from each player's quantile curve (NBA: independent draws; the NBA
                 backtests found correlation is not a pick lever, research/ledger-nba.md N26)
   4. lineups    every legal Captain lineup (jobs/showdown.py enumerate_lineups), ranked by --rank, 20 distinct picks
-  5. field      softmax stand-in field over the legal lineups: win % / cash % per lineup and estimated copies (info only;
-                the trained Showdown copies model is fitted to NFL fields, so it is not used here)
+  5. field      softmax stand-in field over the legal lineups: win % / cash % per lineup and estimated copies (info only),
+                plus "Copies (trained)": jobs/field_model.py's NBA model fitted to 564 real DK NBA Showdown fields (info only)
   Output: dk_upload.csv (CPT, UTIL x5 DK IDs), lineups.md, players.csv, projections.csv, build.json, salaries.csv.
 
 Ranking (--rank): see RANK_NOTE below for the backtest behind the default.
@@ -151,7 +151,7 @@ def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set
         if mu < 1.0:
             continue
         P[name] = dict(team=r["TeamAbbrev"], opp="", pos=r.get("Position") or "", sal=int(r["Salary"]), csal=int(cpt[name]["Salary"]),
-                       proj=float(mu), q=qs, id=r["ID"], cid=cpt[name]["ID"], src=src, status=status)
+                       proj=float(mu), q=qs, id=r["ID"], cid=cpt[name]["ID"], src=src, status=status, mins=m)
     if outs:
         new = redistribute(mins_rows, outs)
         bumped = []
@@ -242,6 +242,14 @@ def build_game(rows: list[dict], out_dir: Path, date: str, a, log) -> dict:
     pf = np.exp(logit - logit.max()); pf /= pf.sum()
     rivals = max(1, a.field - 1)
     copies = pf * rivals
+    copies_t = None
+    try:   # trained copies (info only; picks and the stand-in field are unchanged)
+        import field_model
+        pl = [dict(pos=P[n]["pos"], team=P[n]["team"], sal=P[n]["sal"], proj=P[n]["proj"], mins=P[n].get("mins", 0),
+                   p99=(P[n]["q"] or {}).get(99, 0)) for n in names]
+        copies_t = field_model.nba_lineup_pf(pl, L, means, sals, a.field, getattr(a, "max_entries", 150)) * rivals
+    except Exception as e:  # noqa: BLE001 - an info column must never stop a build
+        log(f"   trained copies model skipped: {e}")
     FS = SD.scores(X, L[rng.choice(len(L), size=min(rivals, 20000), p=pf)])
     fmax = FS.max(1)
     cash_line = np.quantile(FS, 1 - a.cash_pct, axis=1)
@@ -255,26 +263,30 @@ def build_game(rows: list[dict], out_dir: Path, date: str, a, log) -> dict:
     md.append(f"# NBA Showdown {away} @ {home} ({date}): {len(picks)} lineups\n")
     md.append(f"Projections: props ({', '.join(info.get('sources') or []) or 'none'}); {info.get('players')} players projected, "
               f"{len(P)} in the pool. Sims {X.shape[0]:,}. Rank: {a.rank}. Stand-in field {a.field:,} (softmax T {a.temp:g}).\n")
-    md.append("| # | CPT | UTIL | Salary | Mean | p90 | Win % | Cash % | Est. copies |")
-    md.append("|---|---|---|---|---|---|---|---|---|")
+    tc = copies_t is not None
+    md.append("| # | CPT | UTIL | Salary | Mean | p90 | Win % | Cash % | Est. copies |" + (" Copies (trained) |" if tc else ""))
+    md.append("|---|---|---|---|---|---|---|---|---|" + ("---|" if tc else ""))
     for r, j in enumerate(picks, 1):
         li = L[j]; nm = [names[i] for i in li]
         out.append(dict(rank=r, cpt=nm[0], util=nm[1:], salary=int(sals[j]), mean=round(float(means[j]), 1), p90=round(float(p90[r - 1]), 1),
                         win=float(win[:, r - 1].mean()), cash=float(cash[:, r - 1].mean()), copies=round(float(copies[j]), 2),
+                        copies_trained=None if not tc else round(float(copies_t[j]), 1),
                         ids=[P[nm[0]]["cid"]] + [P[x]["id"] for x in nm[1:]]))
         md.append(f"| {r} | {nm[0]} | {', '.join(nm[1:])} | ${int(sals[j]):,} | {means[j]:.1f} | {p90[r - 1]:.1f} | "
-                  f"{win[:, r - 1].mean():.2%} | {cash[:, r - 1].mean():.1%} | {copies[j]:.1f} |")
+                  f"{win[:, r - 1].mean():.2%} | {cash[:, r - 1].mean():.1%} | {copies[j]:.1f} |" + (f" {copies_t[j]:.0f} |" if tc else ""))
     set_win = float(win.max(1).mean()) if picks else 0.0
     cpts = Counter(o["cpt"] for o in out)
     md.append(f"\nCaptains: " + ", ".join(f"{k} x{v}" for k, v in cpts.most_common()))
     md.append(f"Chance one of these {len(picks)} wins the stand-in field (ties split): {set_win:.2%} (one random entry: {1 / a.field:.3%}).")
-    md.append("The field is a stand-in (no NBA Showdown fields to fit it to), so treat win/cash/copies as rough.")
+    md.append("Win/cash/Est. copies come from a softmax stand-in field, so treat them as rough. Copies (trained) is the model fitted "
+              f"to real DK NBA Showdown fields, for a {a.field:,}-entry room with {getattr(a, 'max_entries', 150)} max entries (real rooms duplicate far "
+              "more than the stand-in says).")
     q = [f"{n} ({P[n]['status']})" for n in names if P[n]["status"]]
     if q:
         used = Counter(x for o in out for x in [o["cpt"]] + o["util"])
         md.append("**Injury tags at build time:** " + ", ".join(f"{x}, in {used[x.split(' (')[0]]} of {len(out)} lineups" for x in q)
                   + ". Re-run after news (push data/sports/nba/SHOWDOWN_REQUEST or dispatch with --exclude \"Name\").")
-    md.append("\n## Players\n\n| player | team | pos | salary | CPT salary | proj | p90 | p99 | source |\n|---|---|---|---|---|---|---|---|---|")
+    md.append("\n## Players\n\n| player | team | pos | status | salary | CPT salary | proj | p90 | p99 | source |\n|---|---|---|---|---|---|---|---|---|---|")
     for i, n in enumerate(names):
         p = P[n]
         md.append(f"| {n} | {p['team']} | {p['pos']} | {p['status']} | {p['sal']} | {p['csal']} | {p['proj']:.1f} | {np.quantile(X[:, i], .9):.1f} | "
@@ -384,6 +396,7 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--sims", type=int, default=DEFAULTS["sims"])
     ap.add_argument("--field", type=int, default=DEFAULTS["field"], help="contest size for the stand-in field")
     ap.add_argument("--temp", type=float, default=DEFAULTS["temp"])
+    ap.add_argument("--max-entries", type=int, default=150, help="the room's max entries per user (trained copies column only)")
     ap.add_argument("--cash-pct", type=float, default=DEFAULTS["cash_pct"])
     ap.add_argument("--min-sal", type=int, default=DEFAULTS["min_sal"])
     ap.add_argument("--set", action="append", default=[], help='"Name=points" projection override')

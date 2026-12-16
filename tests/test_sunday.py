@@ -297,6 +297,51 @@ def test_entries_edit_file_fills_each_contest_from_lineup_1(db, monkeypatch, tmp
         assert {c.split(" (")[0] for c in milly} != cash_names, "the cash benchmark must never be entered"
 
 
+def test_entries_edit_file_keeps_the_lineup_each_entry_holds(db, monkeypatch, tmp_path):
+    """Week 15 shape: the Play-Action 20 are uploaded #1 x4, #2 x4, #3 x4, #4-#11 (not this script's 1,2,3,1,2,3 order), the
+    $5 150-max holds #1,#1,#2,#2,#3,#3,#4-#9 and four single entries hold #1-#4. A 3:50 PM edit file must give every entry the
+    swapped version of the lineup it ALREADY holds (so started players never change), and must leave a hand-made entry alone."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    b = board(db)
+    rec = recorded(db)
+    cell = lambda i: f"{b[i]['player_name']} ({i})"
+    pa = [0] * 4 + [1] * 4 + [2] * 4 + list(range(3, 11))
+    flea = [0, 0, 1, 1, 2, 2] + list(range(3, 9))
+    rows_in = ([(f"61{k:08d}", "NFL $450K Play-Action [20 Entry Max]", "198794568", "$3", n) for k, n in enumerate(pa)]
+               + [(f"62{k:08d}", "NFL $500K Flea Flicker [$100K to 1st]", "198800000", "$5", n) for k, n in enumerate(flea)]
+               + [(f"63{k:08d}", f"NFL Single Entry {k}", f"19881330{k}", "$12", k) for k in range(4)])
+    ent = tmp_path / "DKEntries.csv"
+    with open(ent, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Entry ID", "Contest Name", "Contest ID", "Entry Fee"] + SLOTS + ["", "Instructions"])
+        for eid, name, cid, fee, n in rows_in:
+            ids = list(rec[n]["player_ids"])
+            # the locked marker DraftKings adds after kickoff must not break the match
+            w.writerow([eid, name, cid, fee] + [cell(ids[0]) + " (LOCKED)"] + [cell(i) for i in ids[1:]] + ["", ""])
+        stranger = [cell(i) for i in list(rec[20]["player_ids"])[:8]] + [cell(list(rec[21]["player_ids"])[-1])]
+        w.writerow(["6400000000", "NFL hand-made entry", "198899999", "$1"] + stranger + ["", ""])
+    games = {g["game_id"]: g for g in db.rows("games")}
+    late = Counter(i for n in set(pa) for i in rec[n]["player_ids"]
+                   if b[i]["position"] in ("WR", "RB") and (games.get(b[i].get("game_id")) or {}).get("gametime", "13:00") >= "15:50")
+    extra = ["--exclude", b[late.most_common(1)[0][0]]["player_name"]] if late else []
+    out, js = tmp_path / "edit.csv", tmp_path / "edit.json"
+    rc = run_main("late_swap", ["--contest", "gpp", "--full", "--stack", "2"] + ss + extra + [
+        "--entries", str(ent), "--out", str(out), "--json", str(js), "--now", "2026-09-27T15:50"], monkeypatch)
+    assert rc == 0
+    rep = {L["idx"]: L for L in json.load(open(js))["lineups"] if L["contest"] == "gpp"}
+    rows = list(csv.reader(open(out)))[1:]
+    assert [r[0] for r in rows] == [x[0] for x in rows_in] + ["6400000000"]
+    got = lambda r: {c.rsplit("(", 1)[1].rstrip(")") for c in r[4:13]}
+    for r, (_, _, _, _, n) in zip(rows, rows_in):
+        want = rep[rec[n]["idx"]]
+        assert got(r) == {str(i) for i in want["ids"]}, "an entry was given a lineup other than the swapped version of the one it holds"
+        started = {str(i) for i in rec[n]["player_ids"] if (games.get(b[i].get("game_id")) or {}).get("gametime", "13:00") < "15:50"}
+        assert started <= got(r), "a started player was taken out of an entry"
+    assert rows[-1][4:13] == stranger, "an entry that is not a recorded lineup must be left exactly as it is"
+    if extra:
+        assert any(set(L["ids"]) != set(L["original_ids"]) for L in rep.values()), "the scratch should have changed something"
+
+
 # ------------------------------------------------------------------ Monday: Flashback
 def test_flashback_on_synthetic_standings(db, monkeypatch, tmp_path):
     """Monday's Flashback path: parse a DK standings export, match lineups, score in the sims."""
@@ -381,3 +426,45 @@ def test_build_gpp_shadow_out_writes_each_rule_and_grades(db, monkeypatch, tmp_p
     assert shadow_grade.main(["--shadow", str(sh), "--standings", str(st), "--out", str(out)]) == 0
     rows = list(csv.DictReader(open(out)))
     assert len(rows) == 3 and sum(int(r["entered"]) for r in rows) == 1 and all(int(r["best_rank"]) >= 1 for r in rows)
+
+
+def test_shadow_out_adds_noboom_and_k3_arms(db, monkeypatch, tmp_path):
+    """Q662 (info only): with --boom-lift the shadow file gets a "noboom" 20 (same board, lift off); when the live key
+    isn't k3 (Sun-Mon ranks by proj) it gets a "k3" 20. The entered rule's 20 are the same as without the extra arms."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    base = BASE_GPP + ss + ["--rank", "k3", "--seed", "7", "--n", "20", "--candidates", "2"]   # small: three builds in one test
+    assert run_main("build_lineups", base + ["--shadow-out", str(a)], monkeypatch) == 0
+    assert run_main("build_lineups", base + ["--boom-lift", "0.2", "--shadow-out", str(b)], monkeypatch) == 0
+    za, zb = json.load(open(a)), json.load(open(b))
+    assert "noboom" not in za["rules"] and set(zb["rules"]) == {"rank_k3", "q4", "g1.0", "noboom"}
+    assert len(zb["rule_ids"]["noboom"]) == 20 and all(len(l) == 9 for l in zb["rule_ids"]["noboom"])
+    assert sorted(map(sorted, zb["rule_ids"]["noboom"])) == sorted(map(sorted, za["rule_ids"]["rank_k3"]))   # lift off = the plain build
+    c = tmp_path / "c.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "proj", "--seed", "7", "--n", "20", "--candidates", "2", "--shadow-out", str(c)], monkeypatch) == 0
+    zc = json.load(open(c))
+    assert zc["entered"] == "rank_proj" and "k3" in zc["rules"] and len(zc["rule_ids"]["k3"]) == 20
+
+
+def test_unmodeled_board_players_get_no_ownership(db, monkeypatch, tmp_path):
+    """Q697: with a sim matrix loaded, a board player with no matrix row (and no props/--set) only has the baseline
+    fallback; the ownership models count him as 0. The lineup pool is unchanged."""
+    import gzip as _gz
+    slate = db.rows("slates")[0]
+    path = slate["sim_meta"]["url"].replace("file://", "")
+    raw = open(path, "rb").read()
+    d = json.loads(_gz.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
+    b = board(db)
+    drop = sorted((i for i in d["players"] if b.get(i, b.get(str(i), {})).get("position") == "WR"),
+                  key=lambda i: -(b.get(i, b.get(str(i), {})).get("mean") or 0))[5:8]     # three mid WRs leave the matrix
+    keep = [k for k, p in enumerate(d["players"]) if p not in drop]
+    d["players"] = [d["players"][k] for k in keep]; d["scores"] = [d["scores"][k] for k in keep]
+    cut = tmp_path / "matrix.json.gz"                                               # a copy: the shared fixture stays as is
+    cut.write_bytes(_gz.compress(json.dumps(d).encode()))
+    slate["sim_meta"]["url"] = cut.resolve().as_uri()
+    own = tmp_path / "own.csv"
+    assert run_main("build_lineups", BASE_GPP + ["--rank", "k3", "--n", "20", "--candidates", "2", "--own-out", str(own)], monkeypatch) == 0
+    rows = {r["site_player_id"]: r for r in csv.DictReader(open(own))}
+    assert drop and all(float(rows[str(i)]["own_used"]) == 0 and float(rows[str(i)]["own_h2"]) == 0 for i in drop)
+    assert all(float(rows[str(i)]["proj"]) == 0 for i in drop)
+    assert sum(float(r["own_used"]) > 0 for r in rows.values() if r["position"] == "WR") > 10

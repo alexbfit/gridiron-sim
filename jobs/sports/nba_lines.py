@@ -25,6 +25,12 @@ import time
 import urllib.parse
 import urllib.request
 
+try:
+    sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import odds_credits   # Q674 credit ledger (info only)
+except ImportError:
+    odds_credits = None
+
 UA = {"User-Agent": "Mozilla/5.0 (gridiron-sim)"}
 ODDS_API = "https://api.the-odds-api.com/v4/sports/basketball_nba/odds"
 ESPN_SB = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
@@ -55,6 +61,8 @@ def _get(url: str, params: dict | None = None, tries: int = 3):
     for k in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                if odds_credits and "the-odds-api.com" in url:
+                    odds_credits.note(r.headers, "nba-lines", "odds")
                 return json.load(r)
         except Exception:  # noqa: BLE001
             if k == tries - 1:

@@ -4,7 +4,8 @@
     python jobs/sports/nba_news.py lobby [--date YYYY-MM-DD]                # list tonight's Classic slates + GPP rooms
 
 watch
-  Re-downloads the slate's DraftKings salary CSV (its Status / Starting columns carry DK's injury tags: O, OUT, Q, GTD, D)
+  When DK is unreachable (403), it re-reads the morning DKSalaries file and takes statuses from ESPN's injuries feed
+  (events marked [ESPN]). Re-downloads the slate's DraftKings salary CSV (its Status / Starting columns carry DK's injury tags: O, OUT, Q, GTD, D)
   and compares it with the last snapshot in data/sports/nba/<date>/news_state.json. Every change is appended to news.md.
   When a player in our lineups (lineups.csv) turns Out, it lists the affected lineups and suggests a late swap for each
   slot that is still unlocked: the best eligible player whose game has not started, within the salary freed up, ranked by
@@ -69,13 +70,60 @@ def diff_status(old: dict[str, dict], new: dict[str, dict]) -> list[dict]:
     return ev
 
 
+# ---------- ESPN injuries fallback (Q645: DK 403'd every watcher run on 12/15 evening, so no ruling was seen) ----------
+ESPN_INJ = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+ESPN_TAG = {"OUT": "OUT", "DOUBTFUL": "D", "QUESTIONABLE": "Q", "DAY-TO-DAY": "GTD", "PROBABLE": "P"}
+
+
+def _nm(s: str) -> str:
+    return re.sub(r"[^a-z ]", "", re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", (s or "").lower())).strip()
+
+
+def espn_statuses(text: str | None = None) -> dict[str, str]:
+    """{normalized name: DK-style tag} from ESPN's NBA injuries feed (reachable from Actions when DK is not)."""
+    if text is None:
+        import urllib.request
+        with urllib.request.urlopen(ESPN_INJ, timeout=30) as r:
+            text = r.read().decode("utf-8")
+    out = {}
+    for team in json.loads(text).get("injuries", []):
+        for i in team.get("injuries", []):
+            tag = ESPN_TAG.get((i.get("status") or "").strip().upper())
+            name = (i.get("athlete") or {}).get("displayName")
+            if tag and name:
+                out[_nm(name)] = tag
+    return out
+
+
+def _canon(tag: str) -> str:
+    t = (tag or "").upper()
+    return "OUT" if t in OUT_TAGS else ("Q" if t in ("Q", "GTD", "DTD") else t)
+
+
+def overlay_espn(base: dict[str, dict], old: dict[str, dict], espn: dict[str, str]) -> dict[str, dict]:
+    """The morning DK salary rows with ESPN's current tags. A tag in the same class as the last DK snapshot keeps the
+    DK spelling (O vs OUT, GTD vs Q) and 'starting' carries over, so the fallback only logs real changes."""
+    out = {}
+    for pid, p in base.items():
+        q = dict(p); prev = old.get(pid, {})
+        tag = espn.get(_nm(p["name"]), "")
+        if prev and _canon(prev.get("status")) == _canon(tag):
+            tag = prev.get("status") or ""
+        q["status"] = tag
+        q["starting"] = prev.get("starting") or p.get("starting") or ""
+        out[pid] = q
+    return out
+
+
 def is_out(p: dict) -> bool:
     return (p.get("status") or "").upper() in OUT_TAGS
 
 
 # ---------- chance of playing (Q546: official injury status x hours to tip, 2021-23 reports joined to ESPN box) ----------
-PPLAY = {  # status: (at tip <= 30 min, 9h+ out); linear in between. Levels approximate (22% of report rows matched box scores).
-    "P": (0.95, 0.92), "Q": (0.78, 0.80), "GTD": (0.78, 0.80), "DTD": (0.78, 0.80), "D": (0.14, 0.40), "O": (0.04, 0.26), "OUT": (0.04, 0.26),
+# Q629 (12/16): the at-tip Q/D levels are refit on N40 (official reports 2024-26, status = last report before slate lock, joined
+# to box scores by name): Questionable at lock played 62.9% / 61.3% (n 526 / 398), Doubtful 2% (n 101). Was Q .78, D .14.
+PPLAY = {  # status: (at tip <= 30 min, 9h+ out); linear in between.
+    "P": (0.95, 0.92), "Q": (0.62, 0.80), "GTD": (0.62, 0.80), "DTD": (0.62, 0.80), "D": (0.03, 0.40), "O": (0.04, 0.26), "OUT": (0.04, 0.26),
 }
 
 
@@ -180,13 +228,14 @@ def room_tag(small: bool, kind: str) -> str:
     """Backtest verdict for a room (ledger-nba N24/N32, hold-out 2025-27)."""
     if not small:
         return "-"
-    return {"MME": "TARGET", "small": "TARGET", "20-max": "weak (lottery)", "SE": "no top end"}.get(kind, "-")
+    # N45 (12/16, leak-free with noise): SE and 2-5-max rooms carry the edge on small slates; 20-max at or below the field
+    return {"MME": "TARGET", "small": "TARGET", "20-max": "weak (at/below field)", "SE": "TARGET"}.get(kind, "-")
 
 
 def lobby_md(day: dt.date, groups: list[dict]) -> str:
     lines = [f"# NBA lobby {day} (pulled {dt.datetime.now(ET):%I:%M %p ET})", "",
              f"Backtests (ledger-nba N17/N24): our edge is on slates of <= {SMALL_GAMES} games; 8+ game slates lost in every room.",
-             f"Top-end odds per $ (N32, hold-out): on <= {SMALL_GAMES}-game slates, MME and small (<= 5 max) rooms give the most $5K+ hits per fee; 6-20-max rooms were a lottery; SE had no $1K+ hits.", ""]
+             f"Top-end odds per $ (N32, hold-out): on <= {SMALL_GAMES}-game slates, MME and small (<= 5 max) rooms give the most $5K+ hits per fee; 6-20-max rooms were a lottery. N45 (leak-free): SE and 2-5-max rooms are the best top-1% rooms (~3x field); see rooms.md.", ""]
     if not any(g["small"] for g in groups):
         lines += [f"**No Classic slate with <= {SMALL_GAMES} games today.**", ""]
     for g in groups:
@@ -229,22 +278,37 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
     folder.mkdir(parents=True, exist_ok=True)
     state_f = folder / "news_state.json"
     state = json.loads(state_f.read_text()) if state_f.exists() else {}
+    source = "dk"
     if csv_text is None:
-        from fetch_dk_salaries import CSV, fetch, lobby, list_groups
-        from sports.fetch_dk import classic_type_id, pick_main
-        data = lobby("NBA")
-        classic = classic_type_id("NBA", data)
-        group = a.group or state.get("group")
-        if not group:
-            g = pick_main(list_groups("NBA", data), day, classic, "NBA")
-            if not g:
-                print(f"no NBA Classic slate on {day}")
-                return {}
-            group = g["id"]
-        csv_text = fetch(CSV.format(ct=classic, dg=group)).decode("utf-8-sig")
-        state["group"] = group
-    players = parse_dk_csv(csv_text)
+        try:
+            from fetch_dk_salaries import CSV, fetch, lobby, list_groups
+            from sports.fetch_dk import classic_type_id, pick_main
+            group = a.group or state.get("group")
+            classic = state.get("ct") if group else None       # known slate: skip the lobby call (DK 403s it most)
+            data = None
+            if not classic:
+                data = lobby("NBA")
+                classic = classic_type_id("NBA", data)
+            if not group:
+                g = pick_main(list_groups("NBA", data), day, classic, "NBA")
+                if not g:
+                    print(f"no NBA Classic slate on {day}")
+                    return {}
+                group = g["id"]
+            csv_text = fetch(CSV.format(ct=classic, dg=group)).decode("utf-8-sig")
+            state["group"] = group
+            state["ct"] = classic
+        except Exception as e:  # noqa: BLE001  DK 403 / outage: fall back to the morning salary file + ESPN injuries
+            base_f = sorted(folder.glob("DKSalaries_NBA_*.csv"))
+            if not base_f:
+                raise
+            print(f"DK unreachable ({e}); using {base_f[-1].name} + ESPN injuries")
+            csv_text = base_f[-1].read_text(encoding="utf-8-sig")
+            source = "espn"
     old = state.get("players", {})
+    players = parse_dk_csv(csv_text)
+    if source == "espn":
+        players = overlay_espn(players, old, espn_statuses(a.espn_file.read_text() if getattr(a, "espn_file", None) else None))
     events = diff_status(old, players) if old else []
     proj = read_proj(folder, players)
     outs = {pid for pid, p in players.items() if is_out(p)}
@@ -264,7 +328,8 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
             v = p_play(e["new"], hrs)
             if v is not None:
                 pp = f" (P(play) ~{v:.2f})"
-        log.append(f"- {now:%I:%M %p} {e['name']} ({e['team']}) {e['field']}: '{e['old']}' -> '{e['new']}'{mark}{pp}")
+        src = " [ESPN]" if source == "espn" else ""
+        log.append(f"- {now:%I:%M %p} {e['name']} ({e['team']}) {e['field']}: '{e['old']}' -> '{e['new']}'{mark}{pp}{src}")
     new_out = {e["id"] for e in events if e["field"] == "status" and e["new"] in OUT_TAGS}
     if new_out:
         for pid in new_out:
@@ -286,16 +351,18 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
         print(f"{now:%I:%M %p} no changes ({len(outs)} Out)")
     state["players"] = {pid: dict(name=p["name"], team=p["team"], status=p["status"], starting=p["starting"]) for pid, p in players.items()}
     state["checked"] = now.isoformat()
+    state["source"] = source
     state_f.write_text(json.dumps(state, indent=0))
     if swaps:
         with open(folder / "swaps.csv", "w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=["lineup", "slot", "out", "into", "into_id", "salary", "proj", "note"], extrasaction="ignore")
             w.writeheader(); w.writerows(swaps)
-    return dict(events=events, swaps=swaps, outs=outs)
+    return dict(events=events, swaps=swaps, outs=outs, source=source)
 
 
 def cmd_lobby(a, data: dict | None = None) -> list[dict]:
     day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(ET).date()
+    live = data is None
     if data is None:
         from fetch_dk_salaries import lobby
         data = lobby("NBA")
@@ -305,6 +372,11 @@ def cmd_lobby(a, data: dict | None = None) -> list[dict]:
     text = lobby_md(day, groups)
     (folder / "lobby.md").write_text(text, encoding="utf-8")
     print(text)
+    try:  # Q649: few-entry rooms (SE / 2-5-max) on small Classic slates + Showdown games -> rooms.md, same lobby pull
+        from sports import nba_rooms
+        nba_rooms.write(data, day, folder, prizes=live)
+    except Exception as e:  # noqa: BLE001 - info only
+        print(f"rooms.md skipped: {e}", file=sys.stderr)
     return groups
 
 

@@ -35,6 +35,7 @@ import os
 import random
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 import zlib
@@ -54,6 +55,17 @@ INJ_MAP = {"Out": "OUT", "Doubtful": "D", "Questionable": "Q"}
 
 
 # ------------------------------------------------------------------ data
+def fresh_url(url, sim_meta):
+    """The sim file is re-uploaded to the SAME path on every run and is cached for 5 minutes, so a build right after a
+    re-sim (the 11:40 AM rebuild) could pair the new projections with the previous run's draws. Each run's seed goes on the
+    URL so a new run is never served from the cache."""
+    tag = (sim_meta or {}).get("seed") or (sim_meta or {}).get("generated_at")
+    if not tag or not str(url).startswith("http"):
+        return url
+    url = url.rstrip("?&")
+    return f"{url}{'&' if '?' in url else '?'}v={urllib.parse.quote(str(tag))}"
+
+
 def load_board(client, slate_key=None, full=False):
     q = client.table("slates").select("*")
     q = q.eq("slate_key", slate_key) if slate_key else q.order("imported_at", desc=True).limit(1)
@@ -94,7 +106,7 @@ def load_board(client, slate_key=None, full=False):
     sm = slate.get("sim_meta") or {}
     url = (sm.get("url_full") if full else None) or sm.get("url")     # the full-draws file only when asked, else the stored one
     if url:
-        raw = urllib.request.urlopen(url, timeout=120 if full else 60).read()
+        raw = urllib.request.urlopen(fresh_url(url, sm), timeout=120 if full else 60).read()
         d = json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
         matrix = {pid: np.array(s, dtype=np.float32) for pid, s in zip(d["players"], d["scores"])}
     return slate, rows, ext, own_model, matrix
@@ -162,14 +174,29 @@ def apply_missing(rows, matrix, have, spec, overrides=(), min_team=4):
     for r in rows:
         if r["position"] in fac:
             by_team.setdefault(r["team"], []).append(r)
+    # Later-day games (MNF on a Sun-Mon slate): books post receiving lines last, so on Sunday morning a Monday team can
+    # show QB + rush/TD markets with no receiving line yet. Discounting then would cut its starting WRs/TEs to x.4/.5.
+    # For those teams the discount needs at least one posted WR/TE (a complete WR/TE props row = a receiving market).
+    days = [k.date() for k in (_kickoff(r) for r in rows) if k != dt.datetime.min]
+    first_day = min(days) if days else None
     n = 0
     for team, rs in by_team.items():
         posted = [r for r in rs if r["site_player_id"] in have]
         if len(posted) < min_team or not any(r["position"] == "QB" for r in posted):
             continue
+        kick = max(_kickoff(r) for r in rs)
+        later = bool(first_day and kick != dt.datetime.min and kick.date() > first_day)
+        if later and not any(r["position"] in ("WR", "TE") for r in posted):
+            continue
+        # RBs the same way (Q624, 12/15): MNF RB rush/receiving lines post late (wk14 JAX: Tuten ATD only, Dobbins none, both cut
+        # to x.8). 2024-25 night RBs with complete markets, scored as if only rush + TD were posted: trailing usage x.8 ran
+        # 2.6-2.9 pts low (x1.0 bias -0.1/-0.2), and real backups with partial markets were not over-rated at x1.0 either.
+        rb_posted = any(r["position"] == "RB" for r in posted)
         for r in rs:
             i = r["site_player_id"]
             if i in have or i in overrides or r["mean"] is None or r["mean"] < 1.0:
+                continue
+            if later and r["position"] == "RB" and not rb_posted:
                 continue
             f = fac.get(r["position"], 1.0)
             for k in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):
@@ -560,7 +587,8 @@ def qb_cap_order(kept, ranked, byid, cap, top, log=lambda *a: None):
 def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: None):
     """Roadmap Q569 (info only): the PA 20 under each candidate rule, from the same candidates and sim, so Monday's grading
     (backtests/live/shadow_grade.py) can compare the entered rule with the ones not picked. Rules: rank (the --rank top 20 under
-    the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (cover_order, the greedy 20). Writes JSON."""
+    the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (cover_order, the greedy 20), and k3 when the live key is
+    something else (Q662: Sun-Mon ranks by proj). main() adds "noboom" when --boom-lift is on. Writes JSON."""
     n = min(20, len(ranked)); capn = max(1, int(np.ceil(args.max_exp * max(args.n, n)))); used, top = {}, []
     for L in ranked:
         if len(top) >= max(args.n, n):
@@ -573,6 +601,17 @@ def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: No
     t_keep, h_keep = LAST_COVER_T, LAST_COVER_HIT
     rules["g1.0"] = cover_order(ranked, matrix, proj, byid, n)
     globals().update(LAST_COVER_T=t_keep, LAST_COVER_HIT=h_keep)
+    if key != "k3" and all("k3" in L for L in ranked):
+        # Q662: when the live key isn't k3 (Sun-Mon ranks by proj), shadow the k3 20 from the same candidates and cap
+        used3, k3top = {}, []
+        for L in sorted(ranked, key=lambda L: -L["k3"]):
+            if len(k3top) >= n:
+                break
+            if all(used3.get(i, 0) < capn for i in L["ids"]):
+                k3top.append(L)
+                for i in L["ids"]:
+                    used3[i] = used3.get(i, 0) + 1
+        rules["k3"] = k3top
     entered = f"rank_{key}"   # entries are unchanged by this flag; the entered 20 come from t3x4+8 of the same ranking
     out = {"slate": args.slate_key, "rank": key, "entered": entered,
            "rules": {r: [[byid[i]["player_name"] for i in L["ids"]] for L in Ls] for r, Ls in rules.items()},
@@ -582,6 +621,28 @@ def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: No
     with open(path, "w") as f:
         json.dump(out, f, indent=1)
     log(f"shadow 20s ({', '.join(rules)}; entered {entered}) -> {path}")
+
+
+def add_noboom_shadow(args, slate, rows, ext, own_model, matrix, byid):
+    """Q662 (info only): the live main build runs --boom-lift; rebuild the same board with the lift off (same seed and flags)
+    and add its top 20 (rank order, after the --max-exp cap) to the --shadow-out JSON as rule "noboom", so Monday's
+    shadow_grade.py / digest.py grade the lift on the real board. Entries are unchanged."""
+    import copy
+    a2 = copy.copy(args); a2.boom_lift = 0.0; a2.shadow_out = None
+    st = random.getstate(), np.random.get_state()
+    try:
+        kept, _, _, _ = build(a2, slate, rows, ext, own_model, matrix, quiet=True)
+    finally:
+        random.setstate(st[0]); np.random.set_state(st[1])
+    with open(args.shadow_out) as f:
+        out = json.load(f)
+    top = kept[:20]
+    out["rules"]["noboom"] = [[byid[i]["player_name"] for i in L["ids"]] for L in top]
+    out["rule_ids"]["noboom"] = [list(L["ids"]) for L in top]
+    with open(args.shadow_out, "w") as f:
+        json.dump(out, f, indent=1)
+    same = sum(1 for L in top if any(set(L["ids"]) == set(x) for x in out["rule_ids"][out["entered"]]))
+    print(f"shadow noboom (boom lift off): {len(top)} lineups, {same} also in the entered rule's 20 -> {args.shadow_out}", file=sys.stderr)
 
 
 def cover_order(lineups, matrix, proj, byid, n):
@@ -899,7 +960,17 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
             return (1 - args.blend) * m + args.blend * e["mean"] if r["mean"] is not None else e["mean"]
         return m
 
-    heur = heuristic_own(rows, proj, own_model)
+    # Q697 (ownership/display only): with a sim matrix loaded, a board player the sim never modeled (no matrix row, no
+    # props/external row, no --set) only has the baseline fallback (~0.6 pts) and plays ~1% of the time. 2026 wk9-13 hold-out:
+    # zeroing them lifts full-board within-game rank corr .80 -> .861 (SaberSim .828). They get 0 in the ownership models;
+    # the lineup pool is unchanged.
+    unmodeled = ({r["site_player_id"] for r in rows if r["site_player_id"] not in matrix and r["site_player_id"] not in ext
+                  and r["site_player_id"] not in overrides} if matrix else set())
+    proj.unmodeled = unmodeled
+    proj_own = (lambda r: 0.0 if r["site_player_id"] in unmodeled else proj(r)) if unmodeled else proj
+    if unmodeled:
+        log(f"unmodeled: {len(unmodeled)} board players have no sim row (baseline only); ownership counts them as 0")
+    heur = heuristic_own(rows, proj_own, own_model)
     def own(i):
         if i in own_over:
             return own_over[i]
@@ -1055,9 +1126,13 @@ def main():
     site = SITES[slate["site"]]
     byid = {r["site_player_id"]: r for r in rows}
     lineups, lev, proj, own_map = build(args, slate, rows, ext, own_model, matrix)
+    if getattr(args, "shadow_out", None) and getattr(args, "boom_lift", 0) and os.path.exists(args.shadow_out):
+        add_noboom_shadow(args, slate, rows, ext, own_model, matrix, byid)
     if getattr(args, "own_out", None):
         import ownership
-        ownership.write(args.own_out, slate["slate_key"], rows, proj, own_map, eff_status, OUT_STATUSES)
+        um = getattr(proj, "unmodeled", set())
+        proj_own = (lambda r: 0.0 if r["site_player_id"] in um else proj(r)) if um else proj
+        ownership.write(args.own_out, slate["slate_key"], rows, proj_own, own_map, eff_status, OUT_STATUSES)
         print(f"projected ownership -> {args.own_out}", file=sys.stderr)
 
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}

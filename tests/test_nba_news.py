@@ -1,4 +1,5 @@
 import datetime as dt
+import json
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -95,11 +96,40 @@ def test_uses_minutes_model_when_available(monkeypatch):
 
 def test_room_tag():
     assert NN.room_tag(True, "MME") == "TARGET" and NN.room_tag(True, "small") == "TARGET"
-    assert NN.room_tag(True, "SE") == "no top end" and NN.room_tag(False, "MME") == "-"
+    assert NN.room_tag(True, "SE") == "TARGET" and NN.room_tag(False, "MME") == "-"
 
 
 def test_p_play_table():
     assert NN.p_play("", 3) is None
-    assert NN.p_play("Q", 0.2) == 0.78 and NN.p_play("Q", 12) == 0.80
-    assert NN.p_play("D", 0.5) == 0.14 and NN.p_play("D", 9) == 0.40
+    assert NN.p_play("Q", 0.2) == 0.62 and NN.p_play("Q", 12) == 0.80
+    assert NN.p_play("D", 0.5) == 0.03 and NN.p_play("D", 9) == 0.40
     assert 0.04 < NN.p_play("O", 4) < 0.26
+
+
+def test_espn_fallback_when_dk_unreachable(tmp_path, monkeypatch):
+    """Q645: DK 403 -> morning salary file + ESPN tags; same-class tags keep DK spelling, so only real changes log."""
+    (tmp_path / "DKSalaries_NBA_2026-12-08.csv").write_text(slate())
+    a = SimpleNamespace(date="2026-12-08", group=None, out_dir=str(tmp_path))
+    now = dt.datetime(2026, 12, 8, 17, 0, tzinfo=NN.ET)
+    NN.cmd_watch(a, now=now, csv_text=slate())                       # DK snapshot first
+    monkeypatch.setitem(sys.modules, "fetch_dk_salaries", None)      # import fails like a DK outage
+    feed = {"injuries": [{"displayName": "Boston", "injuries": [{"athlete": {"displayName": "A Guard"}, "status": "Out"}]}]}
+    orig = NN.espn_statuses
+    monkeypatch.setattr(NN, "espn_statuses", lambda text=None: orig(json.dumps(feed)))
+    r = NN.cmd_watch(a, now=now + dt.timedelta(minutes=10))
+    assert r["source"] == "espn"
+    log = (tmp_path / "news.md").read_text()
+    assert "A Guard (BOS) status: '' -> 'OUT' **OUT**" in log and "[ESPN]" in log
+    assert [e["name"] for e in r["events"]] == ["A Guard"]
+
+
+
+def test_espn_status_map_and_names():
+    feed = {"injuries": [{"injuries": [{"athlete": {"displayName": "Gary Trent Jr."}, "status": "Day-To-Day"},
+                                       {"athlete": {"displayName": "X Y"}, "status": "Doubtful"},
+                                       {"athlete": {"displayName": "Z"}, "status": "Suspension"}]}]}
+    m = NN.espn_statuses(json.dumps(feed))
+    assert m == {"gary trent": "GTD", "x y": "D"}
+    old = {"1": {"status": "O", "starting": "Starter"}}
+    base = {"1": {"name": "Q", "status": "", "starting": ""}}
+    assert NN.overlay_espn(base, old, {"q": "OUT"})["1"] == {"name": "Q", "status": "O", "starting": "Starter"}

@@ -101,3 +101,12 @@ def test_field_model_probabilities():
     assert abs(oc.sum() - 1) < 1e-9 and abs(of.sum() - 5) < 1e-9
     # the field leans to spending the cap: the mean probability at $50K beats lineups with $5K+ left
     assert pf[sals == sals.max()].mean() > pf[sals <= 45000].mean()
+
+
+def test_home_team_uses_the_salary_files_own_abbreviation():
+    """DraftKings now writes JAX; the old reverse map returned JAC and the opponent lookup raised KeyError."""
+    import showdown
+    assert showdown.home_abbrev(["PIT", "JAX"], "JAX") == "JAX"
+    assert showdown.home_abbrev(["PIT", "JAC"], "JAX") == "JAC"
+    assert showdown.home_abbrev(["LAR", "SEA"], "LA") == "LAR"
+    assert showdown.home_abbrev(["WAS", "DAL"], "WAS") == "WAS"

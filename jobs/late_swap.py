@@ -40,6 +40,7 @@ import csv
 import datetime as dt
 import json
 import random
+import re
 import sys
 from types import SimpleNamespace
 from zoneinfo import ZoneInfo
@@ -409,10 +410,33 @@ def main():
                 plan = {c for c, n in held.items() if args.plan20 == "t3x4+8" and n == 20 and fee_of[c].replace("$", "").strip() in ("3", "3.00")
                         and len(gpp_sets) >= 11}
                 T38 = [0, 1, 2] * 4 + list(range(3, 11))
+                # An entry that already holds a lineup keeps THAT lineup (with its swaps): the file is matched to the recorded
+                # set by player ids, never by row position. Refilling by position put a different lineup on entries whose
+                # 1 PM players had locked (DK rejects the edit) and undid any fill order other than this script's own
+                # (the $5 150-max 12, single entries, a hand fill). Rows with blank slots still get the plan below.
+                by_orig = {}
+                for L, ids in gpp_sets:
+                    by_orig.setdefault(frozenset(str(i) for i in L["player_ids"]), (L, ids))
+                kept, unmatched = {}, {}
                 for row in ent[1:]:
                     if not row or not row[0].strip().isdigit():
                         continue
                     cid = row[cid_col].strip() if cid_col < len(row) else ""
+                    cur = [c.strip() for c in row[slots_from:slots_from + len(keys)]]
+                    if any(cur):
+                        cur_ids = [m.group(1) if m else (c if c.isdigit() else None)
+                                   for c, m in ((c, re.search(r"\((\d+)\)", c)) for c in cur)]
+                        hit = by_orig.get(frozenset(cur_ids)) if all(cur_ids) and len(cur) == len(keys) else None
+                        per_contest[cid] = per_contest.get(cid, 0) + 1
+                        if hit is None:
+                            unmatched[cid] = unmatched.get(cid, 0) + 1
+                            w.writerow(row[:slots_from + len(keys)])           # not one of the recorded lineups: leave the entry alone
+                            continue
+                        L, ids = hit
+                        kept[cid] = kept.get(cid, 0) + 1
+                        s = slots_for(L, ids)
+                        w.writerow(row[:slots_from] + [f"{s[k2]['player_name']} ({s[k2]['site_player_id']})" for k2 in keys])
+                        continue
                     k = per_contest.get(cid, 0)
                     per_contest[cid] = k + 1
                     if cid in plan:
@@ -428,6 +452,14 @@ def main():
                     w.writerow(cells)
                 for cid, n in per_contest.items():
                     name = next((r[1] for r in ent[1:] if len(r) > cid_col and r[cid_col].strip() == cid), cid)
+                    if kept.get(cid) or unmatched.get(cid):
+                        print(f"  entries: {name} ({cid}) — {kept.get(cid, 0)} entries keep the lineup they hold (swaps applied)"
+                              + (f"; {fills[cid]} blank entries filled" if fills.get(cid) else ""), file=sys.stderr)
+                        if unmatched.get(cid):
+                            print(f"  WARNING {name} ({cid}): {unmatched[cid]} entries hold a lineup that is NOT in the recorded set "
+                                  f"- left unchanged, NO swaps applied. The recorded lineups are probably from a different build "
+                                  f"than the one that was uploaded.", file=sys.stderr)
+                        continue
                     if cid in plan:
                         print(f"  entries: {name} ({cid}) — 20 entries filled t3x4+8: lineups #1-#3 x4 each + #4-#11", file=sys.stderr)
                         continue

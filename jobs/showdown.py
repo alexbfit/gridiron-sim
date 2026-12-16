@@ -56,8 +56,8 @@ def load_salaries(group: int | None, path: str | None) -> list[dict]:
     if path:
         text = open(path, encoding="utf-8-sig").read()
     else:
-        req = urllib.request.Request(CSV_URL.format(dg=group), headers={"User-Agent": "Mozilla/5.0"})
-        text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8-sig")
+        from fetch_dk_salaries import fetch   # 403 retry with the plain UA (12/15 DK block)
+        text = fetch(CSV_URL.format(dg=group)).decode("utf-8-sig")
     rows = list(csv.DictReader(io.StringIO(text)))
     if not rows or "Roster Position" not in rows[0]:
         raise SystemExit(f"unexpected salary file: {text[:200]!r}")
@@ -66,12 +66,17 @@ def load_salaries(group: int | None, path: str | None) -> list[dict]:
     return rows
 
 
+def home_abbrev(teams: list[str], home: str) -> str:
+    """The games-table home team spelled the way THIS salary file spells it. Mapping it back through a fixed table gave
+    "JAC" when DraftKings had switched to "JAX" (12/14 PIT@JAX: KeyError on the opponent, every JAX Showdown died)."""
+    return next((x for x in teams if NFLVERSE.get(x, x) == home), home)
+
+
 def game_line(teams: list[str], date: dt.date) -> tuple[str, float, float] | None:
     """(home team DK abbrev, home spread (+ = home favoured), total) from Supabase `games`, or None."""
     U, K = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     if not (U and K):
         return None
-    inv = {v: k for k, v in NFLVERSE.items()}
     t = [NFLVERSE.get(x, x) for x in teams]
     q = (f"{U}/rest/v1/games?select=home_team,away_team,spread_line,total_line&gameday=eq.{date.isoformat()}"
          f"&home_team=in.({','.join(t)})&away_team=in.({','.join(t)})")
@@ -80,7 +85,7 @@ def game_line(teams: list[str], date: dt.date) -> tuple[str, float, float] | Non
     if not rows or rows[0]["spread_line"] is None or rows[0]["total_line"] is None:
         return None
     r = rows[0]
-    return inv.get(r["home_team"], r["home_team"]), float(r["spread_line"]), float(r["total_line"])
+    return home_abbrev(teams, r["home_team"]), float(r["spread_line"]), float(r["total_line"])
 
 
 def merge_books(kal: dict, home: str, away: str) -> dict:
