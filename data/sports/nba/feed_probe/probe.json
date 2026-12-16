@@ -1,24 +1,15 @@
 {
- "at": "2026-12-16T09:16:30.758913",
+ "at": "2026-12-16T09:17:54.174286",
  "day": "2026-12-15",
  "res": {
-  "fa_own_wk13": {
-   "url": "https://www.fantasyalarm.com/articles/nfl/dfs-ownership-breakdown/nfl-dfs-ownership-leverage-week-13-2026-best-chalk-contrarian-plays/199645",
+  "fa_sitemap": {
+   "url": "https://www.fantasyalarm.com/sitemap.xml",
    "status": 200,
-   "bytes": 251260
-  },
-  "fa_own_list": {
-   "url": "https://www.fantasyalarm.com/articles/nfl/dfs-ownership-breakdown",
-   "error": "<HTTPError 404: 'Not Found'>"
-  },
-  "robots_fa": {
-   "url": "https://www.fantasyalarm.com/robots.txt",
-   "status": 200,
-   "bytes": 439
+   "bytes": 1372
   },
   "espn_summary": {
    "status": 200,
-   "bytes": 454438,
+   "bytes": 454435,
    "event": "401910115"
   }
  }
