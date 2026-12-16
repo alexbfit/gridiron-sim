@@ -43,3 +43,9 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 12 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
     - lineup 13 PG: Dylan Harper -> Scoot Henderson ($5100, proj 24.6)
     - lineup 20 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
+- 11:11 PM Dylan Harper (SAS) status: 'OUT' -> ''
+- 11:11 PM De'Aaron Fox (SAS) status: 'OUT' -> ''
+- 11:11 PM Keldon Johnson (SAS) status: 'OUT' -> ''
+- 11:11 PM Luke Kornet (SAS) status: 'OUT' -> ''
+- 11:11 PM Nae'Qwan Tomlin (CLE) status: 'OUT' -> ''
+- 11:11 PM Jayden Quaintance (SAS) status: 'OUT' -> ''
