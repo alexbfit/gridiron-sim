@@ -36,3 +36,6 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - re-projection: Santi Aldama +4.5, Moussa Cisse +3.8, Daniel Gafford +3.1, Morez Johnson +3.0
 - 04:40 PM Stephen Curry (GSW) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.09)
   - re-projection: Brandon Williams +4.7, Gary Payton II +2.3, Georges Niang +2.0, De'Anthony Melton +1.6
+- 05:00 PM Quinten Post (MEM) status: '' -> 'Q' (P(play) ~0.67)
+- 05:00 PM Tobi Lawal (DAL) status: '' -> 'OUT' **OUT** (P(play) ~0.09)
+  - re-projection: Santi Aldama +4.5, Moussa Cisse +3.8, Daniel Gafford +3.1, Morez Johnson +3.0

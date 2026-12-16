@@ -1793,7 +1793,7 @@
 "45354262": {
 "name": "Quinten Post",
 "team": "MEM",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45354264": {
@@ -2075,7 +2075,7 @@
 "45354409": {
 "name": "Tobi Lawal",
 "team": "DAL",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45354412": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T16:50:51.830795-05:00",
+"checked": "2026-12-16T17:00:57.747307-05:00",
 "source": "dk"
 }
