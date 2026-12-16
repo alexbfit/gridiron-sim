@@ -18,10 +18,12 @@ real DK fields): for 20-max contests the p98 ranking (+71% ROI) beat the game st
 p98 was the only mode above water in the flagship (+2.6%); the stack was second there. Default here: --rank p98 with
 a 3-player game stack, exposure cap .35, min 3 unique players between lineups - all overridable.
 
-Small slates (<= 4 games, --small-slate): rank by projected mean with no exposure cap. The 2026-12-09 replay of
-385 SaberSim slates in the real DK fields (research/ledger-nba.md N15-N17, 3 seeds, fit 2024-25 / hold-out 2025-27)
-found this beats the p98 + 35%-cap default on 2-4 game slates (hold-out top-1% rate +1.1pp, best finish ~1.5x
-better, more top-3s) and does not help on 5+ games, so bigger slates keep the default. Explicit --rank / --max-exp win.
+Small slates (--small-slate N): rank by projected mean with no exposure cap on slates of N games or fewer. OFF by
+default since 2026-12-15. The 12/9 replay (research/ledger-nba.md N15-N17) favored it, but it used SaberSim projections
+that already knew which Questionable players sat and had no projection error. Re-tested in N41 with the scratch leak
+removed and props-sized projection error (3 paired draws), the p98 + 35%-cap default beat it on the 2025-26 hold-out
+(big-room top-1% 1.40% vs 0.85%, small rooms 2.91% vs 2.12%) and on 36 fresh 2026-27 slates (1.07% vs 0.48%, top-3s
+12 vs 7). Pass --small-slate 4 to bring it back. Explicit --rank / --max-exp win.
 """
 from __future__ import annotations
 
@@ -44,7 +46,7 @@ ET = ZoneInfo("America/New_York")
 sys.path.insert(0, str(JOBS))
 
 DEFAULTS = dict(n=20, rank="p98", stack="3", max_exp=0.35, min_uniq=3, sims=5000, candidates=4, ctx=0.0, own_tie=0.0)
-SMALL = dict(games=4, rank="mean", max_exp=1.0)      # small-slate settings (see docstring)
+SMALL = dict(games=0, rank="mean", max_exp=1.0)      # small-slate settings, off by default (see docstring)
 
 
 def slate_settings(n_games: int, rank: str | None, max_exp: float | None, small_games: int = SMALL["games"]) -> tuple[str, float]:
@@ -229,10 +231,10 @@ def main(argv=None):
     ap.add_argument("--no-box-fallback", action="store_true", help="leave players without props unprojected (no ESPN box-score fallback)")
     ap.add_argument("--props-sims", type=int, default=20000)
     ap.add_argument("--n", type=int, default=DEFAULTS["n"])
-    ap.add_argument("--rank", default="", help="p98 (default) | p90 | mean | p50; '' = default (mean on small slates)")
+    ap.add_argument("--rank", default="", help="p98 (default) | p90 | mean | p50; '' = default (mean on small slates when --small-slate is on)")
     ap.add_argument("--stack", default=DEFAULTS["stack"], help="game stack size (0 = none)")
-    ap.add_argument("--max-exp", type=float, default=None, help="default .35 (1.0 on small slates)")
-    ap.add_argument("--small-slate", type=int, default=SMALL["games"], help="games at or below which the small-slate settings apply (0 = off)")
+    ap.add_argument("--max-exp", type=float, default=None, help="default .35 (1.0 on small slates when --small-slate is on)")
+    ap.add_argument("--small-slate", type=int, default=SMALL["games"], help="games at or below which the small-slate settings apply (0 = off, the default since 2026-12-15)")
     ap.add_argument("--min-uniq", type=int, default=DEFAULTS["min_uniq"])
     ap.add_argument("--sims", type=int, default=DEFAULTS["sims"])
     ap.add_argument("--candidates", type=int, default=DEFAULTS["candidates"])
@@ -254,8 +256,9 @@ def main(argv=None):
     if not a.props_json:
         log("actuals for earlier slates: " + (", ".join(step_actuals(date, log)) or "none new"))
         try:  # predicted vs box minutes by bucket (info only, Q632)
-            from sports.nba_minutes_grade import grade as minutes_grade
+            from sports.nba_minutes_grade import grade as minutes_grade, grade_proj
             minutes_grade(log=log)
+            grade_proj(log=log)   # DK projection vs actual, rolling 7-slate Spearman flag (info only, Q571)
         except Exception as e:  # noqa: BLE001
             log(f"   minutes grade failed: {e}")
     dk_csv = step_fetch(date, out_dir, a.dk, a.group, log)

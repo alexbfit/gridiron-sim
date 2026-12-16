@@ -100,7 +100,7 @@ SCHEDULE = [
     # NBA
     Sched("nba-daily", "nba-daily.yml", {}, ALL, times=("15:00",), months=NBA_MONTHS, grace=90),
     Sched("nba-lobby", "nba-news.yml", {"cmd": "lobby"}, ALL, times=("12:00",), months=NBA_MONTHS, grace=60),
-    Sched("nba-news-watch", "nba-news.yml", {"cmd": "watch"}, ALL, windows=(("17:00", "23:30", 10),), months=NBA_MONTHS, grace=9),
+    Sched("nba-news-watch", "nba-news.yml", {"cmd": "watch"}, ALL, windows=(("15:00", "23:30", 10),), months=NBA_MONTHS, grace=9)  # Q645: 3 PM ET so early tips get coverage,
 ]
 
 

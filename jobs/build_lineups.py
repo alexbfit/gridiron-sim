@@ -575,7 +575,8 @@ def qb_cap_order(kept, ranked, byid, cap, top, log=lambda *a: None):
 def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: None):
     """Roadmap Q569 (info only): the PA 20 under each candidate rule, from the same candidates and sim, so Monday's grading
     (backtests/live/shadow_grade.py) can compare the entered rule with the ones not picked. Rules: rank (the --rank top 20 under
-    the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (cover_order, the greedy 20). Writes JSON."""
+    the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (cover_order, the greedy 20), and k3 when the live key is
+    something else (Q662: Sun-Mon ranks by proj). main() adds "noboom" when --boom-lift is on. Writes JSON."""
     n = min(20, len(ranked)); capn = max(1, int(np.ceil(args.max_exp * max(args.n, n)))); used, top = {}, []
     for L in ranked:
         if len(top) >= max(args.n, n):
@@ -588,6 +589,17 @@ def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: No
     t_keep, h_keep = LAST_COVER_T, LAST_COVER_HIT
     rules["g1.0"] = cover_order(ranked, matrix, proj, byid, n)
     globals().update(LAST_COVER_T=t_keep, LAST_COVER_HIT=h_keep)
+    if key != "k3" and all("k3" in L for L in ranked):
+        # Q662: when the live key isn't k3 (Sun-Mon ranks by proj), shadow the k3 20 from the same candidates and cap
+        used3, k3top = {}, []
+        for L in sorted(ranked, key=lambda L: -L["k3"]):
+            if len(k3top) >= n:
+                break
+            if all(used3.get(i, 0) < capn for i in L["ids"]):
+                k3top.append(L)
+                for i in L["ids"]:
+                    used3[i] = used3.get(i, 0) + 1
+        rules["k3"] = k3top
     entered = f"rank_{key}"   # entries are unchanged by this flag; the entered 20 come from t3x4+8 of the same ranking
     out = {"slate": args.slate_key, "rank": key, "entered": entered,
            "rules": {r: [[byid[i]["player_name"] for i in L["ids"]] for L in Ls] for r, Ls in rules.items()},
@@ -597,6 +609,28 @@ def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: No
     with open(path, "w") as f:
         json.dump(out, f, indent=1)
     log(f"shadow 20s ({', '.join(rules)}; entered {entered}) -> {path}")
+
+
+def add_noboom_shadow(args, slate, rows, ext, own_model, matrix, byid):
+    """Q662 (info only): the live main build runs --boom-lift; rebuild the same board with the lift off (same seed and flags)
+    and add its top 20 (rank order, after the --max-exp cap) to the --shadow-out JSON as rule "noboom", so Monday's
+    shadow_grade.py / digest.py grade the lift on the real board. Entries are unchanged."""
+    import copy
+    a2 = copy.copy(args); a2.boom_lift = 0.0; a2.shadow_out = None
+    st = random.getstate(), np.random.get_state()
+    try:
+        kept, _, _, _ = build(a2, slate, rows, ext, own_model, matrix, quiet=True)
+    finally:
+        random.setstate(st[0]); np.random.set_state(st[1])
+    with open(args.shadow_out) as f:
+        out = json.load(f)
+    top = kept[:20]
+    out["rules"]["noboom"] = [[byid[i]["player_name"] for i in L["ids"]] for L in top]
+    out["rule_ids"]["noboom"] = [list(L["ids"]) for L in top]
+    with open(args.shadow_out, "w") as f:
+        json.dump(out, f, indent=1)
+    same = sum(1 for L in top if any(set(L["ids"]) == set(x) for x in out["rule_ids"][out["entered"]]))
+    print(f"shadow noboom (boom lift off): {len(top)} lineups, {same} also in the entered rule's 20 -> {args.shadow_out}", file=sys.stderr)
 
 
 def cover_order(lineups, matrix, proj, byid, n):
@@ -914,7 +948,17 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
             return (1 - args.blend) * m + args.blend * e["mean"] if r["mean"] is not None else e["mean"]
         return m
 
-    heur = heuristic_own(rows, proj, own_model)
+    # Q697 (ownership/display only): with a sim matrix loaded, a board player the sim never modeled (no matrix row, no
+    # props/external row, no --set) only has the baseline fallback (~0.6 pts) and plays ~1% of the time. 2026 wk9-13 hold-out:
+    # zeroing them lifts full-board within-game rank corr .80 -> .861 (SaberSim .828). They get 0 in the ownership models;
+    # the lineup pool is unchanged.
+    unmodeled = ({r["site_player_id"] for r in rows if r["site_player_id"] not in matrix and r["site_player_id"] not in ext
+                  and r["site_player_id"] not in overrides} if matrix else set())
+    proj.unmodeled = unmodeled
+    proj_own = (lambda r: 0.0 if r["site_player_id"] in unmodeled else proj(r)) if unmodeled else proj
+    if unmodeled:
+        log(f"unmodeled: {len(unmodeled)} board players have no sim row (baseline only); ownership counts them as 0")
+    heur = heuristic_own(rows, proj_own, own_model)
     def own(i):
         if i in own_over:
             return own_over[i]
@@ -1070,9 +1114,13 @@ def main():
     site = SITES[slate["site"]]
     byid = {r["site_player_id"]: r for r in rows}
     lineups, lev, proj, own_map = build(args, slate, rows, ext, own_model, matrix)
+    if getattr(args, "shadow_out", None) and getattr(args, "boom_lift", 0) and os.path.exists(args.shadow_out):
+        add_noboom_shadow(args, slate, rows, ext, own_model, matrix, byid)
     if getattr(args, "own_out", None):
         import ownership
-        ownership.write(args.own_out, slate["slate_key"], rows, proj, own_map, eff_status, OUT_STATUSES)
+        um = getattr(proj, "unmodeled", set())
+        proj_own = (lambda r: 0.0 if r["site_player_id"] in um else proj(r)) if um else proj
+        ownership.write(args.own_out, slate["slate_key"], rows, proj_own, own_map, eff_status, OUT_STATUSES)
         print(f"projected ownership -> {args.own_out}", file=sys.stderr)
 
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}

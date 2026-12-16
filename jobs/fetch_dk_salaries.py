@@ -41,10 +41,30 @@ CSV = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId={c
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36", "Accept": "*/*"}
 
 
-def fetch(url: str, timeout: int = 60) -> bytes:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+# 12/15: DK's Akamai started 403ing the browser UA on every Actions run from ~17:00Z, while the plain urllib UA got 200 on
+# some runners (fpp probe 21:14Z, 00:30Z). So a 403 is retried with the other header set, then once more after a pause.
+HEADER_SETS = (UA, {"Accept": "*/*"})
+RETRY_PAUSE = (0, 8)
+
+
+def fetch(url: str, timeout: int = 60, _sleep=None) -> bytes:
+    import time
+    import urllib.error
+    sleep = _sleep or time.sleep
+    last = None
+    for pause in RETRY_PAUSE:
+        if pause:
+            sleep(pause)
+        for hdr in HEADER_SETS:
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=timeout) as r:
+                    return r.read()
+            except urllib.error.HTTPError as e:
+                if e.code != 403:
+                    raise
+                last = e
+    print(f"DK 403 on every header set: {url.split('?')[0]}", file=sys.stderr)
+    raise last
 
 
 def lobby(sport: str = "NFL") -> dict:

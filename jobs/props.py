@@ -40,6 +40,11 @@ import numpy as np
 
 from common import slate_started, chunked, fetch_all, get_client, norm_name
 
+try:
+    import odds_credits   # Q674 credit ledger (info only)
+except ImportError:
+    odds_credits = None
+
 API = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl"
 # Historical snapshots (paid plans): same paths under /historical, plus date=<ISO>; the payload is wrapped in
 # {"timestamp", "previous_timestamp", "next_timestamp", "data": ...}. Costs ~10x the live call per market.
@@ -155,6 +160,10 @@ def api_get(path, params, as_of: str | None = None):
                         print(f"  historical snapshot {snap} (asked {as_of})")
                         api_get.snap = snap
                     data = data["data"]
+                if odds_credits and not as_of:
+                    odds_credits.note(r.headers, "props", path)
+                elif odds_credits:
+                    odds_credits.note(r.headers, "props-hist", path)
                 return data, r.headers.get("x-requests-remaining"), r.headers.get("x-requests-used")
         except urllib.error.HTTPError as e:
             if e.code not in RETRY_HTTP:

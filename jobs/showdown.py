@@ -56,8 +56,8 @@ def load_salaries(group: int | None, path: str | None) -> list[dict]:
     if path:
         text = open(path, encoding="utf-8-sig").read()
     else:
-        req = urllib.request.Request(CSV_URL.format(dg=group), headers={"User-Agent": "Mozilla/5.0"})
-        text = urllib.request.urlopen(req, timeout=60).read().decode("utf-8-sig")
+        from fetch_dk_salaries import fetch   # 403 retry with the plain UA (12/15 DK block)
+        text = fetch(CSV_URL.format(dg=group)).decode("utf-8-sig")
     rows = list(csv.DictReader(io.StringIO(text)))
     if not rows or "Roster Position" not in rows[0]:
         raise SystemExit(f"unexpected salary file: {text[:200]!r}")

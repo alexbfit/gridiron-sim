@@ -19,6 +19,11 @@ import urllib.request
 
 from common import fetch_all, get_client, norm_team
 
+try:
+    import odds_credits   # Q674 credit ledger (info only)
+except ImportError:
+    odds_credits = None
+
 ODDS_URL = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds"
 NAME_TO_ABBR = {
     "Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL", "Buffalo Bills": "BUF",
@@ -36,6 +41,8 @@ def fetch_odds(key: str) -> list[dict]:
     q = urllib.parse.urlencode({"apiKey": key, "regions": "us", "markets": "spreads,totals", "oddsFormat": "american"})
     with urllib.request.urlopen(f"{ODDS_URL}?{q}", timeout=60) as r:
         remaining = r.headers.get("x-requests-remaining")
+        if odds_credits:
+            odds_credits.note(r.headers, "odds", "odds")
         data = json.load(r)
     print(f"  {len(data)} events fetched · requests remaining this month: {remaining}")
     return data
