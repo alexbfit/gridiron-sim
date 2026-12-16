@@ -5,9 +5,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "jobs"))
 from sports.nba_daily import DEFAULTS, slate_settings  # noqa: E402
 
 
-def test_small_slate_uses_mean_no_cap():
-    assert slate_settings(3, "", None) == ("mean", 1.0)
-    assert slate_settings(4, "", None) == ("mean", 1.0)
+def test_small_slate_rule_off_by_default():
+    assert slate_settings(3, "", None) == (DEFAULTS["rank"], DEFAULTS["max_exp"])
+    assert slate_settings(4, "", None) == (DEFAULTS["rank"], DEFAULTS["max_exp"])
+
+
+def test_small_slate_rule_when_switched_on():
+    assert slate_settings(3, "", None, small_games=4) == ("mean", 1.0)
+    assert slate_settings(4, "", None, small_games=4) == ("mean", 1.0)
+    assert slate_settings(5, "", None, small_games=4) == (DEFAULTS["rank"], DEFAULTS["max_exp"])
 
 
 def test_big_slate_keeps_defaults():

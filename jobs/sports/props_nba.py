@@ -106,6 +106,7 @@ NAME_TO_ABBR = {
 }
 ABBR_ALIASES = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "PHX": "PHO", "UTAH": "UTA", "BRK": "BKN", "CHO": "CHA", "WSH": "WAS"}
 QS = (25, 50, 75, 85, 95, 99)
+RETRY_WAITS = (4, 12)            # seconds before the 2nd / 3rd try of one game's Odds API request (module-level so tests can zero them)
 HEADER = ["name", "team", "opp", "pos", "salary", "proj", "p25", "p50", "p75", "p85", "p95", "p99", "p_dd", "p_td",
           "pts", "reb", "ast", "fg3", "stl", "blk", "tov", "n_markets", "source", "minutes"]
 
@@ -242,9 +243,26 @@ def from_odds_api(key: str, games: dict, markets: list[str], max_games: int = 0,
     if remaining is not None and int(remaining) < need:
         log(f"  not enough Odds API credits ({remaining} < {need}) - skipping the sportsbook pull")
         return [], {"events": len(picked), "credits": 0, "remaining": remaining}
-    outcomes, used_total = [], 0
+    outcomes, used_total, failed = [], 0, []
     for ev, a, h in picked:
-        data, remaining, used = odds_api_get(f"events/{ev['id']}/odds", {"apiKey": key, "regions": "us", "markets": ",".join(markets), "oddsFormat": "american"})
+        # one game's request failing (timeout, 429, 5xx) used to throw away every game already fetched: the build then ran
+        # on Kalshi + the box-score fallback for the whole slate without saying so. Retry it, then go on without that game.
+        data = None
+        for attempt in range(len(RETRY_WAITS) + 1):
+            try:
+                data, remaining, used = odds_api_get(f"events/{ev['id']}/odds", {"apiKey": key, "regions": "us", "markets": ",".join(markets), "oddsFormat": "american"})
+                break
+            except Exception as e:  # noqa: BLE001 - never the URL in the log: it carries the API key
+                code = getattr(e, "code", None)
+                why = f"HTTP {code}" if code else type(e).__name__
+                if code in (401, 403, 422) or attempt == len(RETRY_WAITS):
+                    log(f"  {a}@{h}: FAILED ({why}) - no sportsbook props for this game")
+                    break
+                log(f"  {a}@{h}: request failed ({why}) - trying again in {RETRY_WAITS[attempt]}s")
+                time.sleep(RETRY_WAITS[attempt])
+        if data is None:
+            failed.append(f"{a}@{h}")
+            continue
         n = 0
         for book in data.get("bookmakers", []):
             for m in book.get("markets", []):
@@ -253,7 +271,9 @@ def from_odds_api(key: str, games: dict, markets: list[str], max_games: int = 0,
                     n += 1
         used_total += len(markets)
         log(f"  {a}@{h}: {n} outcomes from {len(data.get('bookmakers', []))} books (remaining {remaining})")
-    return outcomes, {"events": len(picked), "credits": used_total, "remaining": remaining}
+    if failed:
+        log(f"  WARNING: sportsbook props missing for {len(failed)} of {len(picked)} games: {', '.join(failed)}")
+    return outcomes, {"events": len(picked), "credits": used_total, "remaining": remaining, "failed": failed}
 
 
 def from_kalshi(day: dt.date, log=print) -> tuple[dict, dict]:
@@ -410,10 +430,14 @@ def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 
     rows, n_full, n_partial, n_fb = [], 0, 0, 0
     for i, r in enumerate(dk_rows):
         name = r.get("Name") or ""
-        team = ABBR_ALIASES.get(r.get("TeamAbbrev") or "", r.get("TeamAbbrev") or "")
+        raw_team = r.get("TeamAbbrev") or ""
+        team = ABBR_ALIASES.get(raw_team, raw_team)
         gi = r.get("Game Info") or ""
         mg = re.match(r"(\w+)@(\w+)", gi)
-        opp = (mg.group(2) if team == mg.group(1) else mg.group(1)) if mg else ""
+        # compare DK's own abbreviation with DK's Game Info (both raw), then alias the result like `team`. Comparing the
+        # aliased team ("SA") with the raw away side ("SAS") made every aliased AWAY team its own opponent (12/12-12/16).
+        opp = (mg.group(2) if raw_team == mg.group(1) else mg.group(1)) if mg else ""
+        opp = ABBR_ALIASES.get(opp, opp)
         pos_str = r.get("Roster Position") or r.get("Position") or ""
         rec = matched.get(i)
         if rec and rec.get("pts"):
@@ -478,7 +502,10 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
                 info["sources"].append(f"odds api {oi['events']} games / {oi['credits']} credits ({len(book_means)} players)")
                 info["odds_api"] = oi
             except Exception as e:  # noqa: BLE001
-                log(f"  odds api failed: {e}")
+                log(f"  odds api failed: {type(e).__name__}{' HTTP ' + str(e.code) if getattr(e, 'code', None) else ''}")
+            if not book_means:
+                log("  WARNING: NO sportsbook props for this slate - projections are Kalshi + the box-score fallback only (weakest setup)")
+                info["warning"] = "no sportsbook props"
         elif use_odds_api:
             log("  ODDS_API_KEY not set - sportsbook props skipped")
         if use_kalshi:

@@ -1,11 +1,13 @@
 name: nba-news
 
 # NBA slate day, info-only: (1) lobby scan - tonight's Classic slates by game count with their GPP rooms, flagging
-# <= 4-game slates (where the NBA backtests found our edge); (2) late-news watcher - re-pulls the slate's DK statuses every
+# <= 4-game slates (where the NBA backtests found our edge), plus rooms.md: SE / 2-5-max rooms on those slates and Showdowns (Q649); (2) late-news watcher - re-pulls the slate's DK statuses every
 # 10 minutes, logs Out/Q changes to data/sports/nba/<date>/news.md and suggests late swaps for our lineups (swaps.csv).
 # Nothing is entered or changed in lineups.csv. See jobs/sports/nba_news.py.
 # (3) NBA Showdown late news: any of the day's Showdown builds whose player turns Out (or comes back) before lock is rebuilt
 # on the full pipeline (jobs/sports/nba_showdown.py --recheck); the change and the rebuild are logged in the game's news.md.
+# (4) free lineup news archive (NBA.com Expected/Confirmed starters + inactives, ESPN starters), changes only, to
+# data/sports/nba/<date>/feeds_log.csv for grading against the minutes log (jobs/sports/nba_feeds.py, Q657).
 
 on:
   workflow_dispatch:
@@ -23,7 +25,7 @@ on:
     paths: ["data/sports/nba/NEWS_REQUEST"]
   schedule:
     - cron: "0 17 * * *"              # lobby scan, noon ET
-    - cron: "*/10 22-23,0-3 * * *"    # watcher, ~5 PM - 11 PM ET
+    - cron: "*/10 20-23,0-3 * * *"    # watcher, ~3 PM - 11 PM ET (Q645: early tips)
 
 permissions:
   contents: write
@@ -59,6 +61,7 @@ jobs:
             python jobs/sports/nba_news.py lobby --date "$DATE" || echo "nba_news lobby failed (DK unreachable?)"
           else
             python jobs/sports/nba_news.py watch --date "$DATE" || echo "nba_news watch failed (no slate or DK unreachable)"
+            python jobs/sports/nba_feeds.py --date "$DATE" || echo "lineup feeds archive failed"   # Q657 info only
             python jobs/sports/nba_showdown.py --recheck --date "$DATE" || echo "showdown recheck failed"
             # save-only props re-pull 75-5 min before first tip (once per slate, 6 credits per game) + 3 PM vs near-lock grade
             python jobs/sports/nba_lock_props.py --date "$DATE" || echo "near-lock props step failed"

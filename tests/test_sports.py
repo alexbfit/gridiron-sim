@@ -201,6 +201,7 @@ def test_props_nba_auto_fallback_and_raw_props(tmp_path, monkeypatch):
     from sports import nba_minutes, props_nba
     from common import norm_name
     monkeypatch.setattr(nba_minutes, "recent_dk", lambda day, log=print: {norm_name("Trey Booker"): 14.2})
+    monkeypatch.setattr(nba_minutes, "recent_sitters", lambda day, log=print: {})
     monkeypatch.setattr(nba_minutes, "recent_minutes", lambda day, log=print: {})
     monkeypatch.setattr(nba_minutes, "_fb_games", lambda day, log=print: {})        # no box history: keeps the last-10 value
     monkeypatch.setattr(props_nba, "from_kalshi", lambda day, log=print: ({norm_name("Nikola Jokic"): {"pts": 28.0}}, {}))
@@ -231,6 +232,7 @@ def test_nba_trained_fallback_shrinks_cheap_bench_players(monkeypatch):
     assert one["dk10sd"] != one["dk10sd"] and one["dk30"] == 10                      # a single game: sd is NaN, means are that game
     steady = [g(15, 24, 0.0, 9)] * 10
     monkeypatch.setattr(nm, "recent_dk", lambda day, log=print: {"hot": 18.0, "steady": 15.0, "nosalary": 12.0, "nogames": 9.0})
+    monkeypatch.setattr(nm, "recent_sitters", lambda day, log=print: {})
     monkeypatch.setattr(nm, "_fb_games", lambda day, log=print: {"hot": hot, "steady": steady, "nosalary": steady})
     out = nm.fallback_dk(dt.date(2026, 12, 7), {"hot": 3300, "steady": 4000, "nogames": 3000}, log=lambda *a: None)
     assert out["hot"] < 14.0                                # last-10 says 18; his last game was 9 minutes at $3,300
@@ -238,6 +240,25 @@ def test_nba_trained_fallback_shrinks_cheap_bench_players(monkeypatch):
     assert out["nosalary"] == 12.0 and out["nogames"] == 9.0    # not scoreable: the last-10 average is kept
     monkeypatch.setattr(nm, "_fb_games", lambda day, log=print: (_ for _ in ()).throw(OSError("offline")))
     assert nm.fallback_dk(dt.date(2026, 12, 7), {"hot": 3300}, log=lambda *a: None)["hot"] == 18.0     # any failure: old behaviour
+
+
+def test_nba_fallback_projects_rotation_players_who_sat_the_last_game(monkeypatch):
+    """A rotation player who sat his team's last game (DNP - coach's decision) gets SIT_PPLAY x the fallback, not nothing."""
+    import datetime as dt
+    import polars as pl
+    from sports import nba_minutes as nm
+    rows = []
+    for i, d in enumerate(["2026-12-03", "2026-12-06", "2026-12-10", "2026-12-12"]):
+        rows += [dict(d=d, team_abbreviation="CLE", athlete_display_name="Star", minutes=35.0, dk=45.0),
+                 dict(d=d, team_abbreviation="CLE", athlete_display_name="Benchy", minutes=0.0 if i == 3 else 20.0, dk=0.0 if i == 3 else 18.0),
+                 dict(d=d, team_abbreviation="CLE", athlete_display_name="Longout", minutes=20.0 if i == 0 else 0.0, dk=15.0 if i == 0 else 0.0)]
+    monkeypatch.setattr(nm, "load_box", lambda season, log=print: pl.DataFrame(rows))
+    sit = nm.recent_sitters(dt.date(2026, 12, 15), log=lambda *a: None)
+    assert set(sit) == {"benchy"} and sit["benchy"] == 18.0     # Longout played only once (and not in the last 3)
+    monkeypatch.setattr(nm, "_fb_games", lambda day, log=print: (_ for _ in ()).throw(OSError("offline")))
+    out = nm.fallback_dk(dt.date(2026, 12, 15), {"star": 9000, "benchy": 3500}, log=lambda *a: None)
+    assert out["star"] == 45.0 and out["benchy"] == round(18.0 * nm.SIT_PPLAY, 2)
+    assert "benchy" not in nm.fallback_dk(dt.date(2026, 12, 15), {"star": 9000}, log=lambda *a: None)   # DK-out / no salary: none
 
 
 def test_nba_dk_points_and_actuals_step(tmp_path, monkeypatch):
@@ -306,3 +327,69 @@ def test_fetch_dk_nba_picks_the_plain_evening_classic_group():
              "DraftGroups": [{"DraftGroupId": 9, "SportId": 4}]}
     assert classic_type_id("NBA", lobby) == 70
     assert classic_type_id("NBA", {"GameTypes": [{"GameTypeId": 81, "Name": "Showdown Captain Mode", "SportId": 4}], "DraftGroups": []}) == 70
+
+
+# ---------- audit 12/16: aliased away teams, one failed Odds API game ----------
+def _dk_rows_sas_tor():
+    rows = []
+    for t in ("SAS", "TOR"):
+        for i in range(3):
+            rows.append({"Name": f"{t} Player{i}", "ID": f"{t}{i}", "TeamAbbrev": t, "Roster Position": "PG/G/UTIL", "Position": "PG",
+                         "Salary": "5000", "Game Info": "SAS@TOR 12/16/2026 07:30PM ET"})
+    return rows
+
+
+def test_props_nba_aliased_away_team_is_not_its_own_opponent():
+    from sports import props_nba as pn
+    rows, _ = pn.build_rows(_dk_rows_sas_tor(), {pn.norm_name(r["Name"]): {"pts": 15.0} for r in _dk_rows_sas_tor()}, sims=200)
+    opp = {r[0]: (r[1], r[2]) for r in rows}
+    assert opp["SAS Player0"] == ("SA", "TOR")          # was ("SA", "SAS"): DK's "SAS" never equalled the aliased "SA"
+    assert opp["TOR Player0"] == ("TOR", "SA")
+
+
+def test_read_live_keeps_both_teams_of_a_game_in_one_game(tmp_path):
+    import csv as _csv
+    import build_lineups_sport as bls
+    dk = tmp_path / "dk.csv"
+    rows = _dk_rows_sas_tor()
+    with open(dk, "w", newline="") as f:
+        w = _csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    proj = tmp_path / "proj.csv"
+    with open(proj, "w", newline="") as f:
+        w = _csv.writer(f); w.writerow(["name", "team", "opp", "proj"])
+        for r in rows:      # what props_nba wrote before the fix (SA's opp = itself) and after it (aliased "SA" / "TOR")
+            w.writerow([r["Name"], "SA" if r["TeamAbbrev"] == "SAS" else "TOR", "SAS" if r["Name"].endswith("0") else "SA", 20])
+    slate = bls.read_live("NBA", str(dk), str(proj))
+    assert {p["game"] for p in slate["players"]} == {"SAS@TOR"}
+    assert all(p["opp"] == ("TOR" if p["team"] == "SAS" else "SAS") for p in slate["players"])
+
+
+def test_props_nba_one_failed_game_keeps_the_others(monkeypatch):
+    import urllib.error
+    from sports import props_nba as pn
+    monkeypatch.setattr(pn, "RETRY_WAITS", (0, 0))
+    monkeypatch.setattr(pn.time, "sleep", lambda s: None)
+    events = [{"id": "e1", "home_team": "Toronto Raptors", "away_team": "San Antonio Spurs"},
+              {"id": "e2", "home_team": "Boston Celtics", "away_team": "Washington Wizards"},
+              {"id": "e3", "home_team": "Detroit Pistons", "away_team": "Phoenix Suns"}]
+    calls = {"e2": 0, "e3": 0}
+    def fake(path, params):
+        if path == "events":
+            return events, "5000", "0"
+        eid = path.split("/")[1]
+        if eid == "e2":                                 # always down
+            calls["e2"] += 1
+            raise urllib.error.HTTPError("u", 503, "down", {}, None)
+        if eid == "e3":                                 # one timeout, then fine
+            calls["e3"] += 1
+            if calls["e3"] == 1:
+                raise TimeoutError("slow")
+        return ({"bookmakers": [{"key": "dk", "markets": [{"key": "player_points", "outcomes": [
+            {"description": f"P {eid}", "name": "Over", "price": -110, "point": 20.5}]}]}]}, "4990", "10")
+    monkeypatch.setattr(pn, "odds_api_get", fake)
+    games = {frozenset(("SA", "TOR")): 1, frozenset(("WAS", "BOS")): 1, frozenset(("PHO", "DET")): 1}
+    logs = []
+    out, info = pn.from_odds_api("k", games, pn.MARKETS, log=logs.append)
+    assert {o[0] for o in out} == {"P e1", "P e3"}      # before: the 503 on e2 raised and e1 was thrown away too
+    assert info["failed"] == ["WAS@BOS"] and calls == {"e2": 3, "e3": 2}
+    assert any("WARNING" in l and "WAS@BOS" in l for l in logs)

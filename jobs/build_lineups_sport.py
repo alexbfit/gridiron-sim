@@ -95,11 +95,14 @@ def read_live(sport, dk_path, proj_path):
         team = r.get("TeamAbbrev") or r.get("Team") or (q or {}).get("team") or ""
         gi = r.get("Game Info") or ""
         m = re.match(r"(\w+)@(\w+)", gi)
+        # DK's Game Info names both sides in the same spelling as TeamAbbrev, so it is the opponent to trust: team, opp and
+        # the game key then always agree. The projection file's opp (another feed's abbreviations, e.g. "SA" for DK's "SAS")
+        # is only the fallback when Game Info is missing. Taking the file's opp first put an away SAS/NYK/GSW/PHX/NOP team
+        # in a game of its own: wrong game stacks, no shared game shock, and a blind spot in the two-games rule.
         opp = ""
-        if m:
-            a, h = m.group(1), m.group(2)
-            opp = h if team == a else a
-        opp = (q or {}).get("opp") or opp
+        if m and team in (m.group(1), m.group(2)):
+            opp = m.group(2) if team == m.group(1) else m.group(1)
+        opp = opp or (q or {}).get("opp") or ""
         qs = {k: float(q.get(f"p{k}") or 0) for k in (25, 50, 75, 85, 95, 99)} if q else {k: 0.0 for k in (25, 50, 75, 85, 95, 99)}
         p = {"i": i, "uuid": r.get("ID") or str(i), "base": (r.get("ID") or str(i)), "cpt": cpt, "name": name,
              "salary": int(float(r.get("Salary") or 0)), "pos": pos, "pos_str": pos_s, "team": team, "opp": opp,

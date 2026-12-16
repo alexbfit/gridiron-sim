@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-15",
+ "games": 2,
+ "sources": [
+  "odds api 2 games / 12 credits (27 players)",
+  "kalshi (25 players)"
+ ],
+ "odds_api": {
+  "events": 2,
+  "credits": 12,
+  "remaining": "9322"
+ },
+ "fallback_source": "espn box-score fallback model (323 players available)",
+ "players": 43,
+ "full": 0,
+ "partial": 27,
+ "fallback": 16,
+ "dk_rows": 68,
+ "unmatched_props": 0,
+ "with_minutes": 43,
+ "dd_check": {
+  "n": 20,
+  "mean_abs_diff": 0.025
+ },
+ "pulled_at": "2026-12-15T18:50:53.045609-05:00",
+ "min_before_tip": 69.1
+}

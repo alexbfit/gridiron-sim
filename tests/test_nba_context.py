@@ -103,3 +103,19 @@ def test_nba_daily_with_lines_reports_them_and_runs_the_options(tmp_path, monkey
     txt = (out / "lineups.txt").read_text()
     assert "game lines: " in txt and "own " in txt
     assert len((out / "lineups.csv").read_text().strip().splitlines()) == 21
+
+
+def test_select_relaxes_the_exposure_cap_only_when_it_cannot_fill():
+    s = fake_slate("NBA", teams=4, per_team=9)
+    ps = s["players"]
+    D = np.zeros((len(ps), 10), dtype=np.float32)
+    cs = [{"idx": [0] + list(range(1 + 7 * i, 8 + 7 * i)), "mean": 300.0 - i, "p50": 300.0, "p90": 330.0, "p98": 360.0 - i,
+           "salary": 50000, "w": 0, "fill": False} for i in range(4)]           # every candidate shares player 0
+    msgs = []
+    out = select(s, ps, D, cs, Opts(n=4, rank="p98", max_exp=0.25, min_uniq=1), fill=False, log_relax=msgs.append)
+    assert [c["p98"] for c in out] == [360.0, 359.0, 358.0, 357.0]                 # cap 1 alone gives 1; relaxed to fill 4
+    assert msgs and "relaxing" in msgs[0]
+    spread = [{**c, "idx": list(range(8 * i, 8 * i + 8))} for i, c in enumerate(cs)]
+    msgs.clear()
+    out = select(s, ps, D, spread, Opts(n=4, rank="p98", max_exp=0.25, min_uniq=1), fill=False, log_relax=msgs.append)
+    assert len(out) == 4 and not msgs                                               # a pool that fills never relaxes
