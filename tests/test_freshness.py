@@ -31,7 +31,8 @@ def test_due_slot_window_and_dst():
     # same ET wall clock in EDT and EST
     assert fr.due_slot(s, at("2026-10-04T10:16")).strftime("%H:%M") == "10:15"
     w = S("nba-news-watch")
-    assert fr.due_slot(w, at("2026-12-12T16:59")) is None
+    assert fr.due_slot(w, at("2026-12-12T14:59")) is None
+    assert fr.due_slot(w, at("2026-12-12T15:05")).strftime("%H:%M") == "15:00"
     assert fr.due_slot(w, at("2026-12-12T23:25")).strftime("%H:%M") == "23:20"
 
 
