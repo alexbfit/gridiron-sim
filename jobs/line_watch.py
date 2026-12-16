@@ -102,7 +102,9 @@ def wilson(h: int, n: int, z: float = 1.96):
 
 
 def load(c, sid):
-    hist = fetch_all(c.table("slate_projections_history").select(SEL).eq("slate_id", sid).in_("method", ["props", "sim"]), order="hist_id")
+    hist = []
+    for m in ("props", "sim"):   # one method at a time, ordered by the (slate_id, method, archived_at) index: no statement timeout
+        hist += fetch_all(c.table("slate_projections_history").select(SEL).eq("slate_id", sid).eq("method", m), order=["archived_at", "hist_id"])
     live = fetch_all(c.table("slate_projections").select(SEL).eq("slate_id", sid).in_("method", ["props", "sim"]), order=["site_player_id", "method"])
     return versions(hist, live)
 
