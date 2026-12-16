@@ -6,9 +6,7 @@ d = (dt.datetime.utcnow() - dt.timedelta(hours=11)).date()
 ymd, iso = d.strftime("%Y%m%d"), d.isoformat()
 NBA_H = {"Referer": "https://www.nba.com/", "Origin": "https://www.nba.com", "Accept": "application/json"}
 U = {
- "fa_own_wk13": ("https://www.fantasyalarm.com/articles/nfl/dfs-ownership-breakdown/nfl-dfs-ownership-leverage-week-13-2026-best-chalk-contrarian-plays/199645", {}),
- "fa_own_list": ("https://www.fantasyalarm.com/articles/nfl/dfs-ownership-breakdown", {}),
- "robots_fa": ("https://www.fantasyalarm.com/robots.txt", {}),
+ "fa_sitemap": ("https://www.fantasyalarm.com/sitemap.xml", {}),
 }
 res = {}
 def get(url, h):
@@ -25,7 +23,7 @@ for k, (url, h) in U.items():
             txt = re.sub(r"<[^>]+>", " ", txt); txt = re.sub(r"\s+", " ", txt)
             (OUT / f"{k}.txt").write_text(txt[:60000])
         else:
-            (OUT / f"{k}.head").write_bytes(b if k.startswith("fa_") or k in ("dff_proj", "bbm_lineups", "fantasypros_lineups") or k.startswith("lineups_") else b[:4096])
+            (OUT / f"{k}.head").write_bytes(b if k.startswith("fa_") or k == "x" or k in ("dff_proj", "bbm_lineups", "fantasypros_lineups") or k.startswith("lineups_") else b[:4096])
             if k in ("nba_daily_lineups", "espn_scoreboard", "nba_cdn_scoreboard"):
                 (OUT / f"{k}.json").write_bytes(b)
     except Exception as e:
