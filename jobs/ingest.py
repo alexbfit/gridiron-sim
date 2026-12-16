@@ -19,6 +19,7 @@ import argparse
 import datetime as dt
 import os
 import sys
+from zoneinfo import ZoneInfo
 
 import nflreadpy as nfl
 import polars as pl
@@ -240,6 +241,33 @@ def upsert(client, table: str, df: pl.DataFrame, on_conflict: str, batch: int = 
         client.table(table).upsert(recs[i:i + batch], on_conflict=on_conflict).execute()
 
 
+SEVERITY = {None: 0, "": 0, "Probable": 0, "Questionable": 1, "Doubtful": 2, "Out": 3}
+
+
+def keep_gameday_status(incoming: list[dict], existing: list[dict]) -> int:
+    """On a game day, inactives.py upgrades players to Out in injury_reports (Sleeper / ESPN inactives). The nflverse file
+    still carries Friday's report, and this upsert used to write "Questionable" back over those Outs; if the inactives step
+    right after it then failed (it is allowed to), a ruled-out player went back to playing in ~70% of sims. A status that is
+    already more severe in the table is kept. Changes `incoming` in place; returns how many rows were kept."""
+    cur = {(r["player_id"], r["season"], r["week"], r.get("season_type") or "REG"): r.get("report_status") for r in existing}
+    kept = 0
+    for r in incoming:
+        have = cur.get((r["player_id"], r["season"], r["week"], r.get("season_type") or "REG"))
+        if SEVERITY.get(have, 0) > SEVERITY.get(r.get("report_status"), 0):
+            r["report_status"] = have
+            kept += 1
+    return kept
+
+
+def gameday_weeks(games: pl.DataFrame, today: str) -> list[tuple]:
+    """(season, week, season_type) of every game played today (ET) - the only days the status guard applies: earlier in the
+    week the official report is still changing and must be free to correct a speculative feed status."""
+    if "gameday" not in games.columns:
+        return []
+    g = games.filter(pl.col("gameday") == today)
+    return sorted({(r["season"], r["week"], r.get("season_type") or "REG") for r in g.select(["season", "week", "season_type"]).to_dicts()})
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seasons", nargs="*", type=int, default=[current_season()])
@@ -297,7 +325,20 @@ def main():
     if snaps is not None:
         try:
             upsert(client, "player_snaps", snaps, "player_id,season,week,season_type")
-            upsert(client, "injury_reports", injuries, "player_id,season,week,season_type")
+            inj_recs = to_records(injuries)
+            try:
+                today = dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+                for season, week, st in gameday_weeks(games, today):
+                    have = client.table("injury_reports").select("player_id,season,week,season_type,report_status") \
+                        .eq("season", season).eq("week", week).eq("season_type", st).in_("report_status", ["Out", "Doubtful"]).execute().data
+                    n_kept = keep_gameday_status(inj_recs, have)
+                    if n_kept:
+                        print(f"  game day: kept {n_kept} more severe statuses already in injury_reports (week {week})")
+            except Exception as e:
+                print(f"  game-day status guard skipped: {e}")
+            print(f"  upserting {len(inj_recs)} rows into injury_reports")
+            for i in range(0, len(inj_recs), 1000):
+                client.table("injury_reports").upsert(inj_recs[i:i + 1000], on_conflict="player_id,season,week,season_type").execute()
         except Exception as e:
             print(f"  snaps/injuries not written (run 004_snaps_injuries.sql?): {e}")
     if depth is not None:

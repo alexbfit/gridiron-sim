@@ -336,6 +336,8 @@ def merge_kalshi(props: dict, games: list[dict]) -> dict:
 
 
 # ------------------------------------------------------------------ main
+FORCE_KEEP_SHARE = 0.75  # --force: a clean pull with fewer sportsbook rows than this share of the stored ones is not written
+FORCE_RETRY_WAIT = 30    # --force: seconds before its one retry of a pull that errored
 THIN_SHARE = 0.6        # --ensure: today's sportsbook rows at or above this share of the threshold = a pull that worked but was thin
 THIN_WAIT_MIN = 100     # ... and is not bought again for this long (7:00 thin -> the 9:00 run retries, the 10:00 run does not)
 
@@ -397,6 +399,7 @@ def main():
     slate_games = fetch_all(client.table("games").select("game_id,season,week,home_team,away_team,gameday,spread_line,total_line,roof,forecast_wind")
                             .in_("game_id", list(slate.get("game_ids") or [])), order="game_id")
     need = old_books = 0
+    book_err = None
     if not args.file:
         # Once the slate has kicked off, lines move on in-game action and settled Kalshi ladders parse to nothing:
         # a refresh then wiped the 7 AM sportsbook props (week 3, 9/27). Props are frozen from the first kickoff.
@@ -442,7 +445,9 @@ def main():
             if not key:
                 print("ODDS_API_KEY not set — no sportsbook props")
             else:
-                tries = 1 + (max(0, args.retries) if args.ensure else 0)
+                # --force (the 11:35 AM re-pull before the Sunday rebuild) gets one quick second try; --ensure keeps its own
+                tries = 1 + (max(0, args.retries) if args.ensure else 1 if args.force and not args.as_of else 0)
+                wait = args.retry_wait if args.ensure else min(args.retry_wait, FORCE_RETRY_WAIT)
                 for t in range(tries):
                     got, err, again = {}, None, True
                     try:
@@ -457,13 +462,14 @@ def main():
                         err = why(e)
                     if len(got) > len(props):
                         props = got
+                    book_err = err
                     if not err:
                         break
                     print(f"  sportsbook pull {t + 1} of {tries}: {err}")
                     if not again or t == tries - 1:
                         break
-                    print(f"  trying the sportsbook pull again in {args.retry_wait}s")
-                    time.sleep(args.retry_wait)
+                    print(f"  trying the sportsbook pull again in {wait}s")
+                    time.sleep(wait)
         odds_names = set(props)
         kal_names = set()
         if args.source in ("kalshi", "both"):
@@ -540,8 +546,13 @@ def main():
         return 1 if args.ensure else 0
     # A sportsbook pull that failed still returns Kalshi rows. Writing them used to replace good sportsbook props with
     # Kalshi-only rows (11/15 and 11/22: the 8:27 / 9:34 AM pulls were overwritten by the late backup run).
-    if not args.file and not args.as_of and not args.force and args.source in ("odds", "both") and new_books < old_books:
-        print(f"this pull has {new_books} sportsbook rows, {old_books} are stored — keeping the stored props")
+    # --force used to skip this check, so a forced re-pull that errored or came back thin (the 11:35 AM pull before the
+    # Sunday rebuild) deleted the good morning props and stored Kalshi-only rows. A forced pull may still store slightly
+    # fewer rows (scratched players lose their lines), but not an errored pull and not a much smaller one.
+    if not args.file and not args.as_of and args.source in ("odds", "both") and new_books < old_books and (
+            not args.force or book_err or new_books < FORCE_KEEP_SHARE * old_books):
+        print(f"this pull has {new_books} sportsbook rows, {old_books} are stored"
+              + (f" ({book_err})" if book_err else "") + " — keeping the stored props")
         return 1
     client.table("slate_projections").delete().eq("slate_id", slate["slate_id"]).eq("method", "props").execute()
     for batch in chunked(out):

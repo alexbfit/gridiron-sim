@@ -142,3 +142,13 @@ def test_edges_min_edge_filters_small_rows(db, monkeypatch, tmp_path, capsys):
     assert rc == 0, capsys.readouterr().out
     d = json.loads(out.read_text())
     assert d["stats"]["kalshi_matched"] == 4 and d["rows"] == []
+
+
+def test_matrix_url_changes_with_every_sim_run():
+    """A re-sim overwrites the same storage path (cached 5 min): the builder must not read the previous run's draws."""
+    import build_lineups as bl
+    u = "https://x.supabase.co/storage/v1/object/public/sims/DK-2026-15-main_full.json.gz"
+    a, b = bl.fresh_url(u, {"seed": 111}), bl.fresh_url(u + "?", {"seed": 222})
+    assert a == u + "?v=111" and b == u + "?v=222"
+    assert bl.fresh_url(u + "?t=1", {"seed": 5}) == u + "?t=1&v=5"
+    assert bl.fresh_url(u, {}) == u and bl.fresh_url("file:///tmp/m.json", {"seed": 1}) == "file:///tmp/m.json"

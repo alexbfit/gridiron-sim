@@ -35,6 +35,7 @@ import os
 import random
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 import zlib
@@ -54,6 +55,17 @@ INJ_MAP = {"Out": "OUT", "Doubtful": "D", "Questionable": "Q"}
 
 
 # ------------------------------------------------------------------ data
+def fresh_url(url, sim_meta):
+    """The sim file is re-uploaded to the SAME path on every run and is cached for 5 minutes, so a build right after a
+    re-sim (the 11:40 AM rebuild) could pair the new projections with the previous run's draws. Each run's seed goes on the
+    URL so a new run is never served from the cache."""
+    tag = (sim_meta or {}).get("seed") or (sim_meta or {}).get("generated_at")
+    if not tag or not str(url).startswith("http"):
+        return url
+    url = url.rstrip("?&")
+    return f"{url}{'&' if '?' in url else '?'}v={urllib.parse.quote(str(tag))}"
+
+
 def load_board(client, slate_key=None, full=False):
     q = client.table("slates").select("*")
     q = q.eq("slate_key", slate_key) if slate_key else q.order("imported_at", desc=True).limit(1)
@@ -94,7 +106,7 @@ def load_board(client, slate_key=None, full=False):
     sm = slate.get("sim_meta") or {}
     url = (sm.get("url_full") if full else None) or sm.get("url")     # the full-draws file only when asked, else the stored one
     if url:
-        raw = urllib.request.urlopen(url, timeout=120 if full else 60).read()
+        raw = urllib.request.urlopen(fresh_url(url, sm), timeout=120 if full else 60).read()
         d = json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
         matrix = {pid: np.array(s, dtype=np.float32) for pid, s in zip(d["players"], d["scores"])}
     return slate, rows, ext, own_model, matrix
