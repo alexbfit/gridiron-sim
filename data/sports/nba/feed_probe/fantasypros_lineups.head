@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    
+    <title>NBA Daily Lineups | Wednesday, December 16th, 2026 | FantasyPros</title>
+    <meta property="og:title" content="NBA Daily Lineups | Wednesday, December 16th, 2026" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="preconnect" href="https://cdn.fantasypros.com" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://images.fantasypros.com" crossorigin="anonymous" />
+
+    <meta name="description" content="Get daily lineup updates for the 2026 fantasy basketball season." />
+<meta property="og:description" content="Get daily lineup updates for the 2026 fantasy basketball season." />
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://www.fantasypros.com/nba/lineups/" />
+
+    <link rel="icon" sizes="192x192" href="/apple-touch-icon.png" />
+    <link rel="icon" sizes="32x32" href="/fantasypros-favicon.ico" />
+    <meta property="fb:pages" content="184352014941166"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script type="text/javascript">
+        (()=>{"use strict";const e=/dwtest\./.test(window.location.host);function t(){return/(^|\.)qa\.fantasypros\.com$/i.test(window.location.hostname)}function n(){return t()&&Boolean(window.FP?.isDraftWizard)}const o=(()=>{if(window.location.hostname.includes("local")&&window.location.port.includes("8080"))return!0;if(n())return!0;return/dwtest\.|localhost\.|dev-[a-z]+-p1\.|-p1-tools\.dev\.|\.p1\.dev\.fantasypros\.com/.test(window.location.host)})(),a=/draftwizard\.|stagedw\.|private-drafts\./.test(window.location.host),r=o||a,s=/rod\.|jmo\.|tom\.|will\.|anthony\.|brandon\.|josh\.|logan\.|fuentes\.|kari\.|clinton\.|jay\.|justin\.|ryan\.|kitzman\.|beta\.|local\.fantasypros|\.dev\.fantasypros\.com|fp\.dev|fp\.test/.test(window.location.host),i=t()&&!n();(()=>{if(window?.PLAYERCARDS_CONFIG?.isChromeExtension)return!0;const{protocol:e}=window.location;["chrome-extension:","moz-extension:"].includes(e)})();const c={timeout:3e4,defaultHeaders:{"Content-Type":"application/json"},credentials:"same-origin"},l={GET:"GET",POST:"POST",PUT:"PUT",DELETE:"DELETE",PATCH:"PATCH"},u="application/json",d="application/x-www-form-urlencoded",p="multipart/form-data";class f extends Error{constructor(e,t,n,o){super(e),this.name="ApiError",this.status=t,this.statusText=n,this.response=o}}const h=new class{constructor(){this.config={...c},this.baseUrls=new Map,this.apiKeys=new Map}setBaseUrl(e,t){this.baseUrls.set(e,t)}getBaseUrl(e){return this.baseUrls.get(e)||""}setApiKey(e,t){this.apiKeys.set(e,t)}getApiKey(e){return this.apiKeys.get(e)}updateConfig(e){this.config={...this.config,...e}}getConfig(){return{...this.config}}};const g=new class{async request(e={}){const{url:t,method:n=l.GET,data:o,params:a,headers:r={},service:s,contentType:i,credentials:c,timeout:g}=e,w=h.getConfig(),m=function(e,t={}){if(!t||!(t instanceof URLSearchParams)&&0===Object.keys(t).length)return e;const n=t instanceof URLSearchParams?t:new URLSearchParams;t instanceof URLSearchParams||Object.entries(t).forEach(([e,t])=>{null!=t&&n.set(e,t)});const o=n.toString();if(!o)return e;const a=e.includes("?")?"&":"?";return`${e}${a}${o}`}((s?h.getBaseUrl(s):"")+t,a),y=function(e,t={}){const n={...e.defaultHeaders,...t};return e.service&&h.getApiKey(e.service)&&(n["x-api-key"]=h.getApiKey(e.service)),n}({...w,service:s},r),k=i||y["Content-Type"];i&&(y["Content-Type"]=i);const v={method:n,headers:y,credentials:void 0!==c?c:w.credentials};o&&n!==l.GET&&(v.body=function(e,t){if(e)switch(t){case u:return JSON.stringify(e);case d:return new URLSearchParams(e);case p:{if(e instanceof FormData)return e;const t=new FormData;return Object.entries(e).forEach(([e,n])=>{t.append(e,n)}),t}default:return JSON.stringify(e)}}(o,k),v.body instanceof FormData&&delete v.headers["Content-Type"]);const b=g||w.timeout,P=new AbortController,T=setTimeout(()=>P.abort(),b);try{const e=await fetch(m,{...v,signal:P.signal});return clearTimeout(T),await async function(e){const t=e.heade
