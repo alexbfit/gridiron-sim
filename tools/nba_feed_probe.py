@@ -6,6 +6,16 @@ d = (dt.datetime.utcnow() - dt.timedelta(hours=11)).date()
 ymd, iso = d.strftime("%Y%m%d"), d.isoformat()
 NBA_H = {"Referer": "https://www.nba.com/", "Origin": "https://www.nba.com", "Accept": "application/json"}
 U = {
+ "lineups_hist_20251216": ("https://stats.nba.com/js/data/leaders/00_daily_lineups_20251216.json", NBA_H),
+ "lineups_hist_20250301": ("https://stats.nba.com/js/data/leaders/00_daily_lineups_20250301.json", NBA_H),
+ "lineups_hist_20261201": ("https://stats.nba.com/js/data/leaders/00_daily_lineups_20261201.json", NBA_H),
+ "lineups_today": ("https://stats.nba.com/js/data/leaders/00_daily_lineups_"+(dt.datetime.utcnow()-dt.timedelta(hours=5)).strftime("%Y%m%d")+".json", NBA_H),
+ "terms_dff2": ("https://www.dailyfantasyfuel.com/terms-of-use", {}),
+ "terms_dff3": ("https://www.dailyfantasyfuel.com/legal", {}),
+ "terms_bbm2": ("https://basketballmonster.com/terms.aspx", {}),
+ "terms_bbm3": ("https://basketballmonster.com/termsofuse.aspx", {}),
+ "terms_fp2": ("https://www.fantasypros.com/about/terms-of-service/", {}),
+ "terms_fp3": ("https://www.fantasypros.com/terms/", {}),
  "nba_daily_lineups": (f"https://stats.nba.com/js/data/leaders/00_daily_lineups_{ymd}.json", NBA_H),
  "nba_cdn_scoreboard": ("https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json", NBA_H),
  "nba_cdn_schedule": ("https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json", NBA_H),
@@ -47,7 +57,7 @@ for k, (url, h) in U.items():
             txt = re.sub(r"<[^>]+>", " ", txt); txt = re.sub(r"\s+", " ", txt)
             (OUT / f"{k}.txt").write_text(txt[:60000])
         else:
-            (OUT / f"{k}.head").write_bytes(b[:4096] if not url.endswith(".pdf") else b"%PDF ok")
+            (OUT / f"{k}.head").write_bytes(b if k in ("dff_proj", "bbm_lineups", "fantasypros_lineups") or k.startswith("lineups_") else b[:4096])
             if k in ("nba_daily_lineups", "espn_scoreboard", "nba_cdn_scoreboard"):
                 (OUT / f"{k}.json").write_bytes(b)
     except Exception as e:
