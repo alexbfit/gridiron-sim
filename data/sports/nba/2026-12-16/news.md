@@ -54,3 +54,28 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:30 PM Jarrett Allen (CLE) starting: '' -> 'Starter'
 - 06:30 PM De'Anthony Melton (GSW) status: '' -> 'Q' (P(play) ~0.62)
 - 06:30 PM Sam Merrill (CLE) starting: '' -> 'Starter'
+- 06:40 PM Anthony Davis (WAS) starting: '' -> 'Starter'
+- 06:40 PM Devin Booker (PHX) starting: '' -> 'Starter'
+- 06:40 PM Yaxel Lendeborg (GSW) starting: '' -> 'Starter'
+- 06:40 PM Paul George (BOS) status: '' -> 'OUT' **OUT** (P(play) ~0.04)
+- 06:40 PM Trae Young (WAS) starting: '' -> 'Starter'
+- 06:40 PM Desmond Bane (ORL) starting: '' -> 'Starter'
+- 06:40 PM Brandin Podziemski (GSW) starting: '' -> 'Starter'
+- 06:40 PM Miles Bridges (PHX) starting: '' -> 'Starter'
+- 06:40 PM AJ Dybantsa (WAS) starting: '' -> 'Starter'
+- 06:40 PM Kyshawn George (WAS) starting: '' -> 'Starter'
+- 06:40 PM Jalen Suggs (ORL) starting: '' -> 'Starter'
+- 06:40 PM Wendell Carter Jr. (ORL) starting: '' -> 'Starter'
+- 06:40 PM Dillon Brooks (PHX) starting: '' -> 'Starter'
+- 06:40 PM Dejounte Murray (PHX) starting: '' -> 'Starter'
+- 06:40 PM De'Anthony Melton (GSW) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 06:40 PM Charles Bassey (GSW) starting: '' -> 'Starter'
+- 06:40 PM Tristan da Silva (ORL) starting: '' -> 'Starter'
+- 06:40 PM Draymond Green (GSW) status: 'Q' -> ''
+- 06:40 PM Draymond Green (GSW) starting: '' -> 'Starter'
+- 06:40 PM Goga Bitadze (ORL) starting: '' -> 'Starter'
+- 06:40 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
+- 06:40 PM Gui Santos (GSW) starting: '' -> 'Starter'
+- 06:40 PM Khaman Maluach (PHX) starting: '' -> 'Starter'
+  - re-projection: Brandon Williams +9.4, Gary Payton II +4.6, Georges Niang +4.0, Will Richard +2.1
+  - re-projection: Mike Conley +7.0, Devin Carter +6.7, Ron Harper Jr. +6.6, Jordan Walsh +6.0

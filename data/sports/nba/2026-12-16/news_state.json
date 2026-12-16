@@ -60,7 +60,7 @@
 "name": "Anthony Davis",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353265": {
 "name": "Franz Wagner",
@@ -108,7 +108,7 @@
 "name": "Devin Booker",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353288": {
 "name": "Domantas Sabonis",
@@ -120,7 +120,7 @@
 "name": "Yaxel Lendeborg",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353294": {
 "name": "Tyrese Haliburton",
@@ -161,7 +161,7 @@
 "45353311": {
 "name": "Paul George",
 "team": "BOS",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45353315": {
@@ -282,7 +282,7 @@
 "name": "Trae Young",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353380": {
 "name": "Brandon Miller",
@@ -294,13 +294,13 @@
 "name": "Desmond Bane",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353390": {
 "name": "Brandin Podziemski",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353394": {
 "name": "Evan Mobley",
@@ -318,13 +318,13 @@
 "name": "Miles Bridges",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353404": {
 "name": "AJ Dybantsa",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353408": {
 "name": "Kon Knueppel",
@@ -354,7 +354,7 @@
 "name": "Kyshawn George",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353426": {
 "name": "Matas Buzelis",
@@ -498,7 +498,7 @@
 "name": "Jalen Suggs",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353507": {
 "name": "Isaiah Joe",
@@ -552,7 +552,7 @@
 "name": "Wendell Carter Jr.",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353537": {
 "name": "De'Andre Hunter",
@@ -576,7 +576,7 @@
 "name": "Dillon Brooks",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353549": {
 "name": "Tre Jones",
@@ -666,7 +666,7 @@
 "name": "Dejounte Murray",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353603": {
 "name": "Jaren Jackson Jr.",
@@ -713,7 +713,7 @@
 "45353630": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45353634": {
@@ -750,7 +750,7 @@
 "name": "Charles Bassey",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353654": {
 "name": "Kyle Kuzma",
@@ -810,7 +810,7 @@
 "name": "Tristan da Silva",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353694": {
 "name": "Zach Edey",
@@ -821,8 +821,8 @@
 "45353696": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "Q",
-"starting": ""
+"status": "",
+"starting": "Starter"
 },
 "45353700": {
 "name": "Klay Thompson",
@@ -834,7 +834,7 @@
 "name": "Goga Bitadze",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353707": {
 "name": "Isaac Okoro",
@@ -912,7 +912,7 @@
 "name": "Alexandre Sarr",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353756": {
 "name": "Kenrich Williams",
@@ -960,7 +960,7 @@
 "name": "Gui Santos",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353781": {
 "name": "Jordan Goodwin",
@@ -1098,7 +1098,7 @@
 "name": "Khaman Maluach",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353860": {
 "name": "Zaccharie Risacher",
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T18:30:49.087636-05:00",
+"checked": "2026-12-16T18:40:53.013271-05:00",
 "source": "dk"
 }
