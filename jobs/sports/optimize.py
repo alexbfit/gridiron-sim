@@ -12,6 +12,7 @@ simulated p90 (or p98 / mean), selected under an exposure cap and a minimum numb
 """
 from __future__ import annotations
 
+import math
 import random
 from dataclasses import dataclass, field
 
@@ -275,7 +276,7 @@ def candidates(slate: dict, ps: list[dict], draws: np.ndarray, opts: Opts, want:
     return cands
 
 
-def select(slate: dict, ps: list[dict], draws: np.ndarray, cands: list[dict], opts: Opts, fill: bool = True):
+def select(slate: dict, ps: list[dict], draws: np.ndarray, cands: list[dict], opts: Opts, fill: bool = True, log_relax=None):
     """Top-n by the ranking stat under the exposure cap and min_uniq; a fill pass solves what the pool lacks."""
     sport = slate["sport"]
     slots = len(RULES[sport]["slots"])
@@ -285,38 +286,50 @@ def select(slate: dict, ps: list[dict], draws: np.ndarray, cands: list[dict], op
         cands = sorted(cands, key=lambda c: (-int(keyf(c) // opts.own_tie), own(c)))
     else:
         cands = sorted(cands, key=keyf, reverse=True)
-    cap = max(1, int(round(opts.max_exp * opts.n)))
+    cap0 = max(1, int(round(opts.max_exp * opts.n)))
     chosen, count = [], {}
-    for c in cands:
+    # If the exposure cap can't fill opts.n (thin pool, e.g. a 2-game slate with missing projections), relax it in steps
+    # (50%, 75%, then none) for the remaining slots only; the lineups already chosen stay. Full pools never get here.
+    caps = [cap0] + [c for c in (int(math.ceil(.5 * opts.n)), int(math.ceil(.75 * opts.n)), opts.n) if c > cap0]
+    pool = None
+    for cap in caps:
         if len(chosen) >= opts.n:
             break
-        if any(count.get(k, 0) >= cap for k in c["idx"]):
-            continue
-        if any(len(set(c["idx"]) & set(o["idx"])) > slots - opts.min_uniq for o in chosen):
-            continue
-        chosen.append(c)
-        for k in c["idx"]:
-            count[k] = count.get(k, 0) + 1
-    fills = 0
-    if fill:
-        pool, mean, p85 = candidate_pool(slate, ps, opts)
-        while len(chosen) < opts.n and fills < opts.n * 3:
-            fills += 1
-            blocked = {k for k, v in count.items() if v >= cap}
-            w = opts.upside[fills % len(opts.upside)]
-            L = solve_one(sport, ps, mean + w * (p85 - mean), opts, [c["idx"] for c in chosen], blocked, pool)
-            if L is None:
+        if cap != cap0 and log_relax is not None:
+            log_relax(f"{sport}: only {len(chosen)} of {opts.n} lineups at the exposure cap; relaxing it to {cap}/{opts.n}")
+        for c in cands:
+            if len(chosen) >= opts.n:
                 break
-            chosen.append(_stats(L, ps, draws, w, True))
-            for k in L:
+            if any(c is o for o in chosen):
+                continue
+            if any(count.get(k, 0) >= cap for k in c["idx"]):
+                continue
+            if any(len(set(c["idx"]) & set(o["idx"])) > slots - opts.min_uniq for o in chosen):
+                continue
+            chosen.append(c)
+            for k in c["idx"]:
                 count[k] = count.get(k, 0) + 1
+        fills = 0
+        if fill:
+            if pool is None:
+                pool, mean, p85 = candidate_pool(slate, ps, opts)
+            while len(chosen) < opts.n and fills < opts.n * 3:
+                fills += 1
+                blocked = {k for k, v in count.items() if v >= cap}
+                w = opts.upside[fills % len(opts.upside)]
+                L = solve_one(sport, ps, mean + w * (p85 - mean), opts, [c["idx"] for c in chosen], blocked, pool)
+                if L is None:
+                    break
+                chosen.append(_stats(L, ps, draws, w, True))
+                for k in L:
+                    count[k] = count.get(k, 0) + 1
     return chosen
 
 
 def build(slate: dict, ps: list[dict], draws: np.ndarray, opts: Opts, log=None):
     """ps = simulated players (indexes into `draws` rows). Returns `opts.n` lineups: {idx (into ps), stats...}."""
     cands = candidates(slate, ps, draws, opts, log=log)
-    chosen = select(slate, ps, draws, cands, opts)
+    chosen = select(slate, ps, draws, cands, opts, log_relax=log)
     if log:
         log(f"{slate['sport']} {slate['date']}: {len(chosen)} lineups ({sum(1 for c in chosen if c.get('fill'))} from the fill pass)")
     return chosen
