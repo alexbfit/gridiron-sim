@@ -30,12 +30,15 @@ def orc_means(lab, meth):
 def gen(arg):
     W, seed, n_cand = arg[:3]; meth = arg[3]; z = .15; f = f"{OUTD}/genlab_{W}_{seed}_{n_cand}_{meth}{TAG}.pkl"
     if os.path.exists(f): return f
-    t0 = time.time(); lab = pickle.load(open(f"/home/user/t375b/labs/lab_{W}.pkl", "rb")); M = orc_means(lab, meth); P = {i: dict(lab["P"][i], proj=float(np.mean(M[i]))) for i in lab["P"]}; o = dict(max_te=MT, no_qb_rb=True, no_dst_vs=True, min_uniq=MU)
+    t0 = time.time(); lab = pickle.load(open(f"/home/user/t375b/labs/lab_{W}.pkl", "rb")); LIFT = float(os.environ.get("BOOM_LIFT", ".2")) if meth.endswith("L") else 0.0; M = orc_means(lab, meth[:-1] if meth.endswith("L") else meth); P = {i: dict(lab["P"][i], proj=float(np.mean(M[i]))) for i in lab["P"]}; o = dict(max_te=MT, no_qb_rb=True, no_dst_vs=True, min_uniq=MU)
     ids = [i for i in M if (P[i].get("status") or "").upper() not in ("O", "OUT", "IR", "D") and P[i]["salary"] and (P[i]["proj"] >= 3 or P[i]["pos"] == "DST")]
     X = np.stack([np.asarray(M[i], np.float32) for i in ids], 1).astype(float); n = len(ids)
     pos = np.array([P[i]["pos"] for i in ids]); sal = np.array([float(P[i]["salary"]) for i in ids]); team = np.array([P[i]["team"] for i in ids])
     opp = np.array([P[i]["opp"] for i in ids]); game = np.array([P[i]["game"] for i in ids]); proj = np.array([P[i]["proj"] for i in ids])
     p85 = np.percentile(X, 85, 0); sd = X.std(0); base = 0.6 * proj + 0.4 * p85
+    if LIFT:   # Q647: live build_lineups.boom_lift on the lab draws (cheap RB/WR/TE <= $7K, proj >= 3; x 1 + a (pct rank of P(draw >= max(15, 4 sal/1K)) - .5))
+        el = np.isin(pos, ["RB", "WR", "TE"]) & (sal <= 7000) & (proj >= 3); od = (X >= np.maximum(15.0, 4.0 * sal / 1000.0)[None, :]).mean(0)
+        v = od[el]; rk = np.array([(np.sum(v < x) + (np.sum(v == x) + 1) / 2.0) / len(v) for x in v]); base = base.copy(); base[el] *= 1.0 + LIFT * (rk - 0.5)
     R = [np.ones(n), sal] + [(pos == p).astype(float) for p in ("QB", "RB", "WR", "TE", "DST")]; rl = [9, 0, 1, 2, 3, 1, 1]; rh = [9, 50000, 1, 3, 4, o.get("max_te", 2), 1]
     for g in set(game): R.append((game == g).astype(float)); rl.append(0); rh.append(8)
     for q in np.nonzero(pos == "QB")[0]:
