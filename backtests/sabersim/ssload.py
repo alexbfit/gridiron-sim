@@ -19,9 +19,21 @@ def players(slate_dir):
         for k in ("proj", "proj_std", "p25", "p50", "p75", "p85", "p95", "p99", "actual", "proj_own_mme", "proj_own_se", "actual_own_milly"): d[k] = f(r[k])
         out.append(d)
     return out
+def anchor(z):
+    """T3-191b fix (12/16): the lineup-total solve can't identify a constant split between QB (1 per lineup), DST (1) and the 7 RB/WR/TE
+    slots: any shift a (QB) + b (DST) + 7c (skill) = 0 leaves every lineup total unchanged, and lstsq's min-norm pick put QBs ~5-7 low
+    and DSTs ~3-5 high. Re-anchor with the median gap to SaberSim's own player FPTS (ss_actual) for QB and skill players, b = -(a + 7c).
+    Lineup totals are unchanged. Idempotent (flag 'anchored')."""
+    if z.get("anchored"): return z
+    pl = z["pl"]; used = set(np.unique(z["P"]).tolist())
+    def gap(ok): v = [p["ss_actual"] - p["actual"] for i, p in enumerate(pl) if i in used and ok(p) and not np.isnan(p.get("ss_actual", np.nan)) and not np.isnan(p["actual"])]; return float(np.median(v)) if len(v) >= 5 else 0.0
+    a = gap(lambda p: p["pos"] == "QB"); c = gap(lambda p: p["pos"] in ("RB", "WR", "TE")); b = -(a + 7 * c)
+    for i, p in enumerate(pl):
+        if i in used and not np.isnan(p["actual"]): p["actual"] = round(p["actual"] + {"QB": a, "DST": b}.get(p["pos"], c if p["pos"] in ("RB", "WR", "TE") else 0.0), 2)
+    z["anchored"] = (a, b, c); return z
 def field(row):
     fn = os.path.join(CACHE, f"field_{row['contest_id']}.pkl")
-    if os.path.exists(fn): return pickle.load(open(fn, "rb"))
+    if os.path.exists(fn): return anchor(pickle.load(open(fn, "rb")))
     pl = players(row["slate_dir"]); byname = {}
     for i, p in enumerate(pl):
         if p["name"] not in byname or (np.isnan(pl[byname[p["name"]]]["proj"]) and not np.isnan(p["proj"])): byname[p["name"]] = i
@@ -53,4 +65,4 @@ def field(row):
         a = np.array([p["actual"] for p in pl], np.float64)
     z["fit_err"] = float(np.nanmax(np.abs(a[z["P"]].sum(1) - z["pts"])))
     o = np.argsort(-z["pts"], kind="stable"); z["pts"], z["P"] = z["pts"][o], z["P"][o]
-    pickle.dump(z, open(fn, "wb")); return z
+    pickle.dump(z, open(fn, "wb")); return anchor(z)
