@@ -388,7 +388,7 @@ def test_shadow_out_adds_noboom_and_k3_arms(db, monkeypatch, tmp_path):
     isn't k3 (Sun-Mon ranks by proj) it gets a "k3" 20. The entered rule's 20 are the same as without the extra arms."""
     ss, _ = ext_flags(db, monkeypatch, tmp_path)
     a, b = tmp_path / "a.json", tmp_path / "b.json"
-    base = BASE_GPP + ss + ["--rank", "k3", "--seed", "7"]
+    base = BASE_GPP + ss + ["--rank", "k3", "--seed", "7", "--n", "20", "--candidates", "2"]   # small: three builds in one test
     assert run_main("build_lineups", base + ["--shadow-out", str(a)], monkeypatch) == 0
     assert run_main("build_lineups", base + ["--boom-lift", "0.2", "--shadow-out", str(b)], monkeypatch) == 0
     za, zb = json.load(open(a)), json.load(open(b))
@@ -396,7 +396,7 @@ def test_shadow_out_adds_noboom_and_k3_arms(db, monkeypatch, tmp_path):
     assert len(zb["rule_ids"]["noboom"]) == 20 and all(len(l) == 9 for l in zb["rule_ids"]["noboom"])
     assert sorted(map(sorted, zb["rule_ids"]["noboom"])) == sorted(map(sorted, za["rule_ids"]["rank_k3"]))   # lift off = the plain build
     c = tmp_path / "c.json"
-    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "proj", "--seed", "7", "--shadow-out", str(c)], monkeypatch) == 0
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "proj", "--seed", "7", "--n", "20", "--candidates", "2", "--shadow-out", str(c)], monkeypatch) == 0
     zc = json.load(open(c))
     assert zc["entered"] == "rank_proj" and "k3" in zc["rules"] and len(zc["rule_ids"]["k3"]) == 20
 
@@ -418,7 +418,7 @@ def test_unmodeled_board_players_get_no_ownership(db, monkeypatch, tmp_path):
     cut.write_bytes(_gz.compress(json.dumps(d).encode()))
     slate["sim_meta"]["url"] = cut.resolve().as_uri()
     own = tmp_path / "own.csv"
-    assert run_main("build_lineups", BASE_GPP + ["--rank", "k3", "--own-out", str(own)], monkeypatch) == 0
+    assert run_main("build_lineups", BASE_GPP + ["--rank", "k3", "--n", "20", "--candidates", "2", "--own-out", str(own)], monkeypatch) == 0
     rows = {r["site_player_id"]: r for r in csv.DictReader(open(own))}
     assert drop and all(float(rows[str(i)]["own_used"]) == 0 and float(rows[str(i)]["own_h2"]) == 0 for i in drop)
     assert all(float(rows[str(i)]["proj"]) == 0 for i in drop)
