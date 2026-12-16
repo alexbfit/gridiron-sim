@@ -1,0 +1,21 @@
+name: nba-feed-probe
+# One-off probe (Q657) for free NBA lineup/minutes sources; push-triggered on claude/* branches only.
+on:
+  push:
+    branches: ["claude/nba-feed-probe-*"]
+    paths: ["tools/nba_feed_probe.py", ".github/workflows/nba-feed-probe.yml", "data/sports/nba/PROBE_REQUEST"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: python tools/nba_feed_probe.py
+      - run: |
+          git config user.name "gridiron-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/sports/nba/feed_probe; git diff --cached --quiet || git commit -m "feed probe [skip ci]"
+          git push || echo push failed
