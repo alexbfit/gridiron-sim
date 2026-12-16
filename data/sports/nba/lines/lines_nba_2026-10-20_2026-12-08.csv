@@ -339,5 +339,5 @@ date,away_team,home_team,home_spread,total,home_ml,away_ml,source
 2026-12-07,CHA,TOR,-5.5,207.5,-224.0,186.0,espn_close_DraftKings
 2026-12-07,BKN,CHI,-1.5,226.5,-121.0,102.0,espn_close_DraftKings
 2026-12-07,GSW,NOP,3.5,234.5,124.0,-148.0,espn_close_DraftKings
-2026-12-08,BOS,ATL,5.5,217.5,,,espn_close_DraftKings
-2026-12-08,SAS,MEM,9.5,216.5,,,espn_close_DraftKings
+2026-12-08,BOS,ATL,5.5,217.5,171.0,-205.0,espn_close_DraftKings
+2026-12-08,SAS,MEM,9.5,218.5,322.0,-410.0,espn_close_DraftKings
