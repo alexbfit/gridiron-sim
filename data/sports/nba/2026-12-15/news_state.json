@@ -17,7 +17,7 @@
 "name": "Deni Avdija",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336694": {
 "name": "Stephon Castle",
@@ -47,7 +47,7 @@
 "name": "Donovan Clingan",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336708": {
 "name": "Dylan Harper",
@@ -65,7 +65,7 @@
 "name": "Ja Morant",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336721": {
 "name": "Damian Lillard",
@@ -101,7 +101,7 @@
 "name": "Toumani Camara",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336740": {
 "name": "Christian Braun",
@@ -215,7 +215,7 @@
 "name": "Jayson Kent",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336813": {
 "name": "Luke Kornet",
@@ -410,7 +410,7 @@
 "starting": ""
 }
 },
-"checked": "2026-12-15T22:41:02.161816-05:00",
+"checked": "2026-12-15T22:51:02.999259-05:00",
 "ct": 70,
 "source": "dk"
 }

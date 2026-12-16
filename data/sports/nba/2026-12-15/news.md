@@ -34,3 +34,12 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 12 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
     - lineup 13 PG: Dylan Harper -> Scoot Henderson ($5100, proj 24.6)
     - lineup 20 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
+- 10:51 PM Deni Avdija (POR) starting: '' -> 'Starter'
+- 10:51 PM Donovan Clingan (POR) starting: '' -> 'Starter'
+- 10:51 PM Ja Morant (POR) starting: '' -> 'Starter'
+- 10:51 PM Toumani Camara (POR) starting: '' -> 'Starter'
+- 10:51 PM Jayson Kent (POR) starting: '' -> 'Starter'
+  - lineups holding an Out player: 3 of 20
+    - lineup 12 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
+    - lineup 13 PG: Dylan Harper -> Scoot Henderson ($5100, proj 24.6)
+    - lineup 20 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
