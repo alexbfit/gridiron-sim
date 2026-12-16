@@ -19,6 +19,8 @@ def orc_means(lab, meth):
     if meth.startswith("rn"):                                   # Q623: realistic improved means, precomputed by q623.py prep
         mu = pickle.load(open(f"/home/user/q623/mu_{lab['cid']}_{meth}.pkl", "rb"))
         return {i: np.asarray(lab["X"][i]["avg"], np.float32) * (max(mu[i], 0.1) / max(float(np.mean(lab["X"][i]["avg"])), 1e-6)) for i in lab["P"]}
+    if meth.startswith("pw"):                                   # Q658: props weight w: per-draw mix (1-w) x SS draws + w x props draws
+        w = float(meth[2:]); return {i: (1 - w) * np.asarray(lab["X"][i]["ss"], np.float32) + w * np.asarray(lab["X"][i]["props"], np.float32) for i in lab["P"]}
     if not meth.startswith("orc"): return {i: lab["X"][i][meth] for i in lab["P"]}
     a = float(meth[3:]); out = {}
     for i, p in lab["P"].items():
