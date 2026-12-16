@@ -23,7 +23,7 @@ on:
     paths: ["data/sports/nba/NEWS_REQUEST"]
   schedule:
     - cron: "0 17 * * *"              # lobby scan, noon ET
-    - cron: "*/10 22-23,0-3 * * *"    # watcher, ~5 PM - 11 PM ET
+    - cron: "*/10 20-23,0-3 * * *"    # watcher, ~3 PM - 11 PM ET (Q645: early tips)
 
 permissions:
   contents: write
