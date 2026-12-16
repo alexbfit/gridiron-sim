@@ -256,8 +256,9 @@ def main(argv=None):
     if not a.props_json:
         log("actuals for earlier slates: " + (", ".join(step_actuals(date, log)) or "none new"))
         try:  # predicted vs box minutes by bucket (info only, Q632)
-            from sports.nba_minutes_grade import grade as minutes_grade
+            from sports.nba_minutes_grade import grade as minutes_grade, grade_proj
             minutes_grade(log=log)
+            grade_proj(log=log)   # DK projection vs actual, rolling 7-slate Spearman flag (info only, Q571)
         except Exception as e:  # noqa: BLE001
             log(f"   minutes grade failed: {e}")
     dk_csv = step_fetch(date, out_dir, a.dk, a.group, log)
