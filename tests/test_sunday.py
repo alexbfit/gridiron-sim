@@ -381,3 +381,21 @@ def test_build_gpp_shadow_out_writes_each_rule_and_grades(db, monkeypatch, tmp_p
     assert shadow_grade.main(["--shadow", str(sh), "--standings", str(st), "--out", str(out)]) == 0
     rows = list(csv.DictReader(open(out)))
     assert len(rows) == 3 and sum(int(r["entered"]) for r in rows) == 1 and all(int(r["best_rank"]) >= 1 for r in rows)
+
+
+def test_shadow_out_adds_noboom_and_k3_arms(db, monkeypatch, tmp_path):
+    """Q662 (info only): with --boom-lift the shadow file gets a "noboom" 20 (same board, lift off); when the live key
+    isn't k3 (Sun-Mon ranks by proj) it gets a "k3" 20. The entered rule's 20 are the same as without the extra arms."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    base = BASE_GPP + ss + ["--rank", "k3", "--seed", "7"]
+    assert run_main("build_lineups", base + ["--shadow-out", str(a)], monkeypatch) == 0
+    assert run_main("build_lineups", base + ["--boom-lift", "0.2", "--shadow-out", str(b)], monkeypatch) == 0
+    za, zb = json.load(open(a)), json.load(open(b))
+    assert "noboom" not in za["rules"] and set(zb["rules"]) == {"rank_k3", "q4", "g1.0", "noboom"}
+    assert len(zb["rule_ids"]["noboom"]) == 20 and all(len(l) == 9 for l in zb["rule_ids"]["noboom"])
+    assert sorted(map(sorted, zb["rule_ids"]["noboom"])) == sorted(map(sorted, za["rule_ids"]["rank_k3"]))   # lift off = the plain build
+    c = tmp_path / "c.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "proj", "--seed", "7", "--shadow-out", str(c)], monkeypatch) == 0
+    zc = json.load(open(c))
+    assert zc["entered"] == "rank_proj" and "k3" in zc["rules"] and len(zc["rule_ids"]["k3"]) == 20
