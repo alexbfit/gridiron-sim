@@ -1,7 +1,54 @@
 {
- "at": "2026-12-16T08:14:05.071446",
+ "at": "2026-12-16T08:16:36.132776",
  "day": "2026-12-15",
  "res": {
+  "lineups_hist_20251216": {
+   "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20251216.json",
+   "status": 200,
+   "bytes": 7673
+  },
+  "lineups_hist_20250301": {
+   "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20250301.json",
+   "status": 200,
+   "bytes": 46039
+  },
+  "lineups_hist_20261201": {
+   "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261201.json",
+   "status": 200,
+   "bytes": 60384
+  },
+  "lineups_today": {
+   "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261216.json",
+   "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  "terms_dff2": {
+   "url": "https://www.dailyfantasyfuel.com/terms-of-use",
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "terms_dff3": {
+   "url": "https://www.dailyfantasyfuel.com/legal",
+   "error": "<HTTPError 404: 'Not Found'>"
+  },
+  "terms_bbm2": {
+   "url": "https://basketballmonster.com/terms.aspx",
+   "status": 200,
+   "bytes": 143743
+  },
+  "terms_bbm3": {
+   "url": "https://basketballmonster.com/termsofuse.aspx",
+   "status": 200,
+   "bytes": 18307
+  },
+  "terms_fp2": {
+   "url": "https://www.fantasypros.com/about/terms-of-service/",
+   "status": 200,
+   "bytes": 226972
+  },
+  "terms_fp3": {
+   "url": "https://www.fantasypros.com/terms/",
+   "status": 200,
+   "bytes": 226920
+  },
   "nba_daily_lineups": {
    "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261215.json",
    "status": 200,
@@ -90,7 +137,7 @@
   "bbm_lineups": {
    "url": "https://basketballmonster.com/nbalineups.aspx",
    "status": 200,
-   "bytes": 146897
+   "bytes": 146937
   },
   "fantasypros_lineups": {
    "url": "https://www.fantasypros.com/nba/lineups/",
@@ -108,7 +155,7 @@
   "terms_bbm": {
    "url": "https://basketballmonster.com/termsofservice.aspx",
    "status": 200,
-   "bytes": 143879
+   "bytes": 143743
   },
   "terms_fantasypros": {
    "url": "https://www.fantasypros.com/about/terms/",
@@ -117,7 +164,7 @@
   },
   "espn_summary": {
    "status": 200,
-   "bytes": 454434,
+   "bytes": 454437,
    "event": "401910115"
   }
  }
