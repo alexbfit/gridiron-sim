@@ -286,7 +286,7 @@ def build_game(rows: list[dict], out_dir: Path, date: str, a, log) -> dict:
         used = Counter(x for o in out for x in [o["cpt"]] + o["util"])
         md.append("**Injury tags at build time:** " + ", ".join(f"{x}, in {used[x.split(' (')[0]]} of {len(out)} lineups" for x in q)
                   + ". Re-run after news (push data/sports/nba/SHOWDOWN_REQUEST or dispatch with --exclude \"Name\").")
-    md.append("\n## Players\n\n| player | team | pos | salary | CPT salary | proj | p90 | p99 | source |\n|---|---|---|---|---|---|---|---|---|")
+    md.append("\n## Players\n\n| player | team | pos | status | salary | CPT salary | proj | p90 | p99 | source |\n|---|---|---|---|---|---|---|---|---|---|")
     for i, n in enumerate(names):
         p = P[n]
         md.append(f"| {n} | {p['team']} | {p['pos']} | {p['status']} | {p['sal']} | {p['csal']} | {p['proj']:.1f} | {np.quantile(X[:, i], .9):.1f} | "
