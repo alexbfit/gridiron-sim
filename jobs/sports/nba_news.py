@@ -228,13 +228,14 @@ def room_tag(small: bool, kind: str) -> str:
     """Backtest verdict for a room (ledger-nba N24/N32, hold-out 2025-27)."""
     if not small:
         return "-"
-    return {"MME": "TARGET", "small": "TARGET", "20-max": "weak (lottery)", "SE": "no top end"}.get(kind, "-")
+    # N45 (12/16, leak-free with noise): SE and 2-5-max rooms carry the edge on small slates; 20-max at or below the field
+    return {"MME": "TARGET", "small": "TARGET", "20-max": "weak (at/below field)", "SE": "TARGET"}.get(kind, "-")
 
 
 def lobby_md(day: dt.date, groups: list[dict]) -> str:
     lines = [f"# NBA lobby {day} (pulled {dt.datetime.now(ET):%I:%M %p ET})", "",
              f"Backtests (ledger-nba N17/N24): our edge is on slates of <= {SMALL_GAMES} games; 8+ game slates lost in every room.",
-             f"Top-end odds per $ (N32, hold-out): on <= {SMALL_GAMES}-game slates, MME and small (<= 5 max) rooms give the most $5K+ hits per fee; 6-20-max rooms were a lottery; SE had no $1K+ hits.", ""]
+             f"Top-end odds per $ (N32, hold-out): on <= {SMALL_GAMES}-game slates, MME and small (<= 5 max) rooms give the most $5K+ hits per fee; 6-20-max rooms were a lottery. N45 (leak-free): SE and 2-5-max rooms are the best top-1% rooms (~3x field); see rooms.md.", ""]
     if not any(g["small"] for g in groups):
         lines += [f"**No Classic slate with <= {SMALL_GAMES} games today.**", ""]
     for g in groups:
@@ -361,6 +362,7 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
 
 def cmd_lobby(a, data: dict | None = None) -> list[dict]:
     day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(ET).date()
+    live = data is None
     if data is None:
         from fetch_dk_salaries import lobby
         data = lobby("NBA")
@@ -370,6 +372,11 @@ def cmd_lobby(a, data: dict | None = None) -> list[dict]:
     text = lobby_md(day, groups)
     (folder / "lobby.md").write_text(text, encoding="utf-8")
     print(text)
+    try:  # Q649: few-entry rooms (SE / 2-5-max) on small Classic slates + Showdown games -> rooms.md, same lobby pull
+        from sports import nba_rooms
+        nba_rooms.write(data, day, folder, prizes=live)
+    except Exception as e:  # noqa: BLE001 - info only
+        print(f"rooms.md skipped: {e}", file=sys.stderr)
     return groups
 
 
