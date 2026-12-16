@@ -5,7 +5,7 @@
 "name": "Victor Wembanyama",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336688": {
 "name": "Nikola Jokic",
@@ -23,13 +23,13 @@
 "name": "Stephon Castle",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336697": {
 "name": "Donovan Mitchell",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336700": {
 "name": "Jamal Murray",
@@ -41,7 +41,7 @@
 "name": "James Harden",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336706": {
 "name": "Donovan Clingan",
@@ -52,14 +52,14 @@
 "45336708": {
 "name": "Dylan Harper",
 "team": "SAS",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45336713": {
 "name": "Evan Mobley",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336717": {
 "name": "Ja Morant",
@@ -70,7 +70,7 @@
 "45336721": {
 "name": "Damian Lillard",
 "team": "POR",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45336724": {
@@ -89,13 +89,13 @@
 "name": "Jarrett Allen",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336734": {
 "name": "Devin Vassell",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336737": {
 "name": "Toumani Camara",
@@ -125,7 +125,7 @@
 "name": "Julian Champagnie",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336758": {
 "name": "Aaron Gordon",
@@ -167,7 +167,7 @@
 "name": "Carter Bryant",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336787": {
 "name": "Ja'Kobi Gillespie",
@@ -191,7 +191,7 @@
 "name": "Sam Merrill",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336801": {
 "name": "Robert Williams",
@@ -410,5 +410,7 @@
 "starting": ""
 }
 },
-"checked": "2026-12-15T10:57:12.239700-05:00"
+"checked": "2026-12-15T22:10:53.481918-05:00",
+"ct": 70,
+"source": "dk"
 }
