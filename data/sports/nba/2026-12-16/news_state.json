@@ -887,7 +887,7 @@
 "45353739": {
 "name": "Collin Murray-Boyles",
 "team": "TOR",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45353743": {
@@ -1385,7 +1385,7 @@
 "45354021": {
 "name": "Luke Kennard",
 "team": "PHX",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45354026": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T17:41:16.812751-05:00",
+"checked": "2026-12-16T17:51:03.921761-05:00",
 "source": "dk"
 }

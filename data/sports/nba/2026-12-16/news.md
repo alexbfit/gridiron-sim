@@ -39,3 +39,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 05:00 PM Quinten Post (MEM) status: '' -> 'Q' (P(play) ~0.67)
 - 05:00 PM Tobi Lawal (DAL) status: '' -> 'OUT' **OUT** (P(play) ~0.09)
   - re-projection: Santi Aldama +4.5, Moussa Cisse +3.8, Daniel Gafford +3.1, Morez Johnson +3.0
+- 05:51 PM Collin Murray-Boyles (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+- 05:51 PM Luke Kennard (PHX) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Malachi Smith +2.6, Scottie Barnes +2.2, Nate Bittle +2.1, Kyle Anderson +2.1
+  - re-projection: Jamaree Bouyea +3.4, Dejounte Murray +2.9, Pat Spencer +2.8, Ryan Dunn +2.8
