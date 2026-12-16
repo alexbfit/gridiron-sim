@@ -393,3 +393,20 @@ def test_props_nba_one_failed_game_keeps_the_others(monkeypatch):
     assert {o[0] for o in out} == {"P e1", "P e3"}      # before: the 503 on e2 raised and e1 was thrown away too
     assert info["failed"] == ["WAS@BOS"] and calls == {"e2": 3, "e3": 2}
     assert any("WARNING" in l and "WAS@BOS" in l for l in logs)
+
+
+def test_props_nba_expensive_player_without_props_is_treated_as_out():
+    """$6K+ with no points line on a team whose props are posted: no fallback row. Cheap players and teams with no props keep it."""
+    from sports import props_nba as pn
+    gi = "AAA@BBB 12/17/2026 07:00PM ET"
+    mk = lambda n, t, sal, pos="PG/G/UTIL": {"Name": n, "TeamAbbrev": t, "Salary": str(sal), "Game Info": gi, "Roster Position": pos}
+    dk = [mk("Star Propped", "AAA", 9000), mk("Star Noline", "AAA", 7400), mk("Bench Noline", "AAA", 3400),
+          mk("Cpt Bench", "AAA", 6300, "CPT"), mk("Cpt Bench", "AAA", 4200),
+          mk("Other Star", "BBB", 8000), mk("Other Bench", "BBB", 3200)]
+    fb = {pn.norm_name(r["Name"]): 18.0 for r in dk}
+    rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb)
+    names = [r[0] for r in rows]
+    assert "Star Noline" not in names and st["no_props_dropped"] == ["Star Noline"]
+    assert "Bench Noline" in names and names.count("Cpt Bench") == 2          # cheap, and a 1.5x captain row of a $4.2K player
+    assert "Other Star" in names and "Other Bench" in names                    # BBB has no props posted: fallback kept
+    assert st["fallback"] == 5
