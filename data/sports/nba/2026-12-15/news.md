@@ -20,3 +20,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 12 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
     - lineup 13 PG: Dylan Harper -> Scoot Henderson ($5100, proj 24.6)
     - lineup 20 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
+  - lineups holding an Out player: 3 of 20
+    - lineup 12 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
+    - lineup 13 PG: Dylan Harper -> Scoot Henderson ($5100, proj 24.6)
+    - lineup 20 SF: Dylan Harper -> Toumani Camara ($5300, proj 24.8)
