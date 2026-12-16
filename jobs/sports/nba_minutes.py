@@ -90,6 +90,33 @@ def recent_dk(day: dt.date, last: int = 10, log=print) -> dict:
     return {norm_name(n): round(float(m), 2) for n, m in g.select(["athlete_display_name", "m"]).iter_rows()}
 
 
+# A player who sat his team's last game but played in one of the two before it (3+ games this season) and is not on the
+# injury report plays the next game 59% of the time, for 12.5 DK when he does (2025-26 ESPN box x official report, n 2,614;
+# players who played the last game: 93%). These rotation players (often DNP - coach's decision) were left unprojected,
+# e.g. CLE's Tyson / Hezonja / Bryant on 12/15/2026. fallback_dk projects them at SIT_PPLAY x the model's points.
+SIT_PPLAY = 0.59
+
+
+def recent_sitters(day: dt.date, last: int = 10, log=print) -> dict:
+    """{norm_name: mean DK over his last <= `last` games played} for players with 3+ games played this season who sat
+    their team's last game but played in one of the two before it."""
+    import polars as pl
+    df = load_box(season_of(day), log)
+    if df is None:
+        return {}
+    df = df.filter(pl.col("d") < day.isoformat())
+    if df.is_empty():
+        return {}
+    tg = df.select(["team_abbreviation", "d"]).unique().with_columns(
+        pl.col("d").rank("dense", descending=True).over("team_abbreviation").alias("back"))       # 1 = team's last game
+    x = df.join(tg, on=["team_abbreviation", "d"])
+    played = x.filter(pl.col("minutes") > 0).sort("d")
+    g = played.group_by(["athlete_display_name", "team_abbreviation"]).agg(
+        pl.col("back").min().alias("b"), pl.len().alias("n"), pl.col("dk").tail(last).mean().alias("m"))
+    g = g.filter((pl.col("n") >= 3) & pl.col("b").is_in([2, 3]))
+    return {norm_name(n): round(float(m), 2) for n, m in g.select(["athlete_display_name", "m"]).iter_rows()}
+
+
 def actuals(day: dt.date, log=print) -> list[dict]:
     """Box lines (with DK points) for games played on `day` (ET date), for grading that day's projections."""
     import polars as pl
@@ -163,12 +190,14 @@ def _fb_games(day: dt.date, log=print) -> dict:
 
 def fallback_dk(day: dt.date, salaries: dict, log=print) -> dict:
     """{norm_name: projected DK points} for players without props: the trained fallback model for everyone recent_dk()
-    passes (played in his team's last game, 3+ games this season) who is in `salaries` ({norm_name: DK salary}).
+    passes (played in his team's last game, 3+ games this season) who is in `salaries` ({norm_name: DK salary}), plus
+    recent_sitters() at SIT_PPLAY x the model (or x their last-10 average); pass only players DK doesn't list as out.
     Anything missing (model file, lightgbm, box scores, salary) falls back to recent_dk's last-10 average."""
     global _fb_booster
     base = recent_dk(day, log=log)
     if not base:
         return base
+    sit = {n: v for n, v in recent_sitters(day, log=log).items() if n not in base and n in salaries}
     try:
         if _fb_booster is None:
             import lightgbm as lgb
@@ -176,12 +205,14 @@ def fallback_dk(day: dt.date, salaries: dict, log=print) -> dict:
         games = _fb_games(day, log)
     except Exception as e:  # noqa: BLE001
         log(f"  trained fallback unavailable ({e}) - using the last-10 average")
-        return base
+        return {**base, **{n: round(v * SIT_PPLAY, 2) for n, v in sit.items()}}
     names = [n for n in base if n in salaries and games.get(n)]
+    sitn = [n for n in sorted(sit) if games.get(n)]
     out = dict(base)
-    if names:
-        X = [[fallback_features(games[n], salaries[n])[k] for k in FB_FEATS] for n in names]
-        for n, v in zip(names, _fb_booster.predict(X)):
-            out[n] = round(max(float(v), 0.0), 2)
-    log(f"  fallback: trained model for {len(names)} of {len(base)} eligible players (the rest keep the last-10 average)")
+    if names or sitn:
+        X = [[fallback_features(games[n], salaries[n])[k] for k in FB_FEATS] for n in names + sitn]
+        for n, v in zip(names + sitn, _fb_booster.predict(X)):
+            out[n] = round(max(float(v), 0.0) * (SIT_PPLAY if n in sit else 1.0), 2)
+    log(f"  fallback: trained model for {len(names)} of {len(base)} eligible players (the rest keep the last-10 average)"
+        f" + {len(sitn)} who sat their team's last game (x{SIT_PPLAY})")
     return out

@@ -493,6 +493,8 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
         from sports.nba_minutes import fallback_dk
         sal = {}
         for r in dk_rows:
+            if (r.get("Status") or "").strip().upper() in ("O", "OUT", "INJ", "SUSP", "D"):
+                continue                     # DK lists him out (or doubtful): no fallback projection
             try:
                 sal[norm_name(r.get("Name") or "")] = float(r.get("Salary") or 0)
             except ValueError:

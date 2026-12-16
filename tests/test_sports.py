@@ -201,6 +201,7 @@ def test_props_nba_auto_fallback_and_raw_props(tmp_path, monkeypatch):
     from sports import nba_minutes, props_nba
     from common import norm_name
     monkeypatch.setattr(nba_minutes, "recent_dk", lambda day, log=print: {norm_name("Trey Booker"): 14.2})
+    monkeypatch.setattr(nba_minutes, "recent_sitters", lambda day, log=print: {})
     monkeypatch.setattr(nba_minutes, "recent_minutes", lambda day, log=print: {})
     monkeypatch.setattr(nba_minutes, "_fb_games", lambda day, log=print: {})        # no box history: keeps the last-10 value
     monkeypatch.setattr(props_nba, "from_kalshi", lambda day, log=print: ({norm_name("Nikola Jokic"): {"pts": 28.0}}, {}))
@@ -231,6 +232,7 @@ def test_nba_trained_fallback_shrinks_cheap_bench_players(monkeypatch):
     assert one["dk10sd"] != one["dk10sd"] and one["dk30"] == 10                      # a single game: sd is NaN, means are that game
     steady = [g(15, 24, 0.0, 9)] * 10
     monkeypatch.setattr(nm, "recent_dk", lambda day, log=print: {"hot": 18.0, "steady": 15.0, "nosalary": 12.0, "nogames": 9.0})
+    monkeypatch.setattr(nm, "recent_sitters", lambda day, log=print: {})
     monkeypatch.setattr(nm, "_fb_games", lambda day, log=print: {"hot": hot, "steady": steady, "nosalary": steady})
     out = nm.fallback_dk(dt.date(2026, 12, 7), {"hot": 3300, "steady": 4000, "nogames": 3000}, log=lambda *a: None)
     assert out["hot"] < 14.0                                # last-10 says 18; his last game was 9 minutes at $3,300
@@ -238,6 +240,25 @@ def test_nba_trained_fallback_shrinks_cheap_bench_players(monkeypatch):
     assert out["nosalary"] == 12.0 and out["nogames"] == 9.0    # not scoreable: the last-10 average is kept
     monkeypatch.setattr(nm, "_fb_games", lambda day, log=print: (_ for _ in ()).throw(OSError("offline")))
     assert nm.fallback_dk(dt.date(2026, 12, 7), {"hot": 3300}, log=lambda *a: None)["hot"] == 18.0     # any failure: old behaviour
+
+
+def test_nba_fallback_projects_rotation_players_who_sat_the_last_game(monkeypatch):
+    """A rotation player who sat his team's last game (DNP - coach's decision) gets SIT_PPLAY x the fallback, not nothing."""
+    import datetime as dt
+    import polars as pl
+    from sports import nba_minutes as nm
+    rows = []
+    for i, d in enumerate(["2026-12-03", "2026-12-06", "2026-12-10", "2026-12-12"]):
+        rows += [dict(d=d, team_abbreviation="CLE", athlete_display_name="Star", minutes=35.0, dk=45.0),
+                 dict(d=d, team_abbreviation="CLE", athlete_display_name="Benchy", minutes=0.0 if i == 3 else 20.0, dk=0.0 if i == 3 else 18.0),
+                 dict(d=d, team_abbreviation="CLE", athlete_display_name="Longout", minutes=20.0 if i == 0 else 0.0, dk=15.0 if i == 0 else 0.0)]
+    monkeypatch.setattr(nm, "load_box", lambda season, log=print: pl.DataFrame(rows))
+    sit = nm.recent_sitters(dt.date(2026, 12, 15), log=lambda *a: None)
+    assert set(sit) == {"benchy"} and sit["benchy"] == 18.0     # Longout played only once (and not in the last 3)
+    monkeypatch.setattr(nm, "_fb_games", lambda day, log=print: (_ for _ in ()).throw(OSError("offline")))
+    out = nm.fallback_dk(dt.date(2026, 12, 15), {"star": 9000, "benchy": 3500}, log=lambda *a: None)
+    assert out["star"] == 45.0 and out["benchy"] == round(18.0 * nm.SIT_PPLAY, 2)
+    assert "benchy" not in nm.fallback_dk(dt.date(2026, 12, 15), {"star": 9000}, log=lambda *a: None)   # DK-out / no salary: none
 
 
 def test_nba_dk_points_and_actuals_step(tmp_path, monkeypatch):
