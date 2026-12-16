@@ -11,7 +11,7 @@
 "name": "Nikola Jokic",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336690": {
 "name": "Deni Avdija",
@@ -35,7 +35,7 @@
 "name": "Jamal Murray",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336703": {
 "name": "James Harden",
@@ -100,14 +100,14 @@
 "45336737": {
 "name": "Toumani Camara",
 "team": "POR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45336740": {
 "name": "Christian Braun",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336745": {
 "name": "Scoot Henderson",
@@ -131,13 +131,13 @@
 "name": "Aaron Gordon",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336762": {
 "name": "Cameron Johnson",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45336767": {
 "name": "Meleek Thomas",
@@ -410,7 +410,7 @@
 "starting": ""
 }
 },
-"checked": "2026-12-15T22:20:48.068921-05:00",
+"checked": "2026-12-15T22:41:02.161816-05:00",
 "ct": 70,
 "source": "dk"
 }
