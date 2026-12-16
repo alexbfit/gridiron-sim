@@ -399,3 +399,27 @@ def test_shadow_out_adds_noboom_and_k3_arms(db, monkeypatch, tmp_path):
     assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "proj", "--seed", "7", "--shadow-out", str(c)], monkeypatch) == 0
     zc = json.load(open(c))
     assert zc["entered"] == "rank_proj" and "k3" in zc["rules"] and len(zc["rule_ids"]["k3"]) == 20
+
+
+def test_unmodeled_board_players_get_no_ownership(db, monkeypatch, tmp_path):
+    """Q697: with a sim matrix loaded, a board player with no matrix row (and no props/--set) only has the baseline
+    fallback; the ownership models count him as 0. The lineup pool is unchanged."""
+    import gzip as _gz
+    slate = db.rows("slates")[0]
+    path = slate["sim_meta"]["url"].replace("file://", "")
+    raw = open(path, "rb").read()
+    d = json.loads(_gz.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
+    b = board(db)
+    drop = sorted((i for i in d["players"] if b.get(i, b.get(str(i), {})).get("position") == "WR"),
+                  key=lambda i: -(b.get(i, b.get(str(i), {})).get("mean") or 0))[5:8]     # three mid WRs leave the matrix
+    keep = [k for k, p in enumerate(d["players"]) if p not in drop]
+    d["players"] = [d["players"][k] for k in keep]; d["scores"] = [d["scores"][k] for k in keep]
+    cut = tmp_path / "matrix.json.gz"                                               # a copy: the shared fixture stays as is
+    cut.write_bytes(_gz.compress(json.dumps(d).encode()))
+    slate["sim_meta"]["url"] = cut.resolve().as_uri()
+    own = tmp_path / "own.csv"
+    assert run_main("build_lineups", BASE_GPP + ["--rank", "k3", "--own-out", str(own)], monkeypatch) == 0
+    rows = {r["site_player_id"]: r for r in csv.DictReader(open(own))}
+    assert drop and all(float(rows[str(i)]["own_used"]) == 0 and float(rows[str(i)]["own_h2"]) == 0 for i in drop)
+    assert all(float(rows[str(i)]["proj"]) == 0 for i in drop)
+    assert sum(float(r["own_used"]) > 0 for r in rows.values() if r["position"] == "WR") > 10

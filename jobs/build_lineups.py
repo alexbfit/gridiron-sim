@@ -948,7 +948,17 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
             return (1 - args.blend) * m + args.blend * e["mean"] if r["mean"] is not None else e["mean"]
         return m
 
-    heur = heuristic_own(rows, proj, own_model)
+    # Q697 (ownership/display only): with a sim matrix loaded, a board player the sim never modeled (no matrix row, no
+    # props/external row, no --set) only has the baseline fallback (~0.6 pts) and plays ~1% of the time. 2026 wk9-13 hold-out:
+    # zeroing them lifts full-board within-game rank corr .80 -> .861 (SaberSim .828). They get 0 in the ownership models;
+    # the lineup pool is unchanged.
+    unmodeled = ({r["site_player_id"] for r in rows if r["site_player_id"] not in matrix and r["site_player_id"] not in ext
+                  and r["site_player_id"] not in overrides} if matrix else set())
+    proj.unmodeled = unmodeled
+    proj_own = (lambda r: 0.0 if r["site_player_id"] in unmodeled else proj(r)) if unmodeled else proj
+    if unmodeled:
+        log(f"unmodeled: {len(unmodeled)} board players have no sim row (baseline only); ownership counts them as 0")
+    heur = heuristic_own(rows, proj_own, own_model)
     def own(i):
         if i in own_over:
             return own_over[i]
@@ -1108,7 +1118,9 @@ def main():
         add_noboom_shadow(args, slate, rows, ext, own_model, matrix, byid)
     if getattr(args, "own_out", None):
         import ownership
-        ownership.write(args.own_out, slate["slate_key"], rows, proj, own_map, eff_status, OUT_STATUSES)
+        um = getattr(proj, "unmodeled", set())
+        proj_own = (lambda r: 0.0 if r["site_player_id"] in um else proj(r)) if um else proj
+        ownership.write(args.own_out, slate["slate_key"], rows, proj_own, own_map, eff_status, OUT_STATUSES)
         print(f"projected ownership -> {args.own_out}", file=sys.stderr)
 
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}
