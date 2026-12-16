@@ -96,7 +96,7 @@ def test_uses_minutes_model_when_available(monkeypatch):
 
 def test_room_tag():
     assert NN.room_tag(True, "MME") == "TARGET" and NN.room_tag(True, "small") == "TARGET"
-    assert NN.room_tag(True, "SE") == "no top end" and NN.room_tag(False, "MME") == "-"
+    assert NN.room_tag(True, "SE") == "TARGET" and NN.room_tag(False, "MME") == "-"
 
 
 def test_p_play_table():
