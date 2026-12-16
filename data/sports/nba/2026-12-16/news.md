@@ -34,3 +34,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - re-projection: Ousmane Dieng +2.8, Caris LeVert +2.2, Pete Nance +2.0, AJ Green +1.9
   - re-projection: Mike Conley +3.9, Devin Carter +3.8, Ron Harper Jr. +3.7, Jordan Walsh +3.2
   - re-projection: Santi Aldama +4.5, Moussa Cisse +3.8, Daniel Gafford +3.1, Morez Johnson +3.0
+- 04:40 PM Stephen Curry (GSW) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.09)
+  - re-projection: Brandon Williams +4.7, Gary Payton II +2.3, Georges Niang +2.0, De'Anthony Melton +1.6
