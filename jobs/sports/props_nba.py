@@ -68,6 +68,12 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import name_key, norm_name  # noqa: E402
 
+try:
+    sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    import odds_credits   # Q674 credit ledger (info only)
+except ImportError:
+    odds_credits = None
+
 ET = ZoneInfo("America/New_York")
 ODDS_API = "https://api.the-odds-api.com/v4/sports/basketball_nba"
 MARKETS = ["player_points", "player_rebounds", "player_assists", "player_threes", "player_blocks", "player_steals"]
@@ -216,6 +222,8 @@ def dk_games(dk_rows: list[dict]) -> dict:
 def odds_api_get(path: str, params: dict):
     q = urllib.parse.urlencode(params)
     with urllib.request.urlopen(f"{ODDS_API}/{path}?{q}", timeout=60) as r:
+        if odds_credits:
+            odds_credits.note(r.headers, "props-nba", path)
         return json.load(r), r.headers.get("x-requests-remaining"), r.headers.get("x-requests-used")
 
 
