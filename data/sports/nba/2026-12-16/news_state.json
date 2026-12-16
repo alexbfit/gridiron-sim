@@ -5,7 +5,7 @@
 "45353228": {
 "name": "Victor Wembanyama",
 "team": "SAS",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45353230": {
@@ -101,7 +101,7 @@
 "45353282": {
 "name": "Stephen Curry",
 "team": "GSW",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45353285": {
@@ -251,7 +251,7 @@
 "45353359": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45353362": {
@@ -269,7 +269,7 @@
 "45353369": {
 "name": "Dylan Harper",
 "team": "SAS",
-"status": "OUT",
+"status": "Q",
 "starting": ""
 },
 "45353373": {
@@ -383,7 +383,7 @@
 "45353438": {
 "name": "Derrick White",
 "team": "BOS",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45353441": {
@@ -413,7 +413,7 @@
 "45353456": {
 "name": "Day'Ron Sharpe",
 "team": "BKN",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45353458": {
@@ -503,7 +503,7 @@
 "45353507": {
 "name": "Isaiah Joe",
 "team": "DET",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45353512": {
@@ -593,7 +593,7 @@
 "45353557": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45353561": {
@@ -611,7 +611,7 @@
 "45353567": {
 "name": "Keegan Murray",
 "team": "SAC",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45353571": {
@@ -623,7 +623,7 @@
 "45353575": {
 "name": "Payton Pritchard",
 "team": "BOS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45353579": {
@@ -881,7 +881,7 @@
 "45353735": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45353739": {
@@ -911,7 +911,7 @@
 "45353754": {
 "name": "Alexandre Sarr",
 "team": "WAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45353756": {
@@ -1049,7 +1049,7 @@
 "45353832": {
 "name": "Nate Ament",
 "team": "MIL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45353836": {
@@ -1085,7 +1085,7 @@
 "45353852": {
 "name": "Tobias Harris",
 "team": "SAS",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45353855": {
@@ -1229,7 +1229,7 @@
 "45353931": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45353935": {
@@ -1505,13 +1505,13 @@
 "45354093": {
 "name": "Kasparas Jakucionis",
 "team": "MIL",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45354096": {
 "name": "Nikola Jovic",
 "team": "MIA",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45354100": {
@@ -1895,7 +1895,7 @@
 "45354309": {
 "name": "Leonard Miller",
 "team": "CHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45354311": {
@@ -2081,7 +2081,7 @@
 "45354412": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45354415": {
@@ -2117,7 +2117,7 @@
 "45354430": {
 "name": "AJ Johnson",
 "team": "NOP",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45354433": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T09:12:04.312209-05:00",
+"checked": "2026-12-16T15:20:52.502163-05:00",
 "source": "dk"
 }
