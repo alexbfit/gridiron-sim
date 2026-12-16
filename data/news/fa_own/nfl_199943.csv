@@ -1,0 +1,48 @@
+url,https://www.fantasyalarm.com/articles/nfl/dfs-ownership-breakdown/nfl-dfs-ownership-leverage-week-14-2026-best-chalk-contrarian-plays/199943
+fetched_utc,2026-12-16T13:00Z
+published,"Dec 13, 2026"
+
+table 1
+Player,Pos,Team,DK Salary,DK Own%,FD Salary,FD Own%
+Chuba Hubbard,RB,CAR,"$7,200",36.6%,"$7,900",35.9%
+Carnell Tate,WR,TEN,"$6,500",29.7%,"$6,700",38.6%
+Bijan Robinson,RB,ATL,"$7,700",24.9%,"$8,900",16.8%
+Xavier Restrepo,WR,TEN,"$3,200",21.2%,"$5,000",4.6%
+Tetairoa McMillan,WR,CAR,"$6,100",19.4%,"$7,400",12.9%
+Jahmyr Gibbs,RB,DET,"$9,700",18.8%,"$11,500",10.5%
+Caleb Douglas,WR,MIA,"$4,400",17.6%,"$5,700",9.0%
+Amon-Ra St. Brown,WR,DET,"$8,400",17.4%,"$8,900",23.6%
+Zach Charbonnet,RB,SEA,"$6,400",17.1%,"$6,500",28.6%
+Jared Goff,QB,DET,"$6,600",16.7%,"$7,700",26.8%
+Konata Mumpfield,WR,LAR,"$4,500",16.6%,"$5,900",9.6%
+Ja'Marr Chase,WR,CIN,"$8,300",15.7%,"$9,300",14.2%
+Tony Pollard,RB,TEN,"$6,700",15.5%,"$7,300",16.7%
+Seahawks DST,DST,SEA,"$3,700",14.9%,"$4,500",18.0%
+Jonathan Taylor,RB,IND,"$7,000",14.3%,"$8,000",12.3%
+Ladd McConkey,WR,LAC,"$5,100",13.6%,"$6,400",7.3%
+Sam LaPorta,TE,DET,"$4,700",13.5%,"$5,500",17.3%
+Bucky Irving,RB,TB,"$7,900",13.1%,"$7,800",27.0%
+Chig Okonkwo,TE,WAS,"$4,300",13.1%,"$4,900",18.2%
+Ashton Jeanty,RB,LV,"$5,900",12.6%,"$6,000",16.9%
+Raiders DST,DST,LV,"$2,800",12.4%,"$4,200",6.2%
+
+table 2
+Player,Pos,Team,DK Salary,DK Own%,Pos Rank,FD Own%
+Joe Burrow,QB,CIN,"$6,900",5.4%,QB9,8.5%
+Jayden Daniels,QB,WAS,"$6,300",3.5%,QB12,4.6%
+Kyle Monangai,RB,CHI,"$5,600",6.8%,RB16,12.7%
+Saquon Barkley,RB,PHI,"$6,100",2.5%,RB20,1.7%
+D'Andre Swift,RB,CHI,"$6,600",2.5%,RB21,4.6%
+Chris Olave,WR,NO,"$6,600",6.5%,WR17,3.8%
+Rome Odunze,WR,CHI,"$5,700",5.5%,WR18,7.7%
+Rashee Rice,WR,KC,"$5,200",5.2%,WR21,4.0%
+Harold Fannin,TE,CLE,"$5,100",1.4%,TE12,2.3%
+Broncos DST,DST,DEN,"$3,600",1.7%,DST14,1.7%
+
+table 3
+Higher-Owned (A),Sal,Own%,Leverage Play (B),Sal,Own%
+"Jared Goff (QB, DK)","$6,600",16.7%,Joe Burrow,"$6,900",5.4%
+"Chuba Hubbard (RB, DK)","$7,200",36.6%,Jonah Coleman,"$6,900",8.7%
+"Bijan Robinson (RB, DK)","$7,700",24.9%,Kenneth Walker,"$8,200",7.8%
+"Caleb Douglas (WR, DK)","$4,400",17.6%,Rashee Rice,"$5,200",5.2%
+"Seahawks DST (DST, DK)","$3,700",14.9%,Broncos DST,"$3,600",1.7%
