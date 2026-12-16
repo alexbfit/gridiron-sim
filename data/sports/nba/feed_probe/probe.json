@@ -1,170 +1,24 @@
 {
- "at": "2026-12-16T08:16:36.132776",
+ "at": "2026-12-16T09:16:30.758913",
  "day": "2026-12-15",
  "res": {
-  "lineups_hist_20251216": {
-   "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20251216.json",
+  "fa_own_wk13": {
+   "url": "https://www.fantasyalarm.com/articles/nfl/dfs-ownership-breakdown/nfl-dfs-ownership-leverage-week-13-2026-best-chalk-contrarian-plays/199645",
    "status": 200,
-   "bytes": 7673
+   "bytes": 251260
   },
-  "lineups_hist_20250301": {
-   "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20250301.json",
-   "status": 200,
-   "bytes": 46039
-  },
-  "lineups_hist_20261201": {
-   "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261201.json",
-   "status": 200,
-   "bytes": 60384
-  },
-  "lineups_today": {
-   "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261216.json",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "terms_dff2": {
-   "url": "https://www.dailyfantasyfuel.com/terms-of-use",
+  "fa_own_list": {
+   "url": "https://www.fantasyalarm.com/articles/nfl/dfs-ownership-breakdown",
    "error": "<HTTPError 404: 'Not Found'>"
   },
-  "terms_dff3": {
-   "url": "https://www.dailyfantasyfuel.com/legal",
-   "error": "<HTTPError 404: 'Not Found'>"
-  },
-  "terms_bbm2": {
-   "url": "https://basketballmonster.com/terms.aspx",
+  "robots_fa": {
+   "url": "https://www.fantasyalarm.com/robots.txt",
    "status": 200,
-   "bytes": 143743
-  },
-  "terms_bbm3": {
-   "url": "https://basketballmonster.com/termsofuse.aspx",
-   "status": 200,
-   "bytes": 18307
-  },
-  "terms_fp2": {
-   "url": "https://www.fantasypros.com/about/terms-of-service/",
-   "status": 200,
-   "bytes": 226972
-  },
-  "terms_fp3": {
-   "url": "https://www.fantasypros.com/terms/",
-   "status": 200,
-   "bytes": 226920
-  },
-  "nba_daily_lineups": {
-   "url": "https://stats.nba.com/js/data/leaders/00_daily_lineups_20261215.json",
-   "status": 200,
-   "bytes": 14827
-  },
-  "nba_cdn_scoreboard": {
-   "url": "https://cdn.nba.com/static/json/liveData/scoreboard/todaysScoreboard_00.json",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "nba_cdn_schedule": {
-   "url": "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2_1.json",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "nba_injury_index": {
-   "url": "https://official.nba.com/nba-injury-report-2026-27-season/",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "nba_injury_pdf": {
-   "url": "https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-15_05PM.pdf",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "espn_scoreboard": {
-   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261215",
-   "status": 200,
-   "bytes": 51207
-  },
-  "robots_stats_nba": {
-   "url": "https://stats.nba.com/robots.txt",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "robots_cdn_nba": {
-   "url": "https://cdn.nba.com/robots.txt",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "robots_espn_api": {
-   "url": "https://site.api.espn.com/robots.txt",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "robots_rotowire": {
-   "url": "https://www.rotowire.com/robots.txt",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "robots_dff": {
-   "url": "https://www.dailyfantasyfuel.com/robots.txt",
-   "status": 200,
-   "bytes": 42
-  },
-  "robots_bbm": {
-   "url": "https://basketballmonster.com/robots.txt",
-   "status": 200,
-   "bytes": 80
-  },
-  "robots_fantasypros": {
-   "url": "https://www.fantasypros.com/robots.txt",
-   "status": 200,
-   "bytes": 312
-  },
-  "robots_fanduel_research": {
-   "url": "https://www.fanduel.com/robots.txt",
-   "status": 200,
-   "bytes": 510
-  },
-  "robots_linestar": {
-   "url": "https://www.linestarapp.com/robots.txt",
-   "status": 200,
-   "bytes": 4238
-  },
-  "robots_rotogrinders": {
-   "url": "https://rotogrinders.com/robots.txt",
-   "status": 200,
-   "bytes": 187
-  },
-  "robots_fantasylabs": {
-   "url": "https://www.fantasylabs.com/robots.txt",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "rotowire_lineups": {
-   "url": "https://www.rotowire.com/basketball/nba-lineups.php",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "dff_proj": {
-   "url": "https://www.dailyfantasyfuel.com/nba/projections/draftkings",
-   "status": 200,
-   "bytes": 382185
-  },
-  "bbm_lineups": {
-   "url": "https://basketballmonster.com/nbalineups.aspx",
-   "status": 200,
-   "bytes": 146937
-  },
-  "fantasypros_lineups": {
-   "url": "https://www.fantasypros.com/nba/lineups/",
-   "status": 200,
-   "bytes": 615501
-  },
-  "terms_rotowire": {
-   "url": "https://www.rotowire.com/terms.php",
-   "error": "<HTTPError 403: 'Forbidden'>"
-  },
-  "terms_dff": {
-   "url": "https://www.dailyfantasyfuel.com/terms",
-   "error": "<HTTPError 404: 'Not Found'>"
-  },
-  "terms_bbm": {
-   "url": "https://basketballmonster.com/termsofservice.aspx",
-   "status": 200,
-   "bytes": 143743
-  },
-  "terms_fantasypros": {
-   "url": "https://www.fantasypros.com/about/terms/",
-   "status": 200,
-   "bytes": 226939
+   "bytes": 439
   },
   "espn_summary": {
    "status": 200,
-   "bytes": 454437,
+   "bytes": 454438,
    "event": "401910115"
   }
  }
