@@ -282,9 +282,12 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
         try:
             from fetch_dk_salaries import CSV, fetch, lobby, list_groups
             from sports.fetch_dk import classic_type_id, pick_main
-            data = lobby("NBA")
-            classic = classic_type_id("NBA", data)
             group = a.group or state.get("group")
+            classic = state.get("ct") if group else None       # known slate: skip the lobby call (DK 403s it most)
+            data = None
+            if not classic:
+                data = lobby("NBA")
+                classic = classic_type_id("NBA", data)
             if not group:
                 g = pick_main(list_groups("NBA", data), day, classic, "NBA")
                 if not g:
@@ -293,6 +296,7 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
                 group = g["id"]
             csv_text = fetch(CSV.format(ct=classic, dg=group)).decode("utf-8-sig")
             state["group"] = group
+            state["ct"] = classic
         except Exception as e:  # noqa: BLE001  DK 403 / outage: fall back to the morning salary file + ESPN injuries
             base_f = sorted(folder.glob("DKSalaries_NBA_*.csv"))
             if not base_f:
