@@ -212,6 +212,34 @@ def test_short_pull_is_written_but_reported(sunday, monkeypatch, capsys):
     assert 0 < len(book_rows(sunday)) <= 50 and "STILL SHORT" in capsys.readouterr().out
 
 
+def test_forced_pull_that_errors_or_comes_back_thin_keeps_the_morning_props(sunday, monkeypatch, capsys):
+    """The 11:35 AM re-pull (--force) before the Sunday rebuild: a failed pull, or one with far fewer sportsbook rows, must
+    not delete the 7 AM props; a clean pull that lost a few scratched players is written."""
+    stamp(sunday, dt.datetime.now(UTC) - dt.timedelta(hours=4))
+    before = len(book_rows(sunday))
+    kal = dict(list(sunday.full.items())[:60])
+
+    def kalshi(p, games):
+        kalshi.last = set(kal)
+        return {**kal, **p}
+    kalshi.last = set()
+    monkeypatch.setattr(props, "merge_kalshi", kalshi)
+    api(sunday, monkeypatch, urllib.error.URLError("reset"))
+    assert run_main("props", RUN + ["--force"], monkeypatch) == 1
+    assert len(sunday.calls) == 2, "a forced pull that errors is tried once more"
+    assert len(book_rows(sunday)) == before and "keeping the stored props" in capsys.readouterr().out
+    sunday.calls.clear()
+    api(sunday, monkeypatch, dict(list(sunday.full.items())[:before // 2]))          # clean but half the market
+    assert run_main("props", RUN + ["--force"], monkeypatch) == 1
+    assert len(book_rows(sunday)) == before
+    api(sunday, monkeypatch, urllib.error.URLError("reset"), sunday.full)            # first try fails, the retry works
+    assert run_main("props", RUN + ["--force"], monkeypatch) == 0
+    fewer = dict(list(sunday.full.items())[:before - 5])                             # five scratched players lost their lines
+    api(sunday, monkeypatch, fewer)
+    assert run_main("props", RUN + ["--force"], monkeypatch) == 0
+    assert len(book_rows(sunday)) < before, "a clean forced pull is written even when a few players dropped out"
+
+
 # ------------------------------------------------------------------ the workflow
 def test_workflow_uses_ensure_and_runs_one_refresh_at_a_time():
     import yaml
