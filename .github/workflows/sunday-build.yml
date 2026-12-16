@@ -31,7 +31,7 @@ jobs:
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
           if [ "${DRY:-0}" = "1" ]; then SS=$(python ext_projections.py --out-dir "$RUNNER_TEMP"); else SS=$(python ext_projections.py --fresh-since 06:00 --out-dir "$RUNNER_TEMP"); fi
           echo "SS: $SS"
-          EXTRA=(--out "$O/DK_gpp50.csv")
+          EXTRA=(--out "$O/DK_gpp50.csv" --own-out "$O/main_own.csv" --shadow-out "$O/shadow20.json")
           if [ "$SAVE" = "1" ]; then
             EXTRA=(--save --note "$NOTE" --out "$O/DK_gpp50.csv" --own-out "$O/main_own.csv" --shadow-out "$O/shadow20.json")
           fi
