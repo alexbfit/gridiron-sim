@@ -43,3 +43,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 05:51 PM Luke Kennard (PHX) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
   - re-projection: Malachi Smith +2.6, Scottie Barnes +2.2, Nate Bittle +2.1, Kyle Anderson +2.1
   - re-projection: Jamaree Bouyea +3.4, Dejounte Murray +2.9, Pat Spencer +2.8, Ryan Dunn +2.8
+- 06:11 PM Isaiah Joe (DET) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+- 06:11 PM Jalen Duren (DET) status: 'Q' -> ''
+- 06:11 PM Jamison Battle (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Ebuka Okorie +6.1, Jalen Duren +4.2, Tolu Smith +4.0, Ronald Holland II +3.0
+  - re-projection: Malachi Smith +6.0, Kyle Anderson +4.7, Scottie Barnes +3.9, Nate Bittle +3.6

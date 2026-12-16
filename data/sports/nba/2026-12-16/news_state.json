@@ -503,7 +503,7 @@
 "45353507": {
 "name": "Isaiah Joe",
 "team": "DET",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45353512": {
@@ -515,7 +515,7 @@
 "45353515": {
 "name": "Jalen Duren",
 "team": "DET",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45353517": {
@@ -881,7 +881,7 @@
 "45353735": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45353739": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T18:00:58.056454-05:00",
+"checked": "2026-12-16T18:11:01.512876-05:00",
 "source": "dk"
 }
