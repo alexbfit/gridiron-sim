@@ -72,7 +72,7 @@
 "name": "Donovan Mitchell",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353272": {
 "name": "Karl-Anthony Towns",
@@ -192,7 +192,7 @@
 "name": "James Harden",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353331": {
 "name": "RJ Barrett",
@@ -306,7 +306,7 @@
 "name": "Evan Mobley",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353398": {
 "name": "Davion Mitchell",
@@ -390,7 +390,7 @@
 "name": "Jarrett Allen",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353443": {
 "name": "Trey Murphy III",
@@ -713,7 +713,7 @@
 "45353630": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45353634": {
@@ -1194,7 +1194,7 @@
 "name": "Sam Merrill",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353915": {
 "name": "Egor Demin",
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T18:11:01.512876-05:00",
+"checked": "2026-12-16T18:30:49.087636-05:00",
 "source": "dk"
 }

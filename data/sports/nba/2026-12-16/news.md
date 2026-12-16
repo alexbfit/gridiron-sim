@@ -48,3 +48,9 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:11 PM Jamison Battle (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
   - re-projection: Ebuka Okorie +6.1, Jalen Duren +4.2, Tolu Smith +4.0, Ronald Holland II +3.0
   - re-projection: Malachi Smith +6.0, Kyle Anderson +4.7, Scottie Barnes +3.9, Nate Bittle +3.6
+- 06:30 PM Donovan Mitchell (CLE) starting: '' -> 'Starter'
+- 06:30 PM James Harden (CLE) starting: '' -> 'Starter'
+- 06:30 PM Evan Mobley (CLE) starting: '' -> 'Starter'
+- 06:30 PM Jarrett Allen (CLE) starting: '' -> 'Starter'
+- 06:30 PM De'Anthony Melton (GSW) status: '' -> 'Q' (P(play) ~0.62)
+- 06:30 PM Sam Merrill (CLE) starting: '' -> 'Starter'
