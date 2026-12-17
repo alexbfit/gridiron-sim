@@ -24,7 +24,7 @@
 "name": "Cooper Flagg",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353241": {
 "name": "Jayson Tatum",
@@ -204,7 +204,7 @@
 "name": "Julius Randle",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353337": {
 "name": "Amen Thompson",
@@ -252,7 +252,7 @@
 "name": "Kyrie Irving",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353362": {
 "name": "Darius Garland",
@@ -396,7 +396,7 @@
 "name": "Trey Murphy III",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353448": {
 "name": "Jabari Smith Jr.",
@@ -414,7 +414,7 @@
 "name": "Day'Ron Sharpe",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353458": {
 "name": "Ajay Mitchell",
@@ -437,7 +437,7 @@
 "45353471": {
 "name": "Isaiah Hartenstein",
 "team": "OKC",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45353473": {
@@ -528,7 +528,7 @@
 "name": "Daniel Gafford",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353522": {
 "name": "Anthony Black",
@@ -606,7 +606,7 @@
 "name": "Mikel Brown Jr.",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353567": {
 "name": "Keegan Murray",
@@ -624,7 +624,7 @@
 "name": "Payton Pritchard",
 "team": "BOS",
 "status": "OUT",
-"starting": "Starter"
+"starting": ""
 },
 "45353579": {
 "name": "John Collins",
@@ -774,7 +774,7 @@
 "name": "Danny Wolf",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353669": {
 "name": "Tari Eason",
@@ -1032,7 +1032,7 @@
 "name": "Caleb Martin",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353826": {
 "name": "Jaylin Williams",
@@ -1254,7 +1254,7 @@
 "name": "Morez Johnson",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353948": {
 "name": "Ousmane Dieng",
@@ -2262,7 +2262,7 @@
 "name": "Devin Carter",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45354501": {
 "name": "Maliq Brown",
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T19:11:15.609241-05:00",
+"checked": "2026-12-16T19:20:54.832625-05:00",
 "source": "dk"
 }

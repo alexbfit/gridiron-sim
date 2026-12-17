@@ -129,3 +129,25 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 5 G: Payton Pritchard -> game already locked
     - lineup 6 G: Payton Pritchard -> game already locked
     - lineup 7 G: Payton Pritchard -> game already locked
+- 07:20 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 07:20 PM Julius Randle (BKN) starting: '' -> 'Starter'
+- 07:20 PM Kyrie Irving (DAL) starting: '' -> 'Starter'
+- 07:20 PM Trey Murphy III (BKN) starting: '' -> 'Starter'
+- 07:20 PM Day'Ron Sharpe (BKN) starting: '' -> 'Starter'
+- 07:20 PM Isaiah Hartenstein (OKC) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 07:20 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 07:20 PM Mikel Brown Jr. (BKN) starting: '' -> 'Starter'
+- 07:20 PM Payton Pritchard (BOS) starting: 'Starter' -> ''
+- 07:20 PM Danny Wolf (BKN) starting: '' -> 'Starter'
+- 07:20 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+- 07:20 PM Morez Johnson (DAL) starting: '' -> 'Starter'
+- 07:20 PM Devin Carter (BOS) starting: '' -> 'Starter'
+  - re-projection: Aday Mara +3.5, Jaylin Williams +2.8, Shai Gilgeous-Alexander +2.5, Alex Caruso +2.0
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 2 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 3 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 4 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
