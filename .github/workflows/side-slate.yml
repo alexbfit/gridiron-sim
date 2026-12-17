@@ -132,7 +132,16 @@ jobs:
           python jobs/build_lineups.py --slate-key "$KEY" --contest gpp --n 50 --candidates 8 --stack 2 --bringback \
             --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank "$RANK" $SS \
             --out "$RUNNER_TEMP/side/DK_${KEY}_lineups.csv" --json "$RUNNER_TEMP/side/DK_${KEY}_lineups.json" --save \
-            --own-out "$RUNNER_TEMP/side/DK_${KEY}_own.csv" --shadow-out "$RUNNER_TEMP/side/DK_${KEY}_shadow20.json"
+            --own-out "$RUNNER_TEMP/side/DK_${KEY}_own.csv" --shadow-out "$RUNNER_TEMP/side/DK_${KEY}_shadow20.json" \
+            --guard-out "$RUNNER_TEMP/side/guard.md" --snapshot-dir "$RUNNER_TEMP/side/build_inputs"
+      - name: Keep the build's inputs (board, props, sim draws, args) for an exact replay (build_lineups.py --replay)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-inputs-${{ github.run_id }}
+          path: ${{ runner.temp }}/side/build_inputs
+          retention-days: 60
+          if-no-files-found: ignore
       - name: Print the shadow 20s (Q662; Monday shadow_grade.py / digest.py grade them on the real board - info only)
         if: ${{ always() }}
         run: |

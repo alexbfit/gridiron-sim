@@ -123,7 +123,8 @@ def step_props(date: str, dk_csv: Path, out_dir: Path, a, log) -> tuple[Path, di
     log("[2/4] projections from props")
     info = props_run(str(dk_csv), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
                      use_kalshi=not a.no_kalshi, max_games=a.max_games, sims=a.props_sims, seed=a.seed,
-                     fallback_proj=a.fallback_proj, auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x))
+                     fallback_proj=a.fallback_proj, auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x),
+                     allow_guard=a.allow_guard)
     json.dump(info, open(out_dir / "projections_info.json", "w"), indent=1)
     if info.get("players", 0) < 16:
         raise SystemExit(f"only {info.get('players', 0)} projected players - not enough for lineups")
@@ -141,6 +142,8 @@ def step_lineups(dk_csv: Path, proj: Path, out_dir: Path, a, log, lines: Path | 
         cmd += ["--stack", a.stack]
     if a.seed is not None:
         cmd += ["--seed", str(a.seed)]
+    if a.allow_guard:
+        cmd += ["--skip-guard"]
     for x in a.lock:
         cmd += ["--lock", x]
     for x in a.exclude:
@@ -165,6 +168,12 @@ def step_report(date: str, out_dir: Path, dk_csv: Path, proj: Path, info: dict, 
           f"- Builder: rank {a.rank}, game stack {a.stack or 'none'}, max exposure {a.max_exp}, min uniq {a.min_uniq}, {a.sims} sims, "
           f"game-context correlation x{a.ctx}, ownership tie-break {a.own_tie or 'off'}",
           ""]
+    g = out_dir / "guard.md"
+    if g.exists():      # the projection guard's findings go first: they are what to check before lock
+        gi = info.get("guard") or {}
+        md += [f"## Projection guard: {gi.get('quarantined', 0)} props lines quarantined, {gi.get('flags', 0)} flags"
+               + (" (BLOCK overridden with --allow-guard)" if gi.get("blocked") else ""), ""]
+        md += [x for x in g.read_text(encoding="utf-8").splitlines()[1:] if x.strip()][:40] + [""]
     if lines:
         md += ["## Game lines", "", "| game | home spread | total |", "|---|---|---|"]
         for r in csv.DictReader(open(lines, encoding="utf-8")):
@@ -245,6 +254,7 @@ def main(argv=None):
     ap.add_argument("--ctx", type=float, default=DEFAULTS["ctx"], help="game-context correlation scale (0 = off)")
     ap.add_argument("--own-tie", type=float, default=DEFAULTS["own_tie"], help="ownership tie-break window in DK points (0 = off)")
     ap.add_argument("--no-supabase", action="store_true")
+    ap.add_argument("--allow-guard", action="store_true", help="build even if the projection guard blocks (read guard.md first)")
     a = ap.parse_args(argv)
     if a.rank and a.rank not in ("p90", "p98", "mean", "p50"):
         ap.error(f"--rank must be p90 | p98 | mean | p50, not {a.rank!r}")

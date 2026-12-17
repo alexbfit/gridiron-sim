@@ -869,6 +869,11 @@ def parse_args(argv=None):
     ap.add_argument("--source", default="claude", choices=["claude", "web"])
     ap.add_argument("--note", default=None, help="short note stored with saved lineups (what was overridden and why)")
     ap.add_argument("--append", action="store_true", help="with --save: add to existing lineups instead of replacing")
+    ap.add_argument("--skip-guard", action="store_true", help="build even if the board guard blocks (read its report first)")
+    ap.add_argument("--guard-out", help="write the board guard report (markdown) here")
+    ap.add_argument("--snapshot-dir", help="save this build's inputs here (default builds/nfl/<slate>/<UTC time>/)")
+    ap.add_argument("--no-snapshot", action="store_true")
+    ap.add_argument("--replay", help="a snapshot folder: rebuild from its saved board, props and sim draws (no database)")
     args = ap.parse_args(argv)
     # pattern-ledger cuts: on for every GPP build from this command line unless explicitly allowed
     args.no_qb_rb = args.contest == "gpp" and not args.allow_qb_rb
@@ -1156,10 +1161,76 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     return lineups, lev, proj, own_map
 
 
+def save_snapshot(folder, args, slate, rows, ext, own_model, matrix):
+    """Everything the build reads (slate, board rows with props, external projections, ownership model, sim draws) and
+    the exact arguments, so --replay can rebuild it after the sim file has been overwritten by a later refresh."""
+    import subprocess
+    os.makedirs(folder, exist_ok=True)
+    try:
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
+    except Exception:  # noqa: BLE001
+        sha = ""
+    meta = {"saved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "git_sha": sha, "argv": sys.argv[1:],
+            "args": {k: (sorted(v) if isinstance(v, set) else v) for k, v in vars(args).items()}}
+    with gzip.open(os.path.join(folder, "board.json.gz"), "wt", encoding="utf-8") as f:
+        json.dump({"meta": meta, "slate": slate, "rows": rows, "ext": ext, "own_model": own_model}, f, default=str)
+    if matrix is not None:
+        ids = list(matrix)
+        np.savez_compressed(os.path.join(folder, "matrix.npz"), ids=np.array(ids), scores=np.stack([matrix[i] for i in ids]))
+    return folder
+
+
+def load_snapshot(folder):
+    with gzip.open(os.path.join(folder, "board.json.gz"), "rt", encoding="utf-8") as f:
+        d = json.load(f)
+    matrix = None
+    if os.path.exists(os.path.join(folder, "matrix.npz")):
+        z = np.load(os.path.join(folder, "matrix.npz"), allow_pickle=False)
+        matrix = {i.item(): z["scores"][k] for k, i in enumerate(z["ids"])}
+    return d["meta"], d["slate"], d["rows"], d["ext"], d["own_model"], matrix
+
+
+def run_guard(args, rows, matrix, ext):
+    import board_guard
+    rep = board_guard.check_board(rows, matrix, ext, status=eff_status)
+    rep.print(lambda *x: print(*x, file=sys.stderr))
+    if getattr(args, "guard_out", None):
+        os.makedirs(os.path.dirname(os.path.abspath(args.guard_out)), exist_ok=True)
+        open(args.guard_out, "w").write(rep.markdown())
+    if rep.blocked and not getattr(args, "skip_guard", False):
+        print("BUILD STOPPED by the board guard. Fix the inputs (re-pull props / re-sim), or pass --skip-guard after "
+              "reading the report.", file=sys.stderr)
+        sys.exit(4)
+    return rep
+
+
 def main():
     args = parse_args()
-    client = get_client()
-    slate, rows, ext, own_model, matrix = load_board(client, args.slate_key, full=(getattr(args, "matrix", "stored") == "full"))
+    if getattr(args, "replay", None):
+        meta, slate, rows, ext, own_model, matrix = load_snapshot(args.replay)
+        saved = meta.get("args") or {}
+        for k in ("seed", "rank", "n", "contest"):
+            if saved.get(k) is not None and k in vars(args) and getattr(args, k) != saved[k]:
+                print(f"replay: --{k} {getattr(args, k)} here, {saved[k]} in the saved build", file=sys.stderr)
+        print(f"replaying the build saved {meta.get('saved_at')} (code {str(meta.get('git_sha'))[:7]}, argv: {' '.join(meta.get('argv') or [])})",
+              file=sys.stderr)
+        client = get_client() if args.save else None
+    else:
+        client = get_client()
+        slate, rows, ext, own_model, matrix = load_board(client, args.slate_key, full=(getattr(args, "matrix", "stored") == "full"))
+        if args.seed is None:
+            # an unseeded build can't be rebuilt exactly; pick the seed now and record it
+            args.seed = int(np.random.default_rng().integers(1, 2**31 - 1))
+            print(f"seed {args.seed} (none given; recorded for replay)", file=sys.stderr)
+        if not args.no_snapshot:
+            stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            folder = args.snapshot_dir or os.path.join(os.environ.get("GRIDIRON_SNAPSHOT_ROOT", "builds"), "nfl", slate["slate_key"], stamp)
+            try:
+                print(f"build inputs saved to {save_snapshot(folder, args, slate, rows, ext, own_model, matrix)} "
+                      f"(replay: build_lineups.py --replay <folder> with the same flags)", file=sys.stderr)
+            except Exception as e:  # noqa: BLE001 - never stops a build
+                print(f"WARNING: build inputs not saved ({e})", file=sys.stderr)
+    run_guard(args, rows, matrix, ext)
     site = SITES[slate["site"]]
     byid = {r["site_player_id"]: r for r in rows}
     lineups, lev, proj, own_map = build(args, slate, rows, ext, own_model, matrix)

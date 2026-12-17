@@ -204,7 +204,7 @@ def test_props_nba_auto_fallback_and_raw_props(tmp_path, monkeypatch):
     monkeypatch.setattr(nba_minutes, "recent_sitters", lambda day, log=print: {})
     monkeypatch.setattr(nba_minutes, "recent_minutes", lambda day, log=print: {})
     monkeypatch.setattr(nba_minutes, "_fb_games", lambda day, log=print: {})        # no box history: keeps the last-10 value
-    monkeypatch.setattr(props_nba, "from_kalshi", lambda day, log=print: ({norm_name("Nikola Jokic"): {"pts": 28.0}}, {}))
+    monkeypatch.setattr(props_nba, "from_kalshi", lambda day, log=print, games=None: ({norm_name("Nikola Jokic"): {"pts": 28.0}}, {}))
     out = tmp_path / "proj.csv"
     info = props_nba.run(str(NBA_DK), str(out), date="2026-10-21", use_odds_api=False, sims=500, log=lambda *a: None)
     rows = {r["name"]: r for r in csv.DictReader(open(out))}
