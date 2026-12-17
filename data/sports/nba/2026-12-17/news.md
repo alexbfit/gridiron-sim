@@ -159,3 +159,11 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
     - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
     - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
