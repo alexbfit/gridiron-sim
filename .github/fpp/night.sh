@@ -11,7 +11,7 @@ try:
 except FileNotFoundError: pass
 PY
 }
-for spec in "main 158376" "turbo 158380" "night 158381"; do set -- $spec; S=$1; G=$2
+for spec in "night 158381"; do set -- $spec; S=$1; G=$2
   python jobs/sports/nba_daily.py --date 2026-12-16 --group $G --out-dir "$O/$S.1" --n 20 --seed 7 --no-supabase > "$O/$S.1.log" 2>&1 || tail -20 "$O/$S.1.log"
   DK=$(ls "$O/$S.1"/DKSalaries*.csv | head -1)
   X=(); while IFS= read -r n; do [ -n "$n" ] && X+=(--exclude "$n"); done < <(qx "$DK" "$O/$S.1/projections.csv")
