@@ -5,6 +5,8 @@ name: slate-pipeline
 
 on:
   push:
+    branches: [main]        # audit 12/17: it ran 16 times from research branches (a branch's simulate.py / project.py edit);
+                            # a salary CSV pushed on a branch would have been imported into the live database with that branch's code
     paths:
       - "data/slates/**.csv"
       - "data/ownership/**.csv"

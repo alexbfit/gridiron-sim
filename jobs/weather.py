@@ -131,10 +131,18 @@ def main():
         todo.append((g, c, kickoff_utc(g)))
     if not todo:
         print("no upcoming outdoor games"); return
+    # one request for the DISTINCT stadiums: two games at one stadium in the window (Giants + Jets at home the same
+    # week) repeat a coordinate, and blocks are paired with games by position, so a de-duplicated reply would shift
+    # every later game onto the wrong stadium's weather
+    points = list(dict.fromkeys(c for _, c, _ in todo))
     try:
-        blocks = fetch_hourly([c for _, c, _ in todo], min(k for _, _, k in todo).date(), (max(k for _, _, k in todo) + dt.timedelta(hours=4)).date())
+        got = fetch_hourly(points, min(k for _, _, k in todo).date(), (max(k for _, _, k in todo) + dt.timedelta(hours=4)).date())
     except Exception as e:
         print(f"forecast fetch failed: {e}"); return
+    if len(got) != len(points):
+        print(f"forecast fetch returned {len(got)} locations for {len(points)} stadiums: nothing written"); return
+    by_point = dict(zip(points, got))
+    blocks = [by_point[c] for _, c, _ in todo]
     n = 0
     for (g, c, ko), blk in zip(todo, blocks):
         fc = window(blk["hourly"], ko)
