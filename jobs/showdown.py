@@ -371,6 +371,11 @@ def main(argv=None):
     ap.add_argument("--pool", type=int, default=20000)
     ap.add_argument("--min-sal", type=int, default=44000)
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--script", choices=["", "fav", "dog", "close"], default="",
+                    help="lean into one game script: keep only the sim draws where the favourite's offense outscores the "
+                         "underdog's by the most (fav), the least (dog) or the middle (close), by offensive fantasy points. "
+                         "Picks rank on those draws; the field keeps the full projection. Untested in backtests (12/11 rejected a script picker).")
+    ap.add_argument("--script-q", type=float, default=0.4, help="--script: share of draws kept")
     ap.add_argument("--out", default="out/showdown")
     ap.add_argument("--actual", default="", help='diag: "Name=pts;Name=pts" real DK points, prints where they fell in the sim')
     ap.add_argument("--extra", default="", help="more flags as one string (the workflow's free-text input)")
@@ -424,6 +429,16 @@ def main(argv=None):
     print(f"mode: {mode}")
     for nm in names:
         p = P[nm]; print(f"  {nm:24} {p['pos']:3} {p['team']:3} ${p['sal']:>6} {p['proj']:5.1f}  {p['src']}")
+    if a.script:
+        tm = np.array([P[n]["team"] for n in names]); off = np.array([P[n]["pos"] not in ("DST",) for n in names])
+        fav = home if spread > 0 else away; dog = away if fav == home else home
+        d = X[:, (tm == fav) & off].sum(1) - X[:, (tm == dog) & off].sum(1)
+        q = a.script_q
+        lo, hi = {"fav": (1 - q, 1.0), "dog": (0.0, q), "close": (0.5 - q / 2, 0.5 + q / 2)}[a.script]
+        cl, ch = np.quantile(d, [lo, hi])
+        keep = (d >= cl) & (d <= ch)
+        print(f"SCRIPT {a.script}: kept {keep.sum():,} of {len(d):,} draws ({fav} minus {dog} offensive pts {cl:.1f} to {ch:.1f})")
+        X = X[keep]
     a.sims = X.shape[0]
     L, means, sals = enumerate_lineups(P, names, a.min_sal)
     print(f"{len(L):,} legal lineups")
