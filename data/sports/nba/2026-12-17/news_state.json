@@ -71,7 +71,7 @@
 "45379994": {
 "name": "Jaylen Brown",
 "team": "PHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45379999": {
@@ -347,7 +347,7 @@
 "45380160": {
 "name": "Dean Wade",
 "team": "PHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45380133": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-17T18:23:13.884300-05:00",
+"checked": "2026-12-17T18:31:07.930278-05:00",
 "source": "dk"
 }

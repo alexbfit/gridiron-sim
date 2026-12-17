@@ -183,3 +183,15 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
     - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
     - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+- 06:31 PM Jaylen Brown (PHI) status: 'Q' -> ''
+- 06:31 PM Dean Wade (PHI) status: 'Q' -> ''
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
