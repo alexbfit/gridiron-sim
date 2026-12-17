@@ -1,0 +1,13 @@
+name: sharp-probe
+on:
+  push:
+    branches: ["claude/project-thread-kke1bm"]
+    paths: ["research/sharp/probe.py", ".github/workflows/sharp-probe.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/sharp/probe.py
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
