@@ -96,6 +96,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add web/data/edges.json
           git add web/data/matchups.json web/data/draft_board.json data/battle_royale 2>/dev/null || true
+          git add data/props_live 2>/dev/null || true    # raw sportsbook props incl. Pinnacle/Circa (sharp-blend test)
           if git diff --cached --quiet; then echo "edges.json and matchups.json unchanged"; exit 0; fi
           git commit -m "edges: $(python -c 'import json;d=json.load(open("web/data/edges.json"));print(d["slate"], len(d["rows"]), "sides")')"
           git pull --rebase --autostash || true

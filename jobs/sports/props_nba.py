@@ -69,6 +69,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import name_key, norm_name  # noqa: E402
+from sharp_books import PROPS_BOOKS, shadow_out  # noqa: E402
 
 try:
     sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -178,6 +179,8 @@ def collect_outcomes(outcomes) -> dict:
     Per book the Over/Under pair at the same point gives a de-vigged over probability; points are medians across books."""
     pts, ou = defaultdict(lambda: defaultdict(list)), defaultdict(dict)
     for player, market, label, price, point, book in outcomes:
+        if shadow_out(book):          # sharp books: saved in props_raw.json, kept out of the means until tested
+            continue
         stat = MARKET_STAT.get(market)
         if not stat or point in (None, "") or label not in ("Over", "Under"):
             continue
@@ -253,7 +256,7 @@ def from_odds_api(key: str, games: dict, markets: list[str], max_games: int = 0,
         data = None
         for attempt in range(len(RETRY_WAITS) + 1):
             try:
-                data, remaining, used = odds_api_get(f"events/{ev['id']}/odds", {"apiKey": key, "regions": "us", "markets": ",".join(markets), "oddsFormat": "american"})
+                data, remaining, used = odds_api_get(f"events/{ev['id']}/odds", {"apiKey": key, "bookmakers": PROPS_BOOKS, "markets": ",".join(markets), "oddsFormat": "american"})
                 break
             except Exception as e:  # noqa: BLE001 - never the URL in the log: it carries the API key
                 code = getattr(e, "code", None)
