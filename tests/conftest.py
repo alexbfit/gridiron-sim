@@ -16,6 +16,9 @@ for k in ("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_ANON_KEY", "ODD
     os.environ.pop(k, None)
 os.environ["SUPABASE_URL"] = "http://fake.invalid"
 os.environ["SUPABASE_ANON_KEY"] = "fake"
+# build snapshots (build_lineups.py) go to a temp folder, never into the repo
+import tempfile  # noqa: E402
+os.environ["GRIDIRON_SNAPSHOT_ROOT"] = tempfile.mkdtemp(prefix="gridiron-snap-")
 
 
 @pytest.fixture

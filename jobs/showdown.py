@@ -102,7 +102,7 @@ def merge_books(kal: dict, home: str, away: str) -> dict:
     except (Exception, SystemExit) as e:
         print(f"  sportsbook props failed ({e}) - Kalshi only")
         return kal
-    out = {n: dict(lines=dict(r.get("lines") or {}), td=r.get("td"), src="kalshi") for n, r in kal.items()}
+    out = {n: dict(lines=dict(r.get("lines") or {}), td=r.get("td"), src="kalshi", team=r.get("team")) for n, r in kal.items()}
     for n, (lines, td) in books.items():
         rec = out.setdefault(n, dict(lines={}, td=None, src="books"))
         for m, v in lines.items():
@@ -123,6 +123,14 @@ def load_kalshi(date: dt.date, path: str | None) -> dict:
 
 
 # ------------------------------------------------------------------ projections
+def _same_team(a, b):
+    """None when either side is unknown, else whether two NFL abbreviations (DK / nflverse / Kalshi) are one team."""
+    from kalshi import norm_team_nfl
+    if not a or not b:
+        return None
+    return norm_team_nfl(a) == norm_team_nfl(b)
+
+
 def project(rows, kal, implied, overrides):
     import props as pr
     flex = [r for r in rows if r["Roster Position"] == "FLEX"]
@@ -136,6 +144,8 @@ def project(rows, kal, implied, overrides):
             continue
         src, proj = None, None
         k = kal.get(norm_name(name))
+        if k and k.get("team") and _same_team(k["team"], team) is False:
+            k = None        # a same-named player in another game that day (Kalshi lists every game): not his line
         if name in overrides:
             proj, src = overrides[name], "set"
         elif pos in ("QB", "RB", "WR", "TE") and k and (k.get("lines") or k.get("td")):

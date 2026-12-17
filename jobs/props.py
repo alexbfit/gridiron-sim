@@ -270,6 +270,7 @@ def from_api(key: str, slate_games: list[dict], as_of: str | None = None):
         raise SystemExit(f"not enough Odds API credits left ({remaining}) for {len(picked)} events x {len(MARKETS)} markets"
                          + (" at historical rates (~10x)" if as_of else ""))
     outcomes, team_of = [], {}
+    from_api.team_of = team_of
     from_api.failed = []
     from_api.raw = []
     now = dt.datetime.now(dt.timezone.utc)
@@ -293,13 +294,16 @@ def from_api(key: str, slate_games: list[dict], as_of: str | None = None):
             for m in book.get("markets", []):
                 for o in m.get("outcomes", []):
                     outcomes.append((o.get("description", ""), m["key"], o.get("name"), o.get("price"), o.get("point"), book.get("key")))
+                    team_of.setdefault(norm_name(o.get("description", "")), set()).update((h, a))
                     from_api.raw.append([ev.get("id"), f"{a}@{h}"] + list(outcomes[-1]))
                     n_out += 1
         print(f"  {a}@{h}: {n_out} outcomes from {len(data.get('bookmakers', []))} books · remaining {remaining}")
     if from_api.failed and not done:
         raise RuntimeError(f"every game request failed ({len(from_api.failed)})")
+    from_api.team_of = team_of
     return collect(outcomes), team_of
 from_api.failed = []
+from_api.team_of = {}
 from_api.raw = []
 
 
@@ -340,12 +344,14 @@ def merge_kalshi(props: dict, games: list[dict]) -> dict:
     sportsbook median and the Kalshi median where both exist, else whichever exists; TD prob likewise."""
     from kalshi import kalshi_lines
     merge_kalshi.last = set()
+    merge_kalshi.teams = {}
     days = Counter(str(g.get("gameday"))[:10] for g in games if g.get("gameday"))
     if not days:
         return props
     day = dt.date.fromisoformat(days.most_common(1)[0][0])
     try:
-        kal = kalshi_lines(day, verbose=True)
+        kal = kalshi_lines(day, verbose=True, games={frozenset((g["home_team"], g["away_team"])) for g in games
+                                                    if g.get("home_team") and g.get("away_team")} or None)
     except Exception as e:
         print(f"  kalshi failed: {e}")
         return props
@@ -359,6 +365,7 @@ def merge_kalshi(props: dict, games: list[dict]) -> dict:
         out[n] = (lines, td)
     print(f"  kalshi {day}: {len(kal)} players ({sum(1 for n in kal if n in props)} also at the books)")
     merge_kalshi.last = set(kal)
+    merge_kalshi.teams = {n: r.get("team") for n, r in kal.items() if r.get("team")}
     return out
 
 
@@ -367,6 +374,34 @@ FORCE_KEEP_SHARE = 0.75  # --force: a clean pull with fewer sportsbook rows than
 FORCE_RETRY_WAIT = 30    # --force: seconds before its one retry of a pull that errored
 THIN_SHARE = 0.6        # --ensure: today's sportsbook rows at or above this share of the threshold = a pull that worked but was thin
 THIN_WAIT_MIN = 100     # ... and is not bought again for this long (7:00 thin -> the 9:00 run retries, the 10:00 run does not)
+
+
+def _canon(t) -> str:
+    from kalshi import norm_team_nfl
+    return norm_team_nfl(str(t or ""))
+
+
+def pick_candidate(name: str, cands: list[dict], book_teams=None, kal_team=None):
+    """The one slate player a props line belongs to, or (None, reason).
+
+    A line used to go to cands[0], the first slate player with that name, with no team check: two slate players with the
+    same name (or a sportsbook line and a Kalshi line for different players merged under one name) could hand one
+    player's line to the other. The sportsbook event's teams and the Kalshi ticker's team must agree with the player."""
+    allowed = None
+    if book_teams:
+        allowed = {_canon(t) for t in book_teams}
+    if kal_team:
+        k = {_canon(kal_team)}
+        allowed = k if allowed is None else allowed & k
+        if not allowed:
+            return None, f"sportsbook game {sorted(_canon(t) for t in book_teams)} and Kalshi team {kal_team} disagree"
+    ok = [c for c in cands if allowed is None or _canon(c.get("team")) in allowed]
+    if not ok:
+        return None, f"slate player(s) on {sorted({c.get('team') for c in cands})}, props for {sorted(allowed)}"
+    ids = {c.get("site_player_id") for c in ok}
+    if len(ids) > 1:
+        return None, f"{len(ids)} slate players named {name} ({', '.join(sorted(str(c.get('team')) for c in ok))}) - can't tell whose line it is"
+    return ok[0], ""
 
 
 def min_book_props(n_games: int) -> int:
@@ -501,6 +536,7 @@ def main():
                     time.sleep(wait)
         odds_names = set(props)
         kal_names = set()
+        book_teams = dict(getattr(from_api, "team_of", {}) or {})
         if args.source in ("kalshi", "both"):
             props = merge_kalshi(props, games)
             kal_names = set(getattr(merge_kalshi, "last", set()))
@@ -510,6 +546,7 @@ def main():
     else:
         props, _ = from_file(args.file, args.week)
         odds_names, kal_names = set(props), set()
+        book_teams = {}
 
     idx = defaultdict(list)
     for s in sal:
@@ -528,12 +565,17 @@ def main():
     out, matched, unmatched, partial = [], 0, [], 0
     shadow = []   # partial players: stored as method "props_partial" for a shadow grade only (no live use)
     now_iso = args.as_of.replace("Z", "+00:00") if args.as_of else dt.datetime.now(dt.timezone.utc).isoformat()
+    kal_teams = dict(getattr(merge_kalshi, "teams", {}) or {}) if kal_names else {}
+    guard = []      # props names held back: wrong team, or more than one slate player could own the line
     for n, (lines, td) in props.items():
         cands = idx.get(n)
         if not cands:
             unmatched.append(n)
             continue
-        c = cands[0]
+        c, why_not = pick_candidate(n, cands, book_teams.get(n), kal_teams.get(n))
+        if c is None:
+            guard.append(f"{n}: {why_not}")
+            continue
         if c["position"] not in CALIB:
             continue
         if not complete(c["position"], lines):
@@ -558,6 +600,8 @@ def main():
                                    "src": [x for x, names in (("odds", odds_names), ("kalshi", kal_names)) if n in names]},
                     "updated_at": (args.as_of.replace("Z", "+00:00") if args.as_of else dt.datetime.now(dt.timezone.utc).isoformat())})
         matched += 1
+    if guard:
+        print(f"  GUARD: {len(guard)} props lines not used (team check): " + "; ".join(guard[:12]))
     print(f"{slate['slate_key']}: {matched} players with complete props, {partial} skipped (core markets not posted yet), "
           f"{len(unmatched)} names not on the slate" + (f" (e.g. {', '.join(unmatched[:6])})" if unmatched else ""))
     if matched < 60:
