@@ -35,9 +35,17 @@ jobs:
           if [ "$SAVE" = "1" ]; then
             EXTRA=(--save --note "$NOTE" --out "$O/DK_gpp50.csv" --own-out "$O/main_own.csv" --shadow-out "$O/shadow20.json")
           fi
-          python build_lineups.py --contest gpp --n ${N:-50} --candidates 8 --stack 2 --bringback --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 --matrix full --boom-lift 0.2 $SS "${OVERRIDES[@]}" "${EXTRA[@]}" --json "$O/gpp.json" > "$O/gpp.out"
+          python build_lineups.py --contest gpp --n ${N:-50} --candidates 8 --stack 2 --bringback --max-exp 0.35 --min-uniq 4 --fade 0 --seed 7 --rank k3 --matrix full --boom-lift 0.2 $SS "${OVERRIDES[@]}" "${EXTRA[@]}" --guard-out "$O/guard.md" --snapshot-dir "$RUNNER_TEMP/build_inputs" --json "$O/gpp.json" > "$O/gpp.out"
           cat "$O/gpp.out"
           CEX=()
           if [ "$SAVE" = "1" ]; then CEX=(--save --note "$NOTE" --out "$O/DK_cash.csv"); fi
           python build_lineups.py --contest cash --n 1 --seed 7 $SS "${OVERRIDES[@]}" "${CEX[@]}" --json "$O/cash.json" > "$O/cash.out" || echo "cash build failed"
           cd "$O" && for f in *; do echo "@@FILE $f"; gzip -c "$f" | base64 -w0; echo; echo "@@END $f"; done
+      - name: Keep the build's inputs for an exact replay (build_lineups.py --replay)
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-inputs-${{ github.run_id }}
+          path: ${{ runner.temp }}/build_inputs
+          retention-days: 60
+          if-no-files-found: ignore
