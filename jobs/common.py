@@ -49,19 +49,42 @@ def name_key(name: str) -> str:
     return parts[0][0] + " " + parts[-1]
 
 
+TASK_KEY_FILE = "/mnt/project-files/.keys/gs_task_key"
+
+
+def task_key():
+    """Private key for the save RPCs (save_lineups / save_news / log_task_run) when calling with the public key
+    (supabase/pending/023_task_gate.sql). From GS_TASK_KEY, else the file GS_TASK_KEY_FILE (default: the project's
+    shared key file, which every Claude task session mounts). None if there is none."""
+    k = (os.environ.get("GS_TASK_KEY") or "").strip()
+    if k:
+        return k
+    try:
+        with open(os.environ.get("GS_TASK_KEY_FILE") or TASK_KEY_FILE) as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
 def get_client(need_write: bool = False):
     """Supabase client. Uses the service-role key when present, else the anon key
-    (reads only). Exits if a write is needed and no service key is set."""
+    (reads only, plus the save RPCs when the task key is available). Exits if a write is needed and no
+    service key is set."""
     from supabase import create_client
 
     url = os.environ.get("SUPABASE_URL")
-    key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or os.environ.get("SUPABASE_ANON_KEY")
+    service = os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
+    key = service or os.environ.get("SUPABASE_ANON_KEY")
     if not url or not key:
         print("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_ANON_KEY for reads)", file=sys.stderr)
         sys.exit(1)
-    if need_write and not os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
+    if need_write and not service:
         print("SUPABASE_SERVICE_ROLE_KEY is required to write", file=sys.stderr)
         sys.exit(1)
+    tk = None if service else task_key()
+    if tk:
+        from supabase.lib.client_options import ClientOptions
+        return create_client(url, key, options=ClientOptions(headers={"x-task-key": tk}))
     return create_client(url, key)
 
 

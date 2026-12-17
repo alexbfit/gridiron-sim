@@ -35,10 +35,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
+from pathlib import Path
 
 import numpy as np
 
 from common import slate_started, chunked, fetch_all, get_client, norm_name
+from sharp_books import PROPS_BOOKS, shadow_out
 
 try:
     import odds_credits   # Q674 credit ledger (info only)
@@ -217,6 +219,8 @@ def collect(outcomes_iter):
     for item in outcomes_iter:
         player, market, label, price, point = item[:5]
         book = item[5] if len(item) > 5 else None
+        if shadow_out(book):
+            continue
         n = norm_name(player)
         if market == "player_anytime_td" and label == "Yes":
             tds[n].append(implied(price))
@@ -268,6 +272,7 @@ def from_api(key: str, slate_games: list[dict], as_of: str | None = None):
     outcomes, team_of = [], {}
     from_api.team_of = team_of
     from_api.failed = []
+    from_api.raw = []
     now = dt.datetime.now(dt.timezone.utc)
     done = 0
     for ev, h, a in picked:
@@ -277,7 +282,7 @@ def from_api(key: str, slate_games: list[dict], as_of: str | None = None):
             continue
         try:
             data, remaining, used = api_get(f"events/{ev['id']}/odds",
-                                            {"apiKey": key, "regions": "us", "markets": ",".join(MARKETS), "oddsFormat": "american"}, as_of)
+                                            {"apiKey": key, "bookmakers": PROPS_BOOKS, "markets": ",".join(MARKETS), "oddsFormat": "american"}, as_of)
         except Exception as e:
             # one game's request failing used to throw away every game already fetched
             from_api.failed.append(f"{a}@{h}")
@@ -290,6 +295,7 @@ def from_api(key: str, slate_games: list[dict], as_of: str | None = None):
                 for o in m.get("outcomes", []):
                     outcomes.append((o.get("description", ""), m["key"], o.get("name"), o.get("price"), o.get("point"), book.get("key")))
                     team_of.setdefault(norm_name(o.get("description", "")), set()).update((h, a))
+                    from_api.raw.append([ev.get("id"), f"{a}@{h}"] + list(outcomes[-1]))
                     n_out += 1
         print(f"  {a}@{h}: {n_out} outcomes from {len(data.get('bookmakers', []))} books · remaining {remaining}")
     if from_api.failed and not done:
@@ -298,6 +304,27 @@ def from_api(key: str, slate_games: list[dict], as_of: str | None = None):
     return collect(outcomes), team_of
 from_api.failed = []
 from_api.team_of = {}
+from_api.raw = []
+
+
+def save_raw(slate_key: str, as_of: str | None = None) -> None:
+    """Keep the pull's raw outcomes, every book incl. the sharp ones, for the sharp-blend test (props vs actuals).
+    data/props_live/nfl/<slate_key>/<UTC stamp>.json.gz: {"pulled": .., "as_of": .., "outcomes": [[event_id, game, player,
+    market, label, price, point, book], ...]}. Never fatal."""
+    raw = getattr(from_api, "raw", None)
+    if not raw or os.environ.get("PYTEST_CURRENT_TEST"):
+        return
+    try:
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%MZ")
+        out = Path(__file__).resolve().parent.parent / "data" / "props_live" / "nfl" / slate_key / f"{stamp}.json.gz"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with gzip.open(out, "wt", encoding="utf-8") as fh:
+            json.dump({"pulled": stamp, "as_of": as_of, "outcomes": raw}, fh)
+        books = Counter(r[-1] for r in raw)
+        print(f"  raw props saved: {out.relative_to(out.parents[4])} ({len(raw)} outcomes; "
+              + ", ".join(f"{b} {n}" for b, n in books.most_common()) + ")")
+    except Exception as e:  # noqa: BLE001
+        print(f"  raw props not saved: {e}")
 
 
 def from_file(path: str, week: int | None):
@@ -487,6 +514,8 @@ def main():
                     got, err, again = {}, None, True
                     try:
                         got, _ = from_api(key, games, args.as_of)
+                        if not args.dry_run:
+                            save_raw(slate["slate_key"], args.as_of)
                         if from_api.failed:
                             err = f"{len(from_api.failed)} game(s) failed: {', '.join(from_api.failed)}"
                     except SystemExit as e:
