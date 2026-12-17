@@ -18,6 +18,10 @@ import os
 
 import numpy as np
 
+# The raw softmax has no ceiling: on live nights with many stars unprojected it put single players at 100-170%. Real
+# 150-max fields top out near 70%. Graded on 4 live December nights against the real mini-MAX fields, a 65% cap cut the
+# average miss from 2.65 to 2.43 points (better or equal on every night); a softer softmax did not help.
+CAP = 65.0
 _MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nba_own.json")
 
 
@@ -31,6 +35,19 @@ def _x(p: dict, vrank: float, prank: float, tt_mean: float) -> list[float]:
     return [value, value ** 2, proj / 10, sal / 1000, value * (sal <= 4500), ceil,
             ((tt if tt is not None else tt_mean) - tt_mean) / 5, (abs(sp) if sp is not None else 5) / 5,
             math.log1p(vrank), math.log1p(prank), float("C" in pos), float(bool(pos & {"PG", "SG", "G"}))]
+
+
+def _cap(own: np.ndarray, cap: float = CAP) -> np.ndarray:
+    """No player above `cap` %; the excess is spread over the others in proportion, so the slate still sums to 800%."""
+    own = own.copy()
+    for _ in range(50):
+        over = own > cap
+        if not over.any() or over.all():
+            break
+        extra = float((own[over] - cap).sum()); own[over] = cap
+        free = own < cap
+        own[free] += extra * own[free] / own[free].sum()
+    return own
 
 
 def predict(players: list[dict], model_path: str = _MODEL) -> list[float]:
@@ -52,7 +69,7 @@ def predict(players: list[dict], model_path: str = _MODEL) -> list[float]:
         X.append(_x(p, vrank, prank, tt_mean))
     s = ((np.array(X) - mu) / sd) @ w
     e = np.exp(s - s.max())
-    own = 800.0 * e / e.sum()
+    own = _cap(800.0 * e / e.sum())
     by_id = {id(p): float(o) for p, o in zip(live, own)}
     for p in players:
         p["own_pred"] = by_id.get(id(p), 0.0)

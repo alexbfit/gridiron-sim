@@ -72,3 +72,11 @@ def test_grade_without_dk(tmp_path, monkeypatch):
     monkeypatch.setattr(sg, "get_json", fake)
     res = sg.main(["--build", str(f), "--contest", "1"])
     assert res[0]["points"] == round(1.5 * 22.4 + 30 + 11 + 13 + 6 + 0, 2) and res[0]["place"] is None
+
+
+def test_draftkings_calls_use_the_403_retry(monkeypatch):
+    """The grader sent only the browser User-Agent, which DraftKings has refused from Actions since 12/15."""
+    import fetch_dk_salaries
+    seen = []
+    monkeypatch.setattr(fetch_dk_salaries, "fetch", lambda url, timeout=60: seen.append(url) or b'{"contestDetail": {"name": "x"}}')
+    assert sg.get_json(sg.DK_CONTEST.format(cid=1))["contestDetail"]["name"] == "x" and len(seen) == 1

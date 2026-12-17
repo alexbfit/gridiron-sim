@@ -1,71 +1,71 @@
 # NBA 2026-12-16 - props projections + 20 DK lineups
 
-- DK file: `DKSalaries_NBA_2026-12-16.csv` (423 rows, 12 games)
-- Sources: odds api 12 games / 72 credits (160 players), kalshi (165 players)
-- Projected: 301 players (0 full props, 161 partial, 140 fallback)
+- DK file: `DKSalaries_NBA_2026-12-16.csv` (70 rows, 2 games)
+- Sources: odds api 2 games / 12 credits (28 players), kalshi (178 players)
+- Projected: 48 players (0 full props, 28 partial, 20 fallback)
 - Builder: rank p98, game stack 3, max exposure 0.35, min uniq 3, 5000 sims, game-context correlation x0.0, ownership tie-break off
 
 ## Game lines
 
 | game | home spread | total |
 |---|---|---|
-| WAS@BOS | -11.5 | 217.5 |
-| LAC@CHA | -3.5 | 211.0 |
-| CLE@ORL | -2.5 | 219.5 |
-| PHX@DET | -5.0 | 215.0 |
-| GSW@IND | -4.5 | 228.5 |
-| DAL@BKN | 4.5 | 224.5 |
-| SAS@TOR | -3.5 | 217.5 |
-| UTA@CHI | 0.0 | 236.75 |
-| MIA@MEM | 1.5 | 226.5 |
-| NYK@NOP | 6.5 | 224.0 |
-| SAC@OKC | -14.0 | 224.75 |
-| MIL@HOU | -15.5 | 230.0 |
-| LAL@MIN | -3.5 | 224.0 |
+| GSW@IND | -10.5 | 231.5 |
+| CLE@ORL | 13.5 | 220.5 |
+| PHX@DET | 9.0 | 217.5 |
+| LAC@CHA | -7.5 | 200.5 |
+| WAS@BOS | -11.0 | 237.5 |
+| DAL@BKN | 8.5 | 215.25 |
+| SAS@TOR | 3.25 | 211.5 |
+| SAC@OKC | -13.5 | 227.75 |
+| UTA@CHI | -1.25 | 237.0 |
+| MIA@MEM | 3.5 | 229.5 |
+| NYK@NOP | 7.0 | 235.5 |
+| MIL@HOU | -16.0 | 231.5 |
+| LAL@MIN | 1.0 | 224.0 |
 
-- Double-double check vs Kalshi: 132 players, mean |dP| 0.022
+- Double-double check vs Kalshi: 22 players, mean |dP| 0.047
 
 ## Top projections
 
 | player | team | pos | salary | proj | p85 | p99 | P(DD) | value |
 |---|---|---|---|---|---|---|---|---|
-| Victor Wembanyama | SA | C/UTIL | 12000 | 60.4 | 75.5 | 98.5 | 0.691 | 5.04 |
-| Giannis Antetokounmpo | MIA | PF/F/UTIL | 11000 | 56.1 | 70.75 | 92.75 | 0.72 | 5.10 |
-| Jayson Tatum | BOS | SF/PF/F/UTIL | 10000 | 52.9 | 67.75 | 90.0 | 0.449 | 5.29 |
-| Cooper Flagg | DAL | PG/SF/F/G/UTIL | 10200 | 51.7 | 66.25 | 89.5 | 0.38 | 5.07 |
-| Scottie Barnes | TOR | PG/SF/F/G/UTIL | 9800 | 49.5 | 63.75 | 85.5 | 0.321 | 5.05 |
-| Alperen Sengun | HOU | PF/C/F/UTIL | 9500 | 48.6 | 63.25 | 84.25 | 0.576 | 5.12 |
-| Karl-Anthony Towns | NY | C/UTIL | 8700 | 47.9 | 61.5 | 82.75 | 0.752 | 5.51 |
-| Shai Gilgeous-Alexander | OKC | PG/G/UTIL | 10500 | 47.9 | 61.25 | 82.25 | 0.142 | 4.56 |
-| Jalen Brunson | NY | PG/G/UTIL | 8600 | 43.3 | 56.0 | 75.5 | 0.191 | 5.03 |
-| Anthony Davis | WAS | PF/C/F/UTIL | 9100 | 43.2 | 56.0 | 75.25 | 0.554 | 4.75 |
-| Darius Acuff Jr. | SAC | PG/SG/G/UTIL | 9200 | 41.9 | 54.5 | 74.25 | 0.225 | 4.56 |
-| Donovan Mitchell | CLE | SG/G/UTIL | 8800 | 41.3 | 53.75 | 73.25 | 0.087 | 4.69 |
-| Cedric Coward | MEM | SG/G/UTIL | 7400 | 41.3 | 54.0 | 74.5 | 0.307 | 5.58 |
-| Kevin Durant | HOU | SF/F/UTIL | 7700 | 40.6 | 53.0 | 72.75 | 0.137 | 5.28 |
-| Julius Randle | BKN | PF/F/UTIL | 7500 | 40.2 | 52.5 | 72.5 | 0.206 | 5.36 |
+| Luka Doncic | LAL | PG/G/UTIL | 11700 | 57.7 | 73.0 | 96.25 | 0.399 | 4.93 |
+| Alperen Sengun | HOU | PF/C/F/UTIL | 9500 | 49.5 | 64.25 | 85.75 | 0.578 | 5.21 |
+| Amen Thompson | HOU | PG/SG/G/UTIL | 7500 | 42.9 | 56.75 | 77.5 | 0.574 | 5.72 |
+| LaMelo Ball | MIN | PG/G/UTIL | 7900 | 40.2 | 53.0 | 73.25 | 0.233 | 5.09 |
+| Austin Reaves | LAL | PG/SG/G/UTIL | 8200 | 38.7 | 50.75 | 70.5 | 0.105 | 4.72 |
+| Kevin Durant | HOU | SF/F/UTIL | 7700 | 38.1 | 50.25 | 68.75 | 0.117 | 4.95 |
+| Tyler Herro | MIL | PG/SG/G/UTIL | 7700 | 36.1 | 47.75 | 66.0 | 0.088 | 4.69 |
+| Walker Kessler | LAL | C/UTIL | 7800 | 34.9 | 47.0 | 64.75 | 0.423 | 4.48 |
+| Jaden McDaniels | MIN | SF/PF/F/UTIL | 7600 | 34.5 | 46.0 | 64.25 | 0.141 | 4.54 |
+| Kel'el Ware | MIL | PF/C/F/UTIL | 6900 | 32.4 | 44.0 | 61.5 | 0.377 | 4.70 |
+| Rudy Gobert | MIN | C/UTIL | 6500 | 31.5 | 42.75 | 60.25 | 0.342 | 4.84 |
+| Ayo Dosunmu | MIN | SG/SF/F/G/UTIL | 8000 | 31.2 | 42.0 | 60.25 | 0.06 | 3.90 |
+| Ryan Rollins | MIL | PG/G/UTIL | 6200 | 29.8 | 40.5 | 58.5 | 0.083 | 4.81 |
+| Jonathan Kuminga | MIN | SF/PF/F/UTIL | 6700 | 28.9 | 39.25 | 56.25 | 0.097 | 4.31 |
+| Jabari Smith Jr. | HOU | SF/PF/F/UTIL | 6300 | 28.4 | 38.75 | 55.75 | 0.212 | 4.50 |
 
 ## Lineups
 
 ```
-#1   $50000  mean  270.0  p90  315.6  p98  350.9  own  147%  PG: Cam Spencer | SG: Cedric Coward | SF: Kevin Durant | PF: Jayson Tatum | C: Zach Edey | G: Payton Pritchard | F: Zaccharie Risacher | UTIL: Khaman Maluach
-#2   $50000  mean  270.4  p90  314.9  p98  349.2  own  140%  PG: Kyrie Irving | SG: Cedric Coward | SF: Tristan da Silva | PF: Julius Randle | C: Daniel Gafford | G: Cam Spencer | F: Derik Queen | UTIL: Payton Pritchard
-#3   $49900  mean  270.5  p90  317.6  p98  348.6  own  141%  PG: Keyonte George | SG: Cedric Coward | SF: Norman Powell | PF: Jayson Tatum | C: Jusuf Nurkic | G: Payton Pritchard | F: Jerami Grant | UTIL: Khaman Maluach
-#4   $50000  mean  270.7  p90  314.0  p98  348.5  own  145%  PG: Cam Spencer | SG: Cedric Coward | SF: Jayson Tatum | PF: Derik Queen | C: Goga Bitadze | G: Anthony Black | F: Tristan da Silva | UTIL: Payton Pritchard
-#5   $50000  mean  271.7  p90  314.9  p98  348.1  own  144%  PG: Cam Spencer | SG: Cedric Coward | SF: Tristan da Silva | PF: Giannis Antetokounmpo | C: Moussa Diabate | G: Payton Pritchard | F: Derik Queen | UTIL: Khaman Maluach
-#6   $50000  mean  270.1  p90  315.0  p98  348.0  own  136%  PG: Cam Spencer | SG: Cedric Coward | SF: Kevin Durant | PF: Alperen Sengun | C: Moussa Diabate | G: Payton Pritchard | F: Ousmane Dieng | UTIL: Khaman Maluach
-#7   $49800  mean  272.5  p90  317.9  p98  348.0  own  160%  PG: Cam Spencer | SG: Cedric Coward | SF: Jayson Tatum | PF: Julius Randle | C: Derik Queen | G: Payton Pritchard | F: Jerami Grant | UTIL: Khaman Maluach
-#8   $49900  mean  269.2  p90  310.2  p98  337.9  own  127%  PG: Coby White | SG: Cam Spencer | SF: Tristan da Silva | PF: Julius Randle | C: Karl-Anthony Towns | G: Jalen Suggs | F: Derik Queen | UTIL: Goga Bitadze
-#9   $50000  mean  268.7  p90  309.5  p98  338.2  own  116%  PG: Jalen Suggs | SG: Desmond Bane | SF: Tristan da Silva | PF: Julius Randle | C: Karl-Anthony Towns | G: Norman Powell | F: Aday Mara | UTIL: Khaman Maluach
-#10  $50000  mean  268.0  p90  310.8  p98  339.9  own  114%  PG: Jalen Suggs | SG: Coby White | SF: Jayson Tatum | PF: Tristan da Silva | C: Derik Queen | G: Anthony Black | F: Kevin Durant | UTIL: Khaman Maluach
-#11  $50000  mean  267.8  p90  309.1  p98  337.3  own  111%  PG: Jalen Suggs | SG: Norman Powell | SF: Kevin Durant | PF: Derik Queen | C: Karl-Anthony Towns | G: Anthony Black | F: Tristan da Silva | UTIL: Moussa Diabate
-#12  $50000  mean  266.2  p90  307.6  p98  335.4  own  113%  PG: Coby White | SG: Zaccharie Risacher | SF: Kevin Durant | PF: Julius Randle | C: Karl-Anthony Towns | G: Jalen Suggs | F: Jerami Grant | UTIL: Daniel Gafford
-#13  $49900  mean  265.6  p90  306.6  p98  336.1  own  106%  PG: Coby White | SG: Desmond Bane | SF: Jerami Grant | PF: Julius Randle | C: Karl-Anthony Towns | G: Jalen Suggs | F: Aday Mara | UTIL: Goga Bitadze
-#14  $50000  mean  265.6  p90  307.5  p98  333.6  own  102%  PG: Jalen Suggs | SG: Anthony Black | SF: Norman Powell | PF: Julius Randle | C: Karl-Anthony Towns | G: Aaron Nesmith | F: Aday Mara | UTIL: Goga Bitadze
-#15  $50000  mean  265.3  p90  306.8  p98  339.2  own   99%  PG: Keyonte George | SG: Desmond Bane | SF: Norman Powell | PF: Jerami Grant | C: Karl-Anthony Towns | G: Coby White | F: Aaron Nesmith | UTIL: Jusuf Nurkic
-#16  $50000  mean  263.5  p90  305.4  p98  335.7  own   85%  PG: Keyonte George | SG: Coby White | SF: Kevin Durant | PF: Jerami Grant | C: Jusuf Nurkic | G: Kyrie Irving | F: Norman Powell | UTIL: Moussa Diabate
-#17  $50000  mean  262.5  p90  306.2  p98  336.9  own   82%  PG: Keyonte George | SG: Norman Powell | SF: Aaron Nesmith | PF: Jayson Tatum | C: Daniel Gafford | G: Brandon Williams | F: Aday Mara | UTIL: Jusuf Nurkic
-#18  $50000  mean  261.8  p90  304.0  p98  332.5  own   81%  PG: Coby White | SG: Anthony Black | SF: Jayson Tatum | PF: Aday Mara | C: Moussa Diabate | G: Kevin Porter Jr. | F: Desmond Bane | UTIL: Goga Bitadze
-#19  $50000  mean  260.5  p90  303.2  p98  333.3  own   69%  PG: Anthony Black | SG: Desmond Bane | SF: Kevin Durant | PF: Alperen Sengun | C: Moussa Diabate | G: Brandon Williams | F: Aday Mara | UTIL: Goga Bitadze
-#20  $50000  mean  260.0  p90  302.1  p98  331.5  own   65%  PG: Keyonte George | SG: Desmond Bane | SF: Ajay Mitchell | PF: Alperen Sengun | C: Jusuf Nurkic | G: Anthony Black | F: Jerami Grant | UTIL: Goga Bitadze
+#1   $50000  mean  249.7  p90  297.5  p98  361.0  own  339%  PG: Ryan Rollins | SG: Amen Thompson | SF: Kevin Durant | PF: Jabari Smith Jr. | C: Alperen Sengun | G: Brayden Burries | F: Ousmane Dieng | UTIL: Sandro Mamukelashvili
+#2   $50000  mean  246.3  p90  291.8  p98  355.9  own  298%  PG: Tyler Herro | SG: Amen Thompson | SF: Tari Eason | PF: Kel'el Ware | C: Alperen Sengun | G: Brayden Burries | F: Ousmane Dieng | UTIL: Joan Beringer
+#3   $50000  mean  252.0  p90  298.2  p98  355.5  own  316%  PG: Ryan Rollins | SG: Amen Thompson | SF: Ousmane Dieng | PF: Alperen Sengun | C: Kel'el Ware | G: Brayden Burries | F: Trey Lyles | UTIL: Rudy Gobert
+#4   $50000  mean  247.4  p90  293.7  p98  354.7  own  320%  PG: Amen Thompson | SG: Tyler Herro | SF: Kevin Durant | PF: Trey Lyles | C: Alperen Sengun | G: Ryan Rollins | F: Ousmane Dieng | UTIL: Ziaire Williams
+#5   $49900  mean  244.4  p90  291.9  p98  351.4  own  310%  PG: Ryan Rollins | SG: Amen Thompson | SF: Kevin Durant | PF: Kel'el Ware | C: Alperen Sengun | G: Marcus Smart | F: Jake LaRavia | UTIL: Ousmane Dieng
+#6   $50000  mean  244.5  p90  289.3  p98  347.8  own  295%  PG: Ryan Rollins | SG: Amen Thompson | SF: Kevin Durant | PF: Alperen Sengun | C: Joan Beringer | G: Fred VanVleet | F: Ziaire Williams | UTIL: Brayden Burries
+#7   $50000  mean  247.9  p90  293.5  p98  346.1  own  321%  PG: Amen Thompson | SG: Austin Reaves | SF: Kevin Durant | PF: Kel'el Ware | C: Joan Beringer | G: Ryan Rollins | F: Ousmane Dieng | UTIL: Brayden Burries
+#8   $50000  mean  244.7  p90  289.1  p98  326.1  own  297%  PG: LaMelo Ball | SG: Tyler Herro | SF: Ousmane Dieng | PF: Alperen Sengun | C: Rudy Gobert | G: Ryan Rollins | F: Trey Lyles | UTIL: Joan Beringer
+#9   $50000  mean  238.2  p90  280.6  p98  316.3  own  269%  PG: LaMelo Ball | SG: Tyler Herro | SF: Kevin Durant | PF: Kel'el Ware | C: Rudy Gobert | G: Brayden Burries | F: Trey Lyles | UTIL: Sandro Mamukelashvili
+#10  $50000  mean  236.5  p90  277.9  p98  311.9  own  271%  PG: LaMelo Ball | SG: Austin Reaves | SF: Kevin Durant | PF: Jabari Smith Jr. | C: Rudy Gobert | G: Brayden Burries | F: Trey Lyles | UTIL: Caris LeVert
+#11  $50000  mean  232.5  p90  273.5  p98  306.8  own  218%  PG: LaMelo Ball | SG: Austin Reaves | SF: Jabari Smith Jr. | PF: Kel'el Ware | C: Rudy Gobert | G: Fred VanVleet | F: Trey Lyles | UTIL: Marcus Smart
+#12  $50000  mean  232.7  p90  275.3  p98  307.1  own  209%  PG: LaMelo Ball | SG: Tyler Herro | SF: Jonathan Kuminga | PF: Kel'el Ware | C: Rudy Gobert | G: Fred VanVleet | F: Trey Lyles | UTIL: Joan Beringer
+#13  $49800  mean  229.0  p90  271.3  p98  304.5  own  208%  PG: LaMelo Ball | SG: Tyler Herro | SF: Jabari Smith Jr. | PF: Jaden McDaniels | C: Rudy Gobert | G: Fred VanVleet | F: Caris LeVert | UTIL: Joan Beringer
+#14  $50000  mean  226.7  p90  267.3  p98  300.7  own  205%  PG: LaMelo Ball | SG: Austin Reaves | SF: Jaden McDaniels | PF: Jabari Smith Jr. | C: Joan Beringer | G: Tyler Herro | F: Matisse Thybulle | UTIL: Reed Sheppard
+#15  $50000  mean  222.2  p90  261.2  p98  292.8  own  180%  PG: Luka Doncic | SG: Austin Reaves | SF: Tari Eason | PF: Jaden McDaniels | C: Pete Nance | G: Fred VanVleet | F: Caris LeVert | UTIL: Marcus Smart
+#16  $49900  mean  222.9  p90  262.1  p98  291.2  own  180%  PG: Luka Doncic | SG: Austin Reaves | SF: Jabari Smith Jr. | PF: Jonathan Kuminga | C: Pete Nance | G: Fred VanVleet | F: Caris LeVert | UTIL: Sandro Mamukelashvili
+#17  $49900  mean  221.5  p90  260.2  p98  291.7  own  178%  PG: Luka Doncic | SG: Austin Reaves | SF: Jaden McDaniels | PF: Jabari Smith Jr. | C: Pete Nance | G: Marcus Smart | F: Matisse Thybulle | UTIL: Reed Sheppard
+#18  $50000  mean  218.9  p90  258.9  p98  291.9  own  158%  PG: Luka Doncic | SG: Marcus Smart | SF: Jaden McDaniels | PF: Tari Eason | C: Walker Kessler | G: Fred VanVleet | F: Matisse Thybulle | UTIL: Reed Sheppard
+#19  $50000  mean  218.2  p90  257.0  p98  296.5  own  154%  PG: Luka Doncic | SG: Reed Sheppard | SF: Jonathan Kuminga | PF: Jaden McDaniels | C: Walker Kessler | G: Caris LeVert | F: Tari Eason | UTIL: Sandro Mamukelashvili
+#20  $49800  mean  217.1  p90  256.9  p98  301.7  own  151%  PG: Luka Doncic | SG: Marcus Smart | SF: Jonathan Kuminga | PF: Jaden McDaniels | C: Walker Kessler | G: Caris LeVert | F: Jake LaRavia | UTIL: Pete Nance
 ```
