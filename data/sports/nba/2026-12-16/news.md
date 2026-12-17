@@ -112,3 +112,20 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:00 PM Dylan Harper (SAS) starting: '' -> 'Starter'
 - 07:00 PM Devin Vassell (SAS) starting: '' -> 'Starter'
 - 07:00 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
+- 07:11 PM Scottie Barnes (TOR) starting: '' -> 'Starter'
+- 07:11 PM RJ Barrett (TOR) starting: '' -> 'Starter'
+- 07:11 PM Immanuel Quickley (TOR) starting: '' -> 'Starter'
+- 07:11 PM Jakob Poeltl (TOR) starting: '' -> 'Starter'
+- 07:11 PM Payton Pritchard (BOS) status: '' -> 'OUT' **OUT** (P(play) ~0.04)
+- 07:11 PM Allen Graves (TOR) starting: '' -> 'Starter'
+- 07:11 PM Quinten Post (MEM) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+  - re-projection: Isaiah Stewart +1.0, Zach Edey +0.8, Javon Small +0.7, Cedric Coward +0.5
+  - re-projection: Mike Conley +11.1, Devin Carter +10.7, Ron Harper Jr. +10.5, Jordan Walsh +9.3
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> game already locked
+    - lineup 2 UTIL: Payton Pritchard -> game already locked
+    - lineup 3 G: Payton Pritchard -> game already locked
+    - lineup 4 UTIL: Payton Pritchard -> game already locked
+    - lineup 5 G: Payton Pritchard -> game already locked
+    - lineup 6 G: Payton Pritchard -> game already locked
+    - lineup 7 G: Payton Pritchard -> game already locked
