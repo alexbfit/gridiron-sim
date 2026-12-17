@@ -103,7 +103,12 @@ jobs:
       - name: Download DraftKings Showdown salaries
         run: |
           F="$RUNNER_TEMP/DKSalaries_sd_${GROUP}.csv"
-          curl -sSf -A "Mozilla/5.0" "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=96&draftGroupId=${GROUP}" -o "$F"
+          # through fetch_dk_salaries.fetch (retries DK's 403 with the plain UA, PR 74); the old curl "Mozilla/5.0" UA gets 403
+          python - "$GROUP" "$F" <<'PY'
+          import sys; sys.path.insert(0, "jobs")
+          from fetch_dk_salaries import fetch
+          open(sys.argv[2], "wb").write(fetch(f"https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=96&draftGroupId={sys.argv[1]}"))
+          PY
           head -1 "$F" | sed 's/^\xEF\xBB\xBF//' | grep -q '^Position,' || { echo "unexpected CSV header:"; head -2 "$F"; exit 1; }
           grep -q ',CPT,' "$F" || { echo "no CPT rows: not a Showdown draft group (use side-slate)"; exit 1; }
           python - "$F" "$RUNNER_TEMP/flex.csv" <<'PY'
