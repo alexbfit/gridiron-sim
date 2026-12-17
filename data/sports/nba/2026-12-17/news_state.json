@@ -125,7 +125,7 @@
 "45380023": {
 "name": "Jrue Holiday",
 "team": "POR",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45380028": {
@@ -431,7 +431,7 @@
 "45380204": {
 "name": "Labaron Philon Jr.",
 "team": "PHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45380197": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-17T17:20:55.597587-05:00",
+"checked": "2026-12-17T17:31:01.983657-05:00",
 "source": "dk"
 }
