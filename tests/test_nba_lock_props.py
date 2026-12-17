@@ -22,7 +22,7 @@ def test_snapshot_only_inside_window_once_and_respects_credits(tmp_path, monkeyp
     assert tip is not None
     calls = []
 
-    def fake_run(dk, out, date=None, log=print):
+    def fake_run(dk, out, date=None, log=print, keep_no_props=None):
         calls.append(out)
         Path(out).write_text("name,proj,source\n" + "".join(f"P{i},{12 + i},props_nba\n" for i in range(10)))
         return {"games": 3}
@@ -53,3 +53,55 @@ def test_grade_compares_both_pulls_to_actuals(tmp_path, monkeypatch):
     assert r["mae_lock"] < r["mae_3pm"] and r["sp_lock"] > r["sp_3pm"]
     out = list(csv.DictReader(open(tmp_path / "lock_grade.csv")))
     assert out[0]["date"] == "2026-10-21" and list(out[0]) == lp.GRADE_HEADER
+
+
+def test_rebuild_drops_players_out_now_and_reports_changes(tmp_path, monkeypatch):
+    folder = _slate(tmp_path, monkeypatch)
+    dk = list(csv.DictReader(open(folder / "DKSalaries_NBA_2026-10-21.csv", encoding="utf-8-sig")))
+    ids = [r["ID"] for r in dk]
+    (folder / "lineups.csv").write_text("PG,SG,SF,PF,C,G,F,UTIL\n" + ",".join(ids[:8]) + "\n" + ",".join(ids[1:9]) + "\n")
+    (folder / "lock").mkdir()
+    (folder / "lock" / "projections.csv").write_text("name,proj,source\n" + "".join(f"{r['Name']},{20 + i},props_nba\n" for i, r in enumerate(dk)))
+    (folder / "lock" / "projections_info.json").write_text(json.dumps({"games": 3, "min_before_tip": 45.0}))
+    out1, out2 = dk[0]["Name"], dk[1]["Name"]
+    (folder / "news_state.json").write_text(json.dumps({"players": {ids[0]: {"name": out1, "status": "OUT"}, ids[2]: {"name": dk[2]["Name"], "status": "Q"}}}))
+    (folder / "feeds_log.csv").write_text("at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts\n"
+                                         f"x,nba_lineups,g,T,{out2},1,Expected,Inactive,0,x\n")
+    seen = {}
+
+    def fake_build(dk_csv, proj, out_dir, a, log, lines=None):
+        seen["exclude"], seen["rank"] = a.exclude, a.rank
+        (out_dir / "lineups.csv").write_text("PG,SG,SF,PF,C,G,F,UTIL\n" + ",".join(ids[1:9]) + "\n" + ",".join(ids[2:10]) + "\n")
+        return out_dir / "lineups.csv", ""
+    quiet = lambda *a: None
+    assert lp.rebuild("2026-10-21", log=quiet, build=fake_build) == "built"
+    assert sorted(seen["exclude"]) == sorted([out1, out2])          # DK OUT + NBA.com inactive; Q stays in
+    assert seen["rank"] == "p98"
+    readme = (folder / "lock" / "README.md").read_text()
+    assert "1 of 2 lineups differ" in readme and f"{out1}: -1" in readme
+    assert "NEAR-LOCK REBUILD" in (folder / "news.md").read_text()
+    assert (folder / "lineups.csv").read_text().count("\n") == 3                   # 3 PM set untouched
+    assert lp.rebuild("2026-10-21", log=quiet, build=fake_build) == "exists"
+
+
+def test_starters_now_reads_feeds_and_dk_status(tmp_path):
+    (tmp_path / "feeds_log.csv").write_text("at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts\n"
+                                           "1,nba_lineups,g,SAS,Victor Wembanyama,1,Expected,Active,0,x\n"
+                                           "2,nba_lineups,g,SAS,Victor Wembanyama,1,Confirmed,Active,1,x\n"
+                                           "2,nba_lineups,g,SAS,Dylan Harper,2,Expected,Active,1,x\n"
+                                           "2,nba_lineups,g,SAS,Bench Guy,3,Expected,Active,0,x\n"
+                                           "2,espn_starters,g,SAS,Other,4,,,1,x\n")
+    (tmp_path / "news_state.json").write_text(json.dumps({"players": {"1": {"name": "Victor Wembanyama", "status": ""}, "2": {"name": "Dylan Harper", "status": "Q"}}}))
+    assert lp.starters_now(tmp_path) == {lp._nm("Victor Wembanyama")}
+
+
+def test_keep_no_props_exempts_late_cleared_star():
+    from sports import props_nba as pn
+    gi = "AAA@BBB 12/17/2026 07:00PM ET"
+    mk = lambda n, sal: {"Name": n, "TeamAbbrev": "AAA", "Salary": str(sal), "Game Info": gi, "Roster Position": "C/UTIL"}
+    dk = [mk("Star Propped", 9000), mk("Late Star", 11800)]
+    fb = {pn.norm_name(r["Name"]): 18.0 for r in dk}
+    rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb)
+    assert "Late Star" not in [r[0] for r in rows]
+    rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb, keep_no_props={pn.norm_name("Late Star")})
+    assert "Late Star" in [r[0] for r in rows] and not st["no_props_dropped"]
