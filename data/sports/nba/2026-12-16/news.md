@@ -226,3 +226,16 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+- 08:10 PM Tyler Herro (MIL) starting: '' -> 'Starter'
+- 08:10 PM Kel'el Ware (MIL) starting: '' -> 'Starter'
+- 08:10 PM Ryan Rollins (MIL) starting: '' -> 'Starter'
+- 08:10 PM Pete Nance (MIL) starting: '' -> 'Starter'
+- 08:10 PM Caris LeVert (MIL) starting: '' -> 'Starter'
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 2 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 3 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 4 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)

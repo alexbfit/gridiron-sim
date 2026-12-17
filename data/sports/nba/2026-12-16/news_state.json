@@ -180,7 +180,7 @@
 "name": "Tyler Herro",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353325": {
 "name": "Pascal Siakam",
@@ -276,7 +276,7 @@
 "name": "Kel'el Ware",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353377": {
 "name": "Trae Young",
@@ -480,7 +480,7 @@
 "name": "Ryan Rollins",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353498": {
 "name": "Jakob Poeltl",
@@ -1176,7 +1176,7 @@
 "name": "Pete Nance",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353905": {
 "name": "Bobby Portis",
@@ -1278,7 +1278,7 @@
 "name": "Caris LeVert",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353963": {
 "name": "Steven Adams",
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T20:00:55.498210-05:00",
+"checked": "2026-12-16T20:10:48.248432-05:00",
 "source": "dk"
 }
