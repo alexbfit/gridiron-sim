@@ -195,3 +195,33 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
     - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
     - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 06:41 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 06:41 PM Deni Avdija (POR) starting: '' -> 'Starter'
+- 06:41 PM Joel Embiid (PHI) starting: '' -> 'Starter'
+- 06:41 PM Tyrese Maxey (PHI) starting: '' -> 'Starter'
+- 06:41 PM Pascal Siakam (IND) starting: '' -> 'Starter'
+- 06:41 PM LeBron James (PHI) starting: '' -> 'Starter'
+- 06:41 PM Jaylen Brown (PHI) starting: '' -> 'Starter'
+- 06:41 PM Donovan Clingan (POR) starting: '' -> 'Starter'
+- 06:41 PM Ja Morant (POR) starting: '' -> 'Starter'
+- 06:41 PM Ivica Zubac (IND) starting: '' -> 'Starter'
+- 06:41 PM Andrew Nembhard (IND) starting: '' -> 'Starter'
+- 06:41 PM VJ Edgecombe (PHI) starting: '' -> 'Starter'
+- 06:41 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 06:41 PM Toumani Camara (POR) starting: '' -> 'Starter'
+- 06:41 PM Aaron Nesmith (IND) starting: '' -> 'Starter'
+- 06:41 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+- 06:41 PM Zaccharie Risacher (DAL) starting: '' -> 'Starter'
+- 06:41 PM Jayson Kent (POR) starting: '' -> 'Starter'
+- 06:41 PM Morez Johnson (DAL) starting: '' -> 'Starter'
+- 06:41 PM Braden Smith (IND) starting: '' -> 'Starter'
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)

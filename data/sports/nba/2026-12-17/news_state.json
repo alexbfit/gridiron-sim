@@ -12,13 +12,13 @@
 "name": "Cooper Flagg",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379965": {
 "name": "Deni Avdija",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379969": {
 "name": "Jalen Johnson",
@@ -30,7 +30,7 @@
 "name": "Joel Embiid",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379974": {
 "name": "Jamal Murray",
@@ -42,7 +42,7 @@
 "name": "Tyrese Maxey",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379980": {
 "name": "Tyrese Haliburton",
@@ -60,25 +60,25 @@
 "name": "Pascal Siakam",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379991": {
 "name": "LeBron James",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379994": {
 "name": "Jaylen Brown",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379999": {
 "name": "Donovan Clingan",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380001": {
 "name": "Nickeil Alexander-Walker",
@@ -96,7 +96,7 @@
 "name": "Ja Morant",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380012": {
 "name": "Onyeka Okongwu",
@@ -108,13 +108,13 @@
 "name": "Ivica Zubac",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380016": {
 "name": "Andrew Nembhard",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380020": {
 "name": "Damian Lillard",
@@ -132,13 +132,13 @@
 "name": "VJ Edgecombe",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380032": {
 "name": "Daniel Gafford",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380034": {
 "name": "Aaron Wiggins",
@@ -162,7 +162,7 @@
 "name": "Toumani Camara",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380046": {
 "name": "Scoot Henderson",
@@ -198,7 +198,7 @@
 "name": "Aaron Nesmith",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380072": {
 "name": "Cameron Johnson",
@@ -240,7 +240,7 @@
 "name": "Caleb Martin",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380096": {
 "name": "Dominick Barlow",
@@ -270,7 +270,7 @@
 "name": "Zaccharie Risacher",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380116": {
 "name": "Zuby Ejiofor",
@@ -288,7 +288,7 @@
 "name": "Jayson Kent",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380124": {
 "name": "DeMar DeRozan",
@@ -318,13 +318,13 @@
 "name": "Morez Johnson",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380148": {
 "name": "Braden Smith",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380152": {
 "name": "Jock Landale",
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-17T18:31:07.930278-05:00",
+"checked": "2026-12-17T18:41:05.838208-05:00",
 "source": "dk"
 }
