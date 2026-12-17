@@ -1,0 +1,48 @@
+url,https://www.fantasyalarm.com/articles/nfl/dfs-ownership-breakdown/nfl-dfs-ownership-leverage-week-15-2026-best-chalk-contrarian-plays/200135
+fetched_utc,2026-12-17T20:01Z
+published,"Dec 17, 2026"
+
+table 1
+Player,Pos,Team,DK Salary,DK Own%,FD Salary,FD Own%
+Blake Corum,RB,LAR,"$7,000",34.5%,"$7,800",40.0%
+Ja'Marr Chase,WR,CIN,"$8,100",33.6%,"$9,200",28.8%
+Carnell Tate,WR,TEN,"$6,900",24.6%,"$7,200",29.8%
+Jonathan Taylor,RB,IND,"$7,300",23.7%,"$8,300",19.8%
+Harrison Wallace III,WR,ARI,"$4,300",23.0%,"$5,800",7.4%
+Joe Burrow,QB,CIN,"$7,200",22.5%,"$8,500",30.4%
+Josh Jacobs,RB,GB,"$6,300",21.5%,"$7,000",23.2%
+Tony Pollard,RB,TEN,"$7,200",18.5%,"$7,600",24.4%
+Drake London,WR,ATL,"$6,500",18.3%,"$7,300",14.8%
+Sean Tucker,RB,TB,"$4,200",16.8%,"$4,700",19.7%
+Bijan Robinson,RB,ATL,"$7,700",16.7%,"$8,500",15.7%
+Chuba Hubbard,RB,CAR,"$8,000",16.2%,"$8,600",22.0%
+Matthew Golden,WR,GB,"$7,600",15.8%,"$7,900",21.2%
+Jaylen Warren,RB,PIT,"$6,100",15.6%,"$7,200",11.3%
+CeeDee Lamb,WR,DAL,"$8,800",15.0%,"$8,700",25.2%
+Tyler Warren,TE,IND,"$4,300",14.8%,"$5,300",11.6%
+Jordan Love,QB,GB,"$6,000",14.7%,"$8,000",10.6%
+Tetairoa McMillan,WR,CAR,"$6,400",13.5%,"$7,400",11.6%
+Chase Brown,RB,CIN,"$6,600",13.3%,"$7,100",15.5%
+Josh Williams,RB,TB,"$4,000",13.2%,"$4,000",26.8%
+Konata Mumpfield,WR,LAR,"$4,600",12.8%,"$5,900",8.3%
+
+table 2
+Player,Pos,Team,DK Salary,DK Own%,Pos Rank,FD Own%
+Bryce Young,QB,CAR,"$6,300",5.2%,QB6,7.2%
+Matthew Stafford,QB,LAR,"$5,700",5.2%,QB5,4.9%
+Jonah Coleman,RB,DEN,"$6,700",6.3%,RB15,9.2%
+Tyler Allgeier,RB,ARI,"$5,100",2.6%,RB19,2.0%
+Pat Bryant,WR,DEN,"$5,300",3.0%,WR27,1.8%
+Jalen Coker,WR,CAR,"$5,400",7.5%,WR14,9.2%
+Pat Freiermuth,TE,PIT,"$3,700",2.0%,TE13,1.6%
+Trey McBride,TE,ARI,"$6,800",5.3%,TE8,14.8%
+Broncos DST,DST,DEN,"$3,500",3.1%,DST9,2.9%
+Commanders DST,DST,WAS,"$3,200",4.3%,DST8,9.0%
+
+table 3
+Higher-Owned (A),Sal,Own%,Leverage Play (B),Sal,Own%
+"Joe Burrow (QB, DK)","$7,200",22.5%,Bryce Young,"$6,300",5.2%
+"Tony Pollard (RB, DK)","$7,200",18.5%,Jonah Coleman,"$6,700",6.3%
+"Harrison Wallace III (WR, DK)","$4,300",23.0%,Pat Bryant,"$5,300",3.0%
+"Tyler Warren (TE, DK)","$4,300",14.8%,Pat Freiermuth,"$3,700",2.0%
+"Buccaneers DST (DST, DK)","$3,400",12.3%,Broncos DST,"$3,500",3.1%
