@@ -125,3 +125,62 @@ def test_save_sends_uniform_rows_and_keeps_state():
     assert len({tuple(sorted(r)) for r in sent}) == 1
     assert sent[0]["heals_since_ok"] == 1 and sent[0]["last_heal_at"].startswith("2026-12-12T05:00")
     assert sent[1]["heals_since_ok"] == 0
+
+
+def test_injuries_are_fresh_when_the_refresh_ran_even_if_no_row_changed():
+    """injury_reports.updated_at only moves when a status changes. Friday 8:30 PM: the last change was the 5 AM ingest
+    (15.5 h ago) but the 6:30 PM refresh ran cleanly, so nothing is stale and nobody is paged."""
+    now = at("2026-12-11T20:30")
+    rest = nfl_rest("2026-12-11T23:35:00+00:00", 0, "2026-12-11T10:00:00+00:00")
+    rest.t["games"] = [dict(g, gameday="2026-12-13", lines_updated_at="2026-12-11T23:35:00+00:00") for g in rest.t["games"]]
+    stale = {c.key: c for c in fr.nfl_checks(rest, now, 5000)}["nfl.injuries"]
+    assert stale.status == "stale"                                   # no run logged: the old reading
+    rest.t["task_runs"] = [{"task": "gameday-refresh", "status": "ok", "summary": "all steps ok (workflow_dispatch)",
+                            "started_at": "2026-12-11T23:30:10+00:00"}]
+    assert {c.key: c for c in fr.nfl_checks(rest, now, 5000)}["nfl.injuries"].status == "ok"
+    # a run whose injury steps soft-failed does not count; one that only failed to publish the edges file does
+    rest.t["task_runs"] = [{"task": "gameday-refresh", "status": "warn", "summary": "soft-failed: ingest inactives (schedule)",
+                            "started_at": "2026-12-11T23:30:10+00:00"}]
+    assert {c.key: c for c in fr.nfl_checks(rest, now, 5000)}["nfl.injuries"].status == "stale"
+    rest.t["task_runs"] = [{"task": "gameday-refresh", "status": "failed", "summary": "job failure - soft-failed: edges-publish (workflow_dispatch)",
+                            "started_at": "2026-12-11T23:30:10+00:00"}]
+    assert {c.key: c for c in fr.nfl_checks(rest, now, 5000)}["nfl.injuries"].status == "ok"
+
+
+def test_no_refresh_is_started_under_the_1140_rebuild():
+    assert fr.decide(chk(), None, at("2026-12-20T11:45"), 5000)[0] == "blocked"
+    assert fr.decide(chk(), None, at("2026-12-20T12:10"), 5000)[0] == "blocked"
+    assert fr.decide(chk(), None, at("2026-12-20T10:30"), 5000)[0] == "heal"
+    assert fr.decide(chk(), None, at("2026-12-19T11:45"), 5000)[0] == "heal"      # Saturday
+
+
+def test_a_failed_dispatch_is_not_counted_as_a_refresh(monkeypatch):
+    """Two GitHub API errors used to use up both refreshes and page Alex with nothing refreshed."""
+    now = at("2026-12-12T12:00")
+    saved = []
+
+    class GH:
+        def __init__(self, dry=False): pass
+        def runs_since(self, *a): return [1]
+        def dispatch(self, wf, inputs=None): return GH.ok
+        def alert(self, body): saved.append(("alert", body))
+
+    class St:
+        def __init__(self, rest, dry=False): pass
+        def load(self): return {}
+        def own_dispatches(self, since): return []
+        def log(self, *a): saved.append(("log",) + a)
+        def save(self, rows, prev=None): saved.append(("rows", {r["key"]: r for r in rows}))
+
+    monkeypatch.setattr(fr, "GitHub", GH); monkeypatch.setattr(fr, "Store", St); monkeypatch.setattr(fr, "Rest", lambda: None)
+    monkeypatch.setattr(fr, "odds_credits", lambda: 5000)
+    monkeypatch.setattr(fr, "collect", lambda rest, now, credits=None: [chk()])
+    GH.ok = False
+    fr.tick(now=now)
+    row = saved[-1][1][chk().key]
+    assert "heals_since_ok" not in row and "last_heal_at" not in row and "FAILED" in row["last_action"]
+    assert not any(s[0] == "log" for s in saved)
+    saved.clear(); GH.ok = True
+    fr.tick(now=now)
+    row = saved[-1][1][chk().key]
+    assert row["heals_since_ok"] == 1 and row["last_heal_at"]
