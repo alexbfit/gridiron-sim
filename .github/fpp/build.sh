@@ -1,5 +1,5 @@
 set -u
-python .github/fpp/st2.py; exit 0
+python .github/fpp/act.py; curl -s "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261216" | python -c "import json,sys;[print("GAME",e["shortName"],e["status"]["type"]["shortDetail"]) for e in json.load(sys.stdin)["events"]]"; exit 0
 O="$RUNNER_TEMP/out"; mkdir -p "$O"
 DK="$O/dk.csv"
 python .github/fpp/status.py "$DK" || true
