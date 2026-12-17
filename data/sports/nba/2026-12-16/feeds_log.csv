@@ -925,3 +925,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-17T02:01Z,nba_lineups,0022600380,MIN,Jaden McDaniels,1630183,Confirmed,Active,0,2026-12-16T20:34:00
 2026-12-17T02:01Z,nba_lineups,0022600380,MIN,Jonathan Kuminga,1630228,Confirmed,Active,0,2026-12-16T20:34:00
 2026-12-17T02:01Z,nba_lineups,0022600380,MIN,Ayo Dosunmu,1630245,Confirmed,Active,0,2026-12-16T20:34:00
+2026-12-17T02:10Z,nba_lineups,0022600380,LAL,Austin Reaves,1630559,Confirmed,Active,1,2026-12-16T21:04:00
+2026-12-17T02:10Z,nba_lineups,0022600380,LAL,Matisse Thybulle,1629680,Confirmed,Active,1,2026-12-16T21:04:00
+2026-12-17T02:10Z,nba_lineups,0022600380,LAL,Luka Dončić,1629029,Confirmed,Active,1,2026-12-16T21:04:00
+2026-12-17T02:10Z,nba_lineups,0022600380,LAL,Jake LaRavia,1631222,Confirmed,Active,1,2026-12-16T21:04:00
+2026-12-17T02:10Z,nba_lineups,0022600380,LAL,Walker Kessler,1631117,Confirmed,Active,1,2026-12-16T21:04:00
+2026-12-17T02:10Z,nba_lineups,0022600380,MIN,Ayo Dosunmu,1630245,Confirmed,Active,1,2026-12-16T21:04:00
+2026-12-17T02:10Z,nba_lineups,0022600380,MIN,Jaden McDaniels,1630183,Confirmed,Active,1,2026-12-16T21:04:00
+2026-12-17T02:10Z,nba_lineups,0022600380,MIN,LaMelo Ball,1630163,Confirmed,Active,1,2026-12-16T21:04:00
+2026-12-17T02:10Z,nba_lineups,0022600380,MIN,Jonathan Kuminga,1630228,Confirmed,Active,1,2026-12-16T21:04:00
+2026-12-17T02:10Z,nba_lineups,0022600380,MIN,Rudy Gobert,203497,Confirmed,Active,1,2026-12-16T21:04:00
