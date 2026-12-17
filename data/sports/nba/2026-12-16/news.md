@@ -290,3 +290,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 09:50 PM Tristan Vukcevic (WAS) status: 'OUT' -> ''
 - 09:50 PM Justin Champagnie (WAS) status: 'OUT' -> ''
 - 09:50 PM Jamir Watkins (WAS) status: 'OUT' -> ''
+- 10:00 PM Jamison Battle (TOR) status: 'OUT' -> ''
+- 10:00 PM Tobias Harris (SAS) status: 'OUT' -> ''

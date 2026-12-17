@@ -881,7 +881,7 @@
 "45353735": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353739": {
@@ -1085,7 +1085,7 @@
 "45353852": {
 "name": "Tobias Harris",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353855": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T21:50:55.711547-05:00",
+"checked": "2026-12-16T22:00:46.373378-05:00",
 "source": "dk"
 }
