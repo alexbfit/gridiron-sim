@@ -37,6 +37,30 @@ def _conn():
     return url, key
 
 
+TASK_KEY_FILE = "/mnt/project-files/.keys/gs_task_key"       # same as common.TASK_KEY_FILE (this file stays stdlib-only)
+
+
+def task_key():
+    k = (os.environ.get("GS_TASK_KEY") or "").strip()
+    if k:
+        return k
+    try:
+        with open(os.environ.get("GS_TASK_KEY_FILE") or TASK_KEY_FILE) as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
+def _headers(key):
+    """With the public key, log_task_run also needs the private task key (supabase/pending/023_task_gate.sql)."""
+    h = {"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"}
+    if not os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
+        tk = task_key()
+        if tk:
+            h["x-task-key"] = tk
+    return h
+
+
 def default_run_id():
     if os.environ.get("GITHUB_RUN_ID"):
         return f"gh-{os.environ['GITHUB_RUN_ID']}-{os.environ.get('GITHUB_RUN_ATTEMPT', '1')}"
@@ -58,14 +82,16 @@ def log(task, status, summary=None, details=None, run_id=None, source=None, stri
                        "p_summary": (summary or None) and str(summary)[:500], "p_details": details,
                        "p_source": source or default_source()}).encode()
     req = urllib.request.Request(f"{url}/rest/v1/rpc/log_task_run", data=body, method="POST",
-                                 headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+                                 headers=_headers(key))
     try:
         with urllib.request.urlopen(req, timeout=20) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         msg = e.read().decode(errors="replace")[:300]
         note = ("task_runs / log_task_run not found — run supabase/pending/017_task_runs.sql"
-                if e.code == 404 or "log_task_run" in msg and "does not exist" in msg else f"HTTP {e.code}: {msg}")
+                if e.code == 404 or "log_task_run" in msg and "does not exist" in msg
+                else "refused: no task key (set GS_TASK_KEY or mount the project key file; supabase/pending/023_task_gate.sql)"
+                if "task key" in msg else f"HTTP {e.code}: {msg}")
     except Exception as e:                                   # network, DNS, timeout
         note = str(e)
     print(f"(run log not written for {task}: {note})", file=sys.stderr)

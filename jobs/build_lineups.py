@@ -10,7 +10,8 @@ built (and reviewed) without a browser. Reads the slate board + sim matrix with 
   python jobs/build_lineups.py --contest gpp --n 50 --objective ev --exposure "Trey McBride=10" --exposure "Bijan Robinson=0"
       (a stand: force >= 10% of lineups to hold McBride; 0 = fade. Prints a leverage table = exposure - projected ownership.)
 
-Env: SUPABASE_URL + SUPABASE_ANON_KEY (read-only is enough; --save goes through the save_lineups RPC).
+Env: SUPABASE_URL + SUPABASE_ANON_KEY (read-only is enough; --save goes through the save_lineups RPC, which with the
+public key also needs the task key: GS_TASK_KEY or the project key file, see common.task_key).
 Objective / rules mirror web/lineups.js:
   cash: 0.8*proj + 0.2*floor        gpp: 0.6*proj + 0.4*p85 - fade*0.06*own + jitter
   DK: 1 QB, 2-3 RB, 3-4 WR, 1-2 TE, 1 DST, 9 total, <= $50k, players from >= 2 games, max N per team
@@ -1226,7 +1227,7 @@ def main():
                                             "p_lineups": payload, "p_replace": not args.append}).execute().data
             print(f"saved {n} {args.contest} lineups to slate_lineups ({args.source}) — scored automatically after the games", file=sys.stderr)
         except Exception as e:
-            print(f"save failed: {e}", file=sys.stderr)
+            print(f"save failed: {e}" + (" (no task key: set GS_TASK_KEY or run where the project key file is mounted, or use the service key)" if "task key" in str(e) else ""), file=sys.stderr)
             sys.exit(2)
 
 

@@ -187,6 +187,62 @@ def test_runlog_payload_and_run_id(monkeypatch):
     assert sent[-1][1]["p_run_id"] == "gh-123-1" and sent[-1][1]["p_source"] == "github"
 
 
+def test_runlog_sends_the_task_key_only_with_the_public_key(monkeypatch, tmp_path):
+    """023_task_gate: log_task_run refuses the public key unless the private task key rides along."""
+    import io
+    import runlog
+    import common
+    hdrs = []
+
+    def fake_urlopen(req, timeout=None):
+        hdrs.append({k.lower(): v for k, v in req.header_items()})
+        return io.BytesIO(b"7")
+
+    monkeypatch.setattr(runlog.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY", raising=False)
+    monkeypatch.delenv("GS_TASK_KEY", raising=False)
+    monkeypatch.setenv("GS_TASK_KEY_FILE", str(tmp_path / "missing"))
+    runlog.log("sunday-build", "started")
+    assert "x-task-key" not in hdrs[-1]                       # no key anywhere: plain call (the database refuses it)
+    kf = tmp_path / "k"
+    kf.write_text("file-key\n")
+    monkeypatch.setenv("GS_TASK_KEY_FILE", str(kf))
+    runlog.log("sunday-build", "started")
+    assert hdrs[-1]["x-task-key"] == "file-key" and common.task_key() == "file-key"
+    monkeypatch.setenv("GS_TASK_KEY", "env-key")
+    runlog.log("sunday-build", "ok")
+    assert hdrs[-1]["x-task-key"] == "env-key"                # the environment wins over the file
+    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "svc")
+    runlog.log("sunday-build", "ok")
+    assert "x-task-key" not in hdrs[-1] and hdrs[-1]["apikey"] == "svc"   # the private key needs no task key
+
+
+def test_client_carries_the_task_key_with_the_public_key(monkeypatch, tmp_path):
+    import common as c
+    import supabase
+    made = []
+    monkeypatch.setattr(supabase, "create_client", lambda url, key, options=None: made.append((key, options)) or object())
+    import types
+    src = open(c.__file__).read()
+    mod = types.ModuleType("common_real")
+    mod.__file__ = c.__file__
+    exec(compile(src, c.__file__, "exec"), mod.__dict__)       # the fixture replaces common.get_client; test the real one
+    monkeypatch.setenv("SUPABASE_URL", "https://x.supabase.co")
+    monkeypatch.setenv("SUPABASE_ANON_KEY", "anon")
+    monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY", raising=False)
+    monkeypatch.setenv("GS_TASK_KEY", "tk")
+    mod.get_client()
+    assert made[-1][0] == "anon" and made[-1][1].headers["x-task-key"] == "tk"
+    monkeypatch.delenv("GS_TASK_KEY")
+    monkeypatch.setenv("GS_TASK_KEY_FILE", str(tmp_path / "missing"))
+    mod.get_client()
+    assert made[-1] == ("anon", None)
+    monkeypatch.setenv("GS_TASK_KEY", "tk")
+    monkeypatch.setenv("SUPABASE_SERVICE_ROLE_KEY", "svc")
+    mod.get_client()
+    assert made[-1] == ("svc", None)
+
+
 def test_runlog_never_fatal(monkeypatch, capsys):
     import urllib.error
     import runlog
