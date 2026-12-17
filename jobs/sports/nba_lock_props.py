@@ -10,6 +10,11 @@ snapshot  When the slate folder has salaries and the 3 PM projections.csv, no lo
           inside [first tip - 75 min, first tip - 5 min], run the same props pipeline again into
           data/sports/nba/<date>/lock/ (projections.csv, props_raw.json, projections_info.json). One pull per slate:
           6 Odds API credits per game. Skipped when fewer than --min-credits remain (NFL Sunday has priority).
+rebuild   Right after a saved snapshot: the 20 lineups again from the near-lock projections, with the same builder settings
+          as the 3 PM build, minus every player DK (news_state.json from the watcher run just before) or NBA.com
+          (feeds_log.csv, roster Inactive) lists as out or doubtful at that moment -> lock/lineups.csv (DK upload format),
+          lock/lineups.txt, lock/README.md (what changed vs the 3 PM lineups) and a NEAR-LOCK REBUILD line in news.md.
+          The 3 PM lineups.csv is never touched: entering the rebuilt set is a manual re-upload.
 grade     For every slate folder with actuals.csv and both projection files, one row in data/sports/nba/lock_grade.csv:
           Spearman / Pearson / MAE vs actual DK points for the 3 PM and the near-lock projections (same players),
           how many players changed source, and the mean absolute move.
@@ -33,6 +38,8 @@ from sports import props_nba  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "data" / "sports" / "nba"
 WINDOW = (75, 5)            # minutes before the first tip: open, close
+LOW_CREDITS = 500           # warn in news.md below this many Odds API credits
+OUT_STATUS = {"O", "OUT", "INJ", "SUSP", "D"}
 GRADE_HEADER = ["date", "games", "players", "sp_3pm", "sp_lock", "pe_3pm", "pe_lock", "mae_3pm", "mae_lock",
                 "moved_avg", "moved_3plus", "only_3pm", "only_lock", "lock_pulled_min_before_tip"]
 
@@ -46,6 +53,104 @@ def first_tip(dk_path: Path) -> dt.datetime | None:
 def in_window(now: dt.datetime, tip: dt.datetime, window=WINDOW) -> bool:
     mins = (tip - now).total_seconds() / 60.0
     return window[1] <= mins <= window[0]
+
+
+def _nm(s: str) -> str:
+    return norm_name(s or "")
+
+
+def out_now(folder: Path) -> dict[str, str]:
+    """{normalized name: why} for players out at this moment: DK status (watcher's news_state.json) Out/Doubtful, or
+    NBA.com roster status Inactive (latest feeds_log.csv row per player)."""
+    out = {}
+    try:
+        st = json.load(open(folder / "news_state.json"))
+        for p in (st.get("players") or {}).values():
+            if (p.get("status") or "").upper() in OUT_STATUS:
+                out[_nm(p.get("name"))] = f"DK {p['status'].upper()}"
+    except Exception:  # noqa: BLE001
+        pass
+    f = folder / "feeds_log.csv"
+    if f.exists():
+        last = {}
+        for r in csv.DictReader(open(f, encoding="utf-8")):
+            if r.get("source") == "nba_lineups":
+                last[_nm(r.get("player"))] = r
+        for k, r in last.items():
+            if (r.get("roster_status") or "").lower() == "inactive":
+                out.setdefault(k, "NBA.com inactive")
+    return out
+
+
+def _lineup_sets(path: Path) -> list[frozenset]:
+    if not path.exists():
+        return []
+    rows = list(csv.reader(open(path, encoding="utf-8")))
+    return [frozenset(r) for r in rows[1:] if r]
+
+
+def rebuild(date: str, log=print, build=None) -> str:
+    """Near-lock lineups from lock/projections.csv. Returns: built | no-lock | no-3pm | failed | exists."""
+    folder = BASE / date
+    lock_dir = folder / "lock"
+    proj = lock_dir / "projections.csv"
+    dk = folder / f"DKSalaries_NBA_{date}.csv"
+    if not proj.exists() or not dk.exists():
+        return "no-lock"
+    if not (folder / "lineups.csv").exists():
+        return "no-3pm"
+    if (lock_dir / "lineups.csv").exists():
+        return "exists"
+    outs = out_now(folder)
+    projected = {_nm(r["name"]) for r in csv.DictReader(open(proj, encoding="utf-8")) if r.get("proj")}
+    names = {_nm(r.get("Name")): r.get("Name") for r in csv.DictReader(open(dk, encoding="utf-8-sig"))}
+    excl = sorted(names[k] for k in outs if k in projected and k in names)
+    from sports import nba_daily as nd
+    games = 0
+    try:
+        games = int(json.load(open(proj.with_name("projections_info.json"))).get("games") or 0)
+    except Exception:  # noqa: BLE001
+        pass
+    rank, max_exp = nd.slate_settings(games, None, None)
+    d = nd.DEFAULTS
+    a = argparse.Namespace(n=d["n"], sims=d["sims"], rank=rank, max_exp=max_exp, min_uniq=d["min_uniq"], candidates=d["candidates"],
+                           ctx=d["ctx"], own_tie=d["own_tie"], stack=d["stack"], seed=None, lock=[], exclude=excl)
+    lines = folder / "lines.csv"
+    try:
+        (build or nd.step_lineups)(dk, proj, lock_dir, a, log, lines if lines.exists() else None)
+    except BaseException as e:  # noqa: BLE001  (step_lineups raises SystemExit on a failed build)
+        log(f"  near-lock rebuild failed: {e}")
+        return "failed"
+    old, new = _lineup_sets(folder / "lineups.csv"), _lineup_sets(lock_dir / "lineups.csv")
+    changed = sum(1 for L in new if L not in set(old))
+    byid = {}
+    for r in csv.DictReader(open(dk, encoding="utf-8-sig")):
+        byid[(r.get("ID") or "").strip()] = r.get("Name") or ""
+    cnt = lambda sets: {pid: sum(pid in L for L in sets) for L in sets for pid in L}
+    co, cn = cnt(old), cnt(new)
+    moves = sorted(((cn.get(p, 0) - co.get(p, 0), byid.get(p, p)) for p in set(co) | set(cn)), key=lambda x: (-abs(x[0]), x[1]))
+    moves = [m for m in moves if m[0]][:12]
+    info = {}
+    try:
+        info = json.load(open(proj.with_name("projections_info.json")))
+    except Exception:  # noqa: BLE001
+        pass
+    md = [f"# NBA {date} near-lock rebuild", "",
+          f"- Props re-pulled {info.get('min_before_tip', '?')} min before the first tip ({info.get('pulled_at', '?')}); "
+          f"same builder settings as the 3 PM build (rank {rank}, max exposure {max_exp}, stack {d['stack']}).",
+          f"- Ruled out at rebuild time and removed: {', '.join(f'{names[k]} ({outs[k]})' for k in outs if k in projected and k in names) or 'none'}",
+          f"- {changed} of {len(new)} lineups differ from the 3 PM set (lineups.csv). Re-upload lock/lineups.csv to use them.", "",
+          "## Exposure changes (lineups, near-lock minus 3 PM)", ""] + [f"- {n}: {dlt:+d}" for dlt, n in moves]
+    (lock_dir / "README.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    try:
+        now = dt.datetime.now(props_nba.ET)
+        with open(folder / "news.md", "a", encoding="utf-8") as f:
+            f.write(f"- {now:%I:%M %p} **NEAR-LOCK REBUILD** ready: {changed} of {len(new)} lineups changed -> lock/lineups.csv"
+                    + (f" (top moves: {', '.join(f'{n} {dlt:+d}' for dlt, n in moves[:5])})" if moves else "") + "\n")
+    except Exception:  # noqa: BLE001
+        pass
+    log(f"  near-lock rebuild: {changed} of {len(new)} lineups changed -> {lock_dir / 'lineups.csv'}")
+    return "built"
 
 
 def credits_left() -> int | None:
@@ -83,6 +188,14 @@ def snapshot(date: str, now: dt.datetime | None = None, min_credits: int = 3000,
         log(f"  near-lock props failed: {e}")
         return "failed"
     info["pulled_at"] = now.isoformat()
+    try:
+        rem = int(info.get("remaining")) if info.get("remaining") not in (None, "") else None
+    except (TypeError, ValueError):
+        rem = None
+    if rem is not None and rem < LOW_CREDITS:
+        log(f"  WARNING: only {rem} Odds API credits left")
+        with open(folder / "news.md", "a", encoding="utf-8") as f:
+            f.write(f"- **WARNING: only {rem} Odds API credits left** (near-lock pull)\n")
     info["min_before_tip"] = round((tip - now).total_seconds() / 60.0, 1)
     json.dump(info, open(out.with_name("projections_info.json"), "w"), indent=1, default=str)
     log(f"  near-lock props saved {info['min_before_tip']} min before tip -> {out}")
@@ -151,10 +264,13 @@ def main(argv=None):
     ap.add_argument("--date", help="slate date (ET); default today")
     ap.add_argument("--min-credits", type=int, default=3000, help="skip the pull when fewer Odds API credits remain")
     ap.add_argument("--force", action="store_true", help="ignore the time window (manual test)")
+    ap.add_argument("--no-rebuild", action="store_true", help="save the near-lock props only, no lineups")
     a = ap.parse_args(argv)
     date = a.date or dt.datetime.now(props_nba.ET).date().isoformat()
     res = snapshot(date, min_credits=a.min_credits, window=(10 ** 6, -10 ** 6) if a.force else WINDOW)
     print(f"near-lock props {date}: {res}")
+    if res == "saved" and not a.no_rebuild:
+        print(f"near-lock rebuild {date}: {rebuild(date)}")
     grade()
 
 

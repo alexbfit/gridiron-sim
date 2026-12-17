@@ -53,3 +53,32 @@ def test_grade_compares_both_pulls_to_actuals(tmp_path, monkeypatch):
     assert r["mae_lock"] < r["mae_3pm"] and r["sp_lock"] > r["sp_3pm"]
     out = list(csv.DictReader(open(tmp_path / "lock_grade.csv")))
     assert out[0]["date"] == "2026-10-21" and list(out[0]) == lp.GRADE_HEADER
+
+
+def test_rebuild_drops_players_out_now_and_reports_changes(tmp_path, monkeypatch):
+    folder = _slate(tmp_path, monkeypatch)
+    dk = list(csv.DictReader(open(folder / "DKSalaries_NBA_2026-10-21.csv", encoding="utf-8-sig")))
+    ids = [r["ID"] for r in dk]
+    (folder / "lineups.csv").write_text("PG,SG,SF,PF,C,G,F,UTIL\n" + ",".join(ids[:8]) + "\n" + ",".join(ids[1:9]) + "\n")
+    (folder / "lock").mkdir()
+    (folder / "lock" / "projections.csv").write_text("name,proj,source\n" + "".join(f"{r['Name']},{20 + i},props_nba\n" for i, r in enumerate(dk)))
+    (folder / "lock" / "projections_info.json").write_text(json.dumps({"games": 3, "min_before_tip": 45.0}))
+    out1, out2 = dk[0]["Name"], dk[1]["Name"]
+    (folder / "news_state.json").write_text(json.dumps({"players": {ids[0]: {"name": out1, "status": "OUT"}, ids[2]: {"name": dk[2]["Name"], "status": "Q"}}}))
+    (folder / "feeds_log.csv").write_text("at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts\n"
+                                         f"x,nba_lineups,g,T,{out2},1,Expected,Inactive,0,x\n")
+    seen = {}
+
+    def fake_build(dk_csv, proj, out_dir, a, log, lines=None):
+        seen["exclude"], seen["rank"] = a.exclude, a.rank
+        (out_dir / "lineups.csv").write_text("PG,SG,SF,PF,C,G,F,UTIL\n" + ",".join(ids[1:9]) + "\n" + ",".join(ids[2:10]) + "\n")
+        return out_dir / "lineups.csv", ""
+    quiet = lambda *a: None
+    assert lp.rebuild("2026-10-21", log=quiet, build=fake_build) == "built"
+    assert sorted(seen["exclude"]) == sorted([out1, out2])          # DK OUT + NBA.com inactive; Q stays in
+    assert seen["rank"] == "p98"
+    readme = (folder / "lock" / "README.md").read_text()
+    assert "1 of 2 lineups differ" in readme and f"{out1}: -1" in readme
+    assert "NEAR-LOCK REBUILD" in (folder / "news.md").read_text()
+    assert (folder / "lineups.csv").read_text().count("\n") == 3                   # 3 PM set untouched
+    assert lp.rebuild("2026-10-21", log=quiet, build=fake_build) == "exists"
