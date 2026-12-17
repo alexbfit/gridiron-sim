@@ -1,0 +1,4 @@
+date,away_team,home_team,home_spread,total,home_ml,away_ml,source
+2026-12-17,DAL,PHI,-8.0,224.0,-310.0,250.0,odds_api_median_12books
+2026-12-17,POR,IND,1.5,227.0,108.0,-128.5,odds_api_median_12books
+2026-12-17,ATL,DEN,-4.5,234.5,-176.5,150.0,odds_api_median_12books
