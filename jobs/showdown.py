@@ -459,6 +459,19 @@ def main(argv=None):
         print(f"trained field model unavailable ({e}); using the softmax field")
         a.field_model = "softmax"
     copies = pf * rivals
+    try:   # info only: each player's field ownership implied by the field model (captain and flex)
+        cpo = np.bincount(L[:, 0], weights=pf, minlength=len(names))
+        flo = np.zeros(len(names))
+        for k in range(1, L.shape[1]):
+            flo += np.bincount(L[:, k], weights=pf, minlength=len(names))
+        with open(os.path.join(a.out, "ownership.csv"), "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["name", "pos", "team", "salary", "proj", "cpt_own", "flex_own", "total_own"])
+            for i in np.argsort(-(cpo + flo)):
+                nm = names[i]; p = P[nm]
+                w.writerow([nm, p["pos"], p["team"], p["sal"], round(p["proj"], 1), round(100 * cpo[i], 1), round(100 * flo[i], 1), round(100 * (cpo[i] + flo[i]), 1)])
+                print(f"OWN {nm:24} {p['pos']:3} {p['team']:3} ${p['sal']:>6} proj {p['proj']:5.1f}  CPT {100 * cpo[i]:5.1f}%  FLEX {100 * flo[i]:5.1f}%  total {100 * (cpo[i] + flo[i]):5.1f}%")
+    except Exception as e:  # noqa: BLE001
+        print(f"ownership table skipped: {e}")
     fidx = rng.choice(len(L), size=rivals, p=pf)
     FS = scores(X, L[fidx])                                  # sims x rivals
     fmax = FS.max(1)
