@@ -593,7 +593,7 @@
 "45353557": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353561": {
@@ -857,7 +857,7 @@
 "45353718": {
 "name": "Nolan Traore",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353722": {
@@ -1229,7 +1229,7 @@
 "45353931": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353935": {
@@ -1271,7 +1271,7 @@
 "45353956": {
 "name": "Moritz Wagner",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353958": {
@@ -2477,13 +2477,13 @@
 "45354603": {
 "name": "Tarik Biberovic",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354606": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354608": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T22:10:50.107027-05:00",
+"checked": "2026-12-16T22:20:55.767550-05:00",
 "source": "dk"
 }
