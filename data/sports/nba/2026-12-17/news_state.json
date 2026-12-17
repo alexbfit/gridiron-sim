@@ -305,7 +305,7 @@
 "45380135": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45380139": {
@@ -521,7 +521,7 @@
 "45380243": {
 "name": "Tobi Lawal",
 "team": "DAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45380246": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-17T17:31:01.983657-05:00",
+"checked": "2026-12-17T17:41:20.086781-05:00",
 "source": "dk"
 }
