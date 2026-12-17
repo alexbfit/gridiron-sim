@@ -659,7 +659,7 @@
 "45353597": {
 "name": "Jaime Jaquez Jr.",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353600": {
@@ -696,7 +696,7 @@
 "name": "Rui Hachimura",
 "team": "LAC",
 "status": "",
-"starting": "Starter"
+"starting": ""
 },
 "45353621": {
 "name": "Peyton Watson",
@@ -755,7 +755,7 @@
 "45353654": {
 "name": "Kyle Kuzma",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353657": {
@@ -785,7 +785,7 @@
 "45353673": {
 "name": "Myles Turner",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353675": {
@@ -1049,7 +1049,7 @@
 "45353832": {
 "name": "Nate Ament",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353836": {
@@ -1505,7 +1505,7 @@
 "45354093": {
 "name": "Kasparas Jakucionis",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354096": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T23:00:57.557849-05:00",
+"checked": "2026-12-16T23:10:54.436119-05:00",
 "source": "dk"
 }
