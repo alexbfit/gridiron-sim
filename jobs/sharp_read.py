@@ -3,7 +3,7 @@
 Reads the newest raw props pull for a slate (data/props_live/nfl/<slate>/*.json.gz, saved by props.py since PR 91) and
 pulls the game's main lines (spreads, totals, team totals) per book from the Odds API (~3 credits). Prints, per player and
 market, the sharp devigged line/probability next to the consensus of the other books, and the main lines by book.
-Usage: python jobs/sharp_read.py --slate-key DK-2026-15-sdsflac --home LAC --away SF
+Usage: python jobs/sharp_read.py --slate-key DK-2026-15-sdsflac --home LAC --away SF   (or --flex <DK salary csv>)
 """
 from __future__ import annotations
 
@@ -107,8 +107,13 @@ def main_lines(home, away):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--slate-key", required=True); ap.add_argument("--home", required=True); ap.add_argument("--away", required=True)
+    ap.add_argument("--slate-key", required=True); ap.add_argument("--home"); ap.add_argument("--away")
+    ap.add_argument("--flex", help="DK salary CSV: read away/home from its Game Info")
     a = ap.parse_args()
+    if a.flex and not (a.home and a.away):
+        import csv
+        gi = next(r["Game Info"] for r in csv.DictReader(open(a.flex, encoding="utf-8-sig")) if "@" in (r.get("Game Info") or ""))
+        a.away, a.home = gi.split("@")[0], gi.split("@")[1].split()[0]
     try:
         props(a.slate_key)
     except Exception as e:  # noqa: BLE001
