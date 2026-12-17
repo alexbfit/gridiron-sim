@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-17",
+ "games": 3,
+ "sources": [
+  "odds api 3 games / 18 credits (39 players)",
+  "kalshi (39 players)"
+ ],
+ "odds_api": {
+  "events": 3,
+  "credits": 18,
+  "remaining": "8233",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (349 players available)",
+ "players": 76,
+ "full": 0,
+ "partial": 39,
+ "fallback": 37,
+ "dk_rows": 107,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Tyrese Haliburton",
+  "Kyrie Irving"
+ ],
+ "with_minutes": 76,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 1
+ },
+ "dd_check": {
+  "n": 34,
+  "mean_abs_diff": 0.019
+ }
+}
