@@ -41,7 +41,8 @@ WINDOW = (75, 5)            # minutes before the first tip: open, close
 LOW_CREDITS = 500           # warn in news.md below this many Odds API credits
 OUT_STATUS = {"O", "OUT", "INJ", "SUSP", "D"}
 GRADE_HEADER = ["date", "games", "players", "sp_3pm", "sp_lock", "pe_3pm", "pe_lock", "mae_3pm", "mae_lock",
-                "moved_avg", "moved_3plus", "only_3pm", "only_lock", "lock_pulled_min_before_tip"]
+                "moved_avg", "moved_3plus", "only_3pm", "only_lock", "lock_pulled_min_before_tip",
+                "lu_mean_3pm", "lu_mean_lock", "lu_best_3pm", "lu_best_lock"]
 
 
 def first_tip(dk_path: Path) -> dt.datetime | None:
@@ -80,6 +81,26 @@ def out_now(folder: Path) -> dict[str, str]:
             if (r.get("roster_status") or "").lower() == "inactive":
                 out.setdefault(k, "NBA.com inactive")
     return out
+
+
+def starters_now(folder: Path) -> set[str]:
+    """Normalized names NBA.com lists as Expected/Confirmed starters (latest feeds_log.csv row) whose DK status is clean
+    (not Out/Doubtful/Questionable). Passed to the props run so a late-cleared star without a line keeps his fallback."""
+    f = folder / "feeds_log.csv"
+    if not f.exists():
+        return set()
+    last = {}
+    for r in csv.DictReader(open(f, encoding="utf-8")):
+        if r.get("source") == "nba_lineups":
+            last[_nm(r.get("player"))] = r
+    dk = {}
+    try:
+        for p in (json.load(open(folder / "news_state.json")).get("players") or {}).values():
+            dk[_nm(p.get("name"))] = (p.get("status") or "").upper()
+    except Exception:  # noqa: BLE001
+        pass
+    return {k for k, r in last.items() if str(r.get("starter")) == "1" and (r.get("lineup_status") or "") in ("Expected", "Confirmed")
+            and (r.get("roster_status") or "").lower() != "inactive" and dk.get(k, "") not in OUT_STATUS | {"Q", "GTD", "DTD"}}
 
 
 def _lineup_sets(path: Path) -> list[frozenset]:
@@ -183,7 +204,8 @@ def snapshot(date: str, now: dt.datetime | None = None, min_credits: int = 3000,
         return "low-credits"
     out.parent.mkdir(parents=True, exist_ok=True)
     try:
-        info = (run or props_nba.run)(str(dk), str(out), date=date, log=log)
+        keep = starters_now(folder)
+        info = (run or props_nba.run)(str(dk), str(out), date=date, log=log, keep_no_props=keep)
     except Exception as e:  # noqa: BLE001
         log(f"  near-lock props failed: {e}")
         return "failed"
@@ -232,7 +254,17 @@ def grade_one(folder: Path) -> dict | None:
     except Exception:  # noqa: BLE001
         pass
     r3 = lambda v: round(float(v), 3)
-    return dict(date=folder.name, games=info.get("games", ""), players=len(names), sp_3pm=r3(_spearman(x, z)), sp_lock=r3(_spearman(y, z)),
+    lu = {}
+    try:   # actual DK points of the 3 PM and the near-lock lineups (when both were built)
+        dk = folder / f"DKSalaries_NBA_{folder.name}.csv"
+        idn = {(r.get("ID") or "").strip(): norm_name(r.get("Name") or "") for r in csv.DictReader(open(dk, encoding="utf-8-sig"))}
+        for tag, f in (("3pm", folder / "lineups.csv"), ("lock", folder / "lock" / "lineups.csv")):
+            sc = [sum(act.get(idn.get(x, ""), 0.0) for x in L) for L in _lineup_sets(f)]
+            if sc:
+                lu[f"lu_mean_{tag}"], lu[f"lu_best_{tag}"] = round(float(np.mean(sc)), 2), round(float(max(sc)), 2)
+    except Exception:  # noqa: BLE001
+        pass
+    return lu | dict(date=folder.name, games=info.get("games", ""), players=len(names), sp_3pm=r3(_spearman(x, z)), sp_lock=r3(_spearman(y, z)),
                 pe_3pm=r3(np.corrcoef(x, z)[0, 1]), pe_lock=r3(np.corrcoef(y, z)[0, 1]), mae_3pm=r3(np.abs(x - z).mean()),
                 mae_lock=r3(np.abs(y - z).mean()), moved_avg=r3(np.abs(y - x).mean()), moved_3plus=int((np.abs(y - x) >= 3).sum()),
                 only_3pm=len(set(a) - set(b)), only_lock=len(set(b) - set(a)), lock_pulled_min_before_tip=info.get("min_before_tip", ""))

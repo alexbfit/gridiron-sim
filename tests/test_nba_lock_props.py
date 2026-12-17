@@ -22,7 +22,7 @@ def test_snapshot_only_inside_window_once_and_respects_credits(tmp_path, monkeyp
     assert tip is not None
     calls = []
 
-    def fake_run(dk, out, date=None, log=print):
+    def fake_run(dk, out, date=None, log=print, keep_no_props=None):
         calls.append(out)
         Path(out).write_text("name,proj,source\n" + "".join(f"P{i},{12 + i},props_nba\n" for i in range(10)))
         return {"games": 3}
@@ -82,3 +82,26 @@ def test_rebuild_drops_players_out_now_and_reports_changes(tmp_path, monkeypatch
     assert "NEAR-LOCK REBUILD" in (folder / "news.md").read_text()
     assert (folder / "lineups.csv").read_text().count("\n") == 3                   # 3 PM set untouched
     assert lp.rebuild("2026-10-21", log=quiet, build=fake_build) == "exists"
+
+
+def test_starters_now_reads_feeds_and_dk_status(tmp_path):
+    (tmp_path / "feeds_log.csv").write_text("at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts\n"
+                                           "1,nba_lineups,g,SAS,Victor Wembanyama,1,Expected,Active,0,x\n"
+                                           "2,nba_lineups,g,SAS,Victor Wembanyama,1,Confirmed,Active,1,x\n"
+                                           "2,nba_lineups,g,SAS,Dylan Harper,2,Expected,Active,1,x\n"
+                                           "2,nba_lineups,g,SAS,Bench Guy,3,Expected,Active,0,x\n"
+                                           "2,espn_starters,g,SAS,Other,4,,,1,x\n")
+    (tmp_path / "news_state.json").write_text(json.dumps({"players": {"1": {"name": "Victor Wembanyama", "status": ""}, "2": {"name": "Dylan Harper", "status": "Q"}}}))
+    assert lp.starters_now(tmp_path) == {lp._nm("Victor Wembanyama")}
+
+
+def test_keep_no_props_exempts_late_cleared_star():
+    from sports import props_nba as pn
+    gi = "AAA@BBB 12/17/2026 07:00PM ET"
+    mk = lambda n, sal: {"Name": n, "TeamAbbrev": "AAA", "Salary": str(sal), "Game Info": gi, "Roster Position": "C/UTIL"}
+    dk = [mk("Star Propped", 9000), mk("Late Star", 11800)]
+    fb = {pn.norm_name(r["Name"]): 18.0 for r in dk}
+    rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb)
+    assert "Late Star" not in [r[0] for r in rows]
+    rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb, keep_no_props={pn.norm_name("Late Star")})
+    assert "Late Star" in [r[0] for r in rows] and not st["no_props_dropped"]

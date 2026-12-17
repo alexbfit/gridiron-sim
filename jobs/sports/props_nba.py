@@ -427,7 +427,8 @@ def match_players(dk_rows: list[dict], means: dict) -> dict:
     return out
 
 
-def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 0, fallback: dict | None = None) -> tuple[list[list], dict]:
+def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 0, fallback: dict | None = None,
+               keep_no_props: set | None = None) -> tuple[list[list], dict]:
     rng = np.random.default_rng(seed)
     matched = match_players(dk_rows, means)
     rows, n_full, n_partial, n_fb, dropped = [], 0, 0, 0, []
@@ -464,7 +465,10 @@ def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 
                         + [round(s["p_dd"], 3), round(s["p_td"], 3)] + [round(m[x], 2) for x in STATS]
                         + [len([k for k in rec if k in STATS or k == "pra"]), "props_partial" if partial else "props_nba"])
         elif fallback and norm_name(name) in fallback:
-            if raw_team in propped_teams and low_sal.get(norm_name(name), 0) >= NO_PROPS_OUT_SALARY:
+            # keep_no_props: confirmed/expected starters at the near-lock pull (a star cleared late, before books post his
+            # line: Wembanyama 12/13, no line, played, 90 DK) keep the fallback instead of being treated as out
+            if (raw_team in propped_teams and low_sal.get(norm_name(name), 0) >= NO_PROPS_OUT_SALARY
+                    and norm_name(name) not in (keep_no_props or set())):
                 if name not in dropped:
                     dropped.append(name)
                 continue
@@ -500,7 +504,7 @@ def load_props_json(path: str) -> list:
 
 def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | None = None, use_odds_api: bool = True,
         use_kalshi: bool = True, markets: list[str] | None = None, max_games: int = 0, sims: int = 20000, seed: int = 0,
-        fallback_proj: str | None = None, auto_fallback: bool = True, log=print) -> dict:
+        fallback_proj: str | None = None, auto_fallback: bool = True, log=print, keep_no_props: set | None = None) -> dict:
     dk_rows = list(csv.DictReader(open(dk_path, encoding="utf-8-sig")))
     games = dk_games(dk_rows)
     starts = [s for _, _, s in games.values() if s]
@@ -556,7 +560,7 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
                 pass
         fallback = {k: v for k, v in fallback_dk(day, sal, log=log).items() if v > 0}
         info["fallback_source"] = f"espn box-score fallback model ({len(fallback)} players available)"
-    rows, stats = build_rows(dk_rows, means, sims, seed, fallback)
+    rows, stats = build_rows(dk_rows, means, sims, seed, fallback, keep_no_props)
     # recent ESPN minutes per player (blank if unavailable): input for sports.nba_redistribute on late Outs
     from sports.nba_minutes import recent_minutes
     mins = recent_minutes(day, log=log) if not props_json else {}
