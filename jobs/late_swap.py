@@ -487,7 +487,8 @@ def main():
                                                 "p_lineups": pl, "p_replace": True}).execute().data
                 print(f"saved {n} swapped {contest} lineups", file=sys.stderr)
         except Exception as e:
-            print(f"save failed (the slate has probably started — the RPC refuses saves after kickoff): {e}", file=sys.stderr)
+            print((f"save failed (no task key: set GS_TASK_KEY or use the service key): {e}" if "task key" in str(e) else
+                   f"save failed (the slate has probably started — the RPC refuses saves after kickoff): {e}"), file=sys.stderr)
 
 
 if __name__ == "__main__":

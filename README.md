@@ -190,7 +190,8 @@ delivers the DK upload CSVs with a short writeup. Same optimizer as the site, so
 sends can be reproduced there.
 
 **Lineup tracking (automatic).** The task's final builds run with `--save`, which records the
-lineups in `slate_lineups` through the `save_lineups` RPC (anon-callable, validated: real slate,
+lineups in `slate_lineups` through the `save_lineups` RPC (needs the service key, the private task key in an
+`x-task-key` header, or the signed-in owner since `supabase/pending/023_task_gate.sql`; validated: real slate,
 9 slate players, under the cap, and only *before* kickoff — no back-dating). Exporting from the
 builder saves the same way (source = web). On Monday `results.py` grades every saved lineup:
 actual total, percentile inside its own sim distribution, and — once a contest standings CSV is
