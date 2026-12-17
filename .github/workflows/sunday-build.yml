@@ -16,6 +16,7 @@ jobs:
     env:
       SUPABASE_URL: https://hmckvrmsgmdsuyjsuvcq.supabase.co
       SUPABASE_ANON_KEY: sb_publishable_45X4VDNlLYDp9yJERH40oA_yeTF4Jcz
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
