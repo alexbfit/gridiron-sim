@@ -121,6 +121,95 @@ def read_live(sport, dk_path, proj_path):
     return {"sport": sport, "date": "live", "players": players, "meta": {}, "root": ""}
 
 
+def pre_build_guard(a):
+    """Projection guard (sports/proj_guard.py) on the DK file + projection file this build will use: any hand-made or
+    older projection file gets the same structure checks, and a props_nba guard.json beside it that blocked is honoured."""
+    from sports import proj_guard
+    dk = list(csv.DictReader(open(a.dk, encoding="utf-8-sig")))
+    proj = list(csv.DictReader(open(a.proj, encoding="utf-8-sig")))
+    rep = proj_guard.check_build(dk, proj)
+    folder = os.path.dirname(os.path.abspath(a.proj))
+    gj = os.path.join(folder, "guard.json")
+    if os.path.exists(gj) and os.path.getmtime(gj) >= os.path.getmtime(a.proj) - 5:
+        prev = json.load(open(gj))
+        if prev.get("blocked"):
+            rep.add("block", "props_guard", f"the props guard blocked these projections ({os.path.basename(gj)}): "
+                    + "; ".join(x["msg"] for x in prev.get("block", [])[:3]))
+        for x in prev.get("quarantine", []):
+            rep.add("info", "props_quarantine", x["msg"])
+    rep.write(folder, "guard_build")
+    rep.print(lambda *x: print(*x, file=sys.stderr))
+    if rep.blocked and not a.skip_guard:
+        print("BUILD STOPPED by the projection guard (see guard_build.md). Fix the projections, or pass --skip-guard "
+              "after reading the report.", file=sys.stderr)
+        raise SystemExit(4)
+
+
+SNAP_EXTRA = ("props_raw.json", "projections_info.json", "guard.json", "guard.md", "guard_build.md")
+
+
+def snapshot(a, argv):
+    """Copy every input of this build (DK file, projections, game lines, the props behind the projections, guard
+    reports) plus the exact arguments and code version into one folder, so the build can be replayed (--replay)."""
+    import datetime as dt
+    import shutil
+    import subprocess
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    base = os.path.splitext(os.path.basename(a.dk))[0]
+    d = a.snapshot_dir or os.path.join(os.path.dirname(os.path.abspath(a.proj)), "builds", f"{stamp}_{base}")
+    try:
+        os.makedirs(d, exist_ok=True)
+        files = {"dk": a.dk, "proj": a.proj}
+        if a.lines and os.path.exists(a.lines):
+            files["lines"] = a.lines
+        saved = {}
+        for k, src in files.items():
+            dst = os.path.join(d, f"{k}_{os.path.basename(src)}")
+            shutil.copyfile(src, dst)
+            saved[k] = os.path.basename(dst)
+        folder = os.path.dirname(os.path.abspath(a.proj))
+        for f in SNAP_EXTRA:
+            if os.path.exists(os.path.join(folder, f)):
+                shutil.copyfile(os.path.join(folder, f), os.path.join(d, f))
+        try:
+            sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()
+        except Exception:  # noqa: BLE001
+            sha = ""
+        args = {k: v for k, v in vars(a).items() if k not in ("snapshot_dir", "no_snapshot", "replay")}
+        json.dump({"saved_at": stamp, "git_sha": sha, "files": saved, "args": args, "argv": list(argv or sys.argv[1:])},
+                  open(os.path.join(d, "build.json"), "w"), indent=1)
+        print(f"build inputs saved to {d} (replay: python jobs/build_lineups_sport.py --replay {d})", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001 - a snapshot failure never stops a build
+        print(f"WARNING: build inputs not saved ({e})", file=sys.stderr)
+
+
+def replay(folder, out=None):
+    """Rebuild a saved build from its snapshot folder (same files, arguments and seed)."""
+    meta = json.load(open(os.path.join(folder, "build.json")))
+    args = dict(meta["args"])
+    argv = []
+    for k, v in args.items():
+        if k in ("dk", "proj", "lines"):
+            f = meta["files"].get(k)
+            v = os.path.join(folder, f) if f else None
+        if k == "out":
+            v = out or os.path.join(folder, "lineups_replay.csv")
+        if v in (None, False, "") or (isinstance(v, list) and not v):
+            continue
+        flag = "--" + k.replace("_", "-")
+        if v is True:
+            argv.append(flag)
+        elif isinstance(v, list):
+            for x in v:
+                argv += [flag, str(x)]
+        else:
+            argv += [flag, str(v)]
+    argv += ["--no-snapshot"]
+    if meta.get("git_sha"):
+        print(f"replaying {folder} (built on code {meta['git_sha'][:7]}; run that commit for a byte-exact rebuild)", file=sys.stderr)
+    return main(argv)
+
+
 def assign_slots(sport, ps):
     """Players in roster-slot order (see sports.optimize.assign_slots)."""
     from sports.optimize import assign_slots as _assign
@@ -152,8 +241,14 @@ def main(argv=None):
     ap.add_argument("--own-tie", type=float, default=0.0,
                     help="NBA: break near-ties (within this many points of the ranking stat) by lower projected ownership")
     ap.add_argument("--out")
+    ap.add_argument("--skip-guard", action="store_true", help="build even if the projection guard blocks (read guard_build.md first)")
+    ap.add_argument("--snapshot-dir", help="where to save this build's inputs for replay (default <proj folder>/builds/<UTC time>_<dk file>)")
+    ap.add_argument("--no-snapshot", action="store_true")
+    ap.add_argument("--replay", help="a snapshot folder: rebuild that build exactly from its saved inputs and arguments")
     ap.add_argument("--grade", action="store_true", help="archive only: place the lineups in the real fields")
     a = ap.parse_args(argv)
+    if a.replay:
+        return replay(a.replay, a.out)
     if a.archive:
         sport, date = a.archive[0].upper(), a.archive[1]
         slate = load_slate(sport, date)
@@ -161,6 +256,14 @@ def main(argv=None):
         if not (a.sport and a.dk and a.proj):
             ap.error("--archive SPORT DATE or --sport/--dk/--proj")
         sport = a.sport.upper()
+        if a.seed is None:
+            # an unseeded build can never be rebuilt exactly; pick the seed here and record it in the snapshot
+            a.seed = int(np.random.default_rng().integers(1, 2**31 - 1))
+            print(f"seed {a.seed} (none given; recorded for replay)", file=sys.stderr)
+        if sport == "NBA":
+            pre_build_guard(a)
+        if not a.no_snapshot:
+            snapshot(a, argv)
         slate = read_live(sport, a.dk, a.proj)
     byname = {}
     for p in slate["players"]:

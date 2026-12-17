@@ -80,6 +80,46 @@ def event_date(event_ticker: str) -> dt.date | None:
     return dt.date(2000 + int(m.group(1)), MONTHS[m.group(2)], int(m.group(3)))
 
 
+# Team codes Kalshi uses in tickers ("KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-70": event LAL vs MIN, player on LAL;
+# "KXNFLTD-26DEC21NEKC-NERSTEVENSON38-1": event NE vs KC, player on NE). Variants are listed so a split never fails on
+# an unexpected spelling; TICKER_CANON maps them to the spelling our DK files use (NBA: props_nba's GS/NO/NY/SA/PHO,
+# NFL: DK's JAX/LAR/WAS).
+KALSHI_CODES = {
+    "NBA": {"ATL", "BOS", "BKN", "BRK", "CHA", "CHO", "CHI", "CLE", "DAL", "DEN", "DET", "GSW", "GS", "HOU", "IND", "LAC",
+            "LAL", "MEM", "MIA", "MIL", "MIN", "NOP", "NO", "NYK", "NY", "OKC", "ORL", "PHI", "PHX", "PHO", "POR", "SAC",
+            "SAS", "SA", "TOR", "UTA", "UTAH", "WAS", "WSH"},
+    "NFL": {"ARI", "ARZ", "ATL", "BAL", "BUF", "CAR", "CHI", "CIN", "CLE", "DAL", "DEN", "DET", "GB", "HOU", "IND", "JAC",
+            "JAX", "KC", "LA", "LAR", "LAC", "LV", "MIA", "MIN", "NE", "NO", "NYG", "NYJ", "PHI", "PIT", "SEA", "SF", "TB",
+            "TEN", "WAS", "WSH"},
+}
+TICKER_CANON = {
+    "NBA": {"BRK": "BKN", "CHO": "CHA", "GSW": "GS", "NOP": "NO", "NYK": "NY", "PHX": "PHO", "SAS": "SA", "UTAH": "UTA", "WSH": "WAS"},
+    "NFL": {"ARZ": "ARI", "JAC": "JAX", "LA": "LAR", "WSH": "WAS"},
+}
+
+
+def ticker_teams(mk: dict, league: str) -> tuple[str | None, frozenset | None]:
+    """(player's team, frozenset of the event's two teams) from a Kalshi player market, in TICKER_CANON spelling.
+    (None, None) when the ticker can't be read: callers then keep the market but can't check its team."""
+    codes, canon = KALSHI_CODES[league], TICKER_CANON[league]
+    ev = mk.get("event_ticker") or ""
+    m = re.match(r"^[A-Z0-9]+-\d{2}[A-Z]{3}\d{2}([A-Z]+)$", ev)
+    if not m:
+        return None, None
+    pair = m.group(1)
+    splits = [(pair[:i], pair[i:]) for i in range(2, len(pair) - 1) if pair[:i] in codes and pair[i:] in codes]
+    if len(splits) != 1:
+        return None, None
+    a, b = splits[0]
+    game = frozenset((canon.get(a, a), canon.get(b, b)))
+    parts = (mk.get("ticker") or "").split("-")
+    seg = parts[2] if len(parts) >= 4 else ""
+    hit = sorted((c for c in (a, b) if seg.startswith(c) and seg[len(c):len(c) + 1].isalpha()), key=len, reverse=True)
+    # "LALLDONCIC" starts with LAL (and with LA if LA were the other team): take the longest code that leaves a name
+    team = canon.get(hit[0], hit[0]) if len(hit) == 1 or (len(hit) > 1 and len(hit[0]) > len(hit[1])) else None
+    return team, game
+
+
 def mid(mk: dict) -> float | None:
     try:
         b, a = float(mk["yes_bid_dollars"]), float(mk["yes_ask_dollars"])
@@ -125,10 +165,21 @@ def poisson_fit(ladder: list[tuple[int, float]]) -> float:
     return min((best + d / 1000 for d in range(-20, 21) if best + d / 1000 > 0), key=err)
 
 
-def kalshi_lines(gameday: dt.date, verbose: bool = False) -> dict:
-    """{norm_name: {"lines": {market: median}, "td": prob or None, "n_markets": k}} for games on `gameday`."""
+def norm_team_nfl(t: str) -> str:
+    """DK / nflverse / Kalshi NFL spelling -> the TICKER_CANON one (JAX, LAR, WAS, ARI)."""
+    t = (t or "").strip().upper()
+    return {"JAC": "JAX", "LA": "LAR", "WSH": "WAS", "ARZ": "ARI", "OAK": "LV", "SD": "LAC", "STL": "LAR"}.get(t, t)
+
+
+def kalshi_lines(gameday: dt.date, verbose: bool = False, games: set | None = None) -> dict:
+    """{norm_name: {"lines": {market: median}, "td": prob or None, "n_markets": k, "team": DK abbr or None}} for games
+    on `gameday`. games = {frozenset({team, team})} in DK spelling: markets of any other game that day (Sunday night,
+    the early window of a main slate's day) are dropped, so an off-slate player can't lend his line to a same-named
+    slate player. A ticker that can't be read is kept (team None)."""
     ladders: dict[tuple[str, str], list] = {}
-    counts = {}
+    teams: dict[str, set] = {}
+    counts, off = {}, 0
+    want = {frozenset(norm_team_nfl(t) for t in g) for g in games} if games else None
     for series, market in SERIES.items():
         try:
             mks = fetch_series(series)
@@ -144,15 +195,22 @@ def kalshi_lines(gameday: dt.date, verbose: bool = False) -> dict:
             p = mid(mk)
             if not name or p is None or mk.get("floor_strike") is None:
                 continue
+            team, game = ticker_teams(mk, "NFL")
+            if want is not None and game is not None and game not in want:
+                off += 1
+                continue
+            teams.setdefault(norm_name(name), set()).add(team)
             thr = float(mk["floor_strike"]) + 0.5
             ladders.setdefault((norm_name(name), market), []).append((thr, p))
             n += 1
         counts[series] = n
     if verbose:
-        print("  kalshi markets on the slate: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+        print("  kalshi markets on the slate: " + ", ".join(f"{k} {v}" for k, v in counts.items())
+              + (f"; {off} markets of other games that day dropped" if off else ""))
     out: dict[str, dict] = {}
     for (n, market), pts in ladders.items():
-        rec = out.setdefault(n, {"lines": {}, "td": None, "n_markets": 0})
+        ts = (teams.get(n) or set()) - {None}
+        rec = out.setdefault(n, {"lines": {}, "td": None, "n_markets": 0, "team": next(iter(ts)) if len(ts) == 1 else None})
         if market == "anytime_td":
             one = [p for t, p in pts if abs(t - 1.0) < 0.01]
             if one:
