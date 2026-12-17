@@ -850,6 +850,10 @@ def parse_args(argv=None):
     ap.add_argument("--own-file", help="CSV of projected (or, for backtests, actual) ownership: any file with a player-name "
                                        "column and a %%-drafted/ownership column, incl. a DK contest-standings export "
                                        "(slot rows are summed). Replaces the heuristic for players it covers.")
+    ap.add_argument("--own-model", choices=["trained", "heuristic"], default="trained",
+                    help="projected field ownership: trained = LightGBM model on real Millionaire fields (jobs/own_model.py, "
+                         "DraftKings classic), heuristic = the old softmax. Shown per player and used by --fade / --max-own / "
+                         "--objective ev; with those off (live default) lineups do not depend on it")
     ap.add_argument("--own-out", help="write projected ownership per player (the ownership this build used + the H2 model, "
                                       "jobs/ownership.py) to this CSV; informational, grade it with jobs/own_grade.py")
     ap.add_argument("--exposure", action="append", default=[],
@@ -996,6 +1000,14 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     if unmodeled:
         log(f"unmodeled: {len(unmodeled)} board players have no sim row (baseline only); ownership counts them as 0")
     heur = heuristic_own(rows, proj_own, own_model)
+    # Trained field ownership (jobs/own_model.py): DraftKings classic only. Players it doesn't cover, other sites, or a model
+    # that can't load keep the heuristic. With --fade 0, no --max-own and the default objective this changes no lineup.
+    own_src = "fitted" if own_model["b"] != 1.4 else "heuristic"
+    if getattr(args, "own_model", "heuristic") == "trained" and slate["site"] == "DK":
+        import own_model as own_trained
+        tr_own = own_trained.predict(rows, proj_own, eff_status, OUT_STATUSES)
+        if tr_own:
+            heur = {**heur, **tr_own}; own_src = "trained"
     def own(i):
         if i in own_over:
             return own_over[i]
@@ -1008,7 +1020,7 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     pool = [r for r in rows if r["site_player_id"] not in excludes and r["mean"] is not None and proj(r) > 0
             and eff_status(r) not in OUT_STATUSES and not (args.exclude_q and eff_status(r) in ("Q", "D"))]
     log(f"{slate['slate_key']} · {len(pool)} eligible players · sim matrix {'loaded' if matrix else 'MISSING'} · "
-          f"ownership {'fitted' if own_model['b'] != 1.4 else 'heuristic'}{' · external blend ' + str(args.blend) if ext else ''}")
+          f"ownership {own_src}{' · external blend ' + str(args.blend) if ext else ''}")
 
     use_ev = args.objective == "ev" and args.contest == "gpp" and matrix is not None
     if args.objective == "ev" and not use_ev:
