@@ -39,7 +39,9 @@ COVERAGE
   Players with no points line get a fallback projection: --fallback-proj (name, proj) CSV if given, else the trained
   box-score model (sports.nba_minutes.fallback_dk: rolling DK points / minutes / usage / starts + DK salary; the plain
   last-10 average over-projected these players by ~35%), only for players who played in their team's most recent game
-  (auto_fallback=False / nba_daily --no-box-fallback leaves them out = 0). Fallback rows carry proj
+  (auto_fallback=False / nba_daily --no-box-fallback leaves them out = 0). A no-props player priced $6,000 or more on a
+  team whose props are posted gets no projection at all (he is almost always out; listed in the log and in
+  projections_info.json under no_props_dropped). Fallback rows carry proj
   only and shapes.json supplies the curve. Props players are 100% props, as in the NFL pipeline.
   The day's raw props (Odds API outcomes, Kalshi and merged means) are saved beside the CSV as props_raw.json, and
   nba_daily writes each earlier slate's actuals.csv (ESPN box + DK points) so projections can be graded later.
@@ -106,6 +108,7 @@ NAME_TO_ABBR = {
 }
 ABBR_ALIASES = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "PHX": "PHO", "UTAH": "UTA", "BRK": "BKN", "CHO": "CHA", "WSH": "WAS"}
 QS = (25, 50, 75, 85, 95, 99)
+NO_PROPS_OUT_SALARY = 6000   # a no-props player at this DK salary or more, on a team with props posted, is treated as out
 RETRY_WAITS = (4, 12)            # seconds before the 2nd / 3rd try of one game's Odds API request (module-level so tests can zero them)
 HEADER = ["name", "team", "opp", "pos", "salary", "proj", "p25", "p50", "p75", "p85", "p95", "p99", "p_dd", "p_td",
           "pts", "reb", "ast", "fg3", "stl", "blk", "tov", "n_markets", "source", "minutes"]
@@ -427,7 +430,20 @@ def match_players(dk_rows: list[dict], means: dict) -> dict:
 def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 0, fallback: dict | None = None) -> tuple[list[list], dict]:
     rng = np.random.default_rng(seed)
     matched = match_players(dk_rows, means)
-    rows, n_full, n_partial, n_fb = [], 0, 0, 0
+    rows, n_full, n_partial, n_fb, dropped = [], 0, 0, 0, []
+    # A player priced NO_PROPS_OUT_SALARY or more with no points line, on a team whose props are posted, is almost always
+    # out: on the first graded live slates (12/8-12/15) 7 of 8 such players did not play while the fallback gave them
+    # about 18 DK. They get no projection. A team with no props at all (books not up yet) keeps its fallback rows.
+    # Salary = the player's lowest row, so a Showdown captain row (1.5x) does not trip the rule.
+    propped_teams = {dk_rows[i].get("TeamAbbrev") or "" for i, rec in matched.items() if rec.get("pts")}
+    low_sal: dict = {}
+    for r in dk_rows:
+        try:
+            v = float(r.get("Salary") or 0)
+        except ValueError:
+            continue
+        k = norm_name(r.get("Name") or "")
+        low_sal[k] = min(low_sal.get(k, v), v)
     for i, r in enumerate(dk_rows):
         name = r.get("Name") or ""
         raw_team = r.get("TeamAbbrev") or ""
@@ -448,12 +464,16 @@ def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 
                         + [round(s["p_dd"], 3), round(s["p_td"], 3)] + [round(m[x], 2) for x in STATS]
                         + [len([k for k in rec if k in STATS or k == "pra"]), "props_partial" if partial else "props_nba"])
         elif fallback and norm_name(name) in fallback:
+            if raw_team in propped_teams and low_sal.get(norm_name(name), 0) >= NO_PROPS_OUT_SALARY:
+                if name not in dropped:
+                    dropped.append(name)
+                continue
             n_fb += 1
             rows.append([name, team, opp, pos_str, r.get("Salary") or "", round(float(fallback[norm_name(name)]), 2)] + [""] * 6
                         + ["", ""] + [""] * 7 + [0, "fallback"])
     rows.sort(key=lambda x: -float(x[5]))
     return rows, {"players": len(rows), "full": n_full, "partial": n_partial, "fallback": n_fb, "dk_rows": len(dk_rows),
-                  "unmatched_props": len(means) - len(matched)}
+                  "unmatched_props": len(means) - len(matched), "no_props_dropped": dropped}
 
 
 def write_csv(path: str, rows: list[list]):
@@ -545,6 +565,8 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
     stats["with_minutes"] = sum(1 for r in rows if r[-1] != "")
     write_csv(out_path, rows)
     info.update(stats)
+    if stats.get("no_props_dropped"):
+        log(f"  no props at ${NO_PROPS_OUT_SALARY:,}+ (treated as out, not projected): {', '.join(stats['no_props_dropped'])}")
     log(f"  {stats['players']} projected players ({stats['full']} full props, {stats['partial']} partial, {stats['fallback']} fallback) "
         f"of {stats['dk_rows']} DK rows; {stats['unmatched_props']} prop names unmatched -> {out_path}")
     if kal_extra:
