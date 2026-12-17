@@ -76,7 +76,21 @@ def player_own(players, field, max_entries):
     return oc / oc.sum(), of / of.sum() * 5
 
 
-def lineup_pf(players, L, means, sals, field, max_entries, temp=4.0, pen=0.25):
+HEAD_AT, HEAD_EXP = 40.0, 0.83
+
+
+def head_shrink(pf, field):
+    """Pull in the most-copied lineups: above HEAD_AT expected copies, copies grow as (c / HEAD_AT) ** HEAD_EXP.
+
+    On 22 real 2026 fields of 20K+ entries (12/7, 12/10, 12/14 games; the model never saw 2026) expected copies were right
+    from 1 to 100 (real/expected .91-1.12) but high above that: .77 at 100-300 and .63 at 300+. With the shrink those
+    buckets read .89-1.10 and .80-1.06 per game, and the model's own top 20 lineups go from .72 to .95 real/expected."""
+    c = np.asarray(pf, float) * field
+    c = np.where(c > HEAD_AT, HEAD_AT * (c / HEAD_AT) ** HEAD_EXP, c)
+    return c / c.sum()
+
+
+def lineup_pf(players, L, means, sals, field, max_entries, temp=4.0, pen=0.25, head=True):
     """Probability that a field entry is each lineup in L (rows: CPT index, 5 FLEX indexes into players)."""
     L = np.asarray(L); means = np.asarray(means, float); sals = np.asarray(sals, float)
     _, pos_s, team = player_features(players, field, max_entries)
@@ -100,7 +114,7 @@ def lineup_pf(players, L, means, sals, field, max_entries, temp=4.0, pen=0.25):
     X = np.column_stack([np.asarray(F[f], float) for f in LF])
     r = _booster("sd_dupes.txt").predict(X, raw_score=True) + F["f_ind"]
     p = np.exp(r - r.max())
-    return p / p.sum()
+    return head_shrink(p / p.sum(), field) if head else p / p.sum()
 
 
 # ------------------------------------------------------------------ NBA Showdown

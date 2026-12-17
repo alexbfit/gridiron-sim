@@ -39,7 +39,9 @@ COVERAGE
   Players with no points line get a fallback projection: --fallback-proj (name, proj) CSV if given, else the trained
   box-score model (sports.nba_minutes.fallback_dk: rolling DK points / minutes / usage / starts + DK salary; the plain
   last-10 average over-projected these players by ~35%), only for players who played in their team's most recent game
-  (auto_fallback=False / nba_daily --no-box-fallback leaves them out = 0). Fallback rows carry proj
+  (auto_fallback=False / nba_daily --no-box-fallback leaves them out = 0). A no-props player priced $6,000 or more on a
+  team whose props are posted gets no projection at all (he is almost always out; listed in the log and in
+  projections_info.json under no_props_dropped). Fallback rows carry proj
   only and shapes.json supplies the curve. Props players are 100% props, as in the NFL pipeline.
   The day's raw props (Odds API outcomes, Kalshi and merged means) are saved beside the CSV as props_raw.json, and
   nba_daily writes each earlier slate's actuals.csv (ESPN box + DK points) so projections can be graded later.
@@ -106,6 +108,7 @@ NAME_TO_ABBR = {
 }
 ABBR_ALIASES = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "PHX": "PHO", "UTAH": "UTA", "BRK": "BKN", "CHO": "CHA", "WSH": "WAS"}
 QS = (25, 50, 75, 85, 95, 99)
+NO_PROPS_OUT_SALARY = 6000   # a no-props player at this DK salary or more, on a team with props posted, is treated as out
 RETRY_WAITS = (4, 12)            # seconds before the 2nd / 3rd try of one game's Odds API request (module-level so tests can zero them)
 HEADER = ["name", "team", "opp", "pos", "salary", "proj", "p25", "p50", "p75", "p85", "p95", "p99", "p_dd", "p_td",
           "pts", "reb", "ast", "fg3", "stl", "blk", "tov", "n_markets", "source", "minutes"]
@@ -243,7 +246,7 @@ def from_odds_api(key: str, games: dict, markets: list[str], max_games: int = 0,
     if remaining is not None and int(remaining) < need:
         log(f"  not enough Odds API credits ({remaining} < {need}) - skipping the sportsbook pull")
         return [], {"events": len(picked), "credits": 0, "remaining": remaining}
-    outcomes, used_total, failed = [], 0, []
+    outcomes, used_total, failed, player_games = [], 0, [], {}
     for ev, a, h in picked:
         # one game's request failing (timeout, 429, 5xx) used to throw away every game already fetched: the build then ran
         # on Kalshi + the box-score fallback for the whole slate without saying so. Retry it, then go on without that game.
@@ -268,18 +271,25 @@ def from_odds_api(key: str, games: dict, markets: list[str], max_games: int = 0,
             for m in book.get("markets", []):
                 for o in m.get("outcomes", []):
                     outcomes.append((o.get("description", ""), m["key"], o.get("name"), o.get("price"), o.get("point"), book.get("key")))
+                    player_games[norm_name(o.get("description", ""))] = [a, h]
                     n += 1
         used_total += len(markets)
         log(f"  {a}@{h}: {n} outcomes from {len(data.get('bookmakers', []))} books (remaining {remaining})")
     if failed:
         log(f"  WARNING: sportsbook props missing for {len(failed)} of {len(picked)} games: {', '.join(failed)}")
-    return outcomes, {"events": len(picked), "credits": used_total, "remaining": remaining, "failed": failed}
+    return outcomes, {"events": len(picked), "credits": used_total, "remaining": remaining, "failed": failed, "player_games": player_games}
 
 
-def from_kalshi(day: dt.date, log=print) -> tuple[dict, dict]:
-    """{norm_name: {stat: mean}} from Kalshi's NBA ladders on `day`, plus {norm_name: {"dd": p, "td": p}}."""
-    from kalshi import event_date, fetch_series, median_from_ladder, mid, poisson_fit
+def from_kalshi(day: dt.date, log=print, games: dict | None = None) -> tuple[dict, dict]:
+    """{norm_name: {stat: mean}} from Kalshi's NBA ladders on `day`, plus {norm_name: {"dd": p, "td": p}}.
+
+    games = dk_games(): Kalshi lists every game of the day, and its off-slate players used to reach slate players with the
+    same initial and last name (Aaron/Andrew Wiggins, 12/12-12/16). Markets whose ticker names another game are dropped;
+    from_kalshi.teams then holds {norm_name: team} (props_nba spelling) read from the ticker for the guard's team check."""
+    from kalshi import event_date, fetch_series, median_from_ladder, mid, poisson_fit, ticker_teams
     ladders, counts, extra = defaultdict(list), {}, defaultdict(dict)
+    want = set(games) if games else None
+    teams, off = defaultdict(set), 0
     for series, stat in {**KALSHI_SERIES, **KALSHI_EXTRA}.items():
         try:
             mks = fetch_series(series)
@@ -295,6 +305,12 @@ def from_kalshi(day: dt.date, log=print) -> tuple[dict, dict]:
             p = mid(mk)
             if not name or p is None:
                 continue
+            team, game = ticker_teams(mk, "NBA")
+            if want is not None and game is not None and game not in want:
+                off += 1
+                continue
+            if team:
+                teams[norm_name(name)].add(team)
             if stat in ("dd", "td"):
                 extra[norm_name(name)][stat] = p; n += 1
                 continue
@@ -303,7 +319,9 @@ def from_kalshi(day: dt.date, log=print) -> tuple[dict, dict]:
             ladders[(norm_name(name), stat)].append((float(mk["floor_strike"]) + 0.5, p))
             n += 1
         counts[series] = n
-    log("  kalshi markets on the slate: " + (", ".join(f"{k} {v}" for k, v in counts.items()) or "none"))
+    log("  kalshi markets on the slate: " + (", ".join(f"{k} {v}" for k, v in counts.items()) or "none")
+        + (f"; {off} markets of other games that day dropped" if off else ""))
+    from_kalshi.teams = {n: next(iter(t)) for n, t in teams.items() if len(t) == 1}
     out = defaultdict(dict)
     for (n, stat), pts in ladders.items():
         lad = sorted((int(round(t)), p) for t, p in pts)
@@ -319,6 +337,9 @@ def from_kalshi(day: dt.date, log=print) -> tuple[dict, dict]:
         if mean is not None:
             out[n][stat] = round(float(mean), 3)
     return dict(out), dict(extra)
+
+
+from_kalshi.teams = {}
 
 
 def merge_sources(book: dict, kalshi: dict) -> dict:
@@ -407,27 +428,59 @@ def complete_means(means: dict, pos_str: str) -> tuple[dict, bool]:
     return {s: m[s] for s in STATS}, partial
 
 
+def _first_names_agree(a: str, b: str) -> bool:
+    """'alex' ~ 'alexandre', 'herb' ~ 'herbert', 'pj' ~ 'p j'; 'aaron' !~ 'andrew'."""
+    fa, fb = norm_name(a).split()[:-1], norm_name(b).split()[:-1]
+    fa, fb = "".join(fa), "".join(fb)
+    return bool(fa and fb) and (fa.startswith(fb) or fb.startswith(fa))
+
+
 def match_players(dk_rows: list[dict], means: dict) -> dict:
-    """{dk row index: means} by norm_name, then by first-initial + last-name when unique."""
+    """{dk row index: means} by norm_name, then by first-initial + last-name when unique AND the first names agree.
+
+    The loose pass used to hand a DK player the props of a different player with the same initial and last name who was
+    not in the DK file (Kalshi lists every game of the day): Aaron Wiggins' line went to Andrew Wiggins, Keyonte George's
+    to Kyshawn George, Ausar Thompson's to Amen Thompson, and it could overwrite the player's own exact match (12/12-12/16).
+    An exact match now always wins, and the loose pass needs one first name to be a prefix of the other."""
     by_norm = {norm_name(r.get("Name") or ""): i for i, r in enumerate(dk_rows)}
     by_key = defaultdict(list)
     for i, r in enumerate(dk_rows):
         by_key[name_key(r.get("Name") or "")].append(i)
-    out = {}
+    out, loose = {}, defaultdict(list)
     for n, rec in means.items():
         i = by_norm.get(n)
-        if i is None:
-            ks = by_key.get(name_key(n), [])
-            i = ks[0] if len(ks) == 1 else None
         if i is not None:
             out[i] = rec
+            continue
+        ks = {norm_name(dk_rows[k].get("Name") or ""): k for k in by_key.get(name_key(n), [])}   # Showdown lists a player twice
+        if len(ks) == 1:
+            dk_name, k = next(iter(ks.items()))
+            if _first_names_agree(n, dk_name):
+                loose[k].append(rec)
+    for k, recs in loose.items():
+        if k not in out and len(recs) == 1:
+            out[k] = recs[0]
     return out
 
 
-def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 0, fallback: dict | None = None) -> tuple[list[list], dict]:
+def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 0, fallback: dict | None = None,
+               keep_no_props: set | None = None) -> tuple[list[list], dict]:
     rng = np.random.default_rng(seed)
     matched = match_players(dk_rows, means)
-    rows, n_full, n_partial, n_fb = [], 0, 0, 0
+    rows, n_full, n_partial, n_fb, dropped = [], 0, 0, 0, []
+    # A player priced NO_PROPS_OUT_SALARY or more with no points line, on a team whose props are posted, is almost always
+    # out: on the first graded live slates (12/8-12/15) 7 of 8 such players did not play while the fallback gave them
+    # about 18 DK. They get no projection. A team with no props at all (books not up yet) keeps its fallback rows.
+    # Salary = the player's lowest row, so a Showdown captain row (1.5x) does not trip the rule.
+    propped_teams = {dk_rows[i].get("TeamAbbrev") or "" for i, rec in matched.items() if rec.get("pts")}
+    low_sal: dict = {}
+    for r in dk_rows:
+        try:
+            v = float(r.get("Salary") or 0)
+        except ValueError:
+            continue
+        k = norm_name(r.get("Name") or "")
+        low_sal[k] = min(low_sal.get(k, v), v)
     for i, r in enumerate(dk_rows):
         name = r.get("Name") or ""
         raw_team = r.get("TeamAbbrev") or ""
@@ -448,12 +501,19 @@ def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 
                         + [round(s["p_dd"], 3), round(s["p_td"], 3)] + [round(m[x], 2) for x in STATS]
                         + [len([k for k in rec if k in STATS or k == "pra"]), "props_partial" if partial else "props_nba"])
         elif fallback and norm_name(name) in fallback:
+            # keep_no_props: confirmed/expected starters at the near-lock pull (a star cleared late, before books post his
+            # line: Wembanyama 12/13, no line, played, 90 DK) keep the fallback instead of being treated as out
+            if (raw_team in propped_teams and low_sal.get(norm_name(name), 0) >= NO_PROPS_OUT_SALARY
+                    and norm_name(name) not in (keep_no_props or set())):
+                if name not in dropped:
+                    dropped.append(name)
+                continue
             n_fb += 1
             rows.append([name, team, opp, pos_str, r.get("Salary") or "", round(float(fallback[norm_name(name)]), 2)] + [""] * 6
                         + ["", ""] + [""] * 7 + [0, "fallback"])
     rows.sort(key=lambda x: -float(x[5]))
     return rows, {"players": len(rows), "full": n_full, "partial": n_partial, "fallback": n_fb, "dk_rows": len(dk_rows),
-                  "unmatched_props": len(means) - len(matched)}
+                  "unmatched_props": len(means) - len(matched), "no_props_dropped": dropped}
 
 
 def write_csv(path: str, rows: list[list]):
@@ -480,16 +540,32 @@ def load_props_json(path: str) -> list:
 
 def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | None = None, use_odds_api: bool = True,
         use_kalshi: bool = True, markets: list[str] | None = None, max_games: int = 0, sims: int = 20000, seed: int = 0,
-        fallback_proj: str | None = None, auto_fallback: bool = True, log=print) -> dict:
+        fallback_proj: str | None = None, auto_fallback: bool = True, log=print, keep_no_props: set | None = None,
+        allow_guard: bool = False, replay: str | None = None) -> dict:
+    """replay = a props_raw.json saved by an earlier run: rebuild those exact projections with no live pulls (same props,
+    Kalshi teams, fallback numbers, minutes, last-10 averages and keep_no_props; same seed and sims as saved unless given).
+    A guard block raises proj_guard.GuardBlocked (a RuntimeError, so callers' `except Exception` keep running); the CLI
+    turns it into exit code 4."""
     dk_rows = list(csv.DictReader(open(dk_path, encoding="utf-8-sig")))
     games = dk_games(dk_rows)
     starts = [s for _, _, s in games.values() if s]
     day = dt.date.fromisoformat(date) if date else (min(starts).date() if starts else dt.datetime.now(ET).date())
     markets = markets or MARKETS
     info = {"date": day.isoformat(), "games": len(games), "sources": []}
-    book_means, kal_means, kal_extra = {}, {}, {}
+    book_means, kal_means, kal_extra, kal_teams, book_games = {}, {}, {}, {}, {}
     raw: dict = {}
-    if props_json:
+    saved = json.load(open(replay, encoding="utf-8")) if replay else None
+    if saved:
+        book_means, kal_means = saved.get("book_means") or {}, saved.get("kalshi_means") or {}
+        kal_teams, book_games = saved.get("kalshi_teams") or {}, saved.get("book_games") or {}
+        if keep_no_props is None and saved.get("keep_no_props"):
+            keep_no_props = set(saved["keep_no_props"])
+        seed = saved.get("seed", seed) if seed in (None, 0) else seed
+        sims = saved.get("sims", sims)
+        info["sources"].append(f"replay {Path(replay).name} (saved {saved.get('saved_at', '?')})")
+        if not saved.get("kalshi_teams") and kal_means:
+            log("  replay: this file predates the Kalshi slate filter, so off-slate Kalshi players are still in it")
+    elif props_json:
         book_means = collect_outcomes(load_props_json(props_json))
         info["sources"].append(f"file {Path(props_json).name} ({len(book_means)} players)")
     else:
@@ -497,6 +573,7 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
         if use_odds_api and key:
             try:
                 outcomes, oi = from_odds_api(key, games, markets, max_games, log)
+                book_games = oi.pop("player_games", {})
                 book_means = collect_outcomes(outcomes)
                 raw["odds_api_outcomes"] = outcomes
                 info["sources"].append(f"odds api {oi['events']} games / {oi['credits']} credits ({len(book_means)} players)")
@@ -510,16 +587,17 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
             log("  ODDS_API_KEY not set - sportsbook props skipped")
         if use_kalshi:
             try:
-                kal_means, kal_extra = from_kalshi(day, log)
+                from_kalshi.teams = {}
+                kal_means, kal_extra = from_kalshi(day, log, games=games)
+                kal_teams = dict(getattr(from_kalshi, "teams", {}) or {})
                 info["sources"].append(f"kalshi ({len(kal_means)} players)")
             except Exception as e:  # noqa: BLE001
                 log(f"  kalshi failed: {e}")
     means = merge_sources(book_means, kal_means)
-    if raw or kal_means:          # keep the day's raw props for grading later (props vs actuals)
-        raw.update(date=day.isoformat(), kalshi_means=kal_means, book_means=book_means, merged_means=means)
-        json.dump(raw, open(Path(out_path).with_name("props_raw.json"), "w"), default=str)
     fallback = None
-    if fallback_proj and os.path.exists(fallback_proj):
+    if saved:
+        fallback = {k: float(v) for k, v in (saved.get("fallback") or {}).items()} or None
+    elif fallback_proj and os.path.exists(fallback_proj):
         fallback = {norm_name(r.get("name") or r.get("Name") or ""): float(r.get("proj") or 0) for r in csv.DictReader(open(fallback_proj, encoding="utf-8-sig"))}
         fallback = {k: v for k, v in fallback.items() if v > 0}
     elif not props_json and auto_fallback:
@@ -536,15 +614,65 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
                 pass
         fallback = {k: v for k, v in fallback_dk(day, sal, log=log).items() if v > 0}
         info["fallback_source"] = f"espn box-score fallback model ({len(fallback)} players available)"
-    rows, stats = build_rows(dk_rows, means, sims, seed, fallback)
+    rows, stats = build_rows(dk_rows, means, sims, seed, fallback, keep_no_props)
+
+    # ---- guard: every props line must belong to exactly one DK player on the right team (sports/proj_guard.py)
+    from sports import proj_guard
+    if saved:
+        l10 = saved.get("last10") or {}
+    elif props_json:
+        l10 = {}
+    else:
+        try:
+            from sports.nba_minutes import recent_dk
+            l10 = recent_dk(day, log=log)
+        except Exception as e:  # noqa: BLE001
+            log(f"  last-10 averages unavailable for the guard ({e})")
+            l10 = {}
+    rep = proj_guard.check_props(dk_rows, proj_guard.rows_to_dicts(HEADER, rows), means, book_means, kal_means, kal_teams, book_games, l10)
+    quarantined = sorted(rep.quarantine_keys)
+    if quarantined:
+        means = {k: v for k, v in means.items() if k not in rep.quarantine_keys}
+        rows, stats = build_rows(dk_rows, means, sims, seed, fallback, keep_no_props)
+        again = proj_guard.check_props(dk_rows, proj_guard.rows_to_dicts(HEADER, rows), means, book_means, kal_means, kal_teams, book_games, l10)
+        again.quarantine = rep.quarantine + again.quarantine
+        again.block = [b for b in rep.block if b["code"] == "join_broken"] + again.block
+        rep = again
+
     # recent ESPN minutes per player (blank if unavailable): input for sports.nba_redistribute on late Outs
-    from sports.nba_minutes import recent_minutes
-    mins = recent_minutes(day, log=log) if not props_json else {}
+    if saved:
+        mins = saved.get("minutes") or {}
+    else:
+        from sports.nba_minutes import recent_minutes
+        mins = recent_minutes(day, log=log) if not props_json else {}
     for r in rows:
         r.append(mins.get(norm_name(r[0]), ""))
     stats["with_minutes"] = sum(1 for r in rows if r[-1] != "")
-    write_csv(out_path, rows)
     info.update(stats)
+    dropped = set(stats.get("no_props_dropped") or [])
+    if dropped:      # treated as out on purpose ($6K+ with no props): not a missed projection
+        keep = [f for f in rep.flags if not (f["code"] == "unprojected" and f["msg"].split(" ($")[0] in dropped)]
+        rep.info += [dict(f, code="no_props_out") for f in rep.flags if f not in keep]
+        rep.flags = keep
+    info["guard"] = {"blocked": rep.blocked, "block": len(rep.block), "quarantined": len(rep.quarantine), "flags": len(rep.flags)}
+    rep.write(Path(out_path).parent, "guard")
+    rep.print(log)
+
+    # everything this run used, so it can be replayed exactly (run(..., replay=<this file>))
+    raw.update(date=day.isoformat(), saved_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), dk_file=Path(dk_path).name,
+               seed=seed, sims=sims, kalshi_means=kal_means, kalshi_teams=kal_teams, book_means=book_means, book_games=book_games,
+               merged_means=means, quarantined=quarantined, keep_no_props=sorted(keep_no_props or []), fallback=fallback or {}, minutes=mins, last10=l10)
+    if not saved:
+        json.dump(raw, open(Path(out_path).with_name("props_raw.json"), "w"), default=str)
+    if rep.blocked and not allow_guard:
+        bad = Path(out_path).with_name(Path(out_path).stem + "_BLOCKED.csv")
+        write_csv(str(bad), rows)
+        log(f"  projections NOT written to {out_path}: the guard blocked them (see guard.md). They are in {bad.name}. "
+            f"Fix the input, or rerun with --allow-guard after reading the report.")
+        raise proj_guard.GuardBlocked("; ".join(b["msg"] for b in rep.block[:3]))
+    write_csv(out_path, rows)
+    if stats.get("no_props_dropped"):
+        log(f"  no props at ${NO_PROPS_OUT_SALARY:,}+ (treated as out, not projected): {', '.join(stats['no_props_dropped'])}")
     log(f"  {stats['players']} projected players ({stats['full']} full props, {stats['partial']} partial, {stats['fallback']} fallback) "
         f"of {stats['dk_rows']} DK rows; {stats['unmatched_props']} prop names unmatched -> {out_path}")
     if kal_extra:
@@ -570,9 +698,16 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--fallback-proj", help="CSV (name, proj) for players without props; shapes.json gives their curve")
     ap.add_argument("--info-json", help="write the run summary here")
+    ap.add_argument("--allow-guard", action="store_true", help="write the projections even if the guard blocks them (read guard.md first)")
+    ap.add_argument("--replay", help="props_raw.json of an earlier run: rebuild its exact projections offline")
     a = ap.parse_args(argv)
-    info = run(a.dk, a.out, a.date, a.props_json, not a.no_odds_api, not a.no_kalshi, [m for m in a.markets.split(",") if m],
-               a.max_games, a.sims, a.seed, a.fallback_proj)
+    from sports.proj_guard import GuardBlocked
+    try:
+        info = run(a.dk, a.out, a.date, a.props_json, not a.no_odds_api, not a.no_kalshi, [m for m in a.markets.split(",") if m],
+                   a.max_games, a.sims, a.seed, a.fallback_proj, allow_guard=a.allow_guard, replay=a.replay)
+    except GuardBlocked as e:
+        print(f"projection guard blocked the build: {e}", file=sys.stderr)
+        sys.exit(4)
     if a.info_json:
         Path(a.info_json).parent.mkdir(parents=True, exist_ok=True)
         json.dump(info, open(a.info_json, "w"), indent=1)

@@ -204,7 +204,7 @@ def test_props_nba_auto_fallback_and_raw_props(tmp_path, monkeypatch):
     monkeypatch.setattr(nba_minutes, "recent_sitters", lambda day, log=print: {})
     monkeypatch.setattr(nba_minutes, "recent_minutes", lambda day, log=print: {})
     monkeypatch.setattr(nba_minutes, "_fb_games", lambda day, log=print: {})        # no box history: keeps the last-10 value
-    monkeypatch.setattr(props_nba, "from_kalshi", lambda day, log=print: ({norm_name("Nikola Jokic"): {"pts": 28.0}}, {}))
+    monkeypatch.setattr(props_nba, "from_kalshi", lambda day, log=print, games=None: ({norm_name("Nikola Jokic"): {"pts": 28.0}}, {}))
     out = tmp_path / "proj.csv"
     info = props_nba.run(str(NBA_DK), str(out), date="2026-10-21", use_odds_api=False, sims=500, log=lambda *a: None)
     rows = {r["name"]: r for r in csv.DictReader(open(out))}
@@ -393,3 +393,37 @@ def test_props_nba_one_failed_game_keeps_the_others(monkeypatch):
     assert {o[0] for o in out} == {"P e1", "P e3"}      # before: the 503 on e2 raised and e1 was thrown away too
     assert info["failed"] == ["WAS@BOS"] and calls == {"e2": 3, "e3": 2}
     assert any("WARNING" in l and "WAS@BOS" in l for l in logs)
+
+
+def test_props_nba_expensive_player_without_props_is_treated_as_out():
+    """$6K+ with no points line on a team whose props are posted: no fallback row. Cheap players and teams with no props keep it."""
+    from sports import props_nba as pn
+    gi = "AAA@BBB 12/17/2026 07:00PM ET"
+    mk = lambda n, t, sal, pos="PG/G/UTIL": {"Name": n, "TeamAbbrev": t, "Salary": str(sal), "Game Info": gi, "Roster Position": pos}
+    dk = [mk("Star Propped", "AAA", 9000), mk("Star Noline", "AAA", 7400), mk("Bench Noline", "AAA", 3400),
+          mk("Cpt Bench", "AAA", 6300, "CPT"), mk("Cpt Bench", "AAA", 4200),
+          mk("Other Star", "BBB", 8000), mk("Other Bench", "BBB", 3200)]
+    fb = {pn.norm_name(r["Name"]): 18.0 for r in dk}
+    rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb)
+    names = [r[0] for r in rows]
+    assert "Star Noline" not in names and st["no_props_dropped"] == ["Star Noline"]
+    assert "Bench Noline" in names and names.count("Cpt Bench") == 2          # cheap, and a 1.5x captain row of a $4.2K player
+    assert "Other Star" in names and "Other Bench" in names                    # BBB has no props posted: fallback kept
+    assert st["fallback"] == 5
+
+
+def test_props_nba_loose_name_match_needs_agreeing_first_names():
+    # Kalshi lists every game of the day, so props for a player who is not in the DK file must not land on a DK player
+    # who merely shares his initial and last name (Aaron -> Andrew Wiggins, Keyonte -> Kyshawn George, 12/12-12/16).
+    from sports import props_nba
+    dk = [{"Name": "Andrew Wiggins"}, {"Name": "Alexandre Sarr"}, {"Name": "Amen Thompson"}, {"Name": "Herbert Jones"},
+          {"Name": "P.J. Washington"}]
+    means = {"amen thompson": {"pts": 16.0}, "ausar thompson": {"pts": 13.4}, "aaron wiggins": {"pts": 15.7},
+             "alex sarr": {"pts": 14.0}, "herb jones": {"pts": 9.0}, "pj washington": {"pts": 12.0}}
+    got = props_nba.match_players(dk, means)
+    assert 0 not in got                                  # Aaron's line does not go to Andrew
+    assert got[1]["pts"] == 14.0                         # Alex = Alexandre
+    assert got[2]["pts"] == 16.0                         # his own line, never overwritten by Ausar's
+    assert got[3]["pts"] == 9.0 and got[4]["pts"] == 12.0
+    # two different props names that both loosely fit one DK player: take neither
+    assert props_nba.match_players([{"Name": "Alexandre Sarr"}], {"alex sarr": {"pts": 1.0}, "al sarr": {"pts": 2.0}}) == {}

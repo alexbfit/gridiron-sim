@@ -1,4 +1,4 @@
-date,games,players,sp_3pm,sp_lock,pe_3pm,pe_lock,mae_3pm,mae_lock,moved_avg,moved_3plus,only_3pm,only_lock,lock_pulled_min_before_tip
-2026-12-12,6,134,0.766,0.767,0.77,0.772,7.62,7.598,0.196,0,0,1,69.1
-2026-12-14,8,174,0.664,0.671,0.687,0.696,8.559,8.477,0.307,2,0,0,69.0
-2026-12-15,2,43,0.894,0.886,0.894,0.898,5.751,5.909,0.651,2,1,0,69.1
+date,games,players,sp_3pm,sp_lock,pe_3pm,pe_lock,mae_3pm,mae_lock,moved_avg,moved_3plus,only_3pm,only_lock,lock_pulled_min_before_tip,lu_mean_3pm,lu_mean_lock,lu_best_3pm,lu_best_lock
+2026-12-12,6,134,0.766,0.767,0.77,0.772,7.62,7.598,0.196,0,0,1,69.1,240.4,,289.25,
+2026-12-14,8,174,0.664,0.671,0.687,0.696,8.559,8.477,0.307,2,0,0,69.0,259.98,,319.25,
+2026-12-15,2,43,0.894,0.886,0.894,0.898,5.751,5.909,0.651,2,1,0,69.1,234.39,,255.0,

@@ -104,9 +104,15 @@ def step_props(rows: list[dict], out_dir: Path, date: str, a, log) -> tuple[Path
     with open(tmp, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(flex[0])); w.writeheader(); w.writerows(flex)
     out = out_dir / "projections.csv"
-    info = props_run(str(tmp), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
-                     use_kalshi=not a.no_kalshi, sims=a.props_sims, seed=a.seed or 0, fallback_proj=a.fallback_proj,
-                     auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x))
+    from sports.proj_guard import GuardBlocked
+    try:
+        info = props_run(str(tmp), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
+                         use_kalshi=not a.no_kalshi, sims=a.props_sims, seed=a.seed or 0, fallback_proj=a.fallback_proj,
+                         auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x),
+                         allow_guard=getattr(a, "allow_guard", False))
+    except GuardBlocked as e:      # the per-game SystemExit handlers skip this game and keep the others
+        tmp.unlink(missing_ok=True)
+        raise SystemExit(f"projection guard blocked this game (see {out_dir / 'guard.md'}): {e}")
     tmp.unlink(missing_ok=True)
     json.dump(info, open(out_dir / "projections_info.json", "w"), indent=1)
     return out, info
@@ -304,7 +310,29 @@ def build_game(rows: list[dict], out_dir: Path, date: str, a, log) -> dict:
     json.dump(dict(date=date, game=f"{away}@{home}", rank=a.rank, sims=int(X.shape[0]), legal=int(len(L)), lineups=out,
                    set_win=set_win, props=info, args=args), open(out_dir / "build.json", "w"), indent=1, default=str)
     log("\n".join(md[:len(picks) + 6]))
+    snap = snapshot_build(out_dir)
+    if snap:
+        log(f"   build inputs saved to {snap}")
     return dict(game=f"{away}@{home}", dir=str(out_dir), lineups=len(out))
+
+
+SNAP_FILES = ("salaries.csv", "projections.csv", "projections_info.json", "props_raw.json", "guard.json", "guard.md",
+              "build.json", "dk_upload.csv", "lineups.md", "players.csv")
+
+
+def snapshot_build(out_dir: Path) -> Path | None:
+    """Copy this build's inputs and outputs to <game>/builds/<UTC time>/: a recheck rebuild overwrites the game folder,
+    and without this the earlier build (the one that may have been uploaded) could not be replayed (12/16)."""
+    import shutil
+    try:
+        d = out_dir / "builds" / dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        d.mkdir(parents=True, exist_ok=True)
+        for f in SNAP_FILES:
+            if (out_dir / f).exists():
+                shutil.copyfile(out_dir / f, d / f)
+        return d
+    except Exception:  # noqa: BLE001 - never stops a build
+        return None
 
 
 def recheck(date: str, a, log, data: dict | None = None, fetch_rows=None, now: dt.datetime | None = None,
@@ -388,6 +416,7 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--no-kalshi", action="store_true")
     ap.add_argument("--fallback-proj", help="CSV (name, proj) for players without props")
     ap.add_argument("--no-box-fallback", action="store_true")
+    ap.add_argument("--allow-guard", action="store_true", help="build even if the projection guard blocks (read guard.md first)")
     ap.add_argument("--props-sims", type=int, default=20000)
     ap.add_argument("--n", type=int, default=DEFAULTS["n"])
     ap.add_argument("--rank", default=DEFAULTS["rank"], choices=["mean", "near", "p90", "p98"], help=RANK_NOTE)
