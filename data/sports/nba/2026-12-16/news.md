@@ -253,3 +253,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+- 08:40 PM Tyrese Haliburton (IND) status: '' -> 'Q' (P(play) ~0.80)
+- 08:40 PM Wendell Carter Jr. (ORL) status: 'Q' -> ''

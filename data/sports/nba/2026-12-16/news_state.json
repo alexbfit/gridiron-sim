@@ -125,7 +125,7 @@
 "45353294": {
 "name": "Tyrese Haliburton",
 "team": "IND",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45353297": {
@@ -551,7 +551,7 @@
 "45353533": {
 "name": "Wendell Carter Jr.",
 "team": "ORL",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45353537": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T20:30:53.579743-05:00",
+"checked": "2026-12-16T20:40:53.807380-05:00",
 "source": "dk"
 }
