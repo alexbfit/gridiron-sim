@@ -329,7 +329,7 @@
 "45353408": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353411": {
@@ -1541,7 +1541,7 @@
 "45354112": {
 "name": "Bradley Beal",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354115": {
@@ -2189,7 +2189,7 @@
 "45354468": {
 "name": "Yanic Konan Niederhauser",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354470": {
@@ -2495,7 +2495,7 @@
 "45354610": {
 "name": "Jordan Miller",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354613": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T21:10:54.584623-05:00",
+"checked": "2026-12-16T21:20:56.637144-05:00",
 "source": "dk"
 }

@@ -256,3 +256,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 08:40 PM Tyrese Haliburton (IND) status: '' -> 'Q' (P(play) ~0.80)
 - 08:40 PM Wendell Carter Jr. (ORL) status: 'Q' -> ''
 - 09:01 PM Alex Caruso (OKC) status: '' -> 'Q' (P(play) ~0.80)
+- 09:20 PM Kon Knueppel (CHA) status: 'OUT' -> ''
+- 09:20 PM Bradley Beal (LAC) status: 'OUT' -> ''
+- 09:20 PM Yanic Konan Niederhauser (LAC) status: 'OUT' -> ''
+- 09:20 PM Jordan Miller (LAC) status: 'OUT' -> ''
