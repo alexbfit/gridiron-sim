@@ -255,3 +255,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
 - 08:40 PM Tyrese Haliburton (IND) status: '' -> 'Q' (P(play) ~0.80)
 - 08:40 PM Wendell Carter Jr. (ORL) status: 'Q' -> ''
+- 09:01 PM Alex Caruso (OKC) status: '' -> 'Q' (P(play) ~0.80)
