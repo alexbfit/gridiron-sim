@@ -407,20 +407,38 @@ def complete_means(means: dict, pos_str: str) -> tuple[dict, bool]:
     return {s: m[s] for s in STATS}, partial
 
 
+def _first_names_agree(a: str, b: str) -> bool:
+    """'alex' ~ 'alexandre', 'herb' ~ 'herbert', 'pj' ~ 'p j'; 'aaron' !~ 'andrew'."""
+    fa, fb = norm_name(a).split()[:-1], norm_name(b).split()[:-1]
+    fa, fb = "".join(fa), "".join(fb)
+    return bool(fa and fb) and (fa.startswith(fb) or fb.startswith(fa))
+
+
 def match_players(dk_rows: list[dict], means: dict) -> dict:
-    """{dk row index: means} by norm_name, then by first-initial + last-name when unique."""
+    """{dk row index: means} by norm_name, then by first-initial + last-name when unique AND the first names agree.
+
+    The loose pass used to hand a DK player the props of a different player with the same initial and last name who was
+    not in the DK file (Kalshi lists every game of the day): Aaron Wiggins' line went to Andrew Wiggins, Keyonte George's
+    to Kyshawn George, Ausar Thompson's to Amen Thompson, and it could overwrite the player's own exact match (12/12-12/16).
+    An exact match now always wins, and the loose pass needs one first name to be a prefix of the other."""
     by_norm = {norm_name(r.get("Name") or ""): i for i, r in enumerate(dk_rows)}
     by_key = defaultdict(list)
     for i, r in enumerate(dk_rows):
         by_key[name_key(r.get("Name") or "")].append(i)
-    out = {}
+    out, loose = {}, defaultdict(list)
     for n, rec in means.items():
         i = by_norm.get(n)
-        if i is None:
-            ks = by_key.get(name_key(n), [])
-            i = ks[0] if len(ks) == 1 else None
         if i is not None:
             out[i] = rec
+            continue
+        ks = {norm_name(dk_rows[k].get("Name") or ""): k for k in by_key.get(name_key(n), [])}   # Showdown lists a player twice
+        if len(ks) == 1:
+            dk_name, k = next(iter(ks.items()))
+            if _first_names_agree(n, dk_name):
+                loose[k].append(rec)
+    for k, recs in loose.items():
+        if k not in out and len(recs) == 1:
+            out[k] = recs[0]
     return out
 
 

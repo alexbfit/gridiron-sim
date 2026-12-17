@@ -393,3 +393,20 @@ def test_props_nba_one_failed_game_keeps_the_others(monkeypatch):
     assert {o[0] for o in out} == {"P e1", "P e3"}      # before: the 503 on e2 raised and e1 was thrown away too
     assert info["failed"] == ["WAS@BOS"] and calls == {"e2": 3, "e3": 2}
     assert any("WARNING" in l and "WAS@BOS" in l for l in logs)
+
+
+def test_props_nba_loose_name_match_needs_agreeing_first_names():
+    # Kalshi lists every game of the day, so props for a player who is not in the DK file must not land on a DK player
+    # who merely shares his initial and last name (Aaron -> Andrew Wiggins, Keyonte -> Kyshawn George, 12/12-12/16).
+    from sports import props_nba
+    dk = [{"Name": "Andrew Wiggins"}, {"Name": "Alexandre Sarr"}, {"Name": "Amen Thompson"}, {"Name": "Herbert Jones"},
+          {"Name": "P.J. Washington"}]
+    means = {"amen thompson": {"pts": 16.0}, "ausar thompson": {"pts": 13.4}, "aaron wiggins": {"pts": 15.7},
+             "alex sarr": {"pts": 14.0}, "herb jones": {"pts": 9.0}, "pj washington": {"pts": 12.0}}
+    got = props_nba.match_players(dk, means)
+    assert 0 not in got                                  # Aaron's line does not go to Andrew
+    assert got[1]["pts"] == 14.0                         # Alex = Alexandre
+    assert got[2]["pts"] == 16.0                         # his own line, never overwritten by Ausar's
+    assert got[3]["pts"] == 9.0 and got[4]["pts"] == 12.0
+    # two different props names that both loosely fit one DK player: take neither
+    assert props_nba.match_players([{"Name": "Alexandre Sarr"}], {"alex sarr": {"pts": 1.0}, "al sarr": {"pts": 2.0}}) == {}
