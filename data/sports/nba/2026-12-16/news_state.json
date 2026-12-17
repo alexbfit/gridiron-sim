@@ -161,7 +161,7 @@
 "45353311": {
 "name": "Paul George",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353315": {
@@ -383,7 +383,7 @@
 "45353438": {
 "name": "Derrick White",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353441": {
@@ -623,7 +623,7 @@
 "45353575": {
 "name": "Payton Pritchard",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353579": {
@@ -1235,7 +1235,7 @@
 "45353935": {
 "name": "Tristan Vukcevic",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353937": {
@@ -2225,7 +2225,7 @@
 "45354481": {
 "name": "Justin Champagnie",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354484": {
@@ -2531,7 +2531,7 @@
 "45354628": {
 "name": "Jamir Watkins",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354631": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T21:40:46.256762-05:00",
+"checked": "2026-12-16T21:50:55.711547-05:00",
 "source": "dk"
 }
