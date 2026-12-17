@@ -221,7 +221,13 @@ def test_client_carries_the_task_key_with_the_public_key(monkeypatch, tmp_path):
     import common as c
     import supabase
     made = []
-    monkeypatch.setattr(supabase, "create_client", lambda url, key, options=None: made.append((key, options)) or object())
+    real_create = supabase.create_client
+
+    def create(url, key, options=None):
+        made.append((key, options))
+        return real_create(url, "sb_publishable_test", options=options) if options else object()   # the options must build a real client
+
+    monkeypatch.setattr(supabase, "create_client", create)
     import types
     src = open(c.__file__).read()
     mod = types.ModuleType("common_real")
@@ -231,8 +237,9 @@ def test_client_carries_the_task_key_with_the_public_key(monkeypatch, tmp_path):
     monkeypatch.setenv("SUPABASE_ANON_KEY", "anon")
     monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY", raising=False)
     monkeypatch.setenv("GS_TASK_KEY", "tk")
-    mod.get_client()
+    client = mod.get_client()
     assert made[-1][0] == "anon" and made[-1][1].headers["x-task-key"] == "tk"
+    assert client.postgrest.session.headers["x-task-key"] == "tk"       # and the header really rides on RPC calls
     monkeypatch.delenv("GS_TASK_KEY")
     monkeypatch.setenv("GS_TASK_KEY_FILE", str(tmp_path / "missing"))
     mod.get_client()

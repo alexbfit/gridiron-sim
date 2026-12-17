@@ -83,8 +83,10 @@ def get_client(need_write: bool = False):
         sys.exit(1)
     tk = None if service else task_key()
     if tk:
-        from supabase.lib.client_options import ClientOptions
-        return create_client(url, key, options=ClientOptions(headers={"x-task-key": tk}))
+        from supabase.lib import client_options as _co
+        # supabase-py >= 2.9 splits the options class: the sync client needs SyncClientOptions
+        opts = getattr(_co, "SyncClientOptions", None) or _co.ClientOptions
+        return create_client(url, key, options=opts(headers={"x-task-key": tk}))
     return create_client(url, key)
 
 
