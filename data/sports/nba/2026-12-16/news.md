@@ -239,3 +239,17 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+- 08:18 PM Alperen Sengun (HOU) starting: '' -> 'Starter'
+- 08:18 PM Kevin Durant (HOU) starting: '' -> 'Starter'
+- 08:18 PM Amen Thompson (HOU) starting: '' -> 'Starter'
+- 08:18 PM Jabari Smith Jr. (HOU) starting: '' -> 'Starter'
+- 08:18 PM Wendell Carter Jr. (ORL) status: '' -> 'Q' (P(play) ~0.80)
+- 08:18 PM Fred VanVleet (HOU) starting: '' -> 'Starter'
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 2 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 3 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 4 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)

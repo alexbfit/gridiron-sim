@@ -42,7 +42,7 @@
 "name": "Alperen Sengun",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353254": {
 "name": "Cade Cunningham",
@@ -168,7 +168,7 @@
 "name": "Kevin Durant",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353318": {
 "name": "Zion Williamson",
@@ -210,7 +210,7 @@
 "name": "Amen Thompson",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353341": {
 "name": "Cedric Coward",
@@ -402,7 +402,7 @@
 "name": "Jabari Smith Jr.",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353452": {
 "name": "Daniss Jenkins",
@@ -551,7 +551,7 @@
 "45353533": {
 "name": "Wendell Carter Jr.",
 "team": "ORL",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45353537": {
@@ -564,7 +564,7 @@
 "name": "Fred VanVleet",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353543": {
 "name": "Jusuf Nurkic",
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T20:10:48.248432-05:00",
+"checked": "2026-12-16T20:18:58.237991-05:00",
 "source": "dk"
 }
