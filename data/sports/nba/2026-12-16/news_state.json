@@ -1013,7 +1013,7 @@
 "45353813": {
 "name": "Miles McBride",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353817": {
@@ -1613,7 +1613,7 @@
 "45354153": {
 "name": "Bennedict Mathurin",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354156": {
@@ -1733,7 +1733,7 @@
 "45354226": {
 "name": "Karlo Matkovic",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354230": {
@@ -1835,7 +1835,7 @@
 "45354282": {
 "name": "Mohamed Diawara",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354285": {
@@ -1955,7 +1955,7 @@
 "45354344": {
 "name": "Jordan Clarkson",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354349": {
@@ -2117,7 +2117,7 @@
 "45354430": {
 "name": "AJ Johnson",
 "team": "NOP",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45354433": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T22:51:15.861676-05:00",
+"checked": "2026-12-16T23:00:57.557849-05:00",
 "source": "dk"
 }
