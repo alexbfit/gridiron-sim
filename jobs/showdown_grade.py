@@ -36,6 +36,9 @@ ABBR = {"WSH": "WAS", "LAR": "LA"}
 
 
 def get_json(url, timeout=60):
+    if "draftkings.com" in url:                          # DK 403s the browser UA from Actions since 12/15: same retry as salaries
+        from fetch_dk_salaries import fetch
+        return json.loads(fetch(url, timeout))
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout) as r:
         return json.load(r)
 

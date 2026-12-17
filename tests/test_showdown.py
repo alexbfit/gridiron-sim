@@ -75,15 +75,30 @@ def test_pipeline_mode(tmp_path, monkeypatch):
 
 
 def test_trained_field_model(tmp_path):
-    """The trained copies column is filled by default; --field-model trained runs and concentrates the field more than the softmax."""
+    """The trained field is the default for Win %, Cash % and Est. copies; --field-model softmax keeps the old field and shows
+    the trained copies beside it. With the default ranking (near, no copies cap) both pick the same lineups."""
     sal, kal = _files(tmp_path)
     base = ["--sal-file", sal, "--kalshi-file", kal, "--spread", "3", "--total", "47", "--date", "2026-12-07",
-            "--n", "4", "--field", "20000", "--sims", "1000", "--max-copies", "1e9", "--max-entries", "20"]
-    out = showdown.main(base + ["--out", str(tmp_path / "s")])
-    assert all(lu["copies_trained"] is not None and lu["copies_trained"] >= 0 for lu in out)
+            "--n", "4", "--field", "20000", "--sims", "1000", "--max-entries", "20"]
+    out_s = showdown.main(base + ["--field-model", "softmax", "--out", str(tmp_path / "s")])
+    assert all(lu["copies_trained"] is not None and lu["copies_trained"] >= 0 for lu in out_s)
     assert "Copies (trained)" in (tmp_path / "s" / "lineups.md").read_text()
-    out_t = showdown.main(base + ["--field-model", "trained", "--out", str(tmp_path / "t")])
+    out_t = showdown.main(base + ["--out", str(tmp_path / "t")])
     assert len(out_t) == 4 and all(abs(lu["copies"] - lu["copies_trained"]) < 0.1 for lu in out_t)
+    md = (tmp_path / "t" / "lineups.md").read_text()
+    assert "Field model: trained" in md and "Copies (trained)" not in md
+    assert [(lu["cpt"], sorted(lu["flex"])) for lu in out_t] == [(lu["cpt"], sorted(lu["flex"])) for lu in out_s]
+
+
+def test_head_shrink():
+    import numpy as np
+    import field_model
+    pf = np.array([0.02, 0.004, 0.0008] + [0.9752 / 1000] * 1000)
+    out = field_model.head_shrink(pf, 50000)                   # 1,000 / 200 / 40 expected copies, then a flat tail
+    assert abs(out.sum() - 1) < 1e-12
+    c = out * 50000
+    assert 500 < c[0] < 700 and 130 < c[1] < 180 and 38 < c[2] < 45
+    assert np.allclose(field_model.head_shrink(pf, 1000) * 1000, pf * 1000)   # nothing above 40 copies: unchanged
 
 
 def test_field_model_probabilities():
@@ -101,3 +116,12 @@ def test_field_model_probabilities():
     assert abs(oc.sum() - 1) < 1e-9 and abs(of.sum() - 5) < 1e-9
     # the field leans to spending the cap: the mean probability at $50K beats lineups with $5K+ left
     assert pf[sals == sals.max()].mean() > pf[sals <= 45000].mean()
+
+
+def test_home_team_uses_the_salary_files_own_abbreviation():
+    """DraftKings now writes JAX; the old reverse map returned JAC and the opponent lookup raised KeyError."""
+    import showdown
+    assert showdown.home_abbrev(["PIT", "JAX"], "JAX") == "JAX"
+    assert showdown.home_abbrev(["PIT", "JAC"], "JAX") == "JAC"
+    assert showdown.home_abbrev(["LAR", "SEA"], "LA") == "LAR"
+    assert showdown.home_abbrev(["WAS", "DAL"], "WAS") == "WAS"

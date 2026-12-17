@@ -172,6 +172,10 @@ def run(rest, mode, now, slate_key=None, skip=()):
             c.fail("sim", f"sim {fmt_et(run_at)} but only {n_sim} players projected", "re-run Actions > gameday-refresh; check the simulate step log")
         elif not url or not rest.head_ok(url):
             c.fail("sim", f"sim {fmt_et(run_at)}, {n_sim} players, but the sim matrix file is missing", "re-run the simulate step (Storage 'sims' upload)")
+        elif not sm.get("url_full") or not rest.head_ok(sm["url_full"]):
+            # the build ranks on the full-draws file (--matrix full); without it it silently uses the 2,000-draw file
+            c.warn("sim", f"sim {fmt_et(run_at)}, {n_sim} players, but the full-draws file is missing: the build would rank on {sm.get('stored', 2000)} draws",
+                   "re-run Actions > gameday-refresh; check 'full matrix not stored' in the simulate step log")
         else:
             c.ok("sim", f"{fmt_et(run_at)}, {n_sim} players, matrix reachable")
 
@@ -212,6 +216,11 @@ def run(rest, mode, now, slate_key=None, skip=()):
     # ---- injury reports
     inj = rest.get("injury_reports", {"select": "updated_at", "order": "updated_at.desc", "limit": "1"})
     inj_at = parse_ts(inj[0]["updated_at"]) if inj else None
+    try:                                             # a row only changes when a status does: count a clean refresh run too
+        from freshness import injuries_checked_at
+        inj_at = max(filter(None, [inj_at, injuries_checked_at(rest, now)]), default=None)
+    except Exception:
+        pass
     if not inj_at or inj_at < now - dt.timedelta(hours=14):
         c.warn("injuries", f"injury reports last updated {fmt_et(inj_at)}", "ingest.py / inactives.py failing — the build still web-checks every Q player")
     else:

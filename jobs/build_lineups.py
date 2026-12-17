@@ -35,6 +35,8 @@ import os
 import random
 import re
 import sys
+import time
+import urllib.parse
 import urllib.request
 
 import zlib
@@ -54,7 +56,29 @@ INJ_MAP = {"Out": "OUT", "Doubtful": "D", "Questionable": "Q"}
 
 
 # ------------------------------------------------------------------ data
-def load_board(client, slate_key=None, full=False):
+def fresh_url(url, sim_meta):
+    """The sim file is re-uploaded to the SAME path on every run and is cached for 5 minutes, so a build right after a
+    re-sim (the 11:40 AM rebuild) could pair the new projections with the previous run's draws. Each run's seed goes on the
+    URL so a new run is never served from the cache."""
+    tag = (sim_meta or {}).get("seed") or (sim_meta or {}).get("generated_at")
+    if not tag or not str(url).startswith("http"):
+        return url
+    url = url.rstrip("?&")
+    return f"{url}{'&' if '?' in url else '?'}v={urllib.parse.quote(str(tag))}"
+
+
+SIM_MATCH_TOL = 0.03      # pts. Same run: the median gap between a player's stored sim mean and the mean of his full draws
+                          # is ~0.003 (wk15, 150 players); a different run's draws sit ~0.10 away (sampling noise).
+
+
+def sim_file_gap(rows, matrix):
+    """Median |stored sim mean - mean of the player's draws| over players projected 5+, or None when it can't be judged."""
+    gaps = [abs(float(r["mean"]) - float(np.mean(matrix[r["site_player_id"]]))) for r in rows
+            if r.get("mean") is not None and r["mean"] >= 5 and r["site_player_id"] in matrix]
+    return float(np.median(gaps)) if len(gaps) >= 30 else None
+
+
+def load_board(client, slate_key=None, full=False, _tries=3, _sleep=time.sleep):
     q = client.table("slates").select("*")
     q = q.eq("slate_key", slate_key) if slate_key else q.order("imported_at", desc=True).limit(1)
     slates = q.execute().data
@@ -94,9 +118,22 @@ def load_board(client, slate_key=None, full=False):
     sm = slate.get("sim_meta") or {}
     url = (sm.get("url_full") if full else None) or sm.get("url")     # the full-draws file only when asked, else the stored one
     if url:
-        raw = urllib.request.urlopen(url, timeout=120 if full else 60).read()
+        raw = urllib.request.urlopen(fresh_url(url, sm), timeout=120 if full else 60).read()
         d = json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
         matrix = {pid: np.array(s, dtype=np.float32) for pid, s in zip(d["players"], d["scores"])}
+        # A refresh that re-sims while this build is loading (Supabase's own 11:36 AM and 12:05 PM Sunday refreshes land on
+        # the 11:40 rebuild) writes the projections first and the draws a few seconds later: the build would pair one
+        # run's means with another run's draws. Only the full-draws file can be checked (the 2,000-draw file is a sample).
+        if full and sm.get("url_full") and int(d.get("n") or 0) >= 5000:
+            gap = sim_file_gap(rows, matrix)
+            if gap is not None and gap > SIM_MATCH_TOL:
+                if _tries > 1:
+                    print(f"sim file and projections are from different sim runs (median gap {gap:.3f} pts): a re-sim is "
+                          f"in progress - reading again in 30 s", file=sys.stderr)
+                    _sleep(30)
+                    return load_board(client, slate_key, full, _tries - 1, _sleep)
+                print(f"WARNING: sim file and projections still do not match (median gap {gap:.3f} pts) - building anyway; "
+                      f"check that no gameday-refresh is running and rebuild", file=sys.stderr)
     return slate, rows, ext, own_model, matrix
 
 
@@ -813,6 +850,10 @@ def parse_args(argv=None):
     ap.add_argument("--own-file", help="CSV of projected (or, for backtests, actual) ownership: any file with a player-name "
                                        "column and a %%-drafted/ownership column, incl. a DK contest-standings export "
                                        "(slot rows are summed). Replaces the heuristic for players it covers.")
+    ap.add_argument("--own-model", choices=["trained", "heuristic"], default="trained",
+                    help="projected field ownership: trained = LightGBM model on real Millionaire fields (jobs/own_model.py, "
+                         "DraftKings classic), heuristic = the old softmax. Shown per player and used by --fade / --max-own / "
+                         "--objective ev; with those off (live default) lineups do not depend on it")
     ap.add_argument("--own-out", help="write projected ownership per player (the ownership this build used + the H2 model, "
                                       "jobs/ownership.py) to this CSV; informational, grade it with jobs/own_grade.py")
     ap.add_argument("--exposure", action="append", default=[],
@@ -959,6 +1000,14 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     if unmodeled:
         log(f"unmodeled: {len(unmodeled)} board players have no sim row (baseline only); ownership counts them as 0")
     heur = heuristic_own(rows, proj_own, own_model)
+    # Trained field ownership (jobs/own_model.py): DraftKings classic only. Players it doesn't cover, other sites, or a model
+    # that can't load keep the heuristic. With --fade 0, no --max-own and the default objective this changes no lineup.
+    own_src = "fitted" if own_model["b"] != 1.4 else "heuristic"
+    if getattr(args, "own_model", "heuristic") == "trained" and slate["site"] == "DK":
+        import own_model as own_trained
+        tr_own = own_trained.predict(rows, proj_own, eff_status, OUT_STATUSES)
+        if tr_own:
+            heur = {**heur, **tr_own}; own_src = "trained"
     def own(i):
         if i in own_over:
             return own_over[i]
@@ -971,7 +1020,7 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     pool = [r for r in rows if r["site_player_id"] not in excludes and r["mean"] is not None and proj(r) > 0
             and eff_status(r) not in OUT_STATUSES and not (args.exclude_q and eff_status(r) in ("Q", "D"))]
     log(f"{slate['slate_key']} · {len(pool)} eligible players · sim matrix {'loaded' if matrix else 'MISSING'} · "
-          f"ownership {'fitted' if own_model['b'] != 1.4 else 'heuristic'}{' · external blend ' + str(args.blend) if ext else ''}")
+          f"ownership {own_src}{' · external blend ' + str(args.blend) if ext else ''}")
 
     use_ev = args.objective == "ev" and args.contest == "gpp" and matrix is not None
     if args.objective == "ev" and not use_ev:

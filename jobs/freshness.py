@@ -279,6 +279,27 @@ def git_time(path: str) -> dt.datetime | None:
         return None
 
 
+INJURY_TASKS = ("gameday-refresh", "nightly-ingest")       # the workflows that run ingest.py + inactives.py
+
+
+def injuries_checked_at(rest: Rest, now: dt.datetime) -> dt.datetime | None:
+    """When the injury steps last RAN cleanly. injury_reports.updated_at only moves when a row changes, so a quiet day
+    (Tuesday night, Friday evening before nflverse has the final report) read as stale: two pointless re-sims and an
+    alert to Alex, four times in the four days to 12/16. A logged run whose soft-failed list names neither step counts."""
+    try:
+        runs = rest.get("task_runs", {"select": "task,status,summary,started_at", "task": f"in.({','.join(INJURY_TASKS)})",
+                                      "started_at": f"gte.{(now - dt.timedelta(hours=30)).astimezone(UTC).isoformat()}",
+                                      "order": "started_at.desc", "limit": "40"})
+    except Exception:
+        return None
+    for r in runs:
+        summ = (r.get("summary") or "").lower()
+        if r.get("status") in ("ok", "warn", "failed") and summ and "ingest" not in summ and "inactives" not in summ \
+                and (r["status"] != "failed" or "soft-failed" in summ):
+            return parse_ts(r["started_at"])
+    return None
+
+
 def nfl_checks(rest: Rest, now: dt.datetime, credits: int | None) -> list[Check]:
     REFRESH = ("gameday-refresh.yml", {"props": "false"})
     out = []
@@ -335,7 +356,7 @@ def nfl_checks(rest: Rest, now: dt.datetime, credits: int | None) -> list[Check]
 
     # injury reports (Wed-Sun)
     inj = rest.get("injury_reports", {"select": "updated_at", "order": "updated_at.desc", "limit": "1"})
-    inj_at = parse_ts(inj[0]["updated_at"]) if inj else None
+    inj_at = max(filter(None, [parse_ts(inj[0]["updated_at"]) if inj else None, injuries_checked_at(rest, now)]), default=None)
     in_week = et.weekday() in (2, 3, 4, 5, 6)
     st = "stale" if in_week and (inj_at is None or _age_h(inj_at, now) > (8 if lock_day else 14)) else "ok"
     out.append(Check("nfl.injuries", "NFL", "sim play chances, BR board", st, inj_at, "Wed-Sun max age 14 h (8 h on lock day)", heal=REFRESH))
@@ -437,10 +458,15 @@ def collect(rest: Rest, now: dt.datetime, credits=None) -> list[Check]:
 
 
 # ------------------------------------------------------------------ policy
+QUIET_SUNDAY = (("09:15", "09:50"),      # the 9:30 main build is reading the sim file
+                ("11:30", "12:15"))      # the 11:40 rebuild (it dispatches its own refresh with fresh props at 11:35)
+
+
 def quiet(now: dt.datetime) -> bool:
-    """Sunday 9:15-9:50 ET: the main build is reading the sim matrix; don't re-sim under it."""
+    """Sunday build windows: a build is reading the sim file; don't start a re-sim under it."""
     et = now.astimezone(ET)
-    return et.weekday() == 6 and 9 * 60 + 15 <= et.hour * 60 + et.minute < 9 * 60 + 50
+    mins = et.hour * 60 + et.minute
+    return et.weekday() == 6 and any(_hm(a) <= mins < _hm(b) for a, b in QUIET_SUNDAY)
 
 
 def decide(c: Check, prev: dict | None, now: dt.datetime, credits: int | None) -> tuple[str, dict]:
@@ -518,6 +544,10 @@ def tick(dry=False, now=None):
                 healed.add(wf)
                 store.log(c.key, "dispatch", f"{c.heal[0]} {c.heal[1]} - {c.status}: {c.detail}")
                 extra["last_action"] = f"refresh {c.heal[0]} {now.astimezone(ET):%-I:%M %p}"
+            else:
+                # the dispatch itself failed (GitHub API error): it used to count as one of the two refreshes and start
+                # the 40-minute cooldown, so two API blips escalated to Alex with nothing refreshed. Try again next tick.
+                extra = {"last_action": f"refresh dispatch FAILED {now.astimezone(ET):%-I:%M %p}"}
         elif action == "alert":
             alerts.append(f"- **{c.key}** ({c.consumers}): {c.status} — {c.detail}; last updated "
                           f"{c.updated_at.astimezone(ET):%a %-I:%M %p ET}" if c.updated_at else f"- **{c.key}** ({c.consumers}): {c.status} — {c.detail}; never updated")

@@ -142,3 +142,45 @@ def test_edges_min_edge_filters_small_rows(db, monkeypatch, tmp_path, capsys):
     assert rc == 0, capsys.readouterr().out
     d = json.loads(out.read_text())
     assert d["stats"]["kalshi_matched"] == 4 and d["rows"] == []
+
+
+def test_matrix_url_changes_with_every_sim_run():
+    """A re-sim overwrites the same storage path (cached 5 min): the builder must not read the previous run's draws."""
+    import build_lineups as bl
+    u = "https://x.supabase.co/storage/v1/object/public/sims/DK-2026-15-main_full.json.gz"
+    a, b = bl.fresh_url(u, {"seed": 111}), bl.fresh_url(u + "?", {"seed": 222})
+    assert a == u + "?v=111" and b == u + "?v=222"
+    assert bl.fresh_url(u + "?t=1", {"seed": 5}) == u + "?t=1&v=5"
+    assert bl.fresh_url(u, {}) == u and bl.fresh_url("file:///tmp/m.json", {"seed": 1}) == "file:///tmp/m.json"
+
+
+def _full_file(path, rows, shift):
+    import gzip, json
+    ps = [r for r in rows if r.get("mean") is not None and float(r["mean"]) >= 2]
+    payload = {"n": 6000, "players": [r["site_player_id"] for r in ps],
+               "scores": [[round(float(r["mean"]) + shift, 2)] * 6000 for r in ps]}
+    path.write_bytes(gzip.compress(json.dumps(payload).encode()))
+
+
+def test_build_rereads_when_a_resim_lands_while_it_is_loading(db, tmp_path, capsys):
+    """Supabase's own 11:36 AM / 12:05 PM Sunday refreshes re-sim during the 11:40 rebuild: projections from the new run
+    with draws from the old one. The builder notices (stored means vs the draws' means), waits and reads again."""
+    import build_lineups as bl
+    f = tmp_path / "full.json.gz"
+    slate = next(s for s in db.rows("slates") if s["slate_key"] == "DK-2026-03-main")
+    slate["sim_meta"]["url_full"] = f.as_uri()
+    rows = [r for r in db.rows("slate_board") if r["slate_id"] == slate["slate_id"]]
+    naps = []
+    _full_file(f, rows, 0.15)                                    # the previous run's draws
+
+    def nap(sec):                                                # ...the new file lands while we wait
+        naps.append(sec); _full_file(f, rows, 0.0)
+    _, got, _, _, matrix = bl.load_board(db.client, "DK-2026-03-main", full=True, _sleep=nap)
+    assert naps == [30] and "different sim runs" in capsys.readouterr().err
+    assert bl.sim_file_gap(got, matrix) < bl.SIM_MATCH_TOL
+    naps.clear(); _full_file(f, rows, 0.15)                      # never settles: build anyway, loudly
+    bl.load_board(db.client, "DK-2026-03-main", full=True, _sleep=naps.append)
+    assert naps == [30, 30] and "WARNING" in capsys.readouterr().err
+    naps.clear(); _full_file(f, rows, 0.0)                       # the normal case costs nothing
+    bl.load_board(db.client, "DK-2026-03-main", full=True, _sleep=naps.append)
+    assert naps == [] and capsys.readouterr().err == ""

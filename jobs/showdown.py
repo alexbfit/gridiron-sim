@@ -20,7 +20,8 @@ Steps
  5. Every legal lineup ($50K cap, both teams, CPT 1.5x salary and points) scored on its mean; the best
     --pool by mean are scored in every sim.
  6. Field: --field - 1 rival lineups drawn from the legal lineups, weighted by exp((mean - best) / T) with a
-    penalty for unspent salary. A stand-in for the public, not fitted to this contest.
+    penalty for unspent salary (--field-model softmax), or by default the trained field model (jobs/field_model.py),
+    fitted to real Showdown fields. The field only drives Win %, Cash %, Est. copies and the optional copies cap.
  7. Portfolio: greedy, each pick adds the most sims where the set wins outright; --cpt-cap per captain;
     --max-copies drops lineups the field model expects to be duplicated.
  8. Each lineup's win rate (beats every rival; ties split) and cash rate (at or above the field's
@@ -66,12 +67,17 @@ def load_salaries(group: int | None, path: str | None) -> list[dict]:
     return rows
 
 
+def home_abbrev(teams: list[str], home: str) -> str:
+    """The games-table home team spelled the way THIS salary file spells it. Mapping it back through a fixed table gave
+    "JAC" when DraftKings had switched to "JAX" (12/14 PIT@JAX: KeyError on the opponent, every JAX Showdown died)."""
+    return next((x for x in teams if NFLVERSE.get(x, x) == home), home)
+
+
 def game_line(teams: list[str], date: dt.date) -> tuple[str, float, float] | None:
     """(home team DK abbrev, home spread (+ = home favoured), total) from Supabase `games`, or None."""
     U, K = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
     if not (U and K):
         return None
-    inv = {v: k for k, v in NFLVERSE.items()}
     t = [NFLVERSE.get(x, x) for x in teams]
     q = (f"{U}/rest/v1/games?select=home_team,away_team,spread_line,total_line&gameday=eq.{date.isoformat()}"
          f"&home_team=in.({','.join(t)})&away_team=in.({','.join(t)})")
@@ -80,7 +86,7 @@ def game_line(teams: list[str], date: dt.date) -> tuple[str, float, float] | Non
     if not rows or rows[0]["spread_line"] is None or rows[0]["total_line"] is None:
         return None
     r = rows[0]
-    return inv.get(r["home_team"], r["home_team"]), float(r["spread_line"]), float(r["total_line"])
+    return home_abbrev(teams, r["home_team"]), float(r["spread_line"]), float(r["total_line"])
 
 
 def merge_books(kal: dict, home: str, away: str) -> dict:
@@ -345,9 +351,11 @@ def main(argv=None):
                          "synthetic tune and hold, 12/7 median best finish 309th -> 81st, 12/3 unchanged)")
     ap.add_argument("--max-copies", type=float, default=1e9, help="skip lineups the field model expects more copies of (default: no cap; it underrates real dupes ~5-20x, TNF 12/10)")
     ap.add_argument("--temp", type=float, default=4.0, help="field softness (points)")
-    ap.add_argument("--field-model", choices=["softmax", "trained"], default="softmax",
-                    help="softmax = the --temp field (default, picks unchanged); trained = jobs/field_model.py (LightGBM fitted to real "
-                         "Showdown fields) for the field draws, the copies cap and copies tie-breaks. Trained copies are shown either way.")
+    ap.add_argument("--field-model", choices=["softmax", "trained"], default="trained",
+                    help="the simulated field behind Win %%, Cash %%, Est. copies, the copies cap and copies tie-breaks. trained "
+                         "(default) = jobs/field_model.py, LightGBM fitted to real Showdown fields; softmax = the old --temp field, "
+                         "which puts 2-7x too few copies on popular lineups. With --rank near and no copies cap (the defaults) "
+                         "the lineups picked are the same either way. Falls back to softmax if the model can't load.")
     ap.add_argument("--max-entries", type=int, default=150, help="the contest's max entries per user (a trained-field-model input)")
     ap.add_argument("--sims", type=int, default=10000)
     ap.add_argument("--pool", type=int, default=20000)
@@ -423,9 +431,8 @@ def main(argv=None):
         if a.field_model == "trained":
             pf = pf_t
     except Exception as e:  # lightgbm missing or a model file problem: the softmax field still works
-        if a.field_model == "trained":
-            raise
-        print(f"trained field model unavailable ({e}); copies column shows the softmax only")
+        print(f"trained field model unavailable ({e}); using the softmax field")
+        a.field_model = "softmax"
     copies = pf * rivals
     fidx = rng.choice(len(L), size=rivals, p=pf)
     FS = scores(X, L[fidx])                                  # sims x rivals
@@ -554,6 +561,10 @@ def main(argv=None):
     if tcol:
         md.append("Copies (trained): jobs/field_model.py, fitted to real Showdown fields. On TNF 12/10 it put our 32 lineups at 3,372 copies"
                   " vs 5,934 real (the softmax column said 509), so read it as a floor. Win % still uses the softmax field.")
+    elif a.field_model == "trained":
+        md.append("Win %, Cash % and Est. copies use the trained field (jobs/field_model.py, fitted to real Showdown fields). On 22 real "
+                  "2026 fields of 20K+ its expected copies were within about 10% of real from 1 to 300 copies; the old softmax field "
+                  "was 2-7x too low there.")
     with open(os.path.join(a.out, "lineups.md"), "w") as f:
         f.write("\n".join(md) + "\n")
     with open(os.path.join(a.out, "dk_upload.csv"), "w", newline="") as f:

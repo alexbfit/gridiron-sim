@@ -327,3 +327,103 @@ def test_fetch_dk_nba_picks_the_plain_evening_classic_group():
              "DraftGroups": [{"DraftGroupId": 9, "SportId": 4}]}
     assert classic_type_id("NBA", lobby) == 70
     assert classic_type_id("NBA", {"GameTypes": [{"GameTypeId": 81, "Name": "Showdown Captain Mode", "SportId": 4}], "DraftGroups": []}) == 70
+
+
+# ---------- audit 12/16: aliased away teams, one failed Odds API game ----------
+def _dk_rows_sas_tor():
+    rows = []
+    for t in ("SAS", "TOR"):
+        for i in range(3):
+            rows.append({"Name": f"{t} Player{i}", "ID": f"{t}{i}", "TeamAbbrev": t, "Roster Position": "PG/G/UTIL", "Position": "PG",
+                         "Salary": "5000", "Game Info": "SAS@TOR 12/16/2026 07:30PM ET"})
+    return rows
+
+
+def test_props_nba_aliased_away_team_is_not_its_own_opponent():
+    from sports import props_nba as pn
+    rows, _ = pn.build_rows(_dk_rows_sas_tor(), {pn.norm_name(r["Name"]): {"pts": 15.0} for r in _dk_rows_sas_tor()}, sims=200)
+    opp = {r[0]: (r[1], r[2]) for r in rows}
+    assert opp["SAS Player0"] == ("SA", "TOR")          # was ("SA", "SAS"): DK's "SAS" never equalled the aliased "SA"
+    assert opp["TOR Player0"] == ("TOR", "SA")
+
+
+def test_read_live_keeps_both_teams_of_a_game_in_one_game(tmp_path):
+    import csv as _csv
+    import build_lineups_sport as bls
+    dk = tmp_path / "dk.csv"
+    rows = _dk_rows_sas_tor()
+    with open(dk, "w", newline="") as f:
+        w = _csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    proj = tmp_path / "proj.csv"
+    with open(proj, "w", newline="") as f:
+        w = _csv.writer(f); w.writerow(["name", "team", "opp", "proj"])
+        for r in rows:      # what props_nba wrote before the fix (SA's opp = itself) and after it (aliased "SA" / "TOR")
+            w.writerow([r["Name"], "SA" if r["TeamAbbrev"] == "SAS" else "TOR", "SAS" if r["Name"].endswith("0") else "SA", 20])
+    slate = bls.read_live("NBA", str(dk), str(proj))
+    assert {p["game"] for p in slate["players"]} == {"SAS@TOR"}
+    assert all(p["opp"] == ("TOR" if p["team"] == "SAS" else "SAS") for p in slate["players"])
+
+
+def test_props_nba_one_failed_game_keeps_the_others(monkeypatch):
+    import urllib.error
+    from sports import props_nba as pn
+    monkeypatch.setattr(pn, "RETRY_WAITS", (0, 0))
+    monkeypatch.setattr(pn.time, "sleep", lambda s: None)
+    events = [{"id": "e1", "home_team": "Toronto Raptors", "away_team": "San Antonio Spurs"},
+              {"id": "e2", "home_team": "Boston Celtics", "away_team": "Washington Wizards"},
+              {"id": "e3", "home_team": "Detroit Pistons", "away_team": "Phoenix Suns"}]
+    calls = {"e2": 0, "e3": 0}
+    def fake(path, params):
+        if path == "events":
+            return events, "5000", "0"
+        eid = path.split("/")[1]
+        if eid == "e2":                                 # always down
+            calls["e2"] += 1
+            raise urllib.error.HTTPError("u", 503, "down", {}, None)
+        if eid == "e3":                                 # one timeout, then fine
+            calls["e3"] += 1
+            if calls["e3"] == 1:
+                raise TimeoutError("slow")
+        return ({"bookmakers": [{"key": "dk", "markets": [{"key": "player_points", "outcomes": [
+            {"description": f"P {eid}", "name": "Over", "price": -110, "point": 20.5}]}]}]}, "4990", "10")
+    monkeypatch.setattr(pn, "odds_api_get", fake)
+    games = {frozenset(("SA", "TOR")): 1, frozenset(("WAS", "BOS")): 1, frozenset(("PHO", "DET")): 1}
+    logs = []
+    out, info = pn.from_odds_api("k", games, pn.MARKETS, log=logs.append)
+    assert {o[0] for o in out} == {"P e1", "P e3"}      # before: the 503 on e2 raised and e1 was thrown away too
+    assert info["failed"] == ["WAS@BOS"] and calls == {"e2": 3, "e3": 2}
+    assert any("WARNING" in l and "WAS@BOS" in l for l in logs)
+
+
+def test_props_nba_expensive_player_without_props_is_treated_as_out():
+    """$6K+ with no points line on a team whose props are posted: no fallback row. Cheap players and teams with no props keep it."""
+    from sports import props_nba as pn
+    gi = "AAA@BBB 12/17/2026 07:00PM ET"
+    mk = lambda n, t, sal, pos="PG/G/UTIL": {"Name": n, "TeamAbbrev": t, "Salary": str(sal), "Game Info": gi, "Roster Position": pos}
+    dk = [mk("Star Propped", "AAA", 9000), mk("Star Noline", "AAA", 7400), mk("Bench Noline", "AAA", 3400),
+          mk("Cpt Bench", "AAA", 6300, "CPT"), mk("Cpt Bench", "AAA", 4200),
+          mk("Other Star", "BBB", 8000), mk("Other Bench", "BBB", 3200)]
+    fb = {pn.norm_name(r["Name"]): 18.0 for r in dk}
+    rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb)
+    names = [r[0] for r in rows]
+    assert "Star Noline" not in names and st["no_props_dropped"] == ["Star Noline"]
+    assert "Bench Noline" in names and names.count("Cpt Bench") == 2          # cheap, and a 1.5x captain row of a $4.2K player
+    assert "Other Star" in names and "Other Bench" in names                    # BBB has no props posted: fallback kept
+    assert st["fallback"] == 5
+
+
+def test_props_nba_loose_name_match_needs_agreeing_first_names():
+    # Kalshi lists every game of the day, so props for a player who is not in the DK file must not land on a DK player
+    # who merely shares his initial and last name (Aaron -> Andrew Wiggins, Keyonte -> Kyshawn George, 12/12-12/16).
+    from sports import props_nba
+    dk = [{"Name": "Andrew Wiggins"}, {"Name": "Alexandre Sarr"}, {"Name": "Amen Thompson"}, {"Name": "Herbert Jones"},
+          {"Name": "P.J. Washington"}]
+    means = {"amen thompson": {"pts": 16.0}, "ausar thompson": {"pts": 13.4}, "aaron wiggins": {"pts": 15.7},
+             "alex sarr": {"pts": 14.0}, "herb jones": {"pts": 9.0}, "pj washington": {"pts": 12.0}}
+    got = props_nba.match_players(dk, means)
+    assert 0 not in got                                  # Aaron's line does not go to Andrew
+    assert got[1]["pts"] == 14.0                         # Alex = Alexandre
+    assert got[2]["pts"] == 16.0                         # his own line, never overwritten by Ausar's
+    assert got[3]["pts"] == 9.0 and got[4]["pts"] == 12.0
+    # two different props names that both loosely fit one DK player: take neither
+    assert props_nba.match_players([{"Name": "Alexandre Sarr"}], {"alex sarr": {"pts": 1.0}, "al sarr": {"pts": 2.0}}) == {}
