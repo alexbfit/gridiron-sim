@@ -47,7 +47,7 @@
 "45353254": {
 "name": "Cade Cunningham",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353257": {
@@ -101,7 +101,7 @@
 "45353282": {
 "name": "Stephen Curry",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353285": {
@@ -125,7 +125,7 @@
 "45353294": {
 "name": "Tyrese Haliburton",
 "team": "IND",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45353297": {
@@ -503,7 +503,7 @@
 "45353507": {
 "name": "Isaiah Joe",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353512": {
@@ -635,7 +635,7 @@
 "45353583": {
 "name": "Jimmy Butler",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353586": {
@@ -689,7 +689,7 @@
 "45353616": {
 "name": "Paul Reed",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353618": {
@@ -713,7 +713,7 @@
 "45353630": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353634": {
@@ -731,7 +731,7 @@
 "45353641": {
 "name": "Collin Gillespie",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353645": {
@@ -1001,7 +1001,7 @@
 "45353807": {
 "name": "Javonte Green",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353810": {
@@ -1127,7 +1127,7 @@
 "45353876": {
 "name": "Mark Williams",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353878": {
@@ -1385,7 +1385,7 @@
 "45354021": {
 "name": "Luke Kennard",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354026": {
@@ -1721,7 +1721,7 @@
 "45354219": {
 "name": "Quenton Jackson",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354222": {
@@ -1907,7 +1907,7 @@
 "45354314": {
 "name": "Koa Peat",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354318": {
@@ -2243,7 +2243,7 @@
 "45354489": {
 "name": "Taurean Prince",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354492": {
@@ -2345,7 +2345,7 @@
 "45354540": {
 "name": "Ben Sheppard",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354544": {
@@ -2435,7 +2435,7 @@
 "45354582": {
 "name": "Johnny Furphy",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354587": {
@@ -2501,13 +2501,13 @@
 "45354613": {
 "name": "Kristaps Porzingis",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354615": {
 "name": "Moses Moody",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354618": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T21:20:56.637144-05:00",
+"checked": "2026-12-16T21:30:54.193387-05:00",
 "source": "dk"
 }
