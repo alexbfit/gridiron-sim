@@ -1,0 +1,21 @@
+name: zz-kalshi-probe
+on:
+  push:
+    branches: [claude/project-thread-1wzc8u]
+    paths: [.github/workflows/zz-kalshi-probe.yml]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request, time, collections
+          for s in ["KXNBAPTS","KXNBAREB","KXNFLRECYDS","KXNFLTD"]:
+              u=f"https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker={s}&status=open&limit=1000"
+              d=json.load(urllib.request.urlopen(u,timeout=60))
+              ev=collections.Counter(m.get("event_ticker") for m in d.get("markets",[]))
+              print(s, len(d.get("markets",[])), "events:", sorted(ev)[:60])
+              for m in d.get("markets",[])[:3]:
+                  print(json.dumps({k:m.get(k) for k in ("ticker","event_ticker","title","subtitle","yes_sub_title","no_sub_title","floor_strike","custom_strike","rules_primary")})[:900])
+              time.sleep(1)
+          PY
