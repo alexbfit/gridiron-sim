@@ -104,10 +104,15 @@ def step_props(rows: list[dict], out_dir: Path, date: str, a, log) -> tuple[Path
     with open(tmp, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(flex[0])); w.writeheader(); w.writerows(flex)
     out = out_dir / "projections.csv"
-    info = props_run(str(tmp), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
-                     use_kalshi=not a.no_kalshi, sims=a.props_sims, seed=a.seed or 0, fallback_proj=a.fallback_proj,
-                     auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x),
-                     allow_guard=getattr(a, "allow_guard", False))
+    from sports.proj_guard import GuardBlocked
+    try:
+        info = props_run(str(tmp), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
+                         use_kalshi=not a.no_kalshi, sims=a.props_sims, seed=a.seed or 0, fallback_proj=a.fallback_proj,
+                         auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x),
+                         allow_guard=getattr(a, "allow_guard", False))
+    except GuardBlocked as e:      # the per-game SystemExit handlers skip this game and keep the others
+        tmp.unlink(missing_ok=True)
+        raise SystemExit(f"projection guard blocked this game (see {out_dir / 'guard.md'}): {e}")
     tmp.unlink(missing_ok=True)
     json.dump(info, open(out_dir / "projections_info.json", "w"), indent=1)
     return out, info

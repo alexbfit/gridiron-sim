@@ -121,10 +121,14 @@ def step_props(date: str, dk_csv: Path, out_dir: Path, a, log) -> tuple[Path, di
     from sports.props_nba import run as props_run
     out = out_dir / "projections.csv"
     log("[2/4] projections from props")
-    info = props_run(str(dk_csv), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
-                     use_kalshi=not a.no_kalshi, max_games=a.max_games, sims=a.props_sims, seed=a.seed,
-                     fallback_proj=a.fallback_proj, auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x),
-                     allow_guard=a.allow_guard)
+    from sports.proj_guard import GuardBlocked
+    try:
+        info = props_run(str(dk_csv), str(out), date=date, props_json=a.props_json, use_odds_api=not a.no_odds_api,
+                         use_kalshi=not a.no_kalshi, max_games=a.max_games, sims=a.props_sims, seed=a.seed,
+                         fallback_proj=a.fallback_proj, auto_fallback=not a.no_box_fallback, log=lambda *x: log("   ", *x),
+                         allow_guard=a.allow_guard)
+    except GuardBlocked as e:
+        raise SystemExit(f"projection guard blocked the build (see {out_dir / 'guard.md'}): {e}")
     json.dump(info, open(out_dir / "projections_info.json", "w"), indent=1)
     if info.get("players", 0) < 16:
         raise SystemExit(f"only {info.get('players', 0)} projected players - not enough for lineups")

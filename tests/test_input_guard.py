@@ -141,8 +141,11 @@ def test_props_nba_blocked_run_writes_no_projections(tmp_path, monkeypatch):
         return rep
     monkeypatch.setattr(proj_guard, "check_props", broken)
     out = tmp_path / "projections.csv"
-    with pytest.raises(SystemExit) as e:
+    with pytest.raises(proj_guard.GuardBlocked):
         props_nba.run(str(NBA_DK), str(out), date="2026-10-21", props_json=str(NBA_PROPS), sims=300, log=lambda *a: None)
+    assert not out.exists()
+    with pytest.raises(SystemExit) as e:
+        props_nba.main(["--dk", str(NBA_DK), "--out", str(out), "--date", "2026-10-21", "--props-json", str(NBA_PROPS), "--sims", "300"])
     assert e.value.code == 4 and not out.exists() and (tmp_path / "projections_BLOCKED.csv").exists()
     assert json.load(open(tmp_path / "guard.json"))["blocked"]
     props_nba.run(str(NBA_DK), str(out), date="2026-10-21", props_json=str(NBA_PROPS), sims=300, log=lambda *a: None, allow_guard=True)
@@ -191,3 +194,20 @@ def test_nfl_board_guard():
     assert not rep.blocked and {"props_vs_sim", "starter_zero"} <= {f["code"] for f in rep.flags}
     rep = board_guard.check_board(rows + [dict(rows[0])], None)
     assert rep.blocked and rep.block[0]["code"] == "dup_player"
+
+
+def test_guard_allows_loose_names_and_averaged_sources():
+    """Alex Sarr <- 'alex sarr' and a book+Kalshi average are legit: the row's points equal the merged line."""
+    from sports import props_nba, proj_guard
+    dk = [{"Name": "Alexandre Sarr", "ID": "1", "TeamAbbrev": "WAS", "Salary": "7000", "Roster Position": "C/UTIL",
+           "Game Info": "WAS@NY 12/12/2026 07:00PM ET"},
+          {"Name": "Jalen Brunson", "ID": "2", "TeamAbbrev": "NY", "Salary": "9000", "Roster Position": "PG/G/UTIL",
+           "Game Info": "WAS@NY 12/12/2026 07:00PM ET"}]
+    book = {"alex sarr": {"pts": 16.0, "reb": 8.0}, "jalen brunson": {"pts": 27.0}}
+    kal = {"jalen brunson": {"pts": 28.0}}
+    means = props_nba.merge_sources(book, kal)
+    rows, _ = props_nba.build_rows(dk, means, 300, 1, None)
+    rep = proj_guard.check_props(dk, proj_guard.rows_to_dicts(props_nba.HEADER, rows), means, book, kal,
+                                 {"jalen brunson": "NY"}, {"alex sarr": ["WAS", "NY"], "jalen brunson": ["WAS", "NY"]})
+    assert not rep.blocked and not rep.quarantine
+    assert [f["code"] for f in rep.flags if f["code"] == "loose_match"] == ["loose_match"]

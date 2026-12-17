@@ -89,7 +89,7 @@
 "45353277": {
 "name": "Cameron Boozer",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353279": {
@@ -143,7 +143,7 @@
 "45353302": {
 "name": "Ty Jerome",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353305": {
@@ -1793,7 +1793,7 @@
 "45354262": {
 "name": "Quinten Post",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354264": {
@@ -1973,7 +1973,7 @@
 "45354355": {
 "name": "Gregory Jackson",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354358": {
@@ -2111,7 +2111,7 @@
 "45354427": {
 "name": "Karim Lopez",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354430": {
@@ -2471,7 +2471,7 @@
 "45354600": {
 "name": "Richie Saunders",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354603": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T22:30:48.091947-05:00",
+"checked": "2026-12-16T22:51:15.861676-05:00",
 "source": "dk"
 }

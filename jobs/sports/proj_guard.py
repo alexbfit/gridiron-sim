@@ -60,6 +60,11 @@ def _f(x):
         return None
 
 
+class GuardBlocked(RuntimeError):
+    """props_nba.run refused to write projections. A RuntimeError on purpose: callers that wrap a step in
+    `except Exception` (nba_lock_props inside the news watcher) keep the rest of their run going; CLIs exit 4."""
+
+
 class Report:
     def __init__(self, kind: str):
         self.kind = kind
