@@ -68,7 +68,17 @@ def test_workflow_command_parses(wf, script, args, monkeypatch, db):
 
 
 # ------------------------------------------------------------------ pre-lock checklist
+def test_preflight_warns_when_the_full_draws_file_is_missing(db, monkeypatch, capsys):
+    # the fixture's sim_meta has no url_full: the build would silently rank on the 2,000-draw file
+    rc = run_main("preflight", ["--slate-key", "DK-2026-03-main", "--at", "2026-09-27T09:00", "--mode", "sun", "--skip", "tasks"], monkeypatch)
+    out = capsys.readouterr().out
+    assert rc == 0, out
+    assert re.search(r"WARN\s+sim\s.*full-draws file is missing", out), out
+
+
 def test_preflight_green_on_week3_morning(db, monkeypatch, capsys):
+    sm = db.rows("slates")[0]["sim_meta"]
+    sm["url_full"] = sm["url"]
     rc = run_main("preflight", ["--slate-key", "DK-2026-03-main", "--at", "2026-09-27T09:00", "--mode", "sun", "--skip", "tasks"], monkeypatch)
     out = capsys.readouterr().out
     assert rc == 0, out

@@ -35,6 +35,7 @@ import os
 import random
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -66,7 +67,18 @@ def fresh_url(url, sim_meta):
     return f"{url}{'&' if '?' in url else '?'}v={urllib.parse.quote(str(tag))}"
 
 
-def load_board(client, slate_key=None, full=False):
+SIM_MATCH_TOL = 0.03      # pts. Same run: the median gap between a player's stored sim mean and the mean of his full draws
+                          # is ~0.003 (wk15, 150 players); a different run's draws sit ~0.10 away (sampling noise).
+
+
+def sim_file_gap(rows, matrix):
+    """Median |stored sim mean - mean of the player's draws| over players projected 5+, or None when it can't be judged."""
+    gaps = [abs(float(r["mean"]) - float(np.mean(matrix[r["site_player_id"]]))) for r in rows
+            if r.get("mean") is not None and r["mean"] >= 5 and r["site_player_id"] in matrix]
+    return float(np.median(gaps)) if len(gaps) >= 30 else None
+
+
+def load_board(client, slate_key=None, full=False, _tries=3, _sleep=time.sleep):
     q = client.table("slates").select("*")
     q = q.eq("slate_key", slate_key) if slate_key else q.order("imported_at", desc=True).limit(1)
     slates = q.execute().data
@@ -109,6 +121,19 @@ def load_board(client, slate_key=None, full=False):
         raw = urllib.request.urlopen(fresh_url(url, sm), timeout=120 if full else 60).read()
         d = json.loads(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw)
         matrix = {pid: np.array(s, dtype=np.float32) for pid, s in zip(d["players"], d["scores"])}
+        # A refresh that re-sims while this build is loading (Supabase's own 11:36 AM and 12:05 PM Sunday refreshes land on
+        # the 11:40 rebuild) writes the projections first and the draws a few seconds later: the build would pair one
+        # run's means with another run's draws. Only the full-draws file can be checked (the 2,000-draw file is a sample).
+        if full and sm.get("url_full") and int(d.get("n") or 0) >= 5000:
+            gap = sim_file_gap(rows, matrix)
+            if gap is not None and gap > SIM_MATCH_TOL:
+                if _tries > 1:
+                    print(f"sim file and projections are from different sim runs (median gap {gap:.3f} pts): a re-sim is "
+                          f"in progress - reading again in 30 s", file=sys.stderr)
+                    _sleep(30)
+                    return load_board(client, slate_key, full, _tries - 1, _sleep)
+                print(f"WARNING: sim file and projections still do not match (median gap {gap:.3f} pts) - building anyway; "
+                      f"check that no gameday-refresh is running and rebuild", file=sys.stderr)
     return slate, rows, ext, own_model, matrix
 
 
