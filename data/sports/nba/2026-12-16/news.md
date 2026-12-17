@@ -34,3 +34,154 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - re-projection: Ousmane Dieng +2.8, Caris LeVert +2.2, Pete Nance +2.0, AJ Green +1.9
   - re-projection: Mike Conley +3.9, Devin Carter +3.8, Ron Harper Jr. +3.7, Jordan Walsh +3.2
   - re-projection: Santi Aldama +4.5, Moussa Cisse +3.8, Daniel Gafford +3.1, Morez Johnson +3.0
+- 04:40 PM Stephen Curry (GSW) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.09)
+  - re-projection: Brandon Williams +4.7, Gary Payton II +2.3, Georges Niang +2.0, De'Anthony Melton +1.6
+- 05:00 PM Quinten Post (MEM) status: '' -> 'Q' (P(play) ~0.67)
+- 05:00 PM Tobi Lawal (DAL) status: '' -> 'OUT' **OUT** (P(play) ~0.09)
+  - re-projection: Santi Aldama +4.5, Moussa Cisse +3.8, Daniel Gafford +3.1, Morez Johnson +3.0
+- 05:51 PM Collin Murray-Boyles (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+- 05:51 PM Luke Kennard (PHX) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Malachi Smith +2.6, Scottie Barnes +2.2, Nate Bittle +2.1, Kyle Anderson +2.1
+  - re-projection: Jamaree Bouyea +3.4, Dejounte Murray +2.9, Pat Spencer +2.8, Ryan Dunn +2.8
+- 06:11 PM Isaiah Joe (DET) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+- 06:11 PM Jalen Duren (DET) status: 'Q' -> ''
+- 06:11 PM Jamison Battle (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Ebuka Okorie +6.1, Jalen Duren +4.2, Tolu Smith +4.0, Ronald Holland II +3.0
+  - re-projection: Malachi Smith +6.0, Kyle Anderson +4.7, Scottie Barnes +3.9, Nate Bittle +3.6
+- 06:30 PM Donovan Mitchell (CLE) starting: '' -> 'Starter'
+- 06:30 PM James Harden (CLE) starting: '' -> 'Starter'
+- 06:30 PM Evan Mobley (CLE) starting: '' -> 'Starter'
+- 06:30 PM Jarrett Allen (CLE) starting: '' -> 'Starter'
+- 06:30 PM De'Anthony Melton (GSW) status: '' -> 'Q' (P(play) ~0.62)
+- 06:30 PM Sam Merrill (CLE) starting: '' -> 'Starter'
+- 06:40 PM Anthony Davis (WAS) starting: '' -> 'Starter'
+- 06:40 PM Devin Booker (PHX) starting: '' -> 'Starter'
+- 06:40 PM Yaxel Lendeborg (GSW) starting: '' -> 'Starter'
+- 06:40 PM Paul George (BOS) status: '' -> 'OUT' **OUT** (P(play) ~0.04)
+- 06:40 PM Trae Young (WAS) starting: '' -> 'Starter'
+- 06:40 PM Desmond Bane (ORL) starting: '' -> 'Starter'
+- 06:40 PM Brandin Podziemski (GSW) starting: '' -> 'Starter'
+- 06:40 PM Miles Bridges (PHX) starting: '' -> 'Starter'
+- 06:40 PM AJ Dybantsa (WAS) starting: '' -> 'Starter'
+- 06:40 PM Kyshawn George (WAS) starting: '' -> 'Starter'
+- 06:40 PM Jalen Suggs (ORL) starting: '' -> 'Starter'
+- 06:40 PM Wendell Carter Jr. (ORL) starting: '' -> 'Starter'
+- 06:40 PM Dillon Brooks (PHX) starting: '' -> 'Starter'
+- 06:40 PM Dejounte Murray (PHX) starting: '' -> 'Starter'
+- 06:40 PM De'Anthony Melton (GSW) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 06:40 PM Charles Bassey (GSW) starting: '' -> 'Starter'
+- 06:40 PM Tristan da Silva (ORL) starting: '' -> 'Starter'
+- 06:40 PM Draymond Green (GSW) status: 'Q' -> ''
+- 06:40 PM Draymond Green (GSW) starting: '' -> 'Starter'
+- 06:40 PM Goga Bitadze (ORL) starting: '' -> 'Starter'
+- 06:40 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
+- 06:40 PM Gui Santos (GSW) starting: '' -> 'Starter'
+- 06:40 PM Khaman Maluach (PHX) starting: '' -> 'Starter'
+  - re-projection: Brandon Williams +9.4, Gary Payton II +4.6, Georges Niang +4.0, Will Richard +2.1
+  - re-projection: Mike Conley +7.0, Devin Carter +6.7, Ron Harper Jr. +6.6, Jordan Walsh +6.0
+- 06:51 PM Jayson Tatum (BOS) starting: '' -> 'Starter'
+- 06:51 PM Tyrese Haliburton (IND) status: 'Q' -> ''
+- 06:51 PM Tyrese Haliburton (IND) starting: '' -> 'Starter'
+- 06:51 PM Pascal Siakam (IND) starting: '' -> 'Starter'
+- 06:51 PM Ausar Thompson (DET) starting: '' -> 'Starter'
+- 06:51 PM Brandon Ingram (LAC) starting: '' -> 'Starter'
+- 06:51 PM Darius Garland (LAC) starting: '' -> 'Starter'
+- 06:51 PM Naz Reid (CHA) starting: '' -> 'Starter'
+- 06:51 PM Brandon Miller (CHA) starting: '' -> 'Starter'
+- 06:51 PM Ivica Zubac (IND) starting: '' -> 'Starter'
+- 06:51 PM Coby White (CHA) starting: '' -> 'Starter'
+- 06:51 PM Daniss Jenkins (DET) starting: '' -> 'Starter'
+- 06:51 PM Andrew Nembhard (IND) starting: '' -> 'Starter'
+- 06:51 PM Jalen Duren (DET) starting: '' -> 'Starter'
+- 06:51 PM Moussa Diabate (CHA) starting: '' -> 'Starter'
+- 06:51 PM Payton Pritchard (BOS) starting: '' -> 'Starter'
+- 06:51 PM John Collins (DET) starting: '' -> 'Starter'
+- 06:51 PM Neemias Queta (BOS) starting: '' -> 'Starter'
+- 06:51 PM Rui Hachimura (LAC) starting: '' -> 'Starter'
+- 06:51 PM Brook Lopez (LAC) starting: '' -> 'Starter'
+- 06:51 PM Aaron Nesmith (IND) starting: '' -> 'Starter'
+- 06:51 PM Grayson Allen (CHA) starting: '' -> 'Starter'
+- 06:51 PM Duncan Robinson (DET) starting: '' -> 'Starter'
+- 06:51 PM Derrick Jones Jr. (LAC) starting: '' -> 'Starter'
+- 06:51 PM Sam Hauser (BOS) starting: '' -> 'Starter'
+- 06:51 PM Jordan Walsh (BOS) starting: '' -> 'Starter'
+- 07:00 PM Victor Wembanyama (SAS) status: 'Q' -> ''
+- 07:00 PM Victor Wembanyama (SAS) starting: '' -> 'Starter'
+- 07:00 PM Stephon Castle (SAS) starting: '' -> 'Starter'
+- 07:00 PM Dylan Harper (SAS) status: 'Q' -> ''
+- 07:00 PM Dylan Harper (SAS) starting: '' -> 'Starter'
+- 07:00 PM Devin Vassell (SAS) starting: '' -> 'Starter'
+- 07:00 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
+- 07:11 PM Scottie Barnes (TOR) starting: '' -> 'Starter'
+- 07:11 PM RJ Barrett (TOR) starting: '' -> 'Starter'
+- 07:11 PM Immanuel Quickley (TOR) starting: '' -> 'Starter'
+- 07:11 PM Jakob Poeltl (TOR) starting: '' -> 'Starter'
+- 07:11 PM Payton Pritchard (BOS) status: '' -> 'OUT' **OUT** (P(play) ~0.04)
+- 07:11 PM Allen Graves (TOR) starting: '' -> 'Starter'
+- 07:11 PM Quinten Post (MEM) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+  - re-projection: Isaiah Stewart +1.0, Zach Edey +0.8, Javon Small +0.7, Cedric Coward +0.5
+  - re-projection: Mike Conley +11.1, Devin Carter +10.7, Ron Harper Jr. +10.5, Jordan Walsh +9.3
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> game already locked
+    - lineup 2 UTIL: Payton Pritchard -> game already locked
+    - lineup 3 G: Payton Pritchard -> game already locked
+    - lineup 4 UTIL: Payton Pritchard -> game already locked
+    - lineup 5 G: Payton Pritchard -> game already locked
+    - lineup 6 G: Payton Pritchard -> game already locked
+    - lineup 7 G: Payton Pritchard -> game already locked
+- 07:20 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 07:20 PM Julius Randle (BKN) starting: '' -> 'Starter'
+- 07:20 PM Kyrie Irving (DAL) starting: '' -> 'Starter'
+- 07:20 PM Trey Murphy III (BKN) starting: '' -> 'Starter'
+- 07:20 PM Day'Ron Sharpe (BKN) starting: '' -> 'Starter'
+- 07:20 PM Isaiah Hartenstein (OKC) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 07:20 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 07:20 PM Mikel Brown Jr. (BKN) starting: '' -> 'Starter'
+- 07:20 PM Payton Pritchard (BOS) starting: 'Starter' -> ''
+- 07:20 PM Danny Wolf (BKN) starting: '' -> 'Starter'
+- 07:20 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+- 07:20 PM Morez Johnson (DAL) starting: '' -> 'Starter'
+- 07:20 PM Devin Carter (BOS) starting: '' -> 'Starter'
+  - re-projection: Aday Mara +3.5, Jaylin Williams +2.8, Shai Gilgeous-Alexander +2.5, Alex Caruso +2.0
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 2 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 3 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 4 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+- 07:30 PM Kyle Kuzma (MIL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+  - re-projection: Ousmane Dieng +7.3, Caris LeVert +5.5, Pete Nance +5.2, AJ Green +5.1
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 2 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 3 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 4 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+- 07:40 PM Giannis Antetokounmpo (MIA) starting: '' -> 'Starter'
+- 07:40 PM Alperen Sengun (HOU) status: 'Q' -> ''
+- 07:40 PM Bam Adebayo (MIA) starting: '' -> 'Starter'
+- 07:40 PM Josh Giddey (CHI) starting: '' -> 'Starter'
+- 07:40 PM Cedric Coward (MEM) starting: '' -> 'Starter'
+- 07:40 PM Davion Mitchell (MIA) starting: '' -> 'Starter'
+- 07:40 PM Cam Spencer (MEM) starting: '' -> 'Starter'
+- 07:40 PM Matas Buzelis (CHI) starting: '' -> 'Starter'
+- 07:40 PM Jalen Smith (CHI) starting: '' -> 'Starter'
+- 07:40 PM Norman Powell (CHI) starting: '' -> 'Starter'
+- 07:40 PM Zach Edey (MEM) starting: '' -> 'Starter'
+- 07:40 PM Klay Thompson (MIA) starting: '' -> 'Starter'
+- 07:40 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
+- 07:40 PM Kris Murray (MEM) starting: '' -> 'Starter'
+- 07:40 PM Pelle Larsson (MIA) starting: '' -> 'Starter'
+- 07:40 PM Jaylen Wells (MEM) starting: '' -> 'Starter'
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 2 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 3 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 4 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
