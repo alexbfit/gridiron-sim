@@ -185,3 +185,36 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+- 07:50 PM Shai Gilgeous-Alexander (OKC) starting: '' -> 'Starter'
+- 07:50 PM Darius Acuff Jr. (SAC) starting: '' -> 'Starter'
+- 07:50 PM Karl-Anthony Towns (NYK) starting: '' -> 'Starter'
+- 07:50 PM Jalen Brunson (NYK) starting: '' -> 'Starter'
+- 07:50 PM Domantas Sabonis (SAC) starting: '' -> 'Starter'
+- 07:50 PM Zion Williamson (NOP) starting: '' -> 'Starter'
+- 07:50 PM Michael Porter Jr. (NOP) starting: '' -> 'Starter'
+- 07:50 PM Keyonte George (UTA) starting: '' -> 'Starter'
+- 07:50 PM Lauri Markkanen (UTA) starting: '' -> 'Starter'
+- 07:50 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
+- 07:50 PM Ajay Mitchell (OKC) starting: '' -> 'Starter'
+- 07:50 PM Josh Hart (NYK) starting: '' -> 'Starter'
+- 07:50 PM OG Anunoby (NYK) starting: '' -> 'Starter'
+- 07:50 PM Zach LaVine (SAC) starting: '' -> 'Starter'
+- 07:50 PM Ace Bailey (UTA) starting: '' -> 'Starter'
+- 07:50 PM Aday Mara (OKC) starting: '' -> 'Starter'
+- 07:50 PM Mikal Bridges (NYK) starting: '' -> 'Starter'
+- 07:50 PM De'Andre Hunter (SAC) starting: '' -> 'Starter'
+- 07:50 PM Jusuf Nurkic (UTA) starting: '' -> 'Starter'
+- 07:50 PM Keegan Murray (SAC) starting: '' -> 'Starter'
+- 07:50 PM Jared McCain (OKC) starting: '' -> 'Starter'
+- 07:50 PM Jalen Green (NOP) starting: '' -> 'Starter'
+- 07:50 PM Alex Caruso (OKC) starting: '' -> 'Starter'
+- 07:50 PM Yves Missi (NOP) starting: '' -> 'Starter'
+- 07:50 PM Svi Mykhailiuk (UTA) starting: '' -> 'Starter'
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 2 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 3 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 4 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
