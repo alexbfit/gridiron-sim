@@ -149,7 +149,7 @@
 "45353305": {
 "name": "Kawhi Leonard",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353308": {
@@ -443,7 +443,7 @@
 "45353473": {
 "name": "De'Aaron Fox",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353476": {
@@ -887,7 +887,7 @@
 "45353739": {
 "name": "Collin Murray-Boyles",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353743": {
@@ -989,7 +989,7 @@
 "45353798": {
 "name": "Keldon Johnson",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353803": {
@@ -1349,7 +1349,7 @@
 "45353999": {
 "name": "Luke Kornet",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354001": {
@@ -1847,7 +1847,7 @@
 "45354289": {
 "name": "Trayce Jackson-Davis",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354291": {
@@ -2075,13 +2075,13 @@
 "45354409": {
 "name": "Tobi Lawal",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354412": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354415": {
@@ -2489,7 +2489,7 @@
 "45354608": {
 "name": "Jayden Quaintance",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354610": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T22:00:46.373378-05:00",
+"checked": "2026-12-16T22:10:50.107027-05:00",
 "source": "dk"
 }
