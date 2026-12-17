@@ -2,3 +2,4 @@
 EXCL=("Dylan Harper" "Damian Lillard" "Toumani Camara" "Evan Mobley")
 # 10:30 PM check
 # 7:45 check
+# 9:10

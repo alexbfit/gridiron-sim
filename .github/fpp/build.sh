@@ -1,5 +1,5 @@
 set -u
-bash .github/fpp/night.sh; exit 0
+python .github/fpp/st2.py; exit 0
 O="$RUNNER_TEMP/out"; mkdir -p "$O"
 DK="$O/dk.csv"
 python .github/fpp/status.py "$DK" || true
