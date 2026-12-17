@@ -158,6 +158,15 @@ def consensus_matrix(rows, matrix):
     return out
 
 
+def our_dup_counts(our_ids, entries, ids_all, ok, me=None):
+    """Entries sharing the prize for each recorded lineup: 1 (ours) + exact copies in the real field. The owner's own
+    real entries (entry name starts with `me`) are not copies: the lineups he entered are in the standings file
+    themselves, so counting them made every entered lineup look duplicated and cut its prize."""
+    me = (me or "").strip().lower()
+    theirs = Counter(frozenset(ids_all[k]) for k in ok if not (me and entries[k][1].strip().lower().startswith(me)))
+    return np.array([1.0 + theirs.get(frozenset(ids), 0) for ids in our_ids])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--slate-key", required=True)
@@ -169,7 +178,7 @@ def main():
     ap.add_argument("--entries", type=int, default=None, help="contest size (default: entries in the file)")
     ap.add_argument("--field", type=int, default=20000, help="real entries sampled as the field")
     ap.add_argument("--bench", type=int, default=1000, help="real entries scored as candidates for the benchmark distribution")
-    ap.add_argument("--props", type=float, default=0.85, help="props blend used at build time (rescales the stored sim)")
+    ap.add_argument("--props", type=float, default=1.0, help="props blend used at build time (rescales the stored sim)")
     ap.add_argument("--me", default=None, help="your DK username: report your real entries' finishes too")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--json")
@@ -212,7 +221,7 @@ def main():
     bpick = rng.choice(ok, size=min(args.bench, len(ok)), replace=False)
     bench_ids = [ids_all[k] for k in bpick]
     real_sets = Counter(frozenset(ids_all[k]) for k in ok)
-    our_dups = np.array([1.0 + real_sets.get(frozenset(ids), 0) for ids in our_ids])
+    our_dups = our_dup_counts(our_ids, entries, ids_all, ok, args.me)
     bench_dups = np.array([float(max(real_sets.get(frozenset(ids), 1), 1)) for ids in bench_ids])   # a real entry counts itself
 
     def view(mtx):
