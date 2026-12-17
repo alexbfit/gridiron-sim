@@ -161,3 +161,27 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
     - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+- 07:40 PM Giannis Antetokounmpo (MIA) starting: '' -> 'Starter'
+- 07:40 PM Alperen Sengun (HOU) status: 'Q' -> ''
+- 07:40 PM Bam Adebayo (MIA) starting: '' -> 'Starter'
+- 07:40 PM Josh Giddey (CHI) starting: '' -> 'Starter'
+- 07:40 PM Cedric Coward (MEM) starting: '' -> 'Starter'
+- 07:40 PM Davion Mitchell (MIA) starting: '' -> 'Starter'
+- 07:40 PM Cam Spencer (MEM) starting: '' -> 'Starter'
+- 07:40 PM Matas Buzelis (CHI) starting: '' -> 'Starter'
+- 07:40 PM Jalen Smith (CHI) starting: '' -> 'Starter'
+- 07:40 PM Norman Powell (CHI) starting: '' -> 'Starter'
+- 07:40 PM Zach Edey (MEM) starting: '' -> 'Starter'
+- 07:40 PM Klay Thompson (MIA) starting: '' -> 'Starter'
+- 07:40 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
+- 07:40 PM Kris Murray (MEM) starting: '' -> 'Starter'
+- 07:40 PM Pelle Larsson (MIA) starting: '' -> 'Starter'
+- 07:40 PM Jaylen Wells (MEM) starting: '' -> 'Starter'
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 2 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 3 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 4 UTIL: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 5 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 6 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)
+    - lineup 7 G: Payton Pritchard -> Dejounte Murray ($5400, proj 30.0)

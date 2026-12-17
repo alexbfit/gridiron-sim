@@ -12,7 +12,7 @@
 "name": "Giannis Antetokounmpo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353233": {
 "name": "Shai Gilgeous-Alexander",
@@ -41,7 +41,7 @@
 "45353250": {
 "name": "Alperen Sengun",
 "team": "HOU",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45353254": {
@@ -138,7 +138,7 @@
 "name": "Bam Adebayo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353302": {
 "name": "Ty Jerome",
@@ -156,7 +156,7 @@
 "name": "Josh Giddey",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353311": {
 "name": "Paul George",
@@ -216,7 +216,7 @@
 "name": "Cedric Coward",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353344": {
 "name": "Ausar Thompson",
@@ -312,7 +312,7 @@
 "name": "Davion Mitchell",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353401": {
 "name": "Miles Bridges",
@@ -342,7 +342,7 @@
 "name": "Cam Spencer",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353419": {
 "name": "Lauri Markkanen",
@@ -360,7 +360,7 @@
 "name": "Matas Buzelis",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353429": {
 "name": "Ivica Zubac",
@@ -450,7 +450,7 @@
 "name": "Jalen Smith",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353480": {
 "name": "Andrew Nembhard",
@@ -468,7 +468,7 @@
 "name": "Norman Powell",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353492": {
 "name": "Ace Bailey",
@@ -816,7 +816,7 @@
 "name": "Zach Edey",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353696": {
 "name": "Draymond Green",
@@ -828,7 +828,7 @@
 "name": "Klay Thompson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353705": {
 "name": "Goga Bitadze",
@@ -840,7 +840,7 @@
 "name": "Isaac Okoro",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353712": {
 "name": "Precious Achiuwa",
@@ -948,7 +948,7 @@
 "name": "Kris Murray",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353775": {
 "name": "Oso Ighodaro",
@@ -1008,7 +1008,7 @@
 "name": "Pelle Larsson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353813": {
 "name": "Miles McBride",
@@ -1092,7 +1092,7 @@
 "name": "Jaylen Wells",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353858": {
 "name": "Khaman Maluach",
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T19:30:48.968674-05:00",
+"checked": "2026-12-16T19:40:52.133917-05:00",
 "source": "dk"
 }
