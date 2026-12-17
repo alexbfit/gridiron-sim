@@ -160,6 +160,8 @@ jobs:
           python jobs/odds.py || echo "odds skipped"
           python jobs/weather.py || echo "weather skipped"
           python jobs/props.py --slate-key "$KEY" --source both --force || echo "props skipped"
+          GI=$(python -c "import csv,sys; r=next(x for x in csv.DictReader(open(sys.argv[1],encoding='utf-8-sig')) if '@' in (x.get('Game Info') or '')); g=r['Game Info']; print(g.split('@')[0], g.split('@')[1].split()[0])" "$RUNNER_TEMP/flex.csv" || true)
+          [ -z "$GI" ] || python jobs/sharp_read.py --slate-key "$KEY" --away "${GI% *}" --home "${GI#* }" || echo "sharp read skipped"
           python jobs/project.py --slate-key "$KEY"
           python jobs/simulate.py --slate-key "$KEY"
       - name: Build Showdown lineups
