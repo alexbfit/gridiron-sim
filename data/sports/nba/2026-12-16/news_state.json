@@ -5,8 +5,8 @@
 "45353228": {
 "name": "Victor Wembanyama",
 "team": "SAS",
-"status": "Q",
-"starting": ""
+"status": "",
+"starting": "Starter"
 },
 "45353230": {
 "name": "Giannis Antetokounmpo",
@@ -96,7 +96,7 @@
 "name": "Stephon Castle",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353282": {
 "name": "Stephen Curry",
@@ -269,8 +269,8 @@
 "45353369": {
 "name": "Dylan Harper",
 "team": "SAS",
-"status": "Q",
-"starting": ""
+"status": "",
+"starting": "Starter"
 },
 "45353373": {
 "name": "Kel'el Ware",
@@ -546,7 +546,7 @@
 "name": "Devin Vassell",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353533": {
 "name": "Wendell Carter Jr.",
@@ -678,7 +678,7 @@
 "name": "Julian Champagnie",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45353612": {
 "name": "Jalen Green",
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T18:51:04.435313-05:00",
+"checked": "2026-12-16T19:00:53.519543-05:00",
 "source": "dk"
 }
