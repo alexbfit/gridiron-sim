@@ -107,3 +107,17 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
     - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
     - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+- 05:20 PM Aaron Gordon (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.12)
+- 05:20 PM Jabari Walker (PHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+- 05:20 PM Zeke Nnaji (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.12)
+  - re-projection: Justin Edwards +1.6, Caleb Love +1.3, Labaron Philon Jr. +1.2, Adem Bona +1.2
+  - re-projection: Trevon Brazile +16.2, Marvin Bagley III +12.1, Julian Strawther +10.4, Ryan Nembhard +9.6
+  - re-projection: Trevon Brazile +16.2, Marvin Bagley III +12.1, Julian Strawther +10.4, Ryan Nembhard +9.6
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)

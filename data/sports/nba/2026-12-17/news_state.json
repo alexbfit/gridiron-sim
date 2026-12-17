@@ -209,7 +209,7 @@
 "45380077": {
 "name": "Aaron Gordon",
 "team": "DEN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45388853": {
@@ -359,7 +359,7 @@
 "45380164": {
 "name": "Jabari Walker",
 "team": "PHI",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45388856": {
@@ -533,7 +533,7 @@
 "45380249": {
 "name": "Zeke Nnaji",
 "team": "DEN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45380253": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-17T17:11:18.821921-05:00",
+"checked": "2026-12-17T17:20:55.597587-05:00",
 "source": "dk"
 }
