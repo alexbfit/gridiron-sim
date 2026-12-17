@@ -47,7 +47,7 @@
 "45353254": {
 "name": "Cade Cunningham",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353257": {
@@ -65,7 +65,7 @@
 "45353265": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353269": {
@@ -101,7 +101,7 @@
 "45353282": {
 "name": "Stephen Curry",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353285": {
@@ -125,13 +125,13 @@
 "45353294": {
 "name": "Tyrese Haliburton",
 "team": "IND",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45353297": {
 "name": "Paolo Banchero",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353300": {
@@ -149,7 +149,7 @@
 "45353305": {
 "name": "Kawhi Leonard",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353308": {
@@ -161,7 +161,7 @@
 "45353311": {
 "name": "Paul George",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353315": {
@@ -329,13 +329,13 @@
 "45353408": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353411": {
 "name": "Darryn Peterson",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353415": {
@@ -383,7 +383,7 @@
 "45353438": {
 "name": "Derrick White",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353441": {
@@ -437,13 +437,13 @@
 "45353471": {
 "name": "Isaiah Hartenstein",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353473": {
 "name": "De'Aaron Fox",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353476": {
@@ -503,13 +503,13 @@
 "45353507": {
 "name": "Isaiah Joe",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353512": {
 "name": "Caleb Wilson",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353515": {
@@ -539,7 +539,7 @@
 "45353526": {
 "name": "Chet Holmgren",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353529": {
@@ -593,7 +593,7 @@
 "45353557": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353561": {
@@ -623,7 +623,7 @@
 "45353575": {
 "name": "Payton Pritchard",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353579": {
@@ -635,7 +635,7 @@
 "45353583": {
 "name": "Jimmy Butler",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353586": {
@@ -689,7 +689,7 @@
 "45353616": {
 "name": "Paul Reed",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353618": {
@@ -713,7 +713,7 @@
 "45353630": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353634": {
@@ -731,7 +731,7 @@
 "45353641": {
 "name": "Collin Gillespie",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353645": {
@@ -857,7 +857,7 @@
 "45353718": {
 "name": "Nolan Traore",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353722": {
@@ -881,13 +881,13 @@
 "45353735": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353739": {
 "name": "Collin Murray-Boyles",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353743": {
@@ -930,7 +930,7 @@
 "name": "Derrick Jones Jr.",
 "team": "LAC",
 "status": "",
-"starting": "Starter"
+"starting": ""
 },
 "45353767": {
 "name": "Jaylon Tyson",
@@ -989,7 +989,7 @@
 "45353798": {
 "name": "Keldon Johnson",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353803": {
@@ -1001,7 +1001,7 @@
 "45353807": {
 "name": "Javonte Green",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353810": {
@@ -1085,7 +1085,7 @@
 "45353852": {
 "name": "Tobias Harris",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353855": {
@@ -1127,7 +1127,7 @@
 "45353876": {
 "name": "Mark Williams",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353878": {
@@ -1229,13 +1229,13 @@
 "45353931": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353935": {
 "name": "Tristan Vukcevic",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353937": {
@@ -1271,7 +1271,7 @@
 "45353956": {
 "name": "Moritz Wagner",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45353958": {
@@ -1349,7 +1349,7 @@
 "45353999": {
 "name": "Luke Kornet",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354001": {
@@ -1385,7 +1385,7 @@
 "45354021": {
 "name": "Luke Kennard",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354026": {
@@ -1499,7 +1499,7 @@
 "45354090": {
 "name": "Josh Green",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354093": {
@@ -1541,7 +1541,7 @@
 "45354112": {
 "name": "Bradley Beal",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354115": {
@@ -1721,7 +1721,7 @@
 "45354219": {
 "name": "Quenton Jackson",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354222": {
@@ -1847,7 +1847,7 @@
 "45354289": {
 "name": "Trayce Jackson-Davis",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354291": {
@@ -1907,7 +1907,7 @@
 "45354314": {
 "name": "Koa Peat",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354318": {
@@ -2075,13 +2075,13 @@
 "45354409": {
 "name": "Tobi Lawal",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354412": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354415": {
@@ -2189,7 +2189,7 @@
 "45354468": {
 "name": "Yanic Konan Niederhauser",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354470": {
@@ -2225,7 +2225,7 @@
 "45354481": {
 "name": "Justin Champagnie",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354484": {
@@ -2243,19 +2243,19 @@
 "45354489": {
 "name": "Taurean Prince",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354492": {
 "name": "Jalen Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354495": {
 "name": "Cason Wallace",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354498": {
@@ -2345,7 +2345,7 @@
 "45354540": {
 "name": "Ben Sheppard",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354544": {
@@ -2435,31 +2435,31 @@
 "45354582": {
 "name": "Johnny Furphy",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354587": {
 "name": "Noah Penda",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354590": {
 "name": "Izaiyah Nelson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354592": {
 "name": "Jonathan Isaac",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354595": {
 "name": "Thomas Sorber",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354597": {
@@ -2477,43 +2477,43 @@
 "45354603": {
 "name": "Tarik Biberovic",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354606": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354608": {
 "name": "Jayden Quaintance",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354610": {
 "name": "Jordan Miller",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354613": {
 "name": "Kristaps Porzingis",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354615": {
 "name": "Moses Moody",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354618": {
 "name": "Nae'Qwan Tomlin",
 "team": "CLE",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354622": {
@@ -2525,13 +2525,13 @@
 "45354625": {
 "name": "Ben Simmons",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354628": {
 "name": "Jamir Watkins",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45354631": {
@@ -2541,6 +2541,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-16T20:40:53.807380-05:00",
+"checked": "2026-12-16T22:30:48.091947-05:00",
 "source": "dk"
 }
