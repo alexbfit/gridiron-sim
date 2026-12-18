@@ -341,6 +341,16 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
         log.append(f"  - lineups holding an Out player: {len({s['lineup'] for s in swaps})} of {len(lineups)}")
         for s in swaps:
             log.append(f"    - lineup {s['lineup']} {s['slot']}: {s['out']} -> " + (f"{s['into']} (${s['salary']}, proj {s['proj']})" if s["into"] else s["note"]))
+    new_out_names = {players[pid]["name"] for pid in new_out}
+    hit = [x for x in swaps if x["out"] in new_out_names]
+    if hit:                                            # phone alert: only on NEW Out news that hits our lineups
+        try:
+            from notify import send
+            send(f"NBA Out: {', '.join(sorted({x['out'] for x in hit}))} in {len({x['lineup'] for x in hit})} of our lineups",
+                 "\n".join(f"lineup {x['lineup']} {x['slot']}: {x['out']} -> " + (f"{x['into']} (${x['salary']}, proj {x['proj']})" if x["into"] else x["note"])
+                           for x in hit) + "\nSuggested swaps only; swap on DraftKings before lock.", 5, tags="basketball,rotating_light")
+        except Exception as e:                         # noqa: BLE001
+            print(f"phone alert skipped: {e}", file=sys.stderr)
     md = folder / "news.md"
     head = "" if md.exists() else f"# NBA late news {day}\n\nDK status changes for our slate (info-only; swaps are suggestions, untested).\n\n"
     if log:

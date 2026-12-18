@@ -172,6 +172,7 @@ class GitHub:
         if self.dry or not self.token:
             print(f"  [alert not posted]\n{body}")
             return
+        n = None
         try:
             issues = self._req("GET", "issues?state=open&per_page=100") or []
             n = next((i["number"] for i in issues if i["title"] == title), None)
@@ -181,6 +182,12 @@ class GitHub:
             self._req("POST", f"issues/{n}/comments", {"body": f"@{owner}\n\n{body}"})
         except Exception as e:
             print(f"  alert failed: {e}")
+        try:                                           # phone alert too (jobs/notify.py; best-effort)
+            from notify import send
+            send("Data still stale after auto-refresh", body, 4, tags="hourglass",
+                 click=f"https://github.com/{REPO}/issues/{n}" if n else None)
+        except Exception as e:
+            print(f"  phone alert failed: {e}")
 
 
 # ------------------------------------------------------------------ state (Supabase)

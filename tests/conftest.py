@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fakedb import FakeClient, FakeDB, FakeRest  # noqa: E402
 
 # never touch the real project from a test, even if a developer has keys exported
-for k in ("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_ANON_KEY", "ODDS_API_KEY"):
+for k in ("SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_ANON_KEY", "ODDS_API_KEY", "NTFY_TOPIC"):
     os.environ.pop(k, None)
 os.environ["SUPABASE_URL"] = "http://fake.invalid"
 os.environ["SUPABASE_ANON_KEY"] = "fake"

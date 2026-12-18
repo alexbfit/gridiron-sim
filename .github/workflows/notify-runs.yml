@@ -1,0 +1,54 @@
+name: notify-runs
+
+# Phone alerts (jobs/notify.py, ntfy) when a production workflow fails, recovers, or a build Alex uploads is ready.
+# Failures alert once per failure streak (jobs/notify_run.py). Thread test runs on claude/project-thread-* branches
+# alert on failure only. Runs from forks are ignored. This file must be on main for workflow_run to fire.
+on:
+  workflow_run:
+    types: [completed]
+    workflows:
+      - showdown
+      - nba-showdown
+      - nba-daily
+      - nba-news
+      - side-slate
+      - sunday-build
+      - gameday-refresh
+      - slate-pipeline
+      - props-restore
+      - nightly-ingest
+      - inactives-watch
+      - prelock-alerts
+      - freshness-watch
+      - live-tracker
+      - pool-watch
+      - boom-board
+      - learn-loop
+      - nfl-news
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: notify-runs-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: jobs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Alert
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python jobs/notify_run.py

@@ -171,6 +171,14 @@ def rebuild(date: str, log=print, build=None) -> str:
     except Exception:  # noqa: BLE001
         pass
     log(f"  near-lock rebuild: {changed} of {len(new)} lineups changed -> {lock_dir / 'lineups.csv'}")
+    if changed:                                        # phone alert (best-effort): only when the near-lock set differs
+        try:
+            from notify import send, repo_link
+            send(f"NBA near-lock rebuild: {changed} of {len(new)} lineups changed",
+                 "\n".join(md[2:5]) + ("\nTop moves: " + ", ".join(f"{n} {dlt:+d}" for dlt, n in moves[:6]) if moves else ""),
+                 4, tags="basketball", click=repo_link(lock_dir))
+        except Exception as e:  # noqa: BLE001
+            log(f"  phone alert skipped: {e}")
     return "built"
 
 

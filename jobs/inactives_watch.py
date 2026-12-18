@@ -172,6 +172,31 @@ def main():
         log_events(fresh, now)
     if args.alert:
         open(args.alert, "w").write(alert_text(fresh, now))
+    phone(fresh, now)
+
+
+def phone_text(fresh, now) -> tuple[str, str, int]:
+    """(title, body, priority) for the phone alert. Unlike the public issue comment, this names the players."""
+    ent = [e for e in fresh if e["entered"] == "yes"]
+    rows = sorted(fresh, key=lambda e: (e["entered"] != "yes", e["kickoff_et"], e["player"]))
+    lines = [f"{'ENTERED ' if e['entered'] == 'yes' else ''}{e['player']} ({e['team']} {e['position']}) {e['status']}, "
+             f"kickoff {e['kickoff_et']}, {e['slate_key']} {e['lineups']}"
+             + (f"; swap -> {e['suggested_swap']}" if e.get("suggested_swap") else "") for e in rows]
+    if ent:
+        names = ", ".join(sorted({e["player"] for e in ent}))
+        title = f"{ent[0]['status'] if len(ent) == 1 else 'Out'}: {names} in entered lineups"
+        lines.append("Swap on DraftKings before kickoff. Nothing was changed.")
+        return title, "\n".join(lines), 5
+    return f"{len(fresh)} ruled out in recorded (not entered) lineups", "\n".join(lines), 3
+
+
+def phone(fresh, now):
+    try:
+        from notify import send
+        title, body, pri = phone_text(fresh, now)
+        send(title, body, pri, tags="rotating_light" if pri == 5 else "warning")
+    except Exception as e:                             # noqa: BLE001 - the phone alert is best-effort
+        print(f"phone alert skipped: {e}", file=sys.stderr)
 
 
 def alert_text(fresh, now) -> str:

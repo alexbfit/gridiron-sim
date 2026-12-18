@@ -401,6 +401,15 @@ def recheck(date: str, a, log, data: dict | None = None, fetch_rows=None, now: d
         with open(news, "a", encoding="utf-8") as fh:
             fh.write(head + "\n".join(lines) + "\n")
         log("\n".join(lines))
+        if flips:                                      # phone alert: rebuilt (upload the new file) or rebuild failed
+            try:
+                from notify import send, repo_link
+                ok = f"{away}@{home}" in rebuilt
+                send(f"NBA Showdown {away}@{home} {'REBUILT: upload new file' if ok else 'rebuild FAILED'}",
+                     "\n".join(lines) + ("\nRe-upload dk_upload.csv before lock." if ok else "\nThe old lineups still hold the changed player."),
+                     5 if ok else 4, tags="basketball,arrows_counterclockwise", click=repo_link(f))
+            except Exception as e:                     # noqa: BLE001
+                log(f"phone alert skipped: {e}")
     return rebuilt
 
 
