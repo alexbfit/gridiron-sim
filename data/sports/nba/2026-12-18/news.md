@@ -8,3 +8,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 05:31 PM Collin Murray-Boyles (TOR) status: 'Q' -> ''
 - 05:31 PM Jamison Battle (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
   - re-projection: Malachi Smith +2.9, Kyle Anderson +2.0, Alijah Martin +1.8, RJ Barrett +1.7
+- 05:50 PM Egor Demin (BKN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+  - re-projection: Jordan Poole +2.2, Tyler Bilodeau +1.3, Mikel Brown Jr. +1.2, Josh Minott +1.2

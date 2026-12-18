@@ -1,0 +1,18 @@
+{
+ "kind": "props",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "loose_match",
+   "msg": "Alexandre Sarr <- props name 'alex sarr' (not exact; team checked by kalshi)"
+  }
+ ],
+ "info": [
+  {
+   "code": "book_unmatched",
+   "msg": "sportsbook line for 'herb jones' (SAC@NO) matched no DK player - a DK player has the same initial + last name"
+  }
+ ]
+}
