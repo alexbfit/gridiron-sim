@@ -18,3 +18,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:11 PM Wendell Carter Jr. (ORL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
   - re-projection: Colin Castleton +4.9, Kevin Porter Jr. +3.5, Goga Bitadze +3.2, Nikola Vucevic +3.0
   - re-projection: Felix Okpara +6.0, Will Riley +3.7, Khris Middleton +3.1, Trae Young +3.0
+- 06:20 PM Davion Mitchell (MIA) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+  - re-projection: Giannis Antetokounmpo +8.6, Dru Smith +7.1, Bobby Portis +6.2, Klay Thompson +5.9
