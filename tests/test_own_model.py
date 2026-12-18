@@ -90,3 +90,32 @@ def test_room_flag_and_room_columns(db, monkeypatch, tmp_path):
     assert any(abs(float(x["own_used"]) - float(x["own_se"])) > 0.5 for x in b)
     ids = lambda p: [L["ids"] for L in json.load(open(p))["lineups"]]
     assert ids(j0) == ids(j1)
+
+
+def test_trained_own_is_fed_the_public_view_projection(db, monkeypatch, tmp_path):
+    """own_used comes from proj * pub_f (apply_props' public-view factor), and the lineups do not move with it."""
+    import build_lineups as bl
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    seen = {}
+    real_predict = own_model.predict
+
+    def spy(rows, proj, *a, **k):
+        seen.setdefault("calls", []).append({r["site_player_id"]: proj(r) for r in rows if r.get("pub_f")})
+        return real_predict(rows, proj, *a, **k)
+
+    monkeypatch.setattr(own_model, "predict", spy)
+    j0 = tmp_path / "a.json"; j1 = tmp_path / "b.json"
+    assert run_main("build_lineups", FLAGS + ss + ["--json", str(j0)], monkeypatch) == 0
+    real_build = bl.build
+
+    def build_with_pub(args, slate, rows, *a, **k):
+        top = max((r for r in rows if r.get("mean")), key=lambda r: r["mean"])
+        top["pub_f"] = 0.5; seen["top"] = (top["site_player_id"], top["mean"])
+        return real_build(args, slate, rows, *a, **k)
+
+    monkeypatch.setattr(bl, "build", build_with_pub)
+    assert run_main("build_lineups", FLAGS + ss + ["--json", str(j1)], monkeypatch) == 0
+    i, mean = seen["top"]; fed = seen["calls"][-1][i]
+    assert 0 < fed < 0.75 * mean                                   # the model saw about half of our projection
+    ids = lambda p: [L["ids"] for L in json.load(open(p))["lineups"]]
+    assert ids(j0) == ids(j1)
