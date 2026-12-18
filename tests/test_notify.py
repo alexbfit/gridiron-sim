@@ -32,6 +32,7 @@ def test_send_posts_json(monkeypatch):
 
     class R:
         status = 200
+        def read(self): return b"{\"id\": \"m1\"}"
         def __enter__(self): return self
         def __exit__(self, *a): return False
 

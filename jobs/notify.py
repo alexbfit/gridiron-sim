@@ -89,7 +89,8 @@ def send(title: str, body: str = "", priority: int = 3, tags=None, click: str | 
         req = urllib.request.Request(SERVER, data=json.dumps(p).encode(), headers={"Content-Type": "application/json"}, method="POST")
         with urllib.request.urlopen(req, timeout=20) as r:
             ok = 200 <= r.status < 300
-        print(f"notify: phone alert {'sent' if ok else 'refused'} (p{p['priority']}: {p['title']})")
+            mid = (json.loads(r.read() or b"{}") or {}).get("id", "?")
+        print(f"notify: phone alert {'sent' if ok else 'refused'} (id {mid}, p{p['priority']}: {p['title']})")
         return ok
     except Exception as e:                               # noqa: BLE001 - never fail the caller
         print(f"notify: phone alert failed ({type(e).__name__}: {e})", file=sys.stderr)
@@ -103,7 +104,9 @@ def check_delivery(since: str = "10m") -> int | None:
         return None
     try:
         with urllib.request.urlopen(f"{SERVER}/{top}/json?poll=1&since={since}", timeout=20) as r:
-            return sum(1 for line in r.read().decode().splitlines() if line.strip() and json.loads(line).get("event") == "message")
+            ev = [json.loads(line) for line in r.read().decode().splitlines() if line.strip()]
+        print(f"notify: poll returned {len(ev)} event(s): {sorted({e.get('event') for e in ev})}, ids {[e.get('id') for e in ev][-3:]}")
+        return sum(1 for e in ev if e.get("event") == "message")
     except Exception as e:                               # noqa: BLE001
         print(f"notify: delivery check failed ({type(e).__name__})", file=sys.stderr)
         return None

@@ -56,4 +56,4 @@ jobs:
           [ -n "$PRIORITY" ] || PRIORITY=4
           if [ -n "$CLICK" ]; then python jobs/notify.py --title "$TITLE" --message "$MESSAGE" --priority "$PRIORITY" --click "$CLICK"
           else python jobs/notify.py --title "$TITLE" --message "$MESSAGE" --priority "$PRIORITY"; fi
-          python jobs/notify.py --check-delivery
+          sleep 3; python jobs/notify.py --check-delivery
