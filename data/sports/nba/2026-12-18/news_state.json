@@ -108,7 +108,7 @@
 "name": "Stephen Curry",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390277": {
 "name": "Stephon Castle",
@@ -138,7 +138,7 @@
 "name": "Yaxel Lendeborg",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390293": {
 "name": "Paolo Banchero",
@@ -234,7 +234,7 @@
 "name": "RJ Barrett",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390343": {
 "name": "Amen Thompson",
@@ -264,7 +264,7 @@
 "name": "Immanuel Quickley",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390359": {
 "name": "Cam Spencer",
@@ -294,7 +294,7 @@
 "name": "Brandon Miller",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390380": {
 "name": "Desmond Bane",
@@ -306,7 +306,7 @@
 "name": "Trae Young",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390388": {
 "name": "Davion Mitchell",
@@ -318,7 +318,7 @@
 "name": "Naz Reid",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390395": {
 "name": "Dylan Harper",
@@ -360,13 +360,13 @@
 "name": "Brandin Podziemski",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390420": {
 "name": "AJ Dybantsa",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390424": {
 "name": "Coby White",
@@ -402,7 +402,7 @@
 "name": "Kyshawn George",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390443": {
 "name": "Derrick White",
@@ -498,7 +498,7 @@
 "name": "Jakob Poeltl",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390499": {
 "name": "Quentin Grimes",
@@ -563,7 +563,7 @@
 "45390536": {
 "name": "Payton Pritchard",
 "team": "BOS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45390540": {
@@ -594,7 +594,7 @@
 "name": "Moussa Diabate",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390554": {
 "name": "Mikel Brown Jr.",
@@ -762,7 +762,7 @@
 "name": "Charles Bassey",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390653": {
 "name": "Tristan da Silva",
@@ -798,7 +798,7 @@
 "name": "Grayson Allen",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390675": {
 "name": "Myles Turner",
@@ -894,7 +894,7 @@
 "name": "Alexandre Sarr",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390738": {
 "name": "Jamison Battle",
@@ -942,7 +942,7 @@
 "name": "Jamal Shead",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390770": {
 "name": "Joan Beringer",
@@ -954,7 +954,7 @@
 "name": "Gui Santos",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390776": {
 "name": "Jordan Goodwin",
@@ -1068,7 +1068,7 @@
 "name": "Allen Graves",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390838": {
 "name": "Jake LaRavia",
@@ -1110,7 +1110,7 @@
 "name": "Dennis Schroder",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390864": {
 "name": "Jaylin Williams",
@@ -1367,7 +1367,7 @@
 "45390998": {
 "name": "Luke Kennard",
 "team": "PHX",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45391003": {
@@ -1452,7 +1452,7 @@
 "name": "Will Riley",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45391053": {
 "name": "Ryan Kalkbrenner",
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T18:31:05.500646-05:00",
+"checked": "2026-12-18T18:40:53.679192-05:00",
 "source": "dk"
 }

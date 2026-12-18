@@ -38,3 +38,40 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 06:40 PM Stephen Curry (GSW) starting: '' -> 'Starter'
+- 06:40 PM Yaxel Lendeborg (GSW) starting: '' -> 'Starter'
+- 06:40 PM RJ Barrett (TOR) starting: '' -> 'Starter'
+- 06:40 PM Immanuel Quickley (TOR) starting: '' -> 'Starter'
+- 06:40 PM Brandon Miller (CHA) starting: '' -> 'Starter'
+- 06:40 PM Trae Young (WAS) starting: '' -> 'Starter'
+- 06:40 PM Naz Reid (CHA) starting: '' -> 'Starter'
+- 06:40 PM Brandin Podziemski (GSW) starting: '' -> 'Starter'
+- 06:40 PM AJ Dybantsa (WAS) starting: '' -> 'Starter'
+- 06:40 PM Kyshawn George (WAS) starting: '' -> 'Starter'
+- 06:40 PM Jakob Poeltl (TOR) starting: '' -> 'Starter'
+- 06:40 PM Payton Pritchard (BOS) status: 'Q' -> ''
+- 06:40 PM Moussa Diabate (CHA) starting: '' -> 'Starter'
+- 06:40 PM Charles Bassey (GSW) starting: '' -> 'Starter'
+- 06:40 PM Grayson Allen (CHA) starting: '' -> 'Starter'
+- 06:40 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
+- 06:40 PM Jamal Shead (TOR) starting: '' -> 'Starter'
+- 06:40 PM Gui Santos (GSW) starting: '' -> 'Starter'
+- 06:40 PM Allen Graves (TOR) starting: '' -> 'Starter'
+- 06:40 PM Dennis Schroder (CHA) starting: '' -> 'Starter'
+- 06:40 PM Luke Kennard (PHX) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 06:40 PM Will Riley (WAS) starting: '' -> 'Starter'
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 4 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 5 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 6 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 7 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 11 G: Davion Mitchell -> Kyshawn George ($6400, proj 37.0)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
