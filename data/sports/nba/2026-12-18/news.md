@@ -14,3 +14,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:00 PM Alexandre Sarr (WAS) status: 'Q' -> ''
 - 06:00 PM Landry Shamet (NYK) status: '' -> 'OUT' **OUT** (P(play) ~0.05)
   - re-projection: Tyler Kolek +4.0, Dalton Knecht +3.6, Tyler Nickel +2.7, James Wiseman +1.7
+- 06:11 PM Anthony Davis (WAS) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+- 06:11 PM Wendell Carter Jr. (ORL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Colin Castleton +4.9, Kevin Porter Jr. +3.5, Goga Bitadze +3.2, Nikola Vucevic +3.0
+  - re-projection: Felix Okpara +6.0, Will Riley +3.7, Khris Middleton +3.1, Trae Young +3.0

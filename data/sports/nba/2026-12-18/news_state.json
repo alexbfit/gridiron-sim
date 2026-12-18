@@ -53,7 +53,7 @@
 "45390245": {
 "name": "Anthony Davis",
 "team": "WAS",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45390249": {
@@ -629,7 +629,7 @@
 "45390571": {
 "name": "Wendell Carter Jr.",
 "team": "ORL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45390575": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T18:00:58.522039-05:00",
+"checked": "2026-12-18T18:11:25.382903-05:00",
 "source": "dk"
 }
