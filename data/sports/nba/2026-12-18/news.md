@@ -20,3 +20,21 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - re-projection: Felix Okpara +6.0, Will Riley +3.7, Khris Middleton +3.1, Trae Young +3.0
 - 06:20 PM Davion Mitchell (MIA) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
   - re-projection: Giannis Antetokounmpo +8.6, Dru Smith +7.1, Bobby Portis +6.2, Klay Thompson +5.9
+- 06:31 PM Stephen Curry (GSW) status: 'Q' -> ''
+- 06:31 PM Baylor Scheierman (BOS) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+  - re-projection: Devin Carter +3.1, Mike Conley +3.1, Ron Harper Jr. +2.4, Jordan Walsh +2.1
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 4 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 5 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 6 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 7 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 11 G: Davion Mitchell -> Kyshawn George ($6400, proj 37.0)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)

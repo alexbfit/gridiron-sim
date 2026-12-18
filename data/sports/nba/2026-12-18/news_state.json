@@ -107,7 +107,7 @@
 "45390274": {
 "name": "Stephen Curry",
 "team": "GSW",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45390277": {
@@ -821,7 +821,7 @@
 "45390686": {
 "name": "Baylor Scheierman",
 "team": "BOS",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45390691": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T18:23:09.500316-05:00",
+"checked": "2026-12-18T18:31:05.500646-05:00",
 "source": "dk"
 }
