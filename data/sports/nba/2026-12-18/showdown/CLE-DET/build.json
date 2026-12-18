@@ -1,0 +1,592 @@
+{
+ "date": "2026-12-18",
+ "game": "CLE@DET",
+ "rank": "mean",
+ "sims": 10000,
+ "legal": 31107,
+ "lineups": [
+  {
+   "rank": 1,
+   "cpt": "Donovan Mitchell",
+   "util": [
+    "Evan Mobley",
+    "James Harden",
+    "Ausar Thompson",
+    "Daniss Jenkins",
+    "Thomas Bryant"
+   ],
+   "salary": 50000,
+   "mean": 209.6,
+   "p90": 255.7,
+   "win": 0.0013333333333333333,
+   "cash": 0.6738,
+   "copies": 5.01,
+   "copies_trained": 141.0,
+   "ids": [
+    "45399152",
+    "45399120",
+    "45399118",
+    "45399119",
+    "45399121",
+    "45399139"
+   ]
+  },
+  {
+   "rank": 2,
+   "cpt": "Evan Mobley",
+   "util": [
+    "James Harden",
+    "Ausar Thompson",
+    "Daniss Jenkins",
+    "Jalen Duren",
+    "Duncan Robinson"
+   ],
+   "salary": 49900,
+   "mean": 209.3,
+   "p90": 256.3,
+   "win": 0.0010833333333333333,
+   "cash": 0.6288,
+   "copies": 4.73,
+   "copies_trained": 77.7,
+   "ids": [
+    "45399155",
+    "45399118",
+    "45399119",
+    "45399121",
+    "45399124",
+    "45399127"
+   ]
+  },
+  {
+   "rank": 3,
+   "cpt": "Ausar Thompson",
+   "util": [
+    "Evan Mobley",
+    "James Harden",
+    "Daniss Jenkins",
+    "Jalen Duren",
+    "Duncan Robinson"
+   ],
+   "salary": 50000,
+   "mean": 209.2,
+   "p90": 257.1,
+   "win": 0.0007222222222222222,
+   "cash": 0.6271,
+   "copies": 4.79,
+   "copies_trained": 77.7,
+   "ids": [
+    "45399154",
+    "45399120",
+    "45399118",
+    "45399121",
+    "45399124",
+    "45399127"
+   ]
+  },
+  {
+   "rank": 4,
+   "cpt": "Daniss Jenkins",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "James Harden",
+    "Ausar Thompson",
+    "Ronald Holland II"
+   ],
+   "salary": 50000,
+   "mean": 208.3,
+   "p90": 252.9,
+   "win": 0.0017666666666666664,
+   "cash": 0.6188,
+   "copies": 4.39,
+   "copies_trained": 54.6,
+   "ids": [
+    "45399156",
+    "45399117",
+    "45399120",
+    "45399118",
+    "45399119",
+    "45399135"
+   ]
+  },
+  {
+   "rank": 5,
+   "cpt": "Evan Mobley",
+   "util": [
+    "Donovan Mitchell",
+    "James Harden",
+    "Ausar Thompson",
+    "Daniss Jenkins",
+    "Thomas Bryant"
+   ],
+   "salary": 49100,
+   "mean": 208.0,
+   "p90": 253.3,
+   "win": 0.0004166666666666666,
+   "cash": 0.6223,
+   "copies": 3.4,
+   "copies_trained": 16.8,
+   "ids": [
+    "45399155",
+    "45399117",
+    "45399118",
+    "45399119",
+    "45399121",
+    "45399139"
+   ]
+  },
+  {
+   "rank": 6,
+   "cpt": "James Harden",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "Ausar Thompson",
+    "Daniss Jenkins",
+    "Thomas Bryant"
+   ],
+   "salary": 49400,
+   "mean": 207.9,
+   "p90": 254.1,
+   "win": 0.00046000000000000007,
+   "cash": 0.6159,
+   "copies": 3.64,
+   "copies_trained": 29.2,
+   "ids": [
+    "45399153",
+    "45399117",
+    "45399120",
+    "45399119",
+    "45399121",
+    "45399139"
+   ]
+  },
+  {
+   "rank": 7,
+   "cpt": "Ausar Thompson",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "James Harden",
+    "Daniss Jenkins",
+    "Thomas Bryant"
+   ],
+   "salary": 49200,
+   "mean": 207.9,
+   "p90": 253.7,
+   "win": 0.0006333333333333332,
+   "cash": 0.6144,
+   "copies": 3.44,
+   "copies_trained": 14.6,
+   "ids": [
+    "45399154",
+    "45399117",
+    "45399120",
+    "45399118",
+    "45399121",
+    "45399139"
+   ]
+  },
+  {
+   "rank": 8,
+   "cpt": "Daniss Jenkins",
+   "util": [
+    "Evan Mobley",
+    "James Harden",
+    "Ausar Thompson",
+    "Jalen Duren",
+    "Duncan Robinson"
+   ],
+   "salary": 49600,
+   "mean": 207.3,
+   "p90": 253.3,
+   "win": 0.0009333333333333332,
+   "cash": 0.5777,
+   "copies": 3.59,
+   "copies_trained": 21.6,
+   "ids": [
+    "45399156",
+    "45399120",
+    "45399118",
+    "45399119",
+    "45399124",
+    "45399127"
+   ]
+  },
+  {
+   "rank": 9,
+   "cpt": "Duncan Robinson",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "Ausar Thompson",
+    "Daniss Jenkins",
+    "Jalen Duren"
+   ],
+   "salary": 50000,
+   "mean": 206.9,
+   "p90": 251.7,
+   "win": 0.00053,
+   "cash": 0.5716,
+   "copies": 3.83,
+   "copies_trained": 28.6,
+   "ids": [
+    "45399162",
+    "45399117",
+    "45399120",
+    "45399119",
+    "45399121",
+    "45399124"
+   ]
+  },
+  {
+   "rank": 10,
+   "cpt": "Evan Mobley",
+   "util": [
+    "Donovan Mitchell",
+    "James Harden",
+    "Ausar Thompson",
+    "Jalen Duren",
+    "Ronald Holland II"
+   ],
+   "salary": 49500,
+   "mean": 206.7,
+   "p90": 251.6,
+   "win": 0.0022,
+   "cash": 0.5767,
+   "copies": 3.3,
+   "copies_trained": 15.9,
+   "ids": [
+    "45399155",
+    "45399117",
+    "45399118",
+    "45399119",
+    "45399124",
+    "45399135"
+   ]
+  },
+  {
+   "rank": 11,
+   "cpt": "James Harden",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "Ausar Thompson",
+    "Jalen Duren",
+    "Ronald Holland II"
+   ],
+   "salary": 49800,
+   "mean": 206.7,
+   "p90": 251.9,
+   "win": 0.0004166666666666666,
+   "cash": 0.5745,
+   "copies": 3.54,
+   "copies_trained": 14.4,
+   "ids": [
+    "45399153",
+    "45399117",
+    "45399120",
+    "45399119",
+    "45399124",
+    "45399135"
+   ]
+  },
+  {
+   "rank": 12,
+   "cpt": "Ausar Thompson",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "James Harden",
+    "Jalen Duren",
+    "Ronald Holland II"
+   ],
+   "salary": 49600,
+   "mean": 206.6,
+   "p90": 252.1,
+   "win": 0.00064,
+   "cash": 0.5672,
+   "copies": 3.34,
+   "copies_trained": 15.9,
+   "ids": [
+    "45399154",
+    "45399117",
+    "45399120",
+    "45399118",
+    "45399124",
+    "45399135"
+   ]
+  },
+  {
+   "rank": 13,
+   "cpt": "Evan Mobley",
+   "util": [
+    "Donovan Mitchell",
+    "James Harden",
+    "Ausar Thompson",
+    "Daniss Jenkins",
+    "Craig Porter Jr."
+   ],
+   "salary": 49900,
+   "mean": 206.5,
+   "p90": 251.6,
+   "win": 0.00025,
+   "cash": 0.5751,
+   "copies": 3.57,
+   "copies_trained": 24.3,
+   "ids": [
+    "45399155",
+    "45399117",
+    "45399118",
+    "45399119",
+    "45399121",
+    "45399137"
+   ]
+  },
+  {
+   "rank": 14,
+   "cpt": "Ausar Thompson",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "James Harden",
+    "Daniss Jenkins",
+    "Craig Porter Jr."
+   ],
+   "salary": 50000,
+   "mean": 206.3,
+   "p90": 252.1,
+   "win": 0.00035,
+   "cash": 0.5688,
+   "copies": 3.61,
+   "copies_trained": 24.9,
+   "ids": [
+    "45399154",
+    "45399117",
+    "45399120",
+    "45399118",
+    "45399121",
+    "45399137"
+   ]
+  },
+  {
+   "rank": 15,
+   "cpt": "Evan Mobley",
+   "util": [
+    "Donovan Mitchell",
+    "James Harden",
+    "Ausar Thompson",
+    "Daniss Jenkins",
+    "Ebuka Okorie"
+   ],
+   "salary": 49500,
+   "mean": 206.2,
+   "p90": 250.8,
+   "win": 0.00012000000000000002,
+   "cash": 0.5666,
+   "copies": 3.14,
+   "copies_trained": 10.9,
+   "ids": [
+    "45399155",
+    "45399117",
+    "45399118",
+    "45399119",
+    "45399121",
+    "45399138"
+   ]
+  },
+  {
+   "rank": 16,
+   "cpt": "James Harden",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "Ausar Thompson",
+    "Daniss Jenkins",
+    "Ebuka Okorie"
+   ],
+   "salary": 49800,
+   "mean": 206.1,
+   "p90": 252.0,
+   "win": 0.0002,
+   "cash": 0.5629,
+   "copies": 3.36,
+   "copies_trained": 15.7,
+   "ids": [
+    "45399153",
+    "45399117",
+    "45399120",
+    "45399119",
+    "45399121",
+    "45399138"
+   ]
+  },
+  {
+   "rank": 17,
+   "cpt": "Daniss Jenkins",
+   "util": [
+    "Evan Mobley",
+    "James Harden",
+    "Ausar Thompson",
+    "Jalen Duren",
+    "John Collins"
+   ],
+   "salary": 50000,
+   "mean": 206.1,
+   "p90": 252.1,
+   "win": 0.000725,
+   "cash": 0.5519,
+   "copies": 3.51,
+   "copies_trained": 35.9,
+   "ids": [
+    "45399156",
+    "45399120",
+    "45399118",
+    "45399119",
+    "45399124",
+    "45399125"
+   ]
+  },
+  {
+   "rank": 18,
+   "cpt": "Ausar Thompson",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "James Harden",
+    "Daniss Jenkins",
+    "Ebuka Okorie"
+   ],
+   "salary": 49600,
+   "mean": 206.1,
+   "p90": 251.4,
+   "win": 0.000125,
+   "cash": 0.5604,
+   "copies": 3.17,
+   "copies_trained": 9.8,
+   "ids": [
+    "45399154",
+    "45399117",
+    "45399120",
+    "45399118",
+    "45399121",
+    "45399138"
+   ]
+  },
+  {
+   "rank": 19,
+   "cpt": "Donovan Mitchell",
+   "util": [
+    "Evan Mobley",
+    "James Harden",
+    "Ausar Thompson",
+    "Jalen Duren",
+    "Thomas Bryant"
+   ],
+   "salary": 49200,
+   "mean": 206.0,
+   "p90": 251.2,
+   "win": 0.0003333333333333333,
+   "cash": 0.5612,
+   "copies": 2.86,
+   "copies_trained": 23.7,
+   "ids": [
+    "45399152",
+    "45399120",
+    "45399118",
+    "45399119",
+    "45399124",
+    "45399139"
+   ]
+  },
+  {
+   "rank": 20,
+   "cpt": "Daniss Jenkins",
+   "util": [
+    "Donovan Mitchell",
+    "Evan Mobley",
+    "James Harden",
+    "Ausar Thompson",
+    "Thomas Bryant"
+   ],
+   "salary": 48800,
+   "mean": 206.0,
+   "p90": 251.1,
+   "win": 0.00035,
+   "cash": 0.5535,
+   "copies": 2.58,
+   "copies_trained": 5.7,
+   "ids": [
+    "45399156",
+    "45399117",
+    "45399120",
+    "45399118",
+    "45399119",
+    "45399139"
+   ]
+  }
+ ],
+ "set_win": 0.013443888888888887,
+ "props": {
+  "date": "2026-12-18",
+  "games": 1,
+  "sources": [
+   "odds api 1 games / 6 credits (16 players)",
+   "kalshi (13 players)"
+  ],
+  "odds_api": {
+   "events": 1,
+   "credits": 6,
+   "remaining": "7804",
+   "failed": []
+  },
+  "fallback_source": "espn box-score fallback model (338 players available)",
+  "players": 26,
+  "full": 0,
+  "partial": 15,
+  "fallback": 11,
+  "dk_rows": 35,
+  "unmatched_props": 0,
+  "no_props_dropped": [],
+  "with_minutes": 26,
+  "guard": {
+   "blocked": false,
+   "block": 0,
+   "quarantined": 0,
+   "flags": 0
+  },
+  "dd_check": {
+   "n": 13,
+   "mean_abs_diff": 0.021
+  }
+ },
+ "args": {
+  "date": "",
+  "game": "CLE@DET",
+  "group": null,
+  "sal_file": null,
+  "out_dir": null,
+  "props_json": null,
+  "no_odds_api": false,
+  "no_kalshi": false,
+  "fallback_proj": null,
+  "no_box_fallback": false,
+  "allow_guard": false,
+  "props_sims": 20000,
+  "n": 20,
+  "rank": "mean",
+  "near": 0.97,
+  "max_cpt": 1000,
+  "sims": 10000,
+  "field": 5000,
+  "temp": 10.0,
+  "max_entries": 150,
+  "cash_pct": 0.22,
+  "min_sal": 44000,
+  "set": [],
+  "exclude": [],
+  "seed": 7,
+  "extra": "--n 20  --game CLE@DET  ",
+  "recheck": false
+ }
+}

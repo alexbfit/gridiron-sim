@@ -1,0 +1,27 @@
+name,team,pos,salary,cpt_salary,proj,source
+Donovan Mitchell,CLE,SG,10000,15000,39.07,props_partial
+Evan Mobley,CLE,PF/C,8200,12300,35.81,props_partial
+James Harden,CLE,PG,8800,13200,35.7,props_partial
+Ausar Thompson,DET,PF,8400,12600,35.56,props_partial
+Daniss Jenkins,DET,PG/SG,7600,11400,31.8,props_partial
+Jalen Duren,DET,C,6800,10200,28.19,props_partial
+Jarrett Allen,CLE,C,7400,11100,26.59,props_partial
+Duncan Robinson,DET,SG/SF,6000,9000,24.33,props_partial
+John Collins,DET,PF/C,6400,9600,23.11,props_partial
+Isaiah Joe,DET,SG/SF,7000,10500,22.95,props_partial
+Kevin Huerter,DET,SG/SF,5600,8400,18.09,props_partial
+Peyton Watson,CLE,SF/PF,5800,8700,16.93,props_partial
+Sam Merrill,CLE,SG,4800,7200,16.5,props_partial
+Ronald Holland II,DET,SF/PF,3200,4800,14.47,fallback
+Meleek Thomas,CLE,PG/SF,4400,6600,13.49,props_partial
+Tolu Smith,DET,C,3600,5400,13.41,props_partial
+Thomas Bryant,CLE,C,2000,3000,12.14,fallback
+Craig Porter Jr.,CLE,PG,2800,4200,10.63,fallback
+Ebuka Okorie,DET,PG,2400,3600,10.34,fallback
+Chaz Lanier,DET,SG/SF,3000,4500,9.99,fallback
+Jaylon Tyson,CLE,PF,4000,6000,7.19,fallback
+Mario Hezonja,CLE,SF/PF,1000,1500,7.11,fallback
+Norchad Omier,CLE,SF/PF,1000,1500,6.78,fallback
+Tyrese Proctor,CLE,PG,1600,2400,4.48,fallback
+Zack Austin,CLE,SF,1000,1500,2.51,fallback
+Isaac Jones,DET,PF/C,1000,1500,2.05,fallback
