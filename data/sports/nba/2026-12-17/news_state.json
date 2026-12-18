@@ -6,7 +6,7 @@
 "name": "Nikola Jokic",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379960": {
 "name": "Cooper Flagg",
@@ -36,7 +36,7 @@
 "name": "Jamal Murray",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379977": {
 "name": "Tyrese Maxey",
@@ -174,7 +174,7 @@
 "name": "Christian Braun",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380055": {
 "name": "Kingston Flemings",
@@ -204,7 +204,7 @@
 "name": "Cameron Johnson",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380077": {
 "name": "Aaron Gordon",
@@ -390,7 +390,7 @@
 "name": "Trevon Brazile",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380184": {
 "name": "Jalen Slawson",
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-17T20:31:01.880619-05:00",
+"checked": "2026-12-17T20:40:56.197293-05:00",
 "source": "dk"
 }
