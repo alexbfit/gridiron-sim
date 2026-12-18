@@ -47,6 +47,10 @@ on:
         description: 'lineups actually entered, to compare: "CPT|F1|F2|F3|F4|F5;CPT|..."'
         required: false
         default: ""
+      active:
+        description: 'confirmed-active names for the sim (comma list, overrides Questionable play chance), e.g. "Mike Evans,Deebo Samuel Sr."'
+        required: false
+        default: ""
       extra:
         description: 'extra flags for showdown.py, e.g. --set "Kendre Miller=6"'
         required: false
@@ -67,6 +71,7 @@ jobs:
       N: ${{ github.event.inputs.n }}
       FIELD: ${{ github.event.inputs.field }}
       EXTRA: ${{ github.event.inputs.extra }}
+      SIM_FORCE_ACTIVE: ${{ github.event.inputs.active }}
       SLATE_KEY: ${{ github.event.inputs.slate_key }}
       GRADE: ${{ github.event.inputs.grade_contest }}
       PLAYED: ${{ github.event.inputs.played }}
@@ -103,7 +108,12 @@ jobs:
       - name: Download DraftKings Showdown salaries
         run: |
           F="$RUNNER_TEMP/DKSalaries_sd_${GROUP}.csv"
-          curl -sSf -A "Mozilla/5.0" "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=96&draftGroupId=${GROUP}" -o "$F"
+          # through fetch_dk_salaries.fetch (retries DK's 403 with the plain UA, PR 74); the old curl "Mozilla/5.0" UA gets 403
+          python - "$GROUP" "$F" <<'PY'
+          import sys; sys.path.insert(0, "jobs")
+          from fetch_dk_salaries import fetch
+          open(sys.argv[2], "wb").write(fetch(f"https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId=96&draftGroupId={sys.argv[1]}"))
+          PY
           head -1 "$F" | sed 's/^\xEF\xBB\xBF//' | grep -q '^Position,' || { echo "unexpected CSV header:"; head -2 "$F"; exit 1; }
           grep -q ',CPT,' "$F" || { echo "no CPT rows: not a Showdown draft group (use side-slate)"; exit 1; }
           python - "$F" "$RUNNER_TEMP/flex.csv" <<'PY'
@@ -155,6 +165,7 @@ jobs:
           python jobs/odds.py || echo "odds skipped"
           python jobs/weather.py || echo "weather skipped"
           python jobs/props.py --slate-key "$KEY" --source both --force || echo "props skipped"
+          python jobs/sharp_read.py --slate-key "$KEY" --flex "$RUNNER_TEMP/flex.csv" || echo "sharp read skipped"
           python jobs/project.py --slate-key "$KEY"
           python jobs/simulate.py --slate-key "$KEY"
       - name: Build Showdown lineups
