@@ -1,0 +1,592 @@
+{
+ "date": "2026-12-18",
+ "game": "HOU@MEM",
+ "rank": "mean",
+ "sims": 10000,
+ "legal": 68199,
+ "lineups": [
+  {
+   "rank": 1,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Kevin Durant",
+    "Fred VanVleet",
+    "Jerami Grant",
+    "Clint Capela"
+   ],
+   "salary": 50000,
+   "mean": 201.7,
+   "p90": 246.1,
+   "win": 0.00175,
+   "cash": 0.6081,
+   "copies": 1.55,
+   "copies_trained": 37.0,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399189",
+    "45399193",
+    "45399201",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 2,
+   "cpt": "Clint Capela",
+   "util": [
+    "Alperen Sengun",
+    "Cedric Coward",
+    "Kevin Durant",
+    "Cam Spencer",
+    "Fred VanVleet"
+   ],
+   "salary": 50000,
+   "mean": 201.2,
+   "p90": 242.7,
+   "win": 0.0006666666666666666,
+   "cash": 0.608,
+   "copies": 1.48,
+   "copies_trained": 14.7,
+   "ids": [
+    "45399242",
+    "45399187",
+    "45399188",
+    "45399189",
+    "45399191",
+    "45399193"
+   ]
+  },
+  {
+   "rank": 3,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Cam Spencer",
+    "Jabari Smith Jr.",
+    "Jerami Grant",
+    "Clint Capela"
+   ],
+   "salary": 49800,
+   "mean": 200.6,
+   "p90": 244.9,
+   "win": 0.0038,
+   "cash": 0.5773,
+   "copies": 1.33,
+   "copies_trained": 29.7,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399191",
+    "45399192",
+    "45399201",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 4,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Kevin Durant",
+    "Zach Edey",
+    "Isaiah Stewart",
+    "Clint Capela"
+   ],
+   "salary": 49800,
+   "mean": 200.3,
+   "p90": 245.5,
+   "win": 0.0011666666666666665,
+   "cash": 0.5692,
+   "copies": 1.29,
+   "copies_trained": 29.1,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399189",
+    "45399195",
+    "45399198",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 5,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Cam Spencer",
+    "Fred VanVleet",
+    "Jerami Grant",
+    "Clint Capela"
+   ],
+   "salary": 49400,
+   "mean": 199.9,
+   "p90": 244.0,
+   "win": 0.00135,
+   "cash": 0.5593,
+   "copies": 1.12,
+   "copies_trained": 22.1,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399191",
+    "45399193",
+    "45399201",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 6,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Kevin Durant",
+    "Cam Spencer",
+    "Clint Capela",
+    "Jahmai Mashack"
+   ],
+   "salary": 49800,
+   "mean": 199.8,
+   "p90": 244.8,
+   "win": 0.0013,
+   "cash": 0.5679,
+   "copies": 1.22,
+   "copies_trained": 53.2,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399189",
+    "45399191",
+    "45399207",
+    "45399206"
+   ]
+  },
+  {
+   "rank": 7,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Amen Thompson",
+    "Jabari Smith Jr.",
+    "Jerami Grant",
+    "Clint Capela"
+   ],
+   "salary": 50000,
+   "mean": 199.8,
+   "p90": 244.6,
+   "win": 0.00165,
+   "cash": 0.5619,
+   "copies": 1.28,
+   "copies_trained": 21.1,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399190",
+    "45399192",
+    "45399201",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 8,
+   "cpt": "Clint Capela",
+   "util": [
+    "Alperen Sengun",
+    "Cedric Coward",
+    "Cam Spencer",
+    "Amen Thompson",
+    "Jabari Smith Jr."
+   ],
+   "salary": 50000,
+   "mean": 199.3,
+   "p90": 240.6,
+   "win": 0.0015,
+   "cash": 0.5453,
+   "copies": 1.22,
+   "copies_trained": 13.4,
+   "ids": [
+    "45399242",
+    "45399187",
+    "45399188",
+    "45399191",
+    "45399190",
+    "45399192"
+   ]
+  },
+  {
+   "rank": 9,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Amen Thompson",
+    "Fred VanVleet",
+    "Jerami Grant",
+    "Clint Capela"
+   ],
+   "salary": 49600,
+   "mean": 199.1,
+   "p90": 243.7,
+   "win": 0.0005,
+   "cash": 0.5366,
+   "copies": 1.08,
+   "copies_trained": 20.8,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399190",
+    "45399193",
+    "45399201",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 10,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Kevin Durant",
+    "Zach Edey",
+    "Javon Small",
+    "Clint Capela"
+   ],
+   "salary": 49600,
+   "mean": 199.0,
+   "p90": 243.4,
+   "win": 0.0009333333333333332,
+   "cash": 0.5351,
+   "copies": 1.07,
+   "copies_trained": 25.9,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399189",
+    "45399195",
+    "45399199",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 11,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Kevin Durant",
+    "Cam Spencer",
+    "Clint Capela",
+    "Bogdan Bogdanovic"
+   ],
+   "salary": 49000,
+   "mean": 199.0,
+   "p90": 243.7,
+   "win": 0.0012,
+   "cash": 0.5453,
+   "copies": 0.92,
+   "copies_trained": 9.6,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399189",
+    "45399191",
+    "45399207",
+    "45399208"
+   ]
+  },
+  {
+   "rank": 12,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Jabari Smith Jr.",
+    "Fred VanVleet",
+    "Zach Edey",
+    "Clint Capela"
+   ],
+   "salary": 50000,
+   "mean": 198.9,
+   "p90": 242.9,
+   "win": 0.0033,
+   "cash": 0.533,
+   "copies": 1.17,
+   "copies_trained": 16.4,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399192",
+    "45399193",
+    "45399195",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 13,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Kevin Durant",
+    "Amen Thompson",
+    "Clint Capela",
+    "Jahmai Mashack"
+   ],
+   "salary": 50000,
+   "mean": 198.9,
+   "p90": 243.2,
+   "win": 0.0003166666666666666,
+   "cash": 0.5426,
+   "copies": 1.17,
+   "copies_trained": 33.6,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399189",
+    "45399190",
+    "45399207",
+    "45399206"
+   ]
+  },
+  {
+   "rank": 14,
+   "cpt": "Cedric Coward",
+   "util": [
+    "Alperen Sengun",
+    "Kevin Durant",
+    "Jabari Smith Jr.",
+    "Jerami Grant",
+    "Clint Capela"
+   ],
+   "salary": 49700,
+   "mean": 198.9,
+   "p90": 242.0,
+   "win": 0.0011666666666666665,
+   "cash": 0.533,
+   "copies": 1.08,
+   "copies_trained": 27.5,
+   "ids": [
+    "45399223",
+    "45399187",
+    "45399189",
+    "45399192",
+    "45399201",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 15,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Kevin Durant",
+    "Zach Edey",
+    "Jerami Grant",
+    "Clint Capela"
+   ],
+   "salary": 48800,
+   "mean": 198.7,
+   "p90": 243.7,
+   "win": 0.0016,
+   "cash": 0.5231,
+   "copies": 0.85,
+   "copies_trained": 6.3,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399189",
+    "45399195",
+    "45399201",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 16,
+   "cpt": "Clint Capela",
+   "util": [
+    "Alperen Sengun",
+    "Cedric Coward",
+    "Cam Spencer",
+    "Amen Thompson",
+    "Fred VanVleet"
+   ],
+   "salary": 49600,
+   "mean": 198.6,
+   "p90": 239.6,
+   "win": 0.0003333333333333333,
+   "cash": 0.5286,
+   "copies": 1.03,
+   "copies_trained": 5.9,
+   "ids": [
+    "45399242",
+    "45399187",
+    "45399188",
+    "45399191",
+    "45399190",
+    "45399193"
+   ]
+  },
+  {
+   "rank": 17,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Cedric Coward",
+    "Cam Spencer",
+    "Zach Edey",
+    "Isaiah Stewart",
+    "Clint Capela"
+   ],
+   "salary": 49200,
+   "mean": 198.6,
+   "p90": 244.0,
+   "win": 0.00155,
+   "cash": 0.5298,
+   "copies": 0.93,
+   "copies_trained": 12.2,
+   "ids": [
+    "45399222",
+    "45399188",
+    "45399191",
+    "45399195",
+    "45399198",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 18,
+   "cpt": "Cedric Coward",
+   "util": [
+    "Alperen Sengun",
+    "Kevin Durant",
+    "Cam Spencer",
+    "Clint Capela",
+    "Taylor Hendricks"
+   ],
+   "salary": 49900,
+   "mean": 198.6,
+   "p90": 241.0,
+   "win": 0.0016,
+   "cash": 0.531,
+   "copies": 1.11,
+   "copies_trained": 24.0,
+   "ids": [
+    "45399223",
+    "45399187",
+    "45399189",
+    "45399191",
+    "45399207",
+    "45399205"
+   ]
+  },
+  {
+   "rank": 19,
+   "cpt": "Alperen Sengun",
+   "util": [
+    "Kevin Durant",
+    "Cam Spencer",
+    "Fred VanVleet",
+    "Isaiah Stewart",
+    "Clint Capela"
+   ],
+   "salary": 49800,
+   "mean": 198.4,
+   "p90": 242.8,
+   "win": 0.0018,
+   "cash": 0.5225,
+   "copies": 1.06,
+   "copies_trained": 24.5,
+   "ids": [
+    "45399222",
+    "45399189",
+    "45399191",
+    "45399193",
+    "45399198",
+    "45399207"
+   ]
+  },
+  {
+   "rank": 20,
+   "cpt": "Kevin Durant",
+   "util": [
+    "Alperen Sengun",
+    "Cam Spencer",
+    "Amen Thompson",
+    "Jerami Grant",
+    "Clint Capela"
+   ],
+   "salary": 49800,
+   "mean": 198.3,
+   "p90": 242.1,
+   "win": 0.00095,
+   "cash": 0.513,
+   "copies": 1.05,
+   "copies_trained": 32.3,
+   "ids": [
+    "45399224",
+    "45399187",
+    "45399191",
+    "45399190",
+    "45399201",
+    "45399207"
+   ]
+  }
+ ],
+ "set_win": 0.02679666666666667,
+ "props": {
+  "date": "2026-12-18",
+  "games": 1,
+  "sources": [
+   "odds api 1 games / 6 credits (15 players)",
+   "kalshi (15 players)"
+  ],
+  "odds_api": {
+   "events": 1,
+   "credits": 6,
+   "remaining": "7798",
+   "failed": []
+  },
+  "fallback_source": "espn box-score fallback model (337 players available)",
+  "players": 27,
+  "full": 0,
+  "partial": 15,
+  "fallback": 12,
+  "dk_rows": 35,
+  "unmatched_props": 0,
+  "no_props_dropped": [],
+  "with_minutes": 27,
+  "guard": {
+   "blocked": false,
+   "block": 0,
+   "quarantined": 0,
+   "flags": 0
+  },
+  "dd_check": {
+   "n": 12,
+   "mean_abs_diff": 0.024
+  }
+ },
+ "args": {
+  "date": "",
+  "game": "HOU@MEM",
+  "group": null,
+  "sal_file": null,
+  "out_dir": null,
+  "props_json": null,
+  "no_odds_api": false,
+  "no_kalshi": false,
+  "fallback_proj": null,
+  "no_box_fallback": false,
+  "allow_guard": false,
+  "props_sims": 20000,
+  "n": 20,
+  "rank": "mean",
+  "near": 0.97,
+  "max_cpt": 1000,
+  "sims": 10000,
+  "field": 5000,
+  "temp": 10.0,
+  "max_entries": 150,
+  "cash_pct": 0.22,
+  "min_sal": 44000,
+  "set": [],
+  "exclude": [],
+  "seed": 7,
+  "extra": "--n 20  --game HOU@MEM  ",
+  "recheck": false
+ }
+}
