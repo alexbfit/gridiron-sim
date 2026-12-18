@@ -8,21 +8,21 @@
  "odds_api": {
   "events": 12,
   "credits": 72,
-  "remaining": "7957",
+  "remaining": "7810",
   "failed": []
  },
- "fallback_source": "espn box-score fallback model (364 players available)",
- "players": 303,
+ "fallback_source": "espn box-score fallback model (362 players available)",
+ "players": 301,
  "full": 0,
- "partial": 171,
- "fallback": 132,
+ "partial": 173,
+ "fallback": 128,
  "dk_rows": 422,
  "unmatched_props": 1,
  "no_props_dropped": [
   "Scottie Barnes",
   "Coby White"
  ],
- "with_minutes": 302,
+ "with_minutes": 300,
  "guard": {
   "blocked": false,
   "block": 0,
@@ -30,7 +30,7 @@
   "flags": 1
  },
  "dd_check": {
-  "n": 145,
-  "mean_abs_diff": 0.021
+  "n": 148,
+  "mean_abs_diff": 0.023
  }
 }
