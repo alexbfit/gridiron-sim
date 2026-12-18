@@ -23,7 +23,7 @@
 "45379969": {
 "name": "Jalen Johnson",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45379972": {
@@ -89,7 +89,7 @@
 "45380005": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45380008": {
@@ -143,7 +143,7 @@
 "45380034": {
 "name": "Aaron Wiggins",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380039": {
@@ -155,7 +155,7 @@
 "45388850": {
 "name": "Rui Hachimura",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380043": {
@@ -191,7 +191,7 @@
 "45380063": {
 "name": "CJ McCollum",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380067": {
@@ -209,13 +209,13 @@
 "45380077": {
 "name": "Aaron Gordon",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45388853": {
 "name": "Derrick Jones Jr.",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380081": {
@@ -305,7 +305,7 @@
 "45380135": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45380139": {
@@ -359,13 +359,13 @@
 "45380164": {
 "name": "Jabari Walker",
 "team": "PHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45388856": {
 "name": "Kris Dunn",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380171": {
@@ -473,7 +473,7 @@
 "45380221": {
 "name": "Spencer Jones",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380224": {
@@ -521,19 +521,19 @@
 "45380243": {
 "name": "Tobi Lawal",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45380246": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45380249": {
 "name": "Zeke Nnaji",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380253": {
@@ -575,7 +575,7 @@
 "45380272": {
 "name": "Asa Newell",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380274": {
@@ -617,13 +617,13 @@
 "45380295": {
 "name": "Mouhamed Gueye",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380299": {
 "name": "Henri Veesaar",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380301": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-17T23:20:54.883537-05:00",
+"checked": "2026-12-18T03:46:18.056954-05:00",
 "source": "dk"
 }

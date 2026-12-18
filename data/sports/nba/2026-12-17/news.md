@@ -586,3 +586,20 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
     - lineup 20 G: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
     - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 03:46 AM Jalen Johnson (ATL) status: 'OUT' -> ''
+- 03:46 AM Kyrie Irving (DAL) status: 'Q' -> ''
+- 03:46 AM Aaron Wiggins (ATL) status: 'OUT' -> ''
+- 03:46 AM Rui Hachimura (DEN) status: 'OUT' -> ''
+- 03:46 AM CJ McCollum (ATL) status: 'OUT' -> ''
+- 03:46 AM Aaron Gordon (DEN) status: 'OUT' -> ''
+- 03:46 AM Derrick Jones Jr. (DEN) status: 'OUT' -> ''
+- 03:46 AM Sergio de Larrea (DAL) status: 'Q' -> ''
+- 03:46 AM Jabari Walker (PHI) status: 'Q' -> ''
+- 03:46 AM Kris Dunn (DEN) status: 'OUT' -> ''
+- 03:46 AM Spencer Jones (DEN) status: 'OUT' -> ''
+- 03:46 AM Tobi Lawal (DAL) status: 'Q' -> ''
+- 03:46 AM Jett Howard (DAL) status: 'Q' -> ''
+- 03:46 AM Zeke Nnaji (DEN) status: 'OUT' -> ''
+- 03:46 AM Asa Newell (ATL) status: 'OUT' -> ''
+- 03:46 AM Mouhamed Gueye (ATL) status: 'OUT' -> ''
+- 03:46 AM Henri Veesaar (ATL) status: 'OUT' -> ''
