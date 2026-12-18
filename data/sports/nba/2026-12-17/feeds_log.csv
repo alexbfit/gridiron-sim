@@ -184,3 +184,39 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-17T23:41Z,nba_lineups,0022600382,PHI,Tyrese Maxey,1630178,Confirmed,Active,1,2026-12-17T18:32:00
 2026-12-17T23:41Z,nba_lineups,0022600382,PHI,LeBron James,2544,Confirmed,Active,1,2026-12-17T18:32:00
 2026-12-17T23:41Z,nba_lineups,0022600382,PHI,Joel Embiid,203954,Confirmed,Active,1,2026-12-17T18:32:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Dorian Finney-Smith,1627827,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Jock Landale,1629111,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Nickeil Alexander-Walker,1629638,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Luguentz Dort,1629652,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Onyeka Okongwu,1630168,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Corey Kispert,1630557,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Jalen Wilson,1630592,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Aaron Wiggins,1630598,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Dyson Daniels,1630700,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,RayJ Dennis,1642484,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Kingston Flemings,1643412,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Zuby Ejiofor,1643544,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,CJ McCollum,203468,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Jalen Johnson,1630552,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Mouhamed Gueye,1631243,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Asa Newell,1642854,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Henri Veesaar,1643539,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,ATL,Rafael Castro,1643572,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,DeMar DeRozan,201942,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Nikola Jokić,203999,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Tyus Jones,1626145,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Jamal Murray,1627750,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Marvin Bagley III,1628963,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Cameron Johnson,1629661,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Julian Strawther,1631124,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Christian Braun,1631128,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,DaRon Holmes II,1641747,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Trevon Brazile,1642350,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Ryan Nembhard,1642948,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Bryce Hopkins,1643624,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Alpha Diallo,1643813,Confirmed,Active,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Kris Dunn,1627739,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Derrick Jones Jr.,1627884,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Rui Hachimura,1629060,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Cam Whitmore,1641715,Confirmed,Inactive,0,2026-12-17T20:16:00
+2026-12-18T01:21Z,nba_lineups,0022600383,DEN,Spencer Jones,1642461,Confirmed,Inactive,0,2026-12-17T20:16:00
