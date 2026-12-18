@@ -881,7 +881,7 @@
 "45390728": {
 "name": "Collin Murray-Boyles",
 "team": "TOR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45390732": {
@@ -899,7 +899,7 @@
 "45390738": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45390742": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T17:20:58.887652-05:00",
+"checked": "2026-12-18T17:31:20.659043-05:00",
 "source": "dk"
 }
