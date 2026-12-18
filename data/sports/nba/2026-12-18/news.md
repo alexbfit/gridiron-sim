@@ -75,3 +75,32 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 06:51 PM Shai Gilgeous-Alexander (OKC) starting: '' -> 'Starter'
+- 06:51 PM Karl-Anthony Towns (NYK) starting: '' -> 'Starter'
+- 06:51 PM Jalen Brunson (NYK) starting: '' -> 'Starter'
+- 06:51 PM Ajay Mitchell (OKC) starting: '' -> 'Starter'
+- 06:51 PM OG Anunoby (NYK) starting: '' -> 'Starter'
+- 06:51 PM Isaiah Hartenstein (OKC) starting: '' -> 'Starter'
+- 06:51 PM Josh Hart (NYK) starting: '' -> 'Starter'
+- 06:51 PM Mikal Bridges (NYK) starting: '' -> 'Starter'
+- 06:51 PM Jared McCain (OKC) starting: '' -> 'Starter'
+- 06:51 PM Kenrich Williams (OKC) starting: '' -> 'Starter'
+- 06:51 PM Steven Adams (HOU) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 06:51 PM Noa Essengue (CHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Clint Capela +2.0, Alperen Sengun +1.3, Bruce Thornton +1.3, Jae'Sean Tate +1.1
+  - re-projection: Dailyn Swain +2.2, Leonard Miller +1.5, Patrick Williams +1.2, Zach Collins +0.9
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 4 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 5 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 6 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 7 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 11 G: Davion Mitchell -> Kyshawn George ($6400, proj 37.0)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)

@@ -30,7 +30,7 @@
 "name": "Shai Gilgeous-Alexander",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390233": {
 "name": "Scottie Barnes",
@@ -72,7 +72,7 @@
 "name": "Karl-Anthony Towns",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390258": {
 "name": "Donovan Mitchell",
@@ -90,7 +90,7 @@
 "name": "Jalen Brunson",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390268": {
 "name": "Cameron Boozer",
@@ -438,7 +438,7 @@
 "name": "Ajay Mitchell",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390467": {
 "name": "Jeremiah Fears",
@@ -462,7 +462,7 @@
 "name": "OG Anunoby",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390480": {
 "name": "Trey Murphy III",
@@ -492,7 +492,7 @@
 "name": "Isaiah Hartenstein",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390497": {
 "name": "Jakob Poeltl",
@@ -510,7 +510,7 @@
 "name": "Josh Hart",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390509": {
 "name": "Terrence Shannon Jr.",
@@ -612,7 +612,7 @@
 "name": "Mikal Bridges",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390565": {
 "name": "Dillon Brooks",
@@ -690,7 +690,7 @@
 "name": "Jared McCain",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390610": {
 "name": "Jalen Green",
@@ -846,7 +846,7 @@
 "name": "Kenrich Williams",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390706": {
 "name": "Kevin Huerter",
@@ -1385,7 +1385,7 @@
 "45391009": {
 "name": "Steven Adams",
 "team": "HOU",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45391011": {
@@ -1649,7 +1649,7 @@
 "45391163": {
 "name": "Noa Essengue",
 "team": "CHI",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45391166": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T18:40:53.679192-05:00",
+"checked": "2026-12-18T18:51:08.912058-05:00",
 "source": "dk"
 }
