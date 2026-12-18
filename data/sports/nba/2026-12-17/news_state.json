@@ -149,7 +149,7 @@
 "45380039": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45388850": {
@@ -527,7 +527,7 @@
 "45380246": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380249": {
@@ -605,7 +605,7 @@
 "45380291": {
 "name": "Ariel Hukporti",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380293": {
@@ -635,16 +635,16 @@
 "45380304": {
 "name": "Tarik Biberovic",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380307": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-17T21:21:16.621890-05:00",
+"checked": "2026-12-17T21:30:51.616673-05:00",
 "source": "dk"
 }
