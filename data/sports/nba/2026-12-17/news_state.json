@@ -54,7 +54,7 @@
 "name": "Dyson Daniels",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45379988": {
 "name": "Pascal Siakam",
@@ -84,7 +84,7 @@
 "name": "Nickeil Alexander-Walker",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380005": {
 "name": "Kyrie Irving",
@@ -102,7 +102,7 @@
 "name": "Onyeka Okongwu",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380014": {
 "name": "Ivica Zubac",
@@ -180,7 +180,7 @@
 "name": "Kingston Flemings",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380058": {
 "name": "Kelly Oubre Jr.",
@@ -258,7 +258,7 @@
 "name": "Luguentz Dort",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45380107": {
 "name": "Santi Aldama",
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-17T20:40:56.197293-05:00",
+"checked": "2026-12-17T20:50:54.797772-05:00",
 "source": "dk"
 }
