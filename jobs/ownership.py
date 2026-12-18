@@ -33,14 +33,18 @@ def h2_own(rows, proj, eff_status, out_statuses):
     return out
 
 
-def write(path, slate_key, rows, proj, own_used, eff_status, out_statuses):
-    """CSV: one row per board player with the build's projection, the ownership the build used, and H2's."""
+def write(path, slate_key, rows, proj, own_used, eff_status, out_statuses, rooms=None):
+    """CSV: one row per board player with the build's projection, the ownership the build used, and H2's.
+    rooms: optional {label: {site_player_id: own %}} (own_model.by_room), written as own_<label> columns."""
+    rooms = {k: v for k, v in (rooms or {}).items() if v}
     h2 = h2_own(rows, proj, eff_status, out_statuses)
     with open(path, "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["slate_key", "site_player_id", "player_name", "position", "team", "salary", "status", "proj", "own_used", "own_h2"])
+        w.writerow(["slate_key", "site_player_id", "player_name", "position", "team", "salary", "status", "proj", "own_used", "own_h2"]
+                   + [f"own_{k}" for k in rooms])
         for r in sorted(rows, key=lambda r: -(h2.get(r["site_player_id"], 0))):
             i = r["site_player_id"]
             w.writerow([slate_key, i, r["player_name"], r["position"], r["team"], int(r["salary"] or 0), eff_status(r) or "",
-                        round(proj(r), 2), round(own_used.get(i, 0.0), 2), round(h2.get(i, 0.0), 2)])
+                        round(proj(r), 2), round(own_used.get(i, 0.0), 2), round(h2.get(i, 0.0), 2)]
+                       + [round(v.get(i, 0.0), 2) for v in rooms.values()])
     return len(rows)

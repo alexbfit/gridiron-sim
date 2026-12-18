@@ -856,7 +856,13 @@ def parse_args(argv=None):
                          "DraftKings classic), heuristic = the old softmax. Shown per player and used by --fade / --max-own / "
                          "--objective ev; with those off (live default) lineups do not depend on it")
     ap.add_argument("--own-out", help="write projected ownership per player (the ownership this build used + the H2 model, "
-                                      "jobs/ownership.py) to this CSV; informational, grade it with jobs/own_grade.py")
+                                      "jobs/ownership.py) to this CSV; informational, grade it with jobs/own_grade.py. "
+                                      "DraftKings classic also gets own_se / own_3max / own_20max / own_150max: the same "
+                                      "ownership reshaped for typical rooms of that kind (own_model.by_room)")
+    ap.add_argument("--room", help='"entries,max_per_user,entry_fee" of the room being entered, e.g. "178000,20,3". Reshapes the '
+                                   "trained ownership for that room (single-entry and small rooms are chalkier). Off by default; "
+                                   "like --own-model it only matters for the ownership shown and for --fade / --max-own / "
+                                   "--objective ev")
     ap.add_argument("--exposure", action="append", default=[],
                     help='"Name=pct" target exposure across the final set, e.g. "Trey McBride=10" (repeatable). '
                          'A stand: the player is forced into at least that share of lineups. Use 0 to fade entirely.')
@@ -1014,6 +1020,14 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         tr_own = own_trained.predict(rows, proj_own, eff_status, OUT_STATUSES)
         if tr_own:
             heur = {**heur, **tr_own}; own_src = "trained"
+            if getattr(args, "room", None):
+                try:
+                    r_ent, r_max, r_fee = (float(x) for x in args.room.split(","))
+                except ValueError:
+                    raise SystemExit('--room wants "entries,max_per_user,entry_fee", e.g. "178000,20,3"')
+                rm_own = own_trained.by_room(tr_own, rows, r_ent, int(r_max), r_fee)
+                if rm_own:
+                    heur = {**heur, **rm_own}; own_src = f"trained, room {int(r_ent)} entries / {int(r_max)}-max / ${r_fee:g}"
     def own(i):
         if i in own_over:
             return own_over[i]
@@ -1241,7 +1255,11 @@ def main():
         import ownership
         um = getattr(proj, "unmodeled", set())
         proj_own = (lambda r: 0.0 if r["site_player_id"] in um else proj(r)) if um else proj
-        ownership.write(args.own_out, slate["slate_key"], rows, proj_own, own_map, eff_status, OUT_STATUSES)
+        rooms = {}
+        if slate["site"] == "DK" and getattr(args, "own_model", "heuristic") == "trained" and not getattr(args, "room", None):
+            import own_model as own_trained
+            rooms = {k: own_trained.by_room(own_map, rows, *v) for k, v in own_trained.ROOMS.items()}
+        ownership.write(args.own_out, slate["slate_key"], rows, proj_own, own_map, eff_status, OUT_STATUSES, rooms)
         print(f"projected ownership -> {args.own_out}", file=sys.stderr)
 
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}

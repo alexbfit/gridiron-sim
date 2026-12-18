@@ -62,3 +62,31 @@ def test_live_flags_pick_the_same_lineups(db, monkeypatch, tmp_path):
     assert out["trained"][0] == out["heuristic"][0]
     assert out["trained"][1] != out["heuristic"][1]               # the ownership shown did change
     assert abs(sum(out["trained"][1].values()) - 900) < 5
+
+
+def test_by_room_keeps_total_and_small_rooms_are_chalkier():
+    rows = _rows()
+    own = own_model.predict(rows, lambda r: r["mean"])
+    se = own_model.by_room(own, rows, *own_model.ROOMS["se"])
+    big = own_model.by_room(own, rows, *own_model.ROOMS["150max"])
+    assert set(se) == set(own) and abs(sum(se.values()) - 900.0) < 1e-6 and abs(sum(big.values()) - 900.0) < 1e-6
+    top = sorted(own, key=own.get)[-5:]
+    assert sum(se[i] for i in top) > sum(big[i] for i in top)       # single-entry rooms pile onto the chalk
+    assert max(abs(big[i] - own[i]) for i in own) < max(abs(se[i] - own[i]) for i in own)
+    assert own_model.by_room(own, rows[:10], 100, 1, 20) == {} and own_model.by_room(own, rows, 0, 1, 20) == {}
+
+
+def test_room_flag_and_room_columns(db, monkeypatch, tmp_path):
+    """--own-out carries own_se / own_3max / own_20max / own_150max; --room reshapes own_used; lineups stay the same."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    base = tmp_path / "base.csv"; room = tmp_path / "room.csv"; j0 = tmp_path / "a.json"; j1 = tmp_path / "b.json"
+    assert run_main("build_lineups", FLAGS + ss + ["--json", str(j0), "--own-out", str(base)], monkeypatch) == 0
+    assert run_main("build_lineups", FLAGS + ss + ["--json", str(j1), "--own-out", str(room), "--room", "100,1,20"], monkeypatch) == 0
+    b = list(csv.DictReader(open(base))); r = list(csv.DictReader(open(room)))
+    assert {"own_se", "own_3max", "own_20max", "own_150max"} <= set(b[0]) and "own_se" not in r[0]
+    se = {x["site_player_id"]: float(x["own_se"]) for x in b}
+    assert abs(sum(se.values()) - sum(float(x["own_used"]) for x in b)) < 1.0
+    assert all(abs(float(x["own_used"]) - se[x["site_player_id"]]) < 0.011 for x in r)
+    assert any(abs(float(x["own_used"]) - float(x["own_se"])) > 0.5 for x in b)
+    ids = lambda p: [L["ids"] for L in json.load(open(p))["lineups"]]
+    assert ids(j0) == ids(j1)
