@@ -47,7 +47,7 @@
 "45379980": {
 "name": "Tyrese Haliburton",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45379983": {
@@ -89,7 +89,7 @@
 "45380005": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380008": {
@@ -119,13 +119,13 @@
 "45380020": {
 "name": "Damian Lillard",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380023": {
 "name": "Jrue Holiday",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380028": {
@@ -305,7 +305,7 @@
 "45380135": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380139": {
@@ -359,7 +359,7 @@
 "45380164": {
 "name": "Jabari Walker",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45388856": {
@@ -437,7 +437,7 @@
 "45380197": {
 "name": "Quenton Jackson",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380200": {
@@ -485,7 +485,7 @@
 "45380226": {
 "name": "Yang Hansen",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380228": {
@@ -521,7 +521,7 @@
 "45380243": {
 "name": "Tobi Lawal",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380246": {
@@ -551,7 +551,7 @@
 "45380259": {
 "name": "Vit Krejci",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380262": {
@@ -587,7 +587,7 @@
 "45380277": {
 "name": "Ben Sheppard",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380281": {
@@ -599,7 +599,7 @@
 "45380286": {
 "name": "Johnny Furphy",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380291": {
@@ -629,7 +629,7 @@
 "45380301": {
 "name": "Shaedon Sharpe",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45380304": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-17T21:30:51.616673-05:00",
+"checked": "2026-12-17T21:37:38.089861-05:00",
 "source": "dk"
 }

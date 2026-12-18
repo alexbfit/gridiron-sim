@@ -410,3 +410,26 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
     - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
     - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 09:37 PM Tyrese Haliburton (IND) status: 'OUT' -> ''
+- 09:37 PM Kyrie Irving (DAL) status: 'OUT' -> ''
+- 09:37 PM Damian Lillard (POR) status: 'OUT' -> ''
+- 09:37 PM Jrue Holiday (POR) status: 'OUT' -> ''
+- 09:37 PM Sergio de Larrea (DAL) status: 'OUT' -> ''
+- 09:37 PM Jabari Walker (PHI) status: 'OUT' -> ''
+- 09:37 PM Quenton Jackson (IND) status: 'OUT' -> ''
+- 09:37 PM Yang Hansen (POR) status: 'OUT' -> ''
+- 09:37 PM Tobi Lawal (DAL) status: 'OUT' -> ''
+- 09:37 PM Vit Krejci (POR) status: 'OUT' -> ''
+- 09:37 PM Ben Sheppard (IND) status: 'OUT' -> ''
+- 09:37 PM Johnny Furphy (IND) status: 'OUT' -> ''
+- 09:37 PM Shaedon Sharpe (POR) status: 'OUT' -> ''
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
