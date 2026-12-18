@@ -1,0 +1,59 @@
+name: notify
+
+# Send one phone alert (jobs/notify.py, ntfy). For Claude threads, which can't reach ntfy.sh themselves:
+#   gh api -X POST repos/alexbfit/gridiron-sim/actions/workflows/notify.yml/dispatches -f ref=main \
+#     -f inputs[title]="11:40 rebuild ready" -f inputs[message]="New upload file is in the Sunday thread" -f inputs[priority]=5
+# The repository is public and dispatch inputs show on the run page: NO player names or lineups in the inputs.
+# A push to claude/** that changes jobs/notify.py sends one test alert (and checks ntfy received it).
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "alert title"
+        required: true
+      message:
+        description: "alert text (no player names: inputs are public)"
+        required: false
+        default: ""
+      priority:
+        description: "1-5 (5 = urgent, 3 = default)"
+        required: false
+        default: "4"
+      click:
+        description: "https link opened on tap (optional)"
+        required: false
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: ["jobs/notify.py", ".github/workflows/notify.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: jobs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Send
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          TITLE: ${{ github.event.inputs.title }}
+          MESSAGE: ${{ github.event.inputs.message }}
+          PRIORITY: ${{ github.event.inputs.priority }}
+          CLICK: ${{ github.event.inputs.click }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            TITLE="Gridiron phone alerts: test"; MESSAGE="If you can read this, alerts reach your phone. Sent from branch $GITHUB_REF_NAME."; PRIORITY=3
+          fi
+          [ -n "$PRIORITY" ] || PRIORITY=4
+          if [ -n "$CLICK" ]; then python jobs/notify.py --title "$TITLE" --message "$MESSAGE" --priority "$PRIORITY" --click "$CLICK"
+          else python jobs/notify.py --title "$TITLE" --message "$MESSAGE" --priority "$PRIORITY"; fi
+          python jobs/notify.py --check-delivery

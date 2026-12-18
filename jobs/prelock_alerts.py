@@ -124,6 +124,14 @@ def main():
         txt += ["", f"{mover_n} player(s) in the entered #1-#11 had their sim mean move {DMEAN:.0%}+ since the lineups were saved"
                 + (" (names in the run log, task `prelock-alerts`; ask Claude)." if mover_n else "."), "Information only: nothing was changed."]
         open(args.alert, "w").write("\n".join(txt) + "\n")
+    try:                                               # phone alert: names the movers (never in the public issue)
+        from notify import send
+        body = [f"Line/weather: {g}" for g in game_lines]
+        body += [f"{d['player']} sim {d['mean_at_build']} -> {d['mean_now']} ({d['slate_key']} {d['lineups']})" for d in details]
+        send(f"Pre-lock check {now:%I:%M %p}: {len(game_lines)} game flag(s), {mover_n} entered mover(s)",
+             "\n".join(body) + "\nInfo only: nothing was changed.", 4 if mover_n else 3, tags="chart_with_upwards_trend")
+    except Exception as e:                             # noqa: BLE001
+        print(f"phone alert skipped: {e}", file=sys.stderr)
 
 
 if __name__ == "__main__":
