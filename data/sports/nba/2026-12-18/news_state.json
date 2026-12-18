@@ -53,7 +53,7 @@
 "45390245": {
 "name": "Anthony Davis",
 "team": "WAS",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45390249": {
@@ -893,7 +893,7 @@
 "45390736": {
 "name": "Alexandre Sarr",
 "team": "WAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45390738": {
@@ -929,7 +929,7 @@
 "45390757": {
 "name": "Landry Shamet",
 "team": "NYK",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45390762": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T17:50:58.556270-05:00",
+"checked": "2026-12-18T18:00:58.522039-05:00",
 "source": "dk"
 }
