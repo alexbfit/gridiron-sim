@@ -47,6 +47,10 @@ on:
         description: 'lineups actually entered, to compare: "CPT|F1|F2|F3|F4|F5;CPT|..."'
         required: false
         default: ""
+      active:
+        description: 'confirmed-active names for the sim (comma list, overrides Questionable play chance), e.g. "Mike Evans,Deebo Samuel Sr."'
+        required: false
+        default: ""
       extra:
         description: 'extra flags for showdown.py, e.g. --set "Kendre Miller=6"'
         required: false
@@ -67,6 +71,7 @@ jobs:
       N: ${{ github.event.inputs.n }}
       FIELD: ${{ github.event.inputs.field }}
       EXTRA: ${{ github.event.inputs.extra }}
+      SIM_FORCE_ACTIVE: ${{ github.event.inputs.active }}
       SLATE_KEY: ${{ github.event.inputs.slate_key }}
       GRADE: ${{ github.event.inputs.grade_contest }}
       PLAYED: ${{ github.event.inputs.played }}
