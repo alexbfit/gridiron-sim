@@ -47,7 +47,7 @@
 "45390242": {
 "name": "Cade Cunningham",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390245": {
@@ -59,7 +59,7 @@
 "45390249": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390253": {
@@ -143,7 +143,7 @@
 "45390293": {
 "name": "Paolo Banchero",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390296": {
@@ -281,7 +281,7 @@
 "45390367": {
 "name": "Brandon Ingram",
 "team": "LAC",
-"status": "OUT",
+"status": "Q",
 "starting": "Starter"
 },
 "45390372": {
@@ -551,7 +551,7 @@
 "45390531": {
 "name": "Jalen Duren",
 "team": "DET",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45390533": {
@@ -629,7 +629,7 @@
 "45390571": {
 "name": "Wendell Carter Jr.",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390575": {
@@ -671,7 +671,7 @@
 "45390598": {
 "name": "Paul Reed",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390600": {
@@ -863,7 +863,7 @@
 "45390715": {
 "name": "Nolan Traore",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390719": {
@@ -1007,7 +1007,7 @@
 "45390800": {
 "name": "Javonte Green",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390803": {
@@ -1307,7 +1307,7 @@
 "45390965": {
 "name": "Egor Demin",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390969": {
@@ -2261,7 +2261,7 @@
 "45391491": {
 "name": "Taurean Prince",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391494": {
@@ -2459,25 +2459,25 @@
 "45391580": {
 "name": "Noah Penda",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391583": {
 "name": "Izaiyah Nelson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391585": {
 "name": "Jonathan Isaac",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391588": {
 "name": "Nae'Qwan Tomlin",
 "team": "CLE",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391592": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T22:01:02.403391-05:00",
+"checked": "2026-12-18T22:11:01.541932-05:00",
 "source": "dk"
 }

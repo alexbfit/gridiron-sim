@@ -532,3 +532,26 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
     - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
     - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+- 10:11 PM Cade Cunningham (DET) status: 'OUT' -> ''
+- 10:11 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 10:11 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 10:11 PM Brandon Ingram (LAC) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 10:11 PM Jalen Duren (DET) status: 'Q' -> ''
+- 10:11 PM Wendell Carter Jr. (ORL) status: 'OUT' -> ''
+- 10:11 PM Paul Reed (DET) status: 'OUT' -> ''
+- 10:11 PM Nolan Traore (BKN) status: 'OUT' -> ''
+- 10:11 PM Javonte Green (DET) status: 'OUT' -> ''
+- 10:11 PM Egor Demin (BKN) status: 'OUT' -> ''
+- 10:11 PM Taurean Prince (DET) status: 'OUT' -> ''
+- 10:11 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 10:11 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 10:11 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 10:11 PM Nae'Qwan Tomlin (CLE) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
