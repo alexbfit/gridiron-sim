@@ -9,3 +9,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 03:20 PM Bronny James (LAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.17)
   - re-projection: Collin Sexton +6.0, Adou Thiero +4.5, Austin Reaves +4.1, Ziaire Williams +3.8
 - 04:30 PM Yang Hansen (POR) status: 'Q' -> ''
+- 04:41 PM Brandon Miller (CHA) status: 'Q' -> ''
+- 04:41 PM Jrue Holiday (POR) status: 'Q' -> ''

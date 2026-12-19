@@ -113,7 +113,7 @@
 "45405486": {
 "name": "Brandon Miller",
 "team": "CHA",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45405491": {
@@ -191,7 +191,7 @@
 "45405510": {
 "name": "Jrue Holiday",
 "team": "POR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45405534": {
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T16:30:58.407252-05:00",
+"checked": "2026-12-19T16:41:09.585208-05:00",
 "source": "dk"
 }
