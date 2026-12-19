@@ -151,3 +151,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-19T23:21Z,nba_lineups,0022600397,ATL,Kingston Flemings,1643412,Expected,Active,1,2026-12-19T18:17:50
 2026-12-19T23:21Z,nba_lineups,0022600397,ATL,Luguentz Dort,1629652,Expected,Active,1,2026-12-19T18:17:50
 2026-12-19T23:21Z,nba_lineups,0022600397,ATL,Onyeka Okongwu,1630168,Expected,Active,1,2026-12-19T18:17:50
+2026-12-19T23:30Z,nba_lineups,0022600397,ORL,Wendell Carter Jr.,1628976,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:30Z,nba_lineups,0022600397,ORL,Goga Bitadze,1629048,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:30Z,nba_lineups,0022600397,ORL,Desmond Bane,1630217,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:30Z,nba_lineups,0022600397,ORL,Jalen Suggs,1630591,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:30Z,nba_lineups,0022600397,ORL,Tristan da Silva,1641783,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:30Z,nba_lineups,0022600397,ATL,Nickeil Alexander-Walker,1629638,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:30Z,nba_lineups,0022600397,ATL,Luguentz Dort,1629652,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:30Z,nba_lineups,0022600397,ATL,Onyeka Okongwu,1630168,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:30Z,nba_lineups,0022600397,ATL,Dyson Daniels,1630700,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:30Z,nba_lineups,0022600397,ATL,Kingston Flemings,1643412,Confirmed,Active,0,2026-12-19T18:06:00
