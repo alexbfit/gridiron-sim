@@ -1,30 +1,29 @@
-#1   $50000  mean  266.8  p90  314.3  p98  368.7  own  208%  PG: Jamal Murray | SG: Zaccharie Risacher | SF: Cooper Flagg | PF: Luguentz Dort | C: Daniel Gafford | G: Josh Giddey | F: Santi Aldama | UTIL: Nic Claxton
-#2   $49700  mean  266.4  p90  314.5  p98  366.6  own  230%  PG: Josh Giddey | SG: Anthony Black | SF: Cooper Flagg | PF: Naji Marshall | C: Daniel Gafford | G: Jalen Suggs | F: Santi Aldama | UTIL: Nic Claxton
-#3   $50000  mean  265.9  p90  313.4  p98  364.1  own  214%  PG: Cooper Flagg | SG: Desmond Bane | SF: Luguentz Dort | PF: Matas Buzelis | C: Nic Claxton | G: Josh Giddey | F: Santi Aldama | UTIL: Kingston Flemings
-#4   $49900  mean  270.5  p90  316.5  p98  358.5  own  247%  PG: Josh Giddey | SG: Austin Reaves | SF: Cooper Flagg | PF: Santi Aldama | C: Goga Bitadze | G: Kingston Flemings | F: Zaccharie Risacher | UTIL: Nic Claxton
-#5   $49900  mean  267.4  p90  315.1  p98  357.8  own  245%  PG: Josh Giddey | SG: Norman Powell | SF: Cooper Flagg | PF: Luguentz Dort | C: Goga Bitadze | G: Jalen Suggs | F: Santi Aldama | UTIL: Kingston Flemings
-#6   $49800  mean  272.7  p90  319.0  p98  357.2  own  272%  PG: Jalen Suggs | SG: Austin Reaves | SF: Cooper Flagg | PF: Luguentz Dort | C: Daniel Gafford | G: Kingston Flemings | F: Santi Aldama | UTIL: Nic Claxton
-#7   $49900  mean  268.7  p90  314.3  p98  355.9  own  248%  PG: Jamal Murray | SG: Zaccharie Risacher | SF: Cooper Flagg | PF: Matas Buzelis | C: Nic Claxton | G: Jalen Suggs | F: Santi Aldama | UTIL: Kingston Flemings
-#8   $50000  mean  269.1  p90  313.3  p98  343.0  own  250%  PG: Jalen Suggs | SG: Austin Reaves | SF: Grayson Allen | PF: Naji Marshall | C: Nikola Jokic | G: Kingston Flemings | F: Luguentz Dort | UTIL: Goga Bitadze
-#9   $50000  mean  266.7  p90  309.1  p98  340.4  own  227%  PG: Austin Reaves | SG: Anthony Black | SF: Grayson Allen | PF: Naji Marshall | C: Nikola Jokic | G: Jalen Suggs | F: Zaccharie Risacher | UTIL: Nic Claxton
-#10  $49900  mean  266.0  p90  308.2  p98  339.0  own  230%  PG: Jalen Suggs | SG: Austin Reaves | SF: Zaccharie Risacher | PF: Luguentz Dort | C: Nikola Jokic | G: Kingston Flemings | F: Corey Kispert | UTIL: Moussa Diabate
-#11  $50000  mean  264.0  p90  306.9  p98  334.6  own  201%  PG: Austin Reaves | SG: Grayson Allen | SF: Zaccharie Risacher | PF: Luguentz Dort | C: Nikola Jokic | G: Josh Giddey | F: Corey Kispert | UTIL: Goga Bitadze
-#12  $50000  mean  260.8  p90  303.8  p98  332.0  own  186%  PG: Austin Reaves | SG: Corey Kispert | SF: Naji Marshall | PF: Tristan da Silva | C: Nikola Jokic | G: Josh Giddey | F: DeMar DeRozan | UTIL: Goga Bitadze
-#13  $50000  mean  259.0  p90  300.8  p98  328.5  own  174%  PG: Jamal Murray | SG: Nickeil Alexander-Walker | SF: Grayson Allen | PF: Naji Marshall | C: Nikola Jokic | G: Kevin Porter Jr. | F: Zaccharie Risacher | UTIL: Goga Bitadze
-#14  $50000  mean  258.9  p90  300.8  p98  328.6  own  172%  PG: Jamal Murray | SG: Desmond Bane | SF: Naji Marshall | PF: Tristan da Silva | C: Nikola Jokic | G: Grayson Allen | F: Corey Kispert | UTIL: Goga Bitadze
-#15  $50000  mean  253.5  p90  295.1  p98  323.7  own  131%  PG: Jamal Murray | SG: Anthony Black | SF: Grayson Allen | PF: Deni Avdija | C: Daniel Gafford | G: Corey Kispert | F: Matas Buzelis | UTIL: Naji Marshall
-#16  $50000  mean  252.0  p90  294.1  p98  322.9  own  128%  PG: Jamal Murray | SG: Anthony Black | SF: Tristan da Silva | PF: Matas Buzelis | C: Onyeka Okongwu | G: Coby White | F: Grayson Allen | UTIL: Daniel Gafford
-#17  $50000  mean  252.3  p90  292.8  p98  322.1  own  128%  PG: Jamal Murray | SG: Nickeil Alexander-Walker | SF: Desmond Bane | PF: Tristan da Silva | C: Daniel Gafford | G: Coby White | F: Corey Kispert | UTIL: Moussa Diabate
-#18  $50000  mean  250.1  p90  292.0  p98  321.6  own  115%  PG: Nickeil Alexander-Walker | SG: Anthony Black | SF: Brandon Miller | PF: Matas Buzelis | C: Onyeka Okongwu | G: Coby White | F: Corey Kispert | UTIL: Daniel Gafford
-#19  $50000  mean  247.2  p90  291.5  p98  331.6  own  107%  PG: Ja Morant | SG: Nickeil Alexander-Walker | SF: Desmond Bane | PF: Tristan da Silva | C: Onyeka Okongwu | G: Coby White | F: DeMar DeRozan | UTIL: Anthony Black
-#20  $49900  mean  246.5  p90  287.6  p98  318.2  own  100%  PG: Nickeil Alexander-Walker | SG: Anthony Black | SF: Deni Avdija | PF: Matas Buzelis | C: Onyeka Okongwu | G: Caleb Martin | F: DeMar DeRozan | UTIL: Moussa Diabate
+#1   $50000  mean  274.9  p90  323.7  p98  370.1  own  252%  PG: Josh Giddey | SG: Austin Reaves | SF: Cooper Flagg | PF: Luguentz Dort | C: Daniel Gafford | G: Collin Sexton | F: Santi Aldama | UTIL: Nic Claxton
+#2   $49900  mean  273.8  p90  321.1  p98  363.6  own  250%  PG: Josh Giddey | SG: Austin Reaves | SF: Cooper Flagg | PF: Santi Aldama | C: Goga Bitadze | G: Kingston Flemings | F: Zaccharie Risacher | UTIL: Nic Claxton
+#3   $50000  mean  277.3  p90  322.5  p98  362.2  own  283%  PG: Jalen Suggs | SG: Austin Reaves | SF: Quentin Grimes | PF: Luguentz Dort | C: Nikola Jokic | G: Kingston Flemings | F: Santi Aldama | UTIL: Collin Sexton
+#4   $50000  mean  274.8  p90  320.8  p98  361.5  own  261%  PG: Jamal Murray | SG: Austin Reaves | SF: Tristan da Silva | PF: Luguentz Dort | C: Nikola Jokic | G: Collin Sexton | F: Santi Aldama | UTIL: Nic Claxton
+#5   $49900  mean  272.4  p90  318.8  p98  359.8  own  250%  PG: Austin Reaves | SG: Collin Sexton | SF: Quentin Grimes | PF: Santi Aldama | C: Nikola Jokic | G: Coby White | F: Grayson Allen | UTIL: Nic Claxton
+#6   $50000  mean  268.6  p90  315.4  p98  358.0  own  234%  PG: Josh Giddey | SG: Austin Reaves | SF: Desmond Bane | PF: Matas Buzelis | C: Daniel Gafford | G: Jalen Suggs | F: Santi Aldama | UTIL: Nic Claxton
+#7   $49900  mean  276.6  p90  321.5  p98  357.8  own  281%  PG: Jalen Suggs | SG: Austin Reaves | SF: Cooper Flagg | PF: Matas Buzelis | C: Nic Claxton | G: Kingston Flemings | F: Santi Aldama | UTIL: Collin Sexton
+#8   $49900  mean  271.7  p90  315.3  p98  345.5  own  231%  PG: Cooper Flagg | SG: Collin Sexton | SF: Zaccharie Risacher | PF: Luguentz Dort | C: Nikola Jokic | G: Jalen Suggs | F: Corey Kispert | UTIL: Nic Claxton
+#9   $49900  mean  269.4  p90  312.7  p98  342.3  own  210%  PG: Kingston Flemings | SG: Zaccharie Risacher | SF: Cooper Flagg | PF: Naji Marshall | C: Nikola Jokic | G: Collin Sexton | F: Luguentz Dort | UTIL: Goga Bitadze
+#10  $50000  mean  265.6  p90  310.2  p98  343.0  own  201%  PG: Josh Giddey | SG: Quentin Grimes | SF: Cooper Flagg | PF: Naji Marshall | C: Goga Bitadze | G: Jalen Suggs | F: Luguentz Dort | UTIL: Kingston Flemings
+#11  $50000  mean  265.5  p90  308.9  p98  339.0  own  198%  PG: Jamal Murray | SG: Corey Kispert | SF: Cooper Flagg | PF: Naji Marshall | C: Daniel Gafford | G: Jalen Suggs | F: Luguentz Dort | UTIL: Kingston Flemings
+#12  $49900  mean  265.0  p90  308.7  p98  341.9  own  202%  PG: Jalen Suggs | SG: Nickeil Alexander-Walker | SF: Quentin Grimes | PF: Naji Marshall | C: Nikola Jokic | G: Kingston Flemings | F: Zaccharie Risacher | UTIL: Goga Bitadze
+#13  $50000  mean  261.3  p90  304.0  p98  330.9  own  170%  PG: Jamal Murray | SG: Grayson Allen | SF: Zaccharie Risacher | PF: Naji Marshall | C: Nikola Jokic | G: Josh Giddey | F: Corey Kispert | UTIL: Goga Bitadze
+#14  $50000  mean  255.2  p90  298.8  p98  330.6  own  141%  PG: Jamal Murray | SG: Nickeil Alexander-Walker | SF: Tristan da Silva | PF: Matas Buzelis | C: Daniel Gafford | G: Josh Giddey | F: Naji Marshall | UTIL: Goga Bitadze
+#15  $50000  mean  255.2  p90  297.6  p98  326.9  own  139%  PG: Jamal Murray | SG: Nickeil Alexander-Walker | SF: Quentin Grimes | PF: Naji Marshall | C: Daniel Gafford | G: Josh Giddey | F: Corey Kispert | UTIL: Anthony Black
+#16  $49900  mean  254.2  p90  295.5  p98  324.9  own  135%  PG: Jamal Murray | SG: Nickeil Alexander-Walker | SF: Quentin Grimes | PF: Matas Buzelis | C: Daniel Gafford | G: Coby White | F: Zaccharie Risacher | UTIL: Goga Bitadze
+#17  $50000  mean  253.0  p90  295.3  p98  322.8  own  128%  PG: Jamal Murray | SG: Nickeil Alexander-Walker | SF: Quentin Grimes | PF: Matas Buzelis | C: Onyeka Okongwu | G: Corey Kispert | F: Tristan da Silva | UTIL: Daniel Gafford
+#18  $50000  mean  249.8  p90  291.1  p98  321.0  own  111%  PG: Nickeil Alexander-Walker | SG: Zaccharie Risacher | SF: Tristan da Silva | PF: Deni Avdija | C: Onyeka Okongwu | G: Coby White | F: Matas Buzelis | UTIL: Corey Kispert
+#19  $49900  mean  247.9  p90  292.3  p98  326.2  own  107%  PG: Coby White | SG: Desmond Bane | SF: Tristan da Silva | PF: Deni Avdija | C: Onyeka Okongwu | G: Anthony Black | F: Grayson Allen | UTIL: Corey Kispert
+#20  $50000  mean  246.9  p90  292.0  p98  336.1  own  106%  PG: Nickeil Alexander-Walker | SG: Anthony Black | SF: Dyson Daniels | PF: Tristan da Silva | C: Onyeka Okongwu | G: Coby White | F: Grayson Allen | UTIL: Moussa Diabate
 
 --- stderr ---
-GUARD (build): ok - 0 block, 0 quarantined, 1 flags
-  FLAG [unprojected] Quentin Grimes ($6100, LAL) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0
-build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-19/builds/20261219T200109Z_DKSalaries_NBA_2026-12-19 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-19/builds/20261219T200109Z_DKSalaries_NBA_2026-12-19)
-46 DK players without a projection (treated as 0): Franz Wagner, Jalen Johnson, Paolo Banchero, Kyrie Irving, Kon Knueppel, Damian Lillard, Quentin Grimes, Caleb Wilson, PJ Washington, CJ McCollum, Sergio de Larrea, Jaylin Sellers ...
+GUARD (build): ok - 0 block, 0 quarantined, 0 flags
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-19/builds/20261219T225202Z_DKSalaries_NBA_2026-12-19 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-19/builds/20261219T225202Z_DKSalaries_NBA_2026-12-19)
+46 DK players without a projection (treated as 0): Luka Doncic, Franz Wagner, Jalen Johnson, Paolo Banchero, Kyrie Irving, Kon Knueppel, Damian Lillard, Caleb Wilson, PJ Washington, CJ McCollum, Sergio de Larrea, Jaylin Sellers ...
 game lines: 143 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-19/lines.csv
 NBA live: 80 candidates from 80 solves (pool 93)
-NBA live: 20 lineups (11 from the fill pass)
+NBA live: 20 lineups (13 from the fill pass)
 wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-19/lineups.csv
