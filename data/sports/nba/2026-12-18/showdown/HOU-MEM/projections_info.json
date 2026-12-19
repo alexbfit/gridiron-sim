@@ -8,18 +8,18 @@
  "odds_api": {
   "events": 1,
   "credits": 6,
-  "remaining": "7798",
+  "remaining": "7792",
   "failed": []
  },
- "fallback_source": "espn box-score fallback model (337 players available)",
- "players": 27,
+ "fallback_source": "espn box-score fallback model (0 players available)",
+ "players": 15,
  "full": 0,
  "partial": 15,
- "fallback": 12,
+ "fallback": 0,
  "dk_rows": 35,
  "unmatched_props": 0,
  "no_props_dropped": [],
- "with_minutes": 27,
+ "with_minutes": 15,
  "guard": {
   "blocked": false,
   "block": 0,
@@ -27,7 +27,7 @@
   "flags": 0
  },
  "dd_check": {
-  "n": 12,
-  "mean_abs_diff": 0.024
+  "n": 11,
+  "mean_abs_diff": 0.023
  }
 }
