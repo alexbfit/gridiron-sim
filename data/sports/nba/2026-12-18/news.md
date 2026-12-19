@@ -145,3 +145,32 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
     - lineup 14 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
     - lineup 15 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+- 07:21 PM Jayson Tatum (BOS) starting: '' -> 'Starter'
+- 07:21 PM Paul George (BOS) starting: '' -> 'Starter'
+- 07:21 PM Tyler Herro (MIL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 07:21 PM Keyonte George (UTA) starting: '' -> 'Starter'
+- 07:21 PM Derrick White (BOS) starting: '' -> 'Starter'
+- 07:21 PM Lauri Markkanen (UTA) starting: '' -> 'Starter'
+- 07:21 PM Ace Bailey (UTA) starting: '' -> 'Starter'
+- 07:21 PM Neemias Queta (BOS) starting: '' -> 'Starter'
+- 07:21 PM Jaxson Hayes (UTA) starting: '' -> 'Starter'
+- 07:21 PM Jordan Walsh (BOS) starting: '' -> 'Starter'
+- 07:21 PM Caris LeVert (MIL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 07:21 PM Isaiah Collier (UTA) starting: '' -> 'Starter'
+  - re-projection: Ryan Rollins +7.0, AJ Green +5.9, Kel'el Ware +4.9, Brayden Burries +4.6
+  - re-projection: Ryan Rollins +7.0, AJ Green +5.9, Kel'el Ware +4.9, Brayden Burries +4.6
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)

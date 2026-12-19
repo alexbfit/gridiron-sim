@@ -24,7 +24,7 @@
 "name": "Jayson Tatum",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390230": {
 "name": "Shai Gilgeous-Alexander",
@@ -180,7 +180,7 @@
 "name": "Paul George",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390316": {
 "name": "Jaden McDaniels",
@@ -227,7 +227,7 @@
 "45390336": {
 "name": "Tyler Herro",
 "team": "MIL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45390340": {
@@ -246,7 +246,7 @@
 "name": "Keyonte George",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390350": {
 "name": "Ausar Thompson",
@@ -408,13 +408,13 @@
 "name": "Derrick White",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390446": {
 "name": "Lauri Markkanen",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390450": {
 "name": "Daniss Jenkins",
@@ -534,7 +534,7 @@
 "name": "Ace Bailey",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390524": {
 "name": "Ryan Rollins",
@@ -582,7 +582,7 @@
 "name": "Neemias Queta",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390549": {
 "name": "Fred VanVleet",
@@ -1086,7 +1086,7 @@
 "name": "Jaxson Hayes",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390848": {
 "name": "Meleek Thomas",
@@ -1284,7 +1284,7 @@
 "name": "Jordan Walsh",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390953": {
 "name": "Bobby Portis",
@@ -1313,7 +1313,7 @@
 "45390969": {
 "name": "Caris LeVert",
 "team": "MIL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45391067": {
@@ -1578,7 +1578,7 @@
 "name": "Isaiah Collier",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45391129": {
 "name": "Thomas Bryant",
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T19:11:04.922512-05:00",
+"checked": "2026-12-18T19:21:19.232359-05:00",
 "source": "dk"
 }
