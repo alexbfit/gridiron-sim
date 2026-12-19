@@ -21,3 +21,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 05:40 PM Toumani Camara (POR) starting: '' -> 'Starter'
 - 05:40 PM Grayson Allen (CHA) starting: '' -> 'Starter'
 - 05:40 PM Jayson Kent (POR) starting: '' -> 'Starter'
+- 06:01 PM Wendell Carter Jr. (ORL) status: 'Q' -> ''
