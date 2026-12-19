@@ -65,7 +65,7 @@
 "45390253": {
 "name": "Anthony Edwards",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390256": {
@@ -227,7 +227,7 @@
 "45390336": {
 "name": "Tyler Herro",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390340": {
@@ -281,7 +281,7 @@
 "45390367": {
 "name": "Brandon Ingram",
 "team": "LAC",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45390372": {
@@ -311,7 +311,7 @@
 "45390388": {
 "name": "Davion Mitchell",
 "team": "MIA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390391": {
@@ -449,7 +449,7 @@
 "45390470": {
 "name": "De'Aaron Fox",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390473": {
@@ -515,7 +515,7 @@
 "45390509": {
 "name": "Terrence Shannon Jr.",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390513": {
@@ -527,7 +527,7 @@
 "45390518": {
 "name": "Caleb Wilson",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390521": {
@@ -551,7 +551,7 @@
 "45390531": {
 "name": "Jalen Duren",
 "team": "DET",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45390533": {
@@ -653,7 +653,7 @@
 "45390587": {
 "name": "Jaime Jaquez Jr.",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390590": {
@@ -707,7 +707,7 @@
 "45390618": {
 "name": "Keegan Murray",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390622": {
@@ -731,7 +731,7 @@
 "45390635": {
 "name": "Collin Gillespie",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390639": {
@@ -743,7 +743,7 @@
 "45390641": {
 "name": "Aaron Gordon",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390644": {
@@ -803,7 +803,7 @@
 "45390675": {
 "name": "Myles Turner",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390677": {
@@ -947,7 +947,7 @@
 "45390770": {
 "name": "Joan Beringer",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390772": {
@@ -995,7 +995,7 @@
 "45390793": {
 "name": "Keldon Johnson",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390798": {
@@ -1037,7 +1037,7 @@
 "45390818": {
 "name": "Nate Ament",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390822": {
@@ -1121,7 +1121,7 @@
 "45390866": {
 "name": "Mark Williams",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390868": {
@@ -1133,7 +1133,7 @@
 "45390872": {
 "name": "Isaiah Jackson",
 "team": "LAC",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45390874": {
@@ -1169,7 +1169,7 @@
 "45390887": {
 "name": "Matisse Thybulle",
 "team": "LAL",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45390891": {
@@ -1313,7 +1313,7 @@
 "45390969": {
 "name": "Caris LeVert",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391067": {
@@ -1367,7 +1367,7 @@
 "45390998": {
 "name": "Luke Kennard",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391003": {
@@ -1445,7 +1445,7 @@
 "45391046": {
 "name": "Andrew Wiggins",
 "team": "MIA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391050": {
@@ -1529,7 +1529,7 @@
 "45391095": {
 "name": "Bradley Beal",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391098": {
@@ -1619,7 +1619,7 @@
 "45391147": {
 "name": "Zeke Nnaji",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391149": {
@@ -1649,7 +1649,7 @@
 "45391163": {
 "name": "Noa Essengue",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391166": {
@@ -1703,7 +1703,7 @@
 "45391190": {
 "name": "Bennedict Mathurin",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391193": {
@@ -1775,7 +1775,7 @@
 "45391229": {
 "name": "Karlo Matkovic",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391233": {
@@ -1919,7 +1919,7 @@
 "45391310": {
 "name": "Koa Peat",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391314": {
@@ -2135,7 +2135,7 @@
 "45391431": {
 "name": "AJ Johnson",
 "team": "NOP",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45391434": {
@@ -2153,7 +2153,7 @@
 "45391442": {
 "name": "Bronny James",
 "team": "LAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391445": {
@@ -2405,7 +2405,7 @@
 "45391556": {
 "name": "Jayden Quaintance",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391558": {
@@ -2423,7 +2423,7 @@
 "45391562": {
 "name": "Donte DiVincenzo",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391565": {
@@ -2483,7 +2483,7 @@
 "45391592": {
 "name": "Jordan Miller",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391597": {
@@ -2513,7 +2513,7 @@
 "45391610": {
 "name": "Ben Simmons",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391613": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T22:30:58.296196-05:00",
+"checked": "2026-12-18T22:40:53.605490-05:00",
 "source": "dk"
 }
