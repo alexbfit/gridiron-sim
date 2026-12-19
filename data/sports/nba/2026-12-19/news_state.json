@@ -24,7 +24,7 @@
 "name": "Deni Avdija",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405438": {
 "name": "Franz Wagner",
@@ -78,7 +78,7 @@
 "name": "Ja Morant",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405474": {
 "name": "Kyrie Irving",
@@ -90,7 +90,7 @@
 "name": "Donovan Clingan",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405470": {
 "name": "Nickeil Alexander-Walker",
@@ -102,7 +102,7 @@
 "name": "Naz Reid",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405481": {
 "name": "Desmond Bane",
@@ -114,7 +114,7 @@
 "name": "Brandon Miller",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405491": {
 "name": "Onyeka Okongwu",
@@ -132,7 +132,7 @@
 "name": "Coby White",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405499": {
 "name": "Norman Powell",
@@ -210,7 +210,7 @@
 "name": "Moussa Diabate",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405543": {
 "name": "Wendell Carter Jr.",
@@ -228,7 +228,7 @@
 "name": "Toumani Camara",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405556": {
 "name": "Buddy Hield",
@@ -288,7 +288,7 @@
 "name": "Grayson Allen",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405596": {
 "name": "Kevin Porter Jr.",
@@ -426,7 +426,7 @@
 "name": "Jayson Kent",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405682": {
 "name": "Julian Strawther",
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T17:31:08.431034-05:00",
+"checked": "2026-12-19T17:40:51.189328-05:00",
 "source": "dk"
 }
