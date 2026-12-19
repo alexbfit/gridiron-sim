@@ -60,7 +60,7 @@
 "name": "Dyson Daniels",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405460": {
 "name": "Walker Kessler",
@@ -96,7 +96,7 @@
 "name": "Nickeil Alexander-Walker",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405477": {
 "name": "Naz Reid",
@@ -108,7 +108,7 @@
 "name": "Desmond Bane",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405486": {
 "name": "Brandon Miller",
@@ -120,7 +120,7 @@
 "name": "Onyeka Okongwu",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405493": {
 "name": "Kon Knueppel",
@@ -137,7 +137,7 @@
 "45405499": {
 "name": "Norman Powell",
 "team": "CHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45405504": {
@@ -156,7 +156,7 @@
 "name": "Jalen Suggs",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405518": {
 "name": "Daniel Gafford",
@@ -216,12 +216,12 @@
 "name": "Wendell Carter Jr.",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405549": {
 "name": "Tre Jones",
 "team": "CHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45405553": {
@@ -246,7 +246,7 @@
 "name": "Kingston Flemings",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405567": {
 "name": "Christian Braun",
@@ -270,13 +270,13 @@
 "name": "Tristan da Silva",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405584": {
 "name": "Goga Bitadze",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405586": {
 "name": "Cameron Johnson",
@@ -324,7 +324,7 @@
 "name": "Luguentz Dort",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405614": {
 "name": "Zaccharie Risacher",
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T18:30:56.964172-05:00",
+"checked": "2026-12-19T18:40:55.407098-05:00",
 "source": "dk"
 }
