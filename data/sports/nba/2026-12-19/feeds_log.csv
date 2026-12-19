@@ -105,3 +105,39 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-19T22:40Z,nba_lineups,0022600396,CHA,Coby White,1629632,Confirmed,Active,1,2026-12-19T17:34:00
 2026-12-19T22:40Z,nba_lineups,0022600396,CHA,Naz Reid,1629675,Confirmed,Active,1,2026-12-19T17:34:00
 2026-12-19T22:40Z,nba_lineups,0022600396,CHA,Moussa Diabaté,1631217,Confirmed,Active,1,2026-12-19T17:34:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Nikola Vučević,202696,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Jevon Carter,1628975,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Wendell Carter Jr.,1628976,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Goga Bitadze,1629048,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Kevin Porter Jr.,1629645,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Desmond Bane,1630217,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Jalen Suggs,1630591,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Colin Castleton,1630658,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Jamal Cain,1631288,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Alex Morales,1631457,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Anthony Black,1641710,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Tristan da Silva,1641783,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Jase Richardson,1642859,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Jonathan Isaac,1628371,Confirmed,Inactive,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Franz Wagner,1630532,Confirmed,Inactive,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Paolo Banchero,1631094,Confirmed,Inactive,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Noah Penda,1642869,Confirmed,Inactive,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ORL,Izaiyah Nelson,1643593,Confirmed,Inactive,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Dorian Finney-Smith,1627827,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Jock Landale,1629111,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Nickeil Alexander-Walker,1629638,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Luguentz Dort,1629652,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Onyeka Okongwu,1630168,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Corey Kispert,1630557,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Jalen Wilson,1630592,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Aaron Wiggins,1630598,Confirmed,Active,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Dyson Daniels,1630700,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,RayJ Dennis,1642484,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Kingston Flemings,1643412,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Zuby Ejiofor,1643544,Confirmed,Active,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,CJ McCollum,203468,Confirmed,Inactive,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Jalen Johnson,1630552,Confirmed,Inactive,0,2026-12-19T18:05:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Mouhamed Gueye,1631243,Confirmed,Inactive,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Asa Newell,1642854,Confirmed,Inactive,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Henri Veesaar,1643539,Confirmed,Inactive,0,2026-12-19T18:06:00
+2026-12-19T23:10Z,nba_lineups,0022600397,ATL,Rafael Castro,1643572,Confirmed,Inactive,0,2026-12-19T18:06:00
