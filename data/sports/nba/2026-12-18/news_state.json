@@ -497,7 +497,7 @@
 "45390497": {
 "name": "Jakob Poeltl",
 "team": "TOR",
-"status": "",
+"status": "OUT",
 "starting": "Starter"
 },
 "45390499": {
@@ -617,7 +617,7 @@
 "45390565": {
 "name": "Dillon Brooks",
 "team": "PHX",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45390569": {
@@ -683,7 +683,7 @@
 "45390603": {
 "name": "Tre Jones",
 "team": "CHI",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45390606": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T20:30:57.046817-05:00",
+"checked": "2026-12-18T20:41:19.492217-05:00",
 "source": "dk"
 }
