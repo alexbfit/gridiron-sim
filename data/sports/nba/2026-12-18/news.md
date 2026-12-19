@@ -482,3 +482,20 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 09:41 PM Anthony Davis (WAS) status: 'OUT' -> ''
+- 09:41 PM Dylan Harper (SAS) status: 'Q' -> ''
+- 09:41 PM Landry Shamet (NYK) status: 'OUT' -> ''
+- 09:41 PM Miles McBride (NYK) status: 'OUT' -> ''
+- 09:41 PM Tristan Vukcevic (WAS) status: 'OUT' -> ''
+- 09:41 PM Mohamed Diawara (NYK) status: 'OUT' -> ''
+- 09:41 PM Jordan Clarkson (NYK) status: 'OUT' -> ''
+- 09:41 PM Justin Champagnie (WAS) status: 'OUT' -> ''
+- 09:41 PM Jamir Watkins (WAS) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
