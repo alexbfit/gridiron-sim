@@ -563,3 +563,19 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
     - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
     - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+- 10:30 PM Cameron Boozer (MEM) status: 'OUT' -> ''
+- 10:30 PM Ty Jerome (MEM) status: 'OUT' -> ''
+- 10:30 PM Dillon Brooks (PHX) status: 'Q' -> ''
+- 10:30 PM Steven Adams (HOU) status: 'OUT' -> ''
+- 10:30 PM Quinten Post (MEM) status: 'OUT' -> ''
+- 10:30 PM Gregory Jackson (MEM) status: 'OUT' -> ''
+- 10:30 PM Karim Lopez (MEM) status: 'OUT' -> ''
+- 10:30 PM Richie Saunders (MEM) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)

@@ -95,7 +95,7 @@
 "45390268": {
 "name": "Cameron Boozer",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390270": {
@@ -149,7 +149,7 @@
 "45390296": {
 "name": "Ty Jerome",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390299": {
@@ -617,7 +617,7 @@
 "45390565": {
 "name": "Dillon Brooks",
 "team": "PHX",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45390569": {
@@ -1385,7 +1385,7 @@
 "45391009": {
 "name": "Steven Adams",
 "team": "HOU",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391011": {
@@ -1847,7 +1847,7 @@
 "45391272": {
 "name": "Quinten Post",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391274": {
@@ -1979,7 +1979,7 @@
 "45391348": {
 "name": "Gregory Jackson",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391351": {
@@ -2117,7 +2117,7 @@
 "45391421": {
 "name": "Karim Lopez",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391424": {
@@ -2429,7 +2429,7 @@
 "45391565": {
 "name": "Richie Saunders",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391568": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T22:20:57.983110-05:00",
+"checked": "2026-12-18T22:30:58.296196-05:00",
 "source": "dk"
 }
