@@ -551,7 +551,7 @@
 "45405749": {
 "name": "Adou Thiero",
 "team": "LAL",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45405752": {
@@ -719,7 +719,7 @@
 "45405830": {
 "name": "Bronny James",
 "team": "LAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45405833": {
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T15:11:01.342838-05:00",
+"checked": "2026-12-19T15:20:56.544892-05:00",
 "source": "dk"
 }
