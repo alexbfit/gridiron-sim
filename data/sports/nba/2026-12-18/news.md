@@ -104,3 +104,18 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> game already locked
+    - lineup 2 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 3 PF: Anthony Davis -> game already locked
+    - lineup 4 PF: Anthony Davis -> game already locked
+    - lineup 5 PF: Anthony Davis -> game already locked
+    - lineup 6 PF: Anthony Davis -> game already locked
+    - lineup 7 PF: Anthony Davis -> game already locked
+    - lineup 8 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 8 F: Anthony Davis -> game already locked
+    - lineup 11 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 12 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 13 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 14 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 15 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
