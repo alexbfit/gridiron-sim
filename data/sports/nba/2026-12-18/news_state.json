@@ -497,7 +497,7 @@
 "45390497": {
 "name": "Jakob Poeltl",
 "team": "TOR",
-"status": "OUT",
+"status": "Q",
 "starting": "Starter"
 },
 "45390499": {
@@ -1115,7 +1115,7 @@
 "45390864": {
 "name": "Jaylin Williams",
 "team": "OKC",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45390866": {
@@ -1169,7 +1169,7 @@
 "45390887": {
 "name": "Matisse Thybulle",
 "team": "LAL",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45390891": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T20:41:19.492217-05:00",
+"checked": "2026-12-18T20:51:05.244715-05:00",
 "source": "dk"
 }
