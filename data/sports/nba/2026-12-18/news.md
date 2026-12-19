@@ -509,3 +509,26 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
     - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
     - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+- 10:01 PM Scottie Barnes (TOR) status: 'OUT' -> ''
+- 10:01 PM Kawhi Leonard (TOR) status: 'OUT' -> ''
+- 10:01 PM Darryn Peterson (UTA) status: 'OUT' -> ''
+- 10:01 PM Jakob Poeltl (TOR) status: 'Q' -> ''
+- 10:01 PM Neemias Queta (BOS) status: 'Q' -> ''
+- 10:01 PM Jimmy Butler (GSW) status: 'OUT' -> ''
+- 10:01 PM De'Anthony Melton (GSW) status: 'OUT' -> ''
+- 10:01 PM Baylor Scheierman (BOS) status: 'OUT' -> ''
+- 10:01 PM Draymond Green (GSW) status: 'OUT' -> ''
+- 10:01 PM Jamison Battle (TOR) status: 'OUT' -> ''
+- 10:01 PM Josh Green (UTA) status: 'OUT' -> ''
+- 10:01 PM Trayce Jackson-Davis (TOR) status: 'OUT' -> ''
+- 10:01 PM Kevin McCullar Jr. (TOR) status: 'Q' -> ''
+- 10:01 PM Kristaps Porzingis (GSW) status: 'OUT' -> ''
+- 10:01 PM Moses Moody (GSW) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)

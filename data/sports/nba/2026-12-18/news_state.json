@@ -35,7 +35,7 @@
 "45390233": {
 "name": "Scottie Barnes",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390238": {
@@ -155,7 +155,7 @@
 "45390299": {
 "name": "Kawhi Leonard",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390302": {
@@ -353,7 +353,7 @@
 "45390412": {
 "name": "Darryn Peterson",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390416": {
@@ -497,7 +497,7 @@
 "45390497": {
 "name": "Jakob Poeltl",
 "team": "TOR",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45390499": {
@@ -581,7 +581,7 @@
 "45390547": {
 "name": "Neemias Queta",
 "team": "BOS",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45390549": {
@@ -635,7 +635,7 @@
 "45390575": {
 "name": "Jimmy Butler",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390578": {
@@ -701,7 +701,7 @@
 "45390614": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390618": {
@@ -821,7 +821,7 @@
 "45390686": {
 "name": "Baylor Scheierman",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390691": {
@@ -857,7 +857,7 @@
 "45390711": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390715": {
@@ -899,7 +899,7 @@
 "45390738": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390742": {
@@ -1469,7 +1469,7 @@
 "45391057": {
 "name": "Josh Green",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391060": {
@@ -1895,7 +1895,7 @@
 "45391297": {
 "name": "Trayce Jackson-Davis",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391299": {
@@ -2447,7 +2447,7 @@
 "45391574": {
 "name": "Kevin McCullar Jr.",
 "team": "TOR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45391577": {
@@ -2525,16 +2525,16 @@
 "45391615": {
 "name": "Kristaps Porzingis",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391617": {
 "name": "Moses Moody",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-18T21:51:01.791255-05:00",
+"checked": "2026-12-18T22:01:02.403391-05:00",
 "source": "dk"
 }
