@@ -292,3 +292,21 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 08:00 PM Isaiah Joe (DET) starting: '' -> 'Starter'
+- 08:00 PM Jalen Duren (DET) status: '' -> 'Q' (P(play) ~0.80)
+- 08:00 PM Jalen Duren (DET) starting: 'Starter' -> ''
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 2 PG: Davion Mitchell -> game already locked
+    - lineup 3 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 4 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 5 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 6 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 7 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 8 PG: Davion Mitchell -> game already locked
+    - lineup 8 F: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 11 G: Davion Mitchell -> game already locked
+    - lineup 12 PG: Davion Mitchell -> game already locked
+    - lineup 13 PG: Davion Mitchell -> game already locked
+    - lineup 14 G: Davion Mitchell -> game already locked
+    - lineup 15 G: Davion Mitchell -> game already locked

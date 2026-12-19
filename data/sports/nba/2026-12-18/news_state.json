@@ -522,7 +522,7 @@
 "name": "Isaiah Joe",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390518": {
 "name": "Caleb Wilson",
@@ -551,8 +551,8 @@
 "45390531": {
 "name": "Jalen Duren",
 "team": "DET",
-"status": "",
-"starting": "Starter"
+"status": "Q",
+"starting": ""
 },
 "45390533": {
 "name": "Chet Holmgren",
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T19:51:09.691194-05:00",
+"checked": "2026-12-18T20:00:59.809080-05:00",
 "source": "dk"
 }
