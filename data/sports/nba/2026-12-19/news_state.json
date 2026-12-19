@@ -173,7 +173,7 @@
 "45405525": {
 "name": "Jalen Smith",
 "team": "CHI",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45405527": {
@@ -473,7 +473,7 @@
 "45405706": {
 "name": "Noa Essengue",
 "team": "CHI",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45405709": {
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T18:40:55.407098-05:00",
+"checked": "2026-12-19T18:51:24.046187-05:00",
 "source": "dk"
 }

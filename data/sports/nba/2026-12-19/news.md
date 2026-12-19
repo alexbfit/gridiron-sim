@@ -35,3 +35,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:40 PM Tristan da Silva (ORL) starting: '' -> 'Starter'
 - 06:40 PM Goga Bitadze (ORL) starting: '' -> 'Starter'
 - 06:40 PM Luguentz Dort (ATL) starting: '' -> 'Starter'
+- 06:51 PM Jalen Smith (CHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 06:51 PM Noa Essengue (CHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Patrick Williams +4.2, Nic Claxton +3.9, Dailyn Swain +3.2, Leonard Miller +3.0
+  - re-projection: Patrick Williams +4.2, Nic Claxton +3.9, Dailyn Swain +3.2, Leonard Miller +3.0
