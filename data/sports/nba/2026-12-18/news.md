@@ -394,3 +394,22 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 09:01 PM Brandon Miller (CHA) status: '' -> 'Q' (P(play) ~0.80)
+- 09:01 PM Tre Jones (CHI) status: 'Q' -> ''
+- 09:01 PM Isaiah Jackson (LAC) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.26)
+  - re-projection: Baba Miller +4.0, Kobe Sanders +2.8, Keaton Wagler +2.1, Brook Lopez +1.6
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
