@@ -613,3 +613,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:40 PM Donte DiVincenzo (MIN) status: 'OUT' -> ''
 - 10:40 PM Jordan Miller (LAC) status: 'OUT' -> ''
 - 10:40 PM Ben Simmons (SAC) status: 'OUT' -> ''
+- 10:51 PM Jalen Duren (DET) status: 'Q' -> ''
