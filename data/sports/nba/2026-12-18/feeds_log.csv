@@ -948,3 +948,5 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-19T00:41Z,nba_lineups,0022600395,SAS,Stephon Castle,1642264,Confirmed,Active,1,2026-12-18T19:36:00
 2026-12-19T00:41Z,nba_lineups,0022600395,SAS,Devin Vassell,1630170,Confirmed,Active,1,2026-12-18T19:36:00
 2026-12-19T00:41Z,nba_lineups,0022600395,SAS,Victor Wembanyama,1641705,Confirmed,Active,1,2026-12-18T19:36:00
+2026-12-19T00:51Z,nba_lineups,0022600389,DET,Isaiah Joe,1630198,Confirmed,Active,1,2026-12-18T19:40:00
+2026-12-19T00:51Z,nba_lineups,0022600389,DET,Jalen Duren,1631105,Confirmed,Active,0,2026-12-18T19:40:00

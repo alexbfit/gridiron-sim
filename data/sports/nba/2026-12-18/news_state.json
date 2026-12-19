@@ -222,7 +222,7 @@
 "name": "Josh Giddey",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390336": {
 "name": "Tyler Herro",
@@ -390,7 +390,7 @@
 "name": "Norman Powell",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390464": {
 "name": "Jalen Suggs",
@@ -426,7 +426,7 @@
 "name": "Matas Buzelis",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390457": {
 "name": "Jarrett Allen",
@@ -546,7 +546,7 @@
 "name": "Jalen Smith",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390531": {
 "name": "Jalen Duren",
@@ -870,7 +870,7 @@
 "name": "Isaac Okoro",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390724": {
 "name": "Bennett Stirtz",
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T19:41:10.156421-05:00",
+"checked": "2026-12-18T19:51:09.691194-05:00",
 "source": "dk"
 }
