@@ -11,7 +11,7 @@
 "45390220": {
 "name": "Luka Doncic",
 "team": "LAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45390223": {
@@ -78,7 +78,7 @@
 "name": "Donovan Mitchell",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390261": {
 "name": "Darius Acuff Jr.",
@@ -174,7 +174,7 @@
 "name": "James Harden",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390312": {
 "name": "Paul George",
@@ -252,7 +252,7 @@
 "name": "Ausar Thompson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390353": {
 "name": "Michael Porter Jr.",
@@ -276,7 +276,7 @@
 "name": "Evan Mobley",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390367": {
 "name": "Brandon Ingram",
@@ -420,7 +420,7 @@
 "name": "Daniss Jenkins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390454": {
 "name": "Matas Buzelis",
@@ -432,7 +432,7 @@
 "name": "Jarrett Allen",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390459": {
 "name": "Ajay Mitchell",
@@ -552,7 +552,7 @@
 "name": "Jalen Duren",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390533": {
 "name": "Chet Holmgren",
@@ -648,7 +648,7 @@
 "name": "John Collins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390587": {
 "name": "Jaime Jaquez Jr.",
@@ -786,7 +786,7 @@
 "name": "Duncan Robinson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390663": {
 "name": "Tari Eason",
@@ -1050,7 +1050,7 @@
 "name": "Sam Merrill",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45390827": {
 "name": "Javon Small",
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T19:21:19.232359-05:00",
+"checked": "2026-12-18T19:31:08.723742-05:00",
 "source": "dk"
 }
