@@ -281,7 +281,7 @@
 "45390367": {
 "name": "Brandon Ingram",
 "team": "LAC",
-"status": "Q",
+"status": "OUT",
 "starting": "Starter"
 },
 "45390372": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T21:41:03.303997-05:00",
+"checked": "2026-12-18T21:51:01.791255-05:00",
 "source": "dk"
 }
