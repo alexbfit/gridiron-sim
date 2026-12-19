@@ -456,3 +456,29 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
     - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 09:29 PM Brandon Miller (CHA) status: 'Q' -> ''
+- 09:29 PM Kon Knueppel (CHA) status: 'OUT' -> ''
+- 09:29 PM Coby White (CHA) status: 'OUT' -> ''
+- 09:29 PM Ajay Mitchell (OKC) status: 'Q' -> ''
+- 09:29 PM Chet Holmgren (OKC) status: 'OUT' -> ''
+- 09:29 PM Dillon Brooks (PHX) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 09:29 PM Alex Caruso (OKC) status: 'OUT' -> ''
+- 09:29 PM Jaylin Williams (OKC) status: 'Q' -> ''
+- 09:29 PM Jalen Williams (OKC) status: 'OUT' -> ''
+- 09:29 PM Cason Wallace (OKC) status: 'OUT' -> ''
+- 09:29 PM Thomas Sorber (OKC) status: 'OUT' -> ''
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)

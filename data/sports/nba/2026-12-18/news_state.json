@@ -293,7 +293,7 @@
 "45390375": {
 "name": "Brandon Miller",
 "team": "CHA",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45390380": {
@@ -341,7 +341,7 @@
 "45390405": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390408": {
@@ -371,7 +371,7 @@
 "45390424": {
 "name": "Coby White",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390428": {
@@ -437,7 +437,7 @@
 "45390459": {
 "name": "Ajay Mitchell",
 "team": "OKC",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45390467": {
@@ -557,7 +557,7 @@
 "45390533": {
 "name": "Chet Holmgren",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390536": {
@@ -617,7 +617,7 @@
 "45390565": {
 "name": "Dillon Brooks",
 "team": "PHX",
-"status": "OUT",
+"status": "Q",
 "starting": "Starter"
 },
 "45390569": {
@@ -779,7 +779,7 @@
 "45390660": {
 "name": "Alex Caruso",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45390670": {
@@ -1115,7 +1115,7 @@
 "45390864": {
 "name": "Jaylin Williams",
 "team": "OKC",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45390866": {
@@ -2279,13 +2279,13 @@
 "45391500": {
 "name": "Jalen Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391503": {
 "name": "Cason Wallace",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391506": {
@@ -2519,7 +2519,7 @@
 "45391613": {
 "name": "Thomas Sorber",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45391615": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T21:20:57.961288-05:00",
+"checked": "2026-12-18T21:29:16.040376-05:00",
 "source": "dk"
 }
