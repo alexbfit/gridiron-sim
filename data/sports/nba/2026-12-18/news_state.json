@@ -281,7 +281,7 @@
 "45390367": {
 "name": "Brandon Ingram",
 "team": "LAC",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45390372": {
@@ -323,7 +323,7 @@
 "45390395": {
 "name": "Dylan Harper",
 "team": "SAS",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45390399": {
@@ -581,7 +581,7 @@
 "45390547": {
 "name": "Neemias Queta",
 "team": "BOS",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45390549": {
@@ -1133,7 +1133,7 @@
 "45390872": {
 "name": "Isaiah Jackson",
 "team": "LAC",
-"status": "OUT",
+"status": "Q",
 "starting": "Starter"
 },
 "45390874": {
@@ -2535,6 +2535,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-18T21:01:24.909499-05:00",
+"checked": "2026-12-18T21:11:04.273335-05:00",
 "source": "dk"
 }
