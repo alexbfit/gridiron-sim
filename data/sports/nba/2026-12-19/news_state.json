@@ -83,7 +83,7 @@
 "45405474": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405468": {
@@ -173,7 +173,7 @@
 "45405525": {
 "name": "Jalen Smith",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405527": {
@@ -185,7 +185,7 @@
 "45405531": {
 "name": "Caleb Wilson",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405510": {
@@ -203,7 +203,7 @@
 "45405539": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405547": {
@@ -437,7 +437,7 @@
 "45405687": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405691": {
@@ -473,7 +473,7 @@
 "45405706": {
 "name": "Noa Essengue",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405709": {
@@ -671,7 +671,7 @@
 "45405808": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405811": {
@@ -809,13 +809,13 @@
 "45405871": {
 "name": "Tarik Biberovic",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405874": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405876": {
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T22:21:14.704189-05:00",
+"checked": "2026-12-19T22:31:03.978026-05:00",
 "source": "dk"
 }

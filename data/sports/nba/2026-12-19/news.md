@@ -91,3 +91,12 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
     - lineup 16 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
 - 10:00 PM Goga Bitadze (ORL) status: 'OUT' -> ''
+- 10:31 PM Kyrie Irving (DAL) status: 'OUT' -> ''
+- 10:31 PM Jalen Smith (CHI) status: 'OUT' -> ''
+- 10:31 PM Caleb Wilson (CHI) status: 'OUT' -> ''
+- 10:31 PM PJ Washington (DAL) status: 'OUT' -> ''
+- 10:31 PM Sergio de Larrea (DAL) status: 'OUT' -> ''
+- 10:31 PM Noa Essengue (CHI) status: 'OUT' -> ''
+- 10:31 PM Jett Howard (DAL) status: 'OUT' -> ''
+- 10:31 PM Tarik Biberovic (DAL) status: 'OUT' -> ''
+- 10:31 PM Dereck Lively II (DAL) status: 'OUT' -> ''
