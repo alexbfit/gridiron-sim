@@ -1,7 +1,8 @@
-# Week 15 (DK-2026-15-main). Regular build (Alex 12/20 14:08Z "do what the sim says": DAL-LAR focus dropped).
-RUN_ID=wk15-regular
-DRY=1
+# Week 15. Alex 12/20 15:24Z "i want mayfield instead": every lineup's QB = Baker Mayfield (all other QBs excluded),
+# QB cap lifted; otherwise the 9:30 routine's news overrides. No save yet (11:40 decides what gets saved).
+RUN_ID=wk15-mayfield1
+DRY=0
 SAVE=0
-OVERRIDES=()
-NOTE="wk15 regular build"
+OVERRIDES=(--exclude "Aidan O'Connell" --exclude "Andy Dalton" --exclude "Anthony Richardson Sr." --exclude "Athan Kaliakmanis" --exclude "Austin Reed" --exclude "Bo Nix" --exclude "Brady Cook" --exclude "Brett Rypien" --exclude "Bryce Young" --exclude "C.J. Stroud" --exclude "Cade Klubnik" --exclude "Cam Miller" --exclude "Cam Ward" --exclude "Carson Beck" --exclude "Carter Bradley" --exclude "Dak Prescott" --exclude "Daniel Jones" --exclude "Davis Mills" --exclude "Deshaun Watson" --exclude "Dillon Gabriel" --exclude "Drew Allar" --exclude "Easton Stick" --exclude "Fernando Mendoza" --exclude "Gardner Minshew II" --exclude "Geno Smith" --exclude "Graham Mertz" --exclude "Haynes King" --exclude "Hendon Hooker" --exclude "J.J. McCarthy" --exclude "Jack Strand" --exclude "Jacoby Brissett" --exclude "Jake Haener" --exclude "Jalon Daniels" --exclude "Jameis Winston" --exclude "Jarrett Stidham" --exclude "Jaxson Dart" --exclude "Jayden Daniels" --exclude "Joe Burrow" --exclude "Joe Fagnano" --exclude "Joe Flacco" --exclude "Joey Aguilar" --exclude "Jordan Love" --exclude "Josh Johnson" --exclude "Kedon Slovis" --exclude "Kenny Pickett" --exclude "Kyle McCord" --exclude "Kyle Trask" --exclude "Lamar Jackson" --exclude "Malik Willis" --exclude "Marcus Mariota" --exclude "Mason Rudolph" --exclude "Matthew Caldwell" --exclude "Matthew Stafford" --exclude "Michael Penix Jr." --exclude "Mitchell Trubisky" --exclude "Quinn Ewers" --exclude "Riley Leonard" --exclude "Sam Ehlinger" --exclude "Sam Hartman" --exclude "Sam Howell" --exclude "Sean Clifford" --exclude "Shane Buechele" --exclude "Shedeur Sanders" --exclude "Skylar Thompson" --exclude "Spencer Rattler" --exclude "Stetson Bennett IV" --exclude "Taylen Green" --exclude "Trevor Lawrence" --exclude "Ty Simpson" --exclude "Tyler Huntley" --exclude "Tyler Shough" --exclude "Tyrod Taylor" --exclude "Will Howard" --exclude "Will Levis" --exclude "Zach Wilson" --set "Tyler Warren=11.7" --set "Brock Bowers=17.6" --set "Carnell Tate=19.0" --set "Malachi Fields=8.0" --set "Tommy Tremble=12.5" --set "Antonio Williams=6.9" --set "Raheim Sanders=6.5" --max-qb-exp 1.0)
+NOTE="wk15 Mayfield-only (Alex 12/20), 9:30 news overrides"
 N=50
