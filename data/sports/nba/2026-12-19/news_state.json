@@ -12,7 +12,7 @@
 "name": "Nikola Jokic",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405429": {
 "name": "Cooper Flagg",
@@ -42,13 +42,13 @@
 "name": "Austin Reaves",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405449": {
 "name": "Jamal Murray",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405452": {
 "name": "Paolo Banchero",
@@ -66,7 +66,7 @@
 "name": "Walker Kessler",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405462": {
 "name": "Josh Giddey",
@@ -168,7 +168,7 @@
 "name": "Quentin Grimes",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405525": {
 "name": "Jalen Smith",
@@ -240,7 +240,7 @@
 "name": "Rui Hachimura",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405564": {
 "name": "Kingston Flemings",
@@ -252,7 +252,7 @@
 "name": "Christian Braun",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405572": {
 "name": "Scoot Henderson",
@@ -282,7 +282,7 @@
 "name": "Cameron Johnson",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405591": {
 "name": "Grayson Allen",
@@ -336,7 +336,7 @@
 "name": "Jake LaRavia",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405627": {
 "name": "Trevon Brazile",
@@ -456,7 +456,7 @@
 "name": "Ziaire Williams",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405701": {
 "name": "Jock Landale",
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T20:29:47.734834-05:00",
+"checked": "2026-12-19T20:41:13.024814-05:00",
 "source": "dk"
 }
