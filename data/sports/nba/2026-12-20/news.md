@@ -192,3 +192,18 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:21 PM Neemias Queta (BOS) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
   - re-projection: Luka Garza +2.8, Jayson Tatum +2.1, Jordan Walsh +1.7, Hugo Gonzalez +1.6
 - 06:31 PM Tyler Herro (MIL) status: '' -> 'Q' (P(play) ~0.64)
+- 06:41 PM Victor Wembanyama (SAS) starting: '' -> 'Starter'
+- 06:41 PM Shai Gilgeous-Alexander (OKC) starting: '' -> 'Starter'
+- 06:41 PM Stephon Castle (SAS) starting: '' -> 'Starter'
+- 06:41 PM Dyson Daniels (ATL) starting: '' -> 'Starter'
+- 06:41 PM Nickeil Alexander-Walker (ATL) starting: '' -> 'Starter'
+- 06:41 PM Dylan Harper (SAS) starting: '' -> 'Starter'
+- 06:41 PM Onyeka Okongwu (ATL) starting: '' -> 'Starter'
+- 06:41 PM Isaiah Hartenstein (OKC) starting: '' -> 'Starter'
+- 06:41 PM Devin Vassell (SAS) starting: '' -> 'Starter'
+- 06:41 PM Kingston Flemings (ATL) starting: '' -> 'Starter'
+- 06:41 PM Jared McCain (OKC) starting: '' -> 'Starter'
+- 06:41 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
+- 06:41 PM Kenrich Williams (OKC) starting: '' -> 'Starter'
+- 06:41 PM Luguentz Dort (ATL) starting: '' -> 'Starter'
+- 06:41 PM Bennett Stirtz (OKC) starting: '' -> 'Starter'
