@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-20",
+ "games": 6,
+ "sources": [
+  "odds api 6 games / 36 credits (78 players)",
+  "kalshi (72 players)"
+ ],
+ "odds_api": {
+  "events": 6,
+  "credits": 36,
+  "remaining": "5847",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (335 players available)",
+ "players": 149,
+ "full": 0,
+ "partial": 78,
+ "fallback": 71,
+ "dk_rows": 211,
+ "unmatched_props": 1,
+ "no_props_dropped": [
+  "Ajay Mitchell",
+  "Kevin Huerter"
+ ],
+ "with_minutes": 149,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 64,
+  "mean_abs_diff": 0.021
+ }
+}
