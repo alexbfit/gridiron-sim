@@ -80,3 +80,13 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 09:40 PM Noah Penda (ORL) status: 'OUT' -> ''
 - 09:40 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
 - 09:40 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 09:51 PM Goga Bitadze (ORL) status: '' -> 'OUT' **OUT** (P(play) ~0.26)
+  - re-projection: Kevin Porter Jr. +2.8, Colin Castleton +2.6, Nikola Vucevic +2.2, Jevon Carter +1.7
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 C: Goga Bitadze -> Marvin Bagley III ($3600, proj 16.8)
+    - lineup 9 UTIL: Goga Bitadze -> Nic Claxton ($4400, proj 29.4)
+    - lineup 10 C: Goga Bitadze -> Nic Claxton ($4400, proj 29.4)
+    - lineup 12 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
+    - lineup 13 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
+    - lineup 14 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
+    - lineup 16 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)

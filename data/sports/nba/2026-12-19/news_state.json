@@ -275,7 +275,7 @@
 "45405584": {
 "name": "Goga Bitadze",
 "team": "ORL",
-"status": "",
+"status": "OUT",
 "starting": "Starter"
 },
 "45405586": {
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T21:40:53.970679-05:00",
+"checked": "2026-12-19T21:51:01.090354-05:00",
 "source": "dk"
 }
