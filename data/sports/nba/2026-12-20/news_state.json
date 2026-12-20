@@ -42,7 +42,7 @@
 "name": "Donovan Mitchell",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416620": {
 "name": "Jalen Johnson",
@@ -90,7 +90,7 @@
 "name": "James Harden",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416645": {
 "name": "Paul George",
@@ -114,7 +114,7 @@
 "name": "Evan Mobley",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416658": {
 "name": "Nickeil Alexander-Walker",
@@ -228,7 +228,7 @@
 "name": "Jarrett Allen",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416723": {
 "name": "Jeremiah Fears",
@@ -570,7 +570,7 @@
 "name": "Sam Merrill",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416935": {
 "name": "Tobias Harris",
@@ -809,7 +809,7 @@
 "45417069": {
 "name": "Andrew Wiggins",
 "team": "MIA",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45417073": {
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T17:10:56.936781-05:00",
+"checked": "2026-12-20T17:21:07.196967-05:00",
 "source": "dk"
 }

@@ -107,3 +107,18 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
     - lineup 9 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
     - lineup 10 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+- 05:21 PM Donovan Mitchell (CLE) starting: '' -> 'Starter'
+- 05:21 PM James Harden (CLE) starting: '' -> 'Starter'
+- 05:21 PM Evan Mobley (CLE) starting: '' -> 'Starter'
+- 05:21 PM Jarrett Allen (CLE) starting: '' -> 'Starter'
+- 05:21 PM Sam Merrill (CLE) starting: '' -> 'Starter'
+- 05:21 PM Andrew Wiggins (MIA) status: '' -> 'OUT' **OUT** (P(play) ~0.04)
+  - re-projection: Nick Richards +2.9, Tre Donaldson +2.9, Bobby Portis +2.0, Dru Smith +1.8
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 3 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 4 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 5 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 8 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 9 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 10 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
