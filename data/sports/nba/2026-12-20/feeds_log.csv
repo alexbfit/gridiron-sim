@@ -435,3 +435,24 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-20T23:06Z,nba_lineups,0022600406,NOP,Julian Reese,1642882,Confirmed,Inactive,0,2026-12-20T18:03:00
 2026-12-20T23:06Z,nba_lineups,0022600406,NOP,Jaron Pierre Jr.,1643555,Confirmed,Inactive,0,2026-12-20T18:03:00
 2026-12-20T23:06Z,nba_lineups,0022600406,NOP,Malik Dia,1643738,Confirmed,Inactive,0,2026-12-20T18:03:00
+2026-12-20T23:10Z,nba_lineups,0022600405,OKC,Jared McCain,1642272,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,OKC,Kenrich Williams,1629026,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,OKC,Shai Gilgeous-Alexander,1628983,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,OKC,Aday Mara,1643530,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,OKC,Isaiah Hartenstein,1628392,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,ATL,Nickeil Alexander-Walker,1629638,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,ATL,Dyson Daniels,1630700,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,ATL,Kingston Flemings,1643412,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,ATL,Luguentz Dort,1629652,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,ATL,Onyeka Okongwu,1630168,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600405,ATL,Aaron Wiggins,1630598,Confirmed,Active,0,2026-12-20T18:06:00
+2026-12-20T23:10Z,nba_lineups,0022600406,SAS,Stephon Castle,1642264,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600406,SAS,Julian Champagnie,1630577,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600406,SAS,Dylan Harper,1642844,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600406,SAS,Devin Vassell,1630170,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600406,SAS,Victor Wembanyama,1641705,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600406,NOP,Jalen Green,1630224,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600406,NOP,Michael Porter Jr.,1629008,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600406,NOP,Jeremiah Fears,1642847,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600406,NOP,Zion Williamson,1629627,Expected,Active,1,2026-12-20T18:04:40
+2026-12-20T23:10Z,nba_lineups,0022600406,NOP,Yves Missi,1642274,Expected,Active,1,2026-12-20T18:04:40
