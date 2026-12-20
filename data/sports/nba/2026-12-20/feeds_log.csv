@@ -324,3 +324,23 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-20T22:21Z,nba_lineups,0022600404,MIA,Davion Mitchell,1630558,Expected,Active,1,2026-12-20T17:19:32
 2026-12-20T22:21Z,nba_lineups,0022600404,MIA,Giannis Antetokounmpo,203507,Expected,Active,1,2026-12-20T17:19:32
 2026-12-20T22:21Z,nba_lineups,0022600404,MIA,Bam Adebayo,1628389,Expected,Active,1,2026-12-20T17:19:32
+2026-12-20T22:31Z,nba_lineups,0022600403,UTA,Jusuf Nurkić,203994,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600403,UTA,Lauri Markkanen,1628374,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600403,UTA,Svi Mykhailiuk,1629004,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600403,UTA,Keyonte George,1641718,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600403,UTA,Ace Bailey,1642846,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600403,CLE,James Harden,201935,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600403,CLE,Donovan Mitchell,1628378,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600403,CLE,Jarrett Allen,1628386,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600403,CLE,Sam Merrill,1630241,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600403,CLE,Evan Mobley,1630596,Confirmed,Active,0,2026-12-20T17:24:00
+2026-12-20T22:31Z,nba_lineups,0022600404,SAC,Zach LaVine,203897,Confirmed,Active,0,2026-12-20T17:08:00
+2026-12-20T22:31Z,nba_lineups,0022600404,SAC,Domantas Sabonis,1627734,Confirmed,Active,0,2026-12-20T17:08:00
+2026-12-20T22:31Z,nba_lineups,0022600404,SAC,De'Andre Hunter,1629631,Confirmed,Active,0,2026-12-20T17:08:00
+2026-12-20T22:31Z,nba_lineups,0022600404,SAC,Precious Achiuwa,1630173,Confirmed,Active,0,2026-12-20T17:08:00
+2026-12-20T22:31Z,nba_lineups,0022600404,SAC,Darius Acuff Jr.,1643411,Confirmed,Active,0,2026-12-20T17:08:00
+2026-12-20T22:31Z,nba_lineups,0022600404,MIA,Klay Thompson,202691,Confirmed,Active,0,2026-12-20T17:08:00
+2026-12-20T22:31Z,nba_lineups,0022600404,MIA,Giannis Antetokounmpo,203507,Confirmed,Active,0,2026-12-20T17:08:00
+2026-12-20T22:31Z,nba_lineups,0022600404,MIA,Bam Adebayo,1628389,Confirmed,Active,0,2026-12-20T17:08:00
+2026-12-20T22:31Z,nba_lineups,0022600404,MIA,Davion Mitchell,1630558,Confirmed,Active,0,2026-12-20T17:08:00
+2026-12-20T22:31Z,nba_lineups,0022600404,MIA,Pelle Larsson,1641796,Confirmed,Active,0,2026-12-20T17:08:00
