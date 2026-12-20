@@ -130,3 +130,25 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
     - lineup 9 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
     - lineup 10 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+- 05:41 PM Giannis Antetokounmpo (MIA) starting: '' -> 'Starter'
+- 05:41 PM Bam Adebayo (MIA) starting: '' -> 'Starter'
+- 05:41 PM Keyonte George (UTA) starting: '' -> 'Starter'
+- 05:41 PM Davion Mitchell (MIA) starting: '' -> 'Starter'
+- 05:41 PM Lauri Markkanen (UTA) starting: '' -> 'Starter'
+- 05:41 PM Ace Bailey (UTA) starting: '' -> 'Starter'
+- 05:41 PM Jusuf Nurkic (UTA) starting: '' -> 'Starter'
+- 05:41 PM Jaren Jackson Jr. (UTA) starting: '' -> 'Starter'
+- 05:41 PM Klay Thompson (MIA) starting: '' -> 'Starter'
+- 05:41 PM Pelle Larsson (MIA) starting: '' -> 'Starter'
+- 05:41 PM Jaylin Williams (OKC) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 05:41 PM Trendon Watford (NOP) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Derik Queen +2.2, Yves Missi +2.2, Zion Williamson +1.5, DeAndre Jordan +1.4
+  - re-projection: Aday Mara +2.7, Shai Gilgeous-Alexander +2.5, Isaiah Hartenstein +2.1, Kenrich Williams +1.5
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 3 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 4 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 5 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 8 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 9 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+    - lineup 10 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)

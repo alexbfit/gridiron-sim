@@ -12,7 +12,7 @@
 "name": "Giannis Antetokounmpo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416603": {
 "name": "Jayson Tatum",
@@ -66,7 +66,7 @@
 "name": "Bam Adebayo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416631": {
 "name": "Dyson Daniels",
@@ -132,7 +132,7 @@
 "name": "Keyonte George",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416668": {
 "name": "Ausar Thompson",
@@ -156,7 +156,7 @@
 "name": "Davion Mitchell",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416683": {
 "name": "Onyeka Okongwu",
@@ -192,7 +192,7 @@
 "name": "Lauri Markkanen",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416704": {
 "name": "Ajay Mitchell",
@@ -270,7 +270,7 @@
 "name": "Ace Bailey",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416750": {
 "name": "Neemias Queta",
@@ -312,7 +312,7 @@
 "name": "Jusuf Nurkic",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416769": {
 "name": "Jalen Green",
@@ -390,7 +390,7 @@
 "name": "Jaren Jackson Jr.",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416817": {
 "name": "Julian Champagnie",
@@ -402,7 +402,7 @@
 "name": "Klay Thompson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416827": {
 "name": "Charles Bassey",
@@ -486,7 +486,7 @@
 "name": "Pelle Larsson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416881": {
 "name": "Precious Achiuwa",
@@ -557,7 +557,7 @@
 "45416921": {
 "name": "Jaylin Williams",
 "team": "OKC",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45416925": {
@@ -869,7 +869,7 @@
 "45417107": {
 "name": "Trendon Watford",
 "team": "NOP",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45417111": {
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T17:31:23.020793-05:00",
+"checked": "2026-12-20T17:41:10.377121-05:00",
 "source": "dk"
 }
