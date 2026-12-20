@@ -4,10 +4,5 @@
  "block": [],
  "quarantine": [],
  "flags": [],
- "info": [
-  {
-   "code": "book_unmatched",
-   "msg": "sportsbook line for 'herb jones' (SA@NO) matched no DK player - a DK player has the same initial + last name"
-  }
- ]
+ "info": []
 }

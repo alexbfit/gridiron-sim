@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-20",
+ "games": 3,
+ "sources": [
+  "odds api 3 games / 18 credits (37 players)",
+  "kalshi (32 players)"
+ ],
+ "odds_api": {
+  "events": 3,
+  "credits": 18,
+  "remaining": "5659",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (319 players available)",
+ "players": 75,
+ "full": 0,
+ "partial": 37,
+ "fallback": 38,
+ "dk_rows": 106,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Kevin Huerter"
+ ],
+ "with_minutes": 75,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 31,
+  "mean_abs_diff": 0.023
+ }
+}
