@@ -71,7 +71,7 @@
 "45405462": {
 "name": "Josh Giddey",
 "team": "CHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45405465": {
@@ -389,7 +389,7 @@
 "45405658": {
 "name": "Patrick Williams",
 "team": "CHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45405662": {
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T19:20:56.018344-05:00",
+"checked": "2026-12-19T19:31:10.634381-05:00",
 "source": "dk"
 }

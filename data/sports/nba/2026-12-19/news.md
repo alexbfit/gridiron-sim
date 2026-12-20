@@ -39,3 +39,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:51 PM Noa Essengue (CHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
   - re-projection: Patrick Williams +4.2, Nic Claxton +3.9, Dailyn Swain +3.2, Leonard Miller +3.0
   - re-projection: Patrick Williams +4.2, Nic Claxton +3.9, Dailyn Swain +3.2, Leonard Miller +3.0
+- 07:31 PM Josh Giddey (CHI) status: 'Q' -> ''
+- 07:31 PM Patrick Williams (CHI) status: 'Q' -> ''
