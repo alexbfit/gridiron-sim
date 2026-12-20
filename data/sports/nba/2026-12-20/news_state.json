@@ -36,7 +36,7 @@
 "name": "Darius Acuff Jr.",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416617": {
 "name": "Donovan Mitchell",
@@ -102,7 +102,7 @@
 "name": "Domantas Sabonis",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416651": {
 "name": "Tyler Herro",
@@ -282,7 +282,7 @@
 "name": "Zach LaVine",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416755": {
 "name": "Jalen Duren",
@@ -348,7 +348,7 @@
 "name": "De'Andre Hunter",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416791": {
 "name": "De'Anthony Melton",
@@ -492,7 +492,7 @@
 "name": "Precious Achiuwa",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416885": {
 "name": "Corey Kispert",
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T17:41:10.377121-05:00",
+"checked": "2026-12-20T17:51:06.946019-05:00",
 "source": "dk"
 }
