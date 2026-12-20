@@ -78,7 +78,7 @@
 "name": "Zion Williamson",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416639": {
 "name": "Yaxel Lendeborg",
@@ -126,7 +126,7 @@
 "name": "Michael Porter Jr.",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416665": {
 "name": "Keyonte George",
@@ -234,7 +234,7 @@
 "name": "Jeremiah Fears",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416726": {
 "name": "Isaiah Joe",
@@ -318,7 +318,7 @@
 "name": "Jalen Green",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416773": {
 "name": "Kingston Flemings",
@@ -534,7 +534,7 @@
 "name": "Yves Missi",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416910": {
 "name": "Ryan Conwell",
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T18:41:02.161983-05:00",
+"checked": "2026-12-20T18:51:03.125358-05:00",
 "source": "dk"
 }

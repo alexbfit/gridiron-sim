@@ -207,3 +207,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:41 PM Kenrich Williams (OKC) starting: '' -> 'Starter'
 - 06:41 PM Luguentz Dort (ATL) starting: '' -> 'Starter'
 - 06:41 PM Bennett Stirtz (OKC) starting: '' -> 'Starter'
+- 06:51 PM Zion Williamson (NOP) starting: '' -> 'Starter'
+- 06:51 PM Michael Porter Jr. (NOP) starting: '' -> 'Starter'
+- 06:51 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
+- 06:51 PM Jalen Green (NOP) starting: '' -> 'Starter'
+- 06:51 PM Yves Missi (NOP) starting: '' -> 'Starter'
