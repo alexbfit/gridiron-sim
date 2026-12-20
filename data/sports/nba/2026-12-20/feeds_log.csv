@@ -214,3 +214,14 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-20T20:21Z,nba_lineups,0022600402,MEM,Cam Spencer,1642285,Expected,Active,1,2026-12-20T15:19:21
 2026-12-20T20:21Z,nba_lineups,0022600402,MEM,Kris Murray,1631200,Expected,Active,1,2026-12-20T15:19:21
 2026-12-20T20:21Z,nba_lineups,0022600402,MEM,Zach Edey,1641744,Expected,Active,1,2026-12-20T15:19:21
+2026-12-20T20:31Z,nba_lineups,0022600402,PHX,Devin Booker,1626164,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600402,PHX,Dejounte Murray,1627749,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600402,PHX,Miles Bridges,1628970,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600402,PHX,Jordan Goodwin,1630692,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600402,PHX,Khaman Maluach,1642863,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600402,MEM,Kris Murray,1631200,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600402,MEM,Zach Edey,1641744,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600402,MEM,Cam Spencer,1642285,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600402,MEM,Jaylen Wells,1642377,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600402,MEM,Cedric Coward,1642907,Confirmed,Active,0,2026-12-20T15:06:00
+2026-12-20T20:31Z,nba_lineups,0022600409,LAC,Isaiah Jackson,1630543,Expected,Active,1,2026-12-20T15:29:22
