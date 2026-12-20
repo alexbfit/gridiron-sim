@@ -50,3 +50,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:41 PM Adou Thiero (LAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
   - re-projection: Collin Sexton +6.7, Austin Reaves +4.3, Ziaire Williams +3.7, Walker Kessler +3.4
   - re-projection: Collin Sexton +6.7, Austin Reaves +4.3, Ziaire Williams +3.7, Walker Kessler +3.4
+- 07:51 PM Josh Giddey (CHI) starting: '' -> 'Starter'
+- 07:51 PM Norman Powell (CHI) starting: '' -> 'Starter'
+- 07:51 PM Matas Buzelis (CHI) starting: '' -> 'Starter'
+- 07:51 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
+- 07:51 PM Nic Claxton (CHI) starting: '' -> 'Starter'
