@@ -65,3 +65,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 08:41 PM Cameron Johnson (DEN) starting: '' -> 'Starter'
 - 08:41 PM Jake LaRavia (LAL) starting: '' -> 'Starter'
 - 08:41 PM Ziaire Williams (LAL) starting: '' -> 'Starter'
+- 08:50 PM Kon Knueppel (CHA) status: 'OUT' -> ''
+- 08:50 PM Damian Lillard (POR) status: 'OUT' -> ''
+- 08:50 PM Vit Krejci (POR) status: 'OUT' -> ''
+- 08:50 PM Shaedon Sharpe (POR) status: 'OUT' -> ''

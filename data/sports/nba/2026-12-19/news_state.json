@@ -125,7 +125,7 @@
 "45405493": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405496": {
@@ -149,7 +149,7 @@
 "45405507": {
 "name": "Damian Lillard",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405515": {
@@ -707,7 +707,7 @@
 "45405825": {
 "name": "Vit Krejci",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405828": {
@@ -839,7 +839,7 @@
 "45405884": {
 "name": "Shaedon Sharpe",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405887": {
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T20:41:13.024814-05:00",
+"checked": "2026-12-19T20:50:55.749845-05:00",
 "source": "dk"
 }
