@@ -165,3 +165,11 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
     - lineup 9 UTIL: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
     - lineup 10 F: Tobias Harris -> Sam Merrill ($3900, proj 19.3)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 F: Tobias Harris -> Carter Bryant ($3600, proj 16.6)
+    - lineup 3 UTIL: Tobias Harris -> Brandon Williams ($3700, proj 17.1)
+    - lineup 4 F: Tobias Harris -> Carter Bryant ($3600, proj 16.6)
+    - lineup 5 F: Tobias Harris -> Carter Bryant ($3600, proj 16.6)
+    - lineup 8 UTIL: Tobias Harris -> Brandon Williams ($3700, proj 17.1)
+    - lineup 9 UTIL: Tobias Harris -> Brandon Williams ($3700, proj 17.1)
+    - lineup 10 F: Tobias Harris -> Carter Bryant ($3600, proj 16.6)
