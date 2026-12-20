@@ -29,13 +29,13 @@
 "45405438": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405442": {
 "name": "Jalen Johnson",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405445": {
@@ -53,7 +53,7 @@
 "45405452": {
 "name": "Paolo Banchero",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405455": {
@@ -197,7 +197,7 @@
 "45405534": {
 "name": "Aaron Wiggins",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405539": {
@@ -263,7 +263,7 @@
 "45405576": {
 "name": "CJ McCollum",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405580": {
@@ -743,7 +743,7 @@
 "45405840": {
 "name": "Asa Newell",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405842": {
@@ -827,13 +827,13 @@
 "45405878": {
 "name": "Mouhamed Gueye",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405882": {
 "name": "Henri Veesaar",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405884": {
@@ -845,22 +845,22 @@
 "45405887": {
 "name": "Noah Penda",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405890": {
 "name": "Izaiyah Nelson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405892": {
 "name": "Jonathan Isaac",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-19T21:30:54.859161-05:00",
+"checked": "2026-12-19T21:40:53.970679-05:00",
 "source": "dk"
 }
