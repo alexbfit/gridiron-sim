@@ -468,3 +468,34 @@ def test_unmodeled_board_players_get_no_ownership(db, monkeypatch, tmp_path):
     assert drop and all(float(rows[str(i)]["own_used"]) == 0 and float(rows[str(i)]["own_h2"]) == 0 for i in drop)
     assert all(float(rows[str(i)]["proj"]) == 0 for i in drop)
     assert sum(float(r["own_used"]) > 0 for r in rows.values() if r["position"] == "WR") > 10
+
+
+def test_build_gpp_odds_report_is_info_only(db, monkeypatch, tmp_path, capsys):
+    """--odds pa:178000 adds a field-odds block to the top lineups and changes nothing about which lineups are built or
+    their order (ranking by these odds lost to k3 on real boards, so they are shown, not used)."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    a, b_ = tmp_path / "a.json", tmp_path / "b.json"
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(a)], monkeypatch) == 0
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--json", str(b_), "--odds", "pa:178000", "--odds-field", "4000"], monkeypatch) == 0
+    la, lb = json.load(open(a))["lineups"], json.load(open(b_))["lineups"]
+    assert [L["ids"] for L in la] == [L["ids"] for L in lb]
+    assert all("odds" in L for L in lb[:20]) and not any("odds" in L for L in lb[20:])
+    for L in lb[:20]:
+        o = L["odds"]
+        assert 0 <= o["p_first"] <= o["p_top10"] <= o["p_top01"] <= o["p_top1pct"] <= 1 and 0 < o["finish_pct"] < 1
+    assert "FIELD ODDS" in capsys.readouterr().out
+
+
+def test_props_blend_records_the_public_view_factor():
+    """At a props weight above contest_sim.PUBLIC_PROPS_W, apply_props stores pub_f: the player's projection at the
+    public weight relative to the one the build uses. The --odds field predicts ownership from mean * pub_f."""
+    import build_lineups as bl
+    rows = [dict(site_player_id="a", position="WR", mean=10.0, props=20.0, status=None),
+            dict(site_player_id="b", position="WR", mean=10.0, props=None, status=None)]
+    assert bl.apply_props(rows, None, 1.0) == 1
+    a, b = rows
+    assert abs(a["mean"] - 20.0) < 1e-9 and abs(a["mean"] * a["pub_f"] - (0.45 * 10 + 0.55 * 20)) < 1e-9
+    assert "pub_f" not in b
+    rows = [dict(site_player_id="a", position="WR", mean=10.0, props=20.0, status=None)]
+    bl.apply_props(rows, None, 0.5)
+    assert "pub_f" not in rows[0]

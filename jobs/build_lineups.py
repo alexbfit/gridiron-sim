@@ -46,6 +46,7 @@ import numpy as np
 import pulp
 
 from common import fetch_all, get_client, norm_name, norm_team
+from contest_sim import PUBLIC_PROPS_W
 
 SITES = {
     "DK": {"cap": 50000, "slots": ["QB", "RB", "RB", "WR", "WR", "WR", "TE", "FLEX", "DST"], "max_team": 8, "def": "DST"},
@@ -289,6 +290,10 @@ def apply_props(rows, matrix, weight, overrides=()):
         new = (1 - weight) * r["mean"] + weight * pv * p
         f = new / r["mean"] if r["mean"] > 0.5 else 1.0
         f = min(max(f, 0.25), 4.0)
+        # public-view factor for the --odds field (contest_sim.PUBLIC_PROPS_W): what this player's projection would be at
+        # the smaller props weight the field's ownership is predicted from, relative to the projection used here
+        if weight > PUBLIC_PROPS_W and r["mean"] > 0.5:
+            r["pub_f"] = min(max((((1 - PUBLIC_PROPS_W) * r["mean"] + PUBLIC_PROPS_W * pv * p) / r["mean"]), 0.25), 4.0) / f
         for k in ("mean", "median", "p15", "p85", "p95", "floor", "ceiling"):
             if r.get(k) is not None:
                 r[k] = r[k] * f
@@ -819,6 +824,11 @@ def parse_args(argv=None):
     ap.add_argument("--fee", type=float, default=20.0, help="entry fee for --objective ev")
     ap.add_argument("--payout", choices=["milly", "gpp", "se"], default="milly", help="payout curve for --objective ev")
     ap.add_argument("--field", type=int, default=4000, help="sampled opponent lineups for --objective ev")
+    ap.add_argument("--odds", default="", help="info-only field-odds report for the final lineups, e.g. pa:178000 (payout table:entries[:fee]). "
+                    "Plays each lineup against a modeled field over every sim draw: finish percentile, P(top 1%%), P(top 0.1%%), "
+                    "P(top 10), P(1st), expected prize. Calibrated against real 2026 Millionaire fields (contest_sim header). Never changes picks.")
+    ap.add_argument("--odds-top", type=int, default=20, help="--odds: report the first N lineups (default 20)")
+    ap.add_argument("--odds-field", type=int, default=20000, help="--odds: sampled field lineups (default 20000)")
     ap.add_argument("--exclude-q", action="store_true")
     ap.add_argument("--blend", type=float, default=0.0, help="weight on external projections if imported")
     ap.add_argument("--market", type=float, default=0.0,
@@ -856,7 +866,13 @@ def parse_args(argv=None):
                          "DraftKings classic), heuristic = the old softmax. Shown per player and used by --fade / --max-own / "
                          "--objective ev; with those off (live default) lineups do not depend on it")
     ap.add_argument("--own-out", help="write projected ownership per player (the ownership this build used + the H2 model, "
-                                      "jobs/ownership.py) to this CSV; informational, grade it with jobs/own_grade.py")
+                                      "jobs/ownership.py) to this CSV; informational, grade it with jobs/own_grade.py. "
+                                      "DraftKings classic also gets own_se / own_3max / own_20max / own_150max: the same "
+                                      "ownership reshaped for typical rooms of that kind (own_model.by_room)")
+    ap.add_argument("--room", help='"entries,max_per_user,entry_fee" of the room being entered, e.g. "178000,20,3". Reshapes the '
+                                   "trained ownership for that room (single-entry and small rooms are chalkier). Off by default; "
+                                   "like --own-model it only matters for the ownership shown and for --fade / --max-own / "
+                                   "--objective ev")
     ap.add_argument("--exposure", action="append", default=[],
                     help='"Name=pct" target exposure across the final set, e.g. "Trey McBride=10" (repeatable). '
                          'A stand: the player is forced into at least that share of lineups. Use 0 to fade entirely.')
@@ -1014,6 +1030,14 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
         tr_own = own_trained.predict(rows, proj_own, eff_status, OUT_STATUSES)
         if tr_own:
             heur = {**heur, **tr_own}; own_src = "trained"
+            if getattr(args, "room", None):
+                try:
+                    r_ent, r_max, r_fee = (float(x) for x in args.room.split(","))
+                except ValueError:
+                    raise SystemExit('--room wants "entries,max_per_user,entry_fee", e.g. "178000,20,3"')
+                rm_own = own_trained.by_room(tr_own, rows, r_ent, int(r_max), r_fee)
+                if rm_own:
+                    heur = {**heur, **rm_own}; own_src = f"trained, room {int(r_ent)} entries / {int(r_max)}-max / ${r_fee:g}"
     def own(i):
         if i in own_over:
             return own_over[i]
@@ -1205,6 +1229,46 @@ def run_guard(args, rows, matrix, ext):
     return rep
 
 
+def field_odds_report(args, lineups, rows, proj, own_map, matrix, site):
+    """--odds: info-only report of each final lineup's odds against a modeled field (see contest_sim.field_odds).
+    The field's ownership comes from the trained model fed the public-view projection (each player's projection at
+    props weight contest_sim.PUBLIC_PROPS_W instead of ours), reshaped for the room with --room; if the model can't
+    load, the build's own ownership is used."""
+    from contest_sim import field_odds, fitted_field
+    spec = args.odds.split(":"); kind = spec[0]; entries = int(spec[1]) if len(spec) > 1 else 178000
+    fee = float(spec[2]) if len(spec) > 2 else (3.0 if kind == "pa" else None)
+    um = getattr(proj, "unmodeled", set())
+    pub = lambda r: 0.0 if r["site_player_id"] in um else proj(r) * (r.get("pub_f") or 1.0)
+    own, src = own_map, "the build's ownership"
+    if getattr(args, "own_model", "heuristic") == "trained" and site.get("cap") == 50000:
+        import own_model as own_trained
+        tr = own_trained.predict(rows, pub, eff_status, OUT_STATUSES)
+        if tr:
+            own, src = {**{i: 0.0 for i in own_map}, **tr}, "trained ownership on the public-view projection"
+            if getattr(args, "room", None):
+                r_ent, r_max, r_fee = (float(x) for x in args.room.split(","))
+                own = {**own, **own_trained.by_room(tr, rows, r_ent, int(r_max), r_fee)}
+    pool = [r for r in rows if r["site_player_id"] in matrix and r.get("salary") and r["position"] in ("QB", "RB", "WR", "TE", "DST")
+            and proj(r) > 0 and eff_status(r) not in OUT_STATUSES]
+    rng = np.random.default_rng(args.seed or 0)
+    field = fitted_field(pool, own, site["cap"], args.odds_field, rng, proj=pub)
+    byid = {r["site_player_id"]: r for r in rows}
+    top = lineups[:max(1, args.odds_top)]
+    res, anyv = field_odds([tuple(L["ids"]) for L in top], field, matrix, lambda i: proj(byid[i]), entries, fee, kind)
+    print(f"field odds ({kind}, {entries:,} entries, {len(field):,} field lineups from {src}, "
+          f"{len(next(iter(matrix.values()))):,} draws; info only)", file=sys.stderr)
+    print(f"\nFIELD ODDS vs a modeled {entries:,}-entry field (info only, picks unchanged)")
+    print(f"  {'#':>3} {'finish':>7} {'top 1%':>7} {'top 0.1%':>9} {'top 10':>8} {'1st':>9} {'E[prize]':>9}")
+    for n, (L, o) in enumerate(zip(top, res), 1):
+        L["odds"] = {k: round(v, 6) for k, v in o.items()}
+        print(f"  {n:>3} {100 * o['finish_pct']:6.1f}% {100 * o['p_top1pct']:6.2f}% {100 * o['p_top01']:8.3f}% {100 * o['p_top10']:7.3f}% "
+              f"{100 * o['p_first']:8.4f}% ${o['e_prize']:8.2f}")
+    print(f"  at least one of these {len(res)} lineups: top 1% {100 * anyv['p_top1pct']:.1f}% · top 0.1% {100 * anyv['p_top01']:.2f}% · "
+          f"top 10 {100 * anyv['p_top10']:.3f}% · 1st {100 * anyv['p_first']:.4f}%")
+    print("  Checked on 11 real 2026 Millionaire fields: these run within about 20% of the same lineups' odds against the real field.")
+    return anyv
+
+
 def main():
     args = parse_args()
     if getattr(args, "replay", None):
@@ -1241,9 +1305,15 @@ def main():
         import ownership
         um = getattr(proj, "unmodeled", set())
         proj_own = (lambda r: 0.0 if r["site_player_id"] in um else proj(r)) if um else proj
-        ownership.write(args.own_out, slate["slate_key"], rows, proj_own, own_map, eff_status, OUT_STATUSES)
+        rooms = {}
+        if slate["site"] == "DK" and getattr(args, "own_model", "heuristic") == "trained" and not getattr(args, "room", None):
+            import own_model as own_trained
+            rooms = {k: own_trained.by_room(own_map, rows, *v) for k, v in own_trained.ROOMS.items()}
+        ownership.write(args.own_out, slate["slate_key"], rows, proj_own, own_map, eff_status, OUT_STATUSES, rooms)
         print(f"projected ownership -> {args.own_out}", file=sys.stderr)
 
+    if getattr(args, "odds", "") and matrix and args.contest == "gpp" and lineups:
+        field_odds_report(args, lineups, rows, proj, own_map, matrix, SITES[slate["site"]])
     order = {"QB": 0, "RB": 1, "WR": 2, "TE": 3, "DST": 4}
     for n, L in enumerate(lineups, 1):
         sim = f" · sim p10 {L['p10']} p50 {L['p50']} p90 {L['p90']}" if "p50" in L else ""

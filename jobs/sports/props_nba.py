@@ -110,6 +110,7 @@ NAME_TO_ABBR = {
 ABBR_ALIASES = {"GSW": "GS", "NOP": "NO", "NYK": "NY", "SAS": "SA", "PHX": "PHO", "UTAH": "UTA", "BRK": "BKN", "CHO": "CHA", "WSH": "WAS"}
 QS = (25, 50, 75, 85, 95, 99)
 NO_PROPS_OUT_SALARY = 6000   # a no-props player at this DK salary or more, on a team with props posted, is treated as out
+NO_PROPS_OUT_MINUTES = 26    # ...or one who averages this many recent minutes: a regular the books left off is almost always out
 RETRY_WAITS = (4, 12)            # seconds before the 2nd / 3rd try of one game's Odds API request (module-level so tests can zero them)
 HEADER = ["name", "team", "opp", "pos", "salary", "proj", "p25", "p50", "p75", "p85", "p95", "p99", "p_dd", "p_td",
           "pts", "reb", "ast", "fg3", "stl", "blk", "tov", "n_markets", "source", "minutes"]
@@ -467,7 +468,7 @@ def match_players(dk_rows: list[dict], means: dict) -> dict:
 
 
 def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 0, fallback: dict | None = None,
-               keep_no_props: set | None = None) -> tuple[list[list], dict]:
+               keep_no_props: set | None = None, minutes: dict | None = None) -> tuple[list[list], dict]:
     rng = np.random.default_rng(seed)
     matched = match_players(dk_rows, means)
     rows, n_full, n_partial, n_fb, dropped = [], 0, 0, 0, []
@@ -475,6 +476,9 @@ def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 
     # out: on the first graded live slates (12/8-12/15) 7 of 8 such players did not play while the fallback gave them
     # about 18 DK. They get no projection. A team with no props at all (books not up yet) keeps its fallback rows.
     # Salary = the player's lowest row, so a Showdown captain row (1.5x) does not trip the rule.
+    # Same for a cheaper player whose recent minutes (ESPN box, `minutes`) are NO_PROPS_OUT_MINUTES or more: books post a
+    # line for every healthy regular, so a missing one means he is out or in doubt. Live 12/12-12/17: 14 of 15 such
+    # players did not play (Hachimura, Jones Jr., Gordon 12/17: proj 22-29, Hachimura in 7 of the 20 lineups).
     propped_teams = {dk_rows[i].get("TeamAbbrev") or "" for i, rec in matched.items() if rec.get("pts")}
     low_sal: dict = {}
     for r in dk_rows:
@@ -506,7 +510,12 @@ def build_rows(dk_rows: list[dict], means: dict, sims: int = 20000, seed: int = 
         elif fallback and norm_name(name) in fallback:
             # keep_no_props: confirmed/expected starters at the near-lock pull (a star cleared late, before books post his
             # line: Wembanyama 12/13, no line, played, 90 DK) keep the fallback instead of being treated as out
-            if (raw_team in propped_teams and low_sal.get(norm_name(name), 0) >= NO_PROPS_OUT_SALARY
+            try:
+                recent_min = float((minutes or {}).get(norm_name(name)) or 0)
+            except (TypeError, ValueError):
+                recent_min = 0.0
+            if (raw_team in propped_teams
+                    and (low_sal.get(norm_name(name), 0) >= NO_PROPS_OUT_SALARY or recent_min >= NO_PROPS_OUT_MINUTES)
                     and norm_name(name) not in (keep_no_props or set())):
                 if name not in dropped:
                     dropped.append(name)
@@ -617,7 +626,18 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
                 pass
         fallback = {k: v for k, v in fallback_dk(day, sal, log=log).items() if v > 0}
         info["fallback_source"] = f"espn box-score fallback model ({len(fallback)} players available)"
-    rows, stats = build_rows(dk_rows, means, sims, seed, fallback, keep_no_props)
+    # recent ESPN minutes per player (blank if unavailable): input for sports.nba_redistribute on late Outs, and for the
+    # no-props-regular rule in build_rows
+    if saved:
+        mins = saved.get("minutes") or {}
+    else:
+        try:
+            from sports.nba_minutes import recent_minutes
+            mins = recent_minutes(day, log=log) if not props_json else {}
+        except Exception as e:  # noqa: BLE001
+            log(f"  recent minutes unavailable ({e})")
+            mins = {}
+    rows, stats = build_rows(dk_rows, means, sims, seed, fallback, keep_no_props, mins)
 
     # ---- guard: every props line must belong to exactly one DK player on the right team (sports/proj_guard.py)
     from sports import proj_guard
@@ -636,24 +656,18 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
     quarantined = sorted(rep.quarantine_keys)
     if quarantined:
         means = {k: v for k, v in means.items() if k not in rep.quarantine_keys}
-        rows, stats = build_rows(dk_rows, means, sims, seed, fallback, keep_no_props)
+        rows, stats = build_rows(dk_rows, means, sims, seed, fallback, keep_no_props, mins)
         again = proj_guard.check_props(dk_rows, proj_guard.rows_to_dicts(HEADER, rows), means, book_means, kal_means, kal_teams, book_games, l10)
         again.quarantine = rep.quarantine + again.quarantine
         again.block = [b for b in rep.block if b["code"] == "join_broken"] + again.block
         rep = again
 
-    # recent ESPN minutes per player (blank if unavailable): input for sports.nba_redistribute on late Outs
-    if saved:
-        mins = saved.get("minutes") or {}
-    else:
-        from sports.nba_minutes import recent_minutes
-        mins = recent_minutes(day, log=log) if not props_json else {}
     for r in rows:
         r.append(mins.get(norm_name(r[0]), ""))
     stats["with_minutes"] = sum(1 for r in rows if r[-1] != "")
     info.update(stats)
     dropped = set(stats.get("no_props_dropped") or [])
-    if dropped:      # treated as out on purpose ($6K+ with no props): not a missed projection
+    if dropped:      # treated as out on purpose ($6K+ or a 26+ minute regular with no props): not a missed projection
         keep = [f for f in rep.flags if not (f["code"] == "unprojected" and f["msg"].split(" ($")[0] in dropped)]
         rep.info += [dict(f, code="no_props_out") for f in rep.flags if f not in keep]
         rep.flags = keep
@@ -675,7 +689,8 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
         raise proj_guard.GuardBlocked("; ".join(b["msg"] for b in rep.block[:3]))
     write_csv(out_path, rows)
     if stats.get("no_props_dropped"):
-        log(f"  no props at ${NO_PROPS_OUT_SALARY:,}+ (treated as out, not projected): {', '.join(stats['no_props_dropped'])}")
+        log(f"  no props at ${NO_PROPS_OUT_SALARY:,}+ or {NO_PROPS_OUT_MINUTES}+ recent minutes (treated as out, not projected): "
+            f"{', '.join(stats['no_props_dropped'])}")
     log(f"  {stats['players']} projected players ({stats['full']} full props, {stats['partial']} partial, {stats['fallback']} fallback) "
         f"of {stats['dk_rows']} DK rows; {stats['unmatched_props']} prop names unmatched -> {out_path}")
     if kal_extra:

@@ -46,6 +46,8 @@ jobs:
       - name: Run
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}     # a Showdown rebuild re-pulls that game's props (~6 credits)
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}     # phone alerts only: jobs/notify.py reads the ntfy topic from app_settings
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           CMD="${{ github.event.inputs.cmd }}"
           DATE="${{ github.event.inputs.date }}"

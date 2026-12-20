@@ -1,0 +1,616 @@
+# NBA late news 2026-12-18
+
+DK status changes for our slate (info-only; swaps are suggestions, untested).
+
+- 03:11 PM first snapshot: 422 players, 62 Out, 20 questionable
+- 05:20 PM De'Anthony Melton (GSW) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+  - re-projection: Brandon Williams +5.5, Malevy Leons +4.4, Graham Ike +4.0, Stephen Curry +3.9
+- 05:31 PM Collin Murray-Boyles (TOR) status: 'Q' -> ''
+- 05:31 PM Jamison Battle (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+  - re-projection: Malachi Smith +2.9, Kyle Anderson +2.0, Alijah Martin +1.8, RJ Barrett +1.7
+- 05:50 PM Egor Demin (BKN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+  - re-projection: Jordan Poole +2.2, Tyler Bilodeau +1.3, Mikel Brown Jr. +1.2, Josh Minott +1.2
+- 06:00 PM Anthony Davis (WAS) status: '' -> 'Q' (P(play) ~0.63)
+- 06:00 PM Alexandre Sarr (WAS) status: 'Q' -> ''
+- 06:00 PM Landry Shamet (NYK) status: '' -> 'OUT' **OUT** (P(play) ~0.05)
+  - re-projection: Tyler Kolek +4.0, Dalton Knecht +3.6, Tyler Nickel +2.7, James Wiseman +1.7
+- 06:11 PM Anthony Davis (WAS) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+- 06:11 PM Wendell Carter Jr. (ORL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Colin Castleton +4.9, Kevin Porter Jr. +3.5, Goga Bitadze +3.2, Nikola Vucevic +3.0
+  - re-projection: Felix Okpara +6.0, Will Riley +3.7, Khris Middleton +3.1, Trae Young +3.0
+- 06:20 PM Davion Mitchell (MIA) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+  - re-projection: Giannis Antetokounmpo +8.6, Dru Smith +7.1, Bobby Portis +6.2, Klay Thompson +5.9
+- 06:31 PM Stephen Curry (GSW) status: 'Q' -> ''
+- 06:31 PM Baylor Scheierman (BOS) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+  - re-projection: Devin Carter +3.1, Mike Conley +3.1, Ron Harper Jr. +2.4, Jordan Walsh +2.1
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 4 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 5 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 6 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 7 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 11 G: Davion Mitchell -> Kyshawn George ($6400, proj 37.0)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 06:40 PM Stephen Curry (GSW) starting: '' -> 'Starter'
+- 06:40 PM Yaxel Lendeborg (GSW) starting: '' -> 'Starter'
+- 06:40 PM RJ Barrett (TOR) starting: '' -> 'Starter'
+- 06:40 PM Immanuel Quickley (TOR) starting: '' -> 'Starter'
+- 06:40 PM Brandon Miller (CHA) starting: '' -> 'Starter'
+- 06:40 PM Trae Young (WAS) starting: '' -> 'Starter'
+- 06:40 PM Naz Reid (CHA) starting: '' -> 'Starter'
+- 06:40 PM Brandin Podziemski (GSW) starting: '' -> 'Starter'
+- 06:40 PM AJ Dybantsa (WAS) starting: '' -> 'Starter'
+- 06:40 PM Kyshawn George (WAS) starting: '' -> 'Starter'
+- 06:40 PM Jakob Poeltl (TOR) starting: '' -> 'Starter'
+- 06:40 PM Payton Pritchard (BOS) status: 'Q' -> ''
+- 06:40 PM Moussa Diabate (CHA) starting: '' -> 'Starter'
+- 06:40 PM Charles Bassey (GSW) starting: '' -> 'Starter'
+- 06:40 PM Grayson Allen (CHA) starting: '' -> 'Starter'
+- 06:40 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
+- 06:40 PM Jamal Shead (TOR) starting: '' -> 'Starter'
+- 06:40 PM Gui Santos (GSW) starting: '' -> 'Starter'
+- 06:40 PM Allen Graves (TOR) starting: '' -> 'Starter'
+- 06:40 PM Dennis Schroder (CHA) starting: '' -> 'Starter'
+- 06:40 PM Luke Kennard (PHX) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 06:40 PM Will Riley (WAS) starting: '' -> 'Starter'
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 4 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 5 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 6 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 7 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 11 G: Davion Mitchell -> Kyshawn George ($6400, proj 37.0)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 06:51 PM Shai Gilgeous-Alexander (OKC) starting: '' -> 'Starter'
+- 06:51 PM Karl-Anthony Towns (NYK) starting: '' -> 'Starter'
+- 06:51 PM Jalen Brunson (NYK) starting: '' -> 'Starter'
+- 06:51 PM Ajay Mitchell (OKC) starting: '' -> 'Starter'
+- 06:51 PM OG Anunoby (NYK) starting: '' -> 'Starter'
+- 06:51 PM Isaiah Hartenstein (OKC) starting: '' -> 'Starter'
+- 06:51 PM Josh Hart (NYK) starting: '' -> 'Starter'
+- 06:51 PM Mikal Bridges (NYK) starting: '' -> 'Starter'
+- 06:51 PM Jared McCain (OKC) starting: '' -> 'Starter'
+- 06:51 PM Kenrich Williams (OKC) starting: '' -> 'Starter'
+- 06:51 PM Steven Adams (HOU) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 06:51 PM Noa Essengue (CHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Clint Capela +2.0, Alperen Sengun +1.3, Bruce Thornton +1.3, Jae'Sean Tate +1.1
+  - re-projection: Dailyn Swain +2.2, Leonard Miller +1.5, Patrick Williams +1.2, Zach Collins +0.9
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 4 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 5 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 6 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 7 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 11 G: Davion Mitchell -> Kyshawn George ($6400, proj 37.0)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> game already locked
+    - lineup 2 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 3 PF: Anthony Davis -> game already locked
+    - lineup 4 PF: Anthony Davis -> game already locked
+    - lineup 5 PF: Anthony Davis -> game already locked
+    - lineup 6 PF: Anthony Davis -> game already locked
+    - lineup 7 PF: Anthony Davis -> game already locked
+    - lineup 8 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 8 F: Anthony Davis -> game already locked
+    - lineup 11 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 12 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 13 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 14 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 15 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+- 07:11 PM Julius Randle (BKN) starting: '' -> 'Starter'
+- 07:11 PM Desmond Bane (ORL) starting: '' -> 'Starter'
+- 07:11 PM Jalen Suggs (ORL) starting: '' -> 'Starter'
+- 07:11 PM Trey Murphy III (BKN) starting: '' -> 'Starter'
+- 07:11 PM Day'Ron Sharpe (BKN) starting: '' -> 'Starter'
+- 07:11 PM Isaiah Joe (DET) status: 'Q' -> ''
+- 07:11 PM Mikel Brown Jr. (BKN) starting: '' -> 'Starter'
+- 07:11 PM Goga Bitadze (ORL) starting: '' -> 'Starter'
+- 07:11 PM Tristan da Silva (ORL) starting: '' -> 'Starter'
+- 07:11 PM Danny Wolf (BKN) starting: '' -> 'Starter'
+- 07:11 PM Nikola Vucevic (ORL) starting: '' -> 'Starter'
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> game already locked
+    - lineup 2 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 3 PF: Anthony Davis -> game already locked
+    - lineup 4 PF: Anthony Davis -> game already locked
+    - lineup 5 PF: Anthony Davis -> game already locked
+    - lineup 6 PF: Anthony Davis -> game already locked
+    - lineup 7 PF: Anthony Davis -> game already locked
+    - lineup 8 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 8 F: Anthony Davis -> game already locked
+    - lineup 11 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 12 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 13 PG: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 14 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+    - lineup 15 G: Davion Mitchell -> Jalen Suggs ($6500, proj 34.9)
+- 07:21 PM Jayson Tatum (BOS) starting: '' -> 'Starter'
+- 07:21 PM Paul George (BOS) starting: '' -> 'Starter'
+- 07:21 PM Tyler Herro (MIL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 07:21 PM Keyonte George (UTA) starting: '' -> 'Starter'
+- 07:21 PM Derrick White (BOS) starting: '' -> 'Starter'
+- 07:21 PM Lauri Markkanen (UTA) starting: '' -> 'Starter'
+- 07:21 PM Ace Bailey (UTA) starting: '' -> 'Starter'
+- 07:21 PM Neemias Queta (BOS) starting: '' -> 'Starter'
+- 07:21 PM Jaxson Hayes (UTA) starting: '' -> 'Starter'
+- 07:21 PM Jordan Walsh (BOS) starting: '' -> 'Starter'
+- 07:21 PM Caris LeVert (MIL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+- 07:21 PM Isaiah Collier (UTA) starting: '' -> 'Starter'
+  - re-projection: Ryan Rollins +7.0, AJ Green +5.9, Kel'el Ware +4.9, Brayden Burries +4.6
+  - re-projection: Ryan Rollins +7.0, AJ Green +5.9, Kel'el Ware +4.9, Brayden Burries +4.6
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 07:31 PM Luka Doncic (LAL) status: 'Q' -> ''
+- 07:31 PM Donovan Mitchell (CLE) starting: '' -> 'Starter'
+- 07:31 PM James Harden (CLE) starting: '' -> 'Starter'
+- 07:31 PM Ausar Thompson (DET) starting: '' -> 'Starter'
+- 07:31 PM Evan Mobley (CLE) starting: '' -> 'Starter'
+- 07:31 PM Daniss Jenkins (DET) starting: '' -> 'Starter'
+- 07:31 PM Jarrett Allen (CLE) starting: '' -> 'Starter'
+- 07:31 PM Jalen Duren (DET) starting: '' -> 'Starter'
+- 07:31 PM John Collins (DET) starting: '' -> 'Starter'
+- 07:31 PM Duncan Robinson (DET) starting: '' -> 'Starter'
+- 07:31 PM Sam Merrill (CLE) starting: '' -> 'Starter'
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 07:41 PM Victor Wembanyama (SAS) starting: '' -> 'Starter'
+- 07:41 PM Luka Doncic (LAL) starting: '' -> 'Starter'
+- 07:41 PM Giannis Antetokounmpo (MIA) starting: '' -> 'Starter'
+- 07:41 PM Alperen Sengun (HOU) starting: '' -> 'Starter'
+- 07:41 PM Darius Acuff Jr. (SAC) starting: '' -> 'Starter'
+- 07:41 PM Austin Reaves (LAL) starting: '' -> 'Starter'
+- 07:41 PM Stephon Castle (SAS) starting: '' -> 'Starter'
+- 07:41 PM LaMelo Ball (MIN) starting: '' -> 'Starter'
+- 07:41 PM Cedric Coward (MEM) starting: '' -> 'Starter'
+- 07:41 PM Devin Booker (PHX) starting: '' -> 'Starter'
+- 07:41 PM Ayo Dosunmu (MIN) starting: '' -> 'Starter'
+- 07:41 PM Bam Adebayo (MIA) starting: '' -> 'Starter'
+- 07:41 PM Jaden McDaniels (MIN) starting: '' -> 'Starter'
+- 07:41 PM Walker Kessler (LAL) starting: '' -> 'Starter'
+- 07:41 PM Domantas Sabonis (SAC) starting: '' -> 'Starter'
+- 07:41 PM Kevin Durant (HOU) starting: '' -> 'Starter'
+- 07:41 PM Zion Williamson (NOP) starting: '' -> 'Starter'
+- 07:41 PM Amen Thompson (HOU) starting: '' -> 'Starter'
+- 07:41 PM Michael Porter Jr. (NOP) starting: '' -> 'Starter'
+- 07:41 PM Cam Spencer (MEM) starting: '' -> 'Starter'
+- 07:41 PM Brandon Ingram (LAC) starting: '' -> 'Starter'
+- 07:41 PM Darius Garland (LAC) starting: '' -> 'Starter'
+- 07:41 PM Dylan Harper (SAS) starting: '' -> 'Starter'
+- 07:41 PM Kel'el Ware (MIL) starting: '' -> 'Starter'
+- 07:41 PM Rudy Gobert (MIN) starting: '' -> 'Starter'
+- 07:41 PM Jonathan Kuminga (MIN) starting: '' -> 'Starter'
+- 07:41 PM Miles Bridges (PHX) starting: '' -> 'Starter'
+- 07:41 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
+- 07:41 PM Jabari Smith Jr. (HOU) starting: '' -> 'Starter'
+- 07:41 PM Ryan Rollins (MIL) starting: '' -> 'Starter'
+- 07:41 PM Zach LaVine (SAC) starting: '' -> 'Starter'
+- 07:41 PM Brayden Burries (MIL) starting: '' -> 'Starter'
+- 07:41 PM Fred VanVleet (HOU) starting: '' -> 'Starter'
+- 07:41 PM Devin Vassell (SAS) starting: '' -> 'Starter'
+- 07:41 PM Dillon Brooks (PHX) starting: '' -> 'Starter'
+- 07:41 PM De'Andre Hunter (SAC) starting: '' -> 'Starter'
+- 07:41 PM Dejounte Murray (PHX) starting: '' -> 'Starter'
+- 07:41 PM Jalen Green (NOP) starting: '' -> 'Starter'
+- 07:41 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
+- 07:41 PM Brook Lopez (LAC) starting: '' -> 'Starter'
+- 07:41 PM Kyle Kuzma (MIL) starting: '' -> 'Starter'
+- 07:41 PM Klay Thompson (MIA) starting: '' -> 'Starter'
+- 07:41 PM Zach Edey (MEM) starting: '' -> 'Starter'
+- 07:41 PM Kris Murray (MEM) starting: '' -> 'Starter'
+- 07:41 PM Precious Achiuwa (SAC) starting: '' -> 'Starter'
+- 07:41 PM Pelle Larsson (MIA) starting: '' -> 'Starter'
+- 07:41 PM Yves Missi (NOP) starting: '' -> 'Starter'
+- 07:41 PM Jaylen Wells (MEM) starting: '' -> 'Starter'
+- 07:41 PM Khaman Maluach (PHX) starting: '' -> 'Starter'
+- 07:41 PM Ousmane Dieng (MIL) starting: '' -> 'Starter'
+- 07:41 PM Jake LaRavia (LAL) starting: '' -> 'Starter'
+- 07:41 PM Isaiah Jackson (LAC) starting: '' -> 'Starter'
+- 07:41 PM Matisse Thybulle (LAL) starting: '' -> 'Starter'
+- 07:41 PM Kobe Sanders (LAC) starting: '' -> 'Starter'
+- 07:41 PM Dru Smith (MIA) starting: '' -> 'Starter'
+- 07:41 PM Quinten Post (MEM) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+  - re-projection: Isaiah Stewart +1.0, Zach Edey +0.7, Javon Small +0.6, Cedric Coward +0.5
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 07:51 PM Josh Giddey (CHI) starting: '' -> 'Starter'
+- 07:51 PM Norman Powell (CHI) starting: '' -> 'Starter'
+- 07:51 PM Matas Buzelis (CHI) starting: '' -> 'Starter'
+- 07:51 PM Jalen Smith (CHI) starting: '' -> 'Starter'
+- 07:51 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 08:00 PM Isaiah Joe (DET) starting: '' -> 'Starter'
+- 08:00 PM Jalen Duren (DET) status: '' -> 'Q' (P(play) ~0.80)
+- 08:00 PM Jalen Duren (DET) starting: 'Starter' -> ''
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 2 PG: Davion Mitchell -> game already locked
+    - lineup 3 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 4 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 5 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 6 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 7 PF: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 8 PG: Davion Mitchell -> game already locked
+    - lineup 8 F: Anthony Davis -> Julius Randle ($7600, proj 40.4)
+    - lineup 11 G: Davion Mitchell -> game already locked
+    - lineup 12 PG: Davion Mitchell -> game already locked
+    - lineup 13 PG: Davion Mitchell -> game already locked
+    - lineup 14 G: Davion Mitchell -> game already locked
+    - lineup 15 G: Davion Mitchell -> game already locked
+- 08:11 PM Ajay Mitchell (OKC) status: '' -> 'Q' (P(play) ~0.80)
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> game already locked
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> game already locked
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> game already locked
+    - lineup 12 PG: Davion Mitchell -> game already locked
+    - lineup 13 PG: Davion Mitchell -> game already locked
+    - lineup 14 G: Davion Mitchell -> game already locked
+    - lineup 15 G: Davion Mitchell -> game already locked
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 08:30 PM Isaiah Jackson (LAC) status: '' -> 'Q' (P(play) ~0.80)
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 08:41 PM Jakob Poeltl (TOR) status: '' -> 'OUT' **OUT** (P(play) ~0.26)
+- 08:41 PM Dillon Brooks (PHX) status: '' -> 'Q' (P(play) ~0.80)
+- 08:41 PM Tre Jones (CHI) status: '' -> 'Q' (P(play) ~0.80)
+  - re-projection: Collin Murray-Boyles +3.0, Nate Bittle +3.0, Malachi Smith +3.0, RJ Barrett +2.6
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> RJ Barrett ($7400, proj 41.8)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 08:51 PM Jakob Poeltl (TOR) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 08:51 PM Jaylin Williams (OKC) status: '' -> 'Q' (P(play) ~0.80)
+- 08:51 PM Matisse Thybulle (LAL) status: '' -> 'Q' (P(play) ~0.80)
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 09:01 PM Brandon Miller (CHA) status: '' -> 'Q' (P(play) ~0.80)
+- 09:01 PM Tre Jones (CHI) status: 'Q' -> ''
+- 09:01 PM Isaiah Jackson (LAC) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.26)
+  - re-projection: Baba Miller +4.0, Kobe Sanders +2.8, Keaton Wagler +2.1, Brook Lopez +1.6
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 09:11 PM Brandon Ingram (LAC) status: '' -> 'Q' (P(play) ~0.80)
+- 09:11 PM Dylan Harper (SAS) status: '' -> 'Q' (P(play) ~0.80)
+- 09:11 PM Neemias Queta (BOS) status: '' -> 'Q' (P(play) ~0.80)
+- 09:11 PM Isaiah Jackson (LAC) status: 'OUT' -> 'Q' (P(play) ~0.80)
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 09:20 PM Dillon Brooks (PHX) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.26)
+  - re-projection: Jamaree Bouyea +5.2, Rasheer Fleming +3.8, Ryan Dunn +3.4, Pat Spencer +3.4
+  - lineups holding an Out player: 15 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 1 F: Dillon Brooks -> Klay Thompson ($4800, proj 30.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 2 F: Dillon Brooks -> Klay Thompson ($4800, proj 30.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 F: Dillon Brooks -> Klay Thompson ($4800, proj 30.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 SF: Dillon Brooks -> Klay Thompson ($4800, proj 30.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 9 SF: Dillon Brooks -> Klay Thompson ($4800, proj 30.0)
+    - lineup 10 SF: Dillon Brooks -> Klay Thompson ($4800, proj 30.0)
+    - lineup 11 SF: Dillon Brooks -> Klay Thompson ($4800, proj 30.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 09:29 PM Brandon Miller (CHA) status: 'Q' -> ''
+- 09:29 PM Kon Knueppel (CHA) status: 'OUT' -> ''
+- 09:29 PM Coby White (CHA) status: 'OUT' -> ''
+- 09:29 PM Ajay Mitchell (OKC) status: 'Q' -> ''
+- 09:29 PM Chet Holmgren (OKC) status: 'OUT' -> ''
+- 09:29 PM Dillon Brooks (PHX) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 09:29 PM Alex Caruso (OKC) status: 'OUT' -> ''
+- 09:29 PM Jaylin Williams (OKC) status: 'Q' -> ''
+- 09:29 PM Jalen Williams (OKC) status: 'OUT' -> ''
+- 09:29 PM Cason Wallace (OKC) status: 'OUT' -> ''
+- 09:29 PM Thomas Sorber (OKC) status: 'OUT' -> ''
+  - lineups holding an Out player: 13 of 20
+    - lineup 1 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 2 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 3 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 4 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 5 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 6 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 7 PF: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 8 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 8 F: Anthony Davis -> Kel'el Ware ($6700, proj 41.0)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 13 PG: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 14 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+    - lineup 15 G: Davion Mitchell -> Trae Young ($6800, proj 40.0)
+- 09:41 PM Anthony Davis (WAS) status: 'OUT' -> ''
+- 09:41 PM Dylan Harper (SAS) status: 'Q' -> ''
+- 09:41 PM Landry Shamet (NYK) status: 'OUT' -> ''
+- 09:41 PM Miles McBride (NYK) status: 'OUT' -> ''
+- 09:41 PM Tristan Vukcevic (WAS) status: 'OUT' -> ''
+- 09:41 PM Mohamed Diawara (NYK) status: 'OUT' -> ''
+- 09:41 PM Jordan Clarkson (NYK) status: 'OUT' -> ''
+- 09:41 PM Justin Champagnie (WAS) status: 'OUT' -> ''
+- 09:41 PM Jamir Watkins (WAS) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+- 09:51 PM Brandon Ingram (LAC) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.26)
+  - re-projection: Keaton Wagler +6.3, Kobe Sanders +5.6, Baba Miller +4.2, Darius Garland +3.4
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+- 10:01 PM Scottie Barnes (TOR) status: 'OUT' -> ''
+- 10:01 PM Kawhi Leonard (TOR) status: 'OUT' -> ''
+- 10:01 PM Darryn Peterson (UTA) status: 'OUT' -> ''
+- 10:01 PM Jakob Poeltl (TOR) status: 'Q' -> ''
+- 10:01 PM Neemias Queta (BOS) status: 'Q' -> ''
+- 10:01 PM Jimmy Butler (GSW) status: 'OUT' -> ''
+- 10:01 PM De'Anthony Melton (GSW) status: 'OUT' -> ''
+- 10:01 PM Baylor Scheierman (BOS) status: 'OUT' -> ''
+- 10:01 PM Draymond Green (GSW) status: 'OUT' -> ''
+- 10:01 PM Jamison Battle (TOR) status: 'OUT' -> ''
+- 10:01 PM Josh Green (UTA) status: 'OUT' -> ''
+- 10:01 PM Trayce Jackson-Davis (TOR) status: 'OUT' -> ''
+- 10:01 PM Kevin McCullar Jr. (TOR) status: 'Q' -> ''
+- 10:01 PM Kristaps Porzingis (GSW) status: 'OUT' -> ''
+- 10:01 PM Moses Moody (GSW) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+- 10:11 PM Cade Cunningham (DET) status: 'OUT' -> ''
+- 10:11 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 10:11 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 10:11 PM Brandon Ingram (LAC) status: 'OUT' -> 'Q' (P(play) ~0.80)
+- 10:11 PM Jalen Duren (DET) status: 'Q' -> ''
+- 10:11 PM Wendell Carter Jr. (ORL) status: 'OUT' -> ''
+- 10:11 PM Paul Reed (DET) status: 'OUT' -> ''
+- 10:11 PM Nolan Traore (BKN) status: 'OUT' -> ''
+- 10:11 PM Javonte Green (DET) status: 'OUT' -> ''
+- 10:11 PM Egor Demin (BKN) status: 'OUT' -> ''
+- 10:11 PM Taurean Prince (DET) status: 'OUT' -> ''
+- 10:11 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 10:11 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 10:11 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 10:11 PM Nae'Qwan Tomlin (CLE) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+- 10:30 PM Cameron Boozer (MEM) status: 'OUT' -> ''
+- 10:30 PM Ty Jerome (MEM) status: 'OUT' -> ''
+- 10:30 PM Dillon Brooks (PHX) status: 'Q' -> ''
+- 10:30 PM Steven Adams (HOU) status: 'OUT' -> ''
+- 10:30 PM Quinten Post (MEM) status: 'OUT' -> ''
+- 10:30 PM Gregory Jackson (MEM) status: 'OUT' -> ''
+- 10:30 PM Karim Lopez (MEM) status: 'OUT' -> ''
+- 10:30 PM Richie Saunders (MEM) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 8 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 11 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 12 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 13 PG: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 14 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+    - lineup 15 G: Davion Mitchell -> Ryan Rollins ($5900, proj 38.7)
+- 10:40 PM Anthony Edwards (MIN) status: 'OUT' -> ''
+- 10:40 PM Tyler Herro (MIL) status: 'OUT' -> ''
+- 10:40 PM Brandon Ingram (LAC) status: 'Q' -> ''
+- 10:40 PM Davion Mitchell (MIA) status: 'OUT' -> ''
+- 10:40 PM De'Aaron Fox (SAS) status: 'OUT' -> ''
+- 10:40 PM Terrence Shannon Jr. (MIN) status: 'OUT' -> ''
+- 10:40 PM Caleb Wilson (CHI) status: 'OUT' -> ''
+- 10:40 PM Jalen Duren (DET) status: '' -> 'Q' (P(play) ~0.80)
+- 10:40 PM Jaime Jaquez Jr. (MIL) status: 'OUT' -> ''
+- 10:40 PM Keegan Murray (SAC) status: 'OUT' -> ''
+- 10:40 PM Collin Gillespie (PHX) status: 'OUT' -> ''
+- 10:40 PM Aaron Gordon (LAC) status: 'OUT' -> ''
+- 10:40 PM Myles Turner (MIL) status: 'OUT' -> ''
+- 10:40 PM Joan Beringer (MIN) status: 'OUT' -> ''
+- 10:40 PM Keldon Johnson (SAS) status: 'OUT' -> ''
+- 10:40 PM Nate Ament (MIL) status: 'OUT' -> ''
+- 10:40 PM Mark Williams (PHX) status: 'OUT' -> ''
+- 10:40 PM Isaiah Jackson (LAC) status: 'Q' -> ''
+- 10:40 PM Matisse Thybulle (LAL) status: 'Q' -> ''
+- 10:40 PM Caris LeVert (MIL) status: 'OUT' -> ''
+- 10:40 PM Luke Kennard (PHX) status: 'OUT' -> ''
+- 10:40 PM Andrew Wiggins (MIA) status: 'OUT' -> ''
+- 10:40 PM Bradley Beal (LAC) status: 'OUT' -> ''
+- 10:40 PM Zeke Nnaji (LAC) status: 'OUT' -> ''
+- 10:40 PM Noa Essengue (CHI) status: 'OUT' -> ''
+- 10:40 PM Bennedict Mathurin (NOP) status: 'OUT' -> ''
+- 10:40 PM Karlo Matkovic (NOP) status: 'OUT' -> ''
+- 10:40 PM Koa Peat (PHX) status: 'OUT' -> ''
+- 10:40 PM AJ Johnson (NOP) status: 'Q' -> ''
+- 10:40 PM Bronny James (LAL) status: 'OUT' -> ''
+- 10:40 PM Jayden Quaintance (SAS) status: 'OUT' -> ''
+- 10:40 PM Donte DiVincenzo (MIN) status: 'OUT' -> ''
+- 10:40 PM Jordan Miller (LAC) status: 'OUT' -> ''
+- 10:40 PM Ben Simmons (SAC) status: 'OUT' -> ''
+- 10:51 PM Jalen Duren (DET) status: 'Q' -> ''

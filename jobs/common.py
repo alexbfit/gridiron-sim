@@ -90,6 +90,14 @@ def get_client(need_write: bool = False):
     return create_client(url, key)
 
 
+FETCH_TRIES, FETCH_WAIT = 3, 2.0
+
+
+def _sleep(sec):
+    import time
+    time.sleep(sec)
+
+
 def fetch_all(query, order: str | list[str] = "id", page: int = 1000) -> list[dict]:
     """Page through a PostgREST query (default cap is 1000 rows).
     `order` MUST make row order deterministic (primary key columns) — without it
@@ -98,7 +106,15 @@ def fetch_all(query, order: str | list[str] = "id", page: int = 1000) -> list[di
         query = query.order(col)
     out, start = [], 0
     while True:
-        res = query.range(start, start + page - 1).execute()
+        for attempt in range(FETCH_TRIES):
+            try:
+                res = query.range(start, start + page - 1).execute()
+                break
+            except Exception as e:       # statement timeout (8 s on the API role), 5xx, dropped connection
+                if attempt == FETCH_TRIES - 1:
+                    raise
+                print(f"  read failed ({str(e)[:120]}), retry {attempt + 1}/{FETCH_TRIES - 1}", file=sys.stderr)
+                _sleep(FETCH_WAIT * (attempt + 1))
         rows = res.data or []
         out.extend(rows)
         if len(rows) < page:

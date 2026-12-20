@@ -1,0 +1,41 @@
+3 7 {'_real': 0.171, 'old_heur': 0.316, 'f100_shipped': 0.173, 'f100_2425': 0.154, 'blend_shipped': 0.213, 'blend_2425': 0.202, 'real_own': 0.263}
+3 11 {'_real': 0.206, 'old_heur': 0.377, 'f100_shipped': 0.203, 'f100_2425': 0.204, 'blend_shipped': 0.262, 'blend_2425': 0.264, 'real_own': 0.311}
+3 13 {'_real': 0.205, 'old_heur': 0.392, 'f100_shipped': 0.196, 'f100_2425': 0.187, 'blend_shipped': 0.252, 'blend_2425': 0.242, 'real_own': 0.319}
+4 11 {'_real': 0.114, 'old_heur': 0.311, 'f100_shipped': 0.076, 'f100_2425': 0.087, 'blend_shipped': 0.114, 'blend_2425': 0.144, 'real_own': 0.129}
+4 7 {'_real': 0.075, 'old_heur': 0.302, 'f100_shipped': 0.076, 'f100_2425': 0.078, 'blend_shipped': 0.121, 'blend_2425': 0.14, 'real_own': 0.079}
+4 13 {'_real': 0.064, 'old_heur': 0.267, 'f100_shipped': 0.065, 'f100_2425': 0.079, 'blend_shipped': 0.103, 'blend_2425': 0.139, 'real_own': 0.085}
+5 11 {'_real': 0.144, 'old_heur': 0.411, 'f100_shipped': 0.099, 'f100_2425': 0.124, 'blend_shipped': 0.195, 'blend_2425': 0.238, 'real_own': 0.164}
+5 7 {'_real': 0.127, 'old_heur': 0.425, 'f100_shipped': 0.088, 'f100_2425': 0.107, 'blend_shipped': 0.173, 'blend_2425': 0.195, 'real_own': 0.149}
+5 13 {'_real': 0.135, 'old_heur': 0.41, 'f100_shipped': 0.107, 'f100_2425': 0.127, 'blend_shipped': 0.21, 'blend_2425': 0.24, 'real_own': 0.153}
+6 11 {'_real': 0.452, 'old_heur': 0.273, 'f100_shipped': 0.057, 'f100_2425': 0.07, 'blend_shipped': 0.15, 'blend_2425': 0.177, 'real_own': 0.533}
+6 7 {'_real': 0.386, 'old_heur': 0.285, 'f100_shipped': 0.064, 'f100_2425': 0.076, 'blend_shipped': 0.139, 'blend_2425': 0.164, 'real_own': 0.48}
+6 13 {'_real': 0.53, 'old_heur': 0.356, 'f100_shipped': 0.088, 'f100_2425': 0.1, 'blend_shipped': 0.217, 'blend_2425': 0.248, 'real_own': 0.63}
+7 11 {'_real': 0.357, 'old_heur': 0.413, 'f100_shipped': 0.105, 'f100_2425': 0.13, 'blend_shipped': 0.154, 'blend_2425': 0.202, 'real_own': 0.366}
+7 13 {'_real': 0.276, 'old_heur': 0.429, 'f100_shipped': 0.095, 'f100_2425': 0.126, 'blend_shipped': 0.138, 'blend_2425': 0.168, 'real_own': 0.299}
+7 7 {'_real': 0.343, 'old_heur': 0.459, 'f100_shipped': 0.109, 'f100_2425': 0.139, 'blend_shipped': 0.172, 'blend_2425': 0.214, 'real_own': 0.36}
+8 11 {'_real': 0.089, 'old_heur': 0.385, 'f100_shipped': 0.082, 'f100_2425': 0.102, 'blend_shipped': 0.158, 'blend_2425': 0.168, 'real_own': 0.118}
+8 7 {'_real': 0.081, 'old_heur': 0.355, 'f100_shipped': 0.078, 'f100_2425': 0.085, 'blend_shipped': 0.14, 'blend_2425': 0.163, 'real_own': 0.113}
+8 13 {'_real': 0.081, 'old_heur': 0.388, 'f100_shipped': 0.082, 'f100_2425': 0.091, 'blend_shipped': 0.148, 'blend_2425': 0.162, 'real_own': 0.106}
+9 11 {'_real': 0.124, 'old_heur': 0.43, 'f100_shipped': 0.159, 'f100_2425': 0.217, 'blend_shipped': 0.2, 'blend_2425': 0.218, 'real_own': 0.199}
+9 7 {'_real': 0.065, 'old_heur': 0.374, 'f100_shipped': 0.072, 'f100_2425': 0.1, 'blend_shipped': 0.115, 'blend_2425': 0.162, 'real_own': 0.084}
+9 13 {'_real': 0.045, 'old_heur': 0.299, 'f100_shipped': 0.068, 'f100_2425': 0.091, 'blend_shipped': 0.121, 'blend_2425': 0.139, 'real_own': 0.091}
+10 7 {'_real': 0.051, 'old_heur': 0.317, 'f100_shipped': 0.07, 'f100_2425': 0.08, 'blend_shipped': 0.11, 'blend_2425': 0.135, 'real_own': 0.074}
+10 11 {'_real': 0.05, 'old_heur': 0.359, 'f100_shipped': 0.046, 'f100_2425': 0.065, 'blend_shipped': 0.107, 'blend_2425': 0.14, 'real_own': 0.064}
+10 13 {'_real': 0.073, 'old_heur': 0.347, 'f100_shipped': 0.077, 'f100_2425': 0.087, 'blend_shipped': 0.126, 'blend_2425': 0.147, 'real_own': 0.075}
+11 7 {'_real': 0.223, 'old_heur': 0.75, 'f100_shipped': 0.08, 'f100_2425': 0.078, 'blend_shipped': 0.408, 'blend_2425': 0.487, 'real_own': 0.273}
+11 11 {'_real': 0.218, 'old_heur': 0.732, 'f100_shipped': 0.08, 'f100_2425': 0.082, 'blend_shipped': 0.381, 'blend_2425': 0.464, 'real_own': 0.27}
+11 13 {'_real': 0.242, 'old_heur': 0.751, 'f100_shipped': 0.087, 'f100_2425': 0.093, 'blend_shipped': 0.377, 'blend_2425': 0.483, 'real_own': 0.291}
+12 7 {'_real': 1.114, 'old_heur': 1.107, 'f100_shipped': 0.053, 'f100_2425': 0.072, 'blend_shipped': 1.105, 'blend_2425': 1.139, 'real_own': 1.109}
+12 11 {'_real': 0.936, 'old_heur': 1.15, 'f100_shipped': 0.075, 'f100_2425': 0.073, 'blend_shipped': 0.996, 'blend_2425': 1.044, 'real_own': 0.969}
+12 13 {'_real': 0.997, 'old_heur': 1.111, 'f100_shipped': 0.056, 'f100_2425': 0.074, 'blend_shipped': 1.067, 'blend_2425': 1.104, 'real_own': 1.006}
+13 7 {'_real': 0.168, 'old_heur': 0.615, 'f100_shipped': 0.12, 'f100_2425': 0.119, 'blend_shipped': 0.399, 'blend_2425': 0.423, 'real_own': 0.244}
+13 11 {'_real': 0.169, 'old_heur': 0.645, 'f100_shipped': 0.107, 'f100_2425': 0.101, 'blend_shipped': 0.416, 'blend_2425': 0.439, 'real_own': 0.226}
+13 13 {'_real': 0.152, 'old_heur': 0.698, 'f100_shipped': 0.132, 'f100_2425': 0.122, 'blend_shipped': 0.399, 'blend_2425': 0.431, 'real_own': 0.215}
+variant                model/real (sum over weeks) p_top1pct   p_top01   p_top10   p_first   e_prize   | geo-mean per week: top1% top0.1%  | sd log ratio
+old_heur                                                1.95      1.92      1.56      1.03      1.33   |   2.16 2.60  | 0.38 0.68
+f100_shipped                                            0.65      0.37      0.14      0.05      0.12   |   0.75 0.51  | 0.54 0.93
+f100_2425                                               0.70      0.42      0.17      0.06      0.15   |   0.81 0.59  | 0.54 0.92
+blend_shipped                                           1.18      1.11      0.91      0.71      0.83   |   1.24 1.26  | 0.29 0.58
+blend_2425                                              1.29      1.23      1.09      0.88      1.00   |   1.36 1.45  | 0.28 0.58
+real_own                                                1.11      1.16      1.19      1.11      1.17   |   1.14 1.25  | 0.07 0.16
+real-field expected per 20 entries per week: {'p_top1pct': 1.0094, 'p_top01': 0.2562, 'p_top10': 0.059, 'p_first': 0.0173, 'e_prize': 1633.9036, 'finish_pct': 11.7173}

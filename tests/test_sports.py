@@ -412,6 +412,26 @@ def test_props_nba_expensive_player_without_props_is_treated_as_out():
     assert st["fallback"] == 5
 
 
+def test_props_nba_regular_without_props_is_treated_as_out():
+    """A cheap no-props player who averages 26+ recent minutes on a propped team is out (Hachimura 12/17); a bench player,
+    a team with no props posted, and a keep_no_props starter keep the fallback."""
+    from sports import props_nba as pn
+    gi = "AAA@BBB 12/17/2026 07:00PM ET"
+    mk = lambda n, t, sal: {"Name": n, "TeamAbbrev": t, "Salary": str(sal), "Game Info": gi, "Roster Position": "SF/F/UTIL"}
+    dk = [mk("Star Propped", "AAA", 9000), mk("Regular Noline", "AAA", 5500), mk("Bench Noline", "AAA", 3600),
+          mk("Kept Regular", "AAA", 4700), mk("Other Regular", "BBB", 5000)]
+    fb = {pn.norm_name(r["Name"]): 20.0 for r in dk}
+    mins = {pn.norm_name("Regular Noline"): 30.4, pn.norm_name("Bench Noline"): 18.0, pn.norm_name("Kept Regular"): 27.0,
+            pn.norm_name("Other Regular"): 31.0}
+    rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb,
+                             keep_no_props={pn.norm_name("Kept Regular")}, minutes=mins)
+    names = [r[0] for r in rows]
+    assert st["no_props_dropped"] == ["Regular Noline"] and "Regular Noline" not in names
+    assert {"Bench Noline", "Kept Regular", "Other Regular"} <= set(names)
+    rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb)   # no minutes: old rule only
+    assert not st["no_props_dropped"]
+
+
 def test_props_nba_loose_name_match_needs_agreeing_first_names():
     # Kalshi lists every game of the day, so props for a player who is not in the DK file must not land on a DK player
     # who merely shares his initial and last name (Aaron -> Andrew Wiggins, Keyonte -> Kyshawn George, 12/12-12/16).

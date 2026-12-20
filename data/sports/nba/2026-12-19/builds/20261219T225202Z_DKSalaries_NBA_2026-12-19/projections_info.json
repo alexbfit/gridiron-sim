@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-19",
+ "games": 4,
+ "sources": [
+  "odds api 4 games / 24 credits (54 players)",
+  "kalshi (53 players)"
+ ],
+ "odds_api": {
+  "events": 4,
+  "credits": 24,
+  "remaining": "7645",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (330 players available)",
+ "players": 97,
+ "full": 0,
+ "partial": 55,
+ "fallback": 42,
+ "dk_rows": 143,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Luka Doncic"
+ ],
+ "with_minutes": 97,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 44,
+  "mean_abs_diff": 0.02
+ }
+}

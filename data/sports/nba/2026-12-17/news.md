@@ -1,0 +1,605 @@
+# NBA late news 2026-12-17
+
+DK status changes for our slate (info-only; swaps are suggestions, untested).
+
+- 03:01 PM first snapshot: 107 players, 23 Out, 10 questionable
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 29.1)
+- 05:20 PM Aaron Gordon (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.12)
+- 05:20 PM Jabari Walker (PHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+- 05:20 PM Zeke Nnaji (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.12)
+  - re-projection: Justin Edwards +1.6, Caleb Love +1.3, Labaron Philon Jr. +1.2, Adem Bona +1.2
+  - re-projection: Trevon Brazile +16.2, Marvin Bagley III +12.1, Julian Strawther +10.4, Ryan Nembhard +9.6
+  - re-projection: Trevon Brazile +16.2, Marvin Bagley III +12.1, Julian Strawther +10.4, Ryan Nembhard +9.6
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+- 05:31 PM Jrue Holiday (POR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+- 05:31 PM Labaron Philon Jr. (PHI) status: 'Q' -> ''
+  - re-projection: Robert Williams +0.0
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+- 05:41 PM Sergio de Larrea (DAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 05:41 PM Tobi Lawal (DAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+- 05:51 PM T.J. McConnell (IND) status: 'Q' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 2 PF: Rui Hachimura -> Naji Marshall ($4300, proj 23.6)
+    - lineup 10 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 11 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 13 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 14 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+    - lineup 15 F: Rui Hachimura -> Trevon Brazile ($3300, proj 36.2)
+- 06:31 PM Jaylen Brown (PHI) status: 'Q' -> ''
+- 06:31 PM Dean Wade (PHI) status: 'Q' -> ''
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 06:41 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 06:41 PM Deni Avdija (POR) starting: '' -> 'Starter'
+- 06:41 PM Joel Embiid (PHI) starting: '' -> 'Starter'
+- 06:41 PM Tyrese Maxey (PHI) starting: '' -> 'Starter'
+- 06:41 PM Pascal Siakam (IND) starting: '' -> 'Starter'
+- 06:41 PM LeBron James (PHI) starting: '' -> 'Starter'
+- 06:41 PM Jaylen Brown (PHI) starting: '' -> 'Starter'
+- 06:41 PM Donovan Clingan (POR) starting: '' -> 'Starter'
+- 06:41 PM Ja Morant (POR) starting: '' -> 'Starter'
+- 06:41 PM Ivica Zubac (IND) starting: '' -> 'Starter'
+- 06:41 PM Andrew Nembhard (IND) starting: '' -> 'Starter'
+- 06:41 PM VJ Edgecombe (PHI) starting: '' -> 'Starter'
+- 06:41 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 06:41 PM Toumani Camara (POR) starting: '' -> 'Starter'
+- 06:41 PM Aaron Nesmith (IND) starting: '' -> 'Starter'
+- 06:41 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+- 06:41 PM Zaccharie Risacher (DAL) starting: '' -> 'Starter'
+- 06:41 PM Jayson Kent (POR) starting: '' -> 'Starter'
+- 06:41 PM Morez Johnson (DAL) starting: '' -> 'Starter'
+- 06:41 PM Braden Smith (IND) starting: '' -> 'Starter'
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Zuby Ejiofor ($4000, proj 14.9)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 08:40 PM Nikola Jokic (DEN) starting: '' -> 'Starter'
+- 08:40 PM Jamal Murray (DEN) starting: '' -> 'Starter'
+- 08:40 PM Christian Braun (DEN) starting: '' -> 'Starter'
+- 08:40 PM Cameron Johnson (DEN) starting: '' -> 'Starter'
+- 08:40 PM Trevon Brazile (DEN) starting: '' -> 'Starter'
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 08:50 PM Dyson Daniels (ATL) starting: '' -> 'Starter'
+- 08:50 PM Nickeil Alexander-Walker (ATL) starting: '' -> 'Starter'
+- 08:50 PM Onyeka Okongwu (ATL) starting: '' -> 'Starter'
+- 08:50 PM Kingston Flemings (ATL) starting: '' -> 'Starter'
+- 08:50 PM Luguentz Dort (ATL) starting: '' -> 'Starter'
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> game already locked
+    - lineup 2 PF: Rui Hachimura -> game already locked
+    - lineup 4 PF: Rui Hachimura -> game already locked
+    - lineup 5 PF: Rui Hachimura -> game already locked
+    - lineup 5 F: Derrick Jones Jr. -> game already locked
+    - lineup 6 PF: Rui Hachimura -> game already locked
+    - lineup 7 PF: Rui Hachimura -> game already locked
+    - lineup 9 PF: Rui Hachimura -> game already locked
+    - lineup 20 F: Derrick Jones Jr. -> game already locked
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> game already locked
+    - lineup 2 PF: Rui Hachimura -> game already locked
+    - lineup 4 PF: Rui Hachimura -> game already locked
+    - lineup 5 PF: Rui Hachimura -> game already locked
+    - lineup 5 F: Derrick Jones Jr. -> game already locked
+    - lineup 6 PF: Rui Hachimura -> game already locked
+    - lineup 7 PF: Rui Hachimura -> game already locked
+    - lineup 9 PF: Rui Hachimura -> game already locked
+    - lineup 20 F: Derrick Jones Jr. -> game already locked
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 09:30 PM PJ Washington (DAL) status: 'OUT' -> ''
+- 09:30 PM Jett Howard (DAL) status: 'OUT' -> ''
+- 09:30 PM Ariel Hukporti (PHI) status: 'OUT' -> ''
+- 09:30 PM Tarik Biberovic (DAL) status: 'OUT' -> ''
+- 09:30 PM Dereck Lively II (DAL) status: 'OUT' -> ''
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 09:37 PM Tyrese Haliburton (IND) status: 'OUT' -> ''
+- 09:37 PM Kyrie Irving (DAL) status: 'OUT' -> ''
+- 09:37 PM Damian Lillard (POR) status: 'OUT' -> ''
+- 09:37 PM Jrue Holiday (POR) status: 'OUT' -> ''
+- 09:37 PM Sergio de Larrea (DAL) status: 'OUT' -> ''
+- 09:37 PM Jabari Walker (PHI) status: 'OUT' -> ''
+- 09:37 PM Quenton Jackson (IND) status: 'OUT' -> ''
+- 09:37 PM Yang Hansen (POR) status: 'OUT' -> ''
+- 09:37 PM Tobi Lawal (DAL) status: 'OUT' -> ''
+- 09:37 PM Vit Krejci (POR) status: 'OUT' -> ''
+- 09:37 PM Ben Sheppard (IND) status: 'OUT' -> ''
+- 09:37 PM Johnny Furphy (IND) status: 'OUT' -> ''
+- 09:37 PM Shaedon Sharpe (POR) status: 'OUT' -> ''
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 10:31 PM Aaron Wiggins (ATL) status: '' -> 'OUT' **OUT** (P(play) ~0.26)
+  - re-projection: Corey Kispert +4.5, Kingston Flemings +3.5, RayJ Dennis +2.9, Nickeil Alexander-Walker +2.6
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: Aaron Wiggins -> Christian Braun ($5200, proj 30.2)
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 15 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 16 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 17 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 18 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 G: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: Aaron Wiggins -> Christian Braun ($5200, proj 30.2)
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 15 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 16 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 17 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 18 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 G: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: Aaron Wiggins -> Christian Braun ($5200, proj 30.2)
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 15 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 16 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 17 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 18 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 G: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: Aaron Wiggins -> Christian Braun ($5200, proj 30.2)
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 15 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 16 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 17 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 18 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 G: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: Aaron Wiggins -> Christian Braun ($5200, proj 30.2)
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 15 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 16 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 17 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 18 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 G: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 11:20 PM Kyrie Irving (DAL) status: '' -> 'Q' (P(play) ~0.80)
+- 11:20 PM Sergio de Larrea (DAL) status: '' -> 'Q' (P(play) ~0.80)
+- 11:20 PM Jabari Walker (PHI) status: '' -> 'Q' (P(play) ~0.80)
+- 11:20 PM Tobi Lawal (DAL) status: '' -> 'Q' (P(play) ~0.80)
+- 11:20 PM Jett Howard (DAL) status: '' -> 'Q' (P(play) ~0.80)
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: Aaron Wiggins -> Christian Braun ($5200, proj 30.2)
+    - lineup 1 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 2 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 4 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 5 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 6 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 7 PF: Rui Hachimura -> Trevon Brazile ($3300, proj 33.8)
+    - lineup 9 PF: Rui Hachimura -> Morez Johnson ($3700, proj 23.5)
+    - lineup 15 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 16 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 17 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 18 PG: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 G: Aaron Wiggins -> Kingston Flemings ($5200, proj 33.9)
+    - lineup 20 F: Derrick Jones Jr. -> Trevon Brazile ($3300, proj 33.8)
+- 03:46 AM Jalen Johnson (ATL) status: 'OUT' -> ''
+- 03:46 AM Kyrie Irving (DAL) status: 'Q' -> ''
+- 03:46 AM Aaron Wiggins (ATL) status: 'OUT' -> ''
+- 03:46 AM Rui Hachimura (DEN) status: 'OUT' -> ''
+- 03:46 AM CJ McCollum (ATL) status: 'OUT' -> ''
+- 03:46 AM Aaron Gordon (DEN) status: 'OUT' -> ''
+- 03:46 AM Derrick Jones Jr. (DEN) status: 'OUT' -> ''
+- 03:46 AM Sergio de Larrea (DAL) status: 'Q' -> ''
+- 03:46 AM Jabari Walker (PHI) status: 'Q' -> ''
+- 03:46 AM Kris Dunn (DEN) status: 'OUT' -> ''
+- 03:46 AM Spencer Jones (DEN) status: 'OUT' -> ''
+- 03:46 AM Tobi Lawal (DAL) status: 'Q' -> ''
+- 03:46 AM Jett Howard (DAL) status: 'Q' -> ''
+- 03:46 AM Zeke Nnaji (DEN) status: 'OUT' -> ''
+- 03:46 AM Asa Newell (ATL) status: 'OUT' -> ''
+- 03:46 AM Mouhamed Gueye (ATL) status: 'OUT' -> ''
+- 03:46 AM Henri Veesaar (ATL) status: 'OUT' -> ''

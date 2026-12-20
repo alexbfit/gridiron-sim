@@ -77,7 +77,10 @@ def event_date(event_ticker: str) -> dt.date | None:
     m = re.search(r"-(\d{2})([A-Z]{3})(\d{2})", event_ticker)
     if not m:
         return None
-    return dt.date(2000 + int(m.group(1)), MONTHS[m.group(2)], int(m.group(3)))
+    try:                                     # "-26ABC40" in some other ticker shape is not a date: skip it, don't crash the pull
+        return dt.date(2000 + int(m.group(1)), MONTHS[m.group(2)], int(m.group(3)))
+    except (KeyError, ValueError):
+        return None
 
 
 # Team codes Kalshi uses in tickers ("KXNBAPTS-26DEC16LALMIN-LALLDONCIC77-70": event LAL vs MIN, player on LAL;

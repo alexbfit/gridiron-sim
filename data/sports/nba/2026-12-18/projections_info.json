@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-18",
+ "games": 12,
+ "sources": [
+  "odds api 12 games / 72 credits (169 players)",
+  "kalshi (163 players)"
+ ],
+ "odds_api": {
+  "events": 12,
+  "credits": 72,
+  "remaining": "7810",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (362 players available)",
+ "players": 301,
+ "full": 0,
+ "partial": 173,
+ "fallback": 128,
+ "dk_rows": 422,
+ "unmatched_props": 1,
+ "no_props_dropped": [
+  "Scottie Barnes",
+  "Coby White"
+ ],
+ "with_minutes": 300,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 1
+ },
+ "dd_check": {
+  "n": 148,
+  "mean_abs_diff": 0.023
+ }
+}

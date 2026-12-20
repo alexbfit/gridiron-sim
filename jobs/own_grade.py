@@ -3,7 +3,8 @@
     python jobs/own_grade.py --proj research/live/wk15/main_own.csv --standings contest-standings-123.zip [--log own_grades.csv]
 
 Real ownership = %Drafted summed over roster slots per player (the export's right-hand columns). Reports MAE, bias and
-correlation for own_used (what the build used) and own_h2 (jobs/ownership.py), overall and by position, on the players
+correlation for own_used (what the build used), own_h2 (jobs/ownership.py) and the per-room columns (own_se, own_3max,
+own_20max, own_150max: grade a room's standings against the column for its kind), overall and by position, on the players
 the standings list. With --log, appends one row per model to a CSV so the weekly trend is kept (roadmap Q534)."""
 import argparse
 import csv
@@ -41,10 +42,15 @@ def real_own(path):
     return out
 
 
+def own_cols(proj_rows):
+    """own_used, own_h2 and any per-room columns (own_se, own_3max, ...) the file carries."""
+    return [c for c in (proj_rows[0] if proj_rows else {}) if c.startswith("own_")]
+
+
 def grade(proj_rows, real):
     m = [(r, real[norm_name(r["player_name"])]) for r in proj_rows if norm_name(r["player_name"]) in real]
     res = {}
-    for col in ("own_used", "own_h2"):
+    for col in own_cols(proj_rows):
         for pos in ("ALL", "QB", "RB", "WR", "TE", "DST"):
             sel = [(float(r[col]), a) for r, a in m if pos == "ALL" or r["position"] == pos]
             if len(sel) < 3:
@@ -73,7 +79,7 @@ def main():
             w = csv.writer(f)
             if new:
                 w.writerow(["slate_key", "standings", "model", "n", "mae", "bias", "corr"])
-            for col in ("own_used", "own_h2"):
+            for col in own_cols(proj_rows):
                 v = res.get((col, "ALL"))
                 if v:
                     w.writerow([slate, os.path.basename(args.standings), col, v["n"], round(v["mae"], 3), round(v["bias"], 3), round(v["corr"], 3)])

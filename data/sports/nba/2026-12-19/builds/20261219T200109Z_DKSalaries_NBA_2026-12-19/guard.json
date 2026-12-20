@@ -1,0 +1,13 @@
+{
+ "kind": "props",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [],
+ "info": [
+  {
+   "code": "no_props_out",
+   "msg": "Quentin Grimes ($6100, LAL) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  }
+ ]
+}

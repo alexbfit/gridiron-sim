@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "built_at": "2026-12-15T06:27:46.602505+00:00",
+ "built_at": "2026-12-18T10:01:52.563506+00:00",
  "source": "claude/gpp",
  "weeks": [
   {
@@ -2280,10 +2280,119 @@
     ]
    },
    "recap": "recap_2026_wk14.md"
+  },
+  {
+   "season": 2026,
+   "week": 15,
+   "slate_key": "DK-2026-15-sdsflac",
+   "site": "DK",
+   "scored_at": "2026-12-18T10:01:43.604647+00:00",
+   "lineups": {
+    "n": null,
+    "avg_pts": null,
+    "best_pts": null,
+    "avg_proj": null,
+    "beat_pct": null,
+    "best_beat_pct": null,
+    "sim_pct": null,
+    "best_rank": null,
+    "entries": null,
+    "field_median_pts": null,
+    "top1_lineups": null,
+    "cash_pct": null,
+    "real_roi": null,
+    "avg_vs_field_median": null
+   },
+   "flashback": {
+    "present": false,
+    "consensus_roi": null,
+    "field_mean_roi": null,
+    "field_median_roi": null,
+    "field_p90_roi": null,
+    "beats_pct": null,
+    "consensus_cash": null,
+    "consensus_top1": null,
+    "model_roi": null,
+    "model_beats_pct": null,
+    "model_top1": null,
+    "fee": null,
+    "payout": null,
+    "sims": null
+   },
+   "dupes": null,
+   "real_money": null,
+   "accuracy": {
+    "n": 11,
+    "r": 0.869,
+    "mae": 4.78,
+    "bias": -2.43,
+    "coverage": {
+     "p10": 0.0,
+     "p90": 1.0
+    },
+    "actual_source": "stats"
+   },
+   "news": null,
+   "what_won": null,
+   "misses": {
+    "over": [
+     {
+      "player": "Ladd McConkey",
+      "pos": "WR",
+      "team": "LAC",
+      "proj": 11.66,
+      "actual": 5.3,
+      "diff": -6.36
+     },
+     {
+      "player": "Deebo Samuel Sr.",
+      "pos": "WR",
+      "team": "SF",
+      "proj": 11.08,
+      "actual": 9.5,
+      "diff": -1.58
+     },
+     {
+      "player": "Omarion Hampton",
+      "pos": "RB",
+      "team": "LAC",
+      "proj": 11.11,
+      "actual": 9.6,
+      "diff": -1.51
+     }
+    ],
+    "under": [
+     {
+      "player": "Christian McCaffrey",
+      "pos": "RB",
+      "team": "SF",
+      "proj": 20.26,
+      "actual": 31.2,
+      "diff": 10.94
+     },
+     {
+      "player": "Brock Purdy",
+      "pos": "QB",
+      "team": "SF",
+      "proj": 21.48,
+      "actual": 28.58,
+      "diff": 7.1
+     },
+     {
+      "player": "Justin Herbert",
+      "pos": "QB",
+      "team": "LAC",
+      "proj": 17.69,
+      "actual": 22.44,
+      "diff": 4.75
+     }
+    ]
+   },
+   "recap": "recap_2026_wk15.md"
   }
  ],
  "totals": {
-  "weeks": 18,
+  "weeks": 19,
   "weeks_with_flashback": 6,
   "lineups": 720,
   "consensus_roi": 0.1138,
