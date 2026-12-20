@@ -100,3 +100,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:31 PM Jett Howard (DAL) status: 'OUT' -> ''
 - 10:31 PM Tarik Biberovic (DAL) status: 'OUT' -> ''
 - 10:31 PM Dereck Lively II (DAL) status: 'OUT' -> ''
+- 02:00 AM Luka Doncic (LAL) status: 'OUT' -> ''
+- 02:00 AM Trevon Brazile (DEN) status: 'OUT' -> ''
+- 02:00 AM Matisse Thybulle (LAL) status: 'OUT' -> ''
+- 02:00 AM Adou Thiero (LAL) status: 'OUT' -> ''
+- 02:00 AM Bronny James (LAL) status: 'OUT' -> ''

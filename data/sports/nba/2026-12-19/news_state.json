@@ -5,7 +5,7 @@
 "45405424": {
 "name": "Luka Doncic",
 "team": "LAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405427": {
@@ -341,7 +341,7 @@
 "45405627": {
 "name": "Trevon Brazile",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405631": {
@@ -365,7 +365,7 @@
 "45405643": {
 "name": "Matisse Thybulle",
 "team": "LAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405646": {
@@ -551,7 +551,7 @@
 "45405749": {
 "name": "Adou Thiero",
 "team": "LAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405752": {
@@ -719,7 +719,7 @@
 "45405830": {
 "name": "Bronny James",
 "team": "LAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405833": {
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T23:21:05.132221-05:00",
+"checked": "2026-12-20T02:00:37.739476-05:00",
 "source": "dk"
 }
