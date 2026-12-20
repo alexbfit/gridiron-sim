@@ -191,3 +191,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 10 F: Tobias Harris -> Carter Bryant ($3600, proj 16.6)
 - 06:21 PM Neemias Queta (BOS) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
   - re-projection: Luka Garza +2.8, Jayson Tatum +2.1, Jordan Walsh +1.7, Hugo Gonzalez +1.6
+- 06:31 PM Tyler Herro (MIL) status: '' -> 'Q' (P(play) ~0.64)
