@@ -90,3 +90,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
     - lineup 14 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
     - lineup 16 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
+- 10:00 PM Goga Bitadze (ORL) status: 'OUT' -> ''
