@@ -41,3 +41,67 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - re-projection: Patrick Williams +4.2, Nic Claxton +3.9, Dailyn Swain +3.2, Leonard Miller +3.0
 - 07:31 PM Josh Giddey (CHI) status: 'Q' -> ''
 - 07:31 PM Patrick Williams (CHI) status: 'Q' -> ''
+- 07:41 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 07:41 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 07:41 PM Zaccharie Risacher (DAL) starting: '' -> 'Starter'
+- 07:41 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+- 07:41 PM Matisse Thybulle (LAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 07:41 PM Morez Johnson (DAL) starting: '' -> 'Starter'
+- 07:41 PM Adou Thiero (LAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Collin Sexton +6.7, Austin Reaves +4.3, Ziaire Williams +3.7, Walker Kessler +3.4
+  - re-projection: Collin Sexton +6.7, Austin Reaves +4.3, Ziaire Williams +3.7, Walker Kessler +3.4
+- 07:51 PM Josh Giddey (CHI) starting: '' -> 'Starter'
+- 07:51 PM Norman Powell (CHI) starting: '' -> 'Starter'
+- 07:51 PM Matas Buzelis (CHI) starting: '' -> 'Starter'
+- 07:51 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
+- 07:51 PM Nic Claxton (CHI) starting: '' -> 'Starter'
+- 08:41 PM Nikola Jokic (DEN) starting: '' -> 'Starter'
+- 08:41 PM Austin Reaves (LAL) starting: '' -> 'Starter'
+- 08:41 PM Jamal Murray (DEN) starting: '' -> 'Starter'
+- 08:41 PM Walker Kessler (LAL) starting: '' -> 'Starter'
+- 08:41 PM Quentin Grimes (LAL) starting: '' -> 'Starter'
+- 08:41 PM Rui Hachimura (DEN) starting: '' -> 'Starter'
+- 08:41 PM Christian Braun (DEN) starting: '' -> 'Starter'
+- 08:41 PM Cameron Johnson (DEN) starting: '' -> 'Starter'
+- 08:41 PM Jake LaRavia (LAL) starting: '' -> 'Starter'
+- 08:41 PM Ziaire Williams (LAL) starting: '' -> 'Starter'
+- 08:50 PM Kon Knueppel (CHA) status: 'OUT' -> ''
+- 08:50 PM Damian Lillard (POR) status: 'OUT' -> ''
+- 08:50 PM Vit Krejci (POR) status: 'OUT' -> ''
+- 08:50 PM Shaedon Sharpe (POR) status: 'OUT' -> ''
+- 09:40 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 09:40 PM Jalen Johnson (ATL) status: 'OUT' -> ''
+- 09:40 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 09:40 PM Aaron Wiggins (ATL) status: 'OUT' -> ''
+- 09:40 PM CJ McCollum (ATL) status: 'OUT' -> ''
+- 09:40 PM Asa Newell (ATL) status: 'OUT' -> ''
+- 09:40 PM Mouhamed Gueye (ATL) status: 'OUT' -> ''
+- 09:40 PM Henri Veesaar (ATL) status: 'OUT' -> ''
+- 09:40 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 09:40 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 09:40 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 09:51 PM Goga Bitadze (ORL) status: '' -> 'OUT' **OUT** (P(play) ~0.26)
+  - re-projection: Kevin Porter Jr. +2.8, Colin Castleton +2.6, Nikola Vucevic +2.2, Jevon Carter +1.7
+  - lineups holding an Out player: 7 of 20
+    - lineup 2 C: Goga Bitadze -> Marvin Bagley III ($3600, proj 16.8)
+    - lineup 9 UTIL: Goga Bitadze -> Nic Claxton ($4400, proj 29.4)
+    - lineup 10 C: Goga Bitadze -> Nic Claxton ($4400, proj 29.4)
+    - lineup 12 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
+    - lineup 13 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
+    - lineup 14 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
+    - lineup 16 UTIL: Goga Bitadze -> Collin Sexton ($4200, proj 31.0)
+- 10:00 PM Goga Bitadze (ORL) status: 'OUT' -> ''
+- 10:31 PM Kyrie Irving (DAL) status: 'OUT' -> ''
+- 10:31 PM Jalen Smith (CHI) status: 'OUT' -> ''
+- 10:31 PM Caleb Wilson (CHI) status: 'OUT' -> ''
+- 10:31 PM PJ Washington (DAL) status: 'OUT' -> ''
+- 10:31 PM Sergio de Larrea (DAL) status: 'OUT' -> ''
+- 10:31 PM Noa Essengue (CHI) status: 'OUT' -> ''
+- 10:31 PM Jett Howard (DAL) status: 'OUT' -> ''
+- 10:31 PM Tarik Biberovic (DAL) status: 'OUT' -> ''
+- 10:31 PM Dereck Lively II (DAL) status: 'OUT' -> ''
+- 02:00 AM Luka Doncic (LAL) status: 'OUT' -> ''
+- 02:00 AM Trevon Brazile (DEN) status: 'OUT' -> ''
+- 02:00 AM Matisse Thybulle (LAL) status: 'OUT' -> ''
+- 02:00 AM Adou Thiero (LAL) status: 'OUT' -> ''
+- 02:00 AM Bronny James (LAL) status: 'OUT' -> ''

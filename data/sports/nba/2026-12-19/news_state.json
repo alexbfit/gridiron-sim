@@ -5,20 +5,20 @@
 "45405424": {
 "name": "Luka Doncic",
 "team": "LAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405427": {
 "name": "Nikola Jokic",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405429": {
 "name": "Cooper Flagg",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405434": {
 "name": "Deni Avdija",
@@ -29,31 +29,31 @@
 "45405438": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405442": {
 "name": "Jalen Johnson",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405445": {
 "name": "Austin Reaves",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405449": {
 "name": "Jamal Murray",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405452": {
 "name": "Paolo Banchero",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405455": {
@@ -66,13 +66,13 @@
 "name": "Walker Kessler",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405462": {
 "name": "Josh Giddey",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405465": {
 "name": "Ja Morant",
@@ -83,7 +83,7 @@
 "45405474": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405468": {
@@ -125,7 +125,7 @@
 "45405493": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405496": {
@@ -138,18 +138,18 @@
 "name": "Norman Powell",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405504": {
 "name": "Matas Buzelis",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405507": {
 "name": "Damian Lillard",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405515": {
@@ -162,18 +162,18 @@
 "name": "Daniel Gafford",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405520": {
 "name": "Quentin Grimes",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405525": {
 "name": "Jalen Smith",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405527": {
@@ -185,7 +185,7 @@
 "45405531": {
 "name": "Caleb Wilson",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405510": {
@@ -197,13 +197,13 @@
 "45405534": {
 "name": "Aaron Wiggins",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405539": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405547": {
@@ -240,7 +240,7 @@
 "name": "Rui Hachimura",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405564": {
 "name": "Kingston Flemings",
@@ -252,7 +252,7 @@
 "name": "Christian Braun",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405572": {
 "name": "Scoot Henderson",
@@ -263,7 +263,7 @@
 "45405576": {
 "name": "CJ McCollum",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405580": {
@@ -282,7 +282,7 @@
 "name": "Cameron Johnson",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405591": {
 "name": "Grayson Allen",
@@ -306,7 +306,7 @@
 "name": "Isaac Okoro",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405608": {
 "name": "Naji Marshall",
@@ -318,7 +318,7 @@
 "name": "Nic Claxton",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405623": {
 "name": "Luguentz Dort",
@@ -330,18 +330,18 @@
 "name": "Zaccharie Risacher",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405619": {
 "name": "Jake LaRavia",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405627": {
 "name": "Trevon Brazile",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405631": {
@@ -354,7 +354,7 @@
 "name": "Caleb Martin",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405638": {
 "name": "Corey Kispert",
@@ -365,14 +365,14 @@
 "45405643": {
 "name": "Matisse Thybulle",
 "team": "LAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45405646": {
 "name": "Morez Johnson",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405650": {
 "name": "DeMar DeRozan",
@@ -437,7 +437,7 @@
 "45405687": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405691": {
@@ -456,7 +456,7 @@
 "name": "Ziaire Williams",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405701": {
 "name": "Jock Landale",
@@ -473,7 +473,7 @@
 "45405706": {
 "name": "Noa Essengue",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405709": {
@@ -551,7 +551,7 @@
 "45405749": {
 "name": "Adou Thiero",
 "team": "LAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45405752": {
@@ -671,7 +671,7 @@
 "45405808": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405811": {
@@ -707,7 +707,7 @@
 "45405825": {
 "name": "Vit Krejci",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405828": {
@@ -719,7 +719,7 @@
 "45405830": {
 "name": "Bronny James",
 "team": "LAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405833": {
@@ -743,7 +743,7 @@
 "45405840": {
 "name": "Asa Newell",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405842": {
@@ -809,13 +809,13 @@
 "45405871": {
 "name": "Tarik Biberovic",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405874": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405876": {
@@ -827,40 +827,40 @@
 "45405878": {
 "name": "Mouhamed Gueye",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405882": {
 "name": "Henri Veesaar",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405884": {
 "name": "Shaedon Sharpe",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405887": {
 "name": "Noah Penda",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405890": {
 "name": "Izaiyah Nelson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45405892": {
 "name": "Jonathan Isaac",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-19T19:31:10.634381-05:00",
+"checked": "2026-12-20T02:00:37.739476-05:00",
 "source": "dk"
 }
