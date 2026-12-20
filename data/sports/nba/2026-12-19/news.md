@@ -41,3 +41,12 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - re-projection: Patrick Williams +4.2, Nic Claxton +3.9, Dailyn Swain +3.2, Leonard Miller +3.0
 - 07:31 PM Josh Giddey (CHI) status: 'Q' -> ''
 - 07:31 PM Patrick Williams (CHI) status: 'Q' -> ''
+- 07:41 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 07:41 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 07:41 PM Zaccharie Risacher (DAL) starting: '' -> 'Starter'
+- 07:41 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+- 07:41 PM Matisse Thybulle (LAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 07:41 PM Morez Johnson (DAL) starting: '' -> 'Starter'
+- 07:41 PM Adou Thiero (LAL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - re-projection: Collin Sexton +6.7, Austin Reaves +4.3, Ziaire Williams +3.7, Walker Kessler +3.4
+  - re-projection: Collin Sexton +6.7, Austin Reaves +4.3, Ziaire Williams +3.7, Walker Kessler +3.4

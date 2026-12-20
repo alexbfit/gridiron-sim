@@ -18,7 +18,7 @@
 "name": "Cooper Flagg",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405434": {
 "name": "Deni Avdija",
@@ -162,7 +162,7 @@
 "name": "Daniel Gafford",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405520": {
 "name": "Quentin Grimes",
@@ -330,7 +330,7 @@
 "name": "Zaccharie Risacher",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405619": {
 "name": "Jake LaRavia",
@@ -354,7 +354,7 @@
 "name": "Caleb Martin",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405638": {
 "name": "Corey Kispert",
@@ -365,14 +365,14 @@
 "45405643": {
 "name": "Matisse Thybulle",
 "team": "LAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45405646": {
 "name": "Morez Johnson",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45405650": {
 "name": "DeMar DeRozan",
@@ -551,7 +551,7 @@
 "45405749": {
 "name": "Adou Thiero",
 "team": "LAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45405752": {
@@ -861,6 +861,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-19T19:31:10.634381-05:00",
+"checked": "2026-12-19T19:41:13.736832-05:00",
 "source": "dk"
 }
