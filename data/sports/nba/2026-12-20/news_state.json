@@ -809,7 +809,7 @@
 "45417069": {
 "name": "Andrew Wiggins",
 "team": "MIA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417073": {
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T20:21:20.254972-05:00",
+"checked": "2026-12-20T20:31:03.764397-05:00",
 "source": "dk"
 }

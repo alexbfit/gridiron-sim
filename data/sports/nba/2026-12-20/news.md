@@ -240,3 +240,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:41 PM AJ Green (MIL) starting: '' -> 'Starter'
 - 07:41 PM Jordan Walsh (BOS) starting: '' -> 'Starter'
 - 07:41 PM Luka Garza (BOS) starting: '' -> 'Starter'
+- 08:31 PM Andrew Wiggins (MIA) status: 'OUT' -> ''
