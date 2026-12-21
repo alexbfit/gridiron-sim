@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "built_at": "2026-12-18T10:01:52.563506+00:00",
+ "built_at": "2026-12-21T10:02:33.355027+00:00",
  "source": "claude/gpp",
  "weeks": [
   {
@@ -2284,6 +2284,132 @@
   {
    "season": 2026,
    "week": 15,
+   "slate_key": "DK-2026-15-main",
+   "site": "DK",
+   "scored_at": "2026-12-21T10:01:43.645358+00:00",
+   "lineups": {
+    "n": 50,
+    "avg_pts": 128.3,
+    "best_pts": 174.5,
+    "avg_proj": 136.3,
+    "beat_pct": null,
+    "best_beat_pct": null,
+    "sim_pct": 0.59,
+    "best_rank": null,
+    "entries": null,
+    "field_median_pts": null,
+    "top1_lineups": null,
+    "cash_pct": null,
+    "real_roi": null,
+    "avg_vs_field_median": null
+   },
+   "flashback": {
+    "present": false,
+    "consensus_roi": null,
+    "field_mean_roi": null,
+    "field_median_roi": null,
+    "field_p90_roi": null,
+    "beats_pct": null,
+    "consensus_cash": null,
+    "consensus_top1": null,
+    "model_roi": null,
+    "model_beats_pct": null,
+    "model_top1": null,
+    "fee": null,
+    "payout": null,
+    "sims": null
+   },
+   "dupes": null,
+   "real_money": null,
+   "accuracy": {
+    "n": 122,
+    "r": 0.507,
+    "mae": 5.9,
+    "bias": 0.2,
+    "coverage": {
+     "p10": 0.156,
+     "p90": 0.926
+    },
+    "actual_source": "stats"
+   },
+   "news": {
+    "graded": 19,
+    "helped": 11,
+    "helped_pct": 0.5789,
+    "hi_conf_graded": 13,
+    "hi_conf_helped_pct": 0.6154,
+    "notes_filed": 141
+   },
+   "what_won": {
+    "game_id": "2026_15_CIN_CAR",
+    "matchup": "CIN vs CAR",
+    "qb": "Joe Burrow",
+    "qb_team": "CIN",
+    "qb_actual": 17.18,
+    "top_lineups": 10,
+    "lineups_in_game": 10,
+    "lineups_with_qb": 8,
+    "line": "Joe Burrow (CIN) was in 8 of our top 10 lineups and scored 17.2"
+   },
+   "misses": {
+    "over": [
+     {
+      "player": "Drake London",
+      "pos": "WR",
+      "team": "ATL",
+      "proj": 15.87,
+      "actual": 0.0,
+      "diff": -15.87
+     },
+     {
+      "player": "Baker Mayfield",
+      "pos": "QB",
+      "team": "TB",
+      "proj": 23.73,
+      "actual": 7.88,
+      "diff": -15.85
+     },
+     {
+      "player": "CeeDee Lamb",
+      "pos": "WR",
+      "team": "DAL",
+      "proj": 18.1,
+      "actual": 4.1,
+      "diff": -14.0
+     }
+    ],
+    "under": [
+     {
+      "player": "Tetairoa McMillan",
+      "pos": "WR",
+      "team": "CAR",
+      "proj": 14.81,
+      "actual": 37.1,
+      "diff": 22.29
+     },
+     {
+      "player": "Bryce Young",
+      "pos": "QB",
+      "team": "CAR",
+      "proj": 18.49,
+      "actual": 33.5,
+      "diff": 15.01
+     },
+     {
+      "player": "Andy Dalton",
+      "pos": "QB",
+      "team": "ATL",
+      "proj": 14.83,
+      "actual": 28.26,
+      "diff": 13.43
+     }
+    ]
+   },
+   "recap": "recap_2026_wk15.md"
+  },
+  {
+   "season": 2026,
+   "week": 15,
    "slate_key": "DK-2026-15-sdsflac",
    "site": "DK",
    "scored_at": "2026-12-18T10:01:43.604647+00:00",
@@ -2392,9 +2518,9 @@
   }
  ],
  "totals": {
-  "weeks": 19,
+  "weeks": 20,
   "weeks_with_flashback": 6,
-  "lineups": 720,
+  "lineups": 770,
   "consensus_roi": 0.1138,
   "field_mean_roi": -0.216,
   "consensus_roi_vs_field": 0.3297,

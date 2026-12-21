@@ -1,9 +1,9 @@
 {
  "engine": {
-  "variant": "Pick engine, top 1%, half a round ahead, sims half way to the market",
+  "variant": "Pick engine, top 1%, one round ahead, sims half way to the market",
   "share": 0.01,
   "lean": 0.5,
-  "reach_rounds": 0.5
+  "reach_rounds": 1
  },
  "field": {
   "noise": 1.0,
@@ -11,67 +11,67 @@
   "pod": 6
  },
  "why": {
-  "engine": "Pick engine, top 1%, one round ahead, sims half way to the market leads by +0.8 pts a week, inside the noise (\u00b11.0); kept Pick engine, top 1%, half a round ahead, sims half way to the market",
+  "engine": "switched to Pick engine, top 1%, one round ahead, sims half way to the market: +1.1 pts a week over Pick engine, top 1%, half a round ahead, sims half way to the market (\u00b11.0, 14 weeks)",
   "field": "1 week of real standings fits noise 4.0, stack pull 3.0; applied once 2 weeks agree"
  },
  "engine_table": [
   {
    "variant": "Pick engine, top 1%, one round ahead, sims half way to the market",
-   "weeks": 13,
-   "real_pts": 8.420403994046724,
-   "se": 2.4606169939882414,
-   "ahead": 11
-  },
-  {
-   "variant": "Pick engine, top 1%, half a round ahead, sims half way to the market",
-   "weeks": 13,
-   "real_pts": 7.5774657420623015,
-   "se": 1.9647342400818761,
+   "weeks": 14,
+   "real_pts": 8.712471553257533,
+   "se": 2.29673495456441,
    "ahead": 12
   },
   {
+   "variant": "Pick engine, top 1%, half a round ahead, sims half way to the market",
+   "weeks": 14,
+   "real_pts": 7.636806397210985,
+   "se": 1.8199581234732911,
+   "ahead": 13
+  },
+  {
    "variant": "Pick engine, top 1%, at most one round ahead",
-   "weeks": 13,
-   "real_pts": 6.8258766761192895,
-   "se": 2.7111462580304866,
-   "ahead": 11
+   "weeks": 14,
+   "real_pts": 7.299203691028412,
+   "se": 2.5542724274633257,
+   "ahead": 12
   },
   {
    "variant": "Pick engine, aims at the top 1%",
-   "weeks": 13,
-   "real_pts": 6.204293862367288,
-   "se": 3.3323746612436467,
-   "ahead": 11
-  },
-  {
-   "variant": "Pick engine, aims at the top 0.1%",
-   "weeks": 13,
-   "real_pts": 0.7707594847067808,
-   "se": 3.7681494289825244,
-   "ahead": 8
+   "weeks": 14,
+   "real_pts": 6.7194638933454245,
+   "se": 3.1278958336491582,
+   "ahead": 12
   },
   {
    "variant": "Pick engine, top 3, at most one round ahead",
-   "weeks": 13,
-   "real_pts": 0.42411589011167844,
-   "se": 2.4436009686202644,
-   "ahead": 8
+   "weeks": 14,
+   "real_pts": 1.407934098016648,
+   "se": 2.466993602009446,
+   "ahead": 9
   },
   {
-   "variant": "Pick engine, top 3, sims half way to the market",
-   "weeks": 13,
-   "real_pts": -1.4773858877328723,
-   "se": 3.130284762274901,
-   "ahead": 7
+   "variant": "Pick engine, aims at the top 0.1%",
+   "weeks": 14,
+   "real_pts": 1.2994518280029297,
+   "se": 3.5284620257854096,
+   "ahead": 9
   },
   {
    "variant": "Pick engine, aims at the top 3",
-   "weeks": 13,
-   "real_pts": -1.576527815598708,
-   "se": 3.481807864956653,
-   "ahead": 6
+   "weeks": 14,
+   "real_pts": -0.6512513841901507,
+   "se": 3.3536945804480234,
+   "ahead": 7
+  },
+  {
+   "variant": "Pick engine, top 3, sims half way to the market",
+   "weeks": 14,
+   "real_pts": -0.918825512840634,
+   "se": 2.951416705931986,
+   "ahead": 8
   }
  ],
- "weeks_graded": 13,
- "updated": "2026-12-14 00:44 UTC"
+ "weeks_graded": 14,
+ "updated": "2026-12-21 10:03 UTC"
 }
