@@ -246,3 +246,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 08:41 PM Josh Green (UTA) status: 'OUT' -> ''
 - 08:41 PM Nae'Qwan Tomlin (CLE) status: 'OUT' -> ''
 - 08:41 PM Ben Simmons (SAC) status: 'OUT' -> ''
+- 09:31 PM Jaylin Williams (OKC) status: 'OUT' -> ''

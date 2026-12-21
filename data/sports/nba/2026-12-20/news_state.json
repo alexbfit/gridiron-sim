@@ -557,7 +557,7 @@
 "45416921": {
 "name": "Jaylin Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416925": {
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T21:21:05.590760-05:00",
+"checked": "2026-12-20T21:31:03.820103-05:00",
 "source": "dk"
 }
