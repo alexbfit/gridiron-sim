@@ -46,3 +46,11 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
     - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+- 06:31 PM Donovan Mitchell (CLE) starting: '' -> 'Starter'
+- 06:31 PM James Harden (CLE) starting: '' -> 'Starter'
+- 06:31 PM Evan Mobley (CLE) starting: '' -> 'Starter'
+- 06:31 PM Jarrett Allen (CLE) starting: '' -> 'Starter'
+- 06:31 PM Sam Merrill (CLE) starting: '' -> 'Starter'
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)

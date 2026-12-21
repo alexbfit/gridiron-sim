@@ -237,3 +237,40 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-21T23:21Z,nba_lineups,0022600412,ORL,Jalen Suggs,1630591,Expected,Active,1,2026-12-21T18:17:05
 2026-12-21T23:21Z,nba_lineups,0022600412,ORL,Tristan da Silva,1641783,Expected,Active,1,2026-12-21T18:17:05
 2026-12-21T23:21Z,nba_lineups,0022600412,ORL,Wendell Carter Jr.,1628976,Expected,Active,1,2026-12-21T18:17:05
+2026-12-21T23:31Z,nba_lineups,0022600410,PHI,LeBron James,2544,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600410,PHI,Jaylen Brown,1627759,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600410,PHI,Tyrese Maxey,1630178,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600410,PHI,Adem Bona,1641737,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600410,PHI,VJ Edgecombe,1642845,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600410,CHA,Grayson Allen,1628960,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600410,CHA,Coby White,1629632,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600410,CHA,Naz Reid,1629675,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600410,CHA,Moussa Diabaté,1631217,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600410,CHA,Brandon Miller,1641706,Confirmed,Active,0,2026-12-21T18:09:00
+2026-12-21T23:31Z,nba_lineups,0022600411,NYK,Tyler Kolek,1642278,Expected,Active,1,2026-12-21T18:27:05
+2026-12-21T23:31Z,nba_lineups,0022600411,NYK,Karl-Anthony Towns,1626157,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600411,NYK,OG Anunoby,1628384,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600411,NYK,Josh Hart,1628404,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600411,NYK,Mikal Bridges,1628969,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600411,NYK,Jose Alvarado,1630631,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,Donovan Mitchell,1628378,Confirmed,Active,1,2026-12-21T18:27:05
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,Sam Merrill,1630241,Confirmed,Active,1,2026-12-21T18:27:05
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,James Harden,201935,Confirmed,Active,1,2026-12-21T18:27:05
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,Evan Mobley,1630596,Confirmed,Active,1,2026-12-21T18:27:05
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,Jarrett Allen,1628386,Confirmed,Active,1,2026-12-21T18:27:05
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,James Harden,201935,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,Donovan Mitchell,1628378,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,Jarrett Allen,1628386,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,Sam Merrill,1630241,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600411,CLE,Evan Mobley,1630596,Confirmed,Active,0,2026-12-21T18:26:00
+2026-12-21T23:31Z,nba_lineups,0022600412,SAC,Zach LaVine,203897,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600412,SAC,Domantas Sabonis,1627734,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600412,SAC,De'Andre Hunter,1629631,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600412,SAC,Precious Achiuwa,1630173,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600412,SAC,Darius Acuff Jr.,1643411,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600412,ORL,Wendell Carter Jr.,1628976,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600412,ORL,Desmond Bane,1630217,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600412,ORL,Jalen Suggs,1630591,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600412,ORL,Anthony Black,1641710,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600412,ORL,Tristan da Silva,1641783,Confirmed,Active,0,2026-12-21T18:04:00
+2026-12-21T23:31Z,nba_lineups,0022600417,SAS,Carter Bryant,1642868,Expected,Active,1,2026-12-21T18:27:06
