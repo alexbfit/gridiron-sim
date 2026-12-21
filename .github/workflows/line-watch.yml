@@ -31,4 +31,4 @@ jobs:
         run: cd jobs && python line_watch.py --grade
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add data/line_watch; git diff --cached --quiet || { git commit -m "line watch [skip ci]"; git pull --rebase -q || true; git push; }
+          git add data/line_watch; git diff --cached --quiet || { git commit -m "line watch [skip ci]"; bash .github/scripts/publish.sh; }

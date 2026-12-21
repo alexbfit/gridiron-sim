@@ -51,8 +51,7 @@ jobs:
           git diff --cached --quiet || git commit -m "nba-daily: $(date -u +%Y-%m-%d) projections + lineups"
           # other workflows push to main every few minutes: retry the rebase + push, or the watcher's state file is lost
           # and the next run re-reports the same changes (12/16 3:00 and 3:11 PM runs: push rejected, "fetch first")
-          ok=0; for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && { ok=1; break; }; git rebase --abort 2>/dev/null || true; sleep $((i * 4)); done
-          [ "$ok" = 1 ] || echo "push failed (nothing lost: artifacts are in the job log)"
+          bash .github/scripts/publish.sh || echo "push failed (nothing lost: artifacts are in the job log)"
       - name: Run log (finish)
         if: ${{ always() }}
         env:

@@ -105,3 +105,23 @@ def test_keep_no_props_exempts_late_cleared_star():
     assert "Late Star" not in [r[0] for r in rows]
     rows, st = pn.build_rows(dk, {pn.norm_name("Star Propped"): {"pts": 24.0}}, sims=200, fallback=fb, keep_no_props={pn.norm_name("Late Star")})
     assert "Late Star" in [r[0] for r in rows] and not st["no_props_dropped"]
+
+
+def test_rebuild_passes_every_setting_the_real_builder_reads(tmp_path, monkeypatch):
+    """12/17-12/20: step_lineups had gained a setting (allow_guard) that rebuild() did not pass, so every near-lock rebuild
+    failed. Run the real step_lineups with only its subprocess faked."""
+    from types import SimpleNamespace
+    from sports import nba_daily as nd
+    folder = _slate(tmp_path, monkeypatch)
+    dk = list(csv.DictReader(open(folder / "DKSalaries_NBA_2026-10-21.csv", encoding="utf-8-sig")))
+    ids = [r["ID"] for r in dk]
+    (folder / "lineups.csv").write_text("PG,SG,SF,PF,C,G,F,UTIL\n" + ",".join(ids[:8]) + "\n")
+    (folder / "lock").mkdir()
+    (folder / "lock" / "projections.csv").write_text("name,proj,source\n" + "".join(f"{r['Name']},{20 + i},props_nba\n" for i, r in enumerate(dk)))
+
+    def fake_run(cmd, **k):
+        open(cmd[cmd.index("--out") + 1], "w").write("PG,SG,SF,PF,C,G,F,UTIL\n" + ",".join(ids[:8]) + "\n")
+        assert "--skip-guard" not in cmd
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+    monkeypatch.setattr(nd.subprocess, "run", fake_run)
+    assert lp.rebuild("2026-10-21", log=lambda *a: None) == "built"
