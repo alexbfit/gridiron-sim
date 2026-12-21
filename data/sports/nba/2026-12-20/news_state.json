@@ -47,7 +47,7 @@
 "45416620": {
 "name": "Jalen Johnson",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416623": {
@@ -197,13 +197,13 @@
 "45416704": {
 "name": "Ajay Mitchell",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416709": {
 "name": "De'Aaron Fox",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416712": {
@@ -251,13 +251,13 @@
 "45416735": {
 "name": "Chet Holmgren",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416738": {
 "name": "Aaron Wiggins",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416743": {
@@ -377,13 +377,13 @@
 "45416805": {
 "name": "CJ McCollum",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416809": {
 "name": "Alex Caruso",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416813": {
@@ -509,7 +509,7 @@
 "45416894": {
 "name": "Keldon Johnson",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416899": {
@@ -575,7 +575,7 @@
 "45416935": {
 "name": "Tobias Harris",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416938": {
@@ -869,7 +869,7 @@
 "45417107": {
 "name": "Trendon Watford",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417111": {
@@ -911,7 +911,7 @@
 "45417133": {
 "name": "Karlo Matkovic",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417137": {
@@ -983,7 +983,7 @@
 "45417173": {
 "name": "Bennedict Mathurin",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417176": {
@@ -1055,7 +1055,7 @@
 "45417213": {
 "name": "AJ Johnson",
 "team": "NOP",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45417216": {
@@ -1073,7 +1073,7 @@
 "45417221": {
 "name": "Asa Newell",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417223": {
@@ -1127,13 +1127,13 @@
 "45417245": {
 "name": "Jalen Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417248": {
 "name": "Cason Wallace",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417251": {
@@ -1205,13 +1205,13 @@
 "45417280": {
 "name": "Mouhamed Gueye",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417284": {
 "name": "Henri Veesaar",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417286": {
@@ -1235,13 +1235,13 @@
 "45417294": {
 "name": "Thomas Sorber",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417296": {
 "name": "Jayden Quaintance",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417298": {
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T21:31:03.820103-05:00",
+"checked": "2026-12-20T21:41:23.949809-05:00",
 "source": "dk"
 }
