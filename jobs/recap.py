@@ -330,7 +330,10 @@ def recap_md(row, totals):
 
 
 def build(client, season=None):
-    slates = fetch_all(client.table("slates").select("*"), order=["season", "week", "slate_key"])
+    # one row per week: the main slate only. Side slates (early, Sun-Mon, Showdown) are graded in the same table and used to
+    # count as extra weeks and overwrite the week's recap file.
+    slates = [s for s in fetch_all(client.table("slates").select("*"), order=["season", "week", "slate_key"])
+              if str(s.get("slate_key") or "").endswith("-main")]
     scored = [s for s in slates if s.get("results_meta")]
     if not scored:
         # a slate whose lineups were graded still counts (results_meta missing, lineups scored)

@@ -79,3 +79,12 @@ def test_recap_handles_no_scored_slates(db, monkeypatch, tmp_path):
     assert rc == 0
     led = json.loads((tmp_path / "ledger.json").read_text())
     assert led["weeks"] == [] and led["totals"] is None and not list(tmp_path.glob("recap_*.md"))
+
+
+def test_side_slates_do_not_count_as_weeks(db, monkeypatch, tmp_path):
+    main = db.tables["slates"][0]
+    db.tables["slates"].append({**main, "slate_id": "side", "slate_key": "DK-2026-03-sunmon", "slate_type": "sunmon"})
+    db.tables["slate_lineups"] += [{**L, "slate_id": "side", "actual": 10.0} for L in db.rows("slate_lineups")]
+    led = _run(db, monkeypatch, tmp_path)
+    assert [w["slate_key"] for w in led["weeks"]] == ["DK-2026-03-main"] and led["totals"]["weeks"] == 1 and led["totals"]["lineups"] == 50
+    assert f"{led['weeks'][0]['lineups']['avg_pts']:.1f} pts" in (tmp_path / "recap_2026_wk03.md").read_text()

@@ -178,7 +178,7 @@ let builtAt = null;
 async function loadSlates() {
   const { data, error } = await supa.from("slates").select("*").order("imported_at", { ascending: false }).limit(50);
   if (error) throw error;
-  slates = data.filter(s => s.slate_key);
+  slates = data.filter(s => s.slate_key && !/^sd/.test(s.slate_type || ""));      // Showdown (captain) slates can't be built here
   try {
     const { data: mp } = await supa.from("model_params").select("param_value").eq("param_key", "ownership_model").maybeSingle();
     if (mp?.param_value?.b != null) ownModel = { b: +mp.param_value.b, c: +mp.param_value.c, cap: +mp.param_value.cap || 60, fitted: mp.param_value };
