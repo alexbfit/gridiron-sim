@@ -569,7 +569,7 @@
 "45426472": {
 "name": "Nic Claxton",
 "team": "CHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45426474": {
@@ -983,7 +983,7 @@
 "45426720": {
 "name": "Noa Essengue",
 "team": "CHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45426723": {
@@ -1677,6 +1677,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-21T17:41:05.454091-05:00",
+"checked": "2026-12-21T17:51:09.614879-05:00",
 "source": "dk"
 }

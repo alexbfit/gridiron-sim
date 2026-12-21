@@ -28,3 +28,9 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
     - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+- 05:51 PM Nic Claxton (CHI) status: 'Q' -> ''
+- 05:51 PM Noa Essengue (CHI) status: 'Q' -> ''
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+- 05:52 PM **NEAR-LOCK REBUILD** ready: 17 of 20 lineups changed -> lock/lineups.csv (top moves: Tobias Harris +7, Jalen Green -4, LaMelo Ball +4, Devin Booker +3, Coby White -2)
