@@ -212,3 +212,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:51 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
 - 06:51 PM Jalen Green (NOP) starting: '' -> 'Starter'
 - 06:51 PM Yves Missi (NOP) starting: '' -> 'Starter'
+- 07:11 PM Tyler Herro (MIL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+- 07:11 PM Paul Reed (DET) status: 'Q' -> ''
+- 07:11 PM Javonte Green (DET) status: 'Q' -> ''
+  - re-projection: Kasparas Jakucionis +4.1, Brayden Burries +3.9, AJ Green +3.8, Gary Trent Jr. +3.6

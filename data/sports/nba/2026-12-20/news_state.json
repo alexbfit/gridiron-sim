@@ -107,7 +107,7 @@
 "45416651": {
 "name": "Tyler Herro",
 "team": "MIL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45416654": {
@@ -365,7 +365,7 @@
 "45416799": {
 "name": "Paul Reed",
 "team": "DET",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45416801": {
@@ -545,7 +545,7 @@
 "45416914": {
 "name": "Javonte Green",
 "team": "DET",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45416917": {
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T19:01:22.378985-05:00",
+"checked": "2026-12-20T19:11:01.178546-05:00",
 "source": "dk"
 }
