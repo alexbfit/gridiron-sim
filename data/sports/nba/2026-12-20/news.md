@@ -219,3 +219,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:21 PM Stephen Curry (GSW) status: 'Q' -> ''
 - 07:21 PM De'Anthony Melton (GSW) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
   - re-projection: Brandon Williams +3.3, Stephen Curry +2.7, Gary Payton II +2.6, Will Richard +2.0
+- 07:31 PM Gui Santos (GSW) status: 'Q' -> ''
