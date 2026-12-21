@@ -167,7 +167,7 @@
 "45416685": {
 "name": "Darryn Peterson",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416689": {
@@ -371,7 +371,7 @@
 "45416801": {
 "name": "Keegan Murray",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416805": {
@@ -851,7 +851,7 @@
 "45417095": {
 "name": "Josh Green",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417100": {
@@ -1217,7 +1217,7 @@
 "45417286": {
 "name": "Nae'Qwan Tomlin",
 "team": "CLE",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417290": {
@@ -1265,10 +1265,10 @@
 "45417306": {
 "name": "Ben Simmons",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-20T20:31:03.764397-05:00",
+"checked": "2026-12-20T20:41:07.387860-05:00",
 "source": "dk"
 }

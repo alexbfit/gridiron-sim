@@ -241,3 +241,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:41 PM Jordan Walsh (BOS) starting: '' -> 'Starter'
 - 07:41 PM Luka Garza (BOS) starting: '' -> 'Starter'
 - 08:31 PM Andrew Wiggins (MIA) status: 'OUT' -> ''
+- 08:41 PM Darryn Peterson (UTA) status: 'OUT' -> ''
+- 08:41 PM Keegan Murray (SAC) status: 'OUT' -> ''
+- 08:41 PM Josh Green (UTA) status: 'OUT' -> ''
+- 08:41 PM Nae'Qwan Tomlin (CLE) status: 'OUT' -> ''
+- 08:41 PM Ben Simmons (SAC) status: 'OUT' -> ''
