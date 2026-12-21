@@ -276,3 +276,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:31 PM Caris LeVert (MIL) status: 'OUT' -> ''
 - 10:31 PM Kristaps Porzingis (GSW) status: 'OUT' -> ''
 - 10:31 PM Moses Moody (GSW) status: 'OUT' -> ''
+- 10:41 PM De'Anthony Melton (GSW) status: 'OUT' -> ''
