@@ -3,3 +3,8 @@
 DK status changes for our slate (info-only; swaps are suggestions, untested).
 
 - 03:01 PM first snapshot: 279 players, 50 Out, 14 questionable
+- 04:41 PM Day'Ron Sharpe (BKN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.10)
+  - re-projection: Julius Randle +4.3, Moritz Wagner +3.7, Egor Demin +3.1, Grant Nelson +2.9
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
