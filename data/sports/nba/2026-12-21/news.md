@@ -54,3 +54,27 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
     - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+- 06:41 PM Darius Acuff Jr. (SAC) starting: '' -> 'Starter'
+- 06:41 PM Tyrese Maxey (PHI) starting: '' -> 'Starter'
+- 06:41 PM Domantas Sabonis (SAC) starting: '' -> 'Starter'
+- 06:41 PM LeBron James (PHI) starting: '' -> 'Starter'
+- 06:41 PM Desmond Bane (ORL) starting: '' -> 'Starter'
+- 06:41 PM Jaylen Brown (PHI) starting: '' -> 'Starter'
+- 06:41 PM Naz Reid (CHA) starting: '' -> 'Starter'
+- 06:41 PM Brandon Miller (CHA) starting: '' -> 'Starter'
+- 06:41 PM Jalen Suggs (ORL) starting: '' -> 'Starter'
+- 06:41 PM Coby White (CHA) starting: '' -> 'Starter'
+- 06:41 PM VJ Edgecombe (PHI) starting: '' -> 'Starter'
+- 06:41 PM Wendell Carter Jr. (ORL) starting: '' -> 'Starter'
+- 06:41 PM Terrence Shannon Jr. (MIN) status: 'Q' -> ''
+- 06:41 PM Moussa Diabate (CHA) starting: '' -> 'Starter'
+- 06:41 PM Zach LaVine (SAC) starting: '' -> 'Starter'
+- 06:41 PM Tristan da Silva (ORL) starting: '' -> 'Starter'
+- 06:41 PM De'Andre Hunter (SAC) starting: '' -> 'Starter'
+- 06:41 PM Grayson Allen (CHA) starting: '' -> 'Starter'
+- 06:41 PM Precious Achiuwa (SAC) starting: '' -> 'Starter'
+- 06:41 PM Nikola Vucevic (ORL) starting: '' -> 'Starter'
+- 06:41 PM Adem Bona (PHI) starting: '' -> 'Starter'
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
