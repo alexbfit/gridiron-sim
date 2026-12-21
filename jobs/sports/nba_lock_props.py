@@ -135,7 +135,7 @@ def rebuild(date: str, log=print, build=None) -> str:
     rank, max_exp = nd.slate_settings(games, None, None)
     d = nd.DEFAULTS
     a = argparse.Namespace(n=d["n"], sims=d["sims"], rank=rank, max_exp=max_exp, min_uniq=d["min_uniq"], candidates=d["candidates"],
-                           ctx=d["ctx"], own_tie=d["own_tie"], stack=d["stack"], seed=None, lock=[], exclude=excl)
+                           ctx=d["ctx"], own_tie=d["own_tie"], stack=d["stack"], seed=None, lock=[], exclude=excl, allow_guard=False)
     lines = folder / "lines.csv"
     try:
         (build or nd.step_lineups)(dk, proj, lock_dir, a, log, lines if lines.exists() else None)

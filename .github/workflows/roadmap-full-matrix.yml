@@ -27,4 +27,4 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           git add backtests/packed/weekly/full_13.npz backtests/packed/weekly/stored_13.npz
-          git diff --cached --quiet || { git commit -m "roadmap: week 13 full sim matrix for the lab [skip ci]"; git push; }
+          git diff --cached --quiet || { git commit -m "roadmap: week 13 full sim matrix for the lab [skip ci]"; bash .github/scripts/publish.sh; }

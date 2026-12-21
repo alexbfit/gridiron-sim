@@ -7,6 +7,9 @@
   const f1 = (v) => v == null ? "–" : Number(v).toFixed(1);
   const money = (v) => "$" + Number(v).toLocaleString();
   let supa, slates = [], slate = null, rows = [], sim = null, dbLineups = [], sortKey = "actual", sortAsc = false;
+  let mains = [];
+  const isMain = (s) => s.slate_type === "main";
+  const slateLabel = (t) => ({ early: "early games", sunmon: "Sunday-Monday" }[t] || (/^sd/.test(t || "") ? "Showdown " + t.slice(2).toUpperCase() : t));
   let newsNotes = [], newsAll = [], upsets = [];
   const isOwner = () => document.documentElement.classList.contains("owner");   // set by shell.js from the member's profile
 
@@ -18,9 +21,11 @@
   async function loadSlates() {
     const { data, error } = await supa.from("slates").select("*").not("results_meta", "is", null).order("season", { ascending: false }).order("week", { ascending: false });
     if (error) throw error;
-    slates = data;
+    // main slate first within each week, so the page opens on it; season tables count main slates only
+    slates = data.sort((a, b) => b.season - a.season || b.week - a.week || isMain(b) - isMain(a) || String(a.slate_type).localeCompare(String(b.slate_type)));
+    mains = slates.filter(isMain);
     if (!slates.length) { $("status").textContent = "No weeks have been graded yet. Results appear the morning after the games finish."; return false; }
-    $("slate").replaceChildren(...slates.map(s => new Option(`Week ${s.week}, ${s.season}${s.slate_type === "main" ? "" : " (" + s.slate_type + ")"}`, s.slate_id)));
+    $("slate").replaceChildren(...slates.map(s => new Option(`Week ${s.week}, ${s.season}${isMain(s) ? "" : ` (${slateLabel(s.slate_type)})`}`, s.slate_id)));
     return true;
   }
 
@@ -70,7 +75,7 @@
     const names = ["sim", "baseline", "external", "blend50"];
     const week = slate.results_meta?.by_method || {};
     const agg = {};
-    slates.forEach(s => Object.entries(s.results_meta?.by_method || {}).forEach(([k, v]) => { const a = agg[k] = agg[k] || { n: 0, mae: 0, r: 0, bias: 0, w: 0 }; a.n += v.n; a.mae += v.mae * v.n; a.r += v.r * v.n; a.bias += v.bias * v.n; a.w += 1; }));
+    mains.forEach(s => Object.entries(s.results_meta?.by_method || {}).forEach(([k, v]) => { const a = agg[k] = agg[k] || { n: 0, mae: 0, r: 0, bias: 0, w: 0 }; a.n += v.n; a.mae += v.mae * v.n; a.r += v.r * v.n; a.bias += v.bias * v.n; a.w += 1; }));
     const present = names.filter(k => week[k] || agg[k]);
     if (!present.length) { $("sources").innerHTML = ""; return; }
     const bestW = Math.min(...present.filter(k => week[k]).map(k => week[k].mae));
@@ -105,7 +110,7 @@
     }
     // season table across slates
     const agg = {};
-    slates.forEach(s => Object.entries(s.flashback || {}).forEach(([k, f]) => {
+    mains.forEach(s => Object.entries(s.flashback || {}).forEach(([k, f]) => {
       const a = agg[k] = agg[k] || { weeks: 0, cons: [], model: [], real: [], beats: [], cash: [], above: 0, best: Infinity };
       a.weeks += 1; a.cons.push(f.consensus?.roi); a.model.push(f.model?.roi); a.real.push(f.real_roi); a.beats.push(f.consensus?.beats_pct); a.cash.push(f.consensus?.cash);
       if (f.consensus && f.consensus.roi > f.consensus.bench_median) a.above += 1; a.best = Math.min(a.best, f.real_best_rank ?? Infinity);
@@ -168,7 +173,7 @@
   function renderLineupSeason() {
     const box = $("luSeason");
     const agg = {};
-    slates.forEach(s => Object.entries(s.results_meta?.lineups || {}).forEach(([src, d]) => Object.entries(d).forEach(([con, m]) => {
+    mains.forEach(s => Object.entries(s.results_meta?.lineups || {}).forEach(([src, d]) => Object.entries(d).forEach(([con, m]) => {
       const a = agg[`${src}|${con}`] = agg[`${src}|${con}`] || { weeks: 0, n: 0, proj: 0, actual: 0, best: 0, sp: [], cp: [], bcp: [], above: 0, wk: 0 };
       a.weeks += 1; a.n += m.n; a.proj += m.proj; a.actual += m.actual; a.best = Math.max(a.best, m.best);
       if (m.sim_pct != null) a.sp.push(m.sim_pct); if (m.contest_pct != null) { a.cp.push(m.contest_pct); a.wk += 1; if (m.contest_pct >= 0.5) a.above += 1; }
@@ -255,7 +260,7 @@
   }
 
   function renderTrend() {
-    const items = slates.slice().sort((a, b) => a.season - b.season || a.week - b.week).map(s => { const m = s.results_meta || {}; return `<div class="tile"><div class="k">Week ${s.week}</div><div class="v">${f1(m.mae)}</div><div class="s">${isOwner() ? `r ${m.r?.toFixed(2) ?? "–"}, bias ${m.bias > 0 ? "+" : ""}${f1(m.bias)}` : "points"}</div></div>`; });
+    const items = mains.slice().sort((a, b) => a.season - b.season || a.week - b.week).map(s => { const m = s.results_meta || {}; return `<div class="tile"><div class="k">Week ${s.week}</div><div class="v">${f1(m.mae)}</div><div class="s">${isOwner() ? `r ${m.r?.toFixed(2) ?? "–"}, bias ${m.bias > 0 ? "+" : ""}${f1(m.bias)}` : "points"}</div></div>`; });
     $("trend").innerHTML = items.join("");
   }
 

@@ -153,11 +153,17 @@ def heuristic_own(rows, proj, model):
     return out
 
 
+SEVERITY = {"OUT": 3, "IR": 3, "O": 3, "D": 2, "Q": 1}
+
+
 def eff_status(r):
+    """The more severe of the site's tag and the official report, same rule as simulate.eff_status. DraftKings keeps showing
+    'Q' for a player ruled Out: 5-16 players on every 2026 main slate. Until 12/21 the site's tag won here, so late swap did
+    not count them as out and the props blend could give them their points back."""
     site, rep = (r.get("status") or "").upper(), INJ_MAP.get(r.get("injury_report") or "", "")
     if site == "IR" and rep == "Q":      # back off IR: this week's official report is newer than DK's tag (see simulate.eff_status)
         return "Q"
-    return site or rep
+    return site if SEVERITY.get(site, 0) >= SEVERITY.get(rep, 0) else rep
 
 
 def read_own_file(path, byname):
@@ -241,7 +247,8 @@ def play_used(r):
     target mean is the outside number x this chance: his played draws then average the outside number and his sit-out
     sims stay at 0. Before 12/11 the rescale lifted his played draws to cover the sit-outs (a Limited Q x 1.18)."""
     try:
-        return min(max(float(((r.get("components") or {}).get("play")) or 1.0), 0.0), 1.0)
+        p = (r.get("components") or {}).get("play")
+        return 1.0 if p is None else min(max(float(p), 0.0), 1.0)      # 0 = ruled out in the sim, not "no tag"
     except (TypeError, ValueError):
         return 1.0
 
@@ -1298,9 +1305,13 @@ def main():
     run_guard(args, rows, matrix, ext)
     site = SITES[slate["site"]]
     byid = {r["site_player_id"]: r for r in rows}
+    noboom = bool(getattr(args, "shadow_out", None) and getattr(args, "boom_lift", 0))
+    # build() rescales rows and draws in place, so the second build needs the board as it was loaded (on the first build's
+    # board the no-market discount was applied twice: a WR x0.16 instead of x0.4). Draw arrays are replaced, never edited.
+    fresh = ([dict(r) for r in rows], dict(matrix) if matrix is not None else None) if noboom else None
     lineups, lev, proj, own_map = build(args, slate, rows, ext, own_model, matrix)
-    if getattr(args, "shadow_out", None) and getattr(args, "boom_lift", 0) and os.path.exists(args.shadow_out):
-        add_noboom_shadow(args, slate, rows, ext, own_model, matrix, byid)
+    if noboom and os.path.exists(args.shadow_out):
+        add_noboom_shadow(args, slate, fresh[0], ext, own_model, fresh[1], byid)
     if getattr(args, "own_out", None):
         import ownership
         um = getattr(proj, "unmodeled", set())

@@ -190,11 +190,33 @@ def score_lineups(client, slate, rows, matrix, write=True):
 
 
 def slate_complete(client, slate):
+    """Every game final AND every team's player stats loaded. Final scores can land hours before the box scores;
+    scoring in between recorded the late teams' players as 0 (week 14, 2026)."""
     ids = slate.get("game_ids") or []
     if not ids:
         return False
-    games = fetch_all(client.table("games").select("game_id,home_score,away_score").in_("game_id", ids), order="game_id")
-    return len(games) == len(ids) and all(g["home_score"] is not None for g in games)
+    games = fetch_all(client.table("games").select("game_id,home_team,away_team,home_score,away_score").in_("game_id", ids), order="game_id")
+    if len(games) != len(ids) or any(g["home_score"] is None for g in games):
+        return False
+    teams = {t for g in games for t in (g["home_team"], g["away_team"])}
+    missing = sorted(teams - teams_with_stats(client, slate, teams))
+    if missing:
+        print(f"  {slate['slate_key']}: scores are final but no player stats yet for {', '.join(missing)}; waiting")
+    return not missing
+
+
+def teams_with_stats(client, slate, teams):
+    rows = fetch_all(client.table("player_game_stats").select("player_id,team").eq("season", slate["season"])
+                     .eq("week", slate["week"]).eq("season_type", "REG").in_("team", sorted(teams)), order="player_id")
+    return {r["team"] for r in rows}
+
+
+def unscored_teams(client, slate):
+    """Teams of an already-scored slate with not one played player in slate_results: it was scored too early."""
+    rows = fetch_all(client.table("slate_results").select("site_player_id,team,position,played")
+                     .eq("slate_id", slate["slate_id"]), order="site_player_id")
+    rows = [r for r in rows if r["position"] != "DST"]
+    return sorted({r["team"] for r in rows} - {r["team"] for r in rows if r["played"]})
 
 
 def dst_actual(client, slate, team):
@@ -284,10 +306,12 @@ def rescore_lineups(client, slate, write=True):
 
 
 # ------------------------------------------------------------------ news agents + upset picks (010_news.sql)
-def grade_news(client, slate, write=True):
-    """Grade the news agents' notes once the slate is scored: was the adjusted projection closer than the sim's?"""
+def grade_news(client, slate, write=True, regrade=False):
+    """Grade the news agents' notes once the slate is scored: was the adjusted projection closer than the sim's?
+    regrade=True also redoes notes graded before (the slate was scored again with better actuals)."""
     try:
-        notes = fetch_all(client.table("news_notes").select("*").eq("slate_id", slate["slate_id"]).is_("graded_at", "null"))
+        q = client.table("news_notes").select("*").eq("slate_id", slate["slate_id"])
+        notes = fetch_all(q if regrade else q.is_("graded_at", "null"))
     except Exception as e:
         print(f"  (news_notes unavailable: {e})"); return
     if not notes:
@@ -360,6 +384,13 @@ def main():
     for s in slates:
         if not args.force and not args.slate_key and s.get("results_meta"):
             if slate_complete(client, s):
+                late = unscored_teams(client, s)
+                if late:
+                    print(f"{s['slate_key']}: scored before {', '.join(late)} had stats; scoring again")
+                    score_slate(client, s, write=not args.dry_run)
+                    grade_news(client, s, write=not args.dry_run, regrade=True)
+                    done += 1
+                    continue
                 rescore_lineups(client, s, write=not args.dry_run)
                 grade_news(client, s, write=not args.dry_run)
             continue

@@ -82,8 +82,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/sports/nba
           git diff --cached --quiet || git commit -m "nba-showdown: $(date -u +%Y-%m-%d) lineups"
-          git pull --rebase --autostash || true
-          git push || echo "push failed (nothing lost: lineups are in the job log)"
+          bash .github/scripts/publish.sh || echo "push failed (nothing lost: lineups are in the job log)"
       - name: Run log (finish)
         if: ${{ always() }}
         env:

@@ -53,5 +53,4 @@ jobs:
           git add data/news/nfl data/news/fa_own || true
           git diff --cached --quiet && exit 0
           git commit -qm "nfl-news: $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep $((i * 5)); done
-          echo "push failed"
+          bash .github/scripts/publish.sh || echo "push failed"

@@ -499,3 +499,32 @@ def test_props_blend_records_the_public_view_factor():
     rows = [dict(site_player_id="a", position="WR", mean=10.0, props=20.0, status=None)]
     bl.apply_props(rows, None, 0.5)
     assert "pub_f" not in rows[0]
+
+
+def test_quick_swap_finds_a_player_ruled_out_behind_dk_q(db, monkeypatch, tmp_path):
+    """DK still says Q, the official report says Out, nobody passes --exclude: late swap has to take him out on its own."""
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    b = board(db)
+    pid, n = Counter(i for L in recorded(db) for i in L["player_ids"] if b[i]["position"] in ("WR", "RB")).most_common(1)[0]
+    b[pid].update(status="Q", injury_report="Out")
+    js = tmp_path / "s.json"
+    assert run_main("late_swap", ["--contest", "all", "--stack", "2"] + ss + ["--now", "2026-09-27T11:50", "--json", str(js)], monkeypatch) == 0
+    rep = json.load(open(js))
+    assert n and not any(pid in L["ids"] for L in rep["lineups"])
+
+
+def test_noboom_shadow_starts_from_the_loaded_board(db, monkeypatch, tmp_path):
+    """The first build rescales the board in place; the shadow build must not get it already discounted."""
+    import build_lineups as bl
+    ss, _ = ext_flags(db, monkeypatch, tmp_path)
+    raw, seen, load = {}, {}, bl.load_board
+
+    def spy(*a, **k):
+        out = load(*a, **k)
+        raw.update({r["site_player_id"]: r["mean"] for r in out[1]})
+        return out
+    monkeypatch.setattr(bl, "load_board", spy)
+    monkeypatch.setattr(bl, "add_noboom_shadow", lambda args, slate, rows, *a: seen.update({r["site_player_id"]: r["mean"] for r in rows}))
+    assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--n", "20", "--candidates", "2", "--boom-lift", "0.2",
+                                                       "--shadow-out", str(tmp_path / "s.json")], monkeypatch) == 0
+    assert seen and seen == raw

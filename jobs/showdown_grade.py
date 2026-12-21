@@ -93,7 +93,8 @@ def dk_points_from_summary(summ: dict) -> dict:
         # defense of `team`: its sacks / INTs / TDs, plus fumbles the opponent lost
         p += sum(d.get("defensive.sacks", 0) for d in mine)
         p += 2 * sum(d.get("interceptions.interceptions", 0) for d in mine)
-        p += 6 * sum(d.get("defensive.defensiveTouchdowns", 0) + d.get("interceptions.interceptionTouchdowns", 0)
+        # ESPN counts a pick-six in both columns, so take the larger one, not the sum
+        p += 6 * sum(max(d.get("defensive.defensiveTouchdowns", 0), d.get("interceptions.interceptionTouchdowns", 0))
                      + d.get("kickReturns.kickReturnTouchdowns", 0) + d.get("puntReturns.puntReturnTouchdowns", 0) for d in mine)
         p += 2 * sum(d.get("fumbles.fumblesLost", 0) for n, d in stats.items() if team_of.get(n) == opp)
         pts[nick.get(team, team.lower())] = p

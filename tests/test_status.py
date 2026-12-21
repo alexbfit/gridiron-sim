@@ -81,3 +81,21 @@ def test_lift_is_deterministic(monkeypatch):
         bl.lift_play(r, m, 12.0)
         outs.append(m["777"])
     assert np.array_equal(outs[0], outs[1])
+
+
+# --- 12/21 audit: DraftKings' "Q" must not hide an official "Out"
+def test_builder_takes_the_more_severe_tag_like_the_sim():
+    inv = {v: k for k, v in bl.INJ_MAP.items()}
+    for site in (None, "", "Q", "D", "O", "OUT", "IR"):
+        for rep in (None, "Q", "D", "OUT"):
+            word = inv.get(rep)
+            assert bl.eff_status({"status": site, "injury_report": word}) == sim.eff_status(site, word), (site, rep)
+    assert bl.eff_status({"status": "Q", "injury_report": "Out"}) in bl.OUT_STATUSES
+
+
+def test_a_ruled_out_player_stays_at_zero_under_props():
+    """Malik Willis, Sun-Mon wk 15: DK 'Q', officially Out, sim 0, a stale 13.1-point props number."""
+    r = {"site_player_id": "a", "mean": 0.0, "status": "Q", "injury_report": "Out", "props": 13.1, "components": {"play": 0.0}}
+    assert bl.play_used(r) == 0.0 and bl.play_used({"components": {}}) == 1.0
+    bl.apply_props([r], {"a": np.zeros(10, np.float32)}, 0.85)
+    assert r["mean"] == 0.0

@@ -175,19 +175,21 @@
   }
 
   async function loadSeasons() {
-    const { data, error } = await supa.from("games").select("season").order("season", { ascending: false }).limit(5000);
-    if (error) throw error;
-    const seasons = [...new Set(data.map(d => d.season))];
-    if (!seasons.length) throw new Error("No data yet — run the ingest job first.");
+    // the API returns 1,000 rows at most, so read the first and last season instead of every game
+    const edge = async (ascending) => { const { data, error } = await supa.from("games").select("season").order("season", { ascending }).limit(1);
+      if (error) throw error; return data[0]?.season; };
+    const [last, first] = await Promise.all([edge(false), edge(true)]);
+    if (last == null) throw new Error("No data yet — run the ingest job first.");
+    const seasons = Array.from({ length: last - first + 1 }, (_, i) => last - i);
     seasonEl.replaceChildren(...seasons.map(s => new Option(s, s)));
     await loadWeeks();
   }
 
   async function loadWeeks() {
     const { data, error } = await supa.from("player_game_stats").select("week")
-      .eq("season", seasonEl.value).eq("season_type", "REG").order("week", { ascending: false }).limit(5000);
+      .eq("season", seasonEl.value).eq("season_type", "REG").order("week", { ascending: false }).limit(1);
     if (error) throw error;
-    const weeks = [...new Set(data.map(d => d.week))];
+    const weeks = Array.from({ length: data[0]?.week || 0 }, (_, i) => data[0].week - i);     // one week alone fills the API's 1,000-row cap
     weekEl.replaceChildren(new Option("Season total", "all"), ...weeks.map(w => new Option("Week " + w, w)));
     weekEl.value = weeks.length ? String(weeks[0]) : "all";
   }
