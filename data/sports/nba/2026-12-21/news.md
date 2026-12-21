@@ -78,3 +78,17 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
     - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+- 06:51 PM Karl-Anthony Towns (NYK) starting: '' -> 'Starter'
+- 06:51 PM Stephon Castle (SAS) starting: '' -> 'Starter'
+- 06:51 PM Dylan Harper (SAS) starting: '' -> 'Starter'
+- 06:51 PM OG Anunoby (NYK) starting: '' -> 'Starter'
+- 06:51 PM Josh Hart (NYK) starting: '' -> 'Starter'
+- 06:51 PM Mikal Bridges (NYK) starting: '' -> 'Starter'
+- 06:51 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
+- 06:51 PM Collin Gillespie (PHX) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 06:51 PM Carter Bryant (SAS) starting: '' -> 'Starter'
+- 06:51 PM Luke Kornet (SAS) starting: '' -> 'Starter'
+- 06:51 PM Tyler Kolek (NYK) starting: '' -> 'Starter'
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
