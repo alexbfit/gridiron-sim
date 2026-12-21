@@ -419,7 +419,7 @@
 "45426377": {
 "name": "Jrue Holiday",
 "team": "POR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45426382": {
@@ -881,7 +881,7 @@
 "45426658": {
 "name": "Andrew Wiggins",
 "team": "MIA",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45426662": {
@@ -1677,6 +1677,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-21T17:31:11.025062-05:00",
+"checked": "2026-12-21T17:41:05.454091-05:00",
 "source": "dk"
 }
