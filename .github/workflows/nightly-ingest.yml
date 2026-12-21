@@ -65,12 +65,14 @@ jobs:
           # Battle Royale: grade finished weeks on real results, re-tune the engine and field model, rebuild the draft board
           timeout 45m python jobs/battle_royale_weekly.py || { echo "battle royale weekly skipped"; echo battle_royale_weekly >> "$RUNNER_TEMP/failed_steps"; }
           python jobs/battle_royale_board.py --latest --out web/data/draft_board.json || { echo "draft board skipped"; echo draft_board >> "$RUNNER_TEMP/failed_steps"; }
+          # parlay of the week: settle last week's legs from nflverse scores + player stats (free; waits until they post)
+          python jobs/parlay.py grade || { echo "parlay grade skipped"; echo parlay >> "$RUNNER_TEMP/failed_steps"; }
       - name: Commit season ledger
         if: ${{ always() && github.event.inputs.seasons == '' }}
         run: |
           git config user.name "gametimewin-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add web/data/ledger.json web/data/recap_*.md web/data/matchups.json web/data/draft_board.json data/battle_royale 2>/dev/null || true
+          git add web/data/ledger.json web/data/recap_*.md web/data/matchups.json web/data/draft_board.json web/data/parlay.json web/data/parlay_history.json data/battle_royale 2>/dev/null || true
           git add -A data/pools data/shadow 2>/dev/null || true
           if git diff --cached --quiet; then echo "ledger unchanged"; exit 0; fi
           git commit -m "ledger: nightly recap $(date -u +%Y-%m-%d) [skip ci]"
