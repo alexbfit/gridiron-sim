@@ -1027,7 +1027,10 @@ def build(args, slate, rows, ext, own_model, matrix, quiet=False):
     own_src = "fitted" if own_model["b"] != 1.4 else "heuristic"
     if getattr(args, "own_model", "heuristic") == "trained" and slate["site"] == "DK":
         import own_model as own_trained
-        tr_own = own_trained.predict(rows, proj_own, eff_status, OUT_STATUSES)
+        # Fed the public-view projection (apply_props' pub_f: the player's projection at props weight PUBLIC_PROPS_W, the
+        # blend the model was trained on), not ours: the field owns what the public believes. 2026 weeks 3-13 held out,
+        # avg miss vs real Millionaire ownership 0.85 -> 0.78, bias where it says 20%+ +3.2 -> +0.1 (research/own-by-size).
+        tr_own = own_trained.predict(rows, lambda r: proj_own(r) * (r.get("pub_f") or 1.0), eff_status, OUT_STATUSES)
         if tr_own:
             heur = {**heur, **tr_own}; own_src = "trained"
             if getattr(args, "room", None):
