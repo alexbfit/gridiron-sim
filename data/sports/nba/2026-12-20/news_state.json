@@ -107,7 +107,7 @@
 "45416651": {
 "name": "Tyler Herro",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416654": {
@@ -293,7 +293,7 @@
 "45416757": {
 "name": "Jimmy Butler",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416760": {
@@ -305,7 +305,7 @@
 "45416764": {
 "name": "Jaime Jaquez Jr.",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416767": {
@@ -419,7 +419,7 @@
 "45416832": {
 "name": "Myles Turner",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416834": {
@@ -449,7 +449,7 @@
 "45416851": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416855": {
@@ -521,7 +521,7 @@
 "45416902": {
 "name": "Nate Ament",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416906": {
@@ -653,7 +653,7 @@
 "45416978": {
 "name": "Caris LeVert",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416983": {
@@ -1247,13 +1247,13 @@
 "45417298": {
 "name": "Kristaps Porzingis",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417300": {
 "name": "Moses Moody",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417303": {
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T22:20:56.238542-05:00",
+"checked": "2026-12-20T22:31:03.087672-05:00",
 "source": "dk"
 }
