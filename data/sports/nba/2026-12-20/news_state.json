@@ -18,7 +18,7 @@
 "name": "Jayson Tatum",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416607": {
 "name": "Shai Gilgeous-Alexander",
@@ -54,7 +54,7 @@
 "name": "Stephen Curry",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416626": {
 "name": "Stephon Castle",
@@ -84,7 +84,7 @@
 "name": "Yaxel Lendeborg",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416642": {
 "name": "James Harden",
@@ -96,7 +96,7 @@
 "name": "Paul George",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416649": {
 "name": "Domantas Sabonis",
@@ -138,13 +138,13 @@
 "name": "Ausar Thompson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416672": {
 "name": "Kel'el Ware",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416676": {
 "name": "Dylan Harper",
@@ -174,13 +174,13 @@
 "name": "Brandin Podziemski",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416693": {
 "name": "Derrick White",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416696": {
 "name": "Aday Mara",
@@ -210,13 +210,13 @@
 "name": "Ryan Rollins",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416715": {
 "name": "Daniss Jenkins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416719": {
 "name": "Isaiah Hartenstein",
@@ -240,13 +240,13 @@
 "name": "Isaiah Joe",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416731": {
 "name": "Brayden Burries",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416735": {
 "name": "Chet Holmgren",
@@ -342,7 +342,7 @@
 "name": "John Collins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416787": {
 "name": "De'Andre Hunter",
@@ -408,13 +408,13 @@
 "name": "Charles Bassey",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416829": {
 "name": "Duncan Robinson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416832": {
 "name": "Myles Turner",
@@ -432,7 +432,7 @@
 "name": "Kyle Kuzma",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416842": {
 "name": "Baylor Scheierman",
@@ -516,7 +516,7 @@
 "name": "Gui Santos",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416902": {
 "name": "Nate Ament",
@@ -660,7 +660,7 @@
 "name": "AJ Green",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45416986": {
 "name": "Luke Kornet",
@@ -714,7 +714,7 @@
 "name": "Jordan Walsh",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45417018": {
 "name": "Herbert Jones",
@@ -756,7 +756,7 @@
 "name": "Luka Garza",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45417040": {
 "name": "Jericho Sims",
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T19:31:09.198831-05:00",
+"checked": "2026-12-20T19:41:03.881432-05:00",
 "source": "dk"
 }
