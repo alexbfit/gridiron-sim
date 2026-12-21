@@ -1,0 +1,44 @@
+{
+ "date": "2026-12-21",
+ "games": 8,
+ "sources": [
+  "odds api 8 games / 48 credits (95 players)",
+  "kalshi (84 players)"
+ ],
+ "odds_api": {
+  "events": 8,
+  "credits": 48,
+  "remaining": "5594",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (334 players available)",
+ "players": 189,
+ "full": 0,
+ "partial": 96,
+ "fallback": 93,
+ "dk_rows": 279,
+ "unmatched_props": 1,
+ "no_props_dropped": [
+  "Victor Wembanyama",
+  "Jalen Brunson",
+  "Joel Embiid",
+  "Bones Hyland",
+  "Trey Murphy III",
+  "Mikel Brown Jr.",
+  "Devin Vassell",
+  "Kyle Kuzma",
+  "Goga Bitadze",
+  "Sidy Cissoko"
+ ],
+ "with_minutes": 189,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 3
+ },
+ "dd_check": {
+  "n": 67,
+  "mean_abs_diff": 0.024
+ }
+}

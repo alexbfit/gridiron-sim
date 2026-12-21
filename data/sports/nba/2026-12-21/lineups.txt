@@ -1,0 +1,30 @@
+#1   $49500  mean  299.7  p90  344.9  p98  382.0  own  246%  PG: Tyler Kolek | SG: Stephon Castle | SF: Josh Hart | PF: Julius Randle | C: Karl-Anthony Towns | G: Egor Demin | F: Nikola Vucevic | UTIL: Bam Adebayo
+#2   $49800  mean  298.7  p90  345.2  p98  381.8  own  258%  PG: Dylan Harper | SG: Egor Demin | SF: Josh Hart | PF: Julius Randle | C: Karl-Anthony Towns | G: Jalen Suggs | F: OG Anunoby | UTIL: Nikola Vucevic
+#3   $49800  mean  300.0  p90  346.7  p98  381.3  own  271%  PG: Tyler Kolek | SG: Dylan Harper | SF: Mikal Bridges | PF: Julius Randle | C: Karl-Anthony Towns | G: Egor Demin | F: OG Anunoby | UTIL: Bam Adebayo
+#4   $49900  mean  298.1  p90  345.2  p98  380.0  own  246%  PG: Jalen Suggs | SG: Dylan Harper | SF: Deni Avdija | PF: Julius Randle | C: Bam Adebayo | G: Tyler Kolek | F: Nikola Vucevic | UTIL: Egor Demin
+#5   $50000  mean  297.1  p90  344.3  p98  379.2  own  233%  PG: Coby White | SG: Egor Demin | SF: Deni Avdija | PF: Julius Randle | C: Karl-Anthony Towns | G: Tyler Kolek | F: OG Anunoby | UTIL: Nikola Vucevic
+#6   $50000  mean  296.6  p90  342.5  p98  377.9  own  224%  PG: Dylan Harper | SG: Egor Demin | SF: Josh Hart | PF: Giannis Antetokounmpo | C: Karl-Anthony Towns | G: Tyler Kolek | F: OG Anunoby | UTIL: Isaiah Stewart
+#7   $49900  mean  296.1  p90  342.4  p98  377.6  own  247%  PG: Dylan Harper | SG: Stephon Castle | SF: Julian Champagnie | PF: Julius Randle | C: Karl-Anthony Towns | G: Dejounte Murray | F: Nikola Vucevic | UTIL: Egor Demin
+#8   $49700  mean  294.5  p90  341.3  p98  376.5  own  214%  PG: Coby White | SG: Dylan Harper | SF: Josh Hart | PF: OG Anunoby | C: Karl-Anthony Towns | G: Tyler Kolek | F: Nikola Vucevic | UTIL: Bam Adebayo
+#9   $49800  mean  291.8  p90  337.6  p98  367.2  own  228%  PG: Dylan Harper | SG: Stephon Castle | SF: Josh Hart | PF: Julius Randle | C: Bam Adebayo | G: Tyler Kolek | F: OG Anunoby | UTIL: Isaiah Stewart
+#10  $49600  mean  282.2  p90  325.6  p98  356.9  own  152%  PG: Jalen Suggs | SG: Stephon Castle | SF: Josh Hart | PF: OG Anunoby | C: Bam Adebayo | G: Coby White | F: Nikola Vucevic | UTIL: Kevin Porter Jr.
+#11  $49900  mean  274.5  p90  318.6  p98  350.5  own  122%  PG: Jalen Suggs | SG: Stephon Castle | SF: Josh Hart | PF: Derik Queen | C: Bam Adebayo | G: Brayden Burries | F: Julian Champagnie | UTIL: Dejounte Murray
+#12  $49900  mean  271.4  p90  314.5  p98  344.4  own  108%  PG: Jalen Green | SG: Stephon Castle | SF: Norman Powell | PF: Giannis Antetokounmpo | C: Isaiah Stewart | G: Dejounte Murray | F: Derik Queen | UTIL: Kevin Porter Jr.
+#13  $50000  mean  271.5  p90  312.4  p98  339.5  own  103%  PG: Coby White | SG: Devin Booker | SF: Julian Champagnie | PF: Giannis Antetokounmpo | C: Isaiah Stewart | G: Jalen Green | F: Derik Queen | UTIL: Kevin Porter Jr.
+#14  $50000  mean  270.9  p90  314.2  p98  343.1  own  106%  PG: Jalen Suggs | SG: Devin Booker | SF: Pelle Larsson | PF: Giannis Antetokounmpo | C: Isaiah Stewart | G: Jalen Green | F: Derik Queen | UTIL: Dejounte Murray
+#15  $50000  mean  270.4  p90  312.6  p98  341.4  own  104%  PG: Jalen Suggs | SG: Stephon Castle | SF: Julian Champagnie | PF: LeBron James | C: Isaiah Stewart | G: Devin Booker | F: Derik Queen | UTIL: Jalen Green
+#16  $50000  mean  270.5  p90  312.5  p98  341.2  own  101%  PG: Coby White | SG: Kevin Porter Jr. | SF: Grayson Allen | PF: Giannis Antetokounmpo | C: Isaiah Stewart | G: Ryan Rollins | F: LeBron James | UTIL: Dejounte Murray
+#17  $50000  mean  269.8  p90  312.3  p98  341.8  own  102%  PG: Jalen Suggs | SG: Jalen Green | SF: Norman Powell | PF: Giannis Antetokounmpo | C: Derik Queen | G: Coby White | F: Pelle Larsson | UTIL: Kevin Porter Jr.
+#18  $50000  mean  268.6  p90  311.5  p98  343.2  own   94%  PG: Ryan Rollins | SG: Kevin Porter Jr. | SF: Norman Powell | PF: Giannis Antetokounmpo | C: Derik Queen | G: Dejounte Murray | F: LeBron James | UTIL: Pelle Larsson
+#19  $50000  mean  267.0  p90  310.7  p98  340.5  own   87%  PG: LaMelo Ball | SG: Kevin Porter Jr. | SF: Brandon Miller | PF: LeBron James | C: Day'Ron Sharpe | G: Coby White | F: Julian Champagnie | UTIL: Dejounte Murray
+#20  $50000  mean  264.1  p90  307.3  p98  337.8  own   78%  PG: Ryan Rollins | SG: Devin Booker | SF: Mikal Bridges | PF: LeBron James | C: Day'Ron Sharpe | G: Brayden Burries | F: Julian Champagnie | UTIL: Jalen Green
+
+--- stderr ---
+GUARD (build): ok - 0 block, 0 quarantined, 1 flags
+  FLAG [unprojected] Cameron Boozer ($8400, MEM) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-21/builds/20261221T200133Z_DKSalaries_NBA_2026-12-21 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-21/builds/20261221T200133Z_DKSalaries_NBA_2026-12-21)
+90 DK players without a projection (treated as 0): Victor Wembanyama, Franz Wagner, Anthony Edwards, Jalen Brunson, Cameron Boozer, Joel Embiid, Ty Jerome, Paolo Banchero, Tyler Herro, Kon Knueppel, Bones Hyland, De'Aaron Fox ...
+game lines: 279 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-21/lines.csv
+NBA live: 80 candidates from 80 solves (pool 100)
+NBA live: 20 lineups (11 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-21/lineups.csv
