@@ -53,7 +53,7 @@
 "45416623": {
 "name": "Stephen Curry",
 "team": "GSW",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45416626": {
@@ -353,7 +353,7 @@
 "45416791": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45416795": {
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T19:11:01.178546-05:00",
+"checked": "2026-12-20T19:21:12.883368-05:00",
 "source": "dk"
 }
