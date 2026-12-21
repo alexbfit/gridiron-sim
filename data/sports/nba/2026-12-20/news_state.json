@@ -29,7 +29,7 @@
 "45416610": {
 "name": "Cade Cunningham",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416613": {
@@ -275,7 +275,7 @@
 "45416750": {
 "name": "Neemias Queta",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416752": {
@@ -287,7 +287,7 @@
 "45416755": {
 "name": "Jalen Duren",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45416757": {
@@ -1121,7 +1121,7 @@
 "45417242": {
 "name": "Taurean Prince",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45417245": {
@@ -1269,6 +1269,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-20T22:41:02.453094-05:00",
+"checked": "2026-12-20T22:51:04.687803-05:00",
 "source": "dk"
 }

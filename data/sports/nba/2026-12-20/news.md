@@ -277,3 +277,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:31 PM Kristaps Porzingis (GSW) status: 'OUT' -> ''
 - 10:31 PM Moses Moody (GSW) status: 'OUT' -> ''
 - 10:41 PM De'Anthony Melton (GSW) status: 'OUT' -> ''
+- 10:51 PM Cade Cunningham (DET) status: 'OUT' -> ''
+- 10:51 PM Neemias Queta (BOS) status: 'OUT' -> ''
+- 10:51 PM Jalen Duren (DET) status: 'OUT' -> ''
+- 10:51 PM Taurean Prince (DET) status: 'OUT' -> ''
