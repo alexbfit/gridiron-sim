@@ -34,6 +34,17 @@ def test_points():
     assert p["cowboys"] == 0                   # allowed 27 -> 0
 
 
+def test_a_pick_six_counts_once():
+    summ = json.loads(json.dumps(SUMMARY))
+    summ["boxscore"]["players"][0]["statistics"][3:] = [
+        {"name": "defensive", "keys": ["sacks", "defensiveTouchdowns"],
+         "athletes": [{"athlete": {"displayName": "Def Guy"}, "stats": ["3", "1"]}, {"athlete": {"displayName": "Edge Guy"}, "stats": ["0", "1"]}]},
+        {"name": "interceptions", "keys": ["interceptions", "interceptionYards", "interceptionTouchdowns"],
+         "athletes": [{"athlete": {"displayName": "Def Guy"}, "stats": ["1", "40", "1"]}]}]
+    # allowed 20 = 1, 3 sacks, 1 INT, 1 fumble recovered, the pick-six and Edge Guy's fumble return
+    assert sg.dk_points_from_summary(summ)["seahawks"] == 1 + 3 + 2 + 2 + 12
+
+
 def test_grade(tmp_path, monkeypatch):
     build = {"date": "2026-12-07", "line": {"home": "SEA", "spread": 6, "total": 51},
              "lineups": [{"rank": 1, "cpt": "Jaxon Smith-Njigba", "flex": ["Sam Darnold", "Jason Myers", "Javonte Williams", "Seahawks", "Nobody"]},
