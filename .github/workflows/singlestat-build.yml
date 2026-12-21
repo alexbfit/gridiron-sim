@@ -1,0 +1,22 @@
+name: singlestat-build
+# One-off thread build: DK Single Stat (Total Yards) NE @ KC. Read-only, prints to the log.
+on:
+  push:
+    branches: ["claude/project-thread-1c770t"]
+    paths: [".github/singlestat/**", ".github/workflows/singlestat-build.yml"]
+permissions:
+  contents: read
+jobs:
+  yards:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r jobs/requirements.txt
+      - run: python .github/singlestat/run.py
