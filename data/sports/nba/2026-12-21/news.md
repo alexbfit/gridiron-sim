@@ -41,3 +41,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
     - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+- 06:21 PM Peyton Watson (CLE) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.04)
+  - re-projection: Craig Porter Jr. +2.9, Thomas Bryant +2.4, Donovan Mitchell +1.5, James Harden +1.5
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
