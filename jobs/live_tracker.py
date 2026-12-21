@@ -10,7 +10,8 @@ While a slate's games are on, every ~10 minutes:
      same way, gives each entry's expected field percentile, median rank at the room's size, P(top 1%) and P(top 10).
      The top-10 cut extends the sampled field's top 1% with an exponential tail (peaks over threshold), because a few
      thousand sampled lineups can't show the 10th-best of 150,000.
-Writes live_player_points / live_entries / live_slate (supabase/pending/020_live_tracker.sql, private tables) and a run-log
+Writes live_player_points / live_entries / live_slate (supabase/pending/020_live_tracker.sql, private tables), live_games
+(025: score, quarter and clock per game, for the sweat tracker page) and a run-log
 row (task 'live-tracker'). Our players' names never go to this public repository's logs: the print-out gives indices.
 
   python jobs/live_tracker.py                       # every slate whose games are on now (the workflow's call)
@@ -64,6 +65,13 @@ def is_live_window(games: list[dict], now: dt.datetime, tail_h: float = 4.5) -> 
 
 
 # ------------------------------------------------------------------ ESPN
+def _int(v):
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def espn_games(dates: set[str]) -> dict:
     """{(away, home): {'state','period','clock','summary'}} for the slate's dates; summary only for started games."""
     from showdown_grade import ESPN_BOARD, ESPN_SUMMARY, get_json
@@ -77,9 +85,12 @@ def espn_games(dates: set[str]) -> dict:
         for ev in sb.get("events", []):
             comp = (ev.get("competitions") or [{}])[0]
             side = {c.get("homeAway"): norm_team(c["team"]["abbreviation"]) for c in comp.get("competitors", [])}
+            score = {c.get("homeAway"): c.get("score") for c in comp.get("competitors", [])}
             st = ev.get("status", {})
             state = st.get("type", {}).get("state", "pre")
-            g = {"state": state, "period": st.get("period"), "clock": st.get("clock"), "summary": None}
+            g = {"state": state, "period": st.get("period"), "clock": st.get("clock"), "summary": None,
+                 "display_clock": st.get("displayClock"), "detail": st.get("type", {}).get("shortDetail"),
+                 "away_score": _int(score.get("away")), "home_score": _int(score.get("home"))}
             if state != "pre":
                 try:
                     g["summary"] = get_json(ESPN_SUMMARY.format(eid=ev["id"]))
@@ -210,6 +221,14 @@ def track(client, slate, room, n_field, n_sims, seed, dry_run=False):
                  "cut_top10": round(cut10, 2), "games_final": st["final"], "games_live": st["live"], "games_left": st["left"],
                  "mean_est_pct": None if mean_pct is None else round(mean_pct, 4),
                  "note": "est. vs a simulated field from projected ownership; independent of DK's real standings", "updated_at": now}
+    game_rows = []
+    for gid, g in games.items():
+        e = espn.get((norm_team(g["away_team"]), norm_team(g["home_team"]))) or {}
+        game_rows.append({"slate_id": sid, "game_id": gid, "away_team": g["away_team"], "home_team": g["home_team"],
+                          "state": e.get("state"), "period": e.get("period"), "clock": e.get("display_clock"),
+                          "detail": e.get("detail"), "away_score": e.get("away_score"), "home_score": e.get("home_score"),
+                          "frac_left": round(frac_left(e["state"], e.get("period"), e.get("clock")), 3) if e else None,
+                          "updated_at": now})
     pts_rows = [{"slate_id": sid, "site_player_id": i, "pts": round(p, 2), "frac_left": round(f, 3), "updated_at": now} for i, (p, f) in live.items()]
     best = max(ent_rows, key=lambda r: r["p_top10"]) if ent_rows else None
     summary = (f"{slate['slate_key']}: games {st['final']} final / {st['live']} live / {st['left']} to go; "
@@ -219,6 +238,10 @@ def track(client, slate, room, n_field, n_sims, seed, dry_run=False):
         client.table("live_player_points").upsert(pts_rows).execute()
         client.table("live_entries").upsert(ent_rows).execute()
         client.table("live_slate").upsert(slate_row).execute()
+        try:                                  # 025 may not be applied yet: the game strip is optional
+            client.table("live_games").upsert(game_rows).execute()
+        except Exception as e:  # noqa: BLE001
+            print(f"  live_games not written ({e.__class__.__name__})")
     else:
         for r in ent_rows:
             print(f"  #{r['idx']:>2} x{r['weight']} so far {r['live_pts']:6.1f}  proj {r['proj_final']:6.1f}  pct {r['est_pct']:.3f}  "
