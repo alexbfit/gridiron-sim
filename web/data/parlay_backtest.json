@@ -1,0 +1,1282 @@
+{
+ "built_at": "2026-12-21T00:33:27+00:00",
+ "rule": "Road divisional underdogs ATS, then DK unders -135 to +100: QB pass attempts, then RB rush attempts; one leg per game.",
+ "spread_legs": [
+  {
+   "period": "2006-2017 (rule chosen)",
+   "n": 717,
+   "win_pct": 0.53
+  },
+  {
+   "period": "2018-2023 (test)",
+   "n": 338,
+   "win_pct": 0.547
+  },
+  {
+   "period": "2024-2026 (test)",
+   "n": 153,
+   "win_pct": 0.549
+  },
+  {
+   "period": "all road dogs 2006-2026 (comparison)",
+   "n": 3348,
+   "win_pct": 0.519
+  }
+ ],
+ "prop_legs": [
+  {
+   "leg": "QB pass attempts under",
+   "period": "2024 (rule chosen)",
+   "n": 272,
+   "win_pct": 0.533,
+   "roi": -0.008
+  },
+  {
+   "leg": "QB pass attempts under",
+   "period": "2025-2026 (test)",
+   "n": 440,
+   "win_pct": 0.561,
+   "roi": 0.059
+  },
+  {
+   "leg": "RB rush attempts under",
+   "period": "2024 (rule chosen)",
+   "n": 300,
+   "win_pct": 0.543,
+   "roi": 0.015
+  },
+  {
+   "leg": "RB rush attempts under",
+   "period": "2025-2026 (test)",
+   "n": 431,
+   "win_pct": 0.524,
+   "roi": -0.026
+  }
+ ],
+ "parlay": {
+  "2024 (rule chosen)": {
+   "weeks": 14,
+   "parlays_hit": 2,
+   "legs_won": 33,
+   "legs": 56,
+   "avg_decimal": 13.18,
+   "profit_per_10": 134.78,
+   "staked": 140
+  },
+  "2025-2026 (test)": {
+   "weeks": 21,
+   "parlays_hit": 2,
+   "legs_won": 50,
+   "legs": 84,
+   "avg_decimal": 14.01,
+   "profit_per_10": 61.3,
+   "staked": 210
+  },
+  "all": {
+   "weeks": 35,
+   "parlays_hit": 4,
+   "legs_won": 83,
+   "legs": 140,
+   "avg_decimal": 13.68,
+   "profit_per_10": 196.08,
+   "staked": 350
+  }
+ },
+ "expected": {
+  "leg_win_pct_needed_to_break_even_at_-110": 0.524,
+  "parlay_hit_pct_at_54pct_legs": 0.085,
+  "parlay_hit_pct_at_backtest_legs": 0.127
+ },
+ "weeks": [
+  {
+   "season": 2024,
+   "week": 1,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "CAR +3.5 at NO",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "LV +3 at LAC",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Joe Burrow under 33.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Trevor Lawrence under 35.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 13.89,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 2,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "BUF +2.5 at MIA",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "NYG +1.5 at WAS",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Dak Prescott under 35.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Justin Fields under 23.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 13.89,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 3,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "NE +6.5 at NYJ",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Will Levis under 28.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Matthew Stafford under 32.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Bo Nix under 31.5 pass attempts (-110)",
+     "dec": 1.9090909090909092,
+     "won": 0
+    }
+   ],
+   "leg_wins": 1,
+   "hit": false,
+   "decimal": 13.89,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 4,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "NO +2.5 at ATL",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "MIN +2.5 at GB",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "JAX +5.5 at HOU",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Matthew Stafford under 30.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    }
+   ],
+   "leg_wins": 4,
+   "hit": true,
+   "decimal": 13.58,
+   "profit_per_10": 125.85
+  },
+  {
+   "season": 2024,
+   "week": 5,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "TB +2.5 at ATL",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "IND +3.5 at JAX",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "LV +3 at DEN",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "ARI +7 at SF",
+     "dec": 1.9090909090909092,
+     "won": 1
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 6,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "IND +2.5 at TEN",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Jalen Hurts under 29.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Justin Fields under 25.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Andy Dalton under 33.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 0
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 14.21,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 7,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "DET +1 at MIN",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Geno Smith under 36.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Jalen Hurts under 28.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Jayden Daniels under 28.5 pass attempts (-110)",
+     "dec": 1.9090909090909092,
+     "won": 1
+    }
+   ],
+   "leg_wins": 4,
+   "hit": true,
+   "decimal": 13.89,
+   "profit_per_10": 128.93
+  },
+  {
+   "season": 2024,
+   "week": 12,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "TEN +8 at HOU",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "NE +7.5 at MIA",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "DAL +10.5 at WAS",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Baker Mayfield under 31.5 pass attempts (+100)",
+     "dec": 2.0,
+     "won": 1
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 13.92,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 13,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "CHI +9.5 at DET",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "NYG +4.5 at DAL",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "LV +13.5 at KC",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "PIT +3 at CIN",
+     "dec": 1.9090909090909092,
+     "won": 1
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 14,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "GB +3 at DET",
+     "dec": 1.9090909090909092,
+     "won": null
+    },
+    {
+     "kind": "spread",
+     "desc": "NYJ +6.5 at MIA",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "CLE +6 at PIT",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "JAX +3 at TEN",
+     "dec": 1.9090909090909092,
+     "won": 1
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 6.96,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 15,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "LAR +3 at SF",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "CHI +7 at MIN",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Aaron Rodgers under 33.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Drake Maye under 31.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 13.89,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 16,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "DEN +3 at LAC",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "PIT +7 at BAL",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "CLE +10 at CIN",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "TEN +4 at IND",
+     "dec": 1.9090909090909092,
+     "won": 0
+    }
+   ],
+   "leg_wins": 0,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 17,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "ARI +6.5 at LAR",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "NYJ +10 at BUF",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "DAL +7.5 at PHI",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "CAR +9.5 at TB",
+     "dec": 1.9090909090909092,
+     "won": 0
+    }
+   ],
+   "leg_wins": 1,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2024,
+   "week": 18,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "CLE +19.5 at BAL",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "CAR +7.5 at ATL",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "CHI +10 at GB",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "JAX +3.5 at IND",
+     "dec": 1.9090909090909092,
+     "won": 1
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 1,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "DAL +8.5 at PHI",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "NYG +6 at WAS",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "DET +1.5 at GB",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Drake Maye under 29.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 0
+    }
+   ],
+   "leg_wins": 1,
+   "hit": false,
+   "decimal": 13.78,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 2,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "CLE +12.5 at BAL",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "NYG +4.5 at DAL",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "CHI +6 at DET",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "NE +1.5 at MIA",
+     "dec": 1.9090909090909092,
+     "won": 1
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 3,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "MIA +12.5 at BUF",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "HOU +1.5 at JAX",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "DEN +2.5 at LAC",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "ARI +1.5 at SF",
+     "dec": 1.9090909090909092,
+     "won": 1
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 4,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "TEN +7.5 at HOU",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "NYJ +2.5 at MIA",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Michael Penix Jr. under 30.5 pass attempts (+100)",
+     "dec": 2.0,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Josh Allen under 28.5 pass attempts (-101)",
+     "dec": 1.99009900990099,
+     "won": 1
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 14.51,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 5,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "SF +8.5 at LAR",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "NE +7.5 at BUF",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Jaxson Dart under 27.5 pass attempts (+100)",
+     "dec": 2.0,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Jayden Daniels under 30.5 pass attempts (-101)",
+     "dec": 1.99009900990099,
+     "won": 1
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 14.51,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 6,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "CLE +5.5 at PIT",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Tua Tagovailoa under 33.5 pass attempts (-104)",
+     "dec": 1.9615384615384617,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Jordan Love under 29.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Spencer Rattler under 33.5 pass attempts (-106)",
+     "dec": 1.9433962264150944,
+     "won": 1
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 14.21,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 7,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "LV +13.5 at KC",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "WAS +1.5 at DAL",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Drake Maye under 28.5 pass attempts (+100)",
+     "dec": 2.0,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Spencer Rattler under 30.5 pass attempts (-101)",
+     "dec": 1.99009900990099,
+     "won": 0
+    }
+   ],
+   "leg_wins": 1,
+   "hit": false,
+   "decimal": 14.51,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 8,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "NYG +7 at PHI",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "TEN +15.5 at IND",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Tua Tagovailoa under 30.5 pass attempts (+100)",
+     "dec": 2.0,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Joe Flacco under 35.5 pass attempts (-103)",
+     "dec": 1.970873786407767,
+     "won": 1
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 14.37,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 9,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "MIN +9.5 at DET",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Drake Maye under 28.5 pass attempts (-101)",
+     "dec": 1.99009900990099,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "C.J. Stroud under 31.5 pass attempts (-101)",
+     "dec": 1.99009900990099,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Aaron Rodgers under 33.5 pass attempts (-103)",
+     "dec": 1.970873786407767,
+     "won": 0
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 14.9,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 10,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "LV +9.5 at DEN",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "NO +5.5 at CAR",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "ARI +7 at SEA",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Jared Goff under 29.5 pass attempts (+100)",
+     "dec": 2.0,
+     "won": 0
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 13.92,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 11,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "NYJ +12.5 at NE",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "CAR +4.5 at ATL",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "CHI +3 at MIN",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "CIN +5.5 at PIT",
+     "dec": 1.9090909090909092,
+     "won": 0
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 12,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "MIN +6.5 at GB",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "ATL +1.5 at NO",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Drake Maye under 29.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Lamar Jackson under 26.5 pass attempts (-103)",
+     "dec": 1.970873786407767,
+     "won": 1
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 14.23,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 13,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "GB +2.5 at DET",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "CIN +7 at BAL",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "HOU +3 at IND",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "LV +10 at LAC",
+     "dec": 1.9090909090909092,
+     "won": 0
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 14,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "PIT +5.5 at BAL",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "NO +7.5 at TB",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "CHI +6.5 at GB",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Tua Tagovailoa under 29.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 1
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 13.78,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 15,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "ATL +6 at TB",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "LAC +5.5 at KC",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "WAS +2.5 at NYG",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Brock Purdy under 30.5 pass attempts (-101)",
+     "dec": 1.99009900990099,
+     "won": 1
+    }
+   ],
+   "leg_wins": 4,
+   "hit": true,
+   "decimal": 13.85,
+   "profit_per_10": 128.47
+  },
+  {
+   "season": 2025,
+   "week": 16,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "LAR +1.5 at SEA",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "GB +1.5 at CHI",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Cam Ward under 31.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Jaxson Dart under 28.5 pass attempts (-105)",
+     "dec": 1.9523809523809523,
+     "won": 1
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 13.89,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 17,
+   "legs": [
+    {
+     "kind": "prop",
+     "desc": "Baker Mayfield under 30.5 pass attempts (-101)",
+     "dec": 1.99009900990099,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Joe Burrow under 35.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Sam Darnold under 28.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Cam Ward under 29.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 0
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 15.46,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2025,
+   "week": 18,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "CAR +3 at TB",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "NO +4.5 at ATL",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "CLE +9.5 at CIN",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "IND +9.5 at HOU",
+     "dec": 1.9090909090909092,
+     "won": 1
+    }
+   ],
+   "leg_wins": 4,
+   "hit": true,
+   "decimal": 13.28,
+   "profit_per_10": 122.83
+  },
+  {
+   "season": 2026,
+   "week": 1,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "SF +3.5 at LAR",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "GB +1.5 at MIN",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "spread",
+     "desc": "WAS +6 at PHI",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "DEN +2.5 at KC",
+     "dec": 1.9090909090909092,
+     "won": 0
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 13.28,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2026,
+   "week": 2,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "MIN +4.5 at CHI",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "LV +6.5 at LAC",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "spread",
+     "desc": "WAS +3.5 at DAL",
+     "dec": 1.9090909090909092,
+     "won": 0
+    },
+    {
+     "kind": "prop",
+     "desc": "Baker Mayfield under 27.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 0
+    }
+   ],
+   "leg_wins": 2,
+   "hit": false,
+   "decimal": 13.78,
+   "profit_per_10": -10
+  },
+  {
+   "season": 2026,
+   "week": 3,
+   "legs": [
+    {
+     "kind": "spread",
+     "desc": "ARI +7.5 at SF",
+     "dec": 1.9090909090909092,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "C.J. Stroud under 32.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Trevor Lawrence under 32.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 1
+    },
+    {
+     "kind": "prop",
+     "desc": "Dak Prescott under 36.5 pass attempts (-102)",
+     "dec": 1.9803921568627452,
+     "won": 0
+    }
+   ],
+   "leg_wins": 3,
+   "hit": false,
+   "decimal": 14.83,
+   "profit_per_10": -10
+  }
+ ]
+}

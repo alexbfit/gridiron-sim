@@ -72,6 +72,7 @@
     [isOwner() ? "simple.html" : "lineups.html", "Lineups", ["simple.html", "lineups.html"]],
     ["stats.html", "Players"],
     ["edges.html", "Props"],
+    ["parlay.html", "Parlay"],
     ...(isOwner() ? [["matchups.html", "Matchups"]] : []),      // untested signal: the owner's eyes only until it earns a place
     ...(isOwner() ? [["draft.html", "Draft board"]] : []),      // Battle Royale pick helper: the owner's own drafts
     ["results.html", "Results", ["results.html", "backtest.html"]],
@@ -87,7 +88,7 @@
   };
   // Everything a member uses. Signed-out visitors are sent to log in; signed-in visitors without a membership are
   // sent to the payment step. account.html needs a sign-in but not a membership (it is where billing is managed).
-  const MEMBER_PAGES = new Set(["home.html", "simple.html", "lineups.html", "stats.html", "edges.html", "matchups.html", "draft.html", "results.html", "backtest.html", "guide.html"]);
+  const MEMBER_PAGES = new Set(["home.html", "simple.html", "lineups.html", "stats.html", "edges.html", "parlay.html", "matchups.html", "draft.html", "results.html", "backtest.html", "guide.html"]);
   const SIGNED_IN_PAGES = new Set([...MEMBER_PAGES, "account.html", "status.html"]);
   const OWNER_PAGES = new Set(["status.html", "simple.html", "matchups.html", "draft.html"]);
   const OWNER_FALLBACK = { "simple.html": "lineups.html" };      // where a member lands instead

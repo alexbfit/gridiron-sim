@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("gs_theme")||"light";if(localStorage.getItem("gs_owner")==="1")document.documentElement.classList.add("owner")}catch(e){}</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ui.css">
+<title>Parlay of the week · GameTime Win</title>
+<meta name="robots" content="noindex">
+<style>
+  .pl-card { margin-top: 14px; max-width: 760px; }
+  .pl-leg { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+  .pl-leg:last-of-type { border-bottom: 0; }
+  .pl-leg .n { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font: 700 13px var(--font); color: var(--text-2); grid-row: span 2; }
+  .pl-leg .pick { font-weight: 700; font-size: 17px; }
+  .pl-leg .what { color: var(--muted); font-size: 13.5px; grid-column: 2; }
+  .pl-leg .px { font: 600 16px var(--font-display); font-variant-numeric: tabular-nums; text-align: right; grid-row: span 2; }
+  .pl-leg .px .badge { margin-top: 4px; }
+  .pl-foot { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: baseline; padding: 14px 18px; background: var(--surface-2); border-top: 1px solid var(--border); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+  .pl-foot .big { font: 700 26px var(--font-display); }
+  .pl-foot .lbl { color: var(--muted); font-size: 13px; display: block; }
+  #plMeta, .fine { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .pl-tbl { margin-top: 10px; } .pl-tbl td.l, .pl-tbl th.l { text-align: left; white-space: normal; }
+  .pl-w { color: var(--accent); font-weight: 600; } .pl-l { color: var(--danger); }
+  details.method { margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  details.method summary { cursor: pointer; padding: 12px 16px; font-weight: 600; font-size: 14px; }
+  details.method .body { padding: 0 16px 16px; color: var(--text-2); font-size: 13.5px; line-height: 1.55; max-width: 900px; }
+  details.method table { font-size: 12.5px; border-collapse: collapse; margin-top: 6px; }
+  details.method td, details.method th { padding: 4px 12px 4px 0; text-align: left; }
+  .disclaimer { margin-top: 28px; }
+</style>
+<script src="config.js"></script>
+<script src="assets/shell.js"></script>
+</head>
+<body>
+<header data-shell-header></header>
+<main class="page">
+  <div class="page-head">
+    <div><h1>Parlay of the week</h1>
+      <p>Four NFL picks, posted Sunday morning with DraftKings prices. It's a long shot by design: in our tests it hit about once every 8 to 10 weeks and paid around 13 to 1 when it did.</p></div>
+  </div>
+  <p id="plMeta">Loading</p>
+  <div class="card pl-card" id="plCard"></div>
+
+  <section class="section">
+    <h2>Track record</h2>
+    <p class="lead">Every card we've posted, graded after the games. A $10 bet each week.</p>
+    <div class="tiles" id="liveTiles"></div>
+    <div class="table-wrap pl-tbl"><table class="data" id="liveRows"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="section">
+    <h2>How it did in testing</h2>
+    <p class="lead">The same picks, made the same way, for past weeks. The test weeks came after the rules were set, so they're the honest number.</p>
+    <div class="tiles" id="btTiles"></div>
+    <details class="method" data-owner-only>
+      <summary>Owner notes: the rule and the backtest</summary>
+      <div class="body" id="btMethod"></div>
+    </details>
+  </section>
+
+  <div class="callout warn disclaimer" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+    <div><b>For research, not betting advice.</b> Parlays lose most weeks, and lines move after we post. Past results don't promise future ones. Only bet what you can afford to lose, where it's legal for you. See <a href="responsible.html">Responsible play</a>.</div>
+  </div>
+</main>
+<footer data-shell-footer="app"></footer>
+<script src="parlay.js"></script>
+</body>
+</html>

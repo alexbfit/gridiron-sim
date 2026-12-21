@@ -81,6 +81,8 @@ jobs:
           fi
           # re-screen with the sportsbook lines behind the model (rows flip from sim-only to book-backed)
           python jobs/edges.py --out web/data/edges.json || { echo "edges skipped"; echo edges >> "$RUNNER_TEMP/failed_steps"; }
+          # parlay of the week (Parlay page): once per week on the first Sunday-morning run, ~25 Odds API credits
+          python jobs/parlay.py pick || { echo "parlay skipped"; echo parlay >> "$RUNNER_TEMP/failed_steps"; }
       - name: Pre-lock checklist (Sunday 7 AM run) — fails this job loudly if the 9:30 build's inputs are missing
         if: ${{ always() && (github.event.schedule == '0 11 * * 0' || github.event.inputs.props == 'true') }}
         env:
@@ -95,6 +97,7 @@ jobs:
           git config user.name "gridiron-bot"
           git config user.email "actions@users.noreply.github.com"
           git add web/data/edges.json
+          git add web/data/parlay.json web/data/parlay_history.json 2>/dev/null || true
           git add web/data/matchups.json web/data/draft_board.json data/battle_royale 2>/dev/null || true
           git add data/props_live 2>/dev/null || true    # raw sportsbook props incl. Pinnacle/Circa (sharp-blend test)
           if git diff --cached --quiet; then echo "edges.json and matchups.json unchanged"; exit 0; fi
