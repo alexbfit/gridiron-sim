@@ -77,3 +77,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-22T23:21Z,nba_lineups,0022600420,WAS,Trae Young,1629027,Expected,Active,1,2026-12-22T18:18:36
 2026-12-22T23:21Z,nba_lineups,0022600420,WAS,Anthony Davis,203076,Expected,Active,1,2026-12-22T18:18:36
 2026-12-22T23:21Z,nba_lineups,0022600420,WAS,Alex Sarr,1642259,Expected,Active,1,2026-12-22T18:18:36
+2026-12-22T23:31Z,nba_lineups,0022600420,TOR,RJ Barrett,1629628,Confirmed,Active,0,2026-12-22T18:04:00
+2026-12-22T23:31Z,nba_lineups,0022600420,TOR,Immanuel Quickley,1630193,Confirmed,Active,0,2026-12-22T18:04:00
+2026-12-22T23:31Z,nba_lineups,0022600420,TOR,Jamal Shead,1642347,Confirmed,Active,0,2026-12-22T18:04:00
+2026-12-22T23:31Z,nba_lineups,0022600420,TOR,Collin Murray-Boyles,1642867,Confirmed,Active,0,2026-12-22T18:04:00
+2026-12-22T23:31Z,nba_lineups,0022600420,TOR,Allen Graves,1643512,Confirmed,Active,0,2026-12-22T18:04:00
+2026-12-22T23:31Z,nba_lineups,0022600420,WAS,Anthony Davis,203076,Confirmed,Active,0,2026-12-22T18:04:00
+2026-12-22T23:31Z,nba_lineups,0022600420,WAS,Trae Young,1629027,Confirmed,Active,0,2026-12-22T18:04:00
+2026-12-22T23:31Z,nba_lineups,0022600420,WAS,Alex Sarr,1642259,Confirmed,Active,0,2026-12-22T18:04:00
+2026-12-22T23:31Z,nba_lineups,0022600420,WAS,Kyshawn George,1642273,Confirmed,Active,0,2026-12-22T18:04:00
+2026-12-22T23:31Z,nba_lineups,0022600420,WAS,AJ Dybantsa,1643407,Confirmed,Active,0,2026-12-22T18:04:00
