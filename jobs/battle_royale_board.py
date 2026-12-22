@@ -106,6 +106,10 @@ def line_key(share, contest):
     return "line01" if share < 0.005 else "line1"
 
 
+def _plan_on():
+    return bool((eng.load_settings().get("plan") or {}).get("on"))
+
+
 def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=None, log=lambda *a: None):
     P = len(pool["name"])
     lean = eng.shrink_pool(pool, adp, eng.BOARD["lean"])              # the engine's sims lean toward the market
@@ -141,8 +145,10 @@ def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=
     rooms_out = []
     for T in pods:
         fmt = br.Format(T, br.FORMATS["dk"]["slots"], "dk")
-        ro = br.draft_rooms(pool, fadp, fmt, int(np.ceil(field_size / T)), np.random.default_rng(seed + T),
-                            noise=eng.FIELD["noise"], stack_pull=eng.FIELD["stack_pull"])
+        plan = eng.plan_boards(pool, adp, fmt) if _plan_on() and T in eng.PLAN["pods"] else None
+        ro = br.draft_rooms(pool, fadp if plan is None else plan[2], fmt, int(np.ceil(field_size / T)), np.random.default_rng(seed + T),
+                            noise=eng.FIELD["noise"] if plan is None else eng.PLAN["room_noise"],
+                            stack_pull=eng.FIELD["stack_pull"] if plan is None else eng.PLAN["room_pull"])
         field = br.field_report(pool, ro, fmt, contest)
         flat = np.sort(local[ro.reshape(-1, fmt.rounds)], axis=1)
         flat = flat[(flat >= 0).all(1)].astype(np.uint16)
@@ -150,6 +156,11 @@ def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=
         rooms_out.append({"teams": T, "field": int(ro.shape[0] * T), "rank": [round(float(ranks[T][i]), 1) if i >= 0 else 999.0 for i in ids],
                           "line3": line(br.PODIUM), "line01": line(contest["entries"] / 1000.0), "line1": line(contest["entries"] / 100.0),
                           "sevens": b64(np.sort(fnv(flat))), "field_dup": round(field["dup"]["share"], 4)})
+        if plan is not None:                                           # players without our numbers go last on every order
+            on_board = lambda b: [round(float(b[i]), 1) if i >= 0 else 9999.0 for i in ids]
+            rooms_out[-1]["plan"] = {"first": on_board(plan[0]), "last": on_board(plan[1]), "room": on_board(plan[2]),
+                                     "noise": eng.PLAN["room_noise"], "pull": eng.PLAN["pull"], "bring": eng.PLAN["bring"],
+                                     "te_flex": eng.PLAN["te_flex"], "cap": [eng.PLAN["cap"].get(p, 99) for p in eng.POS]}
         log(f"  {T}-person rooms: {ro.shape[0] * T:,} field rosters, {100 * field['dup']['share']:.1f}% duplicated")
     meta = {"slate": slate["slate_key"], "made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "sims": int(S),
             "step": STEP, "contest": contest["name"], "entries": contest["entries"], "podium": br.PODIUM, "slots": fmt.slots,

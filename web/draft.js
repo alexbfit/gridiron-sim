@@ -118,8 +118,8 @@
     }
     var sv = eng.survive(d.avail, d.bySeat, d.k, state.seat, 80), html = "";
     if (mineTurn) {
-      var res = eng.choose(d.avail, d.bySeat, d.k, state.seat), top = res.ranked.length ? res.ranked[0].u : 1;
-      $("advTitle").textContent = res.last ? "Last pick: every finisher scored" : "Take now";
+      var res = eng.choose(d.avail, d.bySeat, d.k, state.seat), top = Math.max.apply(null, [1e-9].concat(res.ranked.map(function (r) { return r.u; })));
+      $("advTitle").textContent = res.last ? "Last pick" : "Take now";
       $("advSub").textContent = "chance of a " + ({ line1: "top-1%", line01: "top-0.1%", line3: "top-3" }[D.meta.engine.line] || "top-1%") + " finish";
       var rows = res.ranked.slice(0, 8), bi = rows.map(function (r) { return r.i; }).indexOf(res.best);
       if (bi > 0) rows.unshift(rows.splice(bi, 1)[0]); else if (bi < 0) { var b = res.ranked.filter(function (r) { return r.i === res.best; })[0]; if (b) rows.unshift(b); }
@@ -130,7 +130,7 @@
           (isBest ? '<span class="db-tag pick">Engine pick</span>' : "") + tagsFor(r.i, mine) + "<span>" + esc(p.t) + " v " + esc(p.o) + "</span>" +
           (r.then >= 0 ? "<span>then " + esc(D.players[r.then].n) + " next turn</span>" : "") + (sv ? "<span>still there at your next pick: " + pct(sv.p[r.i]) + "</span>" : "") +
           (r.twins ? "<span>same seven elsewhere: about " + r.twins.toFixed(1) + "</span>" : "") + "</span></button>";
-      }).join("") + '<p class="db-note">Tap a row to take him. Each chance plays the rest of the draft out. Read the numbers as a ranking.</p>';
+      }).join("") + '<p class="db-note">Tap a row to take him. The top name is our pick. Each chance plays the rest of the draft out, and small gaps between them are noise.</p>';
     } else {
       var counts = eng.countsOf(d.bySeat)[state.seat], ok = eng.allowed(counts), sc = eng.pulled(counts, mine), el = [];
       for (var i = 0; i < D.players.length; i++) if (d.avail[i] && ok[D.players[i].pc]) el.push(i);
