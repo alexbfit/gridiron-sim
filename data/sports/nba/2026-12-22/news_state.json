@@ -24,7 +24,7 @@
 "name": "Anthony Davis",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433364": {
 "name": "Cade Cunningham",
@@ -54,19 +54,19 @@
 "name": "RJ Barrett",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433379": {
 "name": "Immanuel Quickley",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433382": {
 "name": "Trae Young",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433385": {
 "name": "Kyrie Irving",
@@ -78,7 +78,7 @@
 "name": "AJ Dybantsa",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433392": {
 "name": "Ausar Thompson",
@@ -90,7 +90,7 @@
 "name": "Kyshawn George",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433399": {
 "name": "Brandin Podziemski",
@@ -168,7 +168,7 @@
 "name": "Collin Murray-Boyles",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433441": {
 "name": "Jared McCain",
@@ -198,7 +198,7 @@
 "name": "Alexandre Sarr",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433457": {
 "name": "Alex Caruso",
@@ -234,7 +234,7 @@
 "name": "Jamal Shead",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433478": {
 "name": "Draymond Green",
@@ -282,7 +282,7 @@
 "name": "Allen Graves",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433512": {
 "name": "Bennett Stirtz",
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-22T18:31:19.693267-05:00",
+"checked": "2026-12-22T18:41:03.167492-05:00",
 "source": "dk"
 }
