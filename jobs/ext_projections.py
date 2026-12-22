@@ -192,7 +192,7 @@ def choose(rest, slate_key=None, setup="auto", out_dir="/tmp", fresh_since=None,
     books = [r for r in props if "odds" in (((r.get("components") or {}).get("src")) or [])
              and (cutoff is None or parse_ts(r["updated_at"]) >= cutoff)]
     need = min_book_props(len(s.get("game_ids") or []), week)
-    min_file = min(MIN_PROPS_FILE, need) if week == FINAL_WEEK else MIN_PROPS_FILE
+    min_file = min(MIN_PROPS_FILE, need)      # a 3-game slate's full market is ~40 players, so a flat 100 refused every short slate
     info.update(props_rows=len(props), book_rows=len(books), books_needed=need, books=len(books) >= need)
     if setup in ("auto", "props") and (len(books) >= need or setup == "props"):
         board = {r["site_player_id"]: r for r in rest.get("slate_board", {"select": "site_player_id,player_name,team,position,salary",
