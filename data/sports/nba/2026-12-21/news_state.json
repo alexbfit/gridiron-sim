@@ -35,7 +35,7 @@
 "45426167": {
 "name": "Anthony Edwards",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426170": {
@@ -299,7 +299,7 @@
 "45426307": {
 "name": "Bones Hyland",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426311": {
@@ -431,7 +431,7 @@
 "45426385": {
 "name": "Dillon Brooks",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426389": {
@@ -503,7 +503,7 @@
 "45426432": {
 "name": "Collin Gillespie",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426436": {
@@ -695,7 +695,7 @@
 "45426552": {
 "name": "Joan Beringer",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426554": {
@@ -1235,7 +1235,7 @@
 "45426864": {
 "name": "Quinten Post",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426866": {
@@ -1277,7 +1277,7 @@
 "45426887": {
 "name": "Koa Peat",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426891": {
@@ -1583,7 +1583,7 @@
 "45427041": {
 "name": "Mark Williams",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45427043": {
@@ -1637,7 +1637,7 @@
 "45427066": {
 "name": "Donte DiVincenzo",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45427069": {
@@ -1677,6 +1677,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-21T22:31:01.125229-05:00",
+"checked": "2026-12-21T22:41:03.423554-05:00",
 "source": "dk"
 }
