@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-15T11:32:02+00:00",
+ "built_at": "2026-12-22T11:32:42+00:00",
  "live": {
   "ext_sim": 1.0,
   "missing": {
@@ -786,62 +786,125 @@
   },
   "2026-14": {
    "live": {
-    "n": 195,
-    "wg": 0.657,
-    "r": 0.4685,
-    "mae": 6.349,
-    "bias": 1.5162
+    "n": 201,
+    "wg": 0.6482,
+    "r": 0.6355,
+    "mae": 5.2195,
+    "bias": -0.8332
    },
    "sim": {
-    "n": 195,
-    "wg": 0.6419,
-    "r": 0.4811,
-    "mae": 6.409,
-    "bias": 1.5161
+    "n": 201,
+    "wg": 0.6399,
+    "r": 0.6302,
+    "mae": 5.3607,
+    "bias": -0.8333
    },
    "props_only": {
-    "n": 195,
-    "wg": 0.589,
-    "r": 0.4236,
-    "mae": 6.7054,
-    "bias": 1.8947
+    "n": 201,
+    "wg": 0.5965,
+    "r": 0.5815,
+    "mae": 5.5428,
+    "bias": -0.4659
    },
    "by_pos": {
     "QB": {
      "n": 24,
-     "mae": 9.454,
-     "bias": 0.916
+     "mae": 7.384,
+     "bias": -3.79
     },
     "RB": {
      "n": 46,
-     "mae": 6.995,
-     "bias": 2.177
+     "mae": 5.15,
+     "bias": -0.106
     },
     "WR": {
      "n": 71,
-     "mae": 5.902,
-     "bias": 1.261
+     "mae": 5.425,
+     "bias": -1.245
     },
     "TE": {
      "n": 38,
-     "mae": 5.381,
-     "bias": 1.16
+     "mae": 4.05,
+     "bias": -0.684
     },
     "DST": {
-     "n": 16,
-     "mae": 4.119,
-     "bias": 2.493
+     "n": 22,
+     "mae": 4.359,
+     "bias": 1.941
     }
    },
    "coverage": {
-    "n": 140,
-    "below_p10": 0.057,
-    "above_p90": 0.15
+    "n": 189,
+    "below_p10": 0.069,
+    "above_p90": 0.143
    },
    "lineups": {
     "n": 50,
-    "avg": 120.68,
-    "best": 185.24,
+    "avg": 147.32,
+    "best": 196.34,
+    "best_pct": null,
+    "top1": null,
+    "real_prize": 0.0
+   }
+  },
+  "2026-15": {
+   "live": {
+    "n": 181,
+    "wg": 0.4919,
+    "r": 0.5673,
+    "mae": 5.224,
+    "bias": 0.026
+   },
+   "sim": {
+    "n": 181,
+    "wg": 0.4151,
+    "r": 0.5061,
+    "mae": 5.5464,
+    "bias": -0.2405
+   },
+   "props_only": {
+    "n": 181,
+    "wg": 0.4816,
+    "r": 0.5615,
+    "mae": 5.261,
+    "bias": 0.2697
+   },
+   "by_pos": {
+    "QB": {
+     "n": 23,
+     "mae": 7.063,
+     "bias": 0.004
+    },
+    "RB": {
+     "n": 43,
+     "mae": 5.07,
+     "bias": -0.275
+    },
+    "WR": {
+     "n": 63,
+     "mae": 5.891,
+     "bias": 0.055
+    },
+    "TE": {
+     "n": 32,
+     "mae": 4.29,
+     "bias": -0.49
+    },
+    "DST": {
+     "n": 20,
+     "mae": 2.832,
+     "bias": 1.433
+    }
+   },
+   "coverage": {
+    "n": 176,
+    "below_p10": 0.085,
+    "above_p90": 0.114
+   },
+   "lineups": {
+    "n": 50,
+    "avg": 128.27,
+    "best": 174.48,
     "best_pct": null,
     "top1": null,
     "real_prize": 0.0
@@ -853,10 +916,10 @@
    "objective": "wg",
    "live": 1.0,
    "fit_all": 0.9,
-   "held_weeks": 9,
-   "mean_gain": 0.0003,
-   "t": 0.85,
-   "win_rate": 0.11,
+   "held_weeks": 10,
+   "mean_gain": 0.0005,
+   "t": 0.87,
+   "win_rate": 0.2,
    "gate1": false,
    "held": [
     {
@@ -902,7 +965,12 @@
     {
      "week": 202614,
      "value": 0.9,
-     "gain": -0.0004
+     "gain": 0.0047
+    },
+    {
+     "week": 202615,
+     "value": 0.85,
+     "gain": -0.0023
     }
    ]
   },
@@ -910,10 +978,10 @@
    "objective": "wg",
    "live": 0.15,
    "fit_all": 0.0,
-   "held_weeks": 9,
-   "mean_gain": 0.0002,
-   "t": 1.0,
-   "win_rate": 0.11,
+   "held_weeks": 10,
+   "mean_gain": 0.0003,
+   "t": 1.45,
+   "win_rate": 0.2,
    "gate1": false,
    "held": [
     {
@@ -960,6 +1028,11 @@
      "week": 202614,
      "value": 0.0,
      "gain": 0.0
+    },
+    {
+     "week": 202615,
+     "value": 0.0,
+     "gain": 0.0012
     }
    ]
   },
@@ -967,10 +1040,10 @@
    "objective": "wg",
    "live": 0.8,
    "fit_all": 0.55,
-   "held_weeks": 9,
-   "mean_gain": -0.0018,
-   "t": -0.58,
-   "win_rate": 0.33,
+   "held_weeks": 10,
+   "mean_gain": -0.0025,
+   "t": -0.87,
+   "win_rate": 0.3,
    "gate1": false,
    "held": [
     {
@@ -1016,18 +1089,23 @@
     {
      "week": 202614,
      "value": 0.6,
-     "gain": -0.003
+     "gain": -0.0084
+    },
+    {
+     "week": 202615,
+     "value": 0.55,
+     "gain": -0.0032
     }
    ]
   },
   "missing_WR": {
    "objective": "wg",
    "live": 0.4,
-   "fit_all": 0.7,
-   "held_weeks": 9,
-   "mean_gain": 0.0001,
-   "t": 0.58,
-   "win_rate": 0.11,
+   "fit_all": 0.65,
+   "held_weeks": 10,
+   "mean_gain": -0.0001,
+   "t": -0.42,
+   "win_rate": 0.1,
    "gate1": false,
    "held": [
     {
@@ -1074,17 +1152,22 @@
      "week": 202614,
      "value": 0.7,
      "gain": 0.0
+    },
+    {
+     "week": 202615,
+     "value": 0.7,
+     "gain": -0.0016
     }
    ]
   },
   "missing_TE": {
    "objective": "wg",
    "live": 0.5,
-   "fit_all": 0.05,
-   "held_weeks": 9,
+   "fit_all": 0.0,
+   "held_weeks": 10,
    "mean_gain": 0.0001,
    "t": 0.3,
-   "win_rate": 0.11,
+   "win_rate": 0.1,
    "gate1": false,
    "held": [
     {
@@ -1131,6 +1214,11 @@
      "week": 202614,
      "value": 0.05,
      "gain": 0.0
+    },
+    {
+     "week": 202615,
+     "value": 0.05,
+     "gain": 0.0
     }
    ]
   },
@@ -1141,13 +1229,13 @@
     1.127
    ],
    "fit_all": [
-    1.424,
-    0.946
+    1.531,
+    0.936
    ],
-   "held_weeks": 9,
-   "mean_gain": -0.0068,
-   "t": -1.83,
-   "win_rate": 0.0,
+   "held_weeks": 10,
+   "mean_gain": -0.0065,
+   "t": -1.64,
+   "win_rate": 0.1,
    "gate1": false,
    "held": [
     {
@@ -1220,7 +1308,15 @@
       -0.865,
       1.064
      ],
-     "gain": -0.0002
+     "gain": 0.0123
+    },
+    {
+     "week": 202615,
+     "value": [
+      1.478,
+      0.945
+     ],
+     "gain": -0.0156
     }
    ]
   },
@@ -1231,13 +1327,13 @@
     1.039
    ],
    "fit_all": [
-    0.599,
-    1.109
+    0.725,
+    1.092
    ],
-   "held_weeks": 9,
-   "mean_gain": 0.0005,
-   "t": 0.09,
-   "win_rate": 0.44,
+   "held_weeks": 10,
+   "mean_gain": 0.0014,
+   "t": 0.25,
+   "win_rate": 0.6,
    "gate1": false,
    "held": [
     {
@@ -1310,7 +1406,15 @@
       0.649,
       1.102
      ],
-     "gain": -0.0003
+     "gain": 0.0011
+    },
+    {
+     "week": 202615,
+     "value": [
+      0.507,
+      1.11
+     ],
+     "gain": 0.0075
     }
    ]
   },
@@ -1321,13 +1425,13 @@
     1.064
    ],
    "fit_all": [
-    1.775,
-    0.977
+    1.827,
+    0.97
    ],
-   "held_weeks": 9,
-   "mean_gain": -0.0421,
-   "t": -4.2,
-   "win_rate": 0.11,
+   "held_weeks": 10,
+   "mean_gain": -0.0375,
+   "t": -5.92,
+   "win_rate": 0.1,
    "gate1": false,
    "held": [
     {
@@ -1400,7 +1504,15 @@
       1.824,
       0.965
      ],
-     "gain": -0.1013
+     "gain": -0.049
+    },
+    {
+     "week": 202615,
+     "value": [
+      1.694,
+      0.992
+     ],
+     "gain": -0.048
     }
    ]
   },
@@ -1411,13 +1523,13 @@
     1.067
    ],
    "fit_all": [
-    2.083,
-    0.848
+    1.911,
+    0.871
    ],
-   "held_weeks": 9,
-   "mean_gain": -0.0194,
-   "t": -2.9,
-   "win_rate": 0.22,
+   "held_weeks": 10,
+   "mean_gain": -0.0204,
+   "t": -3.37,
+   "win_rate": 0.2,
    "gate1": false,
    "held": [
     {
@@ -1490,7 +1602,15 @@
       1.926,
       0.854
      ],
-     "gain": -0.0243
+     "gain": -0.0251
+    },
+    {
+     "week": 202615,
+     "value": [
+      2.033,
+      0.85
+     ],
+     "gain": -0.0293
     }
    ]
   }
@@ -1556,12 +1676,12 @@
    "params": {
     "ext_sim": 0.9
    },
-   "forward_weeks": 1,
-   "mean_gain": -0.0015,
-   "t": 0.0,
+   "forward_weeks": 2,
+   "mean_gain": 0.0042,
+   "t": 21.9,
    "gate1": false,
    "contest": null,
-   "status": "collecting (1/5 forward weeks)"
+   "status": "collecting (2/5 forward weeks)"
   },
   {
    "name": "rb-missing-0.55",
@@ -1572,16 +1692,16 @@
      "RB": 0.55
     }
    },
-   "forward_weeks": 1,
-   "mean_gain": -0.0007,
-   "t": 0.0,
+   "forward_weeks": 2,
+   "mean_gain": -0.0051,
+   "t": -2.91,
    "gate1": false,
    "contest": null,
-   "status": "collecting (1/5 forward weeks)"
+   "status": "collecting (2/5 forward weeks)"
   }
  ],
  "flags": [
-  "sim below p10: 0.070 over the last 4 weeks (nominal .10, band +/-0.024, n 598)",
-  "live TE bias +0.98 pts/player over the last 4 weeks (se 0.36)"
+  "sim below p10: 0.071 over the last 4 weeks (nominal .10, band +/-0.023, n 671)",
+  "sim above p90: 0.125 over the last 4 weeks (nominal .10, band +/-0.023, n 671)"
  ]
 }

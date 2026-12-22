@@ -1,6 +1,6 @@
-# Learning loop report (2026-12-15)
+# Learning loop report (2026-12-22)
 
-Weeks graded: 2026-02 to 2026-14 (13). Champion = today's live constants (props weight 1.0, no-market discounts {'QB': 0.15, 'RB': 0.8, 'WR': 0.4, 'TE': 0.5}).
+Weeks graded: 2026-02 to 2026-15 (14). Champion = today's live constants (props weight 1.0, no-market discounts {'QB': 0.15, 'RB': 0.8, 'WR': 0.4, 'TE': 0.5}).
 
 ## Projection scoreboard (within-game Spearman, relevant players)
 
@@ -18,23 +18,24 @@ Weeks graded: 2026-02 to 2026-14 (13). Champion = today's live constants (props 
 | 2026-11 | 0.599 | 0.541 | 0.565 | 4.90 | +0.32 | 0.092 | 0.099 | 179.4 | None |
 | 2026-12 | 0.683 | 0.612 | 0.671 | 4.71 | +0.12 | 0.064 | 0.071 | 162.94 | None |
 | 2026-13 | 0.622 | 0.617 | 0.615 | 5.36 | -0.68 | 0.066 | 0.163 | 169.42 | None |
-| 2026-14 | 0.657 | 0.642 | 0.589 | 6.35 | +1.52 | 0.057 | 0.15 | 185.24 | None |
+| 2026-14 | 0.648 | 0.640 | 0.597 | 5.22 | -0.83 | 0.069 | 0.143 | 196.34 | None |
+| 2026-15 | 0.492 | 0.415 | 0.482 | 5.22 | +0.03 | 0.085 | 0.114 | 174.48 | None |
 
-Season mean: live 0.573, raw sim 0.524, props only 0.547.
+Season mean: live 0.566, raw sim 0.516, props only 0.542.
 
 ## Knob refits (walk-forward: fit on earlier weeks only, scored on the next week)
 
 | Knob | Live | Fit on all weeks | Held-out weeks | Mean gain | t | Better in | Accuracy gate | Contest gate |
 |---|---|---|---|---|---|---|---|---|
-| ext_sim | 1.0 | 0.9 | 9 | 0.00028 | 0.85 | 11% | no | - |
-| missing_QB | 0.15 | 0.0 | 9 | 0.00023 | 1.0 | 11% | no | - |
-| missing_RB | 0.8 | 0.55 | 9 | -0.00183 | -0.58 | 33% | no | - |
-| missing_WR | 0.4 | 0.7 | 9 | 8e-05 | 0.58 | 11% | no | - |
-| missing_TE | 0.5 | 0.05 | 9 | 8e-05 | 0.3 | 11% | no | - |
-| calib_QB | [-2.24, 1.127] | [1.424, 0.946] | 9 | -0.00683 | -1.83 | 0% | no | - |
-| calib_RB | [1.41, 1.039] | [0.599, 1.109] | 9 | 0.00053 | 0.09 | 44% | no | - |
-| calib_WR | [0.3, 1.064] | [1.775, 0.977] | 9 | -0.04214 | -4.2 | 11% | no | - |
-| calib_TE | [0.24, 1.067] | [2.083, 0.848] | 9 | -0.01937 | -2.9 | 22% | no | - |
+| ext_sim | 1.0 | 0.9 | 10 | 0.00053 | 0.87 | 20% | no | - |
+| missing_QB | 0.15 | 0.0 | 10 | 0.00033 | 1.45 | 20% | no | - |
+| missing_RB | 0.8 | 0.55 | 10 | -0.0025 | -0.87 | 30% | no | - |
+| missing_WR | 0.4 | 0.65 | 10 | -8e-05 | -0.42 | 10% | no | - |
+| missing_TE | 0.5 | 0.0 | 10 | 7e-05 | 0.3 | 10% | no | - |
+| calib_QB | [-2.24, 1.127] | [1.531, 0.936] | 10 | -0.00647 | -1.64 | 10% | no | - |
+| calib_RB | [1.41, 1.039] | [0.725, 1.092] | 10 | 0.00137 | 0.25 | 60% | no | - |
+| calib_WR | [0.3, 1.064] | [1.827, 0.97] | 10 | -0.0375 | -5.92 | 10% | no | - |
+| calib_TE | [0.24, 1.067] | [1.911, 0.871] | 10 | -0.02044 | -3.37 | 20% | no | - |
 
 Gain is within-game Spearman for weights and discounts, minus MAE for the CALIB lines. Accuracy gate: >= 5 held-out weeks, mean gain > 0, t >= 2.0, better in >= 60%. Contest gate: re-rank the saved live pools (3 seeds) and do not lose top-1% hits or best-lineup gap to 1st by more than one standard error at n 150 or at the t3x4+8 20.
 
@@ -44,13 +45,13 @@ Contest gate weeks available: 202603, 202604, 202605, 202606, 202608, 202610, 20
 
 | Challenger | From week | Forward weeks | Mean gain | t | Status |
 |---|---|---|---|---|---|
-| props-weight-0.90 | 202614 | 1 | -0.00151 | 0.0 | collecting (1/5 forward weeks) |
-| rb-missing-0.55 | 202614 | 1 | -0.0007 | 0.0 | collecting (1/5 forward weeks) |
+| props-weight-0.90 | 202614 | 2 | 0.00418 | 21.9 | collecting (2/5 forward weeks) |
+| rb-missing-0.55 | 202614 | 2 | -0.00509 | -2.91 | collecting (2/5 forward weeks) |
 
 ## Drift flags (last 4 weeks)
 
-- sim below p10: 0.070 over the last 4 weeks (nominal .10, band +/-0.024, n 598)
-- live TE bias +0.98 pts/player over the last 4 weeks (se 0.36)
+- sim below p10: 0.071 over the last 4 weeks (nominal .10, band +/-0.023, n 671)
+- sim above p90: 0.125 over the last 4 weeks (nominal .10, band +/-0.023, n 671)
 
 ## Proposals
 
