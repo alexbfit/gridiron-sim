@@ -210,3 +210,10 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
     - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+- 09:41 PM Joel Embiid (PHI) status: 'OUT' -> ''
+- 09:41 PM Kon Knueppel (CHA) status: 'OUT' -> ''
+- 09:41 PM Rayan Rupert (PHI) status: 'OUT' -> ''
+- 09:41 PM Ariel Hukporti (PHI) status: 'OUT' -> ''
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)

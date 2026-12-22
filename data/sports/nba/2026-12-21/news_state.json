@@ -71,7 +71,7 @@
 "45426185": {
 "name": "Joel Embiid",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426187": {
@@ -275,7 +275,7 @@
 "45426296": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426299": {
@@ -1457,7 +1457,7 @@
 "45426985": {
 "name": "Rayan Rupert",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426990": {
@@ -1655,7 +1655,7 @@
 "45427074": {
 "name": "Ariel Hukporti",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45427076": {
@@ -1677,6 +1677,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-21T21:31:04.105616-05:00",
+"checked": "2026-12-21T21:41:21.850739-05:00",
 "source": "dk"
 }
