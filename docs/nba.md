@@ -57,7 +57,9 @@ Coverage: a player needs a **points** line; missing secondary markets are filled
 (`source = props_partial`). Players with no points line get the box-score fallback model (`sports.nba_minutes.fallback_dk`: rolling DK points,
 minutes, usage, starts and DK salary, trained on players the books do not list; only for players who played in their
 team's last game; `--no-box-fallback` leaves them out), or the values in a `--fallback-proj` (name, proj) CSV. Those rows
-carry `proj` only and `shapes.json` gives their curve in the builder. Names match
+carry `proj` only and `shapes.json` gives their curve in the builder. Each day `sports.nba_team_minutes` also logs a team-aware
+number for them (`bench_shadow.csv`) and grades both against the box scores (`data/sports/nba/bench_shadow_grade.csv`); nothing
+reads it when building lineups. Names match
 the DK file via `common.norm_name`, then first-initial + last-name; output rows use DK's exact Name.
 
 Output columns: `name, team, opp, pos, salary, proj, p25, p50, p75, p85, p95, p99, p_dd, p_td, pts, reb, ast, fg3, stl,
