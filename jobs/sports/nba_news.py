@@ -9,9 +9,9 @@ watch
   and compares it with the last snapshot in data/sports/nba/<date>/news_state.json. Every change is appended to news.md.
   When a player in our lineups (lineups.csv) turns Out, it lists the affected lineups and suggests a late swap for each
   slot that is still unlocked: the best eligible player whose game has not started, within the salary freed up, ranked by
-  re-projected points. Re-projection uses the tested minutes model sports.nba_redistribute (Q537) when it is installed
-  and projections.csv carries a minutes column; otherwise Out players just drop to 0 (the old positional-share
-  placeholder was worse than no change on held-out absences, so it is off by default). The swap rule is not backtested yet: suggestions are for a human to accept, nothing is entered.
+  projected points. Out players drop to 0 and everyone else keeps his projection: both teammate bumps we tried (a share of
+  the Out player's points, and his minutes through sports.nba_redistribute) were less accurate than no change on held-out
+  absences. The swap rule is not backtested yet: suggestions are for a human to accept, nothing is entered.
 lobby
   Lists the date's NBA Classic draft groups with their game counts and GPP rooms (fee, size, max entries, entries so far),
   flags slates of <= 4 games (where the NBA backtests found our edge: ledger-nba N17/N24) and writes lobby.md.
@@ -138,23 +138,11 @@ def p_play(status: str, hours_to_tip: float | None) -> float | None:
     return round(v[0] + w * (v[1] - v[0]), 2)
 
 
-# ---------- re-projection (placeholder for Q537) ----------
-def redistribute(players: dict[str, dict], proj: dict[str, float], out_ids: set[str], share: float = 0.0,
-                 minutes: dict[str, float] | None = None) -> dict[str, float]:
+# ---------- re-projection ----------
+def redistribute(players: dict[str, dict], proj: dict[str, float], out_ids: set[str], share: float = 0.0) -> dict[str, float]:
     """New projections: Out players -> 0; `share` of each Out player's projection goes to active teammates in proportion to
-    their projection, with double weight for the same position group (G / F / C). That placeholder lost to no change on
-    held-out absences, so share defaults to 0. With per-player minutes and sports.nba_redistribute available, the tested
-    minutes model is used instead."""
-    if minutes and any(v > 0 for v in minutes.values()):   # blank minutes column (download failed) -> no model
-        try:
-            from sports.nba_redistribute import redistribute as model
-        except ImportError:
-            model = None
-        if model:
-            rows = [dict(id=pid, team=p["team"], pos="/".join(p["pos"]), minutes=minutes.get(pid, 0.0), proj=proj.get(pid, 0.0))
-                    for pid, p in players.items()]
-            res = model(rows, set(out_ids))
-            return {pid: float(res[pid][1]) if pid in res else proj.get(pid, 0.0) for pid in players}
+    their projection, with double weight for the same position group (G / F / C). That lost to no change on
+    held-out absences, so share defaults to 0. The minutes model (sports.nba_redistribute) lost too (ledger N82)."""
     new = {pid: (0.0 if pid in out_ids else proj.get(pid, 0.0)) for pid in players}
     for oid in out_ids:
         op = players.get(oid)
@@ -312,7 +300,7 @@ def cmd_watch(a, now: dt.datetime | None = None, csv_text: str | None = None) ->
     events = diff_status(old, players) if old else []
     proj = read_proj(folder, players)
     outs = {pid for pid, p in players.items() if is_out(p)}
-    new_proj = redistribute(players, proj, outs, minutes=read_proj(folder, players, "minutes")) if outs else proj
+    new_proj = redistribute(players, proj, outs) if outs else proj
     lineups = read_lineups(folder)
     swaps = suggest_swaps(lineups, players, new_proj, now) if lineups else []
     log = []
