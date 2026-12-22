@@ -38,9 +38,17 @@ BOOK_PROPS_PER_GAME = 11.5  # scales with the slate: 12 games -> 138, 11 -> 127,
                             # build would fall back to the 85% blend over one missing row. A failed pull lands at 0-60.
 
 
-def min_book_props(n_games: int) -> int:
+FINAL_WEEK = 18             # teams resting starters post few lines: 82 full-line players on 13 games in 2024, 114 in 2025 (7 AM pulls)
+FINAL_WEEK_PER_GAME = 5     # so the usual 11.5 a game (150) would refuse the props setup in both years
+
+
+def min_book_props(n_games: int, week: int | None = None) -> int:
     """Sportsbook rows the Sunday build needs for the props-only setup. A fixed 150 failed every short slate:
-    wk5 (11 games) had the full market at 144, wk6 (10 games) at 142, and the build fell back to the weaker setup."""
+    wk5 (11 games) had the full market at 144, wk6 (10 games) at 142, and the build fell back to the weaker setup.
+    Pass the week where a thin week-18 market should be used rather than refused; jobs/props.py doesn't, so it keeps
+    trying for more lines."""
+    if week == FINAL_WEEK and n_games:
+        return FINAL_WEEK_PER_GAME * n_games
     return int(-(-BOOK_PROPS_PER_GAME * n_games // 1)) if n_games else MIN_BOOK_PROPS
 MIN_KALSHI_PROPS = 80       # Saturday night: Kalshi ladders only
 MIN_SLATE_PLAYERS = 300
@@ -193,7 +201,7 @@ def run(rest, mode, now, slate_key=None, skip=()):
         else:
             since = dt.datetime.combine(target_day, dt.time(6, 0), ET)
             books = [r for r in props if "odds" in (((r.get("components") or {}).get("src")) or []) and parse_ts(r["updated_at"]) >= since]
-            need = min_book_props(len(gids))
+            need = min_book_props(len(gids), s.get("week"))
             if len(books) < need:
                 c.fail("props", f"{len(books)} sportsbook-sourced rows since 6 AM ({len(props)} total, newest {fmt_et(newest)}) — need {need} ({len(gids)} games)",
                        "run Actions > gameday-refresh with props=true (costs ~60-85 Odds API credits); without it the build falls back to sim + Kalshi")

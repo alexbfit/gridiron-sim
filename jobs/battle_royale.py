@@ -120,7 +120,7 @@ def apply_setup(slate, rows, ext, matrix, setup="auto", out_dir="/tmp", log=lamb
     """Apply the Sunday projection setup to the board and the sim draws. Same steps, same order and same
     numbers as build_lineups.build(): props blend -> no-market discount -> outside file -> missing-from-file
     discount. The flags come from ext_projections.choose(), so this follows the Sunday build automatically."""
-    flags, info = ext_projections.choose(ext_projections.Rest(), slate["slate_key"], setup, out_dir)
+    flags, info = ext_projections.choose(ext_projections.Rest(), slate["slate_key"], setup, out_dir, final_week=False)
     args = bl.parse_args(["--contest", "gpp"] + flags.split())
     # Injury-tagged players: one deliberate difference from the Sunday build. Their stored draws already hold
     # simulate.py's sit-outs, but sportsbook props are "if he plays" numbers (books void a prop when the player
@@ -620,7 +620,7 @@ def draft_rooms(pool, adp, fmt, n_rooms, rng, noise=1.0, stack_pull=3.0, hero=No
     "hold_bench": keep the bench slot open until the final pick}: that seat drafts from the given board with
     no noise; the other seats are the field. More hero keys, all optional: "bring_pull" (picks a player from his
     quarterback's opponent moves up), "not_before" / "force_by" ({position: 0-based round}), "reach" (never take
-    a player more than that many picks ahead of his ADP), and "fn" (a pick engine: fn(ctx, available, eligible,
+    a player more than that many picks ahead of his ADP), "cap" ({position: most he will draft}), and "fn" (a pick engine: fn(ctx, available, eligible,
     my_picks) returns the index, within ctx["D"], of the player to take; ctx["room"] holds every seat's picks so
     far as indices within ctx["D"], valid for the first ctx["k"] picks of the snake)."""
     T, rounds, R = fmt.teams, fmt.rounds, int(n_rooms)
@@ -698,6 +698,11 @@ def draft_rooms(pool, adp, fmt, n_rooms, rng, noise=1.0, stack_pull=3.0, hero=No
                 if p in pos_names and rnd >= r1:
                     c0 = pos_names.index(p)
                     sc += BIG * ((open_pos[:, seat, c0] > 0)[:, None] & (pcode != c0)[None, :])
+            for p, most in (hero.get("cap") or {}).items():                             # never more than `most` at that position
+                if p in pos_names and rnd:
+                    c0 = pos_names.index(p)
+                    full = (pcode[rosters[:, seat, :rnd]] == c0).sum(1) >= most
+                    sc += BIG * (full[:, None] & (pcode == c0)[None, :])
             if hero.get("reach") is not None:                                           # never more than `reach` picks ahead of ADP
                 sc += BIG * (a > (k + 1 + float(hero["reach"])))[None, :]
         elig = (open_pos[:, seat, :][:, pcode] > 0) | ((open_flex[:, seat] > 0)[:, None] & flexok[None, :])

@@ -15,6 +15,7 @@ The rules are the ones the three Sunday tasks carried as pasted scripts until 9/
      that ET time today) -> props file with the RB rule -> <out>/props_rbadj.csv (Name, Team, Pos, Proj)
        -> "--props 0 --props-missing= --ext-file <out>/props_rbadj.csv --ext-sim 1.0
            --ext-missing QB=0.15,RB=0.8,WR=0.4,TE=0.5 --max-te 1 --min-uniq 3"               (setup: props)
+     In week 18 --ext-missing is QB=0.1,RB=0.1,WR=0.1,TE=0.1,ANY=1 (resting starters have no lines).
      (fewer than 100 players in the file -> falls through to 3)
   3. else "" — props + sim defaults, weakest setup                                          (setup: none)
 
@@ -46,13 +47,14 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import blitz
 import shorthanded
-from preflight import Rest, parse_ts, min_book_props
+from preflight import FINAL_WEEK, Rest, parse_ts, min_book_props
 
 ET = ZoneInfo("America/New_York")
 ALIAS = {"LAR": "LA", "JAC": "JAX", "WSH": "WAS"}
@@ -60,6 +62,10 @@ MIN_BOOKS = 150             # 12-game slate; the live threshold is preflight.min
 MIN_PROPS_FILE = 100
 RB_K, RB_BASE, RB_LO, RB_HI = 0.0115, 22.5, 0.85, 1.15
 PROPS_FLAGS = "--props 0 --props-missing= --ext-file {f} --ext-sim 1.0 --ext-missing QB=0.15,RB=0.8,WR=0.4,TE=0.5 --max-te 1 --min-uniq 3"
+# Final week (12/22, NP7-NP14): starters who rest have no prop lines, and the sim can't tell (in the 2024 and 2025 week 18s
+# regulars without complete lines averaged 12.8 on form and scored 6.9). ANY=1 drops the "team is posted" test, so every
+# player without lines is cut to a tenth, on every team. Weeks 1-17 keep the discounts above.
+FINAL_WEEK_MISSING = "QB=0.1,RB=0.1,WR=0.1,TE=0.1,ANY=1"
 SABERSIM_FLAGS = "--ext-file {f} --ext-sim 1.0"
 REPO = Path(__file__).resolve().parent.parent
 
@@ -150,8 +156,9 @@ def write_props(board, props, imp, out, blitz_of=None, opp_of=None, missing=(fro
     return len(rows), n
 
 
-def choose(rest, slate_key=None, setup="auto", out_dir="/tmp", fresh_since=None, now=None, root=REPO):
-    """Returns (flags, info dict)."""
+def choose(rest, slate_key=None, setup="auto", out_dir="/tmp", fresh_since=None, now=None, root=REPO, final_week=True):
+    """Returns (flags, info dict). final_week=False keeps the normal discounts in week 18 (Battle Royale drafts days ahead,
+    before most lines are posted)."""
     params = {"select": "slate_id,slate_key,season,week,game_ids", "order": "imported_at.desc", "limit": "1"}
     if slate_key:
         params["slate_key"] = f"eq.{slate_key}"
@@ -184,7 +191,8 @@ def choose(rest, slate_key=None, setup="auto", out_dir="/tmp", fresh_since=None,
         cutoff = dt.datetime.combine(today, dt.time(hh, mm), ET)
     books = [r for r in props if "odds" in (((r.get("components") or {}).get("src")) or [])
              and (cutoff is None or parse_ts(r["updated_at"]) >= cutoff)]
-    need = min_book_props(len(s.get("game_ids") or []))
+    need = min_book_props(len(s.get("game_ids") or []), week)
+    min_file = min(MIN_PROPS_FILE, need) if week == FINAL_WEEK else MIN_PROPS_FILE
     info.update(props_rows=len(props), book_rows=len(books), books_needed=need, books=len(books) >= need)
     if setup in ("auto", "props") and (len(books) >= need or setup == "props"):
         board = {r["site_player_id"]: r for r in rest.get("slate_board", {"select": "site_player_id,player_name,team,position,salary",
@@ -194,10 +202,14 @@ def choose(rest, slate_key=None, setup="auto", out_dir="/tmp", fresh_since=None,
         raised = []
         n_rows, n_rb = write_props(board, props, imp, out, bz, opponents(games), missing_starters(rest, season, week), raised)
         info.update(file=str(out), players=n_rows, rbs_adjusted=n_rb, blitz_teams=len(bz), shorthanded=raised)
-        if n_rows >= MIN_PROPS_FILE:
+        if n_rows >= min_file:
             info["setup"] = "props"
-            return PROPS_FLAGS.format(f=out), info
-        info["note"] = f"props file has only {n_rows} players (< {MIN_PROPS_FILE})"
+            flags = PROPS_FLAGS.format(f=out)
+            if final_week and week == FINAL_WEEK:
+                flags = re.sub(r"--ext-missing \S+", f"--ext-missing {FINAL_WEEK_MISSING}", flags)
+                info["final_week"] = "players without complete lines cut to a tenth on every team"
+            return flags, info
+        info["note"] = f"props file has only {n_rows} players (< {min_file})"
     info["setup"] = "none"
     return "", info
 

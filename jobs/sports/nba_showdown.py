@@ -44,7 +44,6 @@ sys.path.insert(0, str(JOBS))
 CAP = 50000
 SHOWDOWN_FALLBACK = 81          # DraftKings' NBA "Showdown Captain Mode" game type id; discovered from the lobby when posted
 OUT_STATUSES = {"O", "OUT", "INJ", "SUSP"}      # DK Status column: dropped. Q / GTD players stay in and are flagged in lineups.md
-MIN_BUMP_MINUTES, MAX_BUMP = 10.0, 1.35     # Out-minutes bump: only for players with a real role, and at most +35%
 CSV_URL = "https://www.draftkings.com/lineup/getavailableplayerscsv?contestTypeId={ct}&draftGroupId={dg}"
 DEFAULTS = dict(n=20, rank="mean", sims=10000, field=5000, temp=10.0, min_sal=44000, cash_pct=0.22, max_cpt=1000)
 RANK_NOTE = ("mean = highest projected score first (default; the NBA classic small-slate rule and the best rule in the 2026-12-11 "
@@ -121,15 +120,14 @@ def step_props(rows: list[dict], out_dir: Path, date: str, a, log) -> tuple[Path
 def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set, log=print) -> dict:
     """{name: dict(team, opp, pos, sal, csal, proj, q, id, cid, src, status)} for every DK player with a projection >= 1.
 
-    DK Out players (and --exclude) are dropped. Their minutes go to teammates through sports.nba_redistribute (the tested
-    minutes model the classic watcher uses): teammates projected from the ESPN fallback always get the bump; teammates with
-    props get it only while the Out player still has a live prop (the books have not re-priced the game yet), so a
-    market that already moved is not counted twice."""
+    DK Out players (and --exclude) are dropped and teammates keep their own projection. They used to get the Out player's
+    minutes through sports.nba_redistribute; on 1,435 team-games with 20+ minutes newly vacated (2024-27) that missed by
+    more than leaving them alone in every season (DK MAE 9.42 vs 9.07, 8.99 vs 8.69, 7.95 vs 7.77) and put 24+ minute
+    regulars about 2.6 DK too high (research ledger N82). A fresh props pull is what re-prices them."""
     from common import norm_name
-    from sports.nba_redistribute import redistribute
     pr = {norm_name(r["name"]): r for r in csv.DictReader(open(proj_csv, encoding="utf-8"))}
     cpt = {r["Name"]: r for r in rows if r["Roster Position"] == "CPT"}
-    P, mins_rows, outs, stale = {}, [], set(), set()
+    P, outs = {}, []
     for r in rows:
         if r["Roster Position"] == "CPT" or r["Name"] not in cpt:
             continue
@@ -138,14 +136,9 @@ def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set
         q = pr.get(norm_name(name))
         m = float(q["minutes"]) if q and (q.get("minutes") or "") not in ("",) else 0.0
         is_out = (status in OUT_STATUSES or norm_name(name) in exclude) and name not in overrides
-        if m > 0:
-            mins_rows.append(dict(id=name, team=r["TeamAbbrev"], pos=r.get("Position") or "", minutes=m,
-                                  proj=float(q.get("proj") or 0) if q else 0.0))
         if is_out:
             if m > 0:
-                outs.add(name)
-                if q and float(q.get("proj") or 0) > 0 and (q.get("source") or "").startswith("props"):
-                    stale.add(r["TeamAbbrev"])
+                outs.append(name)
             continue
         if name in overrides:
             mu, qs, src = overrides[name], {}, "set"
@@ -159,23 +152,7 @@ def players_from(rows: list[dict], proj_csv: Path, overrides: dict, exclude: set
         P[name] = dict(team=r["TeamAbbrev"], opp="", pos=r.get("Position") or "", sal=int(r["Salary"]), csal=int(cpt[name]["Salary"]),
                        proj=float(mu), q=qs, id=r["ID"], cid=cpt[name]["ID"], src=src, status=status, mins=m)
     if outs:
-        new = redistribute(mins_rows, outs)
-        bumped = []
-        for n, p in P.items():
-            if n not in new or p["src"] == "set":
-                continue
-            m0 = next(x["minutes"] for x in mins_rows if x["id"] == n)
-            k = new[n][0] / m0 if m0 > 0 else 1.0
-            # the minutes model is fitted on rotation players: a deep-bench player (3 min a night) gaining 3 minutes is
-            # "+113%", which made a $1,000 player the best value on the board (12/11 SAS@BOS, David Jones-Garcia)
-            k = 1.0 if m0 < MIN_BUMP_MINUTES else min(k, MAX_BUMP)
-            if k <= 1.0001 or not (p["src"] == "fallback" or p["team"] in stale):
-                continue
-            p["proj"] *= k
-            p["q"] = {kk: v * k for kk, v in p["q"].items()}
-            p["src"] += f" +{(k - 1) * 100:.0f}% min"
-            bumped.append(f"{n} +{(k - 1) * 100:.0f}%")
-        log(f"   out: {', '.join(sorted(outs))}; minutes redistributed: {', '.join(bumped) or 'none (market already re-priced)'}")
+        log(f"   out: {', '.join(sorted(outs))} (teammates keep their own projections)")
     teams = sorted({p["team"] for p in P.values()})
     for p in P.values():
         p["opp"] = next((t for t in teams if t != p["team"]), "")

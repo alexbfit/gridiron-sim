@@ -1,8 +1,8 @@
 """Recent minutes per NBA player from ESPN box scores (sportsdataverse GitHub release, updated daily).
 
 recent_minutes(day) -> {norm_name: mean minutes over his last <= 10 games played before `day`}. Feeds the "minutes"
-column of the NBA projections CSV, which sports.nba_redistribute uses to move an Out player's minutes to teammates.
-Returns {} on any download/parse failure (the column is then left blank and redistribution is skipped)."""
+column of the NBA projections CSV (the no-props-regular rule and the minutes log read it).
+Returns {} on any download/parse failure (the column is then left blank)."""
 from __future__ import annotations
 
 import datetime as dt

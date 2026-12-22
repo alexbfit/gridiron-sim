@@ -267,7 +267,8 @@ VARIANTS = (                                   # name, places (None = top 3), le
 # defaults when it is missing: the variant that held up best on real results over weeks 4-12 of 2026, 6-person rooms.
 SETTINGS = Path(__file__).resolve().parents[1] / "data" / "battle_royale" / "settings.json"
 DEFAULTS = {"engine": {"variant": VARIANTS[7][0], "share": 0.01, "lean": 0.5, "reach_rounds": 0.5},
-            "field": {"noise": 1.0, "stack_pull": 3.0, "pod": 6}}
+            "field": {"noise": 1.0, "stack_pull": 3.0, "pod": 6},
+            "plan": {"on": True}}                                   # 6-person rooms draft from the room plan (PLAN); false = the engine
 
 
 def load_settings(path=None):
@@ -302,6 +303,45 @@ def board_engine(pool, fmt, adp, field, contest, **kw):
     return Engine(shrink_pool(pool, adp, BOARD["lean"]), fmt, adp, lines(field["sorted"], contest["entries"], contest["entries"] * share),
                   keys=field["keys"], entries=contest["entries"], noise=FIELD["noise"],
                   reach=None if BOARD["reach_rounds"] is None else BOARD["reach_rounds"] * fmt.teams, **kw)
+
+
+# ----------------------------------------------------------------------------- the room plan
+# How real rooms draft and the fixed board that beat them. Fitted 12/22/2026 on the four Battle Royale fields we have
+# (weeks 13 and 14, about 35,000 rosters): drafters sit half way between DraftKings' rank and projected value, take
+# tight ends earlier than either, and quarterbacks and backs later. The plan was tested on 48 Sunday main slates
+# (2024-26) against rooms like that: +9.9 real points over the field a week, the pick engine +3.3.
+PLAN = {"value_weight": 0.5, "room_pos": {"QB": 1.5, "RB": 1.22, "TE": 0.77}, "room_noise": 2.1, "room_pull": 8.3,
+        "room_weight": 0.5, "pull": 6.0, "bring": 4.0, "cap": {"RB": 2}, "te_flex": br.TE_FLEX_PENALTY, "pods": (6,)}
+
+
+def _ranked(v):
+    out = np.empty(len(v))
+    out[np.argsort(v, kind="stable")] = np.arange(1, len(v) + 1)
+    return out
+
+
+def room_order(pool, adp, fmt):
+    """The order a real room takes players in (1 = first), before each drafter's own noise."""
+    w = PLAN["value_weight"]
+    late = np.array([PLAN["room_pos"].get(p, 1.0) for p in pool["pos"]])
+    return _ranked(np.asarray(adp, dtype=np.float64) ** (1 - w) * br.vorp_board(pool, fmt, "proj") ** w * late)
+
+
+def plan_boards(pool, adp, fmt):
+    """(board for the first picks, board for the last pick, the room's order). Our value order blended half way with
+    the room's; the last pick is the highest ceiling (95th percentile) left, never a second quarterback."""
+    w, room = PLAN["room_weight"], room_order(pool, adp, fmt)
+    board = br.vorp_board(pool, fmt, "proj") ** (1 - w) * room ** w
+    top = np.percentile(np.asarray(pool["X"], dtype=np.float32), 95, axis=1) * (pool["pos"] != "QB")
+    out = np.asarray(pool.get("play", np.ones(len(board)))) <= 0            # ruled out: behind everyone
+    return _ranked(board + 1e6 * out), _ranked(-top + 1e6 * out), _ranked(room + 1e6 * out)
+
+
+def plan_hero(pool, adp, fmt):
+    """The plan as draft_rooms settings (the strategy lab grades it every week next to the engine)."""
+    first, last, _room = plan_boards(pool, adp, fmt)
+    return {"board": first, "last_board": last, "hold_bench": True, "stack_pull": PLAN["pull"], "bring_pull": PLAN["bring"],
+            "te_flex": PLAN["te_flex"], "cap": PLAN["cap"]}
 
 
 def lab_rows(pool, fmt, adp, field, contest, rooms, which=None, noise=None):

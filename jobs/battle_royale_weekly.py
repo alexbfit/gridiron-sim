@@ -224,7 +224,7 @@ def new_settings(ledger, settings):
     share, lean, rounds = eng.variant_params(var)
     field, why_f = choose_field(ledger, settings["field"])
     out = {"engine": {"variant": var, "share": share, "lean": lean, "reach_rounds": rounds},
-           "field": field, "why": {"engine": why_e, "field": why_f}, "engine_table": table,
+           "field": field, "plan": dict(settings.get("plan") or eng.DEFAULTS["plan"]), "why": {"engine": why_e, "field": why_f}, "engine_table": table,
            "weeks_graded": sum(1 for w in ledger.values() if w.get("graded")),
            "updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
     return out

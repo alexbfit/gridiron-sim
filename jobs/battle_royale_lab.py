@@ -31,6 +31,7 @@ from pathlib import Path
 import numpy as np
 
 import battle_royale as br
+import battle_royale_engine as eng
 import build_lineups as bl
 from common import fetch_all
 
@@ -52,6 +53,7 @@ def strategies(pool, fmt, adp, opt_rate, pull=3.0):
     B = lambda **kw: {**base, **kw}
     out = [
         ("Control", "Default rank, exactly", {"board": adp, "stack_pull": pull, "te_flex": br.TE_FLEX_PENALTY}),
+        ("Room plan", "Room plan: half our value, half the room's order, two backs at most", eng.plan_hero(pool, adp, fmt)),
         ("Board", "Our projection, takes anyone any time", B(reach=None)),
         ("Board", "BASE: our projection, at most one round ahead of default rank", B()),
         ("Board", "Our projection, at most two rounds ahead", B(reach=2 * T)),
@@ -141,7 +143,7 @@ def run_week(pool, adp, act, fmt, contest, rooms, hero_rooms, seed, extra=None, 
 def summarize(weeks, contest):
     """Average each strategy over the weeks. In-sim numbers get a +/- from the week-to-week spread."""
     base3, base01, base1 = br.PODIUM / contest["entries"], 0.001, 0.01
-    names = list(weeks[0]["rows"])
+    names = list(dict.fromkeys(n for w in weeks for n in w["rows"]))       # a strategy added later has fewer weeks
     out = []
     for n in names:
         rs = [w["rows"][n] for w in weeks if n in w["rows"]]
@@ -223,7 +225,6 @@ def main(argv=None):
     out.mkdir(parents=True, exist_ok=True)
     extra = None
     if args.engine:
-        import battle_royale_engine as eng
         which = [int(x) for x in args.engine_set.split(",")] if args.engine_set else None
         extra = lambda pool, f, adp, field: eng.lab_rows(pool, f, adp, field, contest, args.engine_rooms, which)
     client = bl.get_client()

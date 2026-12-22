@@ -199,10 +199,12 @@ def apply_missing(rows, matrix, have, spec, overrides=(), min_team=4):
     """Market-missing discount. When a team's player markets are posted (its QB plus >= min_team-1 others have a
     projection in `have`), a skill player on that team with NO market is usually inactive, a backup or a gadget
     player: scale his mean and sim draws by the per-position factor in `spec` ("QB=0.15,RB=0.8,..."). 2024 wk1-15:
-    props + this discount r .648 / RMSE 6.70 vs SaberSim .632 / 6.82 on every board player (props alone .621)."""
+    props + this discount r .648 / RMSE 6.70 vs SaberSim .632 / 6.82 on every board player (props alone .621).
+    ANY=1 in `spec` skips the posted-team and later-day tests: every team's players without a market are scaled (week 18)."""
     if not spec or not have:
         return 0
     fac = {k.strip().upper(): float(v) for k, v in (x.split("=") for x in spec.split(",") if "=" in x)}
+    every_team = fac.pop("ANY", 0) > 0
     by_team = {}
     for r in rows:
         if r["position"] in fac:
@@ -215,10 +217,10 @@ def apply_missing(rows, matrix, have, spec, overrides=(), min_team=4):
     n = 0
     for team, rs in by_team.items():
         posted = [r for r in rs if r["site_player_id"] in have]
-        if len(posted) < min_team or not any(r["position"] == "QB" for r in posted):
+        if not every_team and (len(posted) < min_team or not any(r["position"] == "QB" for r in posted)):
             continue
         kick = max(_kickoff(r) for r in rs)
-        later = bool(first_day and kick != dt.datetime.min and kick.date() > first_day)
+        later = bool(not every_team and first_day and kick != dt.datetime.min and kick.date() > first_day)
         if later and not any(r["position"] in ("WR", "TE") for r in posted):
             continue
         # RBs the same way (Q624, 12/15): MNF RB rush/receiving lines post late (wk14 JAX: Tuten ATD only, Dobbins none, both cut
