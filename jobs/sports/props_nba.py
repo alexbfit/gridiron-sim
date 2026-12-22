@@ -626,8 +626,8 @@ def run(dk_path: str, out_path: str, date: str | None = None, props_json: str | 
                 pass
         fallback = {k: v for k, v in fallback_dk(day, sal, log=log).items() if v > 0}
         info["fallback_source"] = f"espn box-score fallback model ({len(fallback)} players available)"
-    # recent ESPN minutes per player (blank if unavailable): input for sports.nba_redistribute on late Outs, and for the
-    # no-props-regular rule in build_rows
+    # recent ESPN minutes per player (blank if unavailable): input for the no-props-regular rule in
+    # build_rows and the minutes log
     if saved:
         mins = saved.get("minutes") or {}
     else:
