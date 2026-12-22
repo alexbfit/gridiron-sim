@@ -142,3 +142,21 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> game already locked
     - lineup 20 C: Day'Ron Sharpe -> game already locked
+- 07:51 PM Cedric Coward (MEM) starting: '' -> 'Starter'
+- 07:51 PM Zion Williamson (NOP) starting: '' -> 'Starter'
+- 07:51 PM Michael Porter Jr. (NOP) starting: '' -> 'Starter'
+- 07:51 PM Cam Spencer (MEM) starting: '' -> 'Starter'
+- 07:51 PM Kel'el Ware (MIL) starting: '' -> 'Starter'
+- 07:51 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
+- 07:51 PM Ryan Rollins (MIL) starting: '' -> 'Starter'
+- 07:51 PM Brayden Burries (MIL) starting: '' -> 'Starter'
+- 07:51 PM Jalen Green (NOP) starting: '' -> 'Starter'
+- 07:51 PM Zach Edey (MEM) starting: '' -> 'Starter'
+- 07:51 PM Yves Missi (NOP) starting: '' -> 'Starter'
+- 07:51 PM Kris Murray (MEM) starting: '' -> 'Starter'
+- 07:51 PM Pete Nance (MIL) starting: '' -> 'Starter'
+- 07:51 PM Jaylen Wells (MEM) starting: '' -> 'Starter'
+- 07:51 PM AJ Green (MIL) starting: '' -> 'Starter'
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)

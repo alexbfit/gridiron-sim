@@ -84,7 +84,7 @@
 "name": "Cedric Coward",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426193": {
 "name": "Tyrese Maxey",
@@ -126,7 +126,7 @@
 "name": "Zion Williamson",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426214": {
 "name": "Bam Adebayo",
@@ -174,7 +174,7 @@
 "name": "Michael Porter Jr.",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426239": {
 "name": "LeBron James",
@@ -186,7 +186,7 @@
 "name": "Cam Spencer",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426245": {
 "name": "Desmond Bane",
@@ -204,7 +204,7 @@
 "name": "Kel'el Ware",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426259": {
 "name": "Dylan Harper",
@@ -282,7 +282,7 @@
 "name": "Jeremiah Fears",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426302": {
 "name": "Jarrett Allen",
@@ -318,7 +318,7 @@
 "name": "Ryan Rollins",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426320": {
 "name": "De'Aaron Fox",
@@ -360,7 +360,7 @@
 "name": "Brayden Burries",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426346": {
 "name": "OG Anunoby",
@@ -444,7 +444,7 @@
 "name": "Jalen Green",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426396": {
 "name": "Scoot Henderson",
@@ -546,7 +546,7 @@
 "name": "Zach Edey",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426461": {
 "name": "Myles Turner",
@@ -648,7 +648,7 @@
 "name": "Yves Missi",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426525": {
 "name": "Landry Shamet",
@@ -702,7 +702,7 @@
 "name": "Kris Murray",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426557": {
 "name": "Oso Ighodaro",
@@ -750,13 +750,13 @@
 "name": "Pete Nance",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426583": {
 "name": "Jaylen Wells",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426586": {
 "name": "Carter Bryant",
@@ -768,7 +768,7 @@
 "name": "AJ Green",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426593": {
 "name": "Robert Williams",
@@ -1677,6 +1677,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-21T19:41:06.273973-05:00",
+"checked": "2026-12-21T19:51:26.332638-05:00",
 "source": "dk"
 }
