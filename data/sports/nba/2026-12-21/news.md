@@ -95,3 +95,22 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> Derik Queen ($5100, proj 27.8)
     - lineup 20 C: Day'Ron Sharpe -> Derik Queen ($5100, proj 27.8)
+- 07:11 PM Giannis Antetokounmpo (MIA) starting: '' -> 'Starter'
+- 07:11 PM Deni Avdija (POR) starting: '' -> 'Starter'
+- 07:11 PM Bam Adebayo (MIA) starting: '' -> 'Starter'
+- 07:11 PM Ja Morant (POR) starting: '' -> 'Starter'
+- 07:11 PM Julius Randle (BKN) starting: '' -> 'Starter'
+- 07:11 PM Donovan Clingan (POR) starting: '' -> 'Starter'
+- 07:11 PM Davion Mitchell (MIA) starting: '' -> 'Starter'
+- 07:11 PM Toumani Camara (POR) starting: '' -> 'Starter'
+- 07:11 PM Klay Thompson (MIA) starting: '' -> 'Starter'
+- 07:11 PM Danny Wolf (BKN) starting: '' -> 'Starter'
+- 07:11 PM Pelle Larsson (MIA) starting: '' -> 'Starter'
+- 07:11 PM Jayson Kent (POR) starting: '' -> 'Starter'
+- 07:11 PM Egor Demin (BKN) status: 'Q' -> ''
+- 07:11 PM Egor Demin (BKN) starting: '' -> 'Starter'
+- 07:11 PM Keon Ellis (BKN) starting: '' -> 'Starter'
+- 07:11 PM Grant Nelson (BKN) starting: '' -> 'Starter'
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)

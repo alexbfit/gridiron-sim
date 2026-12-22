@@ -12,13 +12,13 @@
 "name": "Giannis Antetokounmpo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426157": {
 "name": "Deni Avdija",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426161": {
 "name": "Karl-Anthony Towns",
@@ -132,19 +132,19 @@
 "name": "Bam Adebayo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426216": {
 "name": "Ja Morant",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426219": {
 "name": "Julius Randle",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426222": {
 "name": "James Harden",
@@ -216,7 +216,7 @@
 "name": "Donovan Clingan",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426265": {
 "name": "Evan Mobley",
@@ -258,7 +258,7 @@
 "name": "Davion Mitchell",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426289": {
 "name": "Jonathan Kuminga",
@@ -378,7 +378,7 @@
 "name": "Toumani Camara",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426355": {
 "name": "Wendell Carter Jr.",
@@ -558,7 +558,7 @@
 "name": "Klay Thompson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426468": {
 "name": "Peyton Watson",
@@ -594,7 +594,7 @@
 "name": "Danny Wolf",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426489": {
 "name": "Kevin Porter Jr.",
@@ -636,7 +636,7 @@
 "name": "Pelle Larsson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426519": {
 "name": "Miles McBride",
@@ -852,7 +852,7 @@
 "name": "Jayson Kent",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426641": {
 "name": "Dean Wade",
@@ -899,8 +899,8 @@
 "45426669": {
 "name": "Egor Demin",
 "team": "BKN",
-"status": "Q",
-"starting": ""
+"status": "",
+"starting": "Starter"
 },
 "45426673": {
 "name": "Tarris Reed Jr.",
@@ -930,7 +930,7 @@
 "name": "Keon Ellis",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426690": {
 "name": "Luke Kennard",
@@ -1140,7 +1140,7 @@
 "name": "Grant Nelson",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426811": {
 "name": "Gabe Vincent",
@@ -1677,6 +1677,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-21T19:01:13.535322-05:00",
+"checked": "2026-12-21T19:11:07.968451-05:00",
 "source": "dk"
 }
