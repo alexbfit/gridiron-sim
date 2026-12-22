@@ -52,6 +52,8 @@ jobs:
           python jobs/props.py --source kalshi || { echo "kalshi props skipped"; echo props >> "$RUNNER_TEMP/failed_steps"; }
           python jobs/project.py --latest || { echo "no slate yet"; echo project >> "$RUNNER_TEMP/failed_steps"; }
           python jobs/simulate.py --latest || { echo "no slate yet"; echo simulate >> "$RUNNER_TEMP/failed_steps"; }
+          # how often each defense blitzes (nflverse charting), for the RB blitz rule in ext_projections.py; committed below
+          python jobs/blitz.py || { echo "blitz skipped"; echo blitz >> "$RUNNER_TEMP/failed_steps"; }
           python jobs/results.py --all || { echo "results skipped"; echo results >> "$RUNNER_TEMP/failed_steps"; }
           # public season ledger + weekly recaps for the Track Record page (anon read is enough; committed below)
           python jobs/recap.py || { echo "recap skipped"; echo recap >> "$RUNNER_TEMP/failed_steps"; }
@@ -73,6 +75,7 @@ jobs:
           git config user.name "gametimewin-bot"
           git config user.email "actions@users.noreply.github.com"
           git add web/data/ledger.json web/data/recap_*.md web/data/matchups.json web/data/draft_board.json web/data/parlay.json web/data/parlay_history.json data/battle_royale 2>/dev/null || true
+          git add data/blitz 2>/dev/null || true
           git add -A data/pools data/shadow 2>/dev/null || true
           if git diff --cached --quiet; then echo "ledger unchanged"; exit 0; fi
           git commit -m "ledger: nightly recap $(date -u +%Y-%m-%d) [skip ci]"
