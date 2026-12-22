@@ -223,3 +223,12 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
     - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+- 10:10 PM Ja Morant (POR) status: 'OUT' -> ''
+- 10:10 PM Day'Ron Sharpe (BKN) status: 'OUT' -> ''
+- 10:10 PM Trey Murphy III (BKN) status: 'OUT' -> ''
+- 10:10 PM Damian Lillard (POR) status: 'OUT' -> ''
+- 10:10 PM Mikel Brown Jr. (BKN) status: 'OUT' -> ''
+- 10:10 PM Nolan Traore (BKN) status: 'OUT' -> ''
+- 10:10 PM Robert Williams (POR) status: 'Q' -> ''
+- 10:10 PM Vit Krejci (POR) status: 'OUT' -> ''
+- 10:10 PM Shaedon Sharpe (POR) status: 'OUT' -> ''
