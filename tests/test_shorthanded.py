@@ -50,6 +50,14 @@ def test_points_limits():
     assert p("QB", "SF", "KC", 6000, 11.9) == p("QB", "KC", "SF", 6000, 20) == p("QB", "KC", None, 6000, 20) == 0
 
 
+def test_high_total_raises_the_qb_more_and_his_top_wr():
+    p = lambda pos, implied, proj=15.0, **k: sh.points(pos, "SF", "KC", 7000, proj, set(), {"KC"}, implied, **k)
+    assert p("QB", 25.0) == sh.QB_ADD_HIGH and p("QB", 24.9) == p("QB", None) == sh.QB_ADD
+    assert p("WR", 25.0, top_wr=True) == sh.TOP_WR_ADD
+    assert p("WR", 25.0) == p("WR", 24.9, top_wr=True) == p("WR", None, top_wr=True) == p("WR", 25.0, 4.9, top_wr=True) == 0
+    assert sh.points("QB", "SF", "LA", 7000, 20, set(), {"KC"}, 28.0) == 0
+
+
 def test_write_props_adds_points_and_lists_them(tmp_path):
     board = {i: {"player_name": n, "team": t, "position": p, "salary": s} for i, n, t, p, s in
              (("1", "Fill", "LAR", "WR", 3500), ("2", "Star", "LAR", "WR", 7000), ("3", "Opp QB", "ARI", "QB", 6000), ("4", "Own QB", "LAR", "QB", 6000))}
@@ -57,8 +65,19 @@ def test_write_props_adds_points_and_lists_them(tmp_path):
     f, raised = tmp_path / "p.csv", []
     opp = xp.opponents([{"home_team": "LA", "away_team": "ARI"}])
     xp.write_props(board, props, {}, f, None, opp, ({"LA"}, {"LA"}), raised)
-    assert {r["Name"]: float(r["Proj"]) for r in csv.DictReader(open(f))} == {"Fill": 6.6, "Star": 15, "Opp QB": 18.7, "Own QB": 18}
-    assert raised == ["Fill +0.6", "Opp QB +0.7"]
+    assert {r["Name"]: float(r["Proj"]) for r in csv.DictReader(open(f))} == {"Fill": 6.6, "Star": 15, "Opp QB": 18.4, "Own QB": 18}
+    assert raised == ["Fill +0.6", "Opp QB +0.4"]
+
+
+def test_write_props_high_total(tmp_path):
+    board = {i: {"player_name": n, "team": t, "position": p, "salary": s} for i, n, t, p, s in
+             (("1", "WR1", "ARI", "WR", 7000), ("2", "WR2", "ARI", "WR", 5000), ("3", "QB", "ARI", "QB", 6000), ("4", "Their WR1", "LAR", "WR", 7000))}
+    props = [{"site_player_id": i, "mean": m} for i, m in (("2", 11), ("1", 15), ("3", 18), ("4", 16))]
+    f, raised = tmp_path / "p.csv", []
+    opp = xp.opponents([{"home_team": "LA", "away_team": "ARI"}])
+    xp.write_props(board, props, {"ARI": 25.5, "LA": 26}, f, None, opp, (set(), {"LA"}), raised)
+    assert {r["Name"]: float(r["Proj"]) for r in csv.DictReader(open(f))} == {"WR1": 16, "WR2": 11, "QB": 20, "Their WR1": 16}
+    assert raised == ["WR1 +1", "QB +2"]
 
 
 def test_database_error_changes_nothing():

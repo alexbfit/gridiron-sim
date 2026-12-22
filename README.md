@@ -20,7 +20,7 @@ supabase/migrations/011_flashback.sql fb_* / real_rank columns on slate_lineups 
 jobs/late_swap.py                    quick swap (ruled-out players) and --full swap (re-solve open slots on the fresh board) of the recorded lineups (11:35 AM / 3:50 PM ET tasks)
 jobs/preflight.py                    pre-lock checklist: slate, sim, sportsbook props, lines, weather, injuries, news sweeps, saved lineups, task runs — PASS/WARN/FAIL with the fix; exit 1 on any FAIL (Sun 7 AM GitHub step + Sat 9:30 PM / Sun 8:50 / 10:50 AM Claude tasks)
 jobs/blitz.py                        each defense's weekly blitz share (nflverse charting) -> data/blitz/<season>.csv, for the RB blitz rule
-jobs/shorthanded.py                  small raises for cheap WRs and opposing QBs when a starting WR/TE is Out (used by ext_projections.py)
+jobs/shorthanded.py                  raises for cheap fill-in WRs, opposing QBs and their top WR when a starting WR/TE is Out (used by ext_projections.py)
 jobs/ext_projections.py              picks the Sunday projection setup (SaberSim file > sportsbook props > sim) and writes the RB-adjusted file; prints the builder flags ($SS) the three Sunday tasks use
 jobs/runlog.py                       run log for every scheduled job (task_runs via log_task_run, supabase/pending/017_task_runs.sql); --show lists recent runs; web/status.html shows them
 tests/                               smoke tests on every push (.github/workflows/tests.yml): the exact Sunday commands on the frozen week-3 slate (tests/fixtures/wk3), every workflow command's arguments, the checklist, web JS; `pytest` locally

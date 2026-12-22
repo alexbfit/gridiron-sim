@@ -36,8 +36,8 @@ more than the league this season (raised when it blitzes less; max +/-9%). See j
 written nightly. Missing, thin or old charting = no change. Applies to the props setup only, not to SaberSim files.
 
 Short-handed receiver rules (12/22, research S370-S407): a cheap WR gets +0.6 when a starting WR on his team misses his first
-game, and a QB gets +0.7 when the other team has a starting WR or TE Out. See jobs/shorthanded.py. Props setup only, and only
-players who have a props projection.
+game, and a QB gets +0.4 when the other team has a starting WR or TE Out, or +2.0 (and his top WR +1.0) when the lines expect
+his own team to score 25 or more. See jobs/shorthanded.py. Props setup only, and only players who have a props projection.
 Exit code 0 always when a setup was chosen (even 'none'); 1 only if the database can't be read.
 """
 from __future__ import annotations
@@ -133,6 +133,11 @@ def missing_starters(rest, season, week):
 
 def write_props(board, props, imp, out, blitz_of=None, opp_of=None, missing=(frozenset(), frozenset()), raised=None):
     rows, n = [], 0
+    top_wr = {}                                              # team -> its highest projected WR
+    for p in props:
+        b = board.get(p["site_player_id"])
+        if b and b["position"] == "WR" and p.get("mean") is not None:
+            top_wr[b["team"]] = max(top_wr.get(b["team"], (0.0, "")), (float(p["mean"]), p["site_player_id"]))
     for p in props:
         b = board.get(p["site_player_id"])
         if not b or p.get("mean") is None:
@@ -145,9 +150,10 @@ def write_props(board, props, imp, out, blitz_of=None, opp_of=None, missing=(fro
         if b["position"] == "RB":
             proj *= blitz.rb_factor((blitz_of or {}).get(ALIAS.get(b["team"], b["team"])), proj)
         team = ALIAS.get(b["team"], b["team"])
-        add = shorthanded.points(b["position"], team, (opp_of or {}).get(team), b.get("salary"), proj, *missing)
+        add = shorthanded.points(b["position"], team, (opp_of or {}).get(team), b.get("salary"), proj, *missing,
+                                 implied=it, top_wr=top_wr.get(b["team"], (0.0, ""))[1] == p["site_player_id"])
         if add and raised is not None:
-            raised.append(f"{b['player_name']} +{add}")
+            raised.append(f"{b['player_name']} +{add:g}")
         rows.append({"Name": b["player_name"], "Team": b["team"], "Pos": b["position"], "Proj": f"{proj + add:.2f}"})
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["Name", "Team", "Pos", "Proj"])
