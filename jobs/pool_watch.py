@@ -7,7 +7,7 @@ kickoff in the next --horizon hours, this job diffs three things:
 
   new_player       on the live DraftKings board (draft group of the slate's suffix: main / sunmon / early / afternoon) but not
                    in our imported pool (slate_salaries), matched by name + team. Practice-squad elevations usually show up here.
-  status_flip      a player in the ENTERED lineups (#1-#11 of a main/sunmon slate) who is now Out or Doubtful (injury_reports as
+  status_flip      a player in the ENTERED lineups (see entry_plan.py: #1-#11, or #1-#20 where all 20 differ) who is now Out or Doubtful (injury_reports as
                    refreshed by inactives.py first; DK board status when the draftables API answers, which it doesn't from
                    Actions as of 12/10, so the board falls back to the salary CSV) but wasn't at import.
   starter_no_proj  a depth-chart starter (Sleeper depth_chart_order: QB1, RB1, TE1, WR1-3) on a slate team, not ruled out (Sleeper, our injury report or DK), who is missing from
@@ -33,6 +33,7 @@ import sys
 from zoneinfo import ZoneInfo
 
 from common import fetch_all, get_client, norm_name, norm_team
+import entry_plan
 import inactives_watch as iw
 
 ET = ZoneInfo("America/New_York")
@@ -133,9 +134,9 @@ def scan(client, slate, games, now, entered_slates, board, starters, min_mean):
     if entered:
         lus = fetch_all(client.table("slate_lineups").select("contest,idx,player_ids").eq("slate_id", slate["slate_id"]).eq("source", "claude"),
                         order=["contest", "idx"])
-        mine = {}
+        mine, top = {}, entry_plan.entered_n(slate["slate_key"])
         for L in lus:
-            if L["contest"] == "gpp" and L["idx"] <= 11:
+            if L["contest"] == "gpp" and L["idx"] <= top:
                 for pid in L.get("player_ids") or []:
                     mine.setdefault(pid, []).append(L["idx"])
         for pid, idx in mine.items():
@@ -190,7 +191,7 @@ def alert_text(fresh, now) -> str:
     flips = c.get("status_flip", 0)
     head = f"**Pool watch, {now:%a %b %d %I:%M %p} ET:** " + ", ".join(f"{v} {k.replace('_', ' ')}" for k, v in sorted(c.items())) + "."
     if flips:
-        head += f" {flips} player(s) in the ENTERED #1-#11 are now Out/Doubtful: check the swaps before kickoff."
+        head += f" {flips} player(s) in the ENTERED lineups are now Out/Doubtful: check the swaps before kickoff."
     return head + "\n\nNames are in the run log (task_runs, task `pool-watch`); ask Claude in the Sunday thread to read them. Nothing was changed.\n"
 
 

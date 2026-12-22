@@ -4,7 +4,7 @@ Before each lock, for every slate with recorded lineups and a kickoff in the nex
 what the board says now:
   * weather: outdoor games with forecast wind >= 15 mph or rain chance >= 60% (RM31: 15+ mph wind lands ~2.4 pts under),
   * lines: total moved >= 2.5 or spread moved >= 2 since the lineups were saved (games_history keeps the replaced lines),
-  * our players: sim mean moved >= 20% since the build, for players in the entered #1-#11 (slate_projections_history).
+  * our players: sim mean moved >= 20% since the build, for players in the entered lineups (slate_projections_history).
 Sportsbook props are pulled once on Sunday morning (before the build), so they can't move after it; the sim mean is the
 part of the board that picks up later news.
 
@@ -23,6 +23,7 @@ import os
 import subprocess
 import sys
 
+import entry_plan
 from common import fetch_all, get_client
 from inactives_watch import ET, HERE, active_slates, kickoff
 
@@ -91,7 +92,8 @@ def main():
                 game_lines.append(f"{g['away_team']} @ {g['home_team']} ({ko:%I:%M %p}): " + "; ".join(fl))
         if not any(s["slate_key"].endswith("-" + x) for x in [e.strip() for e in args.entered.split(",") if e.strip()]):
             continue
-        ours = {p for r in lus if r["idx"] <= 11 for p in (r.get("player_ids") or [])}
+        top = entry_plan.entered_n(s["slate_key"])
+        ours = {p for r in lus if r["idx"] <= top for p in (r.get("player_ids") or [])}
         cur = {r["site_player_id"]: r for r in fetch_all(client.table("slate_projections").select("site_player_id,player_name,mean,method")
                .eq("slate_id", s["slate_id"]).eq("method", "sim").in_("site_player_id", list(ours)), order="site_player_id")}
         ph = fetch_all(client.table("slate_projections_history").select("site_player_id,mean,archived_at").eq("slate_id", s["slate_id"])
@@ -102,7 +104,7 @@ def main():
                 mover_n += 1
                 details.append({"slate_key": s["slate_key"], "player": r["player_name"], "site_player_id": pid,
                                 "mean_at_build": round(float(old), 2), "mean_now": round(float(r["mean"]), 2),
-                                "lineups": " ".join(f"#{x['idx']}" for x in lus if x["idx"] <= 11 and pid in (x.get("player_ids") or []))})
+                                "lineups": " ".join(f"#{x['idx']}" for x in lus if x["idx"] <= top and pid in (x.get("player_ids") or []))})
     for g in game_lines:
         print("  " + g)
     print(f"  {len(game_lines)} game flag(s); {mover_n} entered player(s) whose sim mean moved {DMEAN:.0%}+ since the build (details in the run log)")
@@ -121,7 +123,7 @@ def main():
     if args.alert:
         txt = [f"**Pre-lock check, {now:%a %b %d %I:%M %p} ET.**", ""]
         txt += [f"- {g}" for g in game_lines] or ["- No weather or line flags."]
-        txt += ["", f"{mover_n} player(s) in the entered #1-#11 had their sim mean move {DMEAN:.0%}+ since the lineups were saved"
+        txt += ["", f"{mover_n} player(s) in the entered lineups had their sim mean move {DMEAN:.0%}+ since the lineups were saved"
                 + (" (names in the run log, task `prelock-alerts`; ask Claude)." if mover_n else "."), "Information only: nothing was changed."]
         open(args.alert, "w").write("\n".join(txt) + "\n")
     try:                                               # phone alert: names the movers (never in the public issue)
