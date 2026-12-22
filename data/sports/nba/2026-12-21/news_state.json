@@ -59,7 +59,7 @@
 "45426180": {
 "name": "Cameron Boozer",
 "team": "MEM",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45426182": {
@@ -173,7 +173,7 @@
 "45426236": {
 "name": "Michael Porter Jr.",
 "team": "NOP",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45426239": {
@@ -743,7 +743,7 @@
 "45426579": {
 "name": "Isaiah Stewart",
 "team": "MEM",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45426581": {
@@ -1127,7 +1127,7 @@
 "45426801": {
 "name": "Trendon Watford",
 "team": "NOP",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45426805": {
@@ -1677,6 +1677,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-21T19:21:30.743527-05:00",
+"checked": "2026-12-21T19:31:09.827704-05:00",
 "source": "dk"
 }
