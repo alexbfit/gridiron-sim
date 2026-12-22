@@ -11,9 +11,9 @@ on:
         required: false
         default: ""
       rank:
-        description: "Lineup ranking stat: p98 (backtest best for 20-max) | p90 | mean"
+        description: "Lineup ranking stat: blank = automatic (mean on 5+ games, p98 on smaller slates) | p98 | p90 | mean"
         required: false
-        default: "p98"
+        default: ""
   schedule:
     - cron: "0 20 * * *"       # 3:00 PM ET daily in winter (20:00 UTC; use 19:00 UTC during daylight time)
 
