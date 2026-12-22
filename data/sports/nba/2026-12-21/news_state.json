@@ -29,7 +29,7 @@
 "45426163": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426167": {
@@ -53,7 +53,7 @@
 "45426177": {
 "name": "Jalen Brunson",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426180": {
@@ -107,7 +107,7 @@
 "45426202": {
 "name": "Paolo Banchero",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426205": {
@@ -137,7 +137,7 @@
 "45426216": {
 "name": "Ja Morant",
 "team": "POR",
-"status": "Q",
+"status": "OUT",
 "starting": "Starter"
 },
 "45426219": {
@@ -527,13 +527,13 @@
 "45426449": {
 "name": "Goga Bitadze",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426451": {
 "name": "Keegan Murray",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426455": {
@@ -563,7 +563,7 @@
 "45426468": {
 "name": "Peyton Watson",
 "team": "CLE",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426472": {
@@ -641,7 +641,7 @@
 "45426519": {
 "name": "Miles McBride",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426523": {
@@ -653,7 +653,7 @@
 "45426525": {
 "name": "Landry Shamet",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426530": {
@@ -755,7 +755,7 @@
 "45426583": {
 "name": "Jaylen Wells",
 "team": "MEM",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45426586": {
@@ -1241,7 +1241,7 @@
 "45426866": {
 "name": "Mohamed Diawara",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426869": {
@@ -1301,7 +1301,7 @@
 "45426902": {
 "name": "Jordan Clarkson",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426907": {
@@ -1607,25 +1607,25 @@
 "45427052": {
 "name": "Nae'Qwan Tomlin",
 "team": "CLE",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45427056": {
 "name": "Noah Penda",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45427059": {
 "name": "Izaiyah Nelson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45427061": {
 "name": "Jonathan Isaac",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45427064": {
@@ -1667,7 +1667,7 @@
 "45427079": {
 "name": "Ben Simmons",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45427082": {
@@ -1677,6 +1677,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-21T21:21:23.160743-05:00",
+"checked": "2026-12-21T21:31:04.105616-05:00",
 "source": "dk"
 }

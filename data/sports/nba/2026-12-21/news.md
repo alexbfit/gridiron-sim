@@ -189,3 +189,24 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
     - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+- 09:31 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 09:31 PM Jalen Brunson (NYK) status: 'OUT' -> ''
+- 09:31 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 09:31 PM Ja Morant (POR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.26)
+- 09:31 PM Goga Bitadze (ORL) status: 'OUT' -> ''
+- 09:31 PM Keegan Murray (SAC) status: 'OUT' -> ''
+- 09:31 PM Peyton Watson (CLE) status: 'OUT' -> ''
+- 09:31 PM Miles McBride (NYK) status: 'OUT' -> ''
+- 09:31 PM Landry Shamet (NYK) status: 'OUT' -> ''
+- 09:31 PM Jaylen Wells (MEM) status: '' -> 'Q' (P(play) ~0.80)
+- 09:31 PM Mohamed Diawara (NYK) status: 'OUT' -> ''
+- 09:31 PM Jordan Clarkson (NYK) status: 'OUT' -> ''
+- 09:31 PM Nae'Qwan Tomlin (CLE) status: 'OUT' -> ''
+- 09:31 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 09:31 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 09:31 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 09:31 PM Ben Simmons (SAC) status: 'OUT' -> ''
+  - re-projection: Jayson Kent +4.1, Robert Williams +2.9, Deni Avdija +2.7, Scoot Henderson +2.2
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
+    - lineup 20 C: Day'Ron Sharpe -> Moussa Diabate ($5800, proj 28.5)
