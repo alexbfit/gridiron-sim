@@ -35,7 +35,7 @@
 "45433367": {
 "name": "Stephen Curry",
 "team": "GSW",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45433370": {
@@ -191,7 +191,7 @@
 "45433455": {
 "name": "Charles Bassey",
 "team": "GSW",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45433453": {
@@ -239,7 +239,7 @@
 "45433478": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45433482": {
@@ -335,7 +335,7 @@
 "45433538": {
 "name": "Al Horford",
 "team": "GSW",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45433545": {
@@ -629,7 +629,7 @@
 "45433700": {
 "name": "Tarik Biberovic",
 "team": "DAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45433703": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-22T15:20:58.249207-05:00",
+"checked": "2026-12-22T15:31:16.918325-05:00",
 "source": "dk"
 }
