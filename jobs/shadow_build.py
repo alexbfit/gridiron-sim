@@ -250,15 +250,17 @@ def cmd_grade(args):
             log(f"no shadow file {path}"); continue
         doc = json.load(open(path))
         standings = args.standings or wp.find_standings(doc["slate_key"])
-        had_field = bool((doc.get("graded") or {}).get("field"))
-        if args.pending and doc.get("graded") and (had_field or not standings):
-            continue
+        old = doc.get("graded") or {}
+        if args.pending and old.get("field"):
+            continue                              # graded on DraftKings' own standings: final
         sl = client.table("slates").select("slate_id,slate_key").eq("slate_key", doc["slate_key"]).limit(1).execute().data
         if not sl:
             log(f"{doc['slate_key']}: slate not in the database"); continue
-        res = fetch_all(client.table("slate_results").select("site_player_id,actual").eq("slate_id", sl[0]["slate_id"]), order=["site_player_id"])
+        res = fetch_all(client.table("slate_results").select("site_player_id,actual,computed_at").eq("slate_id", sl[0]["slate_id"]), order=["site_player_id"])
         if not res:
             log(f"{doc['slate_key']}: no results yet"); continue
+        if args.pending and old and not standings and not wp.scored_since(old.get("graded_at"), res):
+            continue                              # already graded, nothing new since
         actual = {str(r["site_player_id"]): r["actual"] for r in res}
         scores, fpts = wp.read_standings(standings) if standings else (None, None)
         grade(doc, actual, scores, fpts, source=os.path.basename(standings) if standings else None)
