@@ -310,7 +310,7 @@ def injuries_checked_at(rest: Rest, now: dt.datetime) -> dt.datetime | None:
 def nfl_checks(rest: Rest, now: dt.datetime, credits: int | None) -> list[Check]:
     REFRESH = ("gameday-refresh.yml", {"props": "false"})
     out = []
-    slates = rest.get("slates", {"select": "slate_id,slate_key,game_ids,sim_meta,imported_at", "slate_key": "like.DK-*-main",
+    slates = rest.get("slates", {"select": "slate_id,slate_key,week,game_ids,sim_meta,imported_at", "slate_key": "like.DK-*-main",
                                  "order": "imported_at.desc", "limit": "1"})
     if not slates:
         return [Check("nfl.slate", "NFL", "everything", "missing", detail="no main slate", heal=REFRESH)]
@@ -371,7 +371,7 @@ def nfl_checks(rest: Rest, now: dt.datetime, credits: int | None) -> list[Check]
     # sportsbook props: on lock day from 7:40 AM they must be today's and complete
     props = rest.get("slate_projections", {"select": "updated_at,components", "slate_id": f"eq.{s['slate_id']}", "method": "eq.props", "limit": "3000"})
     newest = max((parse_ts(r["updated_at"]) for r in props), default=None)
-    need = min_book_props(len(gids))
+    need = min_book_props(len(gids), s.get("week"))
     if lock_day and et.hour * 60 + et.minute >= 7 * 60 + 40:      # the 7 AM pg_cron refresh gets the first go
         since = dt.datetime.combine(et.date(), dt.time(6, 0), ET)
         books = sum(1 for r in props if "odds" in ((r.get("components") or {}).get("src") or []) and parse_ts(r["updated_at"]) >= since)

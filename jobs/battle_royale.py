@@ -120,7 +120,7 @@ def apply_setup(slate, rows, ext, matrix, setup="auto", out_dir="/tmp", log=lamb
     """Apply the Sunday projection setup to the board and the sim draws. Same steps, same order and same
     numbers as build_lineups.build(): props blend -> no-market discount -> outside file -> missing-from-file
     discount. The flags come from ext_projections.choose(), so this follows the Sunday build automatically."""
-    flags, info = ext_projections.choose(ext_projections.Rest(), slate["slate_key"], setup, out_dir)
+    flags, info = ext_projections.choose(ext_projections.Rest(), slate["slate_key"], setup, out_dir, final_week=False)
     args = bl.parse_args(["--contest", "gpp"] + flags.split())
     # Injury-tagged players: one deliberate difference from the Sunday build. Their stored draws already hold
     # simulate.py's sit-outs, but sportsbook props are "if he plays" numbers (books void a prop when the player
