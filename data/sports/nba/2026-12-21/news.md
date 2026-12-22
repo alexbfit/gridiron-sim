@@ -129,3 +129,16 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
   - lineups holding an Out player: 2 of 20
     - lineup 19 C: Day'Ron Sharpe -> game already locked
     - lineup 20 C: Day'Ron Sharpe -> game already locked
+- 07:41 PM LaMelo Ball (MIN) starting: '' -> 'Starter'
+- 07:41 PM Devin Booker (PHX) starting: '' -> 'Starter'
+- 07:41 PM Jaden McDaniels (MIN) starting: '' -> 'Starter'
+- 07:41 PM Ayo Dosunmu (MIN) starting: '' -> 'Starter'
+- 07:41 PM Rudy Gobert (MIN) starting: '' -> 'Starter'
+- 07:41 PM Miles Bridges (PHX) starting: '' -> 'Starter'
+- 07:41 PM Jonathan Kuminga (MIN) starting: '' -> 'Starter'
+- 07:41 PM Dejounte Murray (PHX) starting: '' -> 'Starter'
+- 07:41 PM Khaman Maluach (PHX) starting: '' -> 'Starter'
+- 07:41 PM Ryan Dunn (PHX) starting: '' -> 'Starter'
+  - lineups holding an Out player: 2 of 20
+    - lineup 19 C: Day'Ron Sharpe -> game already locked
+    - lineup 20 C: Day'Ron Sharpe -> game already locked

@@ -594,3 +594,23 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-22T00:31Z,nba_lineups,0022600417,SAS,Stephon Castle,1642264,Confirmed,Active,0,2026-12-21T19:10:00
 2026-12-22T00:31Z,nba_lineups,0022600417,SAS,Dylan Harper,1642844,Confirmed,Active,0,2026-12-21T19:10:00
 2026-12-22T00:31Z,nba_lineups,0022600417,SAS,Carter Bryant,1642868,Confirmed,Active,0,2026-12-21T19:10:00
+2026-12-22T00:41Z,nba_lineups,0022600416,MEM,Cedric Coward,1642907,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600416,MEM,Jaylen Wells,1642377,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600416,MEM,Cam Spencer,1642285,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600416,MEM,Kris Murray,1631200,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600416,MEM,Zach Edey,1641744,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600416,NOP,Jalen Green,1630224,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600416,NOP,Michael Porter Jr.,1629008,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600416,NOP,Jeremiah Fears,1642847,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600416,NOP,Zion Williamson,1629627,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600416,NOP,Yves Missi,1642274,Confirmed,Active,1,2026-12-21T19:32:00
+2026-12-22T00:41Z,nba_lineups,0022600417,MIL,Brayden Burries,1643415,Expected,Active,1,2026-12-21T19:37:11
+2026-12-22T00:41Z,nba_lineups,0022600417,MIL,AJ Green,1631260,Expected,Active,1,2026-12-21T19:37:11
+2026-12-22T00:41Z,nba_lineups,0022600417,MIL,Ryan Rollins,1631157,Expected,Active,1,2026-12-21T19:37:11
+2026-12-22T00:41Z,nba_lineups,0022600417,MIL,Pete Nance,1631250,Expected,Active,1,2026-12-21T19:37:11
+2026-12-22T00:41Z,nba_lineups,0022600417,MIL,Kel'el Ware,1642276,Expected,Active,1,2026-12-21T19:37:11
+2026-12-22T00:41Z,nba_lineups,0022600417,SAS,Stephon Castle,1642264,Confirmed,Active,1,2026-12-21T19:37:11
+2026-12-22T00:41Z,nba_lineups,0022600417,SAS,Julian Champagnie,1630577,Confirmed,Active,1,2026-12-21T19:37:11
+2026-12-22T00:41Z,nba_lineups,0022600417,SAS,Dylan Harper,1642844,Confirmed,Active,1,2026-12-21T19:37:11
+2026-12-22T00:41Z,nba_lineups,0022600417,SAS,Carter Bryant,1642868,Confirmed,Active,1,2026-12-21T19:37:11
+2026-12-22T00:41Z,nba_lineups,0022600417,SAS,Luke Kornet,1628436,Confirmed,Active,1,2026-12-21T19:37:11

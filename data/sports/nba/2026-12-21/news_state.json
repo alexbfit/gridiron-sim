@@ -66,7 +66,7 @@
 "name": "LaMelo Ball",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426185": {
 "name": "Joel Embiid",
@@ -96,7 +96,7 @@
 "name": "Devin Booker",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426199": {
 "name": "Ty Jerome",
@@ -114,7 +114,7 @@
 "name": "Jaden McDaniels",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426209": {
 "name": "Domantas Sabonis",
@@ -156,7 +156,7 @@
 "name": "Ayo Dosunmu",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426230": {
 "name": "Tyler Herro",
@@ -246,13 +246,13 @@
 "name": "Rudy Gobert",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426283": {
 "name": "Miles Bridges",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426286": {
 "name": "Davion Mitchell",
@@ -264,7 +264,7 @@
 "name": "Jonathan Kuminga",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426293": {
 "name": "Coby White",
@@ -492,7 +492,7 @@
 "name": "Dejounte Murray",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426428": {
 "name": "Derik Queen",
@@ -588,7 +588,7 @@
 "name": "Khaman Maluach",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426485": {
 "name": "Danny Wolf",
@@ -840,7 +840,7 @@
 "name": "Ryan Dunn",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45426636": {
 "name": "Ryan Kalkbrenner",
@@ -1677,6 +1677,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-21T19:31:09.827704-05:00",
+"checked": "2026-12-21T19:41:06.273973-05:00",
 "source": "dk"
 }
