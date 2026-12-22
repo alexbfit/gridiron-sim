@@ -127,6 +127,11 @@ def test_cli_builds_a_file_and_grades_it_once_results_are_in(db, monkeypatch, tm
     assert all(L["pts"] == 90.0 for L in graded["lineups"]) and graded["graded"]["all"]["best"] == 90.0
     assert graded["graded"]["sunday_50"]["n"] >= 1                 # the saved Sunday lineups are read for comparison only
     assert not any(w for w in db.writes if "slate_lineups" in str(w))   # and never written
+    # new points only count when results.py wrote them after this grade (a slate scored again), not on every nightly run
+    for stamp, want in (("2020-01-01T00:00:00+00:00", 90.0), ("2099-01-01T00:00:00+00:00", 180.0)):
+        db.tables["slate_results"] = [{"slate_id": sid, "site_player_id": i, "actual": 20.0, "computed_at": stamp} for i in doc["players"]]
+        assert run_main("watch_pool", ["grade", "--pending", "--out-dir", str(out)], monkeypatch) == 0
+        assert json.load(open(out / f"{KEY}.json"))["graded"]["all"]["best"] == want
 
 
 def test_workflows_build_before_kickoff_and_grade_at_night():

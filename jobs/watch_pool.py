@@ -330,6 +330,16 @@ def report(doc):
     return "\n".join(out)
 
 
+def scored_since(graded_at, rows):
+    """True when slate_results was written after graded_at: results.py scores a slate again when it was first scored
+    before every team's stats were in (DK-2026-14-main), and a grade made from the early numbers has to follow."""
+    when = [str(r["computed_at"]) for r in rows if r.get("computed_at")]
+    if not graded_at or not when:
+        return False
+    ts = lambda t: dt.datetime.fromisoformat(t.replace("Z", "+00:00"))
+    return max(ts(t) for t in when) > ts(str(graded_at))
+
+
 def cmd_grade(args):
     client = bl.get_client()
     held.release([args.out_dir or POOL_DIR], log=log)          # open files that were sealed until kickoff
@@ -341,17 +351,19 @@ def cmd_grade(args):
             continue
         doc = json.load(open(path))
         standings = args.standings or find_standings(doc["slate_key"])
-        had_field = bool((doc.get("graded") or {}).get("field"))
-        if args.pending and doc.get("graded") and (had_field or not standings):
-            continue                              # already graded, and no standings file has arrived since
+        old = doc.get("graded") or {}
+        if args.pending and old.get("field"):
+            continue                              # graded on DraftKings' own standings: final
         sl = client.table("slates").select("slate_id,slate_key").eq("slate_key", doc["slate_key"]).limit(1).execute().data
         if not sl:
             log(f"{doc['slate_key']}: slate not in the database")
             continue
-        res = fetch_all(client.table("slate_results").select("site_player_id,actual").eq("slate_id", sl[0]["slate_id"]), order=["site_player_id"])
+        res = fetch_all(client.table("slate_results").select("site_player_id,actual,computed_at").eq("slate_id", sl[0]["slate_id"]), order=["site_player_id"])
         if not res:
             log(f"{doc['slate_key']}: no results yet")
             continue
+        if args.pending and old and not standings and not scored_since(old.get("at"), res):
+            continue                              # already graded, nothing new since
         actual = {str(r["site_player_id"]): r["actual"] for r in res}
         scores, fpts = read_standings(standings) if standings else (None, None)
         ours = fetch_all(client.table("slate_lineups").select("idx,player_ids,source,contest").eq("slate_id", sl[0]["slate_id"]).eq("source", "claude").eq("contest", "gpp"), order=["idx"])

@@ -181,6 +181,11 @@ def test_cli_grades_once_results_are_in(db, monkeypatch, tmp_path):
     assert run_main("shadow_build", ["grade", "--pending", "--out-dir", str(out)], monkeypatch) == 0
     g = json.load(open(out / f"{KEY}.json"))["graded"]
     assert g["sets"]["noon"]["all50"]["avg"] == 90.0 and g["sets"]["played"]["top20"]["avg"] == 90.0
+    # new points only count when results.py wrote them after this grade (a slate scored again), not on every nightly run
+    for stamp, want in (("2020-01-01T00:00:00+00:00", 90.0), ("2099-01-01T00:00:00+00:00", 180.0)):
+        db.tables["slate_results"] = [{"slate_id": sid, "site_player_id": i, "actual": 20.0, "computed_at": stamp} for i in doc["players"]]
+        assert run_main("shadow_build", ["grade", "--pending", "--out-dir", str(out)], monkeypatch) == 0
+        assert json.load(open(out / f"{KEY}.json"))["graded"]["sets"]["noon"]["all50"]["avg"] == want
     assert run_main("shadow_build", ["report", "--out-dir", str(out)], monkeypatch) == 0
 
 
