@@ -232,3 +232,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:10 PM Robert Williams (POR) status: 'Q' -> ''
 - 10:10 PM Vit Krejci (POR) status: 'OUT' -> ''
 - 10:10 PM Shaedon Sharpe (POR) status: 'OUT' -> ''
+- 10:21 PM Jalen Smith (CHI) status: 'OUT' -> ''
+- 10:21 PM Caleb Wilson (CHI) status: 'OUT' -> ''
