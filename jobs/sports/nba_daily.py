@@ -285,6 +285,11 @@ def main(argv=None):
             grade_proj(log=log)   # DK projection vs actual, rolling 7-slate Spearman flag (info only, Q571)
         except Exception as e:  # noqa: BLE001
             log(f"   minutes grade failed: {e}")
+        try:  # team-aware bench projections vs the live ones (info only, N80)
+            from sports.nba_team_minutes import grade as bench_grade
+            bench_grade(log=log)
+        except Exception as e:  # noqa: BLE001
+            log(f"   bench shadow grade failed: {e}")
     dk_csv = step_fetch(date, out_dir, a.dk, a.group, log)
     try:
         lines = step_lines(date, out_dir, a, log)
@@ -297,6 +302,12 @@ def main(argv=None):
         log(f"   minutes log: {log_minutes(out_dir, '3pm', proj)} rows")
     except Exception as e:  # noqa: BLE001
         log(f"   minutes log failed: {e}")
+    if not a.props_json:
+        try:  # team-aware bench projections, logged next to the live ones and never used in lineups (N80)
+            from sports.nba_team_minutes import log_shadow
+            log(f"   bench shadow: {log_shadow(out_dir, dt.date.fromisoformat(date), dk_csv, proj, log=log)} rows")
+        except Exception as e:  # noqa: BLE001
+            log(f"   bench shadow failed: {e}")
     a.rank, a.max_exp = slate_settings(int(info.get("games") or 0), a.rank, a.max_exp, a.small_slate, a.big_slate)
     log(f"    builder: rank {a.rank}, max exposure {a.max_exp} ({info.get('games')} games)")
     lineups, txt = step_lineups(dk_csv, proj, out_dir, a, log, lines)
