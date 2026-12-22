@@ -112,3 +112,13 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
     - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
     - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+- 05:51 PM Jakob Poeltl (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 11 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 12 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 13 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+- 05:51 PM **NEAR-LOCK REBUILD** ready: 20 of 20 lineups changed -> lock/lineups.csv (top moves: Brandon Williams +7, Charles Bassey +7, Stephen Curry -7, Aday Mara +5, Alexandre Sarr -5)
