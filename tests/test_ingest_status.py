@@ -21,8 +21,10 @@ def test_a_gameday_out_is_not_downgraded_to_fridays_report():
                    "E": "Questionable"}        # another week's row is not touched
 
 
-def test_the_guard_only_covers_weeks_with_a_game_today():
+def test_the_guard_only_covers_teams_playing_today():
     games = pl.DataFrame({"season": [2026, 2026, 2026], "week": [15, 15, 16], "season_type": ["REG"] * 3,
+                          "home_team": ["CHI", "LAR", "MIA"], "away_team": ["PHI", "ATL", "NYJ"],
                           "gameday": ["2026-12-19", "2026-12-20", "2026-12-27"]})
-    assert ingest.gameday_weeks(games, "2026-12-20") == [(2026, 15, "REG")]
-    assert ingest.gameday_weeks(games, "2026-12-16") == []      # midweek: the official report is free to correct the table
+    assert ingest.gameday_weeks(games, "2026-12-20") == {(2026, 15, "REG"): {ingest.norm_team("LAR"), "ATL"}}
+    assert ingest.gameday_weeks(games, "2026-12-19") == {(2026, 15, "REG"): {"CHI", "PHI"}}   # Saturday: Sunday teams stay open
+    assert ingest.gameday_weeks(games, "2026-12-16") == {}      # midweek: the official report is free to correct the table

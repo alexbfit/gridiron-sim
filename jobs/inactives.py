@@ -5,6 +5,7 @@ players as active after they were ruled out (9/27: Adonai Mitchell stayed in 14 
 public feeds and upgrades the report for the latest slate's week:
   * Sleeper's player feed (one call, every team): injury_status Out / IR / PUP / Sus / DNR, Doubtful
   * ESPN's game summaries for the slate's games: game-day "Out" entries (includes coach's-decision inactives)
+A player on IR / PUP who is officially Questionable is left alone until his game day (see awaiting_activation).
 It only ever makes a status MORE severe (Questionable -> Doubtful -> Out), and never touches a player whose game
 has already kicked off. One exception: an "Out" this job wrote from Sleeper alone (no official-report row, so no
 practice status) is cleared on a later run once Sleeper no longer lists the player as Out/IR/PUP/Sus/DNR/Doubtful.
@@ -29,6 +30,7 @@ SLEEPER = "https://api.sleeper.app/v1/players/nfl"
 ESPN_SB = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={d}"
 ESPN_SUM = "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event={e}"
 OUT_STATUSES = {"Out", "IR", "PUP", "Sus", "DNR"}
+LONG_TERM = {"sleeper:IR", "sleeper:PUP"}   # list tags that stay on until the club activates the player
 RANK = {None: 0, "": 0, "Probable": 0, "Questionable": 1, "Doubtful": 2, "Out": 3}
 ET = ZoneInfo("America/New_York")
 
@@ -110,6 +112,16 @@ def espn_statuses(dates: set[str], teams: set[str]) -> dict:
     return out
 
 
+def awaiting_activation(cur: dict, game: dict | None, now_et: dt.datetime) -> bool:
+    """A player on IR who is Questionable on this week's official report is practicing and may be activated (deadline: the
+    afternoon before the game). Before his own game day the IR tag proves nothing, so the report stands: an "Out" written
+    then can outlive the activation, because on game day ingest.keep_gameday_status keeps the more severe status. On game day,
+    still on IR = not activated = Out."""
+    if cur.get("report_status") != "Questionable" or not game or not game.get("gameday"):
+        return False
+    return now_et.date() < dt.date.fromisoformat(str(game["gameday"])[:10])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--slate-key")
@@ -156,7 +168,7 @@ def main():
         client.table("injury_reports").select("player_id,season,week,season_type,team,position,player_name,report_status,practice_status,primary_injury")
         .eq("season", season).eq("week", week).eq("season_type", "REG"), order="player_id")}
 
-    upserts, unmatched, changes = [], [], []
+    upserts, unmatched, changes, waiting = [], [], [], []
     for r in sal:
         if r.get("position") in ("DST", "DEF"):
             continue
@@ -172,6 +184,9 @@ def main():
         cur = existing.get(r["player_id"], {})
         if RANK.get(status, 0) <= RANK.get(cur.get("report_status"), 0):
             continue
+        if src in LONG_TERM and awaiting_activation(cur, games.get(r.get("game_id")), now_et):
+            waiting.append(f"{r['player_name']} ({r['team']} {r['position']}) [{src}]")
+            continue
         upserts.append({
             "player_id": r["player_id"], "season": season, "week": week, "season_type": "REG",
             "team": norm_team(r["team"]), "position": r["position"], "player_name": r["player_name"],
@@ -186,6 +201,8 @@ def main():
         changes.append(f"{names.get(pid)}: Out -> - [sleeper no longer lists him out]")
     for c in changes:
         print("  " + c)
+    for w in waiting:
+        print(f"  {w}: on IR but officially Questionable - left Questionable until game day")
     for u in unmatched:
         print(f"  (no player_id, not written) {u}")
     print(f"  {len(changes)} slate players upgraded")

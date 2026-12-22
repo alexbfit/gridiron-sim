@@ -24,6 +24,8 @@ from zoneinfo import ZoneInfo
 import nflreadpy as nfl
 import polars as pl
 
+from common import norm_team
+
 # ------------------------------------------------------------------
 # Column mapping: nflverse name(s) -> our column. First match wins.
 # ------------------------------------------------------------------
@@ -259,13 +261,18 @@ def keep_gameday_status(incoming: list[dict], existing: list[dict]) -> int:
     return kept
 
 
-def gameday_weeks(games: pl.DataFrame, today: str) -> list[tuple]:
-    """(season, week, season_type) of every game played today (ET) - the only days the status guard applies: earlier in the
-    week the official report is still changing and must be free to correct a speculative feed status."""
+def gameday_weeks(games: pl.DataFrame, today: str) -> dict[tuple, set]:
+    """{(season, week, season_type): teams playing today (ET)} - the only teams the status guard applies to. Earlier in a
+    team's week the official report is still changing and must be free to correct a speculative feed status. By team, not by
+    week: 2026 wk 15 had Saturday games, so from Saturday 12:01 AM the guard also held the midweek "Out" of Sunday players
+    on IR (Malik Willis, Brian Robinson) over Friday's official "Questionable", and they projected 0 in games they played."""
+    out: dict[tuple, set] = {}
     if "gameday" not in games.columns:
-        return []
-    g = games.filter(pl.col("gameday") == today)
-    return sorted({(r["season"], r["week"], r.get("season_type") or "REG") for r in g.select(["season", "week", "season_type"]).to_dicts()})
+        return out
+    for r in games.filter(pl.col("gameday") == today).select(["season", "week", "season_type", "home_team", "away_team"]).to_dicts():
+        out.setdefault((r["season"], r["week"], r.get("season_type") or "REG"), set()).update(
+            norm_team(t) for t in (r["home_team"], r["away_team"]) if t)
+    return out
 
 
 def main():
@@ -328,9 +335,10 @@ def main():
             inj_recs = to_records(injuries)
             try:
                 today = dt.datetime.now(ZoneInfo("America/New_York")).date().isoformat()
-                for season, week, st in gameday_weeks(games, today):
-                    have = client.table("injury_reports").select("player_id,season,week,season_type,report_status") \
+                for (season, week, st), playing in gameday_weeks(games, today).items():
+                    have = client.table("injury_reports").select("player_id,season,week,season_type,team,report_status") \
                         .eq("season", season).eq("week", week).eq("season_type", st).in_("report_status", ["Out", "Doubtful"]).execute().data
+                    have = [r for r in have if not r.get("team") or norm_team(r["team"]) in playing]
                     n_kept = keep_gameday_status(inj_recs, have)
                     if n_kept:
                         print(f"  game day: kept {n_kept} more severe statuses already in injury_reports (week {week})")
