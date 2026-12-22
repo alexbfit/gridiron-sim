@@ -81,19 +81,6 @@ def test_lobby_flags_small_slates(tmp_path):
     assert "SMALL - play" in (tmp_path / "lobby.md").read_text()
 
 
-def test_uses_minutes_model_when_available(monkeypatch):
-    import types
-    fake = types.ModuleType("sports.nba_redistribute")
-    fake.redistribute = lambda rows, out: {r["id"]: ((0.0, 0.0) if r["id"] in out else (r["minutes"], r["proj"] + 1)) for r in rows}
-    monkeypatch.setitem(sys.modules, "sports.nba_redistribute", fake)
-    p = NN.parse_dk_csv(slate("O"))
-    proj = {k: 20.0 for k in p}
-    new = NN.redistribute(p, proj, {"1"}, minutes={k: 30.0 for k in p})
-    assert new["1"] == 0 and new["2"] == 21.0
-    assert NN.redistribute(p, proj, {"1"})["2"] == 20.0          # no minutes column -> model not used
-    assert NN.redistribute(p, proj, {"1"}, minutes={k: 0.0 for k in p})["2"] == 20.0   # blank column -> not used
-
-
 def test_room_tag():
     assert NN.room_tag(True, "MME") == "TARGET" and NN.room_tag(True, "small") == "TARGET"
     assert NN.room_tag(True, "SE") == "TARGET" and NN.room_tag(False, "MME") == "-"

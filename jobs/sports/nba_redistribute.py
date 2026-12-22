@@ -1,5 +1,8 @@
 """Redistribute a ruled-out NBA player's minutes (and projection) to his teammates.
 
+NOT USED LIVE since 2026-12-22: with actual injury-report outs it was less accurate than leaving teammates alone in all
+three seasons, because the team total it preserves averages 264 minutes, not 240 (research ledger N82). Kept for the labs.
+
     from sports.nba_redistribute import redistribute
     new = redistribute(players, out_ids)      # {id: (minutes, proj)} for every player in `players`
 

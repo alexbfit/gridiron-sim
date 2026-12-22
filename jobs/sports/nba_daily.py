@@ -24,6 +24,11 @@ that already knew which Questionable players sat and had no projection error. Re
 removed and props-sized projection error (3 paired draws), the p98 + 35%-cap default beat it on the 2025-26 hold-out
 (big-room top-1% 1.40% vs 0.85%, small rooms 2.91% vs 2.12%) and on 36 fresh 2026-27 slates (1.07% vs 0.48%, top-3s
 12 vs 7). Pass --small-slate 4 to bring it back. Explicit --rank / --max-exp win.
+
+Big slates (--big-slate N): rank by projected mean, same .35 cap, on slates of N games or more. ON at 5 since 2026-12-22.
+Replayed on 245 real slates of 5+ games x 8 projection draws with live-like errors (research/ledger-nba.md N90): 20-max
+return per $1 .75 -> .94 (90% CI of the gain +.13 to +.27), top-1% 1.01% -> 1.24%, top-0.1% .18% -> .25%. The p98 stat
+over-rates lineups packed into one game and lineups with weak fill-ins. --big-slate 0 turns it off.
 """
 from __future__ import annotations
 
@@ -47,12 +52,16 @@ sys.path.insert(0, str(JOBS))
 
 DEFAULTS = dict(n=20, rank="p98", stack="3", max_exp=0.35, min_uniq=3, sims=5000, candidates=4, ctx=0.0, own_tie=0.0)
 SMALL = dict(games=0, rank="mean", max_exp=1.0)      # small-slate settings, off by default (see docstring)
+BIG = dict(games=5, rank="mean")      # big-slate ranking (the exposure cap stays at the default)
 
 
-def slate_settings(n_games: int, rank: str | None, max_exp: float | None, small_games: int = SMALL["games"]) -> tuple[str, float]:
-    """(rank, max_exp) for a slate: explicit values win, else the small-slate settings on <= small_games games, else DEFAULTS."""
+def slate_settings(n_games: int, rank: str | None, max_exp: float | None, small_games: int = SMALL["games"],
+                   big_games: int = BIG["games"]) -> tuple[str, float]:
+    """(rank, max_exp) for a slate: explicit values win, else the small-slate settings on <= small_games games, the big-slate
+    ranking on >= big_games games (0 = off), else DEFAULTS."""
     small = 0 < n_games <= small_games
-    r = rank or (SMALL["rank"] if small else DEFAULTS["rank"])
+    big = not small and 0 < big_games <= n_games
+    r = rank or (SMALL["rank"] if small else BIG["rank"] if big else DEFAULTS["rank"])
     m = max_exp if max_exp is not None else (SMALL["max_exp"] if small else DEFAULTS["max_exp"])
     return r, m
 
@@ -244,10 +253,11 @@ def main(argv=None):
     ap.add_argument("--no-box-fallback", action="store_true", help="leave players without props unprojected (no ESPN box-score fallback)")
     ap.add_argument("--props-sims", type=int, default=20000)
     ap.add_argument("--n", type=int, default=DEFAULTS["n"])
-    ap.add_argument("--rank", default="", help="p98 (default) | p90 | mean | p50; '' = default (mean on small slates when --small-slate is on)")
+    ap.add_argument("--rank", default="", help="p98 (default) | p90 | mean | p50; '' = default (mean on --big-slate and --small-slate slates)")
     ap.add_argument("--stack", default=DEFAULTS["stack"], help="game stack size (0 = none)")
     ap.add_argument("--max-exp", type=float, default=None, help="default .35 (1.0 on small slates when --small-slate is on)")
     ap.add_argument("--small-slate", type=int, default=SMALL["games"], help="games at or below which the small-slate settings apply (0 = off, the default since 2026-12-15)")
+    ap.add_argument("--big-slate", type=int, default=BIG["games"], help="games at or above which lineups rank by projected mean (0 = off)")
     ap.add_argument("--min-uniq", type=int, default=DEFAULTS["min_uniq"])
     ap.add_argument("--sims", type=int, default=DEFAULTS["sims"])
     ap.add_argument("--candidates", type=int, default=DEFAULTS["candidates"])
@@ -298,7 +308,7 @@ def main(argv=None):
             log(f"   bench shadow: {log_shadow(out_dir, dt.date.fromisoformat(date), dk_csv, proj, log=log)} rows")
         except Exception as e:  # noqa: BLE001
             log(f"   bench shadow failed: {e}")
-    a.rank, a.max_exp = slate_settings(int(info.get("games") or 0), a.rank, a.max_exp, a.small_slate)
+    a.rank, a.max_exp = slate_settings(int(info.get("games") or 0), a.rank, a.max_exp, a.small_slate, a.big_slate)
     log(f"    builder: rank {a.rank}, max exposure {a.max_exp} ({info.get('games')} games)")
     lineups, txt = step_lineups(dk_csv, proj, out_dir, a, log, lines)
     rep = step_report(date, out_dir, dk_csv, proj, info, txt, a, lines)
