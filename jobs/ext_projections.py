@@ -29,6 +29,10 @@ top-1% hits flat. Not significant on 11 weeks; the learn loop's ext_sim refit (G
 
 RB implied-total rule (adopted 9/26): RB proj x clip(1 + 0.0115 * (team implied total - 22.5), 0.85, 1.15),
 implied = total/2 +/- spread/2 (nflverse spread_line > 0 = home favoured).
+
+RB blitz rule (12/22, research S267-S318): an RB still projected 10+ after that rule is cut 4.5% per SD the opponent blitzes
+more than the league this season (raised when it blitzes less; max +/-9%). See jobs/blitz.py; data/blitz/<season>.csv is
+written nightly. Missing, thin or old charting = no change. Applies to the props setup only, not to SaberSim files.
 Exit code 0 always when a setup was chosen (even 'none'); 1 only if the database can't be read.
 """
 from __future__ import annotations
@@ -42,6 +46,7 @@ import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import blitz
 from preflight import Rest, parse_ts, min_book_props
 
 ET = ZoneInfo("America/New_York")
@@ -89,7 +94,24 @@ def write_sabersim(src, imp, out):
     return len(rows), n
 
 
-def write_props(board, props, imp, out):
+def opponents(games):
+    opp = {}
+    for g in games:
+        opp[g["home_team"]], opp[g["away_team"]] = g["away_team"], g["home_team"]
+    return opp
+
+
+def opponent_blitz(games, season, week, root=REPO):
+    """{team: its opponent's blitz z}; {} when the charting can't be used. Never stops a build."""
+    try:
+        z = blitz.blitz_z(blitz.read(season, root), week)
+    except Exception as e:
+        print(f"ext_projections: blitz file not used ({e})", file=sys.stderr)
+        return {}
+    return {t: z[o] for t, o in opponents(games).items() if o in z}
+
+
+def write_props(board, props, imp, out, blitz_of=None):
     rows, n = [], 0
     for p in props:
         b = board.get(p["site_player_id"])
@@ -100,6 +122,8 @@ def write_props(board, props, imp, out):
         if b["position"] == "RB" and it is not None:
             proj *= rb_factor(it)
             n += 1
+        if b["position"] == "RB":
+            proj *= blitz.rb_factor((blitz_of or {}).get(ALIAS.get(b["team"], b["team"])), proj)
         rows.append({"Name": b["player_name"], "Team": b["team"], "Pos": b["position"], "Proj": f"{proj:.2f}"})
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["Name", "Team", "Pos", "Proj"])
@@ -148,8 +172,9 @@ def choose(rest, slate_key=None, setup="auto", out_dir="/tmp", fresh_since=None,
         board = {r["site_player_id"]: r for r in rest.get("slate_board", {"select": "site_player_id,player_name,team,position",
                                                                            "slate_id": f"eq.{s['slate_id']}", "limit": "3000"})}
         out = out_dir / "props_rbadj.csv"
-        n_rows, n_rb = write_props(board, props, imp, out)
-        info.update(file=str(out), players=n_rows, rbs_adjusted=n_rb)
+        bz = opponent_blitz(games, season, week, root)
+        n_rows, n_rb = write_props(board, props, imp, out, bz)
+        info.update(file=str(out), players=n_rows, rbs_adjusted=n_rb, blitz_teams=len(bz))
         if n_rows >= MIN_PROPS_FILE:
             info["setup"] = "props"
             return PROPS_FLAGS.format(f=out), info
