@@ -5,7 +5,7 @@
 "45426152": {
 "name": "Victor Wembanyama",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426154": {
@@ -101,7 +101,7 @@
 "45426199": {
 "name": "Ty Jerome",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426202": {
@@ -161,7 +161,7 @@
 "45426230": {
 "name": "Tyler Herro",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426233": {
@@ -323,7 +323,7 @@
 "45426320": {
 "name": "De'Aaron Fox",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426323": {
@@ -413,7 +413,7 @@
 "45426373": {
 "name": "Devin Vassell",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426377": {
@@ -455,7 +455,7 @@
 "45426400": {
 "name": "Jaime Jaquez Jr.",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426403": {
@@ -509,7 +509,7 @@
 "45426436": {
 "name": "Kyle Kuzma",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426439": {
@@ -551,7 +551,7 @@
 "45426461": {
 "name": "Myles Turner",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426463": {
@@ -737,7 +737,7 @@
 "45426574": {
 "name": "Keldon Johnson",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426579": {
@@ -755,7 +755,7 @@
 "45426583": {
 "name": "Jaylen Wells",
 "team": "MEM",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45426586": {
@@ -869,7 +869,7 @@
 "45426648": {
 "name": "Caris LeVert",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426653": {
@@ -1181,7 +1181,7 @@
 "45426833": {
 "name": "Karlo Matkovic",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426837": {
@@ -1295,7 +1295,7 @@
 "45426899": {
 "name": "Bennedict Mathurin",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426902": {
@@ -1307,7 +1307,7 @@
 "45426907": {
 "name": "Gregory Jackson",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426910": {
@@ -1433,7 +1433,7 @@
 "45426971": {
 "name": "Karim Lopez",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45426974": {
@@ -1631,7 +1631,7 @@
 "45427064": {
 "name": "Jayden Quaintance",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45427066": {
@@ -1673,10 +1673,10 @@
 "45427082": {
 "name": "Richie Saunders",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-21T22:21:26.946501-05:00",
+"checked": "2026-12-21T22:31:01.125229-05:00",
 "source": "dk"
 }
