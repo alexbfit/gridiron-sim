@@ -6,7 +6,7 @@ fixed times, so a 4:25 PM inactive or a night-game scratch can slip through. Thi
   1. refreshes the injury report from Sleeper + ESPN (jobs/inactives.py, the same feed the builder and late_swap use),
   2. finds recorded lineups holding a player now marked Out/Doubtful (or OUT/IR on the DK board) whose game hasn't started,
   3. logs NEW events (slate x player x status; nothing is re-alerted) to the run log (task_runs, task 'inactives-watch',
-     details.events): player, kickoff, which recorded lineups (#1-#11 are the entered t3x4+8 ranks) and late_swap's quick-swap
+     details.events): player, kickoff, which recorded lineups (entry_plan.py says which are entered) and late_swap's quick-swap
      pick (a suggestion only: nothing is saved or uploaded; Alex swaps on DraftKings),
   4. writes a short alert (--alert) for the workflow to post as a GitHub issue comment. The repository is public, so the
      alert and this job's printout carry counts only, never which of our lineups hold whom; the details stay in the run log.
@@ -25,6 +25,7 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
+import entry_plan
 from common import fetch_all, get_client
 
 ET = ZoneInfo("America/New_York")
@@ -78,7 +79,7 @@ def scan(client, slate, games, now, entered_slates, test_out=()):
     lus = fetch_all(client.table("slate_lineups").select("contest,idx,player_ids").eq("slate_id", slate["slate_id"]).eq("source", "claude"),
                     order=["contest", "idx"])
     entered = any(slate["slate_key"].endswith("-" + x) for x in entered_slates)
-    hits = {}
+    hits, top = {}, entry_plan.entered_n(slate["slate_key"])
     for L in lus:
         if L["contest"] != "gpp":
             continue
@@ -98,7 +99,7 @@ def scan(client, slate, games, now, entered_slates, test_out=()):
     for h in hits.values():
         idx = sorted(h.pop("idx"))
         h["lineups"] = " ".join(f"#{i}" for i in idx)
-        h["entered"] = "yes" if entered and any(i <= 11 for i in idx) else "no"
+        h["entered"] = "yes" if entered and any(i <= top for i in idx) else "no"
         out.append(h)
     return out
 
@@ -131,7 +132,7 @@ def main():
     ap.add_argument("--alert", help="write a Markdown alert here when there are new events")
     ap.add_argument("--horizon", type=float, default=6.0, help="watch slates with a kickoff within this many hours")
     ap.add_argument("--entered", default=os.environ.get("ENTERED_SLATES", "main,sunmon"),
-                    help="slate-key suffixes Alex enters (comma list); their #1-#11 are the entered t3x4+8 ranks")
+                    help="slate-key suffixes Alex enters (comma list); entry_plan.py says which ranks are entered")
     ap.add_argument("--now", help="override the clock (ISO, ET) for tests")
     ap.add_argument("--no-refresh", action="store_true", help="skip jobs/inactives.py")
     ap.add_argument("--no-suggest", action="store_true", help="skip the late_swap suggestion")
@@ -204,7 +205,7 @@ def alert_text(fresh, now) -> str:
     slates = sorted({e["slate_key"] for e in ent or fresh})
     head = (f"**Inactives watch, {now:%a %b %d %I:%M %p} ET:** {len(ent)} newly ruled-out player(s) in ENTERED lineups ({', '.join(slates)}). "
             "Check the swaps before kickoff." if ent else
-            f"**Inactives watch, {now:%a %b %d %I:%M %p} ET:** {len(fresh)} newly ruled-out player(s) in recorded lineups, none in the entered #1-#11.")
+            f"**Inactives watch, {now:%a %b %d %I:%M %p} ET:** {len(fresh)} newly ruled-out player(s) in recorded lineups, none in the entered lineups.")
     return head + "\n\nNames, lineups and late_swap's suggested replacements are in the run log (task_runs, task `inactives-watch`); ask Claude in the Sunday thread to read them. Nothing was changed.\n"
 
 

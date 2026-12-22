@@ -42,3 +42,20 @@ def test_off_is_unchanged_and_on_is_valid(db, monkeypatch, tmp_path):
     b = board(db)
     for ids in on:
         check_lineup(ids, b, stack=2, max_te=1)
+
+
+def test_k3c_counts_shared_variance_three_times():
+    """k3c equals k3 for independent players and beats it when they score together; capped_top holds the player cap."""
+    import build_lineups as bl
+    rng = np.random.default_rng(3)
+    a, b, e = (rng.normal(0, 5, 20000).astype(np.float32) for _ in range(3))
+    byid = {k: dict(site_player_id=k, salary=5000, mean=20.0) for k in "abc"}
+    m = {"a": 20 + a, "b": 20 + b, "c": 20 + (a + e) / np.sqrt(2)}
+    st = lambda ids: bl.lineup_stats(ids, byid, lambda p: p["mean"], {}, m)
+    assert abs(st(["a", "b"])["k3c"] - st(["a", "b"])["k3"]) < 0.5
+    t = m["a"] + m["c"]
+    ind = np.var(m["a"]) + np.var(m["c"])
+    want = t.mean() + 3 * np.sqrt(ind + bl.COV_W * (np.var(t) - ind))
+    assert abs(st(["a", "c"])["k3c"] - want) < 0.1 and st(["a", "c"])["k3c"] > st(["a", "c"])["k3"] + 2
+    L = [dict(ids=[p, str(k)], k3c=10 - k) for k, p in enumerate("xxxy")]
+    assert [q["k3c"] for q in bl.capped_top(L, "k3c", 3, 2)] == [10, 9, 7]

@@ -573,6 +573,22 @@ def solve(pool, score, site, opts, prior, blocked, locks, own_map=None):
 LAST_CAND_DRAWS = None      # --cand-draw: the sim draw columns each candidate of the last build() used (n_cand x draws), else None
 
 
+COV_W = 3.0     # weight on shared variance in the k3c shadow key
+
+
+def capped_top(ranked, key, n, capn):
+    """Top n of ranked by key, with no player in more than capn of them."""
+    used, top = {}, []
+    for L in sorted(ranked, key=lambda L: -L[key]):
+        if len(top) >= n:
+            break
+        if all(used.get(i, 0) < capn for i in L["ids"]):
+            top.append(L)
+            for i in L["ids"]:
+                used[i] = used.get(i, 0) + 1
+    return top
+
+
 def lineup_stats(ids, byid, proj, own, matrix):
     ps = [byid[i] for i in ids]
     out = {"ids": ids, "salary": sum(p["salary"] for p in ps), "proj": round(sum(proj(p) for p in ps), 1),
@@ -580,14 +596,21 @@ def lineup_stats(ids, byid, proj, own, matrix):
     if matrix:
         n = len(next(iter(matrix.values())))
         tot = np.zeros(n, dtype=np.float32)
+        ind = 0.0
         for p in ps:
             a = matrix.get(p["site_player_id"])
             tot += a if a is not None else proj(p)
+            if a is not None:
+                ind += float(np.var(a))
         q = np.percentile(tot, [10, 50, 90, 98])
         out.update({"p10": round(float(q[0]), 1), "p50": round(float(q[1]), 1), "p90": round(float(q[2]), 1), "p98": round(float(q[3]), 1)})
         # k3 = mean + 3 standard deviations of the simulated total: a smoother read of the far top end than a raw percentile
         # of 2,000 draws (the top-3 re-score, 2026-12-01)
         out["k3"] = round(float(tot.mean()) + 3.0 * float(tot.std()), 1)
+        # k3c = k3 with the players' shared variance (total variance minus the sum of their own variances) counted COV_W times:
+        # favors lineups whose players score together. Shadow rule only, no live entry is ranked on it (pick loop P25/P28, 12/21).
+        var = float(tot.var())
+        out["k3c"] = round(float(tot.mean()) + 3.0 * float(np.sqrt(max(ind + COV_W * (var - ind), 0.0))), 1)
         # p999 = 99.9th percentile of the simulated total (the 10th-best of 10,000 draws): the big-hit key. Roadmap Q508/Q502
         # (2024-25 PA and Milly boards, 5 seeds x 3 draw sets): about 1.6-3.5x k3's top-0.1% rate, and best entry +3.8 pts closer to 10th
         out["p999"] = round(float(np.percentile(tot, 99.9)), 1)
@@ -626,7 +649,7 @@ def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: No
     """Roadmap Q569 (info only): the PA 20 under each candidate rule, from the same candidates and sim, so Monday's grading
     (backtests/live/shadow_grade.py) can compare the entered rule with the ones not picked. Rules: rank (the --rank top 20 under
     the --max-exp cap), q4 (that order with at most 4 per QB), g1.0 (cover_order, the greedy 20), and k3 when the live key is
-    something else (Q662: Sun-Mon ranks by proj). main() adds "noboom" when --boom-lift is on. Writes JSON."""
+    something else (Q662: Sun-Mon ranks by proj), and k3c (k3 with extra weight on shared variance). main() adds "noboom" when --boom-lift is on. Writes JSON."""
     n = min(20, len(ranked)); capn = max(1, int(np.ceil(args.max_exp * max(args.n, n)))); used, top = {}, []
     for L in ranked:
         if len(top) >= max(args.n, n):
@@ -641,15 +664,9 @@ def write_shadows(path, args, ranked, matrix, proj, byid, key, log=lambda *a: No
     globals().update(LAST_COVER_T=t_keep, LAST_COVER_HIT=h_keep)
     if key != "k3" and all("k3" in L for L in ranked):
         # Q662: when the live key isn't k3 (Sun-Mon ranks by proj), shadow the k3 20 from the same candidates and cap
-        used3, k3top = {}, []
-        for L in sorted(ranked, key=lambda L: -L["k3"]):
-            if len(k3top) >= n:
-                break
-            if all(used3.get(i, 0) < capn for i in L["ids"]):
-                k3top.append(L)
-                for i in L["ids"]:
-                    used3[i] = used3.get(i, 0) + 1
-        rules["k3"] = k3top
+        rules["k3"] = capped_top(ranked, "k3", n, capn)
+    if all("k3c" in L for L in ranked):
+        rules["k3c"] = capped_top(ranked, "k3c", n, capn)
     entered = f"rank_{key}"   # entries are unchanged by this flag; the entered 20 come from t3x4+8 of the same ranking
     out = {"slate": args.slate_key, "rank": key, "entered": entered,
            "rules": {r: [[byid[i]["player_name"] for i in L["ids"]] for L in Ls] for r, Ls in rules.items()},

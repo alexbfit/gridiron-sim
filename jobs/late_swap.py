@@ -48,6 +48,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 
 import build_lineups as bl
+import entry_plan
 from common import fetch_all, get_client, norm_name
 
 ET = ZoneInfo("America/New_York")
@@ -87,8 +88,9 @@ def main():
     ap.add_argument("--max-team", type=int, default=4)
     ap.add_argument("--now", help="override the clock (ISO, ET) for tests")
     ap.add_argument("--entries", help="DraftKings 'Download entries' CSV — write an edit file for these Entry IDs")
-    ap.add_argument("--plan20", default="t3x4+8", choices=["t3x4+8", "distinct"],
-                    help="with --entries: how to fill a $3 contest where we hold exactly 20 entries. t3x4+8 (Alex 12/9, roadmap Q262/Q264): "
+    ap.add_argument("--plan20", default="auto", choices=["auto", "t3x4+8", "distinct"],
+                    help="with --entries: how to fill a $3 contest where we hold exactly 20 entries. auto: entry_plan.py's plan for the slate "
+                         "(distinct on Sun-Mon in 2026 week 16, else t3x4+8). t3x4+8 (Alex 12/9, roadmap Q262/Q264): "
                          "lineups #1-#3 four times each + #4-#11 once. distinct: #1-#20 once each (the old rule)")
     ap.add_argument("--out", help="CSV path (DK upload layout)")
     ap.add_argument("--json", help="swap report path")
@@ -393,7 +395,7 @@ def main():
                 slots_from = next((i for i, h in enumerate(hdr) if h.strip().upper() == "QB"), 4)
                 cid_col = next((i for i, h in enumerate(hdr) if h.strip().lower() == "contest id"), 2)
                 # every contest gets lineups #1..n in rank order (a lineup may sit in several contests, never twice in one), except a
-                # $3 contest where we hold exactly 20 entries: --plan20 t3x4+8 (default) enters #1-#3 x4 + #4-#11;
+                # $3 contest where we hold exactly 20 entries: --plan20 t3x4+8 enters #1-#3 x4 + #4-#11 (auto: entry_plan.py);
                 # rows are DK entries (numeric Entry ID) — the instructions column DK appends is skipped
                 per_contest, fills, short = {}, {}, {}
                 gpp_sets = [(L, ids) for L, ids in new_sets if L["contest"] == "gpp"] or new_sets   # the cash line is a benchmark, never entered
@@ -404,9 +406,10 @@ def main():
                         c = row[cid_col].strip() if cid_col < len(row) else ""
                         held[c] = held.get(c, 0) + 1
                         fee_of[c] = row[fee_col].strip() if fee_col < len(row) else ""
-                plan = {c for c, n in held.items() if args.plan20 == "t3x4+8" and n == 20 and fee_of[c].replace("$", "").strip() in ("3", "3.00")
+                plan20 = entry_plan.plan_name(slate["slate_key"]) if args.plan20 == "auto" else args.plan20
+                plan = {c for c, n in held.items() if plan20 == "t3x4+8" and n == 20 and fee_of[c].replace("$", "").strip() in ("3", "3.00")
                         and len(gpp_sets) >= 11}
-                T38 = [0, 1, 2] * 4 + list(range(3, 11))
+                T38 = entry_plan.order("t3x4+8")
                 # An entry that already holds a lineup keeps THAT lineup (with its swaps): the file is matched to the recorded
                 # set by player ids, never by row position. Refilling by position put a different lineup on entries whose
                 # 1 PM players had locked (DK rejects the edit) and undid any fill order other than this script's own

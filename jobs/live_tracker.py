@@ -3,7 +3,7 @@
 While a slate's games are on, every ~10 minutes:
   1. DK points so far per player from ESPN's public live box scores (showdown_grade.dk_points_from_summary), and how much
      of each player's game is left (quarter and clock).
-  2. Our entered lineups (#1-#11 of the latest saved ranking = the t3x4+8 upload) scored so far.
+  2. Our entered lineups (ranks and copies from entry_plan.py, latest saved ranking) scored so far.
   3. The rest of the game simulated: each player's remaining points ~ Normal(mean x share left, sd x sqrt(share left)),
      with a shared per-game factor (rho .35) so teammates and opponents move together.
   4. A field of opponent lineups sampled from projected ownership (contest_sim.sample_field + ownership.h2_own), scored the
@@ -30,6 +30,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import entry_plan  # noqa: E402
 from common import DST_NAMES, fetch_all, get_client, norm_name, norm_team  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
@@ -37,7 +38,6 @@ TASK = "live-tracker"
 ROOM_SIZE = {"main": 150000, "sunmon": 950}      # the $3 20-max rooms: main Play-Action, Sun-Mon Play-Action
 OUT = {"OUT", "IR", "O"}
 RHO = 0.35
-WEIGHTS = {1: 4, 2: 4, 3: 4, **{i: 1 for i in range(4, 12)}}   # t3x4+8
 
 
 # ------------------------------------------------------------------ game state
@@ -177,7 +177,8 @@ def track(client, slate, room, n_field, n_sims, seed, dry_run=False):
     if not lus:
         return f"{slate['slate_key']}: no saved lineups"
     latest = lus[0]["created_at"]
-    entries = [l for l in lus if l["created_at"] == latest and l["idx"] in WEIGHTS]
+    copies = entry_plan.weights(slate["slate_key"])
+    entries = [l for l in lus if l["created_at"] == latest and l["idx"] in copies]
     gids = sorted({r["game_id"] for r in board if r.get("game_id")})
     games = {g["game_id"]: g for g in fetch_all(client.table("games").select(
         "game_id,gameday,gametime,away_team,home_team,home_score").in_("game_id", gids), order="game_id")}
@@ -205,7 +206,7 @@ def track(client, slate, room, n_field, n_sims, seed, dry_run=False):
         ids = [board[j]["site_player_id"] for j in ix]
         so_far = sum(live[i][0] for i in ids)
         tot = ours_tot[:, len(ent_rows)]
-        ent_rows.append({"slate_id": sid, "idx": l["idx"], "weight": WEIGHTS[l["idx"]], "live_pts": round(so_far, 2),
+        ent_rows.append({"slate_id": sid, "idx": l["idx"], "weight": copies[l["idx"]], "live_pts": round(so_far, 2),
                          "proj_final": round(float(tot.mean()), 2), "p10": round(float(np.quantile(tot, .1)), 2),
                          "p90": round(float(np.quantile(tot, .9)), 2), "players_left": sum(live[i][1] > 0 for i in ids),
                          "est_pct": round(gr["est_pct"], 4), "est_rank": gr["est_rank"], "p_top1pct": round(gr["p_top1pct"], 4),

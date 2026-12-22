@@ -406,7 +406,7 @@ def test_build_gpp_shadow_out_writes_each_rule_and_grades(db, monkeypatch, tmp_p
     sh = tmp_path / "shadow20.json"
     assert run_main("build_lineups", BASE_GPP + ss + ["--rank", "k3", "--shadow-out", str(sh)], monkeypatch) == 0
     z = json.load(open(sh))
-    assert z["entered"] == "rank_k3" and set(z["rules"]) == {"rank_k3", "q4", "g1.0"}
+    assert z["entered"] == "rank_k3" and set(z["rules"]) == {"rank_k3", "q4", "g1.0", "k3c"}
     assert all(len(v) == 20 and all(len(l) == 9 for l in v) for v in z["rules"].values())
     b = board(db)
     qbs = Counter(next(i for i in l if b[i]["position"] == "QB") for l in z["rule_ids"]["q4"])
@@ -425,7 +425,7 @@ def test_build_gpp_shadow_out_writes_each_rule_and_grades(db, monkeypatch, tmp_p
     out = tmp_path / "grades.csv"
     assert shadow_grade.main(["--shadow", str(sh), "--standings", str(st), "--out", str(out)]) == 0
     rows = list(csv.DictReader(open(out)))
-    assert len(rows) == 3 and sum(int(r["entered"]) for r in rows) == 1 and all(int(r["best_rank"]) >= 1 for r in rows)
+    assert len(rows) == 4 and sum(int(r["entered"]) for r in rows) == 1 and all(int(r["best_rank"]) >= 1 for r in rows)
 
 
 def test_shadow_out_adds_noboom_and_k3_arms(db, monkeypatch, tmp_path):
@@ -437,7 +437,7 @@ def test_shadow_out_adds_noboom_and_k3_arms(db, monkeypatch, tmp_path):
     assert run_main("build_lineups", base + ["--shadow-out", str(a)], monkeypatch) == 0
     assert run_main("build_lineups", base + ["--boom-lift", "0.2", "--shadow-out", str(b)], monkeypatch) == 0
     za, zb = json.load(open(a)), json.load(open(b))
-    assert "noboom" not in za["rules"] and set(zb["rules"]) == {"rank_k3", "q4", "g1.0", "noboom"}
+    assert "noboom" not in za["rules"] and set(zb["rules"]) == {"rank_k3", "q4", "g1.0", "k3c", "noboom"}
     assert len(zb["rule_ids"]["noboom"]) == 20 and all(len(l) == 9 for l in zb["rule_ids"]["noboom"])
     assert sorted(map(sorted, zb["rule_ids"]["noboom"])) == sorted(map(sorted, za["rule_ids"]["rank_k3"]))   # lift off = the plain build
     c = tmp_path / "c.json"
