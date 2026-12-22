@@ -12,7 +12,7 @@ function BRData(recs) {
   var rooms = recs.filter(function (r) { return r.kind === "room"; }).map(function (r) {
     var sv = b64bytes(r.sevens), h = new Uint32Array(sv.length / 4);
     for (var i = 0; i < h.length; i++) h[i] = (sv[4 * i] | (sv[4 * i + 1] << 8) | (sv[4 * i + 2] << 16) | (sv[4 * i + 3] << 24)) >>> 0;
-    return { teams: r.teams, field: r.field, rank: r.rank, line3: u16(r.line3), line01: u16(r.line01), line1: u16(r.line1), sevens: h, field_dup: r.field_dup };
+    return { teams: r.teams, field: r.field, rank: r.rank, line3: u16(r.line3), line01: u16(r.line01), line1: u16(r.line1), sevens: h, field_dup: r.field_dup, plan: r.plan || null };
   });
   return { meta: meta, players: players, rooms: rooms };
 }
@@ -20,6 +20,7 @@ function BREngine(D, room, seed) {
   var P = D.players, n = P.length, S = D.meta.sims, step = D.meta.step, E = D.meta.engine;
   var T = room.teams, R = D.meta.slots.length, BASE = [1, 1, 2, 1], FLEXABLE = [false, true, true, true], NF = 1, NB = 1;
   var pos = P.map(function (p) { return p.pc; }), adp = P.map(function (p) { return p.adp; }), rank = room.rank;
+  var plan = room.plan || null, order0 = plan ? plan.room : adp, noise0 = plan ? plan.noise : E.noise;   // how the other seats draft
   var st = (seed >>> 0) || 1;
   function rnd() { st = (st + 0x6D2B79F5) | 0; var t = Math.imul(st ^ (st >>> 15), 1 | st); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
   function gauss() { var u = 0; while (u === 0) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); }
@@ -67,8 +68,25 @@ function BREngine(D, room, seed) {
     var c = 0; while (lo + c < a.length && a[lo + c] === h) c++;
     return c * D.meta.entries / room.field;
   }
+  /* The room plan (PLAN in jobs/battle_royale_engine.py): starters first, two backs at most, teammates of the
+     quarterback and players he faces moved up, and the highest ceiling left with the last pick. */
+  function planned(cntMe, picks) {
+    var end = picks.length >= R - 1, sc = (end ? plan.last : plan.first).slice(), NO = 1e6, i, qb = -1, held = {};
+    picks.forEach(function (x) { if (pos[x] === 0 && qb < 0) qb = x; if (pos[x] === 2 || pos[x] === 3) held[P[x].t] = 1; });
+    var over = BASE.map(function (b, q) { return Math.max(0, cntMe[q] - b); }), flexUsed = over[1] + over[2] + over[3];
+    for (i = 0; i < n; i++) {
+      var p = pos[i], full = cntMe[p] >= BASE[p];
+      if (qb >= 0) { if (P[i].t === P[qb].t && p >= 2) sc[i] -= plan.pull; if (P[i].t === P[qb].o && p !== 0) sc[i] -= plan.bring; }
+      else if (p === 0 && held[P[i].t]) sc[i] -= plan.pull;
+      if (full && (p === 0 || p === 3)) sc[i] += plan.te_flex;
+      if (cntMe[p] >= plan.cap[p]) sc[i] += NO;
+      if (!end && full && (p === 0 || flexUsed >= NF)) sc[i] += NO;
+    }
+    return sc;
+  }
   /* Our board with stacking pulled up; a second quarterback or tight end waits for the last pick. */
   function pulled(cntMe, picks) {
+    if (plan) return planned(cntMe, picks);
     var sc = rank.slice(), i, qb = picks.filter(function (x) { return pos[x] === 0; })[0];
     if (qb !== undefined) { for (i = 0; i < n; i++) if (P[i].t === P[qb].t && pos[i] !== 0) sc[i] -= E.pull; }
     else {
@@ -83,7 +101,7 @@ function BREngine(D, room, seed) {
   var OUTISH = /^(OUT|O|IR|D|PUP|SUSP|NA|NFI|DND)$/i, skip = P.map(function (p) { return OUTISH.test(p.s || "") || p.pl === 0; });   // the field passes on anyone who is out
   function noisyOrder(avail) {
     var live = [], key = new Float64Array(n);
-    for (var i = 0; i < n; i++) if (avail[i] && !skip[i]) { live.push(i); key[i] = adp[i] + E.noise * (1 + E.adp_sd * adp[i]) * gauss(); }
+    for (var i = 0; i < n; i++) if (avail[i] && !skip[i]) { live.push(i); key[i] = order0[i] + noise0 * (1 + E.adp_sd * order0[i]) * gauss(); }
     return live.sort(function (a, b) { return key[a] - key[b]; });
   }
   function oppPick(order, gone, cs, finalRound) {
@@ -114,7 +132,7 @@ function BREngine(D, room, seed) {
     var counts = countsOf(bySeat), mine = bySeat[seat].filter(function (i) { return i >= 0; }), myN = bySeat[seat].length, last = myN === R - 1;
     var okp = allowed(counts[seat]), el = [], i;
     for (i = 0; i < n; i++) if (avail[i] && okp[pos[i]]) el.push(i);
-    if (E.reach_rounds != null) {                                    /* never far ahead of the default rank */
+    if (E.reach_rounds != null && !plan) {                                    /* never far ahead of the default rank */
       var near = el.filter(function (x) { return adp[x] <= k + 1 + E.reach_rounds * T; });
       if (near.length) el = near;
     }
@@ -122,11 +140,11 @@ function BREngine(D, room, seed) {
     var sc = pulled(counts[seat], mine), byBoard = el.slice().sort(function (a, b) { return sc[a] - sc[b]; });
     if (last) {
       var fin = byBoard.slice(0, 60).map(function (c) { var ro = mine.concat([c]), tw = twins(ro), u = chance(ro, line); return { i: c, u: u / (1 + tw), raw: u, twins: tw }; });
-      fin.sort(function (a, b) { return b.u - a.u; });
+      if (!plan) fin.sort(function (a, b) { return b.u - a.u; });     /* the plan keeps its own order; the chances are for reading */
       return { best: fin[0].i, ranked: fin, last: true };
     }
-    var cand = byBoard.slice(0, nc);
-    el.slice().sort(function (a, b) { return adp[a] - adp[b]; }).slice(0, 3).forEach(function (c) { if (cand.indexOf(c) < 0) cand.push(c); });
+    var cand = byBoard.slice(0, plan ? 8 : nc);
+    if (!plan) el.slice().sort(function (a, b) { return adp[a] - adp[b]; }).slice(0, 3).forEach(function (c) { if (cand.indexOf(c) < 0) cand.push(c); });
     var orders = []; for (var r = 0; r < rolls; r++) orders.push(noisyOrder(avail));
     function play(c, order, then) {
       var gone = new Uint8Array(n), cnt = counts.map(function (x) { return x.slice(); }), me = mine.concat([c]);
@@ -146,6 +164,7 @@ function BREngine(D, room, seed) {
     }
     function avg(c, then) { var tot = 0; orders.forEach(function (o) { tot += chance(play(c, o, then), line); }); return tot / orders.length; }
     var ranked = cand.map(function (c) { return { i: c, u: avg(c, -1) }; });
+    if (plan) return { best: ranked[0].i, ranked: ranked, last: false };
     ranked.sort(function (a, b) { return b.u - a.u; });
     /* A player we like who will still be there next turn: someone else now and him then can beat taking him now. */
     var nPlans = E.plans || 3, top = ranked.slice(0, nPlans + 1);

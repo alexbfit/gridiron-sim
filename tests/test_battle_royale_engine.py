@@ -73,7 +73,7 @@ def test_lab_runs_a_week_and_summarizes(tmp_path):
     pool, adp, contest, field = setup()
     act = pool["X"][:, 7].astype(np.float64)                             # one sim plays the part of the real results
     rows, fld = lab.run_week(pool, adp, act, DK, contest, rooms=150, hero_rooms=12, seed=3)
-    assert len(rows) == 24 and {"Control", "Board", "Quarterback", "Tight end", "Start", "Stacking", "Seventh pick"} == {r["group"] for r in rows.values()}
+    assert len(rows) == 25 and {"Control", "Room plan", "Board", "Quarterback", "Tight end", "Start", "Stacking", "Seventh pick"} == {r["group"] for r in rows.values()}
     ctl = rows["Default rank, exactly"]
     assert 0 <= ctl["pod"] <= 1 and 0 <= ctl["dup"] <= 1 and ctl["a_pts"] is not None
     rows2, _ = lab.run_week(pool, adp, None, DK, contest, rooms=150, hero_rooms=12, seed=4)
@@ -110,6 +110,46 @@ def test_board_data_file(tmp_path):
     recs = json.loads(path.read_text())
     assert recs[0]["kind"] == "meta" and recs[0]["podium"] == 3 and sum(r["kind"] == "player" for r in recs) == len(data["players"])
     assert len(path.read_text().splitlines()) == len(recs) + 2          # one record per line
+
+
+def test_room_plan_keeps_its_rules_and_the_browser_drafts_the_same_way(tmp_path):
+    import json, shutil, subprocess
+    import battle_royale_board as bb
+    pool, adp, contest, field = setup()
+    hero = eng.plan_hero(pool, adp, DK)
+    for seat in range(6):
+        mine = br.draft_rooms(pool, adp, DK, 20, np.random.default_rng(seat), hero={**hero, "seat": seat})[:, seat]
+        pos = pool["pos"][mine]
+        assert ((pos == "RB").sum(1) <= 2).all() and ((pos == "QB").sum(1) == 1).all() and ((pos == "TE").sum(1) >= 1).all()
+        assert ((pos[:, :6] == "QB").sum(1) == 1).all()                # a full starting six before the bench
+    node = shutil.which("node")
+    if not node:
+        return
+    data = bb.build({"slate_key": "DK-2026-13-main"}, pool, adp, contest, field_size=600, pods=(6, 12))
+    assert "plan" in data["rooms"][0] and "plan" not in data["rooms"][1]
+    path = bb.write(data, tmp_path)
+    # one draft: the other seats take the room's order, our seat asks the engine; the same draft in Python must match
+    js = tmp_path / "run.js"
+    js.write_text("""
+const E = require(process.argv[2]), D = E.BRData(JSON.parse(require("fs").readFileSync(process.argv[3], "utf8"))), room = D.rooms[0], out = [];
+for (let seat = 0; seat < 6; seat++) {
+  const eng = E.BREngine(D, room, 5), avail = D.players.map(() => true), by = [[], [], [], [], [], []];
+  for (let k = 0; k < 42; k++) {
+    const s = eng.seatAt(k), ok = eng.allowed(eng.countsOf(by)[s]); let pick = -1;
+    if (s === seat) pick = eng.choose(avail, by, k, seat, { rolls: 1 }).best;
+    else { let b = 1e18; D.players.forEach((p, i) => { if (avail[i] && ok[p.pc] && room.plan.room[i] < b) { b = room.plan.room[i]; pick = i; } }); }
+    avail[pick] = false; by[s].push(pick);
+  }
+  out.push(by[seat].map(i => D.players[i].n));
+}
+console.log(JSON.stringify(out));
+""")
+    root = Path(__file__).resolve().parents[1]
+    got = json.loads(subprocess.run([node, str(js), str(root / "web" / "assets" / "draft-engine.js"), str(path)], check=True, capture_output=True, text=True).stdout)
+    order = eng.plan_boards(pool, adp, DK)[2]
+    for seat in range(6):
+        ro = br.draft_rooms(pool, order, DK, 1, np.random.default_rng(0), noise=0.0, stack_pull=0.0, te_flex=0.0, hero={**hero, "seat": seat})
+        assert got[seat] == [pool["name"][i] for i in ro[0, seat]], seat
 
 
 def test_market_lean_and_reach_limit():
@@ -211,10 +251,11 @@ def test_board_field_skips_players_who_are_out_and_pages_can_mark_one_out():
     orig = br.draft_rooms
     try:
         br.draft_rooms = lambda p, a, *k, **kw: (seen.append(np.asarray(a).copy()), orig(p, a, *k, **kw))[1]
-        bb.build({"slate_key": "DK-2026-13-main"}, pool, adp, contest, field_size=300, pods=(6,))
+        bb.build({"slate_key": "DK-2026-13-main"}, pool, adp, contest, field_size=300, pods=(6, 12))
     finally:
         br.draft_rooms = orig
-    assert seen and seen[0][i] > np.delete(seen[0], i).max()           # last on the field's board
+    assert len(seen) == 2 and all(a[i] > np.delete(a, i).max() for a in seen)   # last on the field's board, plan or not
+    seen = seen[1:]                                                    # 12-person rooms still draft from the default rank
     assert (np.delete(seen[0], i) == np.delete(adp, i)).all()          # nobody else moves
     root = Path(__file__).resolve().parents[1]
     for f in ("web/draft.js", "jobs/battle_royale_board.html"):
