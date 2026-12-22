@@ -26,7 +26,7 @@ removed and props-sized projection error (3 paired draws), the p98 + 35%-cap def
 12 vs 7). Pass --small-slate 4 to bring it back. Explicit --rank / --max-exp win.
 
 Big slates (--big-slate N): rank by projected mean, same .35 cap, on slates of N games or more. ON at 5 since 2026-12-22.
-Replayed on 245 real slates of 5+ games x 8 projection draws with live-like errors (research/ledger-nba.md N78): 20-max
+Replayed on 245 real slates of 5+ games x 8 projection draws with live-like errors (research/ledger-nba.md N90): 20-max
 return per $1 .75 -> .94 (90% CI of the gain +.13 to +.27), top-1% 1.01% -> 1.24%, top-0.1% .18% -> .25%. The p98 stat
 over-rates lineups packed into one game and lineups with weak fill-ins. --big-slate 0 turns it off.
 """
