@@ -815,7 +815,7 @@
 "45464603": {
 "name": "Peyton Watson",
 "team": "CLE",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45464607": {
@@ -1025,7 +1025,7 @@
 "45464740": {
 "name": "Patrick Williams",
 "team": "CHI",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45464744": {
@@ -1109,7 +1109,7 @@
 "45464784": {
 "name": "Robert Williams",
 "team": "POR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45464786": {
@@ -1355,7 +1355,7 @@
 "45464918": {
 "name": "Noa Essengue",
 "team": "CHI",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45464921": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T18:11:05.581845-05:00",
+"checked": "2026-12-23T18:21:01.736093-05:00",
 "source": "dk"
 }

@@ -9,3 +9,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:11 PM Anthony Davis (WAS) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
 - 06:11 PM Tari Eason (HOU) status: 'Q' -> ''
 - 06:11 PM Marcus Smart (HOU) status: 'Q' -> ''
+- 06:21 PM Peyton Watson (CLE) status: 'Q' -> ''
+- 06:21 PM Patrick Williams (CHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 06:21 PM Robert Williams (POR) status: 'Q' -> ''
+- 06:21 PM Noa Essengue (CHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
