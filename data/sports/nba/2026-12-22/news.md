@@ -399,3 +399,11 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 PG: Stephen Curry -> game already locked
     - lineup 16 G: Stephen Curry -> game already locked
     - lineup 17 G: Stephen Curry -> game already locked
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Stephen Curry -> game already locked
+    - lineup 11 PG: Stephen Curry -> game already locked
+    - lineup 12 PG: Stephen Curry -> game already locked
+    - lineup 13 PG: Stephen Curry -> game already locked
+    - lineup 14 PG: Stephen Curry -> game already locked
+    - lineup 16 G: Stephen Curry -> game already locked
+    - lineup 17 G: Stephen Curry -> game already locked
