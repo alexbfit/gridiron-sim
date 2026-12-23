@@ -210,3 +210,14 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-23T02:51Z,nba_lineups,0022600422,GSW,Kristaps Porziņģis,204001,Confirmed,Inactive,0,2026-12-22T21:46:00
 2026-12-23T02:51Z,nba_lineups,0022600422,GSW,De'Anthony Melton,1629001,Confirmed,Inactive,0,2026-12-22T21:46:00
 2026-12-23T02:51Z,nba_lineups,0022600422,GSW,Moses Moody,1630541,Confirmed,Inactive,0,2026-12-22T21:46:00
+2026-12-23T03:01Z,nba_lineups,0022600422,DAL,Caleb Martin,1628997,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,DAL,Zaccharie Risacher,1642258,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,DAL,Cooper Flagg,1642843,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,DAL,Morez Johnson Jr.,1643516,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,DAL,Daniel Gafford,1629655,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,GSW,Brandin Podziemski,1641764,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,GSW,Gui Santos,1630611,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,GSW,Brandon Williams,1630314,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,GSW,Yaxel Lendeborg,1642865,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,GSW,Charles Bassey,1629646,Expected,Active,1,2026-12-22T21:53:45
+2026-12-23T03:01Z,nba_lineups,0022600422,GSW,De'Anthony Melton,1629001,Confirmed,Active,0,2026-12-22T21:53:00
