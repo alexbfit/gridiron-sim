@@ -133,3 +133,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-23T00:11Z,nba_lineups,0022600421,OKC,Ajay Mitchell,1642349,Confirmed,Inactive,0,2026-12-22T19:07:00
 2026-12-23T00:11Z,nba_lineups,0022600421,OKC,Thomas Sorber,1642850,Confirmed,Inactive,0,2026-12-22T19:07:00
 2026-12-23T00:11Z,nba_lineups,0022600421,OKC,Micah Peavy,1642877,Confirmed,Inactive,0,2026-12-22T19:07:00
+2026-12-23T00:12Z,nba_lineups,0022600421,DET,Isaiah Joe,1630198,Expected,Active,1,2026-12-22T19:08:38
+2026-12-23T00:12Z,nba_lineups,0022600421,DET,Duncan Robinson,1629130,Expected,Active,1,2026-12-22T19:08:38
+2026-12-23T00:12Z,nba_lineups,0022600421,DET,Daniss Jenkins,1642450,Expected,Active,1,2026-12-22T19:08:38
+2026-12-23T00:12Z,nba_lineups,0022600421,DET,Ausar Thompson,1641709,Expected,Active,1,2026-12-22T19:08:38
+2026-12-23T00:12Z,nba_lineups,0022600421,DET,John Collins,1628381,Expected,Active,1,2026-12-22T19:08:38
+2026-12-23T00:12Z,nba_lineups,0022600421,OKC,Jared McCain,1642272,Expected,Active,1,2026-12-22T19:08:38
+2026-12-23T00:12Z,nba_lineups,0022600421,OKC,Bennett Stirtz,1642892,Expected,Active,1,2026-12-22T19:08:38
+2026-12-23T00:12Z,nba_lineups,0022600421,OKC,Shai Gilgeous-Alexander,1628983,Expected,Active,1,2026-12-22T19:08:38
+2026-12-23T00:12Z,nba_lineups,0022600421,OKC,Kenrich Williams,1629026,Expected,Active,1,2026-12-22T19:08:38
+2026-12-23T00:12Z,nba_lineups,0022600421,OKC,Isaiah Hartenstein,1628392,Expected,Active,1,2026-12-22T19:08:38
