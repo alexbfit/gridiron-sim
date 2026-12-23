@@ -152,6 +152,28 @@ console.log(JSON.stringify(out));
         assert got[seat] == [pool["name"][i] for i in ro[0, seat]], seat
 
 
+def test_a_thin_slate_drops_only_the_rooms_it_cannot_fill():
+    import battle_royale_board as bb
+    pool, adp, contest, field = setup()
+    orig, notes = br.draft_rooms, []
+    def thin(p, a, fmt, *k, **kw):                                     # week 16 of 2026: 8 games could not fill 12-person rooms
+        if fmt.teams >= limit:
+            raise SystemExit("draft ran out of players")
+        return orig(p, a, fmt, *k, **kw)
+    try:
+        br.draft_rooms, limit = thin, 12
+        data = bb.build({"slate_key": "DK-2026-16-main"}, pool, adp, contest, field_size=300, pods=(6, 12), log=notes.append)
+        assert [r["teams"] for r in data["rooms"]] == [6] and any("12-person rooms left out" in n for n in notes)
+        limit = 2
+        try:
+            bb.build({"slate_key": "DK-2026-16-main"}, pool, adp, contest, field_size=300, pods=(6, 12))
+            assert False, "no room size left must stop the build"
+        except SystemExit:
+            pass
+    finally:
+        br.draft_rooms = orig
+
+
 def test_market_lean_and_reach_limit():
     pool, adp, contest, field = setup()
     mk = eng.market_points(pool, adp)

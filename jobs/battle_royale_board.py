@@ -146,9 +146,13 @@ def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=
     for T in pods:
         fmt = br.Format(T, br.FORMATS["dk"]["slots"], "dk")
         plan = eng.plan_boards(pool, adp, fmt) if _plan_on() and T in eng.PLAN["pods"] else None
-        ro = br.draft_rooms(pool, fadp if plan is None else plan[2], fmt, int(np.ceil(field_size / T)), np.random.default_rng(seed + T),
-                            noise=eng.FIELD["noise"] if plan is None else eng.PLAN["room_noise"],
-                            stack_pull=eng.FIELD["stack_pull"] if plan is None else eng.PLAN["room_pull"])
+        try:
+            ro = br.draft_rooms(pool, fadp if plan is None else plan[2], fmt, int(np.ceil(field_size / T)), np.random.default_rng(seed + T),
+                                noise=eng.FIELD["noise"] if plan is None else eng.PLAN["room_noise"],
+                                stack_pull=eng.FIELD["stack_pull"] if plan is None else eng.PLAN["room_pull"])
+        except SystemExit as e:                                        # a small slate can be too thin for the biggest rooms: keep the rest
+            log(f"  {T}-person rooms left out: {e}")
+            continue
         field = br.field_report(pool, ro, fmt, contest)
         flat = np.sort(local[ro.reshape(-1, fmt.rounds)], axis=1)
         flat = flat[(flat >= 0).all(1)].astype(np.uint16)
@@ -162,6 +166,8 @@ def build(slate, pool, adp, contest, field_size=12000, seed=7, pods=PODS, snake=
                                      "noise": eng.PLAN["room_noise"], "pull": eng.PLAN["pull"], "bring": eng.PLAN["bring"],
                                      "te_flex": eng.PLAN["te_flex"], "cap": [eng.PLAN["cap"].get(p, 99) for p in eng.POS]}
         log(f"  {T}-person rooms: {ro.shape[0] * T:,} field rosters, {100 * field['dup']['share']:.1f}% duplicated")
+    if not rooms_out:
+        raise SystemExit("the slate is too thin for every room size")
     meta = {"slate": slate["slate_key"], "made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "sims": int(S),
             "step": STEP, "contest": contest["name"], "entries": contest["entries"], "podium": br.PODIUM, "slots": fmt.slots,
             "engine": {"h": 5.0, "pull": 4.0, "noise": eng.FIELD["noise"], "adp_sd": eng.ADP_SD, "te_flex": br.TE_FLEX_PENALTY, "tie": 0.97,
