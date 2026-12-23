@@ -449,3 +449,15 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
     - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
     - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+- 01:15 AM Stephen Curry (GSW) status: 'OUT' -> ''
+- 01:15 AM Kyrie Irving (DAL) status: 'OUT' -> ''
+- 01:15 AM PJ Washington (DAL) status: 'OUT' -> ''
+- 01:15 AM Jimmy Butler (GSW) status: 'OUT' -> ''
+- 01:15 AM De'Anthony Melton (GSW) status: 'OUT' -> ''
+- 01:15 AM Draymond Green (GSW) status: 'OUT' -> ''
+- 01:15 AM Al Horford (GSW) status: 'OUT' -> ''
+- 01:15 AM Jett Howard (DAL) status: 'OUT' -> ''
+- 01:15 AM Kristaps Porzingis (GSW) status: 'OUT' -> ''
+- 01:15 AM Moses Moody (GSW) status: 'OUT' -> ''
+- 01:15 AM Tarik Biberovic (DAL) status: 'OUT' -> ''
+- 01:15 AM Dereck Lively II (DAL) status: 'OUT' -> ''

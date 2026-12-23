@@ -35,7 +35,7 @@
 "45433367": {
 "name": "Stephen Curry",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433370": {
@@ -71,7 +71,7 @@
 "45433385": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433388": {
@@ -143,7 +143,7 @@
 "45433423": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433427": {
@@ -161,7 +161,7 @@
 "45433434": {
 "name": "Jimmy Butler",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433437": {
@@ -179,7 +179,7 @@
 "45433445": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433449": {
@@ -239,7 +239,7 @@
 "45433478": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433482": {
@@ -335,7 +335,7 @@
 "45433538": {
 "name": "Al Horford",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433545": {
@@ -551,7 +551,7 @@
 "45433663": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433666": {
@@ -605,13 +605,13 @@
 "45433690": {
 "name": "Kristaps Porzingis",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433692": {
 "name": "Moses Moody",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433695": {
@@ -629,13 +629,13 @@
 "45433700": {
 "name": "Tarik Biberovic",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433703": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433705": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-22T23:21:00.137289-05:00",
+"checked": "2026-12-23T01:15:28.857188-05:00",
 "source": "dk"
 }
