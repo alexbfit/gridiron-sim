@@ -1,0 +1,18 @@
+{
+ "kind": "props",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "loose_match",
+   "msg": "Alexandre Sarr <- props name 'alex sarr' (not exact; team checked by kalshi)"
+  }
+ ],
+ "info": [
+  {
+   "code": "no_props_out",
+   "msg": "Bones Hyland ($6300, MIN) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  }
+ ]
+}

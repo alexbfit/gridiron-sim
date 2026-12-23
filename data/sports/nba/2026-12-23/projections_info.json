@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-23",
+ "games": 11,
+ "sources": [
+  "odds api 11 games / 66 credits (147 players)",
+  "kalshi (135 players)"
+ ],
+ "odds_api": {
+  "events": 11,
+  "credits": 66,
+  "remaining": "5213",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (353 players available)",
+ "players": 261,
+ "full": 0,
+ "partial": 147,
+ "fallback": 114,
+ "dk_rows": 386,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "LeBron James",
+  "Ja Morant",
+  "Zion Williamson",
+  "Bones Hyland",
+  "Jabari Smith Jr.",
+  "Jakob Poeltl",
+  "Terrence Shannon Jr.",
+  "Moussa Diabate"
+ ],
+ "with_minutes": 260,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 1
+ },
+ "dd_check": {
+  "n": 112,
+  "mean_abs_diff": 0.022
+ }
+}
