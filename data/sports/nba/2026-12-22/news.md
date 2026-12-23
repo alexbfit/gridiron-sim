@@ -342,3 +342,18 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
     - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
     - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+- 09:51 PM Scottie Barnes (TOR) status: 'OUT' -> ''
+- 09:51 PM Kawhi Leonard (TOR) status: 'OUT' -> ''
+- 09:51 PM Jakob Poeltl (TOR) status: 'OUT' -> ''
+- 09:51 PM Tristan Vukcevic (WAS) status: 'OUT' -> ''
+- 09:51 PM Trayce Jackson-Davis (TOR) status: 'OUT' -> ''
+- 09:51 PM Justin Champagnie (WAS) status: 'OUT' -> ''
+- 09:51 PM Jamir Watkins (WAS) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 11 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 12 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 13 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)

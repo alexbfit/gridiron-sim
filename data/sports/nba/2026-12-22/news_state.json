@@ -17,7 +17,7 @@
 "45433355": {
 "name": "Scottie Barnes",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433360": {
@@ -47,7 +47,7 @@
 "45433373": {
 "name": "Kawhi Leonard",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433376": {
@@ -131,7 +131,7 @@
 "45433418": {
 "name": "Jakob Poeltl",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433420": {
@@ -323,7 +323,7 @@
 "45433536": {
 "name": "Tristan Vukcevic",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433542": {
@@ -497,7 +497,7 @@
 "45433633": {
 "name": "Trayce Jackson-Davis",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433635": {
@@ -569,7 +569,7 @@
 "45433672": {
 "name": "Justin Champagnie",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433675": {
@@ -599,7 +599,7 @@
 "45433687": {
 "name": "Jamir Watkins",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433690": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-22T21:41:03.019913-05:00",
+"checked": "2026-12-22T21:51:07.805624-05:00",
 "source": "dk"
 }
