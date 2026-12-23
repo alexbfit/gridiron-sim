@@ -13,3 +13,14 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:21 PM Patrick Williams (CHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
 - 06:21 PM Robert Williams (POR) status: 'Q' -> ''
 - 06:21 PM Noa Essengue (CHI) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 06:31 PM Donovan Mitchell (CLE) starting: '' -> 'Starter'
+- 06:31 PM Trae Young (WAS) starting: '' -> 'Starter'
+- 06:31 PM James Harden (CLE) starting: '' -> 'Starter'
+- 06:31 PM AJ Dybantsa (WAS) starting: '' -> 'Starter'
+- 06:31 PM Kyshawn George (WAS) starting: '' -> 'Starter'
+- 06:31 PM Evan Mobley (CLE) starting: '' -> 'Starter'
+- 06:31 PM Jarrett Allen (CLE) starting: '' -> 'Starter'
+- 06:31 PM Neemias Queta (BOS) status: 'Q' -> ''
+- 06:31 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
+- 06:31 PM Sam Merrill (CLE) starting: '' -> 'Starter'
+- 06:31 PM Bilal Coulibaly (WAS) starting: '' -> 'Starter'

@@ -84,7 +84,7 @@
 "name": "Donovan Mitchell",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464186": {
 "name": "Jalen Brunson",
@@ -174,7 +174,7 @@
 "name": "Trae Young",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464233": {
 "name": "Ty Jerome",
@@ -204,13 +204,13 @@
 "name": "James Harden",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464248": {
 "name": "AJ Dybantsa",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464252": {
 "name": "Paul George",
@@ -276,7 +276,7 @@
 "name": "Kyshawn George",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464292": {
 "name": "Josh Giddey",
@@ -330,7 +330,7 @@
 "name": "Evan Mobley",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464325": {
 "name": "Donovan Clingan",
@@ -468,7 +468,7 @@
 "name": "Jarrett Allen",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464402": {
 "name": "De'Aaron Fox",
@@ -641,7 +641,7 @@
 "45464500": {
 "name": "Neemias Queta",
 "team": "BOS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45464502": {
@@ -720,7 +720,7 @@
 "name": "Alexandre Sarr",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464551": {
 "name": "Tristan da Silva",
@@ -960,7 +960,7 @@
 "name": "Sam Merrill",
 "team": "CLE",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464703": {
 "name": "Javon Small",
@@ -1422,7 +1422,7 @@
 "name": "Bilal Coulibaly",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464963": {
 "name": "Jordan Walsh",
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T18:21:01.736093-05:00",
+"checked": "2026-12-23T18:31:03.170459-05:00",
 "source": "dk"
 }
