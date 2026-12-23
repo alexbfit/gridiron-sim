@@ -215,7 +215,7 @@
 "45433463": {
 "name": "Naji Marshall",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45433467": {
@@ -317,7 +317,7 @@
 "45433532": {
 "name": "Sergio de Larrea",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45433536": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-22T20:50:59.447667-05:00",
+"checked": "2026-12-22T21:01:09.717412-05:00",
 "source": "dk"
 }
