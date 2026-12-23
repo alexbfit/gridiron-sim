@@ -1,0 +1,23 @@
+name,team,pos,salary,cpt_salary,proj,source
+Cooper Flagg,DAL,PG/SF,13400,20100,58.9,props_partial
+Yaxel Lendeborg,GSW,PF,10200,15300,41.26,props_partial
+Brandin Podziemski,GSW,PG/SG,8600,12900,35.17,props_partial
+Charles Bassey,GSW,C,6600,9900,28.68,props_partial
+Daniel Gafford,DAL,C,8200,12300,27.74,props_partial
+Gui Santos,GSW,SF,4800,7200,24.57,props_partial
+Brandon Williams,GSW,PG,3600,5400,23.77,props_partial
+Morez Johnson,DAL,PF/C,4600,6900,23.3,props_partial
+Naji Marshall,DAL,SF/PF,5800,8700,21.96,props_partial
+Santi Aldama,DAL,PF/C,5000,7500,21.93,props_partial
+Zaccharie Risacher,DAL,SG/SF,5200,7800,21.78,props_partial
+Caleb Martin,DAL,SG,4400,6600,19.14,props_partial
+Gary Payton II,GSW,SG/SF,4200,6300,16.29,fallback +9% min
+Walter Clayton Jr.,DAL,PG,3200,4800,12.43,fallback
+Will Richard,GSW,SG/SF,3000,4500,10.94,fallback +9% min
+Georges Niang,GSW,SF/PF,2800,4200,10.59,fallback +11% min
+Moussa Cisse,DAL,C,2200,3300,6.63,fallback
+L.J. Cryer,GSW,PG,1600,2400,6.48,fallback +9% min
+Max Christie,DAL,SG/SF,2600,3900,6.38,fallback
+Malevy Leons,GSW,SF/PF,1400,2100,2.85,fallback
+Graham Ike,GSW,C,1000,1500,2.78,fallback
+Marcus Sasser,DAL,PG,2000,3000,2.73,fallback

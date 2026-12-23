@@ -1,0 +1,24 @@
+name,team,opp,pos,salary,proj,p25,p50,p75,p85,p95,p99,p_dd,p_td,pts,reb,ast,fg3,stl,blk,tov,n_markets,source,minutes
+Cooper Flagg,DAL,GS,PG/SF,13400,58.9,48.25,58.0,68.5,74.75,85.25,98.5,0.538,0.119,29.82,7.26,9.06,1.76,2.05,0.98,3.28,7,props_partial,37.3
+Yaxel Lendeborg,GS,DAL,PF,10200,41.26,32.25,40.25,49.0,54.25,63.26,74.5,0.293,0.026,20.36,7.32,5.0,1.96,0.95,0.89,1.83,7,props_partial,32.2
+Brandin Podziemski,GS,DAL,PG/SG,8600,35.17,27.0,34.0,42.0,46.79,55.5,66.25,0.156,0.012,17.26,5.22,5.12,2.78,1.14,0.35,1.9,6,props_partial,34.4
+Charles Bassey,GS,DAL,C,6600,28.68,21.25,27.5,35.0,39.25,47.0,56.25,0.28,0.001,11.73,8.77,1.83,0.35,0.47,1.14,1.17,5,props_partial,21.8
+Daniel Gafford,DAL,GS,C,8200,27.74,20.5,26.75,34.0,38.25,46.0,55.5,0.158,0.001,11.77,6.82,1.77,0.36,1.02,1.42,1.18,7,props_partial,26.9
+Gui Santos,GS,DAL,SF,4800,24.57,18.0,23.75,30.25,34.25,41.5,49.75,0.051,0.001,11.46,4.4,3.18,1.38,0.91,0.4,1.03,6,props_partial,21.9
+Brandon Williams,GS,DAL,PG,3600,23.77,17.25,22.75,29.25,33.0,40.0,48.5,0.025,0.001,13.57,2.71,3.34,0.99,0.75,0.27,1.49,3,props_partial,16.0
+Morez Johnson,DAL,GS,PF/C,4600,23.3,16.75,22.25,28.75,32.75,39.75,48.25,0.118,0.001,10.46,6.37,2.15,0.46,0.47,0.37,0.94,5,props_partial,21.0
+Naji Marshall,DAL,GS,SF/PF,5800,21.96,15.5,21.0,27.25,31.0,37.75,45.75,0.015,0.0,11.63,2.67,2.56,1.0,1.18,0.41,1.05,6,props_partial,21.2
+Santi Aldama,DAL,GS,PF/C,5000,21.93,15.5,21.0,27.25,30.75,37.75,46.0,0.053,0.0,11.12,4.77,1.85,1.45,0.5,0.39,1.0,5,props_partial,19.3
+Zaccharie Risacher,DAL,GS,SG/SF,5200,21.78,15.5,21.0,27.0,30.75,37.25,45.0,0.042,0.0,11.77,4.39,1.2,1.47,1.09,0.24,1.29,6,props_partial,24.6
+Caleb Martin,DAL,GS,SG,4400,19.14,13.25,18.25,24.0,27.5,34.0,42.75,0.017,0.0,7.49,3.55,2.85,1.34,1.21,0.15,0.82,6,props_partial,24.5
+Al Horford,GS,DAL,PF/C,3800,15.38,,,,,,,,,,,,,,,,0,fallback,16.2
+Gary Payton II,GS,DAL,SG/SF,4200,14.99,,,,,,,,,,,,,,,,0,fallback,15.8
+Walter Clayton Jr.,DAL,GS,PG,3200,12.43,,,,,,,,,,,,,,,,0,fallback,13.5
+Will Richard,GS,DAL,SG/SF,3000,10.05,,,,,,,,,,,,,,,,0,fallback,15.4
+Georges Niang,GS,DAL,SF/PF,2800,9.55,,,,,,,,,,,,,,,,0,fallback,17.6
+Moussa Cisse,DAL,GS,C,2200,6.63,,,,,,,,,,,,,,,,0,fallback,6.0
+Max Christie,DAL,GS,SG/SF,2600,6.38,,,,,,,,,,,,,,,,0,fallback,13.3
+L.J. Cryer,GS,DAL,PG,1600,5.94,,,,,,,,,,,,,,,,0,fallback,14.8
+Malevy Leons,GS,DAL,SF/PF,1400,2.85,,,,,,,,,,,,,,,,0,fallback,6.0
+Graham Ike,GS,DAL,C,1000,2.78,,,,,,,,,,,,,,,,0,fallback,6.7
+Marcus Sasser,DAL,GS,PG,2000,2.73,,,,,,,,,,,,,,,,0,fallback,7.7
