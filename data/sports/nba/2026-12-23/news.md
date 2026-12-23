@@ -6,3 +6,6 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 05:41 PM Rayan Rupert (PHI) status: 'Q' -> ''
 - 05:51 PM Jalen Brunson (NYK) status: 'Q' -> ''
 - 05:51 PM **NEAR-LOCK REBUILD** ready: 20 of 20 lineups changed -> lock/lineups.csv (top moves: Jared McCain -7, Karl-Anthony Towns -7, OG Anunoby -7, Saddiq Bey +6, Isaiah Hartenstein +5)
+- 06:11 PM Anthony Davis (WAS) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
+- 06:11 PM Tari Eason (HOU) status: 'Q' -> ''
+- 06:11 PM Marcus Smart (HOU) status: 'Q' -> ''

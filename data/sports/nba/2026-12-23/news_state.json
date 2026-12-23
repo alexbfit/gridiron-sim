@@ -41,7 +41,7 @@
 "45464161": {
 "name": "Anthony Davis",
 "team": "WAS",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45464165": {
@@ -683,7 +683,7 @@
 "45464525": {
 "name": "Tari Eason",
 "team": "HOU",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45464529": {
@@ -1151,7 +1151,7 @@
 "45464802": {
 "name": "Marcus Smart",
 "team": "HOU",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45464806": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T18:01:07.001824-05:00",
+"checked": "2026-12-23T18:11:05.581845-05:00",
 "source": "dk"
 }
