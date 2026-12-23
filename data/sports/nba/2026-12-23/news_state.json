@@ -887,7 +887,7 @@
 "45464652": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45464656": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T18:41:16.951146-05:00",
+"checked": "2026-12-23T18:51:04.172153-05:00",
 "source": "dk"
 }

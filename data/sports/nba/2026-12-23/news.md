@@ -45,3 +45,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:41 PM Duncan Robinson (DET) starting: '' -> 'Starter'
 - 06:41 PM Luguentz Dort (ATL) starting: '' -> 'Starter'
 - 06:41 PM Ryan Kalkbrenner (CHA) starting: '' -> 'Starter'
+- 06:51 PM Jamison Battle (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
