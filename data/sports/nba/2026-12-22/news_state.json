@@ -29,7 +29,7 @@
 "45433364": {
 "name": "Cade Cunningham",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433367": {
@@ -119,7 +119,7 @@
 "45433411": {
 "name": "Ajay Mitchell",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433414": {
@@ -137,7 +137,7 @@
 "45433420": {
 "name": "Chet Holmgren",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433423": {
@@ -155,7 +155,7 @@
 "45433432": {
 "name": "Jalen Duren",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433434": {
@@ -203,7 +203,7 @@
 "45433457": {
 "name": "Alex Caruso",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433461": {
@@ -305,7 +305,7 @@
 "45433523": {
 "name": "Jaylin Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433527": {
@@ -575,19 +575,19 @@
 "45433675": {
 "name": "Jalen Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433678": {
 "name": "Cason Wallace",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433681": {
 "name": "Taurean Prince",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433684": {
@@ -617,7 +617,7 @@
 "45433695": {
 "name": "Thomas Sorber",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45433697": {
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-22T22:41:02.498910-05:00",
+"checked": "2026-12-22T22:50:56.866298-05:00",
 "source": "dk"
 }

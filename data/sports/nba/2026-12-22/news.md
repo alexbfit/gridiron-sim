@@ -407,3 +407,21 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 PG: Stephen Curry -> game already locked
     - lineup 16 G: Stephen Curry -> game already locked
     - lineup 17 G: Stephen Curry -> game already locked
+- 10:50 PM Cade Cunningham (DET) status: 'OUT' -> ''
+- 10:50 PM Ajay Mitchell (OKC) status: 'OUT' -> ''
+- 10:50 PM Chet Holmgren (OKC) status: 'OUT' -> ''
+- 10:50 PM Jalen Duren (DET) status: 'OUT' -> ''
+- 10:50 PM Alex Caruso (OKC) status: 'OUT' -> ''
+- 10:50 PM Jaylin Williams (OKC) status: 'OUT' -> ''
+- 10:50 PM Jalen Williams (OKC) status: 'OUT' -> ''
+- 10:50 PM Cason Wallace (OKC) status: 'OUT' -> ''
+- 10:50 PM Taurean Prince (DET) status: 'OUT' -> ''
+- 10:50 PM Thomas Sorber (OKC) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 11 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 12 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 13 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
