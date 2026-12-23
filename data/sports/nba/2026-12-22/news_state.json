@@ -6,7 +6,7 @@
 "name": "Cooper Flagg",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433352": {
 "name": "Shai Gilgeous-Alexander",
@@ -42,7 +42,7 @@
 "name": "Yaxel Lendeborg",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433373": {
 "name": "Kawhi Leonard",
@@ -96,7 +96,7 @@
 "name": "Brandin Podziemski",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433403": {
 "name": "Aday Mara",
@@ -108,7 +108,7 @@
 "name": "Daniel Gafford",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433409": {
 "name": "Isaiah Hartenstein",
@@ -192,7 +192,7 @@
 "name": "Charles Bassey",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433453": {
 "name": "Alexandre Sarr",
@@ -252,7 +252,7 @@
 "name": "Zaccharie Risacher",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433492": {
 "name": "Santi Aldama",
@@ -270,7 +270,7 @@
 "name": "Gui Santos",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433504": {
 "name": "Kevin Huerter",
@@ -294,13 +294,13 @@
 "name": "Morez Johnson",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433520": {
 "name": "Caleb Martin",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433523": {
 "name": "Jaylin Williams",
@@ -510,7 +510,7 @@
 "name": "Malevy Leons",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433642": {
 "name": "Josh Dix",
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-22T22:11:20.111821-05:00",
+"checked": "2026-12-22T22:21:05.840304-05:00",
 "source": "dk"
 }

@@ -373,3 +373,21 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
     - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
     - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+- 10:21 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 10:21 PM Yaxel Lendeborg (GSW) starting: '' -> 'Starter'
+- 10:21 PM Brandin Podziemski (GSW) starting: '' -> 'Starter'
+- 10:21 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 10:21 PM Charles Bassey (GSW) starting: '' -> 'Starter'
+- 10:21 PM Zaccharie Risacher (DAL) starting: '' -> 'Starter'
+- 10:21 PM Gui Santos (GSW) starting: '' -> 'Starter'
+- 10:21 PM Morez Johnson (DAL) starting: '' -> 'Starter'
+- 10:21 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+- 10:21 PM Malevy Leons (GSW) starting: '' -> 'Starter'
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 11 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 12 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 13 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
