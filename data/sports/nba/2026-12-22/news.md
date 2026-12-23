@@ -190,3 +190,11 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 PG: Stephen Curry -> Daniss Jenkins ($5900, proj 30.2)
     - lineup 16 G: Stephen Curry -> Brandin Podziemski ($6700, proj 31.8)
     - lineup 17 G: Stephen Curry -> Daniss Jenkins ($5900, proj 30.2)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Stephen Curry -> Brandin Podziemski ($6700, proj 31.8)
+    - lineup 11 PG: Stephen Curry -> Brandin Podziemski ($6700, proj 31.8)
+    - lineup 12 PG: Stephen Curry -> Brandin Podziemski ($6700, proj 31.8)
+    - lineup 13 PG: Stephen Curry -> Brandin Podziemski ($6700, proj 31.8)
+    - lineup 14 PG: Stephen Curry -> Daniss Jenkins ($5900, proj 30.2)
+    - lineup 16 G: Stephen Curry -> Brandin Podziemski ($6700, proj 31.8)
+    - lineup 17 G: Stephen Curry -> Daniss Jenkins ($5900, proj 30.2)
