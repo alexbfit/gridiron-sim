@@ -1,14 +1,12 @@
 # NBA 2026-12-22 - props projections + 20 DK lineups
 
-- DK file: `DKSalaries_NBA_2026-12-22.csv` (107 rows, 3 games)
-- Sources: odds api 3 games / 18 credits (41 players), kalshi (39 players)
-- Projected: 70 players (0 full props, 42 partial, 28 fallback)
+- DK file: `DKSalaries_NBA_2026-12-22.csv` (72 rows, 2 games)
+- Sources: odds api 2 games / 12 credits (28 players), kalshi (26 players)
+- Projected: 46 players (0 full props, 29 partial, 17 fallback)
 - Builder: rank p98, game stack 3, max exposure 0.35, min uniq 3, 5000 sims, game-context correlation x0.0, ownership tie-break off
 
-## Projection guard: 0 props lines quarantined, 1 flags
+## Projection guard: 0 props lines quarantined, 0 flags
 
-## Flags (check before lock, nothing changed)
-- [loose_match] Alexandre Sarr <- props name 'alex sarr' (not exact; team checked by kalshi)
 ## Info
 - [book_unmatched] sportsbook line for 'ron holland' (DET@OKC) matched no DK player - a DK player has the same initial + last name
 
@@ -16,53 +14,53 @@
 
 | game | home spread | total |
 |---|---|---|
-| TOR@WAS | -1.0 | 221.0 |
-| DET@OKC | -1.25 | 218.5 |
-| DAL@GSW | 2.0 | 222.0 |
+| TOR@WAS | -4.0 | 218.5 |
+| DET@OKC | -1.0 | 217.5 |
+| DAL@GSW | 3.0 | 221.5 |
 
-- Double-double check vs Kalshi: 33 players, mean |dP| 0.019
+- Double-double check vs Kalshi: 26 players, mean |dP| 0.017
 
 ## Top projections
 
 | player | team | pos | salary | proj | p85 | p99 | P(DD) | value |
 |---|---|---|---|---|---|---|---|---|
-| Cooper Flagg | DAL | PG/SF/F/G/UTIL | 11100 | 58.1 | 73.75 | 97.5 | 0.548 | 5.23 |
-| Shai Gilgeous-Alexander | OKC | PG/G/UTIL | 10400 | 48.2 | 61.5 | 82.25 | 0.124 | 4.63 |
-| Anthony Davis | WAS | PF/C/F/UTIL | 9700 | 47.4 | 60.75 | 81.0 | 0.631 | 4.88 |
-| Yaxel Lendeborg | GS | PF/F/UTIL | 8200 | 41.3 | 54.25 | 75.25 | 0.285 | 5.04 |
-| RJ Barrett | TOR | SF/F/UTIL | 8000 | 41.0 | 53.75 | 73.25 | 0.233 | 5.12 |
-| Immanuel Quickley | TOR | PG/G/UTIL | 7800 | 38.1 | 50.5 | 69.75 | 0.256 | 4.88 |
-| Ausar Thompson | DET | SF/PF/F/UTIL | 7100 | 36.4 | 49.0 | 69.0 | 0.292 | 5.13 |
-| Trae Young | WAS | PG/G/UTIL | 7500 | 35.5 | 47.25 | 65.0 | 0.325 | 4.73 |
-| Brandin Podziemski | GS | PG/SG/G/UTIL | 6700 | 35.0 | 46.75 | 66.25 | 0.155 | 5.23 |
-| AJ Dybantsa | WAS | SF/PF/F/UTIL | 7300 | 34.5 | 46.25 | 64.25 | 0.243 | 4.73 |
-| Isaiah Hartenstein | OKC | C/UTIL | 6300 | 32.9 | 44.5 | 62.75 | 0.295 | 5.23 |
-| Kyshawn George | WAS | SG/G/UTIL | 7000 | 31.6 | 42.75 | 60.75 | 0.09 | 4.52 |
-| Collin Murray-Boyles | TOR | PF/C/F/UTIL | 5400 | 31.0 | 42.25 | 60.25 | 0.149 | 5.74 |
-| Aday Mara | OKC | PF/C/F/UTIL | 6500 | 30.4 | 41.5 | 58.5 | 0.262 | 4.68 |
-| Daniss Jenkins | DET | PG/SG/G/UTIL | 5900 | 30.1 | 40.75 | 58.5 | 0.076 | 5.10 |
+| Cooper Flagg | DAL | PG/SF/F/G/UTIL | 11100 | 58.5 | 74.25 | 97.75 | 0.541 | 5.27 |
+| Shai Gilgeous-Alexander | OKC | PG/G/UTIL | 10400 | 49.3 | 62.75 | 83.75 | 0.129 | 4.74 |
+| Yaxel Lendeborg | GS | PF/F/UTIL | 8200 | 41.3 | 54.25 | 75.25 | 0.288 | 5.04 |
+| Ausar Thompson | DET | SF/PF/F/UTIL | 7100 | 36.5 | 49.25 | 69.75 | 0.3 | 5.14 |
+| Brandin Podziemski | GS | PG/SG/G/UTIL | 6700 | 35.0 | 46.75 | 65.5 | 0.149 | 5.22 |
+| Isaiah Hartenstein | OKC | C/UTIL | 6300 | 33.3 | 45.0 | 63.25 | 0.302 | 5.28 |
+| Aday Mara | OKC | PF/C/F/UTIL | 6500 | 31.0 | 42.25 | 59.5 | 0.273 | 4.77 |
+| Daniss Jenkins | DET | PG/SG/G/UTIL | 5900 | 30.9 | 41.75 | 59.0 | 0.08 | 5.24 |
+| Daniel Gafford | DAL | C/UTIL | 6400 | 27.5 | 38.0 | 54.0 | 0.159 | 4.30 |
+| Charles Bassey | GS | C/UTIL | 5100 | 26.7 | 37.0 | 53.25 | 0.245 | 5.23 |
+| Isaiah Joe | DET | SG/SF/F/G/UTIL | 5700 | 25.9 | 35.75 | 51.25 | 0.02 | 4.54 |
+| Jared McCain | OKC | PG/SG/G/UTIL | 5300 | 25.5 | 34.75 | 50.75 | 0.012 | 4.80 |
+| John Collins | DET | PF/C/F/UTIL | 5100 | 25.2 | 34.75 | 50.75 | 0.105 | 4.94 |
+| Gui Santos | GS | SF/F/UTIL | 4300 | 23.9 | 33.25 | 50.25 | 0.051 | 5.56 |
+| Brandon Williams | GS | PG/G/UTIL | 3600 | 23.5 | 32.75 | 48.5 | 0.022 | 6.54 |
 
 ## Lineups
 
 ```
-#1   $50000  mean  265.7  p90  314.0  p98  363.7  own  309%  PG: Cooper Flagg | SG: Brandin Podziemski | SF: Ja'Kobe Walter | PF: Yaxel Lendeborg | C: Collin Murray-Boyles | G: Jamal Shead | F: Gui Santos | UTIL: Charles Bassey
-#2   $50000  mean  264.3  p90  312.9  p98  362.1  own  287%  PG: Cooper Flagg | SG: Caleb Martin | SF: Gui Santos | PF: Yaxel Lendeborg | C: Collin Murray-Boyles | G: Immanuel Quickley | F: Morez Johnson | UTIL: Charles Bassey
-#3   $49900  mean  262.6  p90  309.3  p98  362.1  own  263%  PG: Cooper Flagg | SG: Brandin Podziemski | SF: Gui Santos | PF: Anthony Davis | C: Charles Bassey | G: Caleb Martin | F: Morez Johnson | UTIL: Paul Reed
-#4   $50000  mean  264.5  p90  312.3  p98  360.6  own  295%  PG: Cooper Flagg | SG: Brandin Podziemski | SF: Gui Santos | PF: Yaxel Lendeborg | C: Collin Murray-Boyles | G: Jared McCain | F: Morez Johnson | UTIL: Paul Reed
-#5   $50000  mean  262.3  p90  308.3  p98  359.1  own  276%  PG: Cooper Flagg | SG: Brandin Podziemski | SF: Gui Santos | PF: Yaxel Lendeborg | C: Isaiah Hartenstein | G: Brandon Williams | F: Collin Murray-Boyles | UTIL: Santi Aldama
-#6   $49900  mean  262.8  p90  308.5  p98  358.5  own  260%  PG: Cooper Flagg | SG: Brandin Podziemski | SF: Allen Graves | PF: Yaxel Lendeborg | C: Isaiah Hartenstein | G: Caleb Martin | F: Collin Murray-Boyles | UTIL: Morez Johnson
-#7   $50000  mean  266.4  p90  314.8  p98  358.1  own  305%  PG: Cooper Flagg | SG: Brandin Podziemski | SF: Gui Santos | PF: Ausar Thompson | C: Isaiah Hartenstein | G: Caleb Martin | F: Collin Murray-Boyles | UTIL: Charles Bassey
-#8   $50000  mean  262.0  p90  308.5  p98  345.4  own  255%  PG: Immanuel Quickley | SG: Brandin Podziemski | SF: RJ Barrett | PF: Ausar Thompson | C: Isaiah Hartenstein | G: Jamal Shead | F: Collin Murray-Boyles | UTIL: Morez Johnson
-#9   $50000  mean  259.4  p90  303.8  p98  335.9  own  233%  PG: Immanuel Quickley | SG: Daniss Jenkins | SF: RJ Barrett | PF: Yaxel Lendeborg | C: Morez Johnson | G: Jamal Shead | F: Ausar Thompson | UTIL: Gui Santos
-#10  $49800  mean  257.1  p90  301.6  p98  334.9  own  221%  PG: Daniss Jenkins | SG: Jamal Shead | SF: RJ Barrett | PF: Yaxel Lendeborg | C: Isaiah Hartenstein | G: Ja'Kobe Walter | F: Ausar Thompson | UTIL: Charles Bassey
-#11  $49900  mean  256.6  p90  300.3  p98  334.1  own  196%  PG: Daniss Jenkins | SG: Jamal Shead | SF: RJ Barrett | PF: Anthony Davis | C: Isaiah Hartenstein | G: Kevin Huerter | F: Ausar Thompson | UTIL: Morez Johnson
-#12  $50000  mean  256.6  p90  302.2  p98  339.0  own  212%  PG: Daniss Jenkins | SG: Duncan Robinson | SF: RJ Barrett | PF: Anthony Davis | C: Charles Bassey | G: Jamal Shead | F: Ausar Thompson | UTIL: Paul Reed
-#13  $49700  mean  254.8  p90  302.8  p98  346.6  own  203%  PG: Immanuel Quickley | SG: Daniss Jenkins | SF: RJ Barrett | PF: Ausar Thompson | C: Isaiah Hartenstein | G: Jamal Shead | F: John Collins | UTIL: Paul Reed
-#14  $50000  mean  254.3  p90  297.9  p98  331.3  own  183%  PG: Immanuel Quickley | SG: Daniss Jenkins | SF: RJ Barrett | PF: Anthony Davis | C: Charles Bassey | G: Kevin Huerter | F: Santi Aldama | UTIL: Paul Reed
-#15  $50000  mean  248.7  p90  294.1  p98  329.9  own  146%  PG: Immanuel Quickley | SG: Daniss Jenkins | SF: Allen Graves | PF: Anthony Davis | C: Alexandre Sarr | G: Trae Young | F: John Collins | UTIL: Paul Reed
-#16  $50000  mean  247.4  p90  289.1  p98  321.9  own  138%  PG: Shai Gilgeous-Alexander | SG: Kevin Huerter | SF: Ja'Kobe Walter | PF: Anthony Davis | C: Paul Reed | G: Immanuel Quickley | F: Santi Aldama | UTIL: Caleb Martin
-#17  $50000  mean  244.4  p90  284.8  p98  313.9  own  119%  PG: Shai Gilgeous-Alexander | SG: Ja'Kobe Walter | SF: Kevin Huerter | PF: John Collins | C: Anthony Davis | G: Trae Young | F: Santi Aldama | UTIL: Allen Graves
-#18  $50000  mean  240.6  p90  283.5  p98  314.9  own  108%  PG: Shai Gilgeous-Alexander | SG: Kevin Huerter | SF: AJ Dybantsa | PF: Aday Mara | C: Alexandre Sarr | G: Trae Young | F: John Collins | UTIL: Caleb Martin
-#19  $49800  mean  240.4  p90  283.1  p98  311.7  own  113%  PG: Shai Gilgeous-Alexander | SG: Ja'Kobe Walter | SF: AJ Dybantsa | PF: Santi Aldama | C: Aday Mara | G: Trae Young | F: Allen Graves | UTIL: Alexandre Sarr
-#20  $49900  mean  239.8  p90  284.0  p98  316.2  own  116%  PG: Shai Gilgeous-Alexander | SG: Jared McCain | SF: AJ Dybantsa | PF: John Collins | C: Alexandre Sarr | G: Trae Young | F: Ja'Kobe Walter | UTIL: Duncan Robinson
+#1   $49900  mean  261.4  p90  308.1  p98  375.3  own  343%  PG: Cooper Flagg | SG: Brandin Podziemski | SF: Zaccharie Risacher | PF: Yaxel Lendeborg | C: Charles Bassey | G: Daniss Jenkins | F: Gui Santos | UTIL: Morez Johnson
+#2   $49700  mean  262.5  p90  310.8  p98  368.6  own  344%  PG: Shai Gilgeous-Alexander | SG: Brandin Podziemski | SF: Cooper Flagg | PF: Santi Aldama | C: Charles Bassey | G: Brandon Williams | F: Gui Santos | UTIL: Morez Johnson
+#3   $50000  mean  265.2  p90  313.2  p98  366.0  own  380%  PG: Brandon Williams | SG: Brandin Podziemski | SF: Cooper Flagg | PF: Yaxel Lendeborg | C: Isaiah Hartenstein | G: Duncan Robinson | F: Gui Santos | UTIL: Charles Bassey
+#4   $49900  mean  267.3  p90  318.0  p98  361.5  own  403%  PG: Daniss Jenkins | SG: Brandin Podziemski | SF: Cooper Flagg | PF: Ausar Thompson | C: Isaiah Hartenstein | G: Brandon Williams | F: Morez Johnson | UTIL: Charles Bassey
+#5   $49900  mean  263.5  p90  311.7  p98  361.3  own  349%  PG: Brandon Williams | SG: Brandin Podziemski | SF: Cooper Flagg | PF: Yaxel Lendeborg | C: Santi Aldama | G: Duncan Robinson | F: Ausar Thompson | UTIL: Morez Johnson
+#6   $49900  mean  258.8  p90  306.3  p98  360.4  own  318%  PG: Brandon Williams | SG: Brandin Podziemski | SF: Cooper Flagg | PF: Yaxel Lendeborg | C: John Collins | G: Isaiah Joe | F: Santi Aldama | UTIL: Charles Bassey
+#7   $50000  mean  262.9  p90  309.8  p98  358.5  own  357%  PG: Daniss Jenkins | SG: Brandin Podziemski | SF: Cooper Flagg | PF: Yaxel Lendeborg | C: John Collins | G: Jared McCain | F: Morez Johnson | UTIL: Brandon Williams
+#8   $50000  mean  260.5  p90  308.3  p98  347.3  own  343%  PG: Shai Gilgeous-Alexander | SG: Daniss Jenkins | SF: Ausar Thompson | PF: Yaxel Lendeborg | C: Isaiah Hartenstein | G: Brandon Williams | F: Santi Aldama | UTIL: Morez Johnson
+#9   $49800  mean  254.6  p90  301.9  p98  340.2  own  307%  PG: Shai Gilgeous-Alexander | SG: Daniss Jenkins | SF: Ausar Thompson | PF: Yaxel Lendeborg | C: Charles Bassey | G: Duncan Robinson | F: Gui Santos | UTIL: Morez Johnson
+#10  $49800  mean  252.1  p90  298.4  p98  359.5  own  289%  PG: Shai Gilgeous-Alexander | SG: Daniss Jenkins | SF: Gui Santos | PF: Ausar Thompson | C: Isaiah Hartenstein | G: Kevin Huerter | F: Aday Mara | UTIL: Charles Bassey
+#11  $50000  mean  249.0  p90  295.3  p98  362.3  own  253%  PG: Shai Gilgeous-Alexander | SG: Daniss Jenkins | SF: Ausar Thompson | PF: Aday Mara | C: Isaiah Hartenstein | G: Duncan Robinson | F: John Collins | UTIL: Caleb Martin
+#12  $50000  mean  248.0  p90  293.3  p98  351.2  own  246%  PG: Shai Gilgeous-Alexander | SG: Isaiah Joe | SF: Ausar Thompson | PF: Aday Mara | C: Isaiah Hartenstein | G: Jared McCain | F: Santi Aldama | UTIL: Gui Santos
+#13  $49400  mean  239.1  p90  282.3  p98  337.7  own  215%  PG: Shai Gilgeous-Alexander | SG: Isaiah Joe | SF: Gui Santos | PF: Aday Mara | C: Daniel Gafford | G: Duncan Robinson | F: John Collins | UTIL: Isaiah Hartenstein
+#14  $43300  mean  203.4  p90  242.4  p98  274.6  own  140%  PG: Jared McCain | SG: De'Anthony Melton | SF: Isaiah Joe | PF: Aday Mara | C: Daniel Gafford | G: Duncan Robinson | F: John Collins | UTIL: Santi Aldama
+#15  $43100  mean  199.5  p90  237.0  p98  270.6  own  126%  PG: Jared McCain | SG: Isaiah Joe | SF: Kenrich Williams | PF: Aday Mara | C: Daniel Gafford | G: Zaccharie Risacher | F: John Collins | UTIL: Paul Reed
+#16  $42100  mean  195.6  p90  231.7  p98  265.2  own  126%  PG: Jared McCain | SG: Duncan Robinson | SF: Isaiah Joe | PF: Aday Mara | C: Daniel Gafford | G: Zaccharie Risacher | F: Naji Marshall | UTIL: Kevin Huerter
+#17  $39700  mean  189.2  p90  225.2  p98  253.1  own  128%  PG: Jared McCain | SG: Zaccharie Risacher | SF: Isaiah Joe | PF: John Collins | C: Daniel Gafford | G: Kevin Huerter | F: Santi Aldama | UTIL: Bennett Stirtz
+#18  $40000  mean  180.4  p90  215.3  p98  240.0  own  101%  PG: Jared McCain | SG: De'Anthony Melton | SF: Kenrich Williams | PF: Naji Marshall | C: Daniel Gafford | G: Zaccharie Risacher | F: Kevin Huerter | UTIL: Paul Reed
+#19  $37300  mean  168.8  p90  201.5  p98  224.2  own   90%  PG: De'Anthony Melton | SG: Bennett Stirtz | SF: Zaccharie Risacher | PF: Kenrich Williams | C: Daniel Gafford | G: Caleb Martin | F: Ronald Holland II | UTIL: Paul Reed
+#20  $35200  mean  162.0  p90  192.8  p98  214.6  own   93%  PG: De'Anthony Melton | SG: Zaccharie Risacher | SF: Kenrich Williams | PF: Naji Marshall | C: Al Horford | G: Bennett Stirtz | F: Kevin Huerter | UTIL: Caleb Martin
 ```

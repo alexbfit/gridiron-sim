@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-22",
+ "games": 2,
+ "sources": [
+  "odds api 2 games / 12 credits (28 players)",
+  "kalshi (26 players)"
+ ],
+ "odds_api": {
+  "events": 2,
+  "credits": 12,
+  "remaining": "5338",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (316 players available)",
+ "players": 46,
+ "full": 0,
+ "partial": 29,
+ "fallback": 17,
+ "dk_rows": 72,
+ "unmatched_props": 1,
+ "no_props_dropped": [
+  "Stephen Curry"
+ ],
+ "with_minutes": 46,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 26,
+  "mean_abs_diff": 0.017
+ }
+}
