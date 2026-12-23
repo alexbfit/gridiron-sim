@@ -222,3 +222,22 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
     - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
     - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+- 07:40 PM Shai Gilgeous-Alexander (OKC) starting: '' -> 'Starter'
+- 07:40 PM Ausar Thompson (DET) starting: '' -> 'Starter'
+- 07:40 PM Isaiah Hartenstein (OKC) starting: '' -> 'Starter'
+- 07:40 PM Daniss Jenkins (DET) starting: '' -> 'Starter'
+- 07:40 PM Isaiah Joe (DET) starting: '' -> 'Starter'
+- 07:40 PM Jared McCain (OKC) starting: '' -> 'Starter'
+- 07:40 PM John Collins (DET) status: 'Q' -> ''
+- 07:40 PM John Collins (DET) starting: '' -> 'Starter'
+- 07:40 PM Duncan Robinson (DET) starting: '' -> 'Starter'
+- 07:40 PM Kenrich Williams (OKC) starting: '' -> 'Starter'
+- 07:40 PM Bennett Stirtz (OKC) starting: '' -> 'Starter'
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 11 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 12 PG: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 13 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 14 PG: Stephen Curry -> Trae Young ($7500, proj 34.8)
+    - lineup 16 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)
+    - lineup 17 G: Stephen Curry -> Immanuel Quickley ($7800, proj 38.0)

@@ -12,7 +12,7 @@
 "name": "Shai Gilgeous-Alexander",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433355": {
 "name": "Scottie Barnes",
@@ -84,7 +84,7 @@
 "name": "Ausar Thompson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433396": {
 "name": "Kyshawn George",
@@ -114,7 +114,7 @@
 "name": "Isaiah Hartenstein",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433411": {
 "name": "Ajay Mitchell",
@@ -126,7 +126,7 @@
 "name": "Daniss Jenkins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433418": {
 "name": "Jakob Poeltl",
@@ -150,7 +150,7 @@
 "name": "Isaiah Joe",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433432": {
 "name": "Jalen Duren",
@@ -174,7 +174,7 @@
 "name": "Jared McCain",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433445": {
 "name": "De'Anthony Melton",
@@ -185,8 +185,8 @@
 "45433449": {
 "name": "John Collins",
 "team": "DET",
-"status": "Q",
-"starting": ""
+"status": "",
+"starting": "Starter"
 },
 "45433455": {
 "name": "Charles Bassey",
@@ -222,13 +222,13 @@
 "name": "Duncan Robinson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433470": {
 "name": "Kenrich Williams",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433474": {
 "name": "Jamal Shead",
@@ -288,7 +288,7 @@
 "name": "Bennett Stirtz",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45433516": {
 "name": "Morez Johnson",
@@ -645,6 +645,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-22T19:31:09.645941-05:00",
+"checked": "2026-12-22T19:40:59.242211-05:00",
 "source": "dk"
 }
