@@ -1,0 +1,30 @@
+#1   $49900  mean  278.3  p90  320.3  p98  351.5  own  180%  PG: Ryan Rollins | SG: Jaylen Brown | SF: Michael Porter Jr. | PF: Collin Murray-Boyles | C: Bam Adebayo | G: Jalen Green | F: Derik Queen | UTIL: Alexandre Sarr
+#2   $50000  mean  277.3  p90  321.0  p98  351.6  own  165%  PG: Tyrese Maxey | SG: VJ Edgecombe | SF: Jaylen Brown | PF: Collin Murray-Boyles | C: Bam Adebayo | G: Ryan Rollins | F: Derik Queen | UTIL: Ryan Kalkbrenner
+#3   $50000  mean  277.2  p90  320.8  p98  350.7  own  167%  PG: Jeremiah Fears | SG: Jalen Green | SF: Jaylen Brown | PF: Evan Mobley | C: Bam Adebayo | G: Kingston Flemings | F: Collin Murray-Boyles | UTIL: Derik Queen
+#4   $50000  mean  276.2  p90  320.0  p98  350.1  own  166%  PG: LaMelo Ball | SG: Brayden Burries | SF: Michael Porter Jr. | PF: Collin Murray-Boyles | C: Ryan Kalkbrenner | G: Ryan Rollins | F: Jaylen Brown | UTIL: Jalen Green
+#5   $50000  mean  276.2  p90  319.8  p98  355.9  own  162%  PG: Brayden Burries | SG: Jaylen Brown | SF: Michael Porter Jr. | PF: Evan Mobley | C: Isaiah Hartenstein | G: Jalen Green | F: Collin Murray-Boyles | UTIL: Derik Queen
+#6   $49800  mean  276.0  p90  318.5  p98  346.2  own  170%  PG: LaMelo Ball | SG: Jaylen Brown | SF: Michael Porter Jr. | PF: Collin Murray-Boyles | C: Bam Adebayo | G: Saddiq Bey | F: Derik Queen | UTIL: Ryan Kalkbrenner
+#7   $50000  mean  275.9  p90  318.6  p98  351.3  own  157%  PG: LaMelo Ball | SG: VJ Edgecombe | SF: Michael Porter Jr. | PF: Collin Murray-Boyles | C: Bam Adebayo | G: Jalen Green | F: Derik Queen | UTIL: Isaiah Stewart
+#8   $49900  mean  275.1  p90  316.9  p98  349.4  own  154%  PG: Ryan Rollins | SG: Jaylen Brown | SF: Michael Porter Jr. | PF: Evan Mobley | C: Bam Adebayo | G: Jeremiah Fears | F: Derik Queen | UTIL: Ryan Kalkbrenner
+#9   $50000  mean  270.5  p90  313.0  p98  346.7  own  125%  PG: Ryan Rollins | SG: Jalen Green | SF: Michael Porter Jr. | PF: Evan Mobley | C: Bam Adebayo | G: Kingston Flemings | F: Pelle Larsson | UTIL: Isaiah Hartenstein
+#10  $50000  mean  267.6  p90  310.8  p98  343.3  own  107%  PG: LaMelo Ball | SG: Brayden Burries | SF: Jrue Holiday | PF: Evan Mobley | C: Isaiah Hartenstein | G: Ryan Rollins | F: Pelle Larsson | UTIL: Jalen Green
+#11  $50000  mean  267.0  p90  310.4  p98  339.6  own  102%  PG: LaMelo Ball | SG: Brayden Burries | SF: Norman Powell | PF: Evan Mobley | C: Ryan Kalkbrenner | G: Jalen Suggs | F: Saddiq Bey | UTIL: Ryan Rollins
+#12  $50000  mean  264.9  p90  307.1  p98  338.2  own   94%  PG: LaMelo Ball | SG: Brayden Burries | SF: Pelle Larsson | PF: Giannis Antetokounmpo | C: Evan Mobley | G: Jeremiah Fears | F: Nikola Jovic | UTIL: Ryan Kalkbrenner
+#13  $50000  mean  263.6  p90  304.6  p98  334.7  own   80%  PG: LaMelo Ball | SG: VJ Edgecombe | SF: Norman Powell | PF: Naz Reid | C: Isaiah Hartenstein | G: Jalen Suggs | F: Saddiq Bey | UTIL: Ryan Kalkbrenner
+#14  $50000  mean  261.6  p90  305.1  p98  337.6  own   76%  PG: Josh Giddey | SG: Brayden Burries | SF: Pelle Larsson | PF: Giannis Antetokounmpo | C: Isaiah Hartenstein | G: Kingston Flemings | F: John Collins | UTIL: Isaiah Stewart
+#15  $50000  mean  260.7  p90  305.3  p98  335.8  own   69%  PG: Josh Giddey | SG: Brayden Burries | SF: Saddiq Bey | PF: Naz Reid | C: Isaiah Hartenstein | G: Jalen Suggs | F: Kyle Kuzma | UTIL: Jeremiah Fears
+#16  $50000  mean  261.3  p90  304.8  p98  331.8  own   73%  PG: Jeremiah Fears | SG: VJ Edgecombe | SF: Tari Eason | PF: Giannis Antetokounmpo | C: Isaiah Hartenstein | G: Kingston Flemings | F: Saddiq Bey | UTIL: Isaiah Stewart
+#17  $50000  mean  261.3  p90  305.3  p98  336.8  own   75%  PG: Josh Giddey | SG: VJ Edgecombe | SF: Saddiq Bey | PF: Giannis Antetokounmpo | C: Alexandre Sarr | G: Jalen Suggs | F: Pelle Larsson | UTIL: Isaiah Stewart
+#18  $49900  mean  260.5  p90  303.5  p98  334.9  own   69%  PG: Josh Giddey | SG: VJ Edgecombe | SF: Norman Powell | PF: Naz Reid | C: Rudy Gobert | G: Jalen Suggs | F: Pelle Larsson | UTIL: Kingston Flemings
+#19  $50000  mean  258.8  p90  300.9  p98  329.5  own   61%  PG: Josh Giddey | SG: VJ Edgecombe | SF: Ausar Thompson | PF: Naz Reid | C: Rudy Gobert | G: Kingston Flemings | F: John Collins | UTIL: Alexandre Sarr
+#20  $50000  mean  261.0  p90  303.4  p98  336.1  own   73%  PG: Jalen Suggs | SG: Norman Powell | SF: Jrue Holiday | PF: Giannis Antetokounmpo | C: Alexandre Sarr | G: Jeremiah Fears | F: Pelle Larsson | UTIL: Isaiah Stewart
+
+--- stderr ---
+seed 966538350 (none given; recorded for replay)
+GUARD (build): ok - 0 block, 0 quarantined, 0 flags
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-23/lock/builds/20261223T225117Z_DKSalaries_NBA_2026-12-23 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-23/lock/builds/20261223T225117Z_DKSalaries_NBA_2026-12-23)
+124 DK players without a projection (treated as 0): Scottie Barnes, Cade Cunningham, Anthony Edwards, Franz Wagner, Jalen Johnson, Joel Embiid, Kawhi Leonard, Paolo Banchero, Ty Jerome, LeBron James, Ja Morant, Zion Williamson ...
+game lines: 386 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-23/lines.csv
+NBA live: 80 candidates from 80 solves (pool 107)
+NBA live: 20 lineups (12 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-23/lock/lineups.csv

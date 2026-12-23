@@ -1,0 +1,13 @@
+{
+ "kind": "props",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "loose_match",
+   "msg": "Alexandre Sarr <- props name 'alex sarr' (not exact; team checked by kalshi)"
+  }
+ ],
+ "info": []
+}
