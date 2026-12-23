@@ -132,7 +132,7 @@
 "name": "Dyson Daniels",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464213": {
 "name": "Kawhi Leonard",
@@ -240,7 +240,7 @@
 "name": "Nickeil Alexander-Walker",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464271": {
 "name": "Tyler Herro",
@@ -252,7 +252,7 @@
 "name": "Ausar Thompson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464278": {
 "name": "Dylan Harper",
@@ -300,13 +300,13 @@
 "name": "Desmond Bane",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464308": {
 "name": "Jalen Suggs",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464311": {
 "name": "Jaylen Brown",
@@ -324,7 +324,7 @@
 "name": "Onyeka Okongwu",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464321": {
 "name": "Evan Mobley",
@@ -342,7 +342,7 @@
 "name": "Naz Reid",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464331": {
 "name": "Darryn Peterson",
@@ -354,7 +354,7 @@
 "name": "Coby White",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464338": {
 "name": "Aday Mara",
@@ -402,7 +402,7 @@
 "name": "Brandon Miller",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464367": {
 "name": "Isaiah Hartenstein",
@@ -498,7 +498,7 @@
 "name": "Daniss Jenkins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464420": {
 "name": "Josh Hart",
@@ -515,7 +515,7 @@
 "45464428": {
 "name": "Jakob Poeltl",
 "team": "TOR",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45464430": {
@@ -582,7 +582,7 @@
 "name": "Wendell Carter Jr.",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464470": {
 "name": "Terrence Shannon Jr.",
@@ -630,13 +630,13 @@
 "name": "Kingston Flemings",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464495": {
 "name": "Isaiah Joe",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464500": {
 "name": "Neemias Queta",
@@ -672,13 +672,13 @@
 "name": "John Collins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464520": {
 "name": "Grayson Allen",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464525": {
 "name": "Tari Eason",
@@ -696,7 +696,7 @@
 "name": "Nikola Vucevic",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464537": {
 "name": "Saddiq Bey",
@@ -726,7 +726,7 @@
 "name": "Tristan da Silva",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464555": {
 "name": "Kyle Kuzma",
@@ -786,7 +786,7 @@
 "name": "Duncan Robinson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464587": {
 "name": "Myles Turner",
@@ -840,7 +840,7 @@
 "name": "Luguentz Dort",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464624": {
 "name": "Mitchell Robinson",
@@ -1278,7 +1278,7 @@
 "name": "Ryan Kalkbrenner",
 "team": "CHA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464882": {
 "name": "Luka Garza",
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T18:31:03.170459-05:00",
+"checked": "2026-12-23T18:41:16.951146-05:00",
 "source": "dk"
 }
