@@ -96,7 +96,7 @@
 "name": "LaMelo Ball",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464192": {
 "name": "Stephon Castle",
@@ -114,7 +114,7 @@
 "name": "RJ Barrett",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464202": {
 "name": "Tyrese Maxey",
@@ -150,7 +150,7 @@
 "name": "Cedric Coward",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464222": {
 "name": "Bam Adebayo",
@@ -168,7 +168,7 @@
 "name": "Immanuel Quickley",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464230": {
 "name": "Trae Young",
@@ -228,7 +228,7 @@
 "name": "Jaden McDaniels",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464263": {
 "name": "Amen Thompson",
@@ -264,7 +264,7 @@
 "name": "Kel'el Ware",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464286": {
 "name": "Keyonte George",
@@ -288,13 +288,13 @@
 "name": "Ayo Dosunmu",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464300": {
 "name": "Michael Porter Jr.",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464303": {
 "name": "Desmond Bane",
@@ -318,7 +318,7 @@
 "name": "Cam Spencer",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464319": {
 "name": "Onyeka Okongwu",
@@ -384,7 +384,7 @@
 "name": "Ryan Rollins",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464357": {
 "name": "Davion Mitchell",
@@ -396,7 +396,7 @@
 "name": "Rudy Gobert",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464362": {
 "name": "Brandon Miller",
@@ -438,19 +438,19 @@
 "name": "Jeremiah Fears",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464385": {
 "name": "Brayden Burries",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464389": {
 "name": "Jonathan Kuminga",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464393": {
 "name": "Jabari Smith Jr.",
@@ -564,7 +564,7 @@
 "name": "Collin Murray-Boyles",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464459": {
 "name": "Chet Holmgren",
@@ -612,7 +612,7 @@
 "name": "Jalen Green",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464486": {
 "name": "Payton Pritchard",
@@ -732,7 +732,7 @@
 "name": "Kyle Kuzma",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464558": {
 "name": "CJ McCollum",
@@ -780,7 +780,7 @@
 "name": "Zach Edey",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464584": {
 "name": "Duncan Robinson",
@@ -804,7 +804,7 @@
 "name": "Jamal Shead",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464598": {
 "name": "Buddy Hield",
@@ -900,7 +900,7 @@
 "name": "Allen Graves",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464665": {
 "name": "Ousmane Dieng",
@@ -1002,7 +1002,7 @@
 "name": "Yves Missi",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464728": {
 "name": "Sam Hauser",
@@ -1044,7 +1044,7 @@
 "name": "Pete Nance",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464754": {
 "name": "Ryan Conwell",
@@ -1056,7 +1056,7 @@
 "name": "Kris Murray",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464761": {
 "name": "Zuby Ejiofor",
@@ -1086,7 +1086,7 @@
 "name": "Jaylen Wells",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464776": {
 "name": "Christian Anderson",
@@ -1674,7 +1674,7 @@
 "name": "Bryce McGowens",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45465103": {
 "name": "Ron Harper Jr.",
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T19:31:03.316267-05:00",
+"checked": "2026-12-23T19:41:16.894993-05:00",
 "source": "dk"
 }
