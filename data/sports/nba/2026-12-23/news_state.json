@@ -461,7 +461,7 @@
 "45464397": {
 "name": "Derrick White",
 "team": "BOS",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45464400": {
@@ -881,7 +881,7 @@
 "45464648": {
 "name": "Bennett Stirtz",
 "team": "OKC",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45464652": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T20:51:19.372051-05:00",
+"checked": "2026-12-23T21:01:07.250842-05:00",
 "source": "dk"
 }

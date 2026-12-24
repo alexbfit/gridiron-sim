@@ -137,3 +137,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 08:40 PM Coby White (CHA) status: '' -> 'Q' (P(play) ~0.80)
 - 08:40 PM Derrick White (BOS) status: '' -> 'Q' (P(play) ~0.80)
 - 08:40 PM Grayson Allen (CHA) status: '' -> 'Q' (P(play) ~0.80)
+- 09:01 PM Derrick White (BOS) status: 'Q' -> ''
+- 09:01 PM Bennett Stirtz (OKC) status: '' -> 'Q' (P(play) ~0.80)
