@@ -1184,3 +1184,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-24T02:41Z,nba_lineups,0022600437,LAC,Isaiah Jackson,1630543,Confirmed,Inactive,0,2026-12-23T21:31:00
 2026-12-24T02:41Z,nba_lineups,0022600437,LAC,Jordan Miller,1641757,Confirmed,Inactive,0,2026-12-23T21:31:00
 2026-12-24T02:41Z,nba_lineups,0022600437,LAC,Keaton Wagler,1643413,Confirmed,Inactive,0,2026-12-23T21:31:00
+2026-12-24T02:51Z,nba_lineups,0022600437,GSW,Brandin Podziemski,1641764,Expected,Active,1,2026-12-23T21:46:17
+2026-12-24T02:51Z,nba_lineups,0022600437,GSW,Gui Santos,1630611,Expected,Active,1,2026-12-23T21:46:17
+2026-12-24T02:51Z,nba_lineups,0022600437,GSW,Stephen Curry,201939,Expected,Active,1,2026-12-23T21:46:17
+2026-12-24T02:51Z,nba_lineups,0022600437,GSW,Yaxel Lendeborg,1642865,Expected,Active,1,2026-12-23T21:46:17
+2026-12-24T02:51Z,nba_lineups,0022600437,GSW,Draymond Green,203110,Expected,Active,1,2026-12-23T21:46:17
+2026-12-24T02:51Z,nba_lineups,0022600437,LAC,Brandon Ingram,1627742,Expected,Active,1,2026-12-23T21:46:17
+2026-12-24T02:51Z,nba_lineups,0022600437,LAC,Kobe Sanders,1642920,Expected,Active,1,2026-12-23T21:46:17
+2026-12-24T02:51Z,nba_lineups,0022600437,LAC,Darius Garland,1629636,Expected,Active,1,2026-12-23T21:46:17
+2026-12-24T02:51Z,nba_lineups,0022600437,LAC,Aaron Gordon,203932,Expected,Active,1,2026-12-23T21:46:17
+2026-12-24T02:51Z,nba_lineups,0022600437,LAC,Brook Lopez,201572,Expected,Active,1,2026-12-23T21:46:17
