@@ -29,7 +29,7 @@
 "45464153": {
 "name": "Scottie Barnes",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464157": {
@@ -65,7 +65,7 @@
 "45464174": {
 "name": "Anthony Edwards",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464177": {
@@ -137,7 +137,7 @@
 "45464213": {
 "name": "Kawhi Leonard",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464216": {
@@ -179,7 +179,7 @@
 "45464233": {
 "name": "Ty Jerome",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464236": {
@@ -245,7 +245,7 @@
 "45464271": {
 "name": "Tyler Herro",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464274": {
@@ -515,7 +515,7 @@
 "45464428": {
 "name": "Jakob Poeltl",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464430": {
@@ -587,7 +587,7 @@
 "45464470": {
 "name": "Terrence Shannon Jr.",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464474": {
@@ -665,7 +665,7 @@
 "45464513": {
 "name": "Jaime Jaquez Jr.",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464516": {
@@ -791,7 +791,7 @@
 "45464587": {
 "name": "Myles Turner",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464589": {
@@ -887,7 +887,7 @@
 "45464652": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464656": {
@@ -917,7 +917,7 @@
 "45464673": {
 "name": "Jaylin Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464677": {
@@ -977,7 +977,7 @@
 "45464711": {
 "name": "Nate Ament",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464715": {
@@ -989,7 +989,7 @@
 "45464720": {
 "name": "Joan Beringer",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464722": {
@@ -1211,7 +1211,7 @@
 "45464839": {
 "name": "Caris LeVert",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464844": {
@@ -1631,7 +1631,7 @@
 "45465073": {
 "name": "Karlo Matkovic",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465077": {
@@ -1709,7 +1709,7 @@
 "45465123": {
 "name": "Quinten Post",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465125": {
@@ -1757,7 +1757,7 @@
 "45465149": {
 "name": "Trayce Jackson-Davis",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465151": {
@@ -1817,7 +1817,7 @@
 "45465186": {
 "name": "Gregory Jackson",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465189": {
@@ -1973,7 +1973,7 @@
 "45465265": {
 "name": "Karim Lopez",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465268": {
@@ -2225,7 +2225,7 @@
 "45465383": {
 "name": "Richie Saunders",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465386": {
@@ -2279,7 +2279,7 @@
 "45465409": {
 "name": "Donte DiVincenzo",
 "team": "MIN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465412": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T22:31:23.732091-05:00",
+"checked": "2026-12-23T22:41:18.550549-05:00",
 "source": "dk"
 }
