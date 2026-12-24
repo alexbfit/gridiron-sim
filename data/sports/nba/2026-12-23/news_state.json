@@ -353,7 +353,7 @@
 "45464335": {
 "name": "Coby White",
 "team": "CHA",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45464338": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T19:51:07.266783-05:00",
+"checked": "2026-12-23T20:01:03.115246-05:00",
 "source": "dk"
 }
