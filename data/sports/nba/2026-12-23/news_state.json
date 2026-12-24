@@ -6,19 +6,19 @@
 "name": "Victor Wembanyama",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464143": {
 "name": "Giannis Antetokounmpo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464146": {
 "name": "Jayson Tatum",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464150": {
 "name": "Shai Gilgeous-Alexander",
@@ -36,7 +36,7 @@
 "name": "Alperen Sengun",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464161": {
 "name": "Anthony Davis",
@@ -48,7 +48,7 @@
 "name": "Deni Avdija",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464169": {
 "name": "Cade Cunningham",
@@ -102,7 +102,7 @@
 "name": "Stephon Castle",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464195": {
 "name": "Joel Embiid",
@@ -120,7 +120,7 @@
 "name": "Tyrese Maxey",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464205": {
 "name": "Cameron Boozer",
@@ -149,20 +149,20 @@
 "45464219": {
 "name": "Cedric Coward",
 "team": "MEM",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45464222": {
 "name": "Bam Adebayo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464224": {
 "name": "Kevin Durant",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464227": {
 "name": "Immanuel Quickley",
@@ -216,7 +216,7 @@
 "name": "Paul George",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464256": {
 "name": "Zion Williamson",
@@ -234,7 +234,7 @@
 "name": "Amen Thompson",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464267": {
 "name": "Nickeil Alexander-Walker",
@@ -258,7 +258,7 @@
 "name": "Dylan Harper",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464282": {
 "name": "Kel'el Ware",
@@ -282,7 +282,7 @@
 "name": "Josh Giddey",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464295": {
 "name": "Ayo Dosunmu",
@@ -312,7 +312,7 @@
 "name": "Jaylen Brown",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464316": {
 "name": "Cam Spencer",
@@ -336,7 +336,7 @@
 "name": "Donovan Clingan",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464327": {
 "name": "Naz Reid",
@@ -366,7 +366,7 @@
 "name": "Norman Powell",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464347": {
 "name": "Lauri Markkanen",
@@ -390,7 +390,7 @@
 "name": "Davion Mitchell",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464360": {
 "name": "Rudy Gobert",
@@ -413,14 +413,14 @@
 "45464369": {
 "name": "Bones Hyland",
 "team": "MIN",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45464373": {
 "name": "VJ Edgecombe",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464377": {
 "name": "Day'Ron Sharpe",
@@ -462,7 +462,7 @@
 "name": "Derrick White",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464400": {
 "name": "Jarrett Allen",
@@ -480,7 +480,7 @@
 "name": "Matas Buzelis",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464408": {
 "name": "Trey Murphy III",
@@ -540,7 +540,7 @@
 "name": "Toumani Camara",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464444": {
 "name": "Aaron Wiggins",
@@ -558,7 +558,7 @@
 "name": "Fred VanVleet",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464455": {
 "name": "Collin Murray-Boyles",
@@ -576,7 +576,7 @@
 "name": "Devin Vassell",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464466": {
 "name": "Wendell Carter Jr.",
@@ -642,7 +642,7 @@
 "name": "Neemias Queta",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464502": {
 "name": "Jusuf Nurkic",
@@ -654,7 +654,7 @@
 "name": "Julian Champagnie",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464509": {
 "name": "Jared McCain",
@@ -690,7 +690,7 @@
 "name": "Scoot Henderson",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464533": {
 "name": "Nikola Vucevic",
@@ -774,7 +774,7 @@
 "name": "Nic Claxton",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464582": {
 "name": "Zach Edey",
@@ -834,7 +834,7 @@
 "name": "Klay Thompson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464620": {
 "name": "Luguentz Dort",
@@ -894,7 +894,7 @@
 "name": "Isaac Okoro",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464661": {
 "name": "Allen Graves",
@@ -977,14 +977,14 @@
 "45464711": {
 "name": "Nate Ament",
 "team": "MIL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45464715": {
 "name": "Pelle Larsson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464720": {
 "name": "Joan Beringer",
@@ -1085,7 +1085,7 @@
 "45464773": {
 "name": "Jaylen Wells",
 "team": "MEM",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45464776": {
@@ -1116,7 +1116,7 @@
 "name": "Adem Bona",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464788": {
 "name": "Jock Landale",
@@ -1152,7 +1152,7 @@
 "name": "Marcus Smart",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464806": {
 "name": "Jose Alvarado",
@@ -1206,7 +1206,7 @@
 "name": "Dean Wade",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464839": {
 "name": "Caris LeVert",
@@ -1308,7 +1308,7 @@
 "name": "Jayson Kent",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464898": {
 "name": "Jericho Sims",
@@ -1428,7 +1428,7 @@
 "name": "Jordan Walsh",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464966": {
 "name": "Tidjane Salaun",
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T19:01:25.486499-05:00",
+"checked": "2026-12-23T19:11:29.872203-05:00",
 "source": "dk"
 }
