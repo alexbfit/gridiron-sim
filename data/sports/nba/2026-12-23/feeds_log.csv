@@ -952,3 +952,38 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-24T01:01Z,nba_lineups,0022600433,NOP,Jeremiah Fears,1642847,Confirmed,Active,1,2026-12-23T19:50:00
 2026-12-24T01:01Z,nba_lineups,0022600433,NOP,Michael Porter Jr.,1629008,Confirmed,Active,1,2026-12-23T19:50:00
 2026-12-24T01:01Z,nba_lineups,0022600433,NOP,Yves Missi,1642274,Confirmed,Active,1,2026-12-23T19:50:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,T.J. McConnell,204456,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Kelly Oubre Jr.,1626162,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Larry Nance Jr.,1626204,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Pascal Siakam,1627783,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Ivica Zubac,1627826,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Andrew Nembhard,1629614,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Obi Toppin,1630167,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Aaron Nesmith,1630174,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Jay Huff,1630643,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Blake Wesley,1631104,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Jarace Walker,1641716,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Jalen Slawson,1641771,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Johnny Furphy,1642277,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Tyrese Haliburton,1630169,Confirmed,Inactive,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Quenton Jackson,1631245,Confirmed,Inactive,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Kobe Brown,1641738,Confirmed,Inactive,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Ben Sheppard,1641767,Confirmed,Inactive,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,IND,Braden Smith,1643552,Confirmed,Inactive,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Devin Booker,1626164,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Dejounte Murray,1627749,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Luke Kennard,1628379,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Miles Bridges,1628970,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Pat Spencer,1630311,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Jordan Goodwin,1630692,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Jamaree Bouyea,1631123,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Duop Reath,1641871,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Oso Ighodaro,1642345,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Ryan Dunn,1642346,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Rasheer Fleming,1642853,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Khaman Maluach,1642863,Confirmed,Active,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Dillon Brooks,1628415,Confirmed,Inactive,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Mark Williams,1631109,Confirmed,Inactive,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Drew Timme,1631166,Confirmed,Inactive,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Collin Gillespie,1631221,Confirmed,Inactive,0,2026-12-23T20:08:00
+2026-12-24T01:11Z,nba_lineups,0022600434,PHX,Koa Peat,1643520,Confirmed,Inactive,0,2026-12-23T20:08:00
