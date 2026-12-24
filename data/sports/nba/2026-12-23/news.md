@@ -166,3 +166,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 09:41 PM Noah Penda (ORL) status: 'OUT' -> ''
 - 09:41 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
 - 09:41 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 10:01 PM Caleb Wilson (CHI) status: 'OUT' -> ''
+- 10:01 PM Jalen Smith (CHI) status: 'OUT' -> ''
+- 10:01 PM Patrick Williams (CHI) status: 'OUT' -> ''
+- 10:01 PM Noa Essengue (CHI) status: 'OUT' -> ''

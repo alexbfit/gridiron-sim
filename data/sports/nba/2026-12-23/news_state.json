@@ -509,7 +509,7 @@
 "45464425": {
 "name": "Caleb Wilson",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464428": {
@@ -527,7 +527,7 @@
 "45464435": {
 "name": "Jalen Smith",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464437": {
@@ -1025,7 +1025,7 @@
 "45464740": {
 "name": "Patrick Williams",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464744": {
@@ -1355,7 +1355,7 @@
 "45464918": {
 "name": "Noa Essengue",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464921": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T21:51:02.310958-05:00",
+"checked": "2026-12-23T22:01:10.070935-05:00",
 "source": "dk"
 }
