@@ -1,4 +1,4 @@
-# NBA few-entry rooms 2026-12-24 (pulled 12:01 PM ET)
+# NBA few-entry rooms 2026-12-24 (pulled 04:50 PM ET)
 
 Rooms with <= 5 max entries on Classic slates of <= 4 games, plus every Showdown game. Info only.
 
