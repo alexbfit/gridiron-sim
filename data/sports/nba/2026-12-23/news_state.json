@@ -353,7 +353,7 @@
 "45464335": {
 "name": "Coby White",
 "team": "CHA",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45464338": {
@@ -461,7 +461,7 @@
 "45464397": {
 "name": "Derrick White",
 "team": "BOS",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45464400": {
@@ -677,7 +677,7 @@
 "45464520": {
 "name": "Grayson Allen",
 "team": "CHA",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45464525": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T20:31:01.354258-05:00",
+"checked": "2026-12-23T20:40:59.831619-05:00",
 "source": "dk"
 }

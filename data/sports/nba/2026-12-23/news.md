@@ -134,3 +134,6 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:51 PM Kenrich Williams (OKC) starting: '' -> 'Starter'
 - 07:51 PM Bennett Stirtz (OKC) starting: '' -> 'Starter'
 - 08:01 PM Coby White (CHA) status: 'Q' -> ''
+- 08:40 PM Coby White (CHA) status: '' -> 'Q' (P(play) ~0.80)
+- 08:40 PM Derrick White (BOS) status: '' -> 'Q' (P(play) ~0.80)
+- 08:40 PM Grayson Allen (CHA) status: '' -> 'Q' (P(play) ~0.80)
