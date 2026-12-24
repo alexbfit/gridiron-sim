@@ -107,7 +107,7 @@
 "45464195": {
 "name": "Joel Embiid",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464197": {
@@ -185,7 +185,7 @@
 "45464236": {
 "name": "LeBron James",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464239": {
@@ -455,7 +455,7 @@
 "45464393": {
 "name": "Jabari Smith Jr.",
 "team": "HOU",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464397": {
@@ -473,7 +473,7 @@
 "45464402": {
 "name": "De'Aaron Fox",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464405": {
@@ -851,7 +851,7 @@
 "45464626": {
 "name": "Nolan Traore",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464630": {
@@ -1013,7 +1013,7 @@
 "45464732": {
 "name": "Keldon Johnson",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464737": {
@@ -2057,7 +2057,7 @@
 "45465308": {
 "name": "Maliq Brown",
 "team": "SAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45465311": {
@@ -2195,7 +2195,7 @@
 "45465371": {
 "name": "Ariel Hukporti",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465373": {
@@ -2285,7 +2285,7 @@
 "45465412": {
 "name": "Jayden Quaintance",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465414": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T22:11:00.440962-05:00",
+"checked": "2026-12-23T22:21:04.983353-05:00",
 "source": "dk"
 }
