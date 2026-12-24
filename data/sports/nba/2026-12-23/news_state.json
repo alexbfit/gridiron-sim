@@ -191,7 +191,7 @@
 "45464239": {
 "name": "Ja Morant",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464242": {
@@ -221,7 +221,7 @@
 "45464256": {
 "name": "Zion Williamson",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464259": {
@@ -491,7 +491,7 @@
 "45464413": {
 "name": "Damian Lillard",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464416": {
@@ -569,7 +569,7 @@
 "45464459": {
 "name": "Chet Holmgren",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464462": {
@@ -755,7 +755,7 @@
 "45464568": {
 "name": "Alex Caruso",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464572": {
@@ -1589,7 +1589,7 @@
 "45465050": {
 "name": "Ajay Mitchell",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465053": {
@@ -1799,7 +1799,7 @@
 "45465173": {
 "name": "Bennedict Mathurin",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465176": {
@@ -1979,7 +1979,7 @@
 "45465268": {
 "name": "Vit Krejci",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465271": {
@@ -2087,13 +2087,13 @@
 "45465322": {
 "name": "Jalen Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465325": {
 "name": "Cason Wallace",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465328": {
@@ -2147,7 +2147,7 @@
 "45465351": {
 "name": "Amari Williams",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465353": {
@@ -2255,7 +2255,7 @@
 "45465397": {
 "name": "Thomas Sorber",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465399": {
@@ -2273,7 +2273,7 @@
 "45465406": {
 "name": "Shaedon Sharpe",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465409": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T22:21:04.983353-05:00",
+"checked": "2026-12-23T22:31:23.732091-05:00",
 "source": "dk"
 }
