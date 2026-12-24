@@ -997,3 +997,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-24T01:20Z,nba_lineups,0022600434,PHX,Dejounte Murray,1627749,Expected,Active,1,2026-12-23T20:16:08
 2026-12-24T01:20Z,nba_lineups,0022600434,PHX,Miles Bridges,1628970,Expected,Active,1,2026-12-23T20:16:08
 2026-12-24T01:20Z,nba_lineups,0022600434,PHX,Khaman Maluach,1642863,Expected,Active,1,2026-12-23T20:16:08
+2026-12-24T01:31Z,nba_lineups,0022600434,IND,Pascal Siakam,1627783,Confirmed,Active,0,2026-12-23T20:09:00
+2026-12-24T01:31Z,nba_lineups,0022600434,IND,Ivica Zubac,1627826,Confirmed,Active,0,2026-12-23T20:09:00
+2026-12-24T01:31Z,nba_lineups,0022600434,IND,Andrew Nembhard,1629614,Confirmed,Active,0,2026-12-23T20:09:00
+2026-12-24T01:31Z,nba_lineups,0022600434,IND,Aaron Nesmith,1630174,Confirmed,Active,0,2026-12-23T20:09:00
+2026-12-24T01:31Z,nba_lineups,0022600434,IND,Jalen Slawson,1641771,Confirmed,Active,0,2026-12-23T20:09:00
+2026-12-24T01:31Z,nba_lineups,0022600434,PHX,Devin Booker,1626164,Confirmed,Active,0,2026-12-23T20:09:00
+2026-12-24T01:31Z,nba_lineups,0022600434,PHX,Dejounte Murray,1627749,Confirmed,Active,0,2026-12-23T20:09:00
+2026-12-24T01:31Z,nba_lineups,0022600434,PHX,Miles Bridges,1628970,Confirmed,Active,0,2026-12-23T20:09:00
+2026-12-24T01:31Z,nba_lineups,0022600434,PHX,Ryan Dunn,1642346,Confirmed,Active,0,2026-12-23T20:09:00
+2026-12-24T01:31Z,nba_lineups,0022600434,PHX,Khaman Maluach,1642863,Confirmed,Active,0,2026-12-23T20:09:00
