@@ -1205,3 +1205,15 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-24T03:01Z,nba_lineups,0022600437,LAC,Brandon Ingram,1627742,Confirmed,Active,0,2026-12-23T21:31:00
 2026-12-24T03:01Z,nba_lineups,0022600437,LAC,Darius Garland,1629636,Confirmed,Active,0,2026-12-23T21:31:00
 2026-12-24T03:01Z,nba_lineups,0022600437,LAC,Kobe Sanders,1642920,Confirmed,Active,0,2026-12-23T21:31:00
+2026-12-24T03:11Z,nba_lineups,0022600436,DAL,Naji Marshall,1630230,Confirmed,Active,0,2026-12-23T22:01:00
+2026-12-24T03:11Z,nba_lineups,0022600437,GSW,Brandin Podziemski,1641764,Confirmed,Active,1,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,GSW,Gui Santos,1630611,Confirmed,Active,1,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,GSW,Stephen Curry,201939,Confirmed,Active,1,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,GSW,Yaxel Lendeborg,1642865,Confirmed,Active,1,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,GSW,Draymond Green,203110,Confirmed,Active,1,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,GSW,De'Anthony Melton,1629001,Confirmed,Active,0,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,LAC,Brandon Ingram,1627742,Confirmed,Active,1,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,LAC,Aaron Gordon,203932,Confirmed,Active,1,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,LAC,Darius Garland,1629636,Confirmed,Active,1,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,LAC,Baba Miller,1642394,Confirmed,Active,1,2026-12-23T22:07:00
+2026-12-24T03:11Z,nba_lineups,0022600437,LAC,Yanic Konan Niederhäuser,1642949,Confirmed,Active,1,2026-12-23T22:07:00

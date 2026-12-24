@@ -347,7 +347,7 @@
 "45464331": {
 "name": "Darryn Peterson",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464335": {
@@ -911,7 +911,7 @@
 "45464669": {
 "name": "Miles McBride",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464673": {
@@ -953,7 +953,7 @@
 "45464693": {
 "name": "Landry Shamet",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464698": {
@@ -1469,7 +1469,7 @@
 "45464987": {
 "name": "Mohamed Diawara",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464990": {
@@ -1643,7 +1643,7 @@
 "45465081": {
 "name": "Josh Green",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465086": {
@@ -1805,7 +1805,7 @@
 "45465176": {
 "name": "Jordan Clarkson",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465181": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T22:01:10.070935-05:00",
+"checked": "2026-12-23T22:11:00.440962-05:00",
 "source": "dk"
 }
