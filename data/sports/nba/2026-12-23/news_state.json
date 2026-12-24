@@ -24,7 +24,7 @@
 "name": "Shai Gilgeous-Alexander",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464153": {
 "name": "Scottie Barnes",
@@ -353,7 +353,7 @@
 "45464335": {
 "name": "Coby White",
 "team": "CHA",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45464338": {
@@ -408,7 +408,7 @@
 "name": "Isaiah Hartenstein",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464369": {
 "name": "Bones Hyland",
@@ -660,7 +660,7 @@
 "name": "Jared McCain",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464513": {
 "name": "Jaime Jaquez Jr.",
@@ -677,7 +677,7 @@
 "45464520": {
 "name": "Grayson Allen",
 "team": "CHA",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45464525": {
@@ -768,7 +768,7 @@
 "name": "Kenrich Williams",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464580": {
 "name": "Nic Claxton",
@@ -882,7 +882,7 @@
 "name": "Bennett Stirtz",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464652": {
 "name": "Jamison Battle",
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T19:41:16.894993-05:00",
+"checked": "2026-12-23T19:51:07.266783-05:00",
 "source": "dk"
 }

@@ -126,3 +126,10 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:41 PM Kris Murray (MEM) starting: '' -> 'Starter'
 - 07:41 PM Jaylen Wells (MEM) starting: '' -> 'Starter'
 - 07:41 PM Bryce McGowens (NOP) starting: '' -> 'Starter'
+- 07:51 PM Shai Gilgeous-Alexander (OKC) starting: '' -> 'Starter'
+- 07:51 PM Coby White (CHA) status: '' -> 'Q' (P(play) ~0.80)
+- 07:51 PM Isaiah Hartenstein (OKC) starting: '' -> 'Starter'
+- 07:51 PM Jared McCain (OKC) starting: '' -> 'Starter'
+- 07:51 PM Grayson Allen (CHA) status: 'Q' -> ''
+- 07:51 PM Kenrich Williams (OKC) starting: '' -> 'Starter'
+- 07:51 PM Bennett Stirtz (OKC) starting: '' -> 'Starter'
