@@ -60,7 +60,7 @@
 "name": "Karl-Anthony Towns",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464174": {
 "name": "Anthony Edwards",
@@ -90,7 +90,7 @@
 "name": "Jalen Brunson",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464189": {
 "name": "LaMelo Ball",
@@ -198,7 +198,7 @@
 "name": "Julius Randle",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464245": {
 "name": "James Harden",
@@ -270,7 +270,7 @@
 "name": "Keyonte George",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464289": {
 "name": "Kyshawn George",
@@ -372,7 +372,7 @@
 "name": "Lauri Markkanen",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464351": {
 "name": "Kon Knueppel",
@@ -426,13 +426,13 @@
 "name": "Day'Ron Sharpe",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464379": {
 "name": "OG Anunoby",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464382": {
 "name": "Jeremiah Fears",
@@ -486,7 +486,7 @@
 "name": "Trey Murphy III",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464413": {
 "name": "Damian Lillard",
@@ -504,7 +504,7 @@
 "name": "Josh Hart",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464425": {
 "name": "Caleb Wilson",
@@ -552,7 +552,7 @@
 "name": "Mikel Brown Jr.",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464452": {
 "name": "Fred VanVleet",
@@ -600,13 +600,13 @@
 "name": "Ace Bailey",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464479": {
 "name": "Mikal Bridges",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464482": {
 "name": "Jalen Green",
@@ -677,7 +677,7 @@
 "45464520": {
 "name": "Grayson Allen",
 "team": "CHA",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45464525": {
@@ -708,7 +708,7 @@
 "name": "Brice Sensabaugh",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464545": {
 "name": "Tre Jones",
@@ -762,7 +762,7 @@
 "name": "Jaren Jackson Jr.",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464576": {
 "name": "Kenrich Williams",
@@ -822,7 +822,7 @@
 "name": "Danny Wolf",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45464611": {
 "name": "Ja'Kobe Walter",
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T19:11:29.872203-05:00",
+"checked": "2026-12-23T19:21:24.287038-05:00",
 "source": "dk"
 }
