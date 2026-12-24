@@ -139,3 +139,18 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 08:40 PM Grayson Allen (CHA) status: '' -> 'Q' (P(play) ~0.80)
 - 09:01 PM Derrick White (BOS) status: 'Q' -> ''
 - 09:01 PM Bennett Stirtz (OKC) status: '' -> 'Q' (P(play) ~0.80)
+- 09:31 PM Anthony Davis (WAS) status: 'OUT' -> ''
+- 09:31 PM Cade Cunningham (DET) status: 'OUT' -> ''
+- 09:31 PM Jalen Johnson (ATL) status: 'OUT' -> ''
+- 09:31 PM Aaron Wiggins (ATL) status: 'OUT' -> ''
+- 09:31 PM Jalen Duren (DET) status: 'OUT' -> ''
+- 09:31 PM CJ McCollum (ATL) status: 'OUT' -> ''
+- 09:31 PM Tristan Vukcevic (WAS) status: 'OUT' -> ''
+- 09:31 PM Jaylon Tyson (CLE) status: 'OUT' -> ''
+- 09:31 PM Asa Newell (ATL) status: 'OUT' -> ''
+- 09:31 PM Justin Champagnie (WAS) status: 'OUT' -> ''
+- 09:31 PM Taurean Prince (DET) status: 'OUT' -> ''
+- 09:31 PM Jamir Watkins (WAS) status: 'OUT' -> ''
+- 09:31 PM Mouhamed Gueye (ATL) status: 'OUT' -> ''
+- 09:31 PM Henri Veesaar (ATL) status: 'OUT' -> ''
+- 09:31 PM Nae'Qwan Tomlin (CLE) status: 'OUT' -> ''
