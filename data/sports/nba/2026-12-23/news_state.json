@@ -71,7 +71,7 @@
 "45464177": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464180": {
@@ -143,7 +143,7 @@
 "45464216": {
 "name": "Paolo Banchero",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464219": {
@@ -353,7 +353,7 @@
 "45464335": {
 "name": "Coby White",
 "team": "CHA",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45464338": {
@@ -377,7 +377,7 @@
 "45464351": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464354": {
@@ -623,7 +623,7 @@
 "45464490": {
 "name": "Moussa Diabate",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45464492": {
@@ -677,7 +677,7 @@
 "45464520": {
 "name": "Grayson Allen",
 "team": "CHA",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45464525": {
@@ -881,7 +881,7 @@
 "45464648": {
 "name": "Bennett Stirtz",
 "team": "OKC",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45464652": {
@@ -1535,7 +1535,7 @@
 "45465023": {
 "name": "Jase Richardson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465027": {
@@ -1595,7 +1595,7 @@
 "45465053": {
 "name": "Goga Bitadze",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465055": {
@@ -2201,19 +2201,19 @@
 "45465373": {
 "name": "Noah Penda",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465376": {
 "name": "Izaiyah Nelson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465378": {
 "name": "Jonathan Isaac",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45465381": {
@@ -2319,6 +2319,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-23T21:31:11.502311-05:00",
+"checked": "2026-12-23T21:41:20.556216-05:00",
 "source": "dk"
 }
