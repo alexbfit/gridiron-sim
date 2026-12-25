@@ -1,0 +1,29 @@
+#1   $49900  mean  262.2  p90  311.0  p98  362.8  own  282%  PG: Jamal Murray | SG: Brandin Podziemski | SF: Cameron Johnson | PF: Rui Hachimura | C: Nikola Jokic | G: Julian Strawther | F: Trey Lyles | UTIL: Isaiah Hartenstein
+#2   $49800  mean  263.5  p90  311.2  p98  362.8  own  297%  PG: Stephen Curry | SG: Jaylen Clark | SF: Cameron Johnson | PF: Draymond Green | C: Nikola Jokic | G: Jamal Murray | F: Julian Strawther | UTIL: Rudy Gobert
+#3   $49600  mean  263.2  p90  310.5  p98  360.8  own  316%  PG: Stephen Curry | SG: Jaylen Clark | SF: Christian Braun | PF: Aday Mara | C: Nikola Jokic | G: Jamal Murray | F: Rui Hachimura | UTIL: Donte DiVincenzo
+#4   $50000  mean  267.5  p90  315.0  p98  359.8  own  321%  PG: Stephen Curry | SG: Jaylen Clark | SF: Gui Santos | PF: Draymond Green | C: Nikola Jokic | G: Jamal Murray | F: Trey Lyles | UTIL: Isaiah Hartenstein
+#5   $49900  mean  267.5  p90  314.4  p98  359.1  own  328%  PG: LaMelo Ball | SG: Jaylen Clark | SF: Jaden McDaniels | PF: Aday Mara | C: Nikola Jokic | G: Donte DiVincenzo | F: Trey Lyles | UTIL: Isaiah Hartenstein
+#6   $49900  mean  263.4  p90  311.1  p98  358.7  own  302%  PG: Stephen Curry | SG: Jaylen Clark | SF: Jonathan Kuminga | PF: Rui Hachimura | C: Nikola Jokic | G: Jamal Murray | F: Draymond Green | UTIL: Kris Dunn
+#7   $50000  mean  263.2  p90  311.7  p98  357.4  own  295%  PG: LaMelo Ball | SG: Christian Braun | SF: Cameron Johnson | PF: Rui Hachimura | C: Nikola Jokic | G: Jamal Murray | F: Draymond Green | UTIL: Kris Dunn
+#8   $50000  mean  261.6  p90  309.9  p98  344.5  own  332%  PG: LaMelo Ball | SG: Jaylen Clark | SF: Gui Santos | PF: Aday Mara | C: Isaiah Hartenstein | G: Stephen Curry | F: Rui Hachimura | UTIL: Jamal Murray
+#9   $50000  mean  258.5  p90  304.5  p98  343.6  own  290%  PG: LaMelo Ball | SG: Jaylen Clark | SF: Jaden McDaniels | PF: Rui Hachimura | C: Isaiah Hartenstein | G: Stephen Curry | F: Draymond Green | UTIL: Rudy Gobert
+#10  $50000  mean  258.5  p90  308.7  p98  351.4  own  281%  PG: LaMelo Ball | SG: Julian Strawther | SF: Jaden McDaniels | PF: Aday Mara | C: Isaiah Hartenstein | G: Stephen Curry | F: Rui Hachimura | UTIL: Trey Lyles
+#11  $50000  mean  257.2  p90  305.4  p98  360.2  own  268%  PG: Shai Gilgeous-Alexander | SG: Cameron Johnson | SF: Julian Strawther | PF: Aday Mara | C: Isaiah Hartenstein | G: LaMelo Ball | F: Trey Lyles | UTIL: Rudy Gobert
+#12  $49900  mean  253.7  p90  300.3  p98  345.5  own  248%  PG: Shai Gilgeous-Alexander | SG: Brandin Podziemski | SF: Ayo Dosunmu | PF: Aday Mara | C: Draymond Green | G: LaMelo Ball | F: Trey Lyles | UTIL: Donte DiVincenzo
+#13  $49800  mean  250.0  p90  294.4  p98  335.6  own  218%  PG: Shai Gilgeous-Alexander | SG: Cameron Johnson | SF: Jaden McDaniels | PF: Yaxel Lendeborg | C: Rudy Gobert | G: Donte DiVincenzo | F: Aday Mara | UTIL: Trey Lyles
+#14  $49900  mean  246.7  p90  290.8  p98  324.2  own  186%  PG: Shai Gilgeous-Alexander | SG: Ayo Dosunmu | SF: Jaden McDaniels | PF: Yaxel Lendeborg | C: Rudy Gobert | G: Kris Dunn | F: Draymond Green | UTIL: Donte DiVincenzo
+#15  $49900  mean  243.5  p90  287.7  p98  321.2  own  177%  PG: Shai Gilgeous-Alexander | SG: Brandin Podziemski | SF: Ayo Dosunmu | PF: Yaxel Lendeborg | C: Rudy Gobert | G: Julian Strawther | F: Cameron Johnson | UTIL: Kris Dunn
+#16  $49900  mean  243.1  p90  286.8  p98  321.6  own  172%  PG: Shai Gilgeous-Alexander | SG: Brandin Podziemski | SF: Jaden McDaniels | PF: Yaxel Lendeborg | C: Rudy Gobert | G: Julian Strawther | F: Kenrich Williams | UTIL: Donte DiVincenzo
+#17  $50000  mean  236.8  p90  278.3  p98  314.3  own  162%  PG: Shai Gilgeous-Alexander | SG: Ayo Dosunmu | SF: Jaden McDaniels | PF: Yaxel Lendeborg | C: Marvin Bagley III | G: Cameron Johnson | F: Jonathan Kuminga | UTIL: Donte DiVincenzo
+#18  $48200  mean  217.8  p90  259.4  p98  291.8  own  121%  PG: Brandin Podziemski | SG: Ayo Dosunmu | SF: Jonathan Kuminga | PF: Yaxel Lendeborg | C: Charles Bassey | G: Jared McCain | F: Christian Braun | UTIL: Kenrich Williams
+#19  $46400  mean  209.5  p90  249.1  p98  279.5  own  114%  PG: Brandin Podziemski | SG: Ayo Dosunmu | SF: Jonathan Kuminga | PF: Yaxel Lendeborg | C: Marvin Bagley III | G: Jared McCain | F: Alex Caruso | UTIL: Gui Santos
+#20  $43300  mean  193.2  p90  229.9  p98  257.8  own  109%  PG: Brandin Podziemski | SG: Ayo Dosunmu | SF: Alex Caruso | PF: Jonathan Kuminga | C: Charles Bassey | G: Jared McCain | F: Julian Strawther | UTIL: Kris Dunn
+
+--- stderr ---
+GUARD (build): ok - 0 block, 0 quarantined, 0 flags
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-25/builds/20261225T200119Z_DKSalaries_NBA_2026-12-25 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-25/builds/20261225T200119Z_DKSalaries_NBA_2026-12-25)
+20 DK players without a projection (treated as 0): Anthony Edwards, Bones Hyland, Ajay Mitchell, Chet Holmgren, Terrence Shannon Jr., Jimmy Butler, De'Anthony Melton, Joan Beringer, Jaylin Williams, Trevon Brazile, Kristaps Porzingis, Jalen Williams ...
+game lines: 71 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-25/lines.csv
+NBA live: 80 candidates from 80 solves (pool 51)
+NBA live: 20 lineups (12 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-25/lineups.csv

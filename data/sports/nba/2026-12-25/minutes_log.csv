@@ -1,0 +1,52 @@
+ts_utc,stage,name,team,salary,minutes,proj,source
+2026-12-25T20:01:18Z,3pm,Nikola Jokic,DEN,10900,34.1,61.98,props_partial
+2026-12-25T20:01:18Z,3pm,Shai Gilgeous-Alexander,OKC,10000,35.3,49.06,props_partial
+2026-12-25T20:01:18Z,3pm,LaMelo Ball,MIN,8400,32.4,44.88,props_partial
+2026-12-25T20:01:18Z,3pm,Jamal Murray,DEN,8100,33.7,43.76,props_partial
+2026-12-25T20:01:18Z,3pm,Stephen Curry,GS,8300,28.0,42.46,props_partial
+2026-12-25T20:01:18Z,3pm,Yaxel Lendeborg,GS,7900,32.1,38.49,props_partial
+2026-12-25T20:01:18Z,3pm,Jaden McDaniels,MIN,7600,35.0,36.39,props_partial
+2026-12-25T20:01:18Z,3pm,Isaiah Hartenstein,OKC,6500,30.7,34.29,props_partial
+2026-12-25T20:01:18Z,3pm,Ayo Dosunmu,MIN,7000,34.8,32.68,props_partial
+2026-12-25T20:01:18Z,3pm,Rudy Gobert,MIN,6400,32.8,32.38,props_partial
+2026-12-25T20:01:18Z,3pm,Aday Mara,OKC,6100,27.7,32.3,props_partial
+2026-12-25T20:01:18Z,3pm,Brandin Podziemski,GS,6700,34.5,31.85,props_partial
+2026-12-25T20:01:18Z,3pm,Jonathan Kuminga,MIN,6300,33.6,28.85,props_partial
+2026-12-25T20:01:18Z,3pm,Rui Hachimura,DEN,5100,29.4,26.02,props_partial
+2026-12-25T20:01:18Z,3pm,Jared McCain,OKC,5500,30.4,24.77,props_partial
+2026-12-25T20:01:18Z,3pm,Draymond Green,GS,4500,26.7,23.72,props_partial
+2026-12-25T20:01:18Z,3pm,Trey Lyles,MIN,4200,23.5,23.45,props_partial
+2026-12-25T20:01:18Z,3pm,Christian Braun,DEN,4900,29.3,22.47,props_partial
+2026-12-25T20:01:18Z,3pm,Cameron Johnson,DEN,4600,25.1,22.18,props_partial
+2026-12-25T20:01:18Z,3pm,Kenrich Williams,OKC,4500,26.5,20.49,props_partial
+2026-12-25T20:01:18Z,3pm,Alex Caruso,OKC,5100,22.5,20.02,props_partial
+2026-12-25T20:01:18Z,3pm,Gui Santos,GS,4300,24.4,19.48,props_partial
+2026-12-25T20:01:18Z,3pm,Julian Strawther,DEN,3800,18.3,18.66,props_partial
+2026-12-25T20:01:18Z,3pm,Jaylen Clark,MIN,3200,16.7,18.41,props_partial
+2026-12-25T20:01:18Z,3pm,Charles Bassey,GS,5400,21.8,18.21,fallback
+2026-12-25T20:01:18Z,3pm,Kris Dunn,DEN,3500,19.5,18.19,props_partial
+2026-12-25T20:01:18Z,3pm,Derrick Jones Jr.,DEN,4200,25.6,17.82,props_partial
+2026-12-25T20:01:18Z,3pm,DeMar DeRozan,DEN,3900,18.4,17.73,fallback
+2026-12-25T20:01:18Z,3pm,Brandon Williams,GS,3800,16.5,17.11,fallback
+2026-12-25T20:01:18Z,3pm,Bennett Stirtz,OKC,4100,23.2,15.84,props_partial
+2026-12-25T20:01:18Z,3pm,Donte DiVincenzo,MIN,3000,,15.79,props_partial
+2026-12-25T20:01:18Z,3pm,Gary Payton II,GS,3700,15.0,13.43,fallback
+2026-12-25T20:01:18Z,3pm,Marvin Bagley III,DEN,3600,15.3,13.34,fallback
+2026-12-25T20:01:18Z,3pm,Georges Niang,GS,3300,17.3,11.96,fallback
+2026-12-25T20:01:18Z,3pm,Al Horford,GS,3600,15.5,11.69,fallback
+2026-12-25T20:01:18Z,3pm,Nique Clifford,OKC,3200,15.3,11.48,props_partial
+2026-12-25T20:01:18Z,3pm,Nikola Topic,OKC,3600,12.8,10.33,fallback
+2026-12-25T20:01:18Z,3pm,Will Richard,GS,3500,15.6,8.87,fallback
+2026-12-25T20:01:18Z,3pm,Zyon Pullin,MIN,3300,14.0,7.58,fallback
+2026-12-25T20:01:18Z,3pm,Spencer Jones,DEN,3000,15.9,7.12,fallback
+2026-12-25T20:01:18Z,3pm,Ryan Nembhard,DEN,3000,14.3,6.71,fallback
+2026-12-25T20:01:18Z,3pm,Josh Dix,OKC,3100,15.0,6.52,fallback
+2026-12-25T20:01:18Z,3pm,Graham Ike,GS,3200,8.4,6.4,fallback
+2026-12-25T20:01:18Z,3pm,L.J. Cryer,GS,3100,14.3,6.14,fallback
+2026-12-25T20:01:18Z,3pm,Micah Peavy,OKC,3000,16.0,4.94,fallback
+2026-12-25T20:01:18Z,3pm,Malevy Leons,GS,3400,7.3,4.92,fallback
+2026-12-25T20:01:18Z,3pm,Alpha Diallo,DEN,3000,5.3,3.65,fallback
+2026-12-25T20:01:18Z,3pm,DaRon Holmes II,DEN,3000,3.0,3.12,fallback
+2026-12-25T20:01:18Z,3pm,Tyus Jones,DEN,3000,7.9,3.04,fallback
+2026-12-25T20:01:18Z,3pm,Brooks Barnhizer,OKC,3000,5.4,1.87,fallback
+2026-12-25T20:01:18Z,3pm,Johni Broome,MIN,3000,5.9,1.66,fallback
