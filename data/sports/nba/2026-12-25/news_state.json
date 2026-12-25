@@ -1,0 +1,434 @@
+{
+"group": 158824,
+"ct": 70,
+"players": {
+"45486265": {
+"name": "Nikola Jokic",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486311": {
+"name": "Shai Gilgeous-Alexander",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486331": {
+"name": "Anthony Edwards",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45486389": {
+"name": "LaMelo Ball",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486237": {
+"name": "Stephen Curry",
+"team": "GSW",
+"status": "Q",
+"starting": ""
+},
+"45486293": {
+"name": "Jamal Murray",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486460": {
+"name": "Yaxel Lendeborg",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486337": {
+"name": "Jaden McDaniels",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486316": {
+"name": "Ayo Dosunmu",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486404": {
+"name": "Brandin Podziemski",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486309": {
+"name": "Isaiah Hartenstein",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486263": {
+"name": "Rudy Gobert",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486341": {
+"name": "Bones Hyland",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45486392": {
+"name": "Jonathan Kuminga",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45486456": {
+"name": "Aday Mara",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486418": {
+"name": "Ajay Mitchell",
+"team": "OKC",
+"status": "OUT",
+"starting": ""
+},
+"45486424": {
+"name": "Chet Holmgren",
+"team": "OKC",
+"status": "OUT",
+"starting": ""
+},
+"45486345": {
+"name": "Terrence Shannon Jr.",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45486245": {
+"name": "Jimmy Butler",
+"team": "GSW",
+"status": "OUT",
+"starting": ""
+},
+"45486449": {
+"name": "Jared McCain",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486324": {
+"name": "Charles Bassey",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486302": {
+"name": "De'Anthony Melton",
+"team": "GSW",
+"status": "Q",
+"starting": ""
+},
+"45486256": {
+"name": "Alex Caruso",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486306": {
+"name": "Rui Hachimura",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486326": {
+"name": "Christian Braun",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486270": {
+"name": "Cameron Johnson",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486248": {
+"name": "Draymond Green",
+"team": "GSW",
+"status": "Q",
+"starting": ""
+},
+"45486275": {
+"name": "Kenrich Williams",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486431": {
+"name": "Gui Santos",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486279": {
+"name": "Trey Lyles",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486296": {
+"name": "Derrick Jones Jr.",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486469": {
+"name": "Bennett Stirtz",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486475": {
+"name": "Joan Beringer",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45486240": {
+"name": "DeMar DeRozan",
+"team": "DEN",
+"status": "OUT",
+"starting": ""
+},
+"45486363": {
+"name": "Jaylin Williams",
+"team": "OKC",
+"status": "OUT",
+"starting": ""
+},
+"45486321": {
+"name": "Brandon Williams",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486378": {
+"name": "Julian Strawther",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486283": {
+"name": "Gary Payton II",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486408": {
+"name": "Trevon Brazile",
+"team": "DEN",
+"status": "OUT",
+"starting": ""
+},
+"45486233": {
+"name": "Al Horford",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486314": {
+"name": "Marvin Bagley III",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486445": {
+"name": "Nikola Topic",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486260": {
+"name": "Kris Dunn",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486396": {
+"name": "Will Richard",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486427": {
+"name": "Malevy Leons",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486252": {
+"name": "Georges Niang",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486352": {
+"name": "Zyon Pullin",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486357": {
+"name": "Jaylen Clark",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486367": {
+"name": "Graham Ike",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486373": {
+"name": "Nique Clifford",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486386": {
+"name": "L.J. Cryer",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45486434": {
+"name": "Josh Dix",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486267": {
+"name": "Tyus Jones",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486288": {
+"name": "Kristaps Porzingis",
+"team": "GSW",
+"status": "OUT",
+"starting": ""
+},
+"45486290": {
+"name": "Donte DiVincenzo",
+"team": "MIN",
+"status": "Q",
+"starting": ""
+},
+"45486299": {
+"name": "Alpha Diallo",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486334": {
+"name": "Spencer Jones",
+"team": "DEN",
+"status": "OUT",
+"starting": ""
+},
+"45486349": {
+"name": "Jalen Williams",
+"team": "OKC",
+"status": "OUT",
+"starting": ""
+},
+"45486360": {
+"name": "Moses Moody",
+"team": "GSW",
+"status": "OUT",
+"starting": ""
+},
+"45486369": {
+"name": "Johni Broome",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486383": {
+"name": "Micah Peavy",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486401": {
+"name": "Ryan Nembhard",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486412": {
+"name": "Brooks Barnhizer",
+"team": "OKC",
+"status": "",
+"starting": ""
+},
+"45486416": {
+"name": "DaRon Holmes II",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486421": {
+"name": "Bryce Hopkins",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486439": {
+"name": "Cason Wallace",
+"team": "OKC",
+"status": "OUT",
+"starting": ""
+},
+"45486442": {
+"name": "Cam Whitmore",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45486453": {
+"name": "Cody Williams",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486463": {
+"name": "Rocco Zikarsky",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486465": {
+"name": "Isaiah Evans",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45486473": {
+"name": "Thomas Sorber",
+"team": "OKC",
+"status": "OUT",
+"starting": ""
+}
+},
+"checked": "2026-12-25T15:01:03.834575-05:00",
+"source": "dk"
+}
