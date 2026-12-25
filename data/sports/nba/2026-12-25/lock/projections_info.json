@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-25",
+ "games": 2,
+ "sources": [
+  "odds api 2 games / 12 credits (29 players)",
+  "kalshi (26 players)"
+ ],
+ "odds_api": {
+  "events": 2,
+  "credits": 12,
+  "remaining": "4928",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (342 players available)",
+ "players": 49,
+ "full": 0,
+ "partial": 29,
+ "fallback": 20,
+ "dk_rows": 71,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Bones Hyland",
+  "Jonathan Kuminga",
+  "Rui Hachimura"
+ ],
+ "with_minutes": 48,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 21,
+  "mean_abs_diff": 0.028
+ },
+ "pulled_at": "2026-12-25T18:50:54.955486-05:00",
+ "min_before_tip": 69.1
+}
