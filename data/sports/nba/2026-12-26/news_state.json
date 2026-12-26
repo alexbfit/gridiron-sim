@@ -347,7 +347,7 @@
 "45497221": {
 "name": "Naji Marshall",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45497225": {
@@ -839,7 +839,7 @@
 "45497489": {
 "name": "Tarik Biberovic",
 "team": "DAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45497492": {
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T18:11:18.231015-05:00",
+"checked": "2026-12-26T18:20:57.494546-05:00",
 "source": "dk"
 }
