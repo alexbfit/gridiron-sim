@@ -12,7 +12,7 @@
 "name": "Shai Gilgeous-Alexander",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486331": {
 "name": "Anthony Edwards",
@@ -66,7 +66,7 @@
 "name": "Isaiah Hartenstein",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486263": {
 "name": "Rudy Gobert",
@@ -120,7 +120,7 @@
 "name": "Jared McCain",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486324": {
 "name": "Charles Bassey",
@@ -138,7 +138,7 @@
 "name": "Alex Caruso",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486306": {
 "name": "Rui Hachimura",
@@ -168,7 +168,7 @@
 "name": "Kenrich Williams",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486431": {
 "name": "Gui Santos",
@@ -429,6 +429,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-25T19:41:03.691998-05:00",
+"checked": "2026-12-25T19:51:04.964775-05:00",
 "source": "dk"
 }
