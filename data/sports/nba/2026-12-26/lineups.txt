@@ -1,0 +1,29 @@
+#1   $50000  mean  268.4  p90  315.5  p98  362.6  own  287%  PG: Mikel Brown Jr. | SG: Devin Booker | SF: Cooper Flagg | PF: Wendell Carter Jr. | C: John Collins | G: Dejounte Murray | F: Morez Johnson | UTIL: Khaman Maluach
+#2   $49900  mean  266.0  p90  312.0  p98  359.8  own  287%  PG: Dejounte Murray | SG: Devin Booker | SF: Cooper Flagg | PF: Julius Randle | C: John Collins | G: Jordan Goodwin | F: Morez Johnson | UTIL: Jaylin Sellers
+#3   $50000  mean  262.7  p90  308.4  p98  358.3  own  268%  PG: Mikel Brown Jr. | SG: Devin Booker | SF: Cooper Flagg | PF: Tristan da Silva | C: Morez Johnson | G: Dejounte Murray | F: Zaccharie Risacher | UTIL: Paul Reed
+#4   $49800  mean  264.5  p90  311.0  p98  357.6  own  293%  PG: Mikel Brown Jr. | SG: Devin Booker | SF: Cooper Flagg | PF: Ausar Thompson | C: Morez Johnson | G: Dejounte Murray | F: Santi Aldama | UTIL: Jaylin Sellers
+#5   $50000  mean  263.6  p90  310.9  p98  357.1  own  264%  PG: Dejounte Murray | SG: Devin Booker | SF: Cooper Flagg | PF: Ausar Thompson | C: Paul Reed | G: Kevin Porter Jr. | F: Morez Johnson | UTIL: Khaman Maluach
+#6   $50000  mean  265.2  p90  315.6  p98  356.1  own  297%  PG: Mikel Brown Jr. | SG: Devin Booker | SF: Michael Porter Jr. | PF: Julius Randle | C: Morez Johnson | G: Dejounte Murray | F: Zion Williamson | UTIL: Jordan Goodwin
+#7   $50000  mean  262.1  p90  308.5  p98  354.6  own  266%  PG: Mikel Brown Jr. | SG: Trey Murphy III | SF: Ausar Thompson | PF: Julius Randle | C: Day'Ron Sharpe | G: Dejounte Murray | F: Zion Williamson | UTIL: Paul Reed
+#8   $49900  mean  262.3  p90  308.7  p98  347.7  own  257%  PG: Jeremiah Fears | SG: Devin Booker | SF: Michael Porter Jr. | PF: Julius Randle | C: John Collins | G: Mikel Brown Jr. | F: Morez Johnson | UTIL: Khaman Maluach
+#9   $49800  mean  261.8  p90  305.5  p98  336.8  own  245%  PG: Mikel Brown Jr. | SG: Duncan Robinson | SF: Cooper Flagg | PF: Julius Randle | C: John Collins | G: Jaylin Sellers | F: Ausar Thompson | UTIL: Paul Reed
+#10  $50000  mean  258.2  p90  305.4  p98  339.8  own  211%  PG: Daniss Jenkins | SG: Trey Murphy III | SF: Ausar Thompson | PF: Julius Randle | C: John Collins | G: Jalen Green | F: Michael Porter Jr. | UTIL: Paul Reed
+#11  $50000  mean  257.7  p90  299.9  p98  329.7  own  198%  PG: Cooper Flagg | SG: Kevin Porter Jr. | SF: Ausar Thompson | PF: Julius Randle | C: Wendell Carter Jr. | G: Jordan Goodwin | F: John Collins | UTIL: Paul Reed
+#12  $50000  mean  255.4  p90  300.8  p98  337.4  own  183%  PG: Jalen Suggs | SG: Daniss Jenkins | SF: Ausar Thompson | PF: Zion Williamson | C: Day'Ron Sharpe | G: Jalen Green | F: John Collins | UTIL: Paul Reed
+#13  $50000  mean  249.0  p90  293.5  p98  333.5  own  131%  PG: Jalen Suggs | SG: Trey Murphy III | SF: Michael Porter Jr. | PF: Zion Williamson | C: Day'Ron Sharpe | G: Jalen Green | F: Wendell Carter Jr. | UTIL: Khaman Maluach
+#14  $50000  mean  247.8  p90  291.3  p98  322.8  own  127%  PG: Immanuel Quickley | SG: Daniss Jenkins | SF: Michael Porter Jr. | PF: Zion Williamson | C: Day'Ron Sharpe | G: Jalen Green | F: Isaiah Joe | UTIL: Khaman Maluach
+#15  $49800  mean  246.5  p90  288.6  p98  319.5  own  123%  PG: Jalen Suggs | SG: Trey Murphy III | SF: Michael Porter Jr. | PF: Nikola Vucevic | C: Day'Ron Sharpe | G: Daniss Jenkins | F: Isaiah Joe | UTIL: Jalen Green
+#16  $50000  mean  247.3  p90  290.9  p98  325.0  own  135%  PG: Jalen Suggs | SG: Daniss Jenkins | SF: Michael Porter Jr. | PF: Zion Williamson | C: Day'Ron Sharpe | G: Jalen Green | F: Norman Powell | UTIL: Jaylin Sellers
+#17  $50000  mean  246.8  p90  289.6  p98  320.7  own  119%  PG: Jalen Suggs | SG: Daniss Jenkins | SF: Anthony Black | PF: Zion Williamson | C: Day'Ron Sharpe | G: Jalen Green | F: Isaiah Joe | UTIL: Wendell Carter Jr.
+#18  $50000  mean  241.8  p90  284.8  p98  314.4  own   97%  PG: Josh Giddey | SG: Daniss Jenkins | SF: Trey Murphy III | PF: Wendell Carter Jr. | C: Khaman Maluach | G: Immanuel Quickley | F: Tristan da Silva | UTIL: Jalen Suggs
+#19  $50000  mean  242.1  p90  283.2  p98  312.8  own   97%  PG: Immanuel Quickley | SG: Trey Murphy III | SF: Isaiah Joe | PF: Miles Bridges | C: Khaman Maluach | G: Jalen Suggs | F: Wendell Carter Jr. | UTIL: Jeremiah Fears
+#20  $50000  mean  239.1  p90  279.2  p98  308.3  own   89%  PG: Immanuel Quickley | SG: Trey Murphy III | SF: Norman Powell | PF: Miles Bridges | C: Wendell Carter Jr. | G: Jeremiah Fears | F: Anthony Black | UTIL: Duncan Robinson
+
+--- stderr ---
+GUARD (build): ok - 0 block, 0 quarantined, 0 flags
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-26/builds/20261226T200110Z_DKSalaries_NBA_2026-12-26 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-26/builds/20261226T200110Z_DKSalaries_NBA_2026-12-26)
+44 DK players without a projection (treated as 0): Scottie Barnes, Cade Cunningham, Franz Wagner, Paolo Banchero, Kawhi Leonard, Kyrie Irving, Jalen Smith, PJ Washington, Dillon Brooks, Jalen Duren, Collin Gillespie, Nolan Traore ...
+game lines: 142 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-26/lines.csv
+NBA live: 80 candidates from 80 solves (pool 93)
+NBA live: 20 lineups (12 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-26/lineups.csv
