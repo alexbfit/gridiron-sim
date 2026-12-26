@@ -228,3 +228,39 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-26T00:41Z,nba_lineups,0022600013,MIN,LaMelo Ball,1630163,Confirmed,Active,1,2026-12-25T19:35:00
 2026-12-26T00:41Z,nba_lineups,0022600013,MIN,Jaden McDaniels,1630183,Confirmed,Active,1,2026-12-25T19:35:00
 2026-12-26T00:41Z,nba_lineups,0022600013,MIN,Rudy Gobert,203497,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Nikola Jokić,203999,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Tyus Jones,1626145,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Kris Dunn,1627739,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Jamal Murray,1627750,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Derrick Jones Jr.,1627884,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Marvin Bagley III,1628963,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Cameron Johnson,1629661,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Julian Strawther,1631124,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Christian Braun,1631128,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Cam Whitmore,1641715,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,DaRon Holmes II,1641747,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Ryan Nembhard,1642948,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Bryce Hopkins,1643624,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Alpha Diallo,1643813,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,DeMar DeRozan,201942,Confirmed,Inactive,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Rui Hachimura,1629060,Confirmed,Inactive,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Trevon Brazile,1642350,Confirmed,Inactive,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,DEN,Spencer Jones,1642461,Confirmed,Inactive,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Al Horford,201143,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Stephen Curry,201939,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Draymond Green,203110,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Georges Niang,1627777,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Gary Payton II,1627780,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Charles Bassey,1629646,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Brandon Williams,1630314,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Gui Santos,1630611,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Brandin Podziemski,1641764,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Malevy Leons,1642502,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Yaxel Lendeborg,1642865,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Will Richard,1642954,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,LJ Cryer,1643018,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Graham Ike,1643633,Confirmed,Active,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Jimmy Butler III,202710,Confirmed,Inactive,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Kristaps Porziņģis,204001,Confirmed,Inactive,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,De'Anthony Melton,1629001,Confirmed,Inactive,0,2026-12-25T21:31:00
+2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Moses Moody,1630541,Confirmed,Inactive,0,2026-12-25T21:31:00
