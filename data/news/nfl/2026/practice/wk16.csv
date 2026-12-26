@@ -711,3 +711,193 @@ seen_at,season,week,game_day,team,player,pos,gsis_id,injury,practice_status,game
 2026-12-26T00:01:02Z,2026,16,"Saturday, December 26th",IND,Jerry Tillery,DT,00-0035674,,Limited Participation in Practice,
 2026-12-26T00:01:02Z,2026,16,"Saturday, December 26th",IND,Justin Walley,CB,00-0040139,Concussion,Did Not Participate In Practice,Out
 2026-12-26T00:01:02Z,2026,16,"Saturday, December 26th",IND,Charvarius Ward,CB,00-0034573,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CAR,Jalen Coker,WR,00-0039491,Quadricep,Did Not Participate In Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CAR,Ikem Ekwonu,T,00-0037229,Knee,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CAR,Jaycee Horn,CB,00-0036944,Quadricep,Did Not Participate In Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CAR,Chuba Hubbard,RB,00-0036555,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CAR,Patrick Jones II,LB,00-0037007,Ankle,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CAR,Damien Lewis,G,00-0036417,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CAR,Devin Lloyd,LB,00-0037244,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CAR,Darren Waller,TE,00-0031610,Knee,Did Not Participate In Practice,Doubtful
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CAR,Bryce Young,QB,00-0039150,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Chris Boswell,K,00-0031136,Back,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Carson Bruener,LB,00-0040231,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Sean Murphy-Bunting,CB,00-0035239,Quadricep,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Pat Freiermuth,TE,00-0036894,"Knee, Hamstring",Did Not Participate In Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Nick Herbig,LB,00-0038577,Ribs,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Cameron Heyward,DT,00-0027969,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Donte Kent,CB,00-0040232,Knee,Full Participation in Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Mason McCormick,G,00-0039358,Ankle,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Michael Pittman,WR,00-0036252,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Patrick Queen,LB,00-0036323,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Jalen Ramsey,CB,00-0033055,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Mason Rudolph,QB,00-0034771,Hamstring,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Jack Sawyer,LB,00-0040160,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,Darnell Washington,TE,00-0038558,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",PIT,T.J. Watt,LB,00-0033886,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TB,Alex Anzalone,LB,00-0033914,Ankle,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TB,Evan Deckers,LS,00-0038817,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TB,Bucky Irving,RB,00-0039361,"Ankle, Not injury related - personal matter",Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TB,Justin Skule,T,00-0034989,Calf,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TB,Antoine Winfield Jr.,S,00-0036411,Ankle,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Billy Bowman Jr.,CB,00-0040156,Hamstring,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Kendal Daniels,LB,00-0041066,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Gervon Dexter Sr.,DT,00-0039070,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,DeMarcco Hellams,S,00-0038628,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,C.J. Henderson,CB,00-0036281,Ankle,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Chris Lindstrom,G,00-0035630,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Drake London,WR,00-0037238,Concussion,Limited Participation in Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Jake Matthews,T,00-0031279,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Kyle Pitts,TE,00-0036970,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Bijan Robinson,RB,00-0038542,Knee,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Cameron Thomas,DE,00-0037815,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ATL,Olamide Zaccheaus,WR,00-0035208,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Tyson Campbell,CB,00-0036974,Knee,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Maliek Collins,DT,00-0033131,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,KC Concepcion,WR,00-0041547,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Malachi Corley,WR,00-0039920,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Mason Graham,DT,00-0040685,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Mike Hall Jr.,DT,00-0039895,Concussion,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Myles Harden,CB,00-0039417,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Tytus Howard,T,00-0035234,Knee,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Elgton Jenkins,C,00-0035526,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Quinshon Judkins,RB,00-0040784,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Emmanuel McNeil-Warren,S,00-0041471,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Jared Verse,DE,00-0039852,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Quincy Williams,LB,00-0035680,Concussion,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",CLE,Sam Williams,DE,00-0037665,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Ethan Burke,LB,00-0040978,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Calais Campbell,DT,00-0026190,,Did Not Participate In Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Josh Cuevas,TE,00-0040887,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Mike Green,LB,00-0040722,Foot,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Kyle Hamilton,S,00-0038038,Groin,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Jaylinn Hawkins,S,00-0036302,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Marlon Humphrey,CB,00-0033281,Concussion,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Olaivavega Ioane,G,00-0040866,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Keondre Jackson,S,00-0040104,Foot,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Bilhal Kone,CB,00-0040073,Quadricep,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Keyon Martin,CB,00-0040636,Concussion,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Roger Rosengarten,T,00-0039233,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,John Simpson,G,00-0036369,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",BAL,Nate Wiggins,CB,00-0039232,Concussion,Did Not Participate In Practice,Doubtful
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NE,Andy Borregales,K,00-0040200,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NE,Tommy DeVito,QB,00-0038476,Chest,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NE,DeMario Douglas,WR,00-0038621,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NE,Reggie Gilliam,FB,00-0036187,Wrist,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NE,TreVeyon Henderson,RB,00-0040734,Illness,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NE,Drake Maye,QB,00-0039851,Fibula,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NE,Morgan Moses,T,00-0031330,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NE,Rhamondre Stevenson,RB,00-0036875,Knee,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NE,Charles Woods,CB,00-0039770,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NYJ,David Bailey,DE,00-0041026,Hamstring,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NYJ,Tyler Baron,DE,00-0040196,Knee,Full Participation in Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NYJ,Anez Cooper,G,00-0041097,Shoulder,Full Participation in Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NYJ,Dylan Parham,G,00-0037255,Knee,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NYJ,Harrison Phillips,DT,00-0034782,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NYJ,Jeremy Ruckert,TE,00-0037805,Elbow,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Budda Baker,S,00-0033890,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Jeremiyah Love,RB,00-0041027,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Isaac Seumalo,G,00-0032954,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Karson Sharar,LB,00-0041093,Concussion,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Cody Simon,LB,00-0040645,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Kedon Slovis,QB,00-0039577,Chest,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Josh Sweat,LB,00-0034381,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Ke'Shawn Williams,WR,00-0040534,Knee,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Wydett Williams Jr.,S,00-0041370,Knee,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",ARI,Andrew Wingard,S,00-0035378,Elbow,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NO,Christian Braswell,CB,00-0038616,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NO,Barion Brown,WR,00-0041099,Knee,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NO,Kaden Elliss,LB,00-0035316,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NO,Martin Emerson,CB,00-0037250,Shin,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NO,Anfernee Jennings,LB,00-0036193,Hamstring,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NO,Jonas Sanker,S,00-0040643,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NO,Tyler Shough,QB,00-0040743,Shoulder,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NO,Jordyn Tyson,WR,00-0041029,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",NO,Pete Werner,LB,00-0036927,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LAC,Tre Harris,WR,00-0040727,Back,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LAC,Daiyan Henley,LB,00-0038553,Knee,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LAC,Khalil Mack,DE,00-0031040,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LAC,R.J. Mickens,S,00-0040221,Shin,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LAC,David Njoku,TE,00-0033885,Foot,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LAC,Kimani Vidal,RB,00-0039391,Knee,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LAC,Isaiah World,T,00-0041387,Knee,Limited Participation in Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Zayne Anderson,S,00-0036677,Neck,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Julius Brents,CB,00-0039156,Knee,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Aaron Brewer,C,00-0036171,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Keith Cooper Jr.,DT,00-0040655,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Ollie Gordon II,RB,00-0040198,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Trey Moore,LB,00-0041526,Ankle,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Jalen Reagor,WR,00-0036387,Groin,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Jacob Rodriguez,LB,00-0041522,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Jonah Savaiinaea,G,00-0040742,Ankle,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Dante Trader Jr.,S,00-0040182,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Malik Willis,QB,00-0038128,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",MIA,Jaylen Wright,RB,00-0039874,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TEN,John Franklin-Myers,DE,00-0034805,"Concussion, Back",Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TEN,Truman Jones,DE,00-0038514,Hamstring,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TEN,Tony Pollard,RB,00-0035261,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TEN,Carnell Tate,WR,00-0041438,Ankle,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TEN,Tommy Townsend,P,00-0035889,"Achilles, Knee",Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",TEN,James Williams,LB,00-0039430,Hamstring,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Jack Bech,WR,00-0040729,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Brock Bowers,TE,00-0039338,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Adam Butler,DT,00-0033381,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Jeremy Chinn,S,00-0036293,Back,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Maxx Crosby,DE,00-0034973,Shoulder,Did Not Participate In Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Folorunso Fatukasi,DT,00-0034275,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Darrell Luter Jr.,CB,00-0038594,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Michael Mayer,TE,00-0039066,Knee,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,JJ Pegues,DT,00-0040199,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Quay Walker,LB,00-0037074,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",LV,Dareke Young,WR,00-0037093,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Keenan Allen,WR,00-0030279,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Mike Evans,WR,00-0031408,Achilles,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Dre Greenlaw,LB,00-0034982,"Neck, Not injury related - resting player",Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Isaac Guerendo,RB,00-0039363,Pectoral,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Mac Jones,QB,00-0036972,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Deommodore Lenoir,CB,00-0036563,Knee,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Christian McCaffrey,RB,00-0033280,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Siran Neal,S,00-0034391,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Dominick Puni,G,00-0039351,Knee,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Deebo Samuel Sr.,WR,00-0035719,Shoulder,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Upton Stout,CB,00-0040152,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Fred Warner,LB,00-0034815,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",SF,Trent Williams,T,00-0027857,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Felix Anudike-Uzomah,DE,00-0039006,Elbow,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Jeffrey Bassa,LB,00-0040072,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Bryson Eason,DT,00-0041358,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Joshua Ezeudu,G,00-0037807,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Creed Humphrey,C,00-0036623,Knee,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Patrick Mahomes,QB,00-0033873,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Jaylon Moore,T,00-0036557,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Omarr Norman-Lott,DT,00-0040748,"Knee, Illness",Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Rashee Rice,WR,00-0039067,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,Trey Smith,G,00-0036660,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",KC,L'Jarius Sneed,CB,00-0036374,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,LeQuint Allen Jr.,RB,00-0040238,Shoulder,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Zach Durfee,DE,00-0041122,Oblique,Full Participation in Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Quinn Ewers,QB,00-0040234,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Daniel Faalele,G,00-0038118,Ankle,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Travis Hunter,CB,00-0040718,Thumb,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Antonio Johnson,S,00-0038596,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Trevor Lawrence,QB,00-0036971,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Jalen McLeod,LB,00-0040209,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Chris Rodriguez Jr.,RB,00-0038611,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Bhayshul Tuten,RB,00-0040719,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",JAX,Parker Washington,WR,00-0038606,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",DAL,Camden Brown,WR,00-0040930,Collarbone,Did Not Participate In Practice,Out
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",DAL,Caleb Downs,S,00-0040865,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",DAL,Cobie Durant,CB,00-0037839,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",DAL,Tyler Goodson,RB,00-0037120,Knee,Full Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",DAL,Otito Ogbonnia,DE,00-0037270,Ankle,Limited Participation in Practice,Questionable
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",DAL,Shavon Revel Jr.,CB,00-0040008,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Sunday, December 27th",DAL,Quinnen Williams,DT,00-0035718,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Monday, December 28th",DET,Devin Cochran,T,00-0037414,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Monday, December 28th",DET,Thomas Harper,S,00-0039660,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Monday, December 28th",DET,Tyler Lacy,DE,00-0038940,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Monday, December 28th",DET,Giovanni Manu,T,00-0039362,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Monday, December 28th",DET,Blake Miller,T,00-0041439,,Did Not Participate In Practice,
+2026-12-26T01:15:50Z,2026,16,"Monday, December 28th",DET,Isiah Pacheco,RB,00-0037197,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Monday, December 28th",DET,Ennis Rakestraw Jr.,CB,00-0039862,,Full Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Monday, December 28th",DET,Amon-Ra St. Brown,WR,00-0036963,,Limited Participation in Practice,
+2026-12-26T01:15:50Z,2026,16,"Monday, December 28th",DET,Sione Vaki,RB,00-0039364,,Full Participation in Practice,
