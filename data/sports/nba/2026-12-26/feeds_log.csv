@@ -284,3 +284,38 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-26T22:41Z,nba_lineups,0022600441,BKN,Mikel Brown Jr.,1643414,Confirmed,Active,1,2026-12-26T17:36:00
 2026-12-26T22:41Z,nba_lineups,0022600441,BKN,Julius Randle,203944,Confirmed,Active,1,2026-12-26T17:36:00
 2026-12-26T22:41Z,nba_lineups,0022600441,BKN,Day'Ron Sharpe,1630549,Confirmed,Active,1,2026-12-26T17:36:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Kyle Anderson,203937,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Jakob Poeltl,1627751,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,RJ Barrett,1629628,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Immanuel Quickley,1630193,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Malachi Smith,1641869,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Ja'Kobe Walter,1642266,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Jamal Shead,1642347,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Tyreke Key,1642615,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Collin Murray-Boyles,1642867,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Alijah Martin,1642918,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Nate Bittle,1642927,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Allen Graves,1643512,Confirmed,Active,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Kawhi Leonard,202695,Confirmed,Inactive,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Scottie Barnes,1630567,Confirmed,Inactive,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Trayce Jackson-Davis,1631218,Confirmed,Inactive,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Jamison Battle,1642419,Confirmed,Inactive,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,TOR,Jaden Bradley,1643558,Confirmed,Inactive,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Nikola Vučević,202696,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Jevon Carter,1628975,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Wendell Carter Jr.,1628976,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Kevin Porter Jr.,1629645,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Desmond Bane,1630217,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Jalen Suggs,1630591,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Colin Castleton,1630658,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Jamal Cain,1631288,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Alex Morales,1631457,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Amen Thompson,1641708,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Tristan da Silva,1641783,Confirmed,Active,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Jonathan Isaac,1628371,Confirmed,Inactive,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Goga Bitadze,1629048,Confirmed,Inactive,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Franz Wagner,1630532,Confirmed,Inactive,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Paolo Banchero,1631094,Confirmed,Inactive,0,2026-12-26T18:02:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Jase Richardson,1642859,Confirmed,Inactive,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Noah Penda,1642869,Confirmed,Inactive,0,2026-12-26T18:03:00
+2026-12-26T23:11Z,nba_lineups,0022600442,ORL,Izaiyah Nelson,1643593,Confirmed,Inactive,0,2026-12-26T18:03:00
