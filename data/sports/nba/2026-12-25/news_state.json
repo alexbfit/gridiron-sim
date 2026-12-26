@@ -6,7 +6,7 @@
 "name": "Nikola Jokic",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486311": {
 "name": "Shai Gilgeous-Alexander",
@@ -30,19 +30,19 @@
 "name": "Stephen Curry",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486293": {
 "name": "Jamal Murray",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486460": {
 "name": "Yaxel Lendeborg",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486337": {
 "name": "Jaden McDaniels",
@@ -60,7 +60,7 @@
 "name": "Brandin Podziemski",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486309": {
 "name": "Isaiah Hartenstein",
@@ -150,19 +150,19 @@
 "name": "Christian Braun",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486270": {
 "name": "Cameron Johnson",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486248": {
 "name": "Draymond Green",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486275": {
 "name": "Kenrich Williams",
@@ -174,7 +174,7 @@
 "name": "Gui Santos",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486279": {
 "name": "Trey Lyles",
@@ -186,7 +186,7 @@
 "name": "Derrick Jones Jr.",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486469": {
 "name": "Bennett Stirtz",
@@ -429,6 +429,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-25T22:01:12.238137-05:00",
+"checked": "2026-12-25T22:11:22.407554-05:00",
 "source": "dk"
 }
