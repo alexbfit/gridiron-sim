@@ -9,3 +9,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 05:41 PM Day'Ron Sharpe (BKN) starting: '' -> 'Starter'
 - 05:41 PM Mikel Brown Jr. (BKN) starting: '' -> 'Starter'
 - 05:41 PM Danny Wolf (BKN) starting: '' -> 'Starter'
+- 05:51 PM Zion Williamson (NOP) starting: '' -> 'Starter'
+- 05:51 PM Michael Porter Jr. (NOP) starting: '' -> 'Starter'
+- 05:51 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
+- 05:51 PM Jalen Green (NOP) starting: '' -> 'Starter'
+- 05:51 PM DeAndre Jordan (NOP) starting: '' -> 'Starter'

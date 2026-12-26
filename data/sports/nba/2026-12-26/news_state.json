@@ -78,7 +78,7 @@
 "name": "Zion Williamson",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497061": {
 "name": "Kyrie Irving",
@@ -102,13 +102,13 @@
 "name": "Michael Porter Jr.",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497076": {
 "name": "Jeremiah Fears",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497079": {
 "name": "Collin Murray-Boyles",
@@ -174,7 +174,7 @@
 "name": "Jalen Green",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497119": {
 "name": "Jalen Smith",
@@ -744,7 +744,7 @@
 "name": "DeAndre Jordan",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497444": {
 "name": "Tobi Lawal",
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T17:41:30.084548-05:00",
+"checked": "2026-12-26T17:51:27.495056-05:00",
 "source": "dk"
 }
