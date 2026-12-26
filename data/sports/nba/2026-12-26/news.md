@@ -17,3 +17,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:01 PM Jamison Battle (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
 - 06:20 PM Naji Marshall (DAL) status: 'Q' -> ''
 - 06:20 PM Tarik Biberovic (DAL) status: 'Q' -> ''
+- 06:25 PM Jakob Poeltl (TOR) status: 'Q' -> ''
