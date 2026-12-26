@@ -29,7 +29,7 @@
 "45486237": {
 "name": "Stephen Curry",
 "team": "GSW",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45486293": {
@@ -161,7 +161,7 @@
 "45486248": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45486275": {
@@ -429,6 +429,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-25T21:11:04.002937-05:00",
+"checked": "2026-12-25T21:21:10.580831-05:00",
 "source": "dk"
 }
