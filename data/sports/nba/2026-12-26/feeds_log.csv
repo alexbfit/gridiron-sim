@@ -151,3 +151,39 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-26T20:11Z,nba_lineups,0022600439,ATL,Kingston Flemings,1643412,Confirmed,Active,1,2026-12-26T15:02:00
 2026-12-26T20:11Z,nba_lineups,0022600439,ATL,Luguentz Dort,1629652,Confirmed,Active,1,2026-12-26T15:02:00
 2026-12-26T20:11Z,nba_lineups,0022600439,ATL,Onyeka Okongwu,1630168,Confirmed,Active,1,2026-12-26T15:02:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,T.J. McConnell,204456,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Kelly Oubre Jr.,1626162,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Larry Nance Jr.,1626204,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Pascal Siakam,1627783,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Ivica Zubac,1627826,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Andrew Nembhard,1629614,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Obi Toppin,1630167,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Aaron Nesmith,1630174,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Jay Huff,1630643,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Blake Wesley,1631104,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Jarace Walker,1641716,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Jalen Slawson,1641771,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Johnny Furphy,1642277,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Tyrese Haliburton,1630169,Confirmed,Inactive,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Quenton Jackson,1631245,Confirmed,Inactive,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Kobe Brown,1641738,Confirmed,Inactive,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Ben Sheppard,1641767,Confirmed,Inactive,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,IND,Braden Smith,1643552,Confirmed,Inactive,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Jusuf Nurkić,203994,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Lauri Markkanen,1628374,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Mo Bamba,1628964,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Jaren Jackson Jr.,1628991,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Svi Mykhailiuk,1629004,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Josh Okogie,1629006,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Jaxson Hayes,1629637,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Cam Thomas,1630560,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Keyonte George,1641718,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Brice Sensabaugh,1641729,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Isaiah Collier,1642268,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Kyle Filipowski,1642271,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Ace Bailey,1642846,Confirmed,Active,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Josh Green,1630182,Confirmed,Inactive,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Harrison Ingram,1631127,Confirmed,Inactive,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Kobe Bufkin,1641723,Confirmed,Inactive,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Jonas Aidoo,1643265,Confirmed,Inactive,0,2026-12-26T16:08:00
+2026-12-26T21:11Z,nba_lineups,0022600440,UTA,Darryn Peterson,1643408,Confirmed,Inactive,0,2026-12-26T16:08:00
