@@ -18,3 +18,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:20 PM Naji Marshall (DAL) status: 'Q' -> ''
 - 06:20 PM Tarik Biberovic (DAL) status: 'Q' -> ''
 - 06:25 PM Jakob Poeltl (TOR) status: 'Q' -> ''
+- 06:31 PM Caleb Wilson (CHI) status: 'Q' -> ''
