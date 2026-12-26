@@ -14,3 +14,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 05:51 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
 - 05:51 PM Jalen Green (NOP) starting: '' -> 'Starter'
 - 05:51 PM DeAndre Jordan (NOP) starting: '' -> 'Starter'
+- 06:01 PM Jamison Battle (TOR) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.05)
