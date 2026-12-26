@@ -648,3 +648,23 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 SF: Jonathan Kuminga -> Jaden McDaniels ($7600, proj 36.4)
     - lineup 19 SF: Jonathan Kuminga -> Jaden McDaniels ($7600, proj 36.4)
     - lineup 20 PF: Jonathan Kuminga -> Jaden McDaniels ($7600, proj 36.4)
+- 10:41 PM Anthony Edwards (MIN) status: 'OUT' -> ''
+- 10:41 PM Bones Hyland (MIN) status: 'OUT' -> ''
+- 10:41 PM Jonathan Kuminga (MIN) status: 'OUT' -> ''
+- 10:41 PM Ajay Mitchell (OKC) status: 'OUT' -> ''
+- 10:41 PM Chet Holmgren (OKC) status: 'OUT' -> ''
+- 10:41 PM Terrence Shannon Jr. (MIN) status: 'OUT' -> ''
+- 10:41 PM Joan Beringer (MIN) status: 'OUT' -> ''
+- 10:41 PM Jaylin Williams (OKC) status: 'OUT' -> ''
+- 10:41 PM Jaylen Clark (MIN) status: 'OUT' -> ''
+- 10:41 PM Jalen Williams (OKC) status: 'OUT' -> ''
+- 10:41 PM Cason Wallace (OKC) status: 'OUT' -> ''
+- 10:41 PM Thomas Sorber (OKC) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> game already locked
+    - lineup 3 F: Rui Hachimura -> game already locked
+    - lineup 6 PF: Rui Hachimura -> game already locked
+    - lineup 7 PF: Rui Hachimura -> game already locked
+    - lineup 8 F: Rui Hachimura -> game already locked
+    - lineup 9 PF: Rui Hachimura -> game already locked
+    - lineup 10 F: Rui Hachimura -> game already locked
