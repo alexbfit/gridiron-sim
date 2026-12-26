@@ -77,13 +77,13 @@
 "45486341": {
 "name": "Bones Hyland",
 "team": "MIN",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45486392": {
 "name": "Jonathan Kuminga",
 "team": "MIN",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45486456": {
@@ -107,7 +107,7 @@
 "45486345": {
 "name": "Terrence Shannon Jr.",
 "team": "MIN",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45486245": {
@@ -161,7 +161,7 @@
 "45486248": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45486275": {
@@ -197,7 +197,7 @@
 "45486475": {
 "name": "Joan Beringer",
 "team": "MIN",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45486240": {
@@ -287,7 +287,7 @@
 "45486357": {
 "name": "Jaylen Clark",
 "team": "MIN",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45486367": {
@@ -429,6 +429,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-25T22:51:18.401171-05:00",
+"checked": "2026-12-25T23:01:08.472077-05:00",
 "source": "dk"
 }
