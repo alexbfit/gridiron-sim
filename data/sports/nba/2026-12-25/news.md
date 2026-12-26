@@ -372,3 +372,16 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 SF: Jonathan Kuminga -> Jaden McDaniels ($7600, proj 36.4)
     - lineup 19 SF: Jonathan Kuminga -> Jaden McDaniels ($7600, proj 36.4)
     - lineup 20 PF: Jonathan Kuminga -> Yaxel Lendeborg ($7900, proj 38.5)
+  - lineups holding an Out player: 11 of 20
+    - lineup 1 PF: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
+    - lineup 3 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
+    - lineup 6 SF: Jonathan Kuminga -> game already locked
+    - lineup 6 PF: Rui Hachimura -> Derrick Jones Jr. ($4200, proj 17.8)
+    - lineup 7 PF: Rui Hachimura -> Derrick Jones Jr. ($4200, proj 17.8)
+    - lineup 8 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
+    - lineup 9 PF: Rui Hachimura -> Derrick Jones Jr. ($4200, proj 17.8)
+    - lineup 10 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
+    - lineup 17 F: Jonathan Kuminga -> game already locked
+    - lineup 18 SF: Jonathan Kuminga -> game already locked
+    - lineup 19 SF: Jonathan Kuminga -> game already locked
+    - lineup 20 PF: Jonathan Kuminga -> game already locked
