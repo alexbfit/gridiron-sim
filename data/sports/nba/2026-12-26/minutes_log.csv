@@ -97,3 +97,101 @@ ts_utc,stage,name,team,salary,minutes,proj,source
 2026-12-26T20:01:10Z,3pm,Duop Reath,PHO,3000,4.4,3.02,fallback
 2026-12-26T20:01:10Z,3pm,Alex Morales,ORL,3000,8.7,2.78,fallback
 2026-12-26T20:01:10Z,3pm,Marcus Sasser,DAL,3000,6.0,2.33,fallback
+2026-12-26T16:51:11Z,lock,Cooper Flagg,DAL,11500,37.5,57.21,props_partial
+2026-12-26T16:51:11Z,lock,Devin Booker,PHO,8500,35.4,44.53,props_partial
+2026-12-26T16:51:11Z,lock,Julius Randle,BKN,7800,34.8,40.78,props_partial
+2026-12-26T16:51:11Z,lock,Ausar Thompson,DET,7100,30.2,37.21,props_partial
+2026-12-26T16:51:11Z,lock,Zion Williamson,NO,7400,35.4,36.93,props_partial
+2026-12-26T16:51:11Z,lock,Jalen Suggs,ORL,7500,28.3,36.64,props_partial
+2026-12-26T16:51:11Z,lock,Immanuel Quickley,TOR,7600,31.6,35.74,props_partial
+2026-12-26T16:51:11Z,lock,Michael Porter Jr.,NO,7000,33.3,35.1,props_partial
+2026-12-26T16:51:11Z,lock,Josh Giddey,CHI,7700,28.6,34.74,props_partial
+2026-12-26T16:51:11Z,lock,RJ Barrett,TOR,8100,33.5,34.52,props_partial
+2026-12-26T16:51:11Z,lock,Desmond Bane,ORL,7200,33.8,32.45,props_partial
+2026-12-26T16:51:11Z,lock,Jeremiah Fears,NO,6900,31.1,32.02,props_partial
+2026-12-26T16:51:11Z,lock,Collin Murray-Boyles,TOR,6800,25.9,31.53,props_partial
+2026-12-26T16:51:11Z,lock,Mikel Brown Jr.,BKN,5600,31.5,31.34,props_partial
+2026-12-26T16:51:11Z,lock,Day'Ron Sharpe,BKN,6200,28.4,30.93,props_partial
+2026-12-26T16:51:11Z,lock,Trey Murphy III,BKN,6300,33.8,30.74,props_partial
+2026-12-26T16:51:11Z,lock,Miles Bridges,PHO,6500,30.4,30.65,props_partial
+2026-12-26T16:51:11Z,lock,Daniss Jenkins,DET,6100,32.3,30.16,props_partial
+2026-12-26T16:51:11Z,lock,Daniel Gafford,DAL,6700,28.8,30.03,props_partial
+2026-12-26T16:51:11Z,lock,Norman Powell,CHI,6600,29.3,29.92,props_partial
+2026-12-26T16:51:11Z,lock,Jalen Green,NO,5900,30.9,29.54,props_partial
+2026-12-26T16:51:11Z,lock,Dejounte Murray,PHO,4900,23.4,29.33,props_partial
+2026-12-26T16:51:11Z,lock,Anthony Black,ORL,6000,30.0,28.88,props_partial
+2026-12-26T16:51:11Z,lock,Matas Buzelis,CHI,6400,26.7,28.16,props_partial
+2026-12-26T16:51:11Z,lock,John Collins,DET,5100,26.8,27.93,props_partial
+2026-12-26T16:51:11Z,lock,Isaiah Joe,DET,5500,30.9,27.52,props_partial
+2026-12-26T16:51:11Z,lock,Wendell Carter Jr.,ORL,5400,30.5,27.1,props_partial
+2026-12-26T16:51:11Z,lock,Morez Johnson,DAL,4700,22.9,27.04,props_partial
+2026-12-26T16:51:11Z,lock,Nikola Vucevic,ORL,5300,18.4,25.88,props_partial
+2026-12-26T16:51:11Z,lock,Paul Reed,DET,4700,21.9,25.0,props_partial
+2026-12-26T16:51:11Z,lock,Derik Queen,NO,5500,21.0,24.34,props_partial
+2026-12-26T16:51:11Z,lock,Tristan da Silva,ORL,5100,31.8,24.27,props_partial
+2026-12-26T16:51:11Z,lock,Caleb Wilson,CHI,6000,30.7,23.76,props_partial
+2026-12-26T16:51:11Z,lock,Jakob Poeltl,TOR,5800,28.4,23.55,props_partial
+2026-12-26T16:51:11Z,lock,Duncan Robinson,DET,4700,29.9,23.26,props_partial
+2026-12-26T16:51:11Z,lock,Zaccharie Risacher,DAL,5000,25.8,23.22,props_partial
+2026-12-26T16:51:11Z,lock,Jamal Shead,TOR,4900,25.6,23.1,props_partial
+2026-12-26T16:51:11Z,lock,Khaman Maluach,PHO,4300,23.6,22.06,props_partial
+2026-12-26T16:51:11Z,lock,Tre Jones,CHI,5300,20.5,22.04,props_partial
+2026-12-26T16:51:11Z,lock,Nic Claxton,CHI,4900,22.0,21.62,props_partial
+2026-12-26T16:51:11Z,lock,Caleb Martin,DAL,4800,25.9,21.51,props_partial
+2026-12-26T16:51:11Z,lock,Kevin Huerter,DET,4500,26.7,20.97,props_partial
+2026-12-26T16:51:11Z,lock,Kevin Porter Jr.,ORL,4300,18.3,20.86,props_partial
+2026-12-26T16:51:11Z,lock,Ja'Kobe Walter,TOR,4500,29.9,20.52,props_partial
+2026-12-26T16:51:11Z,lock,Jordan Goodwin,PHO,4100,22.8,20.25,props_partial
+2026-12-26T16:51:11Z,lock,Santi Aldama,DAL,4200,21.4,20.12,props_partial
+2026-12-26T16:51:11Z,lock,Saddiq Bey,NO,5400,25.1,19.81,props_partial
+2026-12-26T16:51:11Z,lock,Egor Demin,BKN,4400,21.6,19.8,props_partial
+2026-12-26T16:51:11Z,lock,Danny Wolf,BKN,4600,25.3,19.38,props_partial
+2026-12-26T16:51:11Z,lock,Buddy Hield,CHI,5200,18.6,18.34,fallback
+2026-12-26T16:51:11Z,lock,Allen Graves,TOR,4100,24.3,18.24,props_partial
+2026-12-26T16:51:11Z,lock,Jaylin Sellers,CHI,3300,12.9,17.36,fallback
+2026-12-26T16:51:11Z,lock,Yves Missi,NO,4200,18.6,17.09,props_partial
+2026-12-26T16:51:11Z,lock,Leonard Miller,CHI,3400,10.5,16.56,fallback
+2026-12-26T16:51:11Z,lock,Jamison Battle,TOR,4400,23.9,15.84,props_partial
+2026-12-26T16:51:11Z,lock,Oso Ighodaro,PHO,4100,20.9,15.69,fallback
+2026-12-26T16:51:11Z,lock,Ronald Holland II,DET,3500,16.3,14.24,fallback
+2026-12-26T16:51:11Z,lock,Isaac Okoro,CHI,4200,25.7,13.49,props_partial
+2026-12-26T16:51:11Z,lock,Ryan Dunn,PHO,3800,19.3,13.38,props_partial
+2026-12-26T16:51:11Z,lock,Bryce McGowens,NO,3500,19.8,13.38,fallback
+2026-12-26T16:51:11Z,lock,Nate Bittle,TOR,3700,10.7,13.17,fallback
+2026-12-26T16:51:11Z,lock,Max Christie,DAL,3400,16.2,13.08,fallback
+2026-12-26T16:51:11Z,lock,Ebuka Okorie,DET,3400,14.1,12.85,fallback
+2026-12-26T16:51:11Z,lock,Jamaree Bouyea,PHO,3800,12.8,12.52,fallback
+2026-12-26T16:51:11Z,lock,Trendon Watford,NO,3700,16.9,12.27,fallback
+2026-12-26T16:51:11Z,lock,Alijah Martin,TOR,3600,17.5,11.92,fallback
+2026-12-26T16:51:11Z,lock,Moritz Wagner,BKN,3500,13.5,11.68,fallback
+2026-12-26T16:51:11Z,lock,Jordan Poole,BKN,3900,16.7,11.34,fallback
+2026-12-26T16:51:11Z,lock,Herbert Jones,NO,3600,20.7,11.27,fallback
+2026-12-26T16:51:11Z,lock,Zach Collins,CHI,3300,12.5,10.85,fallback
+2026-12-26T16:51:11Z,lock,Tolu Smith,DET,3100,14.7,10.76,fallback
+2026-12-26T16:51:11Z,lock,Grant Nelson,BKN,3600,15.7,10.57,fallback
+2026-12-26T16:51:11Z,lock,Luke Kennard,PHO,3300,16.4,10.4,fallback
+2026-12-26T16:51:11Z,lock,Javonte Green,DET,3600,15.9,10.28,fallback
+2026-12-26T16:51:11Z,lock,Tyler Bilodeau,BKN,3300,12.0,9.93,fallback
+2026-12-26T16:51:11Z,lock,Rasheer Fleming,PHO,3400,8.0,9.62,fallback
+2026-12-26T16:51:11Z,lock,Walter Clayton Jr.,DAL,3800,13.0,9.28,fallback
+2026-12-26T16:51:11Z,lock,Noah Clowney,BKN,3700,23.4,9.12,fallback
+2026-12-26T16:51:11Z,lock,Naji Marshall,DAL,4500,20.2,8.69,fallback
+2026-12-26T16:51:11Z,lock,Joshua Jefferson,BKN,3200,12.7,8.67,fallback
+2026-12-26T16:51:11Z,lock,Colin Castleton,ORL,3200,6.2,8.31,fallback
+2026-12-26T16:51:11Z,lock,Malachi Smith,TOR,3300,9.2,8.06,fallback
+2026-12-26T16:51:11Z,lock,Noa Essengue,CHI,3300,15.5,7.08,fallback
+2026-12-26T16:51:11Z,lock,Jordan Hawkins,CHI,3200,16.8,7.01,fallback
+2026-12-26T16:51:11Z,lock,Keon Ellis,BKN,3000,17.7,6.87,fallback
+2026-12-26T16:51:11Z,lock,Sergio de Larrea,DAL,3700,11.2,6.69,fallback
+2026-12-26T16:51:11Z,lock,Jevon Carter,ORL,3100,11.4,6.57,fallback
+2026-12-26T16:51:11Z,lock,Kyle Anderson,TOR,3100,7.2,5.98,fallback
+2026-12-26T16:51:11Z,lock,DeAndre Jordan,NO,3000,13.1,5.91,fallback
+2026-12-26T16:51:11Z,lock,Dailyn Swain,CHI,3000,9.5,5.83,fallback
+2026-12-26T16:51:11Z,lock,Tobe Awaka,CHI,3000,9.4,5.8,fallback
+2026-12-26T16:51:11Z,lock,Chaz Lanier,DET,3000,9.6,5.4,fallback
+2026-12-26T16:51:11Z,lock,Pat Spencer,PHO,3100,3.9,5.22,fallback
+2026-12-26T16:51:11Z,lock,Moussa Cisse,DAL,3000,5.6,4.9,fallback
+2026-12-26T16:51:11Z,lock,Jamal Cain,ORL,3000,4.1,3.4,fallback
+2026-12-26T16:51:11Z,lock,Duop Reath,PHO,3000,4.4,3.02,fallback
+2026-12-26T16:51:11Z,lock,Alex Morales,ORL,3000,8.7,2.78,fallback
+2026-12-26T16:51:11Z,lock,Marcus Sasser,DAL,3000,6.0,2.33,fallback
