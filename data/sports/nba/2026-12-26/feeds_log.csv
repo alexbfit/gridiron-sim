@@ -198,3 +198,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-26T21:21Z,nba_lineups,0022600440,UTA,Lauri Markkanen,1628374,Expected,Active,1,2026-12-26T16:14:56
 2026-12-26T21:21Z,nba_lineups,0022600440,UTA,Jaren Jackson Jr.,1628991,Expected,Active,1,2026-12-26T16:14:56
 2026-12-26T21:21Z,nba_lineups,0022600440,UTA,Jusuf Nurkić,203994,Confirmed,Inactive,0,2026-12-26T16:09:00
+2026-12-26T21:31Z,nba_lineups,0022600440,IND,Pascal Siakam,1627783,Confirmed,Active,0,2026-12-26T16:28:00
+2026-12-26T21:31Z,nba_lineups,0022600440,IND,Ivica Zubac,1627826,Confirmed,Active,0,2026-12-26T16:28:00
+2026-12-26T21:31Z,nba_lineups,0022600440,IND,Andrew Nembhard,1629614,Confirmed,Active,0,2026-12-26T16:28:00
+2026-12-26T21:31Z,nba_lineups,0022600440,IND,Aaron Nesmith,1630174,Confirmed,Active,0,2026-12-26T16:28:00
+2026-12-26T21:31Z,nba_lineups,0022600440,IND,Jalen Slawson,1641771,Confirmed,Active,0,2026-12-26T16:28:00
+2026-12-26T21:31Z,nba_lineups,0022600440,UTA,Lauri Markkanen,1628374,Confirmed,Active,0,2026-12-26T16:28:00
+2026-12-26T21:31Z,nba_lineups,0022600440,UTA,Jaren Jackson Jr.,1628991,Confirmed,Active,0,2026-12-26T16:28:00
+2026-12-26T21:31Z,nba_lineups,0022600440,UTA,Keyonte George,1641718,Confirmed,Active,0,2026-12-26T16:28:00
+2026-12-26T21:31Z,nba_lineups,0022600440,UTA,Brice Sensabaugh,1641729,Confirmed,Active,0,2026-12-26T16:28:00
+2026-12-26T21:31Z,nba_lineups,0022600440,UTA,Ace Bailey,1642846,Confirmed,Active,0,2026-12-26T16:28:00
