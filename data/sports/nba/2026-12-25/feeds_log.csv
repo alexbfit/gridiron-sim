@@ -218,3 +218,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-26T00:31Z,nba_lineups,0022600013,MIN,LaMelo Ball,1630163,Confirmed,Active,0,2026-12-25T19:03:00
 2026-12-26T00:31Z,nba_lineups,0022600013,MIN,Jaden McDaniels,1630183,Confirmed,Active,0,2026-12-25T19:03:00
 2026-12-26T00:31Z,nba_lineups,0022600013,MIN,Ayo Dosunmu,1630245,Confirmed,Active,0,2026-12-25T19:03:00
+2026-12-26T00:41Z,nba_lineups,0022600013,OKC,Jared McCain,1642272,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T00:41Z,nba_lineups,0022600013,OKC,Alex Caruso,1627936,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T00:41Z,nba_lineups,0022600013,OKC,Shai Gilgeous-Alexander,1628983,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T00:41Z,nba_lineups,0022600013,OKC,Kenrich Williams,1629026,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T00:41Z,nba_lineups,0022600013,OKC,Isaiah Hartenstein,1628392,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T00:41Z,nba_lineups,0022600013,MIN,Ayo Dosunmu,1630245,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T00:41Z,nba_lineups,0022600013,MIN,Jaylen Clark,1641740,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T00:41Z,nba_lineups,0022600013,MIN,LaMelo Ball,1630163,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T00:41Z,nba_lineups,0022600013,MIN,Jaden McDaniels,1630183,Confirmed,Active,1,2026-12-25T19:35:00
+2026-12-26T00:41Z,nba_lineups,0022600013,MIN,Rudy Gobert,203497,Confirmed,Active,1,2026-12-25T19:35:00

@@ -24,7 +24,7 @@
 "name": "LaMelo Ball",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486237": {
 "name": "Stephen Curry",
@@ -48,13 +48,13 @@
 "name": "Jaden McDaniels",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486316": {
 "name": "Ayo Dosunmu",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486404": {
 "name": "Brandin Podziemski",
@@ -72,7 +72,7 @@
 "name": "Rudy Gobert",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486341": {
 "name": "Bones Hyland",
@@ -288,7 +288,7 @@
 "name": "Jaylen Clark",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45486367": {
 "name": "Graham Ike",
@@ -429,6 +429,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-25T19:31:06.383446-05:00",
+"checked": "2026-12-25T19:41:03.691998-05:00",
 "source": "dk"
 }
