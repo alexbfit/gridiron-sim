@@ -264,3 +264,15 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Kristaps Porziņģis,204001,Confirmed,Inactive,0,2026-12-25T21:31:00
 2026-12-26T02:41Z,nba_lineups,0022600014,GSW,De'Anthony Melton,1629001,Confirmed,Inactive,0,2026-12-25T21:31:00
 2026-12-26T02:41Z,nba_lineups,0022600014,GSW,Moses Moody,1630541,Confirmed,Inactive,0,2026-12-25T21:31:00
+2026-12-26T02:51Z,nba_lineups,0022600014,DEN,Christian Braun,1631128,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,DEN,Cameron Johnson,1629661,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,DEN,Jamal Murray,1627750,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,DEN,Derrick Jones Jr.,1627884,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,DEN,Nikola Jokić,203999,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,GSW,Brandin Podziemski,1641764,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,GSW,Gui Santos,1630611,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,GSW,Stephen Curry,201939,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,GSW,Yaxel Lendeborg,1642865,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,GSW,Draymond Green,203110,Expected,Active,1,2026-12-25T21:48:29
+2026-12-26T02:51Z,nba_lineups,0022600014,GSW,De'Anthony Melton,1629001,Confirmed,Active,0,2026-12-25T21:39:00
+2026-12-26T02:51Z,nba_lineups,0022600014,GSW,Graham Ike,1643633,Confirmed,Inactive,0,2026-12-25T21:39:00
