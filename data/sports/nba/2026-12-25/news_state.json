@@ -161,7 +161,7 @@
 "45486248": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45486275": {
@@ -429,6 +429,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-25T23:11:02.032693-05:00",
+"checked": "2026-12-25T23:21:02.341074-05:00",
 "source": "dk"
 }

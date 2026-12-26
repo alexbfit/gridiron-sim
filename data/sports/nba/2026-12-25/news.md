@@ -703,3 +703,12 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
     - lineup 9 PF: Rui Hachimura -> Trey Lyles ($4200, proj 23.4)
     - lineup 10 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
+- 11:21 PM Draymond Green (GSW) status: 'Q' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 PF: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
+    - lineup 3 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
+    - lineup 6 PF: Rui Hachimura -> Trey Lyles ($4200, proj 23.4)
+    - lineup 7 PF: Rui Hachimura -> Trey Lyles ($4200, proj 23.4)
+    - lineup 8 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
+    - lineup 9 PF: Rui Hachimura -> Trey Lyles ($4200, proj 23.4)
+    - lineup 10 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
