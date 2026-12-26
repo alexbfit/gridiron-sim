@@ -113,7 +113,7 @@
 "45486245": {
 "name": "Jimmy Butler",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45486449": {
@@ -131,7 +131,7 @@
 "45486302": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45486256": {
@@ -143,7 +143,7 @@
 "45486306": {
 "name": "Rui Hachimura",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45486326": {
@@ -203,7 +203,7 @@
 "45486240": {
 "name": "DeMar DeRozan",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45486363": {
@@ -233,7 +233,7 @@
 "45486408": {
 "name": "Trevon Brazile",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45486233": {
@@ -323,7 +323,7 @@
 "45486288": {
 "name": "Kristaps Porzingis",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45486290": {
@@ -341,7 +341,7 @@
 "45486334": {
 "name": "Spencer Jones",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45486349": {
@@ -353,7 +353,7 @@
 "45486360": {
 "name": "Moses Moody",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45486369": {
@@ -429,6 +429,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-25T23:21:02.341074-05:00",
+"checked": "2026-12-26T05:30:44.279583-05:00",
 "source": "dk"
 }

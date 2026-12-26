@@ -712,3 +712,11 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 8 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
     - lineup 9 PF: Rui Hachimura -> Trey Lyles ($4200, proj 23.4)
     - lineup 10 F: Rui Hachimura -> Draymond Green ($4500, proj 23.7)
+- 05:30 AM Jimmy Butler (GSW) status: 'OUT' -> ''
+- 05:30 AM De'Anthony Melton (GSW) status: 'Q' -> ''
+- 05:30 AM Rui Hachimura (DEN) status: 'OUT' -> ''
+- 05:30 AM DeMar DeRozan (DEN) status: 'OUT' -> ''
+- 05:30 AM Trevon Brazile (DEN) status: 'OUT' -> ''
+- 05:30 AM Kristaps Porzingis (GSW) status: 'OUT' -> ''
+- 05:30 AM Spencer Jones (DEN) status: 'OUT' -> ''
+- 05:30 AM Moses Moody (GSW) status: 'OUT' -> ''
