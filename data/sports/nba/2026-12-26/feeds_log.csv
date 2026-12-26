@@ -218,3 +218,39 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-26T21:41Z,nba_lineups,0022600440,UTA,Keyonte George,1641718,Confirmed,Active,1,2026-12-26T16:34:00
 2026-12-26T21:41Z,nba_lineups,0022600440,UTA,Lauri Markkanen,1628374,Confirmed,Active,1,2026-12-26T16:34:00
 2026-12-26T21:41Z,nba_lineups,0022600440,UTA,Jaren Jackson Jr.,1628991,Confirmed,Active,1,2026-12-26T16:34:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,DeAndre Jordan,201599,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Michael Porter Jr.,1629008,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Terance Mann,1629611,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Zion Williamson,1629627,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Saddiq Bey,1630180,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Jalen Green,1630224,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Herbert Jones,1630529,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Trendon Watford,1630570,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Bennedict Mathurin,1631097,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Bryce McGowens,1631121,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Karlo Matković,1631255,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Yves Missi,1642274,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Jeremiah Fears,1642847,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Derik Queen,1642852,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,AJ Johnson,1642358,Confirmed,Inactive,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Julian Reese,1642882,Confirmed,Inactive,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Jaron Pierre Jr.,1643555,Confirmed,Inactive,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,NOP,Malik Dia,1643738,Confirmed,Inactive,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Julius Randle,203944,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Moritz Wagner,1629021,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Jordan Poole,1629673,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Trey Murphy III,1630530,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Day'Ron Sharpe,1630549,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Keon Ellis,1631165,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Josh Minott,1631169,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Noah Clowney,1641730,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Grant Nelson,1641761,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Egor Dëmin,1642856,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Danny Wolf,1642874,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Mikel Brown Jr.,1643414,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Joshua Jefferson,1643538,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Tyler Bilodeau,1643548,Confirmed,Active,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Nolan Traore,1642849,Confirmed,Inactive,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Ben Saraf,1642879,Confirmed,Inactive,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Drake Powell,1642962,Confirmed,Inactive,0,2026-12-26T17:02:00
+2026-12-26T22:11Z,nba_lineups,0022600441,BKN,Chaney Johnson,1643052,Confirmed,Inactive,0,2026-12-26T17:02:00
