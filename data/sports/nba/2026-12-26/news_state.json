@@ -54,7 +54,7 @@
 "name": "Julius Randle",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497049": {
 "name": "Josh Giddey",
@@ -144,13 +144,13 @@
 "name": "Trey Murphy III",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497101": {
 "name": "Day'Ron Sharpe",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497103": {
 "name": "Daniss Jenkins",
@@ -204,7 +204,7 @@
 "name": "Mikel Brown Jr.",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497133": {
 "name": "Jalen Duren",
@@ -324,7 +324,7 @@
 "name": "Danny Wolf",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497208": {
 "name": "Nolan Traore",
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T17:31:00.422589-05:00",
+"checked": "2026-12-26T17:41:30.084548-05:00",
 "source": "dk"
 }
