@@ -3,3 +3,7 @@
 DK status changes for our slate (info-only; swaps are suggestions, untested).
 
 - 03:01 PM first snapshot: 212 players, 42 Out, 12 questionable
+- 03:11 PM Pascal Siakam (IND) status: '' -> 'OUT' **OUT** (P(play) ~0.15)
+- 03:11 PM Johnny Furphy (IND) status: '' -> 'Q' (P(play) ~0.71)
+  - lineups holding an Out player: 1 of 20
+    - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)

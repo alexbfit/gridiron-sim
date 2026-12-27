@@ -137,7 +137,7 @@
 "45501935": {
 "name": "Pascal Siakam",
 "team": "IND",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45501938": {
@@ -803,7 +803,7 @@
 "45502323": {
 "name": "Johnny Furphy",
 "team": "IND",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45502326": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T15:01:11.400627-05:00",
+"checked": "2026-12-27T15:11:03.425562-05:00",
 "source": "dk"
 }
