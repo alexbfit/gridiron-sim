@@ -257,7 +257,7 @@
 "45497166": {
 "name": "John Collins",
 "team": "DET",
-"status": "Q",
+"status": "OUT",
 "starting": "Starter"
 },
 "45497170": {
@@ -329,7 +329,7 @@
 "45497208": {
 "name": "Nolan Traore",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497212": {
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T20:41:06.300101-05:00",
+"checked": "2026-12-26T20:51:07.230256-05:00",
 "source": "dk"
 }
