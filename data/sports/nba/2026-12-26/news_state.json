@@ -353,7 +353,7 @@
 "45497225": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497229": {
@@ -371,7 +371,7 @@
 "45497235": {
 "name": "Kevin Porter Jr.",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497239": {
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T21:31:14.322382-05:00",
+"checked": "2026-12-26T21:41:11.413676-05:00",
 "source": "dk"
 }
