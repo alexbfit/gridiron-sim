@@ -173,7 +173,7 @@
 "45501955": {
 "name": "Brandon Ingram",
 "team": "LAC",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45501960": {
@@ -191,7 +191,7 @@
 "45501968": {
 "name": "Darius Garland",
 "team": "LAC",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45501971": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T16:11:13.736164-05:00",
+"checked": "2026-12-27T16:21:05.954772-05:00",
 "source": "dk"
 }

@@ -167,3 +167,5 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-27T20:11Z,nba_lineups,0022600454,IND,Kelly Oubre Jr.,1626162,Expected,Active,1,2026-12-27T15:07:10
 2026-12-27T20:11Z,nba_lineups,0022600454,IND,Obi Toppin,1630167,Expected,Active,1,2026-12-27T15:07:10
 2026-12-27T21:11Z,nba_lineups,0022600456,PHI,Dean Wade,1629731,Expected,Active,1,2026-12-27T16:07:16
+2026-12-27T21:21Z,nba_lineups,0022600456,LAC,Kobe Sanders,1642920,Expected,Active,1,2026-12-27T16:17:17
+2026-12-27T21:21Z,nba_lineups,0022600456,LAC,Keaton Wagler,1643413,Expected,Active,1,2026-12-27T16:17:17
