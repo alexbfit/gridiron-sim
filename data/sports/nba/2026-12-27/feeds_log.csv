@@ -566,3 +566,26 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-27T23:10Z,nba_lineups,0022600453,SAS,Victor Wembanyama,1641705,Confirmed,Inactive,0,2026-12-27T18:08:00
 2026-12-27T23:10Z,nba_lineups,0022600453,SAS,Jayden Quaintance,1643519,Confirmed,Inactive,0,2026-12-27T18:08:00
 2026-12-27T23:10Z,nba_lineups,0022600453,SAS,Maliq Brown,1643576,Confirmed,Inactive,0,2026-12-27T18:08:00
+2026-12-27T23:21Z,nba_lineups,0022600452,POR,Jayson Kent,1643257,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600452,POR,Toumani Camara,1641739,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600452,POR,Ja Morant,1629630,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600452,POR,Deni Avdija,1630166,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600452,POR,Donovan Clingan,1642270,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600452,POR,Damian Lillard,203081,Confirmed,Active,0,2026-12-27T18:13:00
+2026-12-27T23:21Z,nba_lineups,0022600452,POR,Robert Williams III,1629057,Confirmed,Active,0,2026-12-27T18:13:00
+2026-12-27T23:21Z,nba_lineups,0022600452,POR,John Tonje,1642910,Confirmed,Inactive,0,2026-12-27T18:13:00
+2026-12-27T23:21Z,nba_lineups,0022600452,DET,Isaiah Joe,1630198,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600452,DET,Duncan Robinson,1629130,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600452,DET,Daniss Jenkins,1642450,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600452,DET,Ausar Thompson,1641709,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600452,DET,Paul Reed,1630194,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,ATL,Nickeil Alexander-Walker,1629638,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,ATL,Dyson Daniels,1630700,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,ATL,Kingston Flemings,1643412,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,ATL,Luguentz Dort,1629652,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,ATL,Onyeka Okongwu,1630168,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,SAS,Stephon Castle,1642264,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,SAS,Julian Champagnie,1630577,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,SAS,Dylan Harper,1642844,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,SAS,Devin Vassell,1630170,Expected,Active,1,2026-12-27T18:17:32
+2026-12-27T23:21Z,nba_lineups,0022600453,SAS,Luke Kornet,1628436,Expected,Active,1,2026-12-27T18:17:32
