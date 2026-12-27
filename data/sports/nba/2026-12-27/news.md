@@ -223,12 +223,12 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 19 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
     - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
     - lineup 20 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
-- 06:31 PM Stephon Castle (SAS) starting: '' -> 'Starter'
-- 06:31 PM Dylan Harper (SAS) starting: '' -> 'Starter'
-- 06:31 PM Devin Vassell (SAS) starting: '' -> 'Starter'
-- 06:31 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
-- 06:31 PM Rui Hachimura (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
-- 06:31 PM Luke Kornet (SAS) starting: '' -> 'Starter'
+- 06:32 PM Stephon Castle (SAS) starting: '' -> 'Starter'
+- 06:32 PM Dylan Harper (SAS) starting: '' -> 'Starter'
+- 06:32 PM Devin Vassell (SAS) starting: '' -> 'Starter'
+- 06:32 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
+- 06:32 PM Rui Hachimura (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+- 06:32 PM Luke Kornet (SAS) starting: '' -> 'Starter'
   - lineups holding an Out player: 10 of 20
     - lineup 3 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
     - lineup 3 G: Darius Garland -> Cam Spencer ($6800, proj 35.5)
