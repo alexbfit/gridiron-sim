@@ -180,3 +180,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 10 C: John Collins -> Morez Johnson ($4700, proj 27.0)
     - lineup 11 F: John Collins -> Morez Johnson ($4700, proj 27.0)
     - lineup 12 F: John Collins -> Morez Johnson ($4700, proj 27.0)
+- 10:41 PM John Collins (DET) status: 'OUT' -> ''
+- 10:41 PM Tobi Lawal (DAL) status: 'OUT' -> ''

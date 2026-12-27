@@ -257,7 +257,7 @@
 "45497166": {
 "name": "John Collins",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": "Starter"
 },
 "45497170": {
@@ -749,7 +749,7 @@
 "45497444": {
 "name": "Tobi Lawal",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497447": {
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T22:31:07.357223-05:00",
+"checked": "2026-12-26T22:41:01.281721-05:00",
 "source": "dk"
 }
