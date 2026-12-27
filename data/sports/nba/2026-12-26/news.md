@@ -140,3 +140,11 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 10 C: John Collins -> Morez Johnson ($4700, proj 27.0)
     - lineup 11 F: John Collins -> Morez Johnson ($4700, proj 27.0)
     - lineup 12 F: John Collins -> Morez Johnson ($4700, proj 27.0)
+  - lineups holding an Out player: 7 of 20
+    - lineup 1 C: John Collins -> Paul Reed ($4700, proj 25.1)
+    - lineup 2 C: John Collins -> Paul Reed ($4700, proj 25.1)
+    - lineup 8 C: John Collins -> Paul Reed ($4700, proj 25.1)
+    - lineup 9 C: John Collins -> Morez Johnson ($4700, proj 27.0)
+    - lineup 10 C: John Collins -> Morez Johnson ($4700, proj 27.0)
+    - lineup 11 F: John Collins -> Morez Johnson ($4700, proj 27.0)
+    - lineup 12 F: John Collins -> Morez Johnson ($4700, proj 27.0)
