@@ -257,7 +257,7 @@
 "45497166": {
 "name": "John Collins",
 "team": "DET",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45497170": {
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T20:21:08.594305-05:00",
+"checked": "2026-12-26T20:31:05.627403-05:00",
 "source": "dk"
 }
