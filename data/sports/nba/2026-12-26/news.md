@@ -54,3 +54,8 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:41 PM Ryan Dunn (PHX) starting: '' -> 'Starter'
 - 08:11 PM Kevin Porter Jr. (ORL) status: '' -> 'Q' (P(play) ~0.80)
 - 08:31 PM John Collins (DET) status: '' -> 'Q' (P(play) ~0.80)
+- 08:41 PM Kevin Porter Jr. (ORL) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.26)
+- 08:41 PM Ryan Dunn (PHX) status: '' -> 'Q' (P(play) ~0.80)
+  - lineups holding an Out player: 2 of 20
+    - lineup 5 G: Kevin Porter Jr. -> Jordan Goodwin ($4100, proj 20.3)
+    - lineup 11 SG: Kevin Porter Jr. -> Isaac Okoro ($4200, proj 13.5)

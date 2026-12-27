@@ -371,7 +371,7 @@
 "45497235": {
 "name": "Kevin Porter Jr.",
 "team": "ORL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45497239": {
@@ -431,7 +431,7 @@
 "45497271": {
 "name": "Ryan Dunn",
 "team": "PHX",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45497275": {
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T20:31:05.627403-05:00",
+"checked": "2026-12-26T20:41:06.300101-05:00",
 "source": "dk"
 }
