@@ -1,0 +1,72 @@
+name,team,salary,live,team_aware,average,minutes_if_plays,p_play
+Obi Toppin,IND,4200,17.76,19.92,18.84,19.2,0.97
+Trey Lyles,MIN,4500,17.61,19.85,18.73,24.3,0.98
+T.J. McConnell,IND,4000,17.08,20.21,18.65,16.4,0.97
+Scotty Pippen Jr.,MEM,3600,16.89,16.72,16.81,18.4,0.97
+Javon Small,MEM,3800,16.21,16.97,16.59,16.1,0.94
+Jock Landale,ATL,3700,15.88,19.12,17.5,18.7,0.98
+Isaiah Stewart,MEM,3500,15.85,15.28,15.56,15.5,0.95
+Jerami Grant,MEM,4000,15.28,16.99,16.13,19.7,0.97
+Ronald Holland II,DET,3300,15.06,18.72,16.89,19.1,0.99
+Kobe Sanders,LAC,4500,14.37,10.06,12.22,17.7,0.85
+Zuby Ejiofor,ATL,3800,14.2,19.67,16.93,22.1,0.99
+Al Horford,GS,3400,14.15,15.02,14.59,18.0,0.98
+Taylor Hendricks,MEM,3300,13.79,12.79,13.29,16.0,0.91
+Tolu Smith,DET,3000,13.35,18.13,15.74,19.3,0.99
+Gradey Dick,LAC,3500,13.29,10.78,12.03,15.2,0.81
+Jalen Pickett,LAC,3400,13.12,8.39,10.76,13.6,0.67
+Dominick Barlow,PHI,3400,12.88,15.23,14.05,16.8,0.94
+Zyon Pullin,MIN,3200,12.68,16.3,14.49,19.2,0.97
+Gary Payton II,GS,3500,12.65,11.07,11.86,13.9,0.9
+Anfernee Simons,PHI,3300,11.97,10.37,11.17,17.6,0.96
+Ebuka Okorie,DET,3200,11.88,12.98,12.43,15.9,0.97
+Sandro Mamukelashvili,LAL,3700,11.69,12.06,11.88,14.9,0.95
+Marvin Bagley III,DEN,3500,11.6,10.48,11.04,12.4,0.87
+Kentavious Caldwell-Pope,PHI,3200,11.49,9.99,10.74,18.7,0.95
+Sidy Cissoko,POR,3600,11.21,13.71,12.46,21.7,0.97
+Georges Niang,GS,3100,10.79,9.18,9.98,14.4,0.94
+RayJ Dennis,ATL,3300,10.57,15.77,13.17,17.2,0.96
+Jayson Kent,POR,3100,10.39,9.78,10.08,16.5,0.98
+Charles Bassey,GS,5300,10.31,16.37,13.34,16.2,0.87
+Blake Wesley,IND,3000,10.22,12.58,11.4,17.9,0.96
+Will Richard,GS,3300,9.92,9.55,9.74,14.4,0.93
+Jarred Vanderbilt,LAL,3100,8.96,6.42,7.69,10.5,0.71
+Larry Nance Jr.,IND,3100,8.15,7.03,7.59,10.6,0.74
+Johnny Furphy,IND,3300,8.07,6.13,7.1,10.4,0.66
+Javonte Green,DET,3400,7.68,9.67,8.68,14.4,0.89
+Jalen Slawson,IND,3700,6.86,9.17,8.02,11.8,0.85
+Ja'Kobi Gillespie,SA,3100,6.83,8.7,7.76,15.4,0.9
+Johni Broome,MIN,3000,6.59,6.67,6.63,10.5,0.81
+Adou Thiero,LAL,3000,6.42,6.33,6.38,9.9,0.75
+Cam Christie,LAC,3300,6.33,2.58,4.46,7.6,0.4
+Nick Martinelli,LAC,3000,6.22,3.11,4.66,7.5,0.36
+Graham Ike,GS,3000,6.15,1.98,4.07,6.0,0.31
+Bryce Hopkins,DEN,3000,6.13,3.17,4.65,8.9,0.59
+L.J. Cryer,GS,3000,6.12,3.23,4.68,8.5,0.41
+Micah Potter,POR,3200,6.11,4.05,5.08,8.7,0.54
+Jabari Walker,PHI,3000,5.57,3.81,4.69,9.1,0.55
+Tarris Reed Jr.,SA,3500,4.95,5.95,5.45,12.4,0.58
+Olivier-Maxence Prosper,MEM,3000,4.87,2.14,3.5,6.8,0.51
+Malevy Leons,GS,3200,4.69,1.35,3.02,5.7,0.3
+Jaden Hardy,LAL,3000,4.61,1.61,3.11,5.0,0.32
+Dorian Finney-Smith,ATL,3000,4.44,4.51,4.47,10.3,0.7
+Justin Edwards,PHI,3000,4.36,1.8,3.08,6.1,0.42
+Tacko Fall,PHI,3000,4.28,1.5,2.89,5.5,0.29
+Cameron Carr,LAL,3000,4.16,2.87,3.52,7.2,0.48
+Labaron Philon Jr.,PHI,3000,4.09,2.01,3.05,6.2,0.4
+Bronny James,LAL,3000,4.05,1.04,2.55,5.2,0.37
+Jay Huff,IND,3200,4.03,2.46,3.24,7.0,0.41
+David Jones-Garcia,SA,3000,4.02,1.94,2.98,6.5,0.38
+Ryan Nembhard,DEN,3000,3.96,3.15,3.55,8.6,0.47
+Branden Carlson,POR,3000,3.79,1.42,2.61,6.9,0.32
+Jordan McLaughlin,SA,3200,3.77,6.29,5.03,12.3,0.66
+Rayan Rupert,PHI,3000,3.76,1.08,2.42,5.2,0.21
+Kevon Looney,LAL,3000,3.42,1.19,2.31,5.7,0.29
+Yang Hansen,POR,3000,3.35,1.89,2.62,5.9,0.36
+Chaz Lanier,DET,3000,3.19,2.87,3.03,9.4,0.49
+Jarace Walker,IND,3000,3.15,2.2,2.68,6.2,0.39
+Harrison Barnes,SA,3000,2.43,5.51,3.97,12.8,0.88
+Jalen Wilson,ATL,3000,2.38,1.23,1.81,8.4,0.4
+Alpha Diallo,DEN,3000,2.16,1.27,1.72,5.4,0.35
+DaRon Holmes II,DEN,3000,1.84,0.79,1.31,4.2,0.25
+Tyus Jones,DEN,3000,1.79,1.21,1.5,5.3,0.41

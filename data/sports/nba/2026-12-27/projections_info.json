@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-27",
+ "games": 6,
+ "sources": [
+  "odds api 6 games / 36 credits (74 players)",
+  "kalshi (71 players)"
+ ],
+ "odds_api": {
+  "events": 6,
+  "credits": 36,
+  "remaining": "3466",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (344 players available)",
+ "players": 150,
+ "full": 0,
+ "partial": 74,
+ "fallback": 76,
+ "dk_rows": 212,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Victor Wembanyama",
+  "Luka Doncic",
+  "Rui Hachimura",
+  "Dean Wade"
+ ],
+ "with_minutes": 150,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 56,
+  "mean_abs_diff": 0.024
+ }
+}
