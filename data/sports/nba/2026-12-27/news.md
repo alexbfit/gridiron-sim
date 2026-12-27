@@ -223,3 +223,23 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 19 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
     - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
     - lineup 20 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+- 06:31 PM Stephon Castle (SAS) starting: '' -> 'Starter'
+- 06:31 PM Dylan Harper (SAS) starting: '' -> 'Starter'
+- 06:31 PM Devin Vassell (SAS) starting: '' -> 'Starter'
+- 06:31 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
+- 06:31 PM Rui Hachimura (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.07)
+- 06:31 PM Luke Kornet (SAS) starting: '' -> 'Starter'
+  - lineups holding an Out player: 10 of 20
+    - lineup 3 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 3 G: Darius Garland -> Cam Spencer ($6800, proj 35.5)
+    - lineup 8 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 9 PF: LeBron James -> Yaxel Lendeborg ($7900, proj 37.2)
+    - lineup 10 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 11 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 12 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+    - lineup 12 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 13 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 17 PG: Darius Garland -> Cam Spencer ($6800, proj 35.5)
+    - lineup 19 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+    - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
+    - lineup 20 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)

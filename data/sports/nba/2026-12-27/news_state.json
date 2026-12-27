@@ -72,7 +72,7 @@
 "name": "Stephon Castle",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501903": {
 "name": "Joel Embiid",
@@ -156,7 +156,7 @@
 "name": "Dylan Harper",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501948": {
 "name": "Ty Jerome",
@@ -312,7 +312,7 @@
 "name": "Devin Vassell",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502040": {
 "name": "Scoot Henderson",
@@ -384,7 +384,7 @@
 "name": "Julian Champagnie",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502083": {
 "name": "Keaton Wagler",
@@ -395,7 +395,7 @@
 "45502087": {
 "name": "Rui Hachimura",
 "team": "DEN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45502090": {
@@ -726,7 +726,7 @@
 "name": "Luke Kornet",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502279": {
 "name": "Kris Murray",
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T18:21:06.879750-05:00",
+"checked": "2026-12-27T18:31:06.662352-05:00",
 "source": "dk"
 }
