@@ -30,3 +30,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:41 PM Tristan da Silva (ORL) starting: '' -> 'Starter'
 - 06:41 PM Ja'Kobe Walter (TOR) starting: '' -> 'Starter'
 - 07:01 PM Noa Essengue (CHI) status: 'Q' -> ''
+- 07:11 PM Collin Gillespie (PHX) status: 'Q' -> ''
