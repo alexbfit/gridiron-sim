@@ -432,3 +432,23 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-27T00:11Z,nba_lineups,0022600444,DAL,Jett Howard,1641724,Confirmed,Inactive,0,2026-12-26T19:06:00
 2026-12-27T00:11Z,nba_lineups,0022600444,DAL,Dereck Lively II,1641726,Confirmed,Inactive,0,2026-12-26T19:06:00
 2026-12-27T00:11Z,nba_lineups,0022600444,DAL,Tobi Lawal,1643588,Confirmed,Inactive,0,2026-12-26T19:06:00
+2026-12-27T00:21Z,nba_lineups,0022600443,DET,Isaiah Joe,1630198,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600443,DET,Duncan Robinson,1629130,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600443,DET,Daniss Jenkins,1642450,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600443,DET,Ausar Thompson,1641709,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600443,DET,John Collins,1628381,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600443,CHI,Norman Powell,1626181,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600443,CHI,Isaac Okoro,1630171,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600443,CHI,Josh Giddey,1630581,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600443,CHI,Matas Buzelis,1641824,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600443,CHI,Nic Claxton,1629651,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,PHX,Devin Booker,1626164,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,PHX,Ryan Dunn,1642346,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,PHX,Dejounte Murray,1627749,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,PHX,Miles Bridges,1628970,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,PHX,Khaman Maluach,1642863,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,DAL,Caleb Martin,1628997,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,DAL,Zaccharie Risacher,1642258,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,DAL,Cooper Flagg,1642843,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,DAL,Morez Johnson Jr.,1643516,Expected,Active,1,2026-12-26T19:15:17
+2026-12-27T00:21Z,nba_lineups,0022600444,DAL,Daniel Gafford,1629655,Expected,Active,1,2026-12-26T19:15:17
