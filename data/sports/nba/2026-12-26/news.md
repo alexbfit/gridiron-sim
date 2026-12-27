@@ -52,3 +52,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:41 PM Khaman Maluach (PHX) starting: '' -> 'Starter'
 - 07:41 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
 - 07:41 PM Ryan Dunn (PHX) starting: '' -> 'Starter'
+- 08:11 PM Kevin Porter Jr. (ORL) status: '' -> 'Q' (P(play) ~0.80)
