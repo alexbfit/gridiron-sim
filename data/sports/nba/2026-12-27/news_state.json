@@ -102,7 +102,7 @@
 "name": "Dyson Daniels",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501919": {
 "name": "Cameron Boozer",
@@ -120,7 +120,7 @@
 "name": "Nickeil Alexander-Walker",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501928": {
 "name": "LeBron James",
@@ -168,7 +168,7 @@
 "name": "Ausar Thompson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501955": {
 "name": "Brandon Ingram",
@@ -222,7 +222,7 @@
 "name": "Onyeka Okongwu",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501986": {
 "name": "Rudy Gobert",
@@ -270,7 +270,7 @@
 "name": "Daniss Jenkins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502014": {
 "name": "Quentin Grimes",
@@ -288,7 +288,7 @@
 "name": "Kingston Flemings",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502025": {
 "name": "Aaron Wiggins",
@@ -354,7 +354,7 @@
 "name": "Isaiah Joe",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502066": {
 "name": "Charles Bassey",
@@ -420,7 +420,7 @@
 "name": "Luguentz Dort",
 "team": "ATL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502106": {
 "name": "Cameron Johnson",
@@ -438,7 +438,7 @@
 "name": "Duncan Robinson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502118": {
 "name": "Jake LaRavia",
@@ -474,7 +474,7 @@
 "name": "Paul Reed",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502138": {
 "name": "Tobias Harris",
@@ -803,7 +803,7 @@
 "45502323": {
 "name": "Johnny Furphy",
 "team": "IND",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45502326": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T18:41:16.371518-05:00",
+"checked": "2026-12-27T18:51:02.430622-05:00",
 "source": "dk"
 }
