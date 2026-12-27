@@ -11,7 +11,7 @@
 "45497021": {
 "name": "Scottie Barnes",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497025": {
@@ -23,7 +23,7 @@
 "45497028": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497032": {
@@ -35,7 +35,7 @@
 "45497035": {
 "name": "Paolo Banchero",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497038": {
@@ -47,7 +47,7 @@
 "45497043": {
 "name": "Kawhi Leonard",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497046": {
@@ -641,7 +641,7 @@
 "45497385": {
 "name": "Goga Bitadze",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497387": {
@@ -665,7 +665,7 @@
 "45497400": {
 "name": "Jase Richardson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497404": {
@@ -701,7 +701,7 @@
 "45497420": {
 "name": "Trayce Jackson-Davis",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497422": {
@@ -821,19 +821,19 @@
 "45497481": {
 "name": "Noah Penda",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497484": {
 "name": "Izaiyah Nelson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497486": {
 "name": "Jonathan Isaac",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497489": {
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T21:21:22.957070-05:00",
+"checked": "2026-12-26T21:31:14.322382-05:00",
 "source": "dk"
 }

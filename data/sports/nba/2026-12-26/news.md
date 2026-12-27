@@ -102,3 +102,23 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 11 SG: Kevin Porter Jr. -> Isaac Okoro ($4200, proj 13.5)
     - lineup 11 F: John Collins -> Morez Johnson ($4700, proj 27.0)
     - lineup 12 F: John Collins -> Morez Johnson ($4700, proj 27.0)
+- 09:31 PM Scottie Barnes (TOR) status: 'OUT' -> ''
+- 09:31 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 09:31 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 09:31 PM Kawhi Leonard (TOR) status: 'OUT' -> ''
+- 09:31 PM Goga Bitadze (ORL) status: 'OUT' -> ''
+- 09:31 PM Jase Richardson (ORL) status: 'OUT' -> ''
+- 09:31 PM Trayce Jackson-Davis (TOR) status: 'OUT' -> ''
+- 09:31 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 09:31 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 09:31 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+  - lineups holding an Out player: 8 of 20
+    - lineup 1 C: John Collins -> Paul Reed ($4700, proj 25.1)
+    - lineup 2 C: John Collins -> Paul Reed ($4700, proj 25.1)
+    - lineup 5 G: Kevin Porter Jr. -> Jordan Goodwin ($4100, proj 20.3)
+    - lineup 8 C: John Collins -> Paul Reed ($4700, proj 25.1)
+    - lineup 9 C: John Collins -> Morez Johnson ($4700, proj 27.0)
+    - lineup 10 C: John Collins -> Morez Johnson ($4700, proj 27.0)
+    - lineup 11 SG: Kevin Porter Jr. -> Isaac Okoro ($4200, proj 13.5)
+    - lineup 11 F: John Collins -> Morez Johnson ($4700, proj 27.0)
+    - lineup 12 F: John Collins -> Morez Johnson ($4700, proj 27.0)
