@@ -445,3 +445,53 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-27T22:31Z,nba_lineups,0022600451,SAC,De'Andre Hunter,1629631,Confirmed,Active,0,2026-12-27T17:06:00
 2026-12-27T22:31Z,nba_lineups,0022600451,SAC,Precious Achiuwa,1630173,Confirmed,Active,0,2026-12-27T17:06:00
 2026-12-27T22:31Z,nba_lineups,0022600451,SAC,Darius Acuff Jr.,1643411,Confirmed,Active,0,2026-12-27T17:06:00
+2026-12-27T22:41Z,nba_lineups,0022600447,WAS,Bub Carrington,1642267,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600447,WAS,AJ Dybantsa,1643407,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600447,WAS,Trae Young,1629027,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600447,WAS,Anthony Davis,203076,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600447,WAS,Alex Sarr,1642259,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600447,CLE,Donovan Mitchell,1628378,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600447,CLE,Sam Merrill,1630241,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600447,CLE,James Harden,201935,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600447,CLE,Evan Mobley,1630596,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600447,CLE,Jarrett Allen,1628386,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600448,CHA,Brandon Miller,1641706,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600448,CHA,Grayson Allen,1628960,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600448,CHA,Dennis Schröder,203471,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600448,CHA,Grant Williams,1629684,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600448,CHA,Ryan Kalkbrenner,1641750,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600448,MIA,Klay Thompson,202691,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600448,MIA,Pelle Larsson,1641796,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600448,MIA,Davion Mitchell,1630558,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600448,MIA,Giannis Antetokounmpo,203507,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600448,MIA,Bam Adebayo,1628389,Confirmed,Active,1,2026-12-27T17:36:00
+2026-12-27T22:41Z,nba_lineups,0022600449,BKN,Danny Wolf,1642874,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600449,BKN,Trey Murphy III,1630530,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600449,BKN,Mikel Brown Jr.,1643414,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600449,BKN,Julius Randle,203944,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600449,BKN,Day'Ron Sharpe,1630549,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600449,NYK,Mikal Bridges,1628969,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600449,NYK,OG Anunoby,1628384,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600449,NYK,Jalen Brunson,1628973,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600449,NYK,Josh Hart,1628404,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600449,NYK,Karl-Anthony Towns,1626157,Confirmed,Active,1,2026-12-27T17:35:00
+2026-12-27T22:41Z,nba_lineups,0022600450,MIL,Tyler Herro,1629639,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600450,MIL,AJ Green,1631260,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600450,MIL,Ryan Rollins,1631157,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600450,MIL,Pete Nance,1631250,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600450,MIL,Kel'el Ware,1642276,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600450,ORL,Desmond Bane,1630217,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600450,ORL,Tristan da Silva,1641783,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600450,ORL,Jalen Suggs,1630591,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600450,ORL,Wendell Carter Jr.,1628976,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600450,ORL,Nikola Vučević,202696,Confirmed,Active,1,2026-12-27T17:33:00
+2026-12-27T22:41Z,nba_lineups,0022600451,UTA,Svi Mykhailiuk,1629004,Confirmed,Active,1,2026-12-27T17:37:27
+2026-12-27T22:41Z,nba_lineups,0022600451,UTA,Ace Bailey,1642846,Confirmed,Active,1,2026-12-27T17:37:27
+2026-12-27T22:41Z,nba_lineups,0022600451,UTA,Keyonte George,1641718,Confirmed,Active,1,2026-12-27T17:37:27
+2026-12-27T22:41Z,nba_lineups,0022600451,UTA,Lauri Markkanen,1628374,Confirmed,Active,1,2026-12-27T17:37:27
+2026-12-27T22:41Z,nba_lineups,0022600451,UTA,Jaren Jackson Jr.,1628991,Confirmed,Active,1,2026-12-27T17:37:27
+2026-12-27T22:41Z,nba_lineups,0022600451,SAC,Zach LaVine,203897,Confirmed,Active,1,2026-12-27T17:37:27
+2026-12-27T22:41Z,nba_lineups,0022600451,SAC,De'Andre Hunter,1629631,Confirmed,Active,1,2026-12-27T17:37:27
+2026-12-27T22:41Z,nba_lineups,0022600451,SAC,Darius Acuff Jr.,1643411,Confirmed,Active,1,2026-12-27T17:37:27
+2026-12-27T22:41Z,nba_lineups,0022600451,SAC,Precious Achiuwa,1630173,Confirmed,Active,1,2026-12-27T17:37:27
+2026-12-27T22:41Z,nba_lineups,0022600451,SAC,Domantas Sabonis,1627734,Confirmed,Active,1,2026-12-27T17:37:27
