@@ -125,7 +125,7 @@
 "45501928": {
 "name": "LeBron James",
 "team": "PHI",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45501931": {
@@ -671,7 +671,7 @@
 "45502248": {
 "name": "Scotty Pippen Jr.",
 "team": "MEM",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45502252": {
@@ -731,7 +731,7 @@
 "45502279": {
 "name": "Kris Murray",
 "team": "MEM",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45502282": {
@@ -965,7 +965,7 @@
 "45502411": {
 "name": "Quinten Post",
 "team": "MEM",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45502413": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T16:01:01.042502-05:00",
+"checked": "2026-12-27T16:11:13.736164-05:00",
 "source": "dk"
 }
