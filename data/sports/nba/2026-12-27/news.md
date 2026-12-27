@@ -13,3 +13,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 03:31 PM T.J. McConnell (IND) status: '' -> 'Q' (P(play) ~0.70)
   - lineups holding an Out player: 1 of 20
     - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
+  - lineups holding an Out player: 1 of 20
+    - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
