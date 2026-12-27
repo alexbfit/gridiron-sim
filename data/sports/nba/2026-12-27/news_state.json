@@ -455,7 +455,7 @@
 "45502124": {
 "name": "Baba Miller",
 "team": "LAC",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45502128": {
@@ -605,7 +605,7 @@
 "45502212": {
 "name": "Isaiah Jackson",
 "team": "LAC",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45502214": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T16:21:05.954772-05:00",
+"checked": "2026-12-27T16:31:02.098236-05:00",
 "source": "dk"
 }
