@@ -15,3 +15,6 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
   - lineups holding an Out player: 1 of 20
     - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
+- 03:51 PM Stephon Castle (SAS) status: '' -> 'Q' (P(play) ~0.68)
+  - lineups holding an Out player: 1 of 20
+    - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
