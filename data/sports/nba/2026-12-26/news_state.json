@@ -6,7 +6,7 @@
 "name": "Cooper Flagg",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497021": {
 "name": "Scottie Barnes",
@@ -30,7 +30,7 @@
 "name": "Devin Booker",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497035": {
 "name": "Paolo Banchero",
@@ -60,7 +60,7 @@
 "name": "Josh Giddey",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497052": {
 "name": "Immanuel Quickley",
@@ -96,7 +96,7 @@
 "name": "Ausar Thompson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497073": {
 "name": "Michael Porter Jr.",
@@ -120,25 +120,25 @@
 "name": "Daniel Gafford",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497085": {
 "name": "Norman Powell",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497090": {
 "name": "Miles Bridges",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497093": {
 "name": "Matas Buzelis",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497096": {
 "name": "Trey Murphy III",
@@ -156,7 +156,7 @@
 "name": "Daniss Jenkins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497107": {
 "name": "Anthony Black",
@@ -222,7 +222,7 @@
 "name": "Isaiah Joe",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497144": {
 "name": "Saddiq Bey",
@@ -258,7 +258,7 @@
 "name": "John Collins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497170": {
 "name": "Tristan da Silva",
@@ -276,7 +276,7 @@
 "name": "Zaccharie Risacher",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497183": {
 "name": "Jamal Shead",
@@ -288,25 +288,25 @@
 "name": "Nic Claxton",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497189": {
 "name": "Dejounte Murray",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497192": {
 "name": "Caleb Martin",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497195": {
 "name": "Morez Johnson",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497199": {
 "name": "Paul Reed",
@@ -318,7 +318,7 @@
 "name": "Duncan Robinson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497204": {
 "name": "Danny Wolf",
@@ -366,7 +366,7 @@
 "name": "Khaman Maluach",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497235": {
 "name": "Kevin Porter Jr.",
@@ -378,7 +378,7 @@
 "name": "Isaac Okoro",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497244": {
 "name": "Santi Aldama",
@@ -432,7 +432,7 @@
 "name": "Ryan Dunn",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45497275": {
 "name": "Walter Clayton Jr.",
@@ -855,6 +855,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-26T19:31:02.754182-05:00",
+"checked": "2026-12-26T19:41:01.758041-05:00",
 "source": "dk"
 }
