@@ -17,7 +17,7 @@
 "45497025": {
 "name": "Cade Cunningham",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497028": {
@@ -83,7 +83,7 @@
 "45497061": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497064": {
@@ -179,7 +179,7 @@
 "45497119": {
 "name": "Jalen Smith",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497121": {
@@ -191,13 +191,13 @@
 "45497123": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497126": {
 "name": "Dillon Brooks",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497130": {
@@ -209,7 +209,7 @@
 "45497133": {
 "name": "Jalen Duren",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497135": {
@@ -413,13 +413,13 @@
 "45497261": {
 "name": "Patrick Williams",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497265": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497267": {
@@ -713,7 +713,7 @@
 "45497426": {
 "name": "Koa Peat",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497430": {
@@ -755,7 +755,7 @@
 "45497447": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497450": {
@@ -797,7 +797,7 @@
 "45497471": {
 "name": "Taurean Prince",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45497474": {
@@ -851,10 +851,10 @@
 "45497494": {
 "name": "Mark Williams",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-26T22:41:01.281721-05:00",
+"checked": "2026-12-26T22:51:01.056482-05:00",
 "source": "dk"
 }
