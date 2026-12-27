@@ -1,0 +1,34 @@
+{
+ "kind": "props",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "vs_last10",
+   "msg": "Luke Kornet projected 20.4 vs last-10 DK avg 7.9 (props_partial)"
+  }
+ ],
+ "info": [
+  {
+   "code": "no_props_out",
+   "msg": "Luka Doncic ($11700, LAL) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "no_props_out",
+   "msg": "LeBron James ($7700, PHI) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "no_props_out",
+   "msg": "Pascal Siakam ($7600, IND) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "no_props_out",
+   "msg": "Brandon Ingram ($7200, LAC) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "no_props_out",
+   "msg": "Darius Garland ($7000, LAC) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  }
+ ]
+}

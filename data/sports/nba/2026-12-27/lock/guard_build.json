@@ -1,0 +1,29 @@
+{
+ "kind": "build",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "unprojected",
+   "msg": "Luka Doncic ($11700, LAL) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "unprojected",
+   "msg": "LeBron James ($7700, PHI) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "unprojected",
+   "msg": "Pascal Siakam ($7600, IND) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "unprojected",
+   "msg": "Brandon Ingram ($7200, LAC) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "unprojected",
+   "msg": "Darius Garland ($7000, LAC) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  }
+ ],
+ "info": []
+}
