@@ -7,3 +7,6 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 03:11 PM Johnny Furphy (IND) status: '' -> 'Q' (P(play) ~0.71)
   - lineups holding an Out player: 1 of 20
     - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
+- 03:21 PM Aaron Nesmith (IND) status: '' -> 'OUT' **OUT** (P(play) ~0.15)
+  - lineups holding an Out player: 1 of 20
+    - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
