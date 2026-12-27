@@ -1,0 +1,1280 @@
+{
+"group": 158912,
+"ct": 70,
+"players": {
+"45501867": {
+"name": "Victor Wembanyama",
+"team": "SAS",
+"status": "OUT",
+"starting": ""
+},
+"45501869": {
+"name": "Luka Doncic",
+"team": "LAL",
+"status": "Q",
+"starting": ""
+},
+"45501872": {
+"name": "Nikola Jokic",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45501874": {
+"name": "Deni Avdija",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45501878": {
+"name": "Cade Cunningham",
+"team": "DET",
+"status": "OUT",
+"starting": ""
+},
+"45501881": {
+"name": "Austin Reaves",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45501885": {
+"name": "Anthony Edwards",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45501888": {
+"name": "Jalen Johnson",
+"team": "ATL",
+"status": "OUT",
+"starting": ""
+},
+"45501891": {
+"name": "LaMelo Ball",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45501894": {
+"name": "Stephen Curry",
+"team": "GSW",
+"status": "Q",
+"starting": ""
+},
+"45501897": {
+"name": "Jamal Murray",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45501900": {
+"name": "Stephon Castle",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45501903": {
+"name": "Joel Embiid",
+"team": "PHI",
+"status": "Q",
+"starting": ""
+},
+"45501905": {
+"name": "Tyrese Haliburton",
+"team": "IND",
+"status": "OUT",
+"starting": ""
+},
+"45501908": {
+"name": "Yaxel Lendeborg",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45501911": {
+"name": "Tyrese Maxey",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45501914": {
+"name": "Dyson Daniels",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45501919": {
+"name": "Cameron Boozer",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45501922": {
+"name": "Walker Kessler",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45501924": {
+"name": "Nickeil Alexander-Walker",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45501928": {
+"name": "LeBron James",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45501931": {
+"name": "Jaden McDaniels",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45501935": {
+"name": "Pascal Siakam",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45501938": {
+"name": "Ja Morant",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45501941": {
+"name": "Cedric Coward",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45501944": {
+"name": "Dylan Harper",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45501948": {
+"name": "Ty Jerome",
+"team": "MEM",
+"status": "OUT",
+"starting": ""
+},
+"45501951": {
+"name": "Ausar Thompson",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45501955": {
+"name": "Brandon Ingram",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45501960": {
+"name": "Jaylen Brown",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45501965": {
+"name": "Ayo Dosunmu",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45501968": {
+"name": "Darius Garland",
+"team": "LAC",
+"status": "Q",
+"starting": ""
+},
+"45501971": {
+"name": "Ivica Zubac",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45501973": {
+"name": "Andrew Nembhard",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45501977": {
+"name": "Cam Spencer",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45501980": {
+"name": "Brandin Podziemski",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45501984": {
+"name": "Onyeka Okongwu",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45501986": {
+"name": "Rudy Gobert",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45501988": {
+"name": "Jonathan Kuminga",
+"team": "MIN",
+"status": "Q",
+"starting": ""
+},
+"45501992": {
+"name": "Jrue Holiday",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45501997": {
+"name": "VJ Edgecombe",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502001": {
+"name": "Donovan Clingan",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502003": {
+"name": "Bones Hyland",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45502007": {
+"name": "De'Aaron Fox",
+"team": "SAS",
+"status": "OUT",
+"starting": ""
+},
+"45502010": {
+"name": "Daniss Jenkins",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502014": {
+"name": "Quentin Grimes",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502019": {
+"name": "Damian Lillard",
+"team": "POR",
+"status": "OUT",
+"starting": ""
+},
+"45502022": {
+"name": "Kingston Flemings",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45502025": {
+"name": "Aaron Wiggins",
+"team": "ATL",
+"status": "OUT",
+"starting": ""
+},
+"45502029": {
+"name": "Toumani Camara",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502032": {
+"name": "Terrence Shannon Jr.",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45502036": {
+"name": "Devin Vassell",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45502040": {
+"name": "Scoot Henderson",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502044": {
+"name": "Jalen Duren",
+"team": "DET",
+"status": "OUT",
+"starting": ""
+},
+"45502046": {
+"name": "Aaron Nesmith",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502051": {
+"name": "Jimmy Butler",
+"team": "GSW",
+"status": "OUT",
+"starting": ""
+},
+"45502054": {
+"name": "Kelly Oubre Jr.",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502058": {
+"name": "Aaron Gordon",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502061": {
+"name": "Isaiah Joe",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502066": {
+"name": "Charles Bassey",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502068": {
+"name": "John Collins",
+"team": "DET",
+"status": "OUT",
+"starting": ""
+},
+"45502072": {
+"name": "Brook Lopez",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502074": {
+"name": "De'Anthony Melton",
+"team": "GSW",
+"status": "OUT",
+"starting": ""
+},
+"45502078": {
+"name": "Julian Champagnie",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45502083": {
+"name": "Keaton Wagler",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502087": {
+"name": "Rui Hachimura",
+"team": "DEN",
+"status": "Q",
+"starting": ""
+},
+"45502090": {
+"name": "Christian Braun",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502095": {
+"name": "Max Strus",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502098": {
+"name": "CJ McCollum",
+"team": "ATL",
+"status": "OUT",
+"starting": ""
+},
+"45502102": {
+"name": "Luguentz Dort",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45502106": {
+"name": "Cameron Johnson",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502111": {
+"name": "Draymond Green",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502115": {
+"name": "Duncan Robinson",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502118": {
+"name": "Jake LaRavia",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502122": {
+"name": "Zach Edey",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502124": {
+"name": "Baba Miller",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502128": {
+"name": "Trey Lyles",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45502132": {
+"name": "Kobe Sanders",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502136": {
+"name": "Paul Reed",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502138": {
+"name": "Tobias Harris",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45502141": {
+"name": "Derrick Jones Jr.",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502144": {
+"name": "Gui Santos",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502147": {
+"name": "Collin Sexton",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502151": {
+"name": "Kevin Huerter",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502156": {
+"name": "Corey Kispert",
+"team": "ATL",
+"status": "OUT",
+"starting": ""
+},
+"45502161": {
+"name": "Obi Toppin",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502165": {
+"name": "Gary Trent Jr.",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502168": {
+"name": "Ziaire Williams",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502173": {
+"name": "Matisse Thybulle",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502176": {
+"name": "Kris Dunn",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502179": {
+"name": "Joan Beringer",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45502181": {
+"name": "Keldon Johnson",
+"team": "SAS",
+"status": "OUT",
+"starting": ""
+},
+"45502186": {
+"name": "Adem Bona",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502188": {
+"name": "Jerami Grant",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502192": {
+"name": "T.J. McConnell",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502195": {
+"name": "Yanic Konan Niederhauser",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502197": {
+"name": "Carter Bryant",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45502201": {
+"name": "Brandon Williams",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502204": {
+"name": "Julian Strawther",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502209": {
+"name": "DeMar DeRozan",
+"team": "DEN",
+"status": "OUT",
+"starting": ""
+},
+"45502212": {
+"name": "Isaiah Jackson",
+"team": "LAC",
+"status": "Q",
+"starting": ""
+},
+"45502214": {
+"name": "Javon Small",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502218": {
+"name": "Zuby Ejiofor",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45502222": {
+"name": "Jaylen Wells",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502225": {
+"name": "Sandro Mamukelashvili",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502227": {
+"name": "Jalen Slawson",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502230": {
+"name": "Trevon Brazile",
+"team": "DEN",
+"status": "OUT",
+"starting": ""
+},
+"45502234": {
+"name": "Dean Wade",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502238": {
+"name": "Jock Landale",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45502240": {
+"name": "Donte DiVincenzo",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45502245": {
+"name": "Sidy Cissoko",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502248": {
+"name": "Scotty Pippen Jr.",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502252": {
+"name": "Bradley Beal",
+"team": "LAC",
+"status": "OUT",
+"starting": ""
+},
+"45502255": {
+"name": "Marvin Bagley III",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502257": {
+"name": "Gary Payton II",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502262": {
+"name": "Isaiah Stewart",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502264": {
+"name": "Tarris Reed Jr.",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45502266": {
+"name": "Gradey Dick",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502270": {
+"name": "Jaylen Clark",
+"team": "MIN",
+"status": "OUT",
+"starting": ""
+},
+"45502273": {
+"name": "Braden Smith",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502277": {
+"name": "Luke Kornet",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45502279": {
+"name": "Kris Murray",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502282": {
+"name": "Al Horford",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502286": {
+"name": "Javonte Green",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502289": {
+"name": "Dominick Barlow",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502293": {
+"name": "Jalen Pickett",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502296": {
+"name": "Anfernee Simons",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502300": {
+"name": "Will Richard",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502305": {
+"name": "Ronald Holland II",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502309": {
+"name": "Taylor Hendricks",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502313": {
+"name": "Robert Williams",
+"team": "POR",
+"status": "OUT",
+"starting": ""
+},
+"45502315": {
+"name": "Cam Christie",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502320": {
+"name": "RayJ Dennis",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45502323": {
+"name": "Johnny Furphy",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502326": {
+"name": "Kentavious Caldwell-Pope",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502331": {
+"name": "Jordan McLaughlin",
+"team": "SAS",
+"status": "Q",
+"starting": ""
+},
+"45502334": {
+"name": "Jay Huff",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502336": {
+"name": "Micah Potter",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502339": {
+"name": "Zyon Pullin",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45502342": {
+"name": "Malevy Leons",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502346": {
+"name": "Ebuka Okorie",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502349": {
+"name": "Georges Niang",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502353": {
+"name": "Larry Nance Jr.",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502355": {
+"name": "Jarred Vanderbilt",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502359": {
+"name": "Jayson Kent",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502362": {
+"name": "Ja'Kobi Gillespie",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45502365": {
+"name": "EJ Harkless",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502368": {
+"name": "Harrison Barnes",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45502373": {
+"name": "Jabari Walker",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502377": {
+"name": "Jarace Walker",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502381": {
+"name": "Labaron Philon Jr.",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502385": {
+"name": "Olivier-Maxence Prosper",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502389": {
+"name": "Tyus Jones",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502392": {
+"name": "Quenton Jackson",
+"team": "IND",
+"status": "OUT",
+"starting": ""
+},
+"45502395": {
+"name": "Branden Carlson",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502397": {
+"name": "Jahmai Mashack",
+"team": "MEM",
+"status": "",
+"starting": ""
+},
+"45502401": {
+"name": "Tolu Smith",
+"team": "DET",
+"status": "Q",
+"starting": ""
+},
+"45502403": {
+"name": "L.J. Cryer",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502406": {
+"name": "Graham Ike",
+"team": "GSW",
+"status": "",
+"starting": ""
+},
+"45502408": {
+"name": "Chaz Lanier",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502411": {
+"name": "Quinten Post",
+"team": "MEM",
+"status": "Q",
+"starting": ""
+},
+"45502413": {
+"name": "Justin Edwards",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502417": {
+"name": "Cody Williams",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45502420": {
+"name": "Ryan Nembhard",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502423": {
+"name": "Adou Thiero",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502426": {
+"name": "Spencer Jones",
+"team": "DEN",
+"status": "OUT",
+"starting": ""
+},
+"45502431": {
+"name": "Tacko Fall",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502433": {
+"name": "Yang Hansen",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502435": {
+"name": "Gregory Jackson",
+"team": "MEM",
+"status": "OUT",
+"starting": ""
+},
+"45502438": {
+"name": "Alpha Diallo",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502441": {
+"name": "David Jones-Garcia",
+"team": "SAS",
+"status": "",
+"starting": ""
+},
+"45502446": {
+"name": "Cameron Carr",
+"team": "LAL",
+"status": "Q",
+"starting": ""
+},
+"45502449": {
+"name": "Chris Youngblood",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502452": {
+"name": "Bryce Hopkins",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502455": {
+"name": "Jaden Hardy",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502458": {
+"name": "Kobe Brown",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502461": {
+"name": "Nick Martinelli",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502465": {
+"name": "Kevon Looney",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502467": {
+"name": "Bronny James",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502470": {
+"name": "Isaiah Evans",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45502473": {
+"name": "John Tonje",
+"team": "POR",
+"status": "",
+"starting": ""
+},
+"45502476": {
+"name": "Isaac Jones",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502480": {
+"name": "Dorian Finney-Smith",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45502482": {
+"name": "Johni Broome",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45502486": {
+"name": "DaRon Holmes II",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502488": {
+"name": "Zeke Nnaji",
+"team": "LAC",
+"status": "",
+"starting": ""
+},
+"45502490": {
+"name": "Caleb Love",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502494": {
+"name": "Vit Krejci",
+"team": "POR",
+"status": "OUT",
+"starting": ""
+},
+"45502497": {
+"name": "Karim Lopez",
+"team": "MEM",
+"status": "OUT",
+"starting": ""
+},
+"45502500": {
+"name": "Rayan Rupert",
+"team": "PHI",
+"status": "",
+"starting": ""
+},
+"45502505": {
+"name": "Blake Wesley",
+"team": "IND",
+"status": "",
+"starting": ""
+},
+"45502509": {
+"name": "Asa Newell",
+"team": "ATL",
+"status": "OUT",
+"starting": ""
+},
+"45502511": {
+"name": "Maliq Brown",
+"team": "SAS",
+"status": "Q",
+"starting": ""
+},
+"45502514": {
+"name": "Carson Cooper",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502516": {
+"name": "Cam Whitmore",
+"team": "DEN",
+"status": "",
+"starting": ""
+},
+"45502519": {
+"name": "Taurean Prince",
+"team": "DET",
+"status": "OUT",
+"starting": ""
+},
+"45502522": {
+"name": "Jalen Wilson",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45502527": {
+"name": "Chris Manon",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502530": {
+"name": "Rocco Zikarsky",
+"team": "MIN",
+"status": "",
+"starting": ""
+},
+"45502532": {
+"name": "Ben Sheppard",
+"team": "IND",
+"status": "OUT",
+"starting": ""
+},
+"45502536": {
+"name": "Jordan Miller",
+"team": "LAC",
+"status": "OUT",
+"starting": ""
+},
+"45502539": {
+"name": "Ugonna Onyenso",
+"team": "DET",
+"status": "",
+"starting": ""
+},
+"45502541": {
+"name": "Jayden Quaintance",
+"team": "SAS",
+"status": "OUT",
+"starting": ""
+},
+"45502543": {
+"name": "Kristaps Porzingis",
+"team": "GSW",
+"status": "OUT",
+"starting": ""
+},
+"45502545": {
+"name": "Moses Moody",
+"team": "GSW",
+"status": "OUT",
+"starting": ""
+},
+"45502548": {
+"name": "Arthur Kaluma",
+"team": "LAL",
+"status": "",
+"starting": ""
+},
+"45502551": {
+"name": "Ariel Hukporti",
+"team": "PHI",
+"status": "OUT",
+"starting": ""
+},
+"45502553": {
+"name": "Shaedon Sharpe",
+"team": "POR",
+"status": "OUT",
+"starting": ""
+},
+"45502556": {
+"name": "Mouhamed Gueye",
+"team": "ATL",
+"status": "OUT",
+"starting": ""
+},
+"45502558": {
+"name": "Henri Veesaar",
+"team": "ATL",
+"status": "OUT",
+"starting": ""
+},
+"45502560": {
+"name": "Rafael Castro",
+"team": "ATL",
+"status": "",
+"starting": ""
+},
+"45502562": {
+"name": "Richie Saunders",
+"team": "MEM",
+"status": "OUT",
+"starting": ""
+}
+},
+"checked": "2026-12-27T15:01:11.400627-05:00",
+"source": "dk"
+}
