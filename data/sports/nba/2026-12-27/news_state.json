@@ -348,7 +348,7 @@
 "name": "Aaron Gordon",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502061": {
 "name": "Isaiah Joe",
@@ -372,7 +372,7 @@
 "name": "Brook Lopez",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502074": {
 "name": "De'Anthony Melton",
@@ -390,7 +390,7 @@
 "name": "Keaton Wagler",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502087": {
 "name": "Rui Hachimura",
@@ -408,7 +408,7 @@
 "name": "Max Strus",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502098": {
 "name": "CJ McCollum",
@@ -455,7 +455,7 @@
 "45502124": {
 "name": "Baba Miller",
 "team": "LAC",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45502128": {
@@ -468,7 +468,7 @@
 "name": "Kobe Sanders",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502136": {
 "name": "Paul Reed",
@@ -1031,7 +1031,7 @@
 "45502446": {
 "name": "Cameron Carr",
 "team": "LAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45502449": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T19:11:08.614710-05:00",
+"checked": "2026-12-27T19:21:17.884871-05:00",
 "source": "dk"
 }
