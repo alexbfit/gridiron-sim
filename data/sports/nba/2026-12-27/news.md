@@ -442,3 +442,34 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 19 PG: Darius Garland -> VJ Edgecombe ($6300, proj 31.4)
     - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
     - lineup 20 PG: Darius Garland -> VJ Edgecombe ($6300, proj 31.4)
+- 08:11 PM LaMelo Ball (MIN) starting: '' -> 'Starter'
+- 08:11 PM Stephen Curry (GSW) starting: '' -> 'Starter'
+- 08:11 PM Yaxel Lendeborg (GSW) starting: '' -> 'Starter'
+- 08:11 PM Jaden McDaniels (MIN) starting: '' -> 'Starter'
+- 08:11 PM Ayo Dosunmu (MIN) starting: '' -> 'Starter'
+- 08:11 PM Brandin Podziemski (GSW) starting: '' -> 'Starter'
+- 08:11 PM Rudy Gobert (MIN) starting: '' -> 'Starter'
+- 08:11 PM Jonathan Kuminga (MIN) starting: '' -> 'Starter'
+- 08:11 PM Draymond Green (GSW) starting: '' -> 'Starter'
+- 08:11 PM Gui Santos (GSW) starting: '' -> 'Starter'
+  - lineups holding an Out player: 16 of 20
+    - lineup 2 PF: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 3 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 3 G: Darius Garland -> Cam Spencer ($6800, proj 35.5)
+    - lineup 5 PF: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 7 PF: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 8 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 9 PF: LeBron James -> Yaxel Lendeborg ($7900, proj 37.2)
+    - lineup 10 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 10 F: Baba Miller -> Kevin Huerter ($4300, proj 20.9)
+    - lineup 11 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 12 PG: Darius Garland -> VJ Edgecombe ($6300, proj 31.4)
+    - lineup 12 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 13 PF: LeBron James -> Jaden McDaniels ($7600, proj 36.2)
+    - lineup 14 PF: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 15 PF: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 16 F: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 17 PG: Darius Garland -> Cam Spencer ($6800, proj 35.5)
+    - lineup 19 PG: Darius Garland -> VJ Edgecombe ($6300, proj 31.4)
+    - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
+    - lineup 20 PG: Darius Garland -> VJ Edgecombe ($6300, proj 31.4)

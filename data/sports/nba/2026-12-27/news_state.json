@@ -54,13 +54,13 @@
 "name": "LaMelo Ball",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501894": {
 "name": "Stephen Curry",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501897": {
 "name": "Jamal Murray",
@@ -90,7 +90,7 @@
 "name": "Yaxel Lendeborg",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501911": {
 "name": "Tyrese Maxey",
@@ -132,7 +132,7 @@
 "name": "Jaden McDaniels",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501935": {
 "name": "Pascal Siakam",
@@ -186,7 +186,7 @@
 "name": "Ayo Dosunmu",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501968": {
 "name": "Darius Garland",
@@ -216,7 +216,7 @@
 "name": "Brandin Podziemski",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501984": {
 "name": "Onyeka Okongwu",
@@ -228,13 +228,13 @@
 "name": "Rudy Gobert",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501988": {
 "name": "Jonathan Kuminga",
 "team": "MIN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501992": {
 "name": "Jrue Holiday",
@@ -432,7 +432,7 @@
 "name": "Draymond Green",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502115": {
 "name": "Duncan Robinson",
@@ -492,7 +492,7 @@
 "name": "Gui Santos",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502147": {
 "name": "Collin Sexton",
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T20:01:18.996928-05:00",
+"checked": "2026-12-27T20:11:06.581612-05:00",
 "source": "dk"
 }
