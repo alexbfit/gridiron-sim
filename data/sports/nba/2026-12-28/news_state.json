@@ -155,7 +155,7 @@
 "45511601": {
 "name": "Bones Hyland",
 "team": "MIN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45511605": {
@@ -167,7 +167,7 @@
 "45511608": {
 "name": "Jonathan Kuminga",
 "team": "MIN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45511612": {
@@ -191,7 +191,7 @@
 "45511622": {
 "name": "Terrence Shannon Jr.",
 "team": "MIN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45511626": {
@@ -377,7 +377,7 @@
 "45511737": {
 "name": "Donte DiVincenzo",
 "team": "MIN",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45511732": {
@@ -837,6 +837,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-28T15:01:12.712145-05:00",
+"checked": "2026-12-28T15:11:09.616968-05:00",
 "source": "dk"
 }

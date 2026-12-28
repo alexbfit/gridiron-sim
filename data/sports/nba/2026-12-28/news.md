@@ -12,3 +12,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 03:01 PM Jaylen Clark (MIN) status: 'OUT' -> 'Q' (P(play) ~0.77)
 - 03:01 PM Nate Bittle (TOR) status: '' -> 'Q' (P(play) ~0.70)
 - 03:01 PM Spencer Jones (DEN) status: 'OUT' -> 'Q' (P(play) ~0.77)
+- 03:11 PM Bones Hyland (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.22)
+- 03:11 PM Jonathan Kuminga (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.22)
+- 03:11 PM Terrence Shannon Jr. (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.22)
+- 03:11 PM Donte DiVincenzo (MIN) status: 'Q' -> ''

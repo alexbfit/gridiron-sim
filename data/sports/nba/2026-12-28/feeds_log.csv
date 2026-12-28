@@ -39,3 +39,5 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-28T11:55Z,nba_lineups,0022600461,DEN,Jamal Murray,1627750,Expected,Active,1,2026-12-28T06:48:45
 2026-12-28T11:55Z,nba_lineups,0022600461,DEN,Rui Hachimura,1629060,Expected,Active,1,2026-12-28T06:48:45
 2026-12-28T11:55Z,nba_lineups,0022600461,DEN,Nikola Jokić,203999,Expected,Active,1,2026-12-28T06:48:45
+2026-12-28T20:11Z,nba_lineups,0022600461,MIN,Trey Lyles,1626168,Expected,Active,1,2026-12-28T15:09:17
+2026-12-28T20:11Z,nba_lineups,0022600461,DEN,Derrick Jones Jr.,1627884,Expected,Active,1,2026-12-28T15:09:17
