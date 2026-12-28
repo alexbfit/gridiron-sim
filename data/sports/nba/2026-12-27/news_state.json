@@ -671,7 +671,7 @@
 "45502248": {
 "name": "Scotty Pippen Jr.",
 "team": "MEM",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45502252": {
@@ -731,7 +731,7 @@
 "45502279": {
 "name": "Kris Murray",
 "team": "MEM",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45502282": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T20:11:06.581612-05:00",
+"checked": "2026-12-27T20:22:06.393441-05:00",
 "source": "dk"
 }
