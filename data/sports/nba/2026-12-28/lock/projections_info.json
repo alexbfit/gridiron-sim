@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-28",
+ "games": 4,
+ "sources": [
+  "odds api 4 games / 24 credits (59 players)",
+  "kalshi (56 players)"
+ ],
+ "odds_api": {
+  "events": 4,
+  "credits": 24,
+  "remaining": "3208",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (339 players available)",
+ "players": 98,
+ "full": 0,
+ "partial": 58,
+ "fallback": 40,
+ "dk_rows": 139,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Stephen Curry",
+  "Bones Hyland",
+  "Jonathan Kuminga",
+  "Rui Hachimura",
+  "Draymond Green"
+ ],
+ "with_minutes": 98,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 51,
+  "mean_abs_diff": 0.019
+ },
+ "pulled_at": "2026-12-28T18:21:23.221169-05:00",
+ "min_before_tip": 68.6
+}

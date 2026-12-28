@@ -20,3 +20,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 03:21 PM Trevon Brazile (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.21)
 - 03:21 PM Jaylen Clark (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.21)
 - 03:21 PM Spencer Jones (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.21)
+- 06:22 PM **NEAR-LOCK REBUILD** ready: 20 of 20 lineups changed -> lock/lineups.csv (top moves: Julian Strawther +7, Rui Hachimura -7, Khaman Maluach -6, Ja'Kobe Walter +5, Oso Ighodaro +5)

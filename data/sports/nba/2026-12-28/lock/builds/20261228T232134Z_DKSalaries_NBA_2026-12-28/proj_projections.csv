@@ -1,0 +1,99 @@
+name,team,opp,pos,salary,proj,p25,p50,p75,p85,p95,p99,p_dd,p_td,pts,reb,ast,fg3,stl,blk,tov,n_markets,source,minutes
+Nikola Jokic,DEN,MIN,C/UTIL,10700,60.72,49.5,59.75,71.0,77.25,87.75,100.0,0.779,0.327,25.68,11.18,9.87,1.52,1.47,0.85,2.57,7,props_partial,33.2
+Jayson Tatum,BOS,CLE,SF/PF/F/UTIL,10500,52.01,42.0,51.0,60.75,66.5,76.75,89.75,0.41,0.07,27.81,7.64,6.78,3.33,1.08,0.51,2.5,7,props_partial,36.8
+Devin Booker,PHO,GS,SG/G/UTIL,8800,44.17,35.5,43.25,51.75,56.75,66.0,76.5,0.088,0.003,29.87,3.3,4.9,2.39,0.97,0.6,3.29,6,props_partial,35.7
+Jamal Murray,DEN,MIN,PG/G/UTIL,8400,44.1,35.25,43.25,51.75,57.0,66.25,77.75,0.147,0.008,26.38,4.23,5.54,2.97,1.17,0.74,2.9,7,props_partial,34.1
+LaMelo Ball,MIN,DEN,PG/G/UTIL,8600,43.59,34.5,42.5,51.5,57.0,66.5,78.75,0.295,0.028,21.95,4.88,7.32,3.53,1.24,0.44,2.41,6,props_partial,32.1
+Immanuel Quickley,TOR,NO,PG/G/UTIL,7800,39.33,30.75,38.25,46.75,51.75,60.5,71.25,0.248,0.011,20.61,3.77,7.2,2.8,0.95,0.41,2.27,6,props_partial,31.8
+Yaxel Lendeborg,GS,PHO,PF/F/UTIL,7700,38.77,30.0,37.5,46.25,51.5,60.75,71.5,0.252,0.024,19.01,6.73,5.12,1.68,0.95,0.67,1.71,6,props_partial,33.1
+Donovan Mitchell,CLE,BOS,SG/G/UTIL,8500,38.56,30.25,37.75,46.0,50.5,59.0,69.75,0.09,0.004,22.78,3.85,4.72,2.7,1.39,0.46,2.51,6,props_partial,35.1
+RJ Barrett,TOR,NO,SG/SF/F/G/UTIL,8200,38.34,30.0,37.25,45.5,50.5,59.0,69.75,0.17,0.01,22.13,5.88,4.39,1.74,0.74,0.44,2.43,6,props_partial,33.6
+Zion Williamson,NO,TOR,PF/F/UTIL,7600,37.37,29.25,36.5,44.5,49.0,57.5,67.75,0.085,0.001,22.65,4.94,2.9,1.81,1.23,0.91,2.04,6,props_partial,35.5
+Jaden McDaniels,MIN,DEN,SF/PF/F/UTIL,7900,35.66,27.75,34.75,42.75,47.25,55.75,67.25,0.143,0.005,19.02,5.81,3.54,1.6,1.18,0.77,1.71,7,props_partial,36.0
+James Harden,CLE,BOS,PG/G/UTIL,7500,35.65,27.5,34.75,42.75,47.25,56.0,66.5,0.191,0.009,17.56,3.89,6.48,2.58,0.99,0.38,1.93,7,props_partial,34.4
+Brandin Podziemski,GS,PHO,PG/SG/G/UTIL,6500,34.51,26.5,33.5,41.25,46.0,54.5,65.0,0.13,0.008,17.82,4.88,4.88,2.61,1.07,0.36,1.96,6,props_partial,34.2
+Collin Murray-Boyles,TOR,NO,PF/C/F/UTIL,7000,34.38,26.25,33.25,41.5,46.25,54.5,65.0,0.22,0.003,14.69,7.25,2.64,0.7,1.72,1.61,1.32,7,props_partial,26.2
+Paul George,BOS,CLE,SF/PF/F/UTIL,7200,33.95,26.25,33.0,40.75,45.5,53.0,63.25,0.07,0.002,18.61,4.45,3.39,3.2,1.6,0.31,1.68,7,props_partial,31.1
+Evan Mobley,CLE,BOS,PF/C/F/UTIL,7100,33.43,25.5,32.5,40.25,45.0,53.0,63.25,0.287,0.004,15.6,8.04,2.8,1.49,0.71,0.81,1.4,7,props_partial,33.1
+Ayo Dosunmu,MIN,DEN,SG/G/UTIL,6900,33.18,25.5,32.25,39.75,44.5,52.5,63.0,0.083,0.004,18.75,4.21,4.22,1.99,1.06,0.38,2.06,6,props_partial,35.1
+Rudy Gobert,MIN,DEN,C/UTIL,6600,33.05,25.0,32.25,40.0,44.5,52.75,61.75,0.453,0.002,11.75,11.76,2.11,0.35,0.47,1.17,1.17,5,props_partial,34.2
+Miles Bridges,PHO,GS,PF/F/UTIL,6400,32.14,24.5,31.25,38.5,43.25,51.25,61.0,0.126,0.002,17.7,5.74,2.54,1.99,0.97,0.62,1.59,6,props_partial,31.4
+Michael Porter Jr.,NO,TOR,SF/F/UTIL,6800,32.13,24.5,31.0,38.75,43.0,51.25,60.75,0.151,0.001,18.0,6.22,1.82,2.68,0.86,0.63,1.62,6,props_partial,32.4
+Derrick White,BOS,CLE,PG/G/UTIL,6200,30.88,23.25,30.0,37.5,41.75,50.0,60.0,0.096,0.004,14.7,3.58,5.15,2.38,1.06,0.69,1.62,7,props_partial,32.1
+Charles Bassey,GS,PHO,C/UTIL,5100,29.93,22.25,29.0,36.5,41.0,48.75,58.0,0.342,0.002,11.81,9.74,1.95,0.35,0.47,0.99,1.18,4,props_partial,18.9
+Jeremiah Fears,NO,TOR,PG/G/UTIL,6700,29.2,21.75,28.0,35.5,39.75,48.0,57.75,0.089,0.004,14.43,3.79,4.83,1.17,1.12,0.29,1.59,6,props_partial,30.9
+Neemias Queta,BOS,CLE,C/UTIL,5400,28.31,21.0,27.25,34.75,39.0,46.5,56.0,0.24,0.002,11.4,8.28,2.28,0.4,0.59,1.0,1.14,7,props_partial,23.5
+Payton Pritchard,BOS,CLE,PG/SG/G/UTIL,5300,27.0,20.0,26.0,33.0,37.0,44.5,54.25,0.055,0.001,14.34,2.67,4.44,2.45,0.75,0.29,1.58,6,props_partial,29.2
+Jakob Poeltl,TOR,NO,C/UTIL,5500,26.51,19.5,25.5,32.5,36.75,44.25,53.75,0.182,0.001,11.14,7.37,1.63,0.33,0.81,1.1,1.11,6,props_partial,27.3
+Jarrett Allen,CLE,BOS,C/UTIL,6000,26.29,19.5,25.25,32.25,36.25,43.75,53.0,0.193,0.001,11.25,7.67,1.55,0.2,0.77,0.92,1.13,7,props_partial,28.4
+Jalen Green,NO,TOR,PG/SG/G/UTIL,5800,26.14,19.5,25.25,31.75,35.75,43.0,52.25,0.033,0.001,14.69,3.21,3.23,1.64,0.92,0.29,1.62,6,props_partial,29.8
+Dejounte Murray,PHO,GS,PG/G/UTIL,5400,25.78,19.0,24.75,31.5,35.5,43.0,52.5,0.054,0.002,12.62,3.72,3.93,1.06,1.12,0.25,1.39,6,props_partial,23.8
+Collin Gillespie,PHO,GS,PG/SG/G/UTIL,5000,24.5,17.75,23.5,30.25,34.0,41.25,50.25,0.038,0.001,10.99,3.23,3.94,2.47,1.19,0.22,1.21,6,props_partial,27.2
+Gui Santos,GS,PHO,SF/F/UTIL,4600,23.5,16.75,22.5,29.0,32.75,40.5,49.75,0.053,0.002,10.96,4.52,2.85,1.25,0.83,0.38,0.99,6,props_partial,25.7
+Ja'Kobe Walter,TOR,NO,PG/SG/G/UTIL,4600,22.79,16.5,21.75,28.25,32.0,39.0,47.75,0.028,0.0,11.7,3.59,2.27,2.19,1.09,0.23,1.29,6,props_partial,31.6
+Christian Braun,DEN,MIN,SG/SF/F/G/UTIL,5100,22.7,16.5,21.75,28.0,32.0,38.75,48.0,0.039,0.0,11.13,4.28,2.16,1.36,1.14,0.22,1.22,6,props_partial,27.8
+Cameron Johnson,DEN,MIN,SG/SF/F/G/UTIL,4900,22.66,16.25,21.75,28.0,31.75,38.75,47.25,0.023,0.0,11.95,3.51,2.22,1.99,1.11,0.24,1.31,6,props_partial,24.4
+Saddiq Bey,NO,TOR,SG/SF/F/G/UTIL,5300,21.86,15.5,21.0,27.0,30.75,38.0,46.5,0.028,0.001,10.99,3.2,3.3,1.6,0.6,0.22,1.21,3,props_partial,24.4
+Donte DiVincenzo,MIN,DEN,SG/SF/F/G/UTIL,4000,21.48,15.25,20.5,26.5,30.25,37.25,46.25,0.018,0.0,10.56,3.0,2.82,2.44,0.94,0.21,1.16,6,props_partial,24.0
+Trey Lyles,MIN,DEN,PF/C/F/UTIL,4700,21.42,15.25,20.5,26.5,30.25,37.5,46.0,0.089,0.0,9.49,6.15,1.52,1.6,0.43,0.33,0.85,3,props_partial,24.1
+Derik Queen,NO,TOR,PF/C/F/UTIL,5000,21.29,15.0,20.25,26.5,30.25,37.5,46.5,0.048,0.001,8.2,5.26,2.14,0.37,0.78,0.91,0.74,7,props_partial,20.5
+Derrick Jones Jr.,DEN,MIN,PF/F/UTIL,4500,21.27,15.25,20.5,26.5,30.0,36.75,45.0,0.04,0.0,10.9,4.39,1.95,1.34,0.49,0.38,0.98,4,props_partial,26.4
+Brandon Williams,GS,PHO,PG/G/UTIL,4100,20.94,15.0,20.0,26.0,29.5,36.0,44.0,0.013,0.0,11.86,2.26,2.87,0.83,0.9,0.24,1.3,6,props_partial,16.8
+Khaman Maluach,PHO,GS,C/UTIL,4400,20.84,14.75,19.75,26.0,29.75,36.5,45.0,0.091,0.0,8.57,6.55,0.98,0.26,0.34,1.1,0.86,5,props_partial,22.8
+Jordan Goodwin,PHO,GS,SG/SF/F/G/UTIL,4400,20.5,14.25,19.62,25.5,29.0,36.0,44.5,0.028,0.0,8.5,4.32,2.22,1.77,1.27,0.17,0.93,6,props_partial,22.7
+Julian Strawther,DEN,MIN,SG/SF/F/G/UTIL,3900,20.04,14.25,19.25,25.0,28.5,34.5,42.5,0.013,0.0,11.78,2.88,1.77,1.74,0.65,0.24,1.3,5,props_partial,18.8
+Jamal Shead,TOR,NO,PG/SG/G/UTIL,4700,19.53,13.5,18.5,24.5,28.0,34.75,42.75,0.037,0.0,7.46,1.64,5.32,0.91,0.83,0.15,0.82,6,props_partial,23.6
+Oso Ighodaro,PHO,GS,C/UTIL,3900,19.16,13.25,18.25,24.0,27.75,34.0,42.5,0.024,0.001,5.77,5.16,2.52,0.17,0.81,0.86,0.58,6,props_partial,21.8
+Peyton Watson,CLE,BOS,SF/PF/F/UTIL,4500,19.14,13.25,18.25,24.0,27.5,33.75,41.75,0.02,0.0,9.76,3.73,1.38,1.29,0.44,0.8,0.88,6,props_partial,25.5
+Allen Graves,TOR,NO,SF/PF/F/UTIL,4300,18.68,12.75,17.75,23.5,27.0,33.5,41.5,0.045,0.0,7.85,5.27,1.26,1.07,0.81,0.27,0.71,4,props_partial,23.5
+Sam Merrill,CLE,BOS,SG/SF/F/G/UTIL,4000,18.52,12.75,17.5,23.25,26.75,32.75,40.75,0.008,0.0,9.32,2.72,1.96,2.4,0.91,0.19,1.02,6,props_partial,27.9
+Mitchell Robinson,BOS,CLE,C/UTIL,4200,16.9,11.5,16.0,21.25,24.25,30.75,38.25,0.035,0.0,5.26,6.68,0.74,0.16,0.21,0.95,0.53,3,props_partial,21.7
+Baylor Scheierman,BOS,CLE,SG/SF/F/G/UTIL,4300,15.57,10.25,14.75,19.75,23.0,28.75,36.5,0.014,0.0,7.07,3.81,1.52,1.47,0.39,0.14,0.78,5,props_partial,22.7
+Kris Dunn,DEN,MIN,PG/G/UTIL,3700,15.46,10.25,14.5,19.75,23.0,28.75,37.0,0.011,0.001,5.8,3.2,3.22,0.58,0.32,0.12,0.64,4,props_partial,20.2
+Yves Missi,NO,TOR,C/UTIL,4000,15.32,10.25,14.5,19.5,22.5,28.25,35.5,0.015,0.0,4.61,5.56,0.65,0.14,0.18,1.3,0.46,3,props_partial,18.6
+Will Richard,GS,PHO,SG/SF/F/G/UTIL,3400,15.3,10.0,14.5,19.5,22.75,28.5,36.25,0.004,0.0,7.63,2.44,1.6,1.01,0.94,0.15,0.84,6,props_partial,15.1
+Ryan Dunn,PHO,GS,SF/PF/F/UTIL,3800,14.35,9.25,13.5,18.5,21.5,27.25,34.5,0.009,0.0,4.67,4.32,1.46,0.37,0.93,0.16,0.42,4,props_partial,20.4
+Meleek Thomas,CLE,BOS,SG/SF/F/G/UTIL,3600,14.26,9.25,13.25,18.25,21.25,27.0,34.0,0.003,0.0,8.31,2.03,1.22,1.59,0.46,0.17,0.91,4,props_partial,19.6
+Al Horford,GS,PHO,PF/C/F/UTIL,3900,13.55,,,,,,,,,,,,,,,,0,fallback,16.4
+Jordan Walsh,BOS,CLE,SG/G/UTIL,3700,13.5,8.5,12.75,17.5,20.5,25.75,33.0,0.006,0.0,5.71,3.29,1.71,1.18,0.31,0.11,0.63,3,props_partial,16.7
+Gary Payton II,GS,PHO,SG/SF/F/G/UTIL,3600,13.36,,,,,,,,,,,,,,,,0,fallback,15.9
+Marvin Bagley III,DEN,MIN,C/UTIL,3500,13.05,,,,,,,,,,,,,,,,0,fallback,14.5
+Craig Porter Jr.,CLE,BOS,PG/G/UTIL,3400,12.29,7.5,11.5,16.0,18.75,24.0,30.75,0.003,0.0,3.79,3.33,2.5,0.38,0.21,0.08,0.42,3,props_partial,15.0
+Zyon Pullin,MIN,DEN,SF/F/UTIL,3800,12.02,,,,,,,,,,,,,,,,0,fallback,15.3
+Sam Hauser,BOS,CLE,SF/PF/F/UTIL,3700,11.3,7.0,10.5,14.75,17.5,22.5,28.75,0.002,0.0,6.0,1.92,0.96,1.62,0.27,0.21,0.54,2,props_partial,19.5
+Alijah Martin,TOR,NO,SG/G/UTIL,3400,11.3,,,,,,,,,,,,,,,,0,fallback,15.8
+Thomas Bryant,CLE,BOS,C/UTIL,3300,10.81,,,,,,,,,,,,,,,,0,fallback,14.4
+Bryce McGowens,NO,TOR,PG/SG/G/UTIL,3300,10.25,,,,,,,,,,,,,,,,0,fallback,20.5
+Jamison Battle,TOR,NO,SF/PF/F/UTIL,4200,10.04,,,,,,,,,,,,,,,,0,fallback,23.9
+Herbert Jones,NO,TOR,SF/F/UTIL,3500,10.03,,,,,,,,,,,,,,,,0,fallback,19.4
+Isaiah Evans,MIN,DEN,PG/G/UTIL,3100,9.62,,,,,,,,,,,,,,,,0,fallback,4.6
+Luke Kennard,PHO,GS,SG/SF/F/G/UTIL,3100,9.6,,,,,,,,,,,,,,,,0,fallback,16.5
+Mike Conley,BOS,CLE,PG/G/UTIL,3100,9.41,,,,,,,,,,,,,,,,0,fallback,12.7
+Nate Bittle,TOR,NO,C/UTIL,3500,9.2,,,,,,,,,,,,,,,,0,fallback,10.2
+DeAndre Jordan,NO,TOR,C/UTIL,3200,9.18,,,,,,,,,,,,,,,,0,fallback,13.6
+Luka Garza,BOS,CLE,C/UTIL,3500,8.77,,,,,,,,,,,,,,,,0,fallback,13.0
+Georges Niang,GS,PHO,SF/PF/F/UTIL,3300,8.77,,,,,,,,,,,,,,,,0,fallback,15.7
+Bryce Hopkins,DEN,MIN,SF/F/UTIL,3100,8.54,,,,,,,,,,,,,,,,0,fallback,14.2
+Trendon Watford,NO,TOR,PF/C/F/UTIL,3400,8.14,,,,,,,,,,,,,,,,0,fallback,15.4
+Johni Broome,MIN,DEN,PF/C/F/UTIL,3300,7.75,,,,,,,,,,,,,,,,0,fallback,7.0
+Cody Williams,MIN,DEN,SG/G/UTIL,3200,7.54,,,,,,,,,,,,,,,,0,fallback,6.9
+Malachi Smith,TOR,NO,PG/SG/G/UTIL,3200,7.38,,,,,,,,,,,,,,,,0,fallback,10.1
+Jamaree Bouyea,PHO,GS,PG/SG/G/UTIL,3500,7.3,,,,,,,,,,,,,,,,0,fallback,12.8
+Hugo Gonzalez,BOS,CLE,SG/G/UTIL,3200,7.25,,,,,,,,,,,,,,,,0,fallback,13.9
+Rasheer Fleming,PHO,GS,SF/PF/F/UTIL,3200,6.83,,,,,,,,,,,,,,,,0,fallback,8.2
+Ryan Nembhard,DEN,MIN,PG/G/UTIL,3000,6.61,,,,,,,,,,,,,,,,0,fallback,13.6
+Ron Harper Jr.,BOS,CLE,SG/SF/F/G/UTIL,3000,6.57,,,,,,,,,,,,,,,,0,fallback,10.7
+Jaylen Clark,MIN,DEN,SG/G/UTIL,3500,6.31,,,,,,,,,,,,,,,,0,fallback,16.6
+Dillon Mitchell,BOS,CLE,SF/F/UTIL,3000,5.97,,,,,,,,,,,,,,,,0,fallback,5.0
+Cam Whitmore,DEN,MIN,SF/F/UTIL,3000,5.42,,,,,,,,,,,,,,,,0,fallback,6.8
+Chris Cenac Jr.,BOS,CLE,C/UTIL,3000,4.08,,,,,,,,,,,,,,,,0,fallback,8.0
+Spencer Jones,DEN,MIN,SG/SF/F/G/UTIL,3000,3.78,,,,,,,,,,,,,,,,0,fallback,15.9
+Tyrese Proctor,CLE,BOS,PG/G/UTIL,3000,3.77,,,,,,,,,,,,,,,,0,fallback,13.6
+Norchad Omier,CLE,BOS,SF/PF/F/UTIL,3000,3.7,,,,,,,,,,,,,,,,0,fallback,12.3
+Kyle Anderson,TOR,NO,PF/F/UTIL,3000,3.27,,,,,,,,,,,,,,,,0,fallback,7.2
+DaRon Holmes II,DEN,MIN,C/UTIL,3000,3.01,,,,,,,,,,,,,,,,0,fallback,3.0
+Alpha Diallo,DEN,MIN,SF/F/UTIL,3000,2.97,,,,,,,,,,,,,,,,0,fallback,5.0
+Tyus Jones,DEN,MIN,PG/G/UTIL,3000,2.84,,,,,,,,,,,,,,,,0,fallback,7.2
+Khalifa Diop,CLE,BOS,C/UTIL,3000,2.76,,,,,,,,,,,,,,,,0,fallback,1.7
+Pat Spencer,PHO,GS,SG/G/UTIL,3000,2.75,,,,,,,,,,,,,,,,0,fallback,3.9
+Duop Reath,PHO,GS,C/UTIL,3000,1.78,,,,,,,,,,,,,,,,0,fallback,4.4

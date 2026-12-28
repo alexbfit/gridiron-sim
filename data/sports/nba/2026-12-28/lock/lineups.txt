@@ -1,0 +1,32 @@
+#1   $50000  mean  264.8  p90  314.3  p98  363.2  own  260%  PG: LaMelo Ball | SG: Donte DiVincenzo | SF: Gui Santos | PF: Trey Lyles | C: Nikola Jokic | G: Jamal Murray | F: Julian Strawther | UTIL: Charles Bassey
+#2   $50000  mean  266.8  p90  315.4  p98  354.8  own  255%  PG: LaMelo Ball | SG: Brandin Podziemski | SF: Gui Santos | PF: Miles Bridges | C: Nikola Jokic | G: Brandon Williams | F: Donte DiVincenzo | UTIL: Charles Bassey
+#3   $50000  mean  267.4  p90  315.4  p98  352.9  own  273%  PG: Jamal Murray | SG: Brandin Podziemski | SF: Donte DiVincenzo | PF: Miles Bridges | C: Nikola Jokic | G: Collin Gillespie | F: Julian Strawther | UTIL: Charles Bassey
+#4   $49900  mean  262.2  p90  308.3  p98  352.7  own  230%  PG: Jamal Murray | SG: Brandin Podziemski | SF: Donte DiVincenzo | PF: Derrick Jones Jr. | C: Nikola Jokic | G: Payton Pritchard | F: Julian Strawther | UTIL: Rudy Gobert
+#5   $50000  mean  263.5  p90  310.0  p98  352.6  own  243%  PG: Brandin Podziemski | SG: Devin Booker | SF: Gui Santos | PF: Miles Bridges | C: Nikola Jokic | G: Sam Merrill | F: Julian Strawther | UTIL: Charles Bassey
+#6   $50000  mean  263.0  p90  311.9  p98  350.6  own  239%  PG: Jamal Murray | SG: Ayo Dosunmu | SF: Jordan Goodwin | PF: Miles Bridges | C: Nikola Jokic | G: Brandon Williams | F: Donte DiVincenzo | UTIL: Charles Bassey
+#7   $50000  mean  263.7  p90  310.3  p98  350.5  own  239%  PG: Brandin Podziemski | SG: Will Richard | SF: Donte DiVincenzo | PF: Yaxel Lendeborg | C: Nikola Jokic | G: Derrick White | F: Miles Bridges | UTIL: Charles Bassey
+#8   $50000  mean  261.5  p90  304.4  p98  338.6  own  249%  PG: Jamal Murray | SG: Brandin Podziemski | SF: Donte DiVincenzo | PF: Yaxel Lendeborg | C: Neemias Queta | G: Payton Pritchard | F: Zion Williamson | UTIL: Charles Bassey
+#9   $50000  mean  257.1  p90  300.1  p98  333.8  own  208%  PG: LaMelo Ball | SG: Brandin Podziemski | SF: Gui Santos | PF: Miles Bridges | C: Neemias Queta | G: Jamal Murray | F: Julian Strawther | UTIL: Derrick White
+#10  $49800  mean  254.9  p90  298.2  p98  331.6  own  192%  PG: LaMelo Ball | SG: Payton Pritchard | SF: Julian Strawther | PF: Yaxel Lendeborg | C: Neemias Queta | G: Jamal Murray | F: Miles Bridges | UTIL: Brandon Williams
+#11  $49900  mean  253.6  p90  295.0  p98  324.5  own  170%  PG: LaMelo Ball | SG: Payton Pritchard | SF: Gui Santos | PF: Yaxel Lendeborg | C: Rudy Gobert | G: Immanuel Quickley | F: Julian Strawther | UTIL: Neemias Queta
+#12  $50000  mean  252.6  p90  294.4  p98  326.1  own  165%  PG: Immanuel Quickley | SG: Payton Pritchard | SF: Jayson Tatum | PF: Yaxel Lendeborg | C: Neemias Queta | G: Ja'Kobe Walter | F: Gui Santos | UTIL: Brandon Williams
+#13  $50000  mean  252.2  p90  293.4  p98  323.0  own  159%  PG: LaMelo Ball | SG: Payton Pritchard | SF: Gui Santos | PF: Yaxel Lendeborg | C: Neemias Queta | G: Derrick White | F: Zion Williamson | UTIL: Ja'Kobe Walter
+#14  $49900  mean  250.8  p90  292.6  p98  322.5  own  153%  PG: LaMelo Ball | SG: Payton Pritchard | SF: Sam Merrill | PF: Yaxel Lendeborg | C: Neemias Queta | G: Immanuel Quickley | F: Collin Murray-Boyles | UTIL: Brandon Williams
+#15  $50000  mean  247.8  p90  288.1  p98  314.3  own  122%  PG: Ja'Kobe Walter | SG: Devin Booker | SF: Jayson Tatum | PF: Collin Murray-Boyles | C: Rudy Gobert | G: Brandon Williams | F: Derrick Jones Jr. | UTIL: Oso Ighodaro
+#16  $50000  mean  247.5  p90  289.1  p98  317.8  own  123%  PG: Immanuel Quickley | SG: Collin Gillespie | SF: Jayson Tatum | PF: Collin Murray-Boyles | C: Rudy Gobert | G: Ja'Kobe Walter | F: Jordan Goodwin | UTIL: Brandon Williams
+#17  $50000  mean  246.9  p90  289.0  p98  320.1  own  119%  PG: Immanuel Quickley | SG: Ja'Kobe Walter | SF: Jayson Tatum | PF: Collin Murray-Boyles | C: Rudy Gobert | G: Derrick White | F: Will Richard | UTIL: Oso Ighodaro
+#18  $50000  mean  245.9  p90  288.4  p98  319.1  own  109%  PG: Immanuel Quickley | SG: Ayo Dosunmu | SF: Sam Merrill | PF: Zion Williamson | C: Rudy Gobert | G: Derrick White | F: Collin Murray-Boyles | UTIL: Oso Ighodaro
+#19  $50000  mean  246.7  p90  287.4  p98  316.8  own  122%  PG: Immanuel Quickley | SG: Collin Gillespie | SF: Jayson Tatum | PF: Zion Williamson | C: Rudy Gobert | G: Ja'Kobe Walter | F: Sam Merrill | UTIL: Oso Ighodaro
+#20  $50000  mean  246.4  p90  289.0  p98  320.9  own  122%  PG: Derrick White | SG: Devin Booker | SF: Jayson Tatum | PF: Collin Murray-Boyles | C: Oso Ighodaro | G: Collin Gillespie | F: Sam Merrill | UTIL: Ja'Kobe Walter
+
+--- stderr ---
+seed 1010107673 (none given; recorded for replay)
+GUARD (build): ok - 0 block, 0 quarantined, 2 flags
+  FLAG [unprojected] Bones Hyland ($6300, MIN) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0
+  FLAG [unprojected] Jonathan Kuminga ($6100, MIN) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-28/lock/builds/20261228T232134Z_DKSalaries_NBA_2026-12-28 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-28/lock/builds/20261228T232134Z_DKSalaries_NBA_2026-12-28)
+41 DK players without a projection (treated as 0): Scottie Barnes, Anthony Edwards, Stephen Curry, Kawhi Leonard, Bones Hyland, Jonathan Kuminga, Dillon Brooks, Terrence Shannon Jr., Jimmy Butler, Rui Hachimura, De'Anthony Melton, Draymond Green ...
+game lines: 139 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-28/lines.csv
+NBA live: 80 candidates from 80 solves (pool 90)
+NBA live: 20 lineups (13 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-28/lock/lineups.csv

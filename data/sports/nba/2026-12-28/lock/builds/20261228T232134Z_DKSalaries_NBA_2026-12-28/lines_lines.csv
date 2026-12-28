@@ -1,0 +1,5 @@
+date,away_team,home_team,home_spread,total,home_ml,away_ml,source
+2026-12-28,NOP,TOR,-4.0,223.0,-171.0,145.0,odds_api_median_12books
+2026-12-28,CLE,BOS,-10.0,222.5,-405.0,320.0,odds_api_median_12books
+2026-12-28,GSW,PHX,-9.5,219.5,-371.0,293.5,odds_api_median_12books
+2026-12-28,MIN,DEN,-5.5,230.5,-219.5,181.5,odds_api_median_12books
