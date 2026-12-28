@@ -11,7 +11,7 @@
 "45501869": {
 "name": "Luka Doncic",
 "team": "LAL",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45501872": {
@@ -35,7 +35,7 @@
 "45501881": {
 "name": "Austin Reaves",
 "team": "LAL",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45501885": {
@@ -569,7 +569,7 @@
 "45502192": {
 "name": "T.J. McConnell",
 "team": "IND",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45502195": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T19:01:07.311527-05:00",
+"checked": "2026-12-27T19:11:08.614710-05:00",
 "source": "dk"
 }
