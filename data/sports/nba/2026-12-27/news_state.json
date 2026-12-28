@@ -29,7 +29,7 @@
 "45501878": {
 "name": "Cade Cunningham",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45501881": {
@@ -251,7 +251,7 @@
 "45502001": {
 "name": "Donovan Clingan",
 "team": "POR",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45502003": {
@@ -281,7 +281,7 @@
 "45502019": {
 "name": "Damian Lillard",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502022": {
@@ -323,7 +323,7 @@
 "45502044": {
 "name": "Jalen Duren",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502046": {
@@ -365,7 +365,7 @@
 "45502068": {
 "name": "John Collins",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502072": {
@@ -785,7 +785,7 @@
 "45502313": {
 "name": "Robert Williams",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502315": {
@@ -941,7 +941,7 @@
 "45502401": {
 "name": "Tolu Smith",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502403": {
@@ -1127,7 +1127,7 @@
 "45502494": {
 "name": "Vit Krejci",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502497": {
@@ -1175,7 +1175,7 @@
 "45502519": {
 "name": "Taurean Prince",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502522": {
@@ -1247,7 +1247,7 @@
 "45502553": {
 "name": "Shaedon Sharpe",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502556": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T21:31:05.763858-05:00",
+"checked": "2026-12-27T21:41:19.134705-05:00",
 "source": "dk"
 }
