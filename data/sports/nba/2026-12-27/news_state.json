@@ -83,7 +83,7 @@
 "45501905": {
 "name": "Tyrese Haliburton",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45501908": {
@@ -137,7 +137,7 @@
 "45501935": {
 "name": "Pascal Siakam",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45501938": {
@@ -329,7 +329,7 @@
 "45502046": {
 "name": "Aaron Nesmith",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502051": {
@@ -395,7 +395,7 @@
 "45502087": {
 "name": "Rui Hachimura",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502090": {
@@ -599,7 +599,7 @@
 "45502209": {
 "name": "DeMar DeRozan",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502212": {
@@ -641,7 +641,7 @@
 "45502230": {
 "name": "Trevon Brazile",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502234": {
@@ -803,7 +803,7 @@
 "45502323": {
 "name": "Johnny Furphy",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502326": {
@@ -923,7 +923,7 @@
 "45502392": {
 "name": "Quenton Jackson",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502395": {
@@ -995,7 +995,7 @@
 "45502426": {
 "name": "Spencer Jones",
 "team": "DEN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502431": {
@@ -1199,7 +1199,7 @@
 "45502532": {
 "name": "Ben Sheppard",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502536": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T22:21:11.692441-05:00",
+"checked": "2026-12-27T22:31:28.995153-05:00",
 "source": "dk"
 }

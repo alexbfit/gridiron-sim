@@ -805,3 +805,33 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 17 PG: Darius Garland -> Cam Spencer ($6800, proj 35.5)
     - lineup 19 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
     - lineup 20 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+- 10:31 PM Tyrese Haliburton (IND) status: 'OUT' -> ''
+- 10:31 PM Pascal Siakam (IND) status: 'OUT' -> ''
+- 10:31 PM Aaron Nesmith (IND) status: 'OUT' -> ''
+- 10:31 PM Rui Hachimura (DEN) status: 'OUT' -> ''
+- 10:31 PM DeMar DeRozan (DEN) status: 'OUT' -> ''
+- 10:31 PM Trevon Brazile (DEN) status: 'OUT' -> ''
+- 10:31 PM Johnny Furphy (IND) status: 'OUT' -> ''
+- 10:31 PM Quenton Jackson (IND) status: 'OUT' -> ''
+- 10:31 PM Spencer Jones (DEN) status: 'OUT' -> ''
+- 10:31 PM Ben Sheppard (IND) status: 'OUT' -> ''
+  - lineups holding an Out player: 16 of 20
+    - lineup 2 PF: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 3 PF: LeBron James -> Pascal Siakam ($7600, proj 37.8)
+    - lineup 3 G: Darius Garland -> Cam Spencer ($6800, proj 35.5)
+    - lineup 5 PF: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 7 PF: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 8 PF: LeBron James -> Pascal Siakam ($7600, proj 37.8)
+    - lineup 9 PF: LeBron James -> Pascal Siakam ($7600, proj 37.8)
+    - lineup 10 PF: LeBron James -> Pascal Siakam ($7600, proj 37.8)
+    - lineup 10 F: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 11 PF: LeBron James -> Pascal Siakam ($7600, proj 37.8)
+    - lineup 12 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+    - lineup 12 PF: LeBron James -> Pascal Siakam ($7600, proj 37.8)
+    - lineup 13 PF: LeBron James -> Pascal Siakam ($7600, proj 37.8)
+    - lineup 14 PF: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 15 PF: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 16 F: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 17 PG: Darius Garland -> Cam Spencer ($6800, proj 35.5)
+    - lineup 19 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+    - lineup 20 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
