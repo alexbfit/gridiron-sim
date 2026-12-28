@@ -36,7 +36,7 @@
 "name": "Austin Reaves",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501885": {
 "name": "Anthony Edwards",
@@ -114,7 +114,7 @@
 "name": "Walker Kessler",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501924": {
 "name": "Nickeil Alexander-Walker",
@@ -276,7 +276,7 @@
 "name": "Quentin Grimes",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502019": {
 "name": "Damian Lillard",
@@ -444,7 +444,7 @@
 "name": "Jake LaRavia",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502122": {
 "name": "Zach Edey",
@@ -534,7 +534,7 @@
 "name": "Matisse Thybulle",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502176": {
 "name": "Kris Dunn",
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T20:41:06.461434-05:00",
+"checked": "2026-12-27T20:51:10.239740-05:00",
 "source": "dk"
 }
