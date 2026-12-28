@@ -41,3 +41,38 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-28T11:55Z,nba_lineups,0022600461,DEN,Nikola Jokić,203999,Expected,Active,1,2026-12-28T06:48:45
 2026-12-28T20:11Z,nba_lineups,0022600461,MIN,Trey Lyles,1626168,Expected,Active,1,2026-12-28T15:09:17
 2026-12-28T20:11Z,nba_lineups,0022600461,DEN,Derrick Jones Jr.,1627884,Expected,Active,1,2026-12-28T15:09:17
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,DeAndre Jordan,201599,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Michael Porter Jr.,1629008,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Terance Mann,1629611,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Zion Williamson,1629627,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Saddiq Bey,1630180,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Jalen Green,1630224,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Herbert Jones,1630529,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Trendon Watford,1630570,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Bennedict Mathurin,1631097,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Bryce McGowens,1631121,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Karlo Matković,1631255,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Yves Missi,1642274,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Jeremiah Fears,1642847,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Derik Queen,1642852,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,AJ Johnson,1642358,Confirmed,Inactive,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Julian Reese,1642882,Confirmed,Inactive,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Jaron Pierre Jr.,1643555,Confirmed,Inactive,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,NOP,Malik Dia,1643738,Confirmed,Inactive,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Kyle Anderson,203937,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Jakob Poeltl,1627751,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,RJ Barrett,1629628,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Immanuel Quickley,1630193,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Malachi Smith,1641869,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Ja'Kobe Walter,1642266,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Jamal Shead,1642347,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Jamison Battle,1642419,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Collin Murray-Boyles,1642867,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Alijah Martin,1642918,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Nate Bittle,1642927,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Allen Graves,1643512,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Jaden Bradley,1643558,Confirmed,Active,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Kawhi Leonard,202695,Confirmed,Inactive,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Scottie Barnes,1630567,Confirmed,Inactive,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Trayce Jackson-Davis,1631218,Confirmed,Inactive,0,2026-12-28T18:37:00
+2026-12-28T23:41Z,nba_lineups,0022600458,TOR,Tyreke Key,1642615,Confirmed,Inactive,0,2026-12-28T18:37:00
