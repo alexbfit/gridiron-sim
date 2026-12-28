@@ -576,3 +576,24 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 19 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
     - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
     - lineup 20 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+  - lineups holding an Out player: 16 of 20
+    - lineup 2 PF: Baba Miller -> game already locked
+    - lineup 3 PF: LeBron James -> game already locked
+    - lineup 3 G: Darius Garland -> game already locked
+    - lineup 5 PF: Baba Miller -> game already locked
+    - lineup 7 PF: Baba Miller -> game already locked
+    - lineup 8 PF: LeBron James -> game already locked
+    - lineup 9 PF: LeBron James -> game already locked
+    - lineup 10 PF: LeBron James -> game already locked
+    - lineup 10 F: Baba Miller -> game already locked
+    - lineup 11 PF: LeBron James -> game already locked
+    - lineup 12 PG: Darius Garland -> game already locked
+    - lineup 12 PF: LeBron James -> game already locked
+    - lineup 13 PF: LeBron James -> game already locked
+    - lineup 14 PF: Baba Miller -> game already locked
+    - lineup 15 PF: Baba Miller -> game already locked
+    - lineup 16 F: Baba Miller -> game already locked
+    - lineup 17 PG: Darius Garland -> game already locked
+    - lineup 19 PG: Darius Garland -> game already locked
+    - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
+    - lineup 20 PG: Darius Garland -> game already locked
