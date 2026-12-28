@@ -233,7 +233,7 @@
 "45501988": {
 "name": "Jonathan Kuminga",
 "team": "MIN",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45501992": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T23:01:02.403544-05:00",
+"checked": "2026-12-27T23:11:08.686605-05:00",
 "source": "dk"
 }
