@@ -3,7 +3,7 @@
  "week": 16,
  "generated_at": "2026-12-27T01:21:10+00:00",
  "book": "DraftKings",
- "status": "open",
+ "status": "lost",
  "legs": [
   {
    "kind": "spread",
@@ -15,7 +15,8 @@
    "price": -109,
    "pick": "CLE +3",
    "detail": "at BAL, spread",
-   "result": null
+   "result": "push",
+   "actual": "CLE 20, BAL 23"
   },
   {
    "kind": "spread",
@@ -27,7 +28,8 @@
    "price": -106,
    "pick": "NE +2.5",
    "detail": "at NYJ, spread",
-   "result": null
+   "result": "loss",
+   "actual": "NE 0, NYJ 34"
   },
   {
    "kind": "prop",
@@ -40,7 +42,8 @@
    "price": -103,
    "pick": "Baker Mayfield under 30.5",
    "detail": "pass attempts",
-   "result": null
+   "result": "win",
+   "actual": "30"
   },
   {
    "kind": "prop",
@@ -53,10 +56,11 @@
    "price": -103,
    "pick": "Bryce Young under 32.5",
    "detail": "pass attempts",
-   "result": null
+   "result": "loss",
+   "actual": "34"
   }
  ],
- "decimal": 14.474,
- "american": 1347,
- "to_win_per_10": 134.74
+ "decimal": 7.549,
+ "american": 655,
+ "to_win_per_10": 65.49
 }

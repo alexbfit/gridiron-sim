@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "built_at": "2026-12-22T10:03:24.928469+00:00",
+ "built_at": "2026-12-28T10:03:24.182105+00:00",
  "source": "claude/gpp",
  "weeks": [
   {
@@ -1841,12 +1841,138 @@
     ]
    },
    "recap": "recap_2026_wk15.md"
+  },
+  {
+   "season": 2026,
+   "week": 16,
+   "slate_key": "DK-2026-16-main",
+   "site": "DK",
+   "scored_at": "2026-12-28T10:02:39.701555+00:00",
+   "lineups": {
+    "n": 50,
+    "avg_pts": 110.8,
+    "best_pts": 148.0,
+    "avg_proj": 130.4,
+    "beat_pct": null,
+    "best_beat_pct": null,
+    "sim_pct": 0.396,
+    "best_rank": null,
+    "entries": null,
+    "field_median_pts": null,
+    "top1_lineups": null,
+    "cash_pct": null,
+    "real_roi": null,
+    "avg_vs_field_median": null
+   },
+   "flashback": {
+    "present": false,
+    "consensus_roi": null,
+    "field_mean_roi": null,
+    "field_median_roi": null,
+    "field_p90_roi": null,
+    "beats_pct": null,
+    "consensus_cash": null,
+    "consensus_top1": null,
+    "model_roi": null,
+    "model_beats_pct": null,
+    "model_top1": null,
+    "fee": null,
+    "payout": null,
+    "sims": null
+   },
+   "dupes": null,
+   "real_money": null,
+   "accuracy": {
+    "n": 86,
+    "r": 0.313,
+    "mae": 5.97,
+    "bias": 0.95,
+    "coverage": {
+     "p10": 0.174,
+     "p90": 0.884
+    },
+    "actual_source": "stats"
+   },
+   "news": {
+    "graded": 17,
+    "helped": 11,
+    "helped_pct": 0.6471,
+    "hi_conf_graded": 8,
+    "hi_conf_helped_pct": 0.75,
+    "notes_filed": 134
+   },
+   "what_won": {
+    "game_id": "2026_16_ARI_NO",
+    "matchup": "NO vs ARI",
+    "qb": "Spencer Rattler",
+    "qb_team": "NO",
+    "qb_actual": 24.52,
+    "top_lineups": 10,
+    "lineups_in_game": 8,
+    "lineups_with_qb": 8,
+    "line": "Spencer Rattler (NO) was in 8 of our top 10 lineups and scored 24.5"
+   },
+   "misses": {
+    "over": [
+     {
+      "player": "Derrick Henry",
+      "pos": "RB",
+      "team": "BAL",
+      "proj": 15.61,
+      "actual": 1.4,
+      "diff": -14.21
+     },
+     {
+      "player": "Christian McCaffrey",
+      "pos": "RB",
+      "team": "SF",
+      "proj": 23.69,
+      "actual": 9.7,
+      "diff": -13.99
+     },
+     {
+      "player": "George Kittle",
+      "pos": "TE",
+      "team": "SF",
+      "proj": 18.12,
+      "actual": 4.7,
+      "diff": -13.42
+     }
+    ],
+    "under": [
+     {
+      "player": "Caleb Douglas",
+      "pos": "WR",
+      "team": "MIA",
+      "proj": 10.72,
+      "actual": 29.0,
+      "diff": 18.28
+     },
+     {
+      "player": "Garrett Wilson",
+      "pos": "WR",
+      "team": "NYJ",
+      "proj": 10.96,
+      "actual": 28.6,
+      "diff": 17.64
+     },
+     {
+      "player": "Sean Tucker",
+      "pos": "RB",
+      "team": "TB",
+      "proj": 10.12,
+      "actual": 24.9,
+      "diff": 14.78
+     }
+    ]
+   },
+   "recap": "recap_2026_wk16.md"
   }
  ],
  "totals": {
-  "weeks": 14,
+  "weeks": 15,
   "weeks_with_flashback": 6,
-  "lineups": 670,
+  "lineups": 720,
   "consensus_roi": 0.1138,
   "field_mean_roi": -0.216,
   "consensus_roi_vs_field": 0.3297,
