@@ -5,7 +5,7 @@
 "45501867": {
 "name": "Victor Wembanyama",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45501869": {
@@ -47,7 +47,7 @@
 "45501888": {
 "name": "Jalen Johnson",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45501891": {
@@ -251,7 +251,7 @@
 "45502001": {
 "name": "Donovan Clingan",
 "team": "POR",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45502003": {
@@ -263,7 +263,7 @@
 "45502007": {
 "name": "De'Aaron Fox",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502010": {
@@ -293,7 +293,7 @@
 "45502025": {
 "name": "Aaron Wiggins",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502029": {
@@ -413,7 +413,7 @@
 "45502098": {
 "name": "CJ McCollum",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502102": {
@@ -509,7 +509,7 @@
 "45502156": {
 "name": "Corey Kispert",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502161": {
@@ -551,7 +551,7 @@
 "45502181": {
 "name": "Keldon Johnson",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502186": {
@@ -815,7 +815,7 @@
 "45502331": {
 "name": "Jordan McLaughlin",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502334": {
@@ -1151,13 +1151,13 @@
 "45502509": {
 "name": "Asa Newell",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502511": {
 "name": "Maliq Brown",
 "team": "SAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45502514": {
@@ -1217,7 +1217,7 @@
 "45502541": {
 "name": "Jayden Quaintance",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502543": {
@@ -1253,13 +1253,13 @@
 "45502556": {
 "name": "Mouhamed Gueye",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502558": {
 "name": "Henri Veesaar",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45502560": {
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T21:11:06.001149-05:00",
+"checked": "2026-12-27T21:21:12.389866-05:00",
 "source": "dk"
 }
