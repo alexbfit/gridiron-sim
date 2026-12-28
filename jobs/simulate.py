@@ -32,15 +32,17 @@ import datetime as dt
 import gzip
 import json
 import math
+import os
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 
 import numpy as np
 
-from common import chunked, fetch_all, get_client, slate_started
+from common import chunked, fetch_all, get_client, norm_name, slate_started
 
 N_SIMS = 10000
 DIAG = {}
+FORCE_ACTIVE = {norm_name(x.strip()) if not x.strip().isdigit() else x.strip() for x in os.environ.get("SIM_FORCE_ACTIVE", "").split(",") if x.strip()}
 PLAY_USED = {}       # site_player_id -> play chance the sim used (written to components.play; edges.py reads it)
 COMPONENTS = None      # set to {} to collect per-player mean stat lines (backtest diagnostics)
 STORE_SIMS = 2000
@@ -495,6 +497,8 @@ def simulate(slate, salaries, ctx, n_sims, seed=None):
                 if st == "Q" and cleared(s["status"], inj, g):
                     st = ""                                  # DK's Q is stale: the final report gave him no game status
                 p_act = play_prob(st, inj.get("practice") if isinstance(inj, dict) else None)
+                if str(s.get("site_player_id")) in FORCE_ACTIVE or norm_name(str(s.get("player_name") or s.get("name") or "")) in FORCE_ACTIVE:
+                    p_act = 1.0                              # confirmed active at the inactives list (SIM_FORCE_ACTIVE)
                 if p_act < 1 or (s["status"] or "").upper() in ("Q", "D"):
                     PLAY_USED[s["site_player_id"]] = p_act
                 act[s["site_player_id"]] = (np.random.random(N) < p_act) if p_act < 1 else np.ones(N, bool)
