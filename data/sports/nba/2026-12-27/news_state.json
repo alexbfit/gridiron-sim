@@ -18,7 +18,7 @@
 "name": "Nikola Jokic",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501874": {
 "name": "Deni Avdija",
@@ -66,7 +66,7 @@
 "name": "Jamal Murray",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501900": {
 "name": "Stephon Castle",
@@ -198,13 +198,13 @@
 "name": "Ivica Zubac",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501973": {
 "name": "Andrew Nembhard",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501977": {
 "name": "Cam Spencer",
@@ -233,7 +233,7 @@
 "45501988": {
 "name": "Jonathan Kuminga",
 "team": "MIN",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45501992": {
@@ -342,7 +342,7 @@
 "name": "Kelly Oubre Jr.",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502058": {
 "name": "Aaron Gordon",
@@ -402,7 +402,7 @@
 "name": "Christian Braun",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502095": {
 "name": "Max Strus",
@@ -426,7 +426,7 @@
 "name": "Cameron Johnson",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502111": {
 "name": "Draymond Green",
@@ -486,7 +486,7 @@
 "name": "Derrick Jones Jr.",
 "team": "DEN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502144": {
 "name": "Gui Santos",
@@ -516,7 +516,7 @@
 "name": "Obi Toppin",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502165": {
 "name": "Gary Trent Jr.",
@@ -1146,7 +1146,7 @@
 "name": "Blake Wesley",
 "team": "IND",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502509": {
 "name": "Asa Newell",
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T19:41:30.798668-05:00",
+"checked": "2026-12-27T19:51:15.083284-05:00",
 "source": "dk"
 }
