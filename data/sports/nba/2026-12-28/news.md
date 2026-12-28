@@ -3,3 +3,12 @@
 DK status changes for our slate (info-only; swaps are suggestions, untested).
 
 - 06:55 AM first snapshot: 139 players, 25 Out, 2 questionable
+- 03:01 PM Bones Hyland (MIN) status: 'OUT' -> 'Q' (P(play) ~0.77)
+- 03:01 PM Terrence Shannon Jr. (MIN) status: 'OUT' -> 'Q' (P(play) ~0.77)
+- 03:01 PM Rui Hachimura (DEN) status: 'OUT' -> 'Q' (P(play) ~0.77)
+- 03:01 PM Joan Beringer (MIN) status: 'OUT' -> 'Q' (P(play) ~0.77)
+- 03:01 PM Donte DiVincenzo (MIN) status: 'OUT' -> 'Q' (P(play) ~0.77)
+- 03:01 PM Trevon Brazile (DEN) status: 'OUT' -> 'Q' (P(play) ~0.77)
+- 03:01 PM Jaylen Clark (MIN) status: 'OUT' -> 'Q' (P(play) ~0.77)
+- 03:01 PM Nate Bittle (TOR) status: '' -> 'Q' (P(play) ~0.70)
+- 03:01 PM Spencer Jones (DEN) status: 'OUT' -> 'Q' (P(play) ~0.77)
