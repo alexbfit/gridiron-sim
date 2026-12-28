@@ -1,0 +1,17 @@
+{
+ "kind": "build",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "unprojected",
+   "msg": "Bones Hyland ($6300, MIN) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "unprojected",
+   "msg": "Jonathan Kuminga ($6100, MIN) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  }
+ ],
+ "info": []
+}
