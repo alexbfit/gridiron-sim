@@ -77,8 +77,8 @@
 "45501903": {
 "name": "Joel Embiid",
 "team": "PHI",
-"status": "Q",
-"starting": ""
+"status": "",
+"starting": "Starter"
 },
 "45501905": {
 "name": "Tyrese Haliburton",
@@ -96,7 +96,7 @@
 "name": "Tyrese Maxey",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501914": {
 "name": "Dyson Daniels",
@@ -108,7 +108,7 @@
 "name": "Cameron Boozer",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501922": {
 "name": "Walker Kessler",
@@ -150,7 +150,7 @@
 "name": "Cedric Coward",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501944": {
 "name": "Dylan Harper",
@@ -180,7 +180,7 @@
 "name": "Jaylen Brown",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501965": {
 "name": "Ayo Dosunmu",
@@ -210,7 +210,7 @@
 "name": "Cam Spencer",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45501980": {
 "name": "Brandin Podziemski",
@@ -246,7 +246,7 @@
 "name": "VJ Edgecombe",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502001": {
 "name": "Donovan Clingan",
@@ -450,7 +450,7 @@
 "name": "Zach Edey",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502124": {
 "name": "Baba Miller",
@@ -624,7 +624,7 @@
 "name": "Jaylen Wells",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502225": {
 "name": "Sandro Mamukelashvili",
@@ -750,7 +750,7 @@
 "name": "Dominick Barlow",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45502293": {
 "name": "Jalen Pickett",
@@ -1275,6 +1275,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-27T20:31:27.698429-05:00",
+"checked": "2026-12-27T20:41:06.461434-05:00",
 "source": "dk"
 }

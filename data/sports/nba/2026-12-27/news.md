@@ -518,3 +518,35 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 19 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
     - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
     - lineup 20 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+- 08:41 PM Joel Embiid (PHI) status: 'Q' -> ''
+- 08:41 PM Joel Embiid (PHI) starting: '' -> 'Starter'
+- 08:41 PM Tyrese Maxey (PHI) starting: '' -> 'Starter'
+- 08:41 PM Cameron Boozer (MEM) starting: '' -> 'Starter'
+- 08:41 PM Cedric Coward (MEM) starting: '' -> 'Starter'
+- 08:41 PM Jaylen Brown (PHI) starting: '' -> 'Starter'
+- 08:41 PM Cam Spencer (MEM) starting: '' -> 'Starter'
+- 08:41 PM VJ Edgecombe (PHI) starting: '' -> 'Starter'
+- 08:41 PM Zach Edey (MEM) starting: '' -> 'Starter'
+- 08:41 PM Jaylen Wells (MEM) starting: '' -> 'Starter'
+- 08:41 PM Dominick Barlow (PHI) starting: '' -> 'Starter'
+  - lineups holding an Out player: 16 of 20
+    - lineup 2 PF: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 3 PF: LeBron James -> Ausar Thompson ($7200, proj 35.2)
+    - lineup 3 G: Darius Garland -> Cam Spencer ($6800, proj 35.5)
+    - lineup 5 PF: Baba Miller -> Tobias Harris ($4500, proj 24.3)
+    - lineup 7 PF: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 8 PF: LeBron James -> Ausar Thompson ($7200, proj 35.2)
+    - lineup 9 PF: LeBron James -> Ausar Thompson ($7200, proj 35.2)
+    - lineup 10 PF: LeBron James -> Ausar Thompson ($7200, proj 35.2)
+    - lineup 10 F: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 11 PF: LeBron James -> Ausar Thompson ($7200, proj 35.2)
+    - lineup 12 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+    - lineup 12 PF: LeBron James -> Ausar Thompson ($7200, proj 35.2)
+    - lineup 13 PF: LeBron James -> Ausar Thompson ($7200, proj 35.2)
+    - lineup 14 PF: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 15 PF: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 16 F: Baba Miller -> Derrick Jones Jr. ($4400, proj 24.9)
+    - lineup 17 PG: Darius Garland -> Cam Spencer ($6800, proj 35.5)
+    - lineup 19 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
+    - lineup 19 UTIL: Robert Williams -> Ronald Holland II ($3300, proj 15.1)
+    - lineup 20 PG: Darius Garland -> Andrew Nembhard ($6900, proj 32.7)
