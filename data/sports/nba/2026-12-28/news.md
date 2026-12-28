@@ -16,3 +16,7 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 03:11 PM Jonathan Kuminga (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.22)
 - 03:11 PM Terrence Shannon Jr. (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.22)
 - 03:11 PM Donte DiVincenzo (MIN) status: 'Q' -> ''
+- 03:21 PM Joan Beringer (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.21)
+- 03:21 PM Trevon Brazile (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.21)
+- 03:21 PM Jaylen Clark (MIN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.21)
+- 03:21 PM Spencer Jones (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.21)

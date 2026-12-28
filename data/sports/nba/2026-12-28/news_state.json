@@ -353,7 +353,7 @@
 "45511720": {
 "name": "Joan Beringer",
 "team": "MIN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45511722": {
@@ -449,7 +449,7 @@
 "45511778": {
 "name": "Trevon Brazile",
 "team": "DEN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45511782": {
@@ -479,7 +479,7 @@
 "45511793": {
 "name": "Jaylen Clark",
 "team": "MIN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45511796": {
@@ -677,7 +677,7 @@
 "45511903": {
 "name": "Spencer Jones",
 "team": "DEN",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45511908": {
@@ -837,6 +837,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-28T15:11:09.616968-05:00",
+"checked": "2026-12-28T15:21:21.865988-05:00",
 "source": "dk"
 }
