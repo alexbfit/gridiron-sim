@@ -341,7 +341,7 @@
 "45511714": {
 "name": "Jamison Battle",
 "team": "TOR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45511718": {
@@ -485,7 +485,7 @@
 "45511796": {
 "name": "Nate Bittle",
 "team": "TOR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45511798": {
@@ -837,6 +837,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-28T18:21:21.584103-05:00",
+"checked": "2026-12-28T18:31:07.529032-05:00",
 "source": "dk"
 }
