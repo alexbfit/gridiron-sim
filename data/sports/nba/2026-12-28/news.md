@@ -53,3 +53,12 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 08:51 PM Khaman Maluach (PHX) starting: '' -> 'Starter'
 - 08:51 PM Ryan Dunn (PHX) starting: '' -> 'Starter'
 - 08:51 PM Will Richard (GSW) starting: '' -> 'Starter'
+- 09:11 PM Rui Hachimura (DEN) status: 'Q' -> 'OUT' **OUT** (P(play) ~0.06)
+  - lineups holding an Out player: 7 of 20
+    - lineup 11 F: Rui Hachimura -> Saddiq Bey ($5300, proj 22.3)
+    - lineup 12 F: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
+    - lineup 13 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
+    - lineup 15 F: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
+    - lineup 16 F: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
+    - lineup 17 F: Rui Hachimura -> Saddiq Bey ($5300, proj 22.3)
+    - lineup 18 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
