@@ -257,7 +257,7 @@
 "45529662": {
 "name": "Darius Garland",
 "team": "LAC",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45529667": {
@@ -485,7 +485,7 @@
 "45529795": {
 "name": "Moussa Diabate",
 "team": "CHA",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529784": {
@@ -911,7 +911,7 @@
 "45530046": {
 "name": "Isaiah Jackson",
 "team": "LAC",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45530048": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T17:41:14.607472-05:00",
+"checked": "2026-12-29T17:51:07.146954-05:00",
 "source": "dk"
 }

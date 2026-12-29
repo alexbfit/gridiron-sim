@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-29",
+ "games": 9,
+ "sources": [
+  "odds api 9 games / 54 credits (122 players)",
+  "kalshi (119 players)"
+ ],
+ "odds_api": {
+  "events": 9,
+  "credits": 54,
+  "remaining": "3049",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (373 players available)",
+ "players": 234,
+ "full": 0,
+ "partial": 125,
+ "fallback": 109,
+ "dk_rows": 316,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Jaylen Brown",
+  "Ryan Rollins",
+  "Quentin Grimes",
+  "Scoot Henderson",
+  "Kris Murray"
+ ],
+ "with_minutes": 234,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 93,
+  "mean_abs_diff": 0.022
+ },
+ "pulled_at": "2026-12-29T17:51:09.304709-05:00",
+ "min_before_tip": 68.8
+}
