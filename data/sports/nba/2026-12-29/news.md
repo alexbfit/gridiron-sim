@@ -10,3 +10,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 05:11 PM Corey Kispert (ATL) status: 'Q' -> ''
 - 05:20 PM Nic Claxton (CHI) status: 'Q' -> ''
 - 05:20 PM Zach Collins (CHI) status: 'Q' -> ''
+- 05:31 PM Pascal Siakam (IND) status: 'Q' -> ''
+- 05:31 PM Jarace Walker (IND) status: 'Q' -> ''

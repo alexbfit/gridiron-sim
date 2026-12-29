@@ -161,7 +161,7 @@
 "45529600": {
 "name": "Pascal Siakam",
 "team": "IND",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529607": {
@@ -1085,7 +1085,7 @@
 "45530151": {
 "name": "Jarace Walker",
 "team": "IND",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45530155": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T17:20:59.404981-05:00",
+"checked": "2026-12-29T17:31:06.186307-05:00",
 "source": "dk"
 }
