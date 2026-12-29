@@ -1,0 +1,75 @@
+ts_utc,stage,name,team,salary,minutes,proj,source
+2026-12-29T23:14:56Z,3pm,Cooper Flagg,DAL,11700,38.4,59.95,props_partial
+2026-12-29T23:14:56Z,3pm,Victor Wembanyama,SA,12000,34.5,58.38,props_partial
+2026-12-29T23:14:56Z,3pm,Giannis Antetokounmpo,MIA,11000,30.9,54.9,props_partial
+2026-12-29T23:14:56Z,3pm,Shai Gilgeous-Alexander,OKC,10000,35.5,50.14,props_partial
+2026-12-29T23:14:56Z,3pm,Bam Adebayo,MIA,7600,31.9,40.33,props_partial
+2026-12-29T23:14:56Z,3pm,Stephon Castle,SA,8300,33.5,37.02,props_partial
+2026-12-29T23:14:56Z,3pm,Kel'el Ware,MIL,7000,30.4,36.73,props_partial
+2026-12-29T23:14:56Z,3pm,Dylan Harper,SA,7800,30.4,36.47,props_partial
+2026-12-29T23:14:56Z,3pm,Cedric Coward,MEM,7600,31.0,35.11,props_partial
+2026-12-29T23:14:56Z,3pm,Tyler Herro,MIL,7200,32.4,34.15,props_partial
+2026-12-29T23:14:56Z,3pm,Isaiah Hartenstein,OKC,6600,30.8,33.44,props_partial
+2026-12-29T23:14:56Z,3pm,Cam Spencer,MEM,7100,32.8,33.26,props_partial
+2026-12-29T23:14:56Z,3pm,Brayden Burries,MIL,6200,28.9,32.98,props_partial
+2026-12-29T23:14:56Z,3pm,Cameron Boozer,MEM,7900,25.9,31.66,props_partial
+2026-12-29T23:14:56Z,3pm,Aday Mara,OKC,6400,28.1,30.89,props_partial
+2026-12-29T23:14:56Z,3pm,Davion Mitchell,MIA,6100,32.2,30.46,props_partial
+2026-12-29T23:14:56Z,3pm,Jared McCain,OKC,6000,31.7,29.09,props_partial
+2026-12-29T23:14:56Z,3pm,Daniel Gafford,DAL,6700,30.4,28.94,props_partial
+2026-12-29T23:14:56Z,3pm,Morez Johnson,DAL,5000,23.6,25.83,props_partial
+2026-12-29T23:14:56Z,3pm,Devin Vassell,SA,5800,33.0,24.83,props_partial
+2026-12-29T23:14:56Z,3pm,Julian Champagnie,SA,5300,31.2,23.11,props_partial
+2026-12-29T23:14:56Z,3pm,Zaccharie Risacher,DAL,5100,25.3,22.87,props_partial
+2026-12-29T23:14:56Z,3pm,Zach Edey,MEM,4500,21.5,22.8,props_partial
+2026-12-29T23:14:56Z,3pm,Tobias Harris,SA,4700,22.7,22.14,props_partial
+2026-12-29T23:14:56Z,3pm,Alex Caruso,OKC,5000,23.7,21.52,props_partial
+2026-12-29T23:14:56Z,3pm,Caleb Martin,DAL,4800,26.4,21.52,props_partial
+2026-12-29T23:14:56Z,3pm,Santi Aldama,DAL,4200,21.8,21.41,props_partial
+2026-12-29T23:14:56Z,3pm,Kenrich Williams,OKC,4700,27.3,21.3,props_partial
+2026-12-29T23:14:56Z,3pm,Klay Thompson,MIA,4600,24.3,21.28,props_partial
+2026-12-29T23:14:56Z,3pm,Ousmane Dieng,MIL,4200,21.2,19.46,props_partial
+2026-12-29T23:14:56Z,3pm,Pelle Larsson,MIA,4200,26.6,19.3,props_partial
+2026-12-29T23:14:56Z,3pm,Isaiah Stewart,MEM,4000,19.0,19.28,props_partial
+2026-12-29T23:14:56Z,3pm,AJ Green,MIL,3800,21.7,18.89,props_partial
+2026-12-29T23:14:56Z,3pm,Kasparas Jakucionis,MIL,3700,16.6,18.73,props_partial
+2026-12-29T23:14:56Z,3pm,Bennett Stirtz,OKC,4500,23.9,17.89,props_partial
+2026-12-29T23:14:56Z,3pm,Scotty Pippen Jr.,MEM,3500,16.9,17.43,fallback
+2026-12-29T23:14:56Z,3pm,Naji Marshall,DAL,4400,18.6,16.14,props_partial
+2026-12-29T23:14:56Z,3pm,Javon Small,MEM,3700,15.6,16.02,fallback
+2026-12-29T23:14:56Z,3pm,Ryan Conwell,MIA,3700,21.0,15.85,props_partial
+2026-12-29T23:14:56Z,3pm,Bobby Portis,MIA,3600,16.7,15.64,props_partial
+2026-12-29T23:14:56Z,3pm,Jaylen Wells,MEM,3600,22.5,15.63,props_partial
+2026-12-29T23:14:56Z,3pm,Nate Ament,MIL,3900,19.2,15.29,props_partial
+2026-12-29T23:14:56Z,3pm,Jerami Grant,MEM,3900,19.7,14.86,props_partial
+2026-12-29T23:14:56Z,3pm,Andrew Wiggins,MIA,3600,19.7,14.02,props_partial
+2026-12-29T23:14:56Z,3pm,Max Christie,DAL,3700,16.2,13.84,fallback
+2026-12-29T23:14:56Z,3pm,Carter Bryant,SA,3800,24.2,13.15,fallback
+2026-12-29T23:14:56Z,3pm,Nikola Topic,OKC,3500,13.3,12.57,fallback
+2026-12-29T23:14:56Z,3pm,Taylor Hendricks,MEM,3200,16.9,12.38,fallback
+2026-12-29T23:14:56Z,3pm,Tarris Reed Jr.,SA,3700,11.2,11.98,fallback
+2026-12-29T23:14:56Z,3pm,Pete Nance,MIL,3600,22.8,11.65,fallback
+2026-12-29T23:14:56Z,3pm,Nikola Jovic,MIA,3400,17.2,11.09,fallback
+2026-12-29T23:14:56Z,3pm,Nique Clifford,OKC,3500,14.5,11.04,fallback
+2026-12-29T23:14:56Z,3pm,Brooks Barnhizer,OKC,3600,7.3,10.29,fallback
+2026-12-29T23:14:56Z,3pm,Micah Peavy,OKC,3700,16.7,10.12,fallback
+2026-12-29T23:14:56Z,3pm,Jericho Sims,MIL,3400,13.2,10.0,fallback
+2026-12-29T23:14:56Z,3pm,Josh Dix,OKC,3800,16.1,9.68,fallback
+2026-12-29T23:14:56Z,3pm,Ja'Kobi Gillespie,SA,3300,11.3,9.35,fallback
+2026-12-29T23:14:56Z,3pm,Bogoljub Markovic,MIL,3300,6.3,8.71,fallback
+2026-12-29T23:14:56Z,3pm,Luke Kornet,SA,3900,14.5,8.69,fallback
+2026-12-29T23:14:56Z,3pm,Walter Clayton Jr.,DAL,3500,12.0,8.52,fallback
+2026-12-29T23:14:56Z,3pm,Dru Smith,MIA,3300,13.2,7.47,fallback
+2026-12-29T23:14:56Z,3pm,Sergio de Larrea,DAL,3400,10.8,7.11,fallback
+2026-12-29T23:14:56Z,3pm,Jahmai Mashack,MEM,3000,12.9,6.77,fallback
+2026-12-29T23:14:56Z,3pm,Harrison Barnes,SA,3200,13.1,6.74,fallback
+2026-12-29T23:14:56Z,3pm,David Jones-Garcia,SA,3000,4.0,6.16,fallback
+2026-12-29T23:14:56Z,3pm,Cormac Ryan,MIL,3000,6.4,5.76,fallback
+2026-12-29T23:14:56Z,3pm,Tim Hardaway Jr.,MIA,3000,10.6,4.68,fallback
+2026-12-29T23:14:56Z,3pm,Moussa Cisse,DAL,3000,5.4,4.61,fallback
+2026-12-29T23:14:56Z,3pm,Myron Gardner,MIA,3000,12.2,3.71,fallback
+2026-12-29T23:14:56Z,3pm,Jordan McLaughlin,SA,3000,11.4,3.25,fallback
+2026-12-29T23:14:56Z,3pm,Simone Fontecchio,MIA,3000,11.0,3.18,fallback
+2026-12-29T23:14:56Z,3pm,Olivier-Maxence Prosper,MEM,3000,8.5,2.87,fallback
+2026-12-29T23:14:56Z,3pm,Nick Richards,MIA,3000,3.1,2.74,fallback
+2026-12-29T23:14:56Z,3pm,Marcus Sasser,DAL,3000,6.0,1.38,fallback

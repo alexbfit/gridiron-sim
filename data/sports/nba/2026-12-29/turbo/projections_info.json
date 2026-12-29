@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-29",
+ "games": 3,
+ "sources": [
+  "odds api 3 games / 18 credits (42 players)",
+  "kalshi (40 players)"
+ ],
+ "odds_api": {
+  "events": 3,
+  "credits": 18,
+  "remaining": "3028",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (343 players available)",
+ "players": 74,
+ "full": 0,
+ "partial": 42,
+ "fallback": 32,
+ "dk_rows": 105,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Ryan Rollins",
+  "Kris Murray"
+ ],
+ "with_minutes": 74,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 30,
+  "mean_abs_diff": 0.023
+ }
+}
