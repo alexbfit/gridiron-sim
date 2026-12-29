@@ -24,7 +24,7 @@
 "name": "Devin Booker",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511532": {
 "name": "Anthony Edwards",
@@ -84,7 +84,7 @@
 "name": "Yaxel Lendeborg",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511565": {
 "name": "Zion Williamson",
@@ -144,13 +144,13 @@
 "name": "Brandin Podziemski",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511598": {
 "name": "Miles Bridges",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511601": {
 "name": "Bones Hyland",
@@ -216,7 +216,7 @@
 "name": "Dejounte Murray",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511636": {
 "name": "Saddiq Bey",
@@ -246,7 +246,7 @@
 "name": "Charles Bassey",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511654": {
 "name": "Christian Braun",
@@ -294,7 +294,7 @@
 "name": "Gui Santos",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511694": {
 "name": "Ja'Kobe Walter",
@@ -318,7 +318,7 @@
 "name": "Khaman Maluach",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511700": {
 "name": "Jordan Goodwin",
@@ -408,7 +408,7 @@
 "name": "Ryan Dunn",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511755": {
 "name": "Zyon Pullin",
@@ -498,7 +498,7 @@
 "name": "Will Richard",
 "team": "GSW",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45511806": {
 "name": "Craig Porter Jr.",
@@ -837,6 +837,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-28T20:41:06.918558-05:00",
+"checked": "2026-12-28T20:51:15.183623-05:00",
 "source": "dk"
 }
