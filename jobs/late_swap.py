@@ -90,7 +90,7 @@ def main():
     ap.add_argument("--entries", help="DraftKings 'Download entries' CSV — write an edit file for these Entry IDs")
     ap.add_argument("--plan20", default="auto", choices=["auto", "t3x4+8", "distinct"],
                     help="with --entries: how to fill a $3 contest where we hold exactly 20 entries. auto: entry_plan.py's plan for the slate "
-                         "(distinct on Sun-Mon in 2026 week 16, else t3x4+8). t3x4+8 (Alex 12/9, roadmap Q262/Q264): "
+                         "(distinct on Sun-Mon in 2026 weeks 16-17, else t3x4+8). t3x4+8 (Alex 12/9, roadmap Q262/Q264): "
                          "lineups #1-#3 four times each + #4-#11 once. distinct: #1-#20 once each (the old rule)")
     ap.add_argument("--out", help="CSV path (DK upload layout)")
     ap.add_argument("--json", help="swap report path")
