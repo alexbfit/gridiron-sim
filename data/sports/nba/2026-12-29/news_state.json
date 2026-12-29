@@ -629,7 +629,7 @@
 "45529881": {
 "name": "Nic Claxton",
 "team": "CHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529883": {
@@ -1211,7 +1211,7 @@
 "45530221": {
 "name": "Zach Collins",
 "team": "CHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45530223": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T17:11:07.867200-05:00",
+"checked": "2026-12-29T17:20:59.404981-05:00",
 "source": "dk"
 }

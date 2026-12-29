@@ -8,3 +8,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 04:11 PM Damian Lillard (POR) status: 'Q' -> ''
 - 05:11 PM CJ McCollum (ATL) status: 'Q' -> ''
 - 05:11 PM Corey Kispert (ATL) status: 'Q' -> ''
+- 05:20 PM Nic Claxton (CHI) status: 'Q' -> ''
+- 05:20 PM Zach Collins (CHI) status: 'Q' -> ''
