@@ -1,0 +1,113 @@
+name,team,salary,live,team_aware,average,minutes_if_plays,p_play
+Scotty Pippen Jr.,MEM,3500,17.43,16.28,16.85,18.2,0.96
+T.J. McConnell,IND,4100,16.44,16.81,16.63,14.7,0.9
+Kobe Sanders,LAC,4600,16.37,14.78,15.57,23.2,0.95
+Javon Small,MEM,3700,16.02,16.18,16.1,15.4,0.93
+Reed Sheppard,HOU,3600,15.59,15.38,15.49,17.5,0.97
+Collin Sexton,LAL,4300,15.4,15.12,15.26,15.7,0.95
+Jock Landale,ATL,3600,15.24,17.44,16.34,17.5,0.95
+Andrew Wiggins,MIA,3600,14.49,14.36,14.42,21.0,0.98
+Christian Anderson,CHA,4000,14.18,15.13,14.65,19.0,0.95
+Sidy Cissoko,POR,3900,13.87,13.28,13.58,21.3,0.96
+Max Christie,DAL,3700,13.84,13.43,13.63,19.8,0.98
+Ziaire Williams,LAL,4000,13.8,13.84,13.82,19.0,0.96
+RayJ Dennis,ATL,3500,13.7,14.43,14.07,16.6,0.94
+Dominick Barlow,PHI,3500,13.57,16.56,15.07,19.7,0.96
+Jay Huff,IND,3400,13.21,7.95,10.58,12.1,0.72
+Gradey Dick,LAC,3700,13.17,14.12,13.64,17.0,0.9
+Carter Bryant,SA,3800,13.15,15.34,14.24,20.9,0.97
+Sandro Mamukelashvili,LAL,3600,12.7,12.61,12.65,15.5,0.96
+Nikola Topic,OKC,3500,12.57,11.29,11.93,15.4,0.85
+Jalen Pickett,LAC,3500,12.55,14.25,13.4,17.9,0.92
+Tidjane Salaun,CHA,3400,12.38,12.58,12.48,14.3,0.87
+Taylor Hendricks,MEM,3200,12.38,12.17,12.27,15.5,0.9
+Yanic Konan Niederhauser,LAC,3900,12.08,11.82,11.95,15.5,0.86
+Tarris Reed Jr.,SA,3700,11.98,7.53,9.76,11.1,0.74
+Hannes Steinbach,CHA,3500,11.83,11.91,11.87,15.2,0.85
+Pete Nance,MIL,3600,11.65,12.68,12.16,23.8,0.96
+Jarace Walker,IND,3500,11.48,6.83,9.15,10.8,0.65
+Keon Ellis,BKN,3200,11.38,8.4,9.89,14.8,0.95
+Noa Essengue,CHI,3400,11.17,9.41,10.29,12.8,0.82
+Kentavious Caldwell-Pope,PHI,3100,11.11,10.22,10.66,19.7,0.95
+Nikola Jovic,MIA,3400,11.09,11.94,11.51,14.3,0.96
+Nique Clifford,OKC,3500,11.04,9.48,10.26,16.2,0.94
+Jalen Slawson,IND,4000,10.73,12.05,11.39,14.2,0.9
+Zach Collins,CHI,3300,10.54,6.37,8.46,11.3,0.66
+Jalen Wilson,ATL,3400,10.43,7.63,9.03,14.0,0.71
+Tyler Bilodeau,BKN,3300,10.43,12.93,11.68,15.1,0.96
+Adem Bona,PHI,3900,10.37,9.05,9.71,12.5,0.84
+Noah Clowney,BKN,3800,10.37,12.66,11.52,17.7,0.97
+Emanuel Sharp,SAC,3300,10.31,9.9,10.11,16.5,0.97
+Brooks Barnhizer,OKC,3600,10.29,5.7,7.99,11.1,0.65
+Micah Peavy,OKC,3700,10.12,8.66,9.39,16.1,0.88
+Cam Christie,LAC,3700,10.03,7.15,8.59,13.3,0.71
+Blake Wesley,IND,3200,10.03,11.71,10.87,19.7,0.94
+Jericho Sims,MIL,3400,10.0,8.41,9.2,16.1,0.88
+Grant Nelson,BKN,3500,9.98,9.46,9.72,12.6,0.89
+Jaylin Sellers,CHI,3000,9.96,5.12,7.54,13.0,0.37
+Braden Smith,IND,3600,9.91,9.8,9.86,14.0,0.84
+Corey Kispert,ATL,4300,9.87,15.27,12.57,21.3,0.79
+Josh Dix,OKC,3800,9.68,8.13,8.9,17.4,0.93
+Sion James,CHA,3100,9.53,9.83,9.68,15.5,0.87
+Leonard Miller,CHI,3000,9.44,3.72,6.58,10.4,0.34
+Robert Williams,POR,3800,9.35,11.58,10.47,14.1,0.75
+Ja'Kobi Gillespie,SA,3300,9.35,6.98,8.16,11.8,0.8
+Micah Potter,POR,3500,8.97,5.92,7.44,9.4,0.75
+Bogoljub Markovic,MIL,3300,8.71,4.13,6.42,12.3,0.65
+Luke Kornet,SA,3900,8.69,9.0,8.84,13.7,0.95
+Carson Cooper,LAL,3300,8.53,7.28,7.91,12.0,0.77
+Walter Clayton Jr.,DAL,3500,8.52,11.1,9.81,13.8,0.91
+Jamal Cain,ORL,3200,8.39,5.63,7.01,10.9,0.73
+Kobe Brown,IND,3100,8.11,3.17,5.64,8.0,0.56
+Adou Thiero,LAL,3200,8.08,6.21,7.14,10.2,0.73
+Daeqwon Plowden,SAC,3200,8.02,6.04,7.03,11.8,0.82
+Jevon Carter,ORL,3100,7.76,7.64,7.7,13.3,0.93
+Jordan Poole,BKN,3600,7.64,4.13,5.89,9.4,0.59
+Dru Smith,MIA,3300,7.47,8.43,7.95,12.0,0.89
+Jayson Kent,POR,3400,7.43,6.5,6.96,13.2,0.83
+Steven Adams,HOU,3300,7.21,8.24,7.73,10.5,0.86
+Gary Trent Jr.,POR,4000,7.2,9.48,8.34,17.1,0.71
+Sergio de Larrea,DAL,3400,7.11,5.21,6.16,9.5,0.7
+Moritz Wagner,BKN,3100,7.01,4.95,5.98,9.1,0.55
+Colin Castleton,ORL,3400,6.9,7.2,7.05,11.0,0.76
+Jahmai Mashack,MEM,3000,6.77,4.2,5.49,10.2,0.71
+Harrison Barnes,SA,3200,6.74,5.65,6.19,12.6,0.91
+Clint Capela,HOU,3100,6.71,3.89,5.3,8.4,0.44
+Yang Hansen,POR,3200,6.39,2.56,4.48,6.0,0.49
+Larry Nance Jr.,IND,3000,6.32,5.4,5.86,9.8,0.64
+David Jones-Garcia,SA,3000,6.16,1.79,3.97,5.0,0.41
+Cormac Ryan,MIL,3000,5.76,3.79,4.77,8.5,0.41
+Royce O'Neale,CHA,3000,5.69,6.21,5.95,13.8,0.79
+Jarred Vanderbilt,LAL,3000,5.3,3.15,4.22,8.0,0.46
+Bogdan Bogdanovic,HOU,3000,5.07,3.67,4.37,8.8,0.57
+Oscar Tshiebwe,HOU,3000,5.04,2.65,3.84,5.5,0.4
+Josh Minott,BKN,3000,4.99,1.99,3.49,6.0,0.37
+Johnny Furphy,IND,3300,4.76,2.77,3.76,8.1,0.38
+Joshua Jefferson,BKN,3000,4.7,1.86,3.28,6.6,0.33
+Tim Hardaway Jr.,MIA,3000,4.68,3.32,4.0,8.6,0.55
+Moussa Cisse,DAL,3000,4.61,2.81,3.71,6.7,0.52
+Nick Martinelli,LAC,3000,4.13,4.23,4.18,7.9,0.48
+Dylan Cardwell,SAC,3000,4.04,3.17,3.61,6.8,0.52
+Dorian Finney-Smith,ATL,3000,3.84,2.24,3.04,7.5,0.55
+Rayan Rupert,PHI,3000,3.76,0.98,2.37,5.2,0.19
+Myron Gardner,MIA,3000,3.71,3.26,3.49,7.9,0.59
+Alex Morales,ORL,3000,3.64,1.71,2.68,6.7,0.43
+Jordan Hawkins,CHI,3000,3.5,3.23,3.36,9.9,0.37
+Dailyn Swain,CHI,3000,3.44,1.53,2.48,7.0,0.27
+Kevon Looney,LAL,3000,3.42,1.21,2.32,5.6,0.3
+Tobe Awaka,CHI,3000,3.42,1.79,2.6,6.6,0.23
+Jabari Walker,PHI,3000,3.29,2.79,3.04,8.5,0.43
+Jordan McLaughlin,SA,3000,3.25,2.81,3.03,8.0,0.45
+Simone Fontecchio,MIA,3000,3.18,2.04,2.61,5.8,0.41
+Jae'Sean Tate,HOU,3000,2.99,1.08,2.04,4.2,0.34
+Olivier-Maxence Prosper,MEM,3000,2.87,1.66,2.26,6.0,0.44
+Isaiah Crawford,HOU,3000,2.83,1.41,2.12,4.8,0.37
+Nick Richards,MIA,3000,2.74,1.33,2.04,4.4,0.31
+Jaden Hardy,LAL,3000,2.72,1.32,2.02,4.2,0.31
+Justin Edwards,PHI,3000,2.57,1.42,1.99,5.7,0.35
+Tacko Fall,PHI,3000,2.53,1.12,1.83,5.0,0.24
+Labaron Philon Jr.,PHI,3000,2.41,1.54,1.98,5.7,0.33
+Bronny James,LAL,3000,2.39,0.82,1.6,4.4,0.34
+Bruce Thornton,HOU,3000,2.34,1.18,1.76,4.7,0.35
+Liam McNeeley,CHA,3000,2.11,1.33,1.72,5.9,0.34
+Marcus Sasser,DAL,3000,1.38,1.06,1.22,5.4,0.37

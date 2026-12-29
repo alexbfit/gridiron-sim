@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-29",
+ "games": 9,
+ "sources": [
+  "odds api 9 games / 54 credits (119 players)",
+  "kalshi (116 players)"
+ ],
+ "odds_api": {
+  "events": 9,
+  "credits": 54,
+  "remaining": "3103",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (373 players available)",
+ "players": 234,
+ "full": 0,
+ "partial": 122,
+ "fallback": 112,
+ "dk_rows": 316,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Ryan Rollins",
+  "Quentin Grimes",
+  "Scoot Henderson",
+  "Dean Wade",
+  "Kris Murray"
+ ],
+ "with_minutes": 234,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 93,
+  "mean_abs_diff": 0.021
+ }
+}

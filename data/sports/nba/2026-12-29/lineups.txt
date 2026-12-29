@@ -1,0 +1,30 @@
+#1   $49900  mean  264.3  p90  306.5  p98  337.2  own  173%  PG: Tyrese Maxey | SG: Brayden Burries | SF: Malik Monk | PF: Aaron Gordon | C: Joel Embiid | G: Mikel Brown Jr. | F: Morez Johnson | UTIL: Bam Adebayo
+#2   $49900  mean  264.2  p90  305.9  p98  336.0  own  169%  PG: Brayden Burries | SG: VJ Edgecombe | SF: Aaron Nesmith | PF: Kel'el Ware | C: Joel Embiid | G: Mikel Brown Jr. | F: Malik Monk | UTIL: Bam Adebayo
+#3   $49900  mean  264.0  p90  306.0  p98  337.7  own  168%  PG: Tyrese Maxey | SG: VJ Edgecombe | SF: Malik Monk | PF: Kel'el Ware | C: Bam Adebayo | G: Brayden Burries | F: Santi Aldama | UTIL: Onyeka Okongwu
+#4   $49900  mean  263.6  p90  305.6  p98  338.1  own  163%  PG: Tyrese Maxey | SG: Brayden Burries | SF: Malik Monk | PF: Kel'el Ware | C: Joel Embiid | G: Keaton Wagler | F: Morez Johnson | UTIL: Onyeka Okongwu
+#5   $50000  mean  263.3  p90  307.3  p98  343.8  own  167%  PG: Brayden Burries | SG: VJ Edgecombe | SF: Cooper Flagg | PF: Morez Johnson | C: Bam Adebayo | G: Mikel Brown Jr. | F: Malik Monk | UTIL: AJ Green
+#6   $50000  mean  263.1  p90  306.4  p98  338.0  own  169%  PG: Mikel Brown Jr. | SG: Brayden Burries | SF: Cooper Flagg | PF: Kel'el Ware | C: Bam Adebayo | G: Malik Monk | F: Santi Aldama | UTIL: Isaiah Stewart
+#7   $50000  mean  263.0  p90  306.2  p98  339.5  own  153%  PG: Mikel Brown Jr. | SG: Brayden Burries | SF: Malik Monk | PF: Julius Randle | C: Joel Embiid | G: Keaton Wagler | F: Kel'el Ware | UTIL: Isaiah Hartenstein
+#8   $50000  mean  260.0  p90  302.0  p98  329.5  own  139%  PG: Tyrese Maxey | SG: Keaton Wagler | SF: Aaron Nesmith | PF: Kel'el Ware | C: Bam Adebayo | G: Mikel Brown Jr. | F: Aaron Gordon | UTIL: Morez Johnson
+#9   $49900  mean  259.7  p90  301.5  p98  331.2  own  136%  PG: Davion Mitchell | SG: Keaton Wagler | SF: Grayson Allen | PF: Kel'el Ware | C: Joel Embiid | G: Mikel Brown Jr. | F: Morez Johnson | UTIL: Bam Adebayo
+#10  $50000  mean  257.5  p90  299.9  p98  330.3  own  117%  PG: Tyrese Maxey | SG: VJ Edgecombe | SF: Grayson Allen | PF: Aaron Gordon | C: Joel Embiid | G: Dennis Schroder | F: Morez Johnson | UTIL: Onyeka Okongwu
+#11  $50000  mean  257.4  p90  302.3  p98  330.9  own  116%  PG: Tyrese Maxey | SG: VJ Edgecombe | SF: Aaron Nesmith | PF: Aaron Gordon | C: Joel Embiid | G: Keaton Wagler | F: Santi Aldama | UTIL: Onyeka Okongwu
+#12  $50000  mean  256.3  p90  299.3  p98  333.2  own  107%  PG: Davion Mitchell | SG: VJ Edgecombe | SF: Cooper Flagg | PF: Morez Johnson | C: Onyeka Okongwu | G: Keaton Wagler | F: Santi Aldama | UTIL: Zach Edey
+#13  $50000  mean  255.3  p90  298.4  p98  326.4  own  102%  PG: Tyrese Maxey | SG: VJ Edgecombe | SF: Grayson Allen | PF: LeBron James | C: Onyeka Okongwu | G: Keaton Wagler | F: Aaron Gordon | UTIL: Zach Edey
+#14  $49900  mean  253.5  p90  296.1  p98  323.9  own   98%  PG: Cooper Flagg | SG: Aaron Nesmith | SF: Grayson Allen | PF: Aaron Gordon | C: Onyeka Okongwu | G: Davion Mitchell | F: Santi Aldama | UTIL: Zach Edey
+#15  $50000  mean  253.3  p90  294.3  p98  323.2  own   91%  PG: Darius Garland | SG: Aaron Nesmith | SF: Cooper Flagg | PF: Aaron Gordon | C: Isaiah Hartenstein | G: Dennis Schroder | F: Santi Aldama | UTIL: Zach Edey
+#16  $49900  mean  252.6  p90  294.6  p98  324.5  own   92%  PG: Cooper Flagg | SG: AJ Green | SF: Grayson Allen | PF: Julius Randle | C: Isaiah Hartenstein | G: Davion Mitchell | F: Santi Aldama | UTIL: Zach Edey
+#17  $50000  mean  251.9  p90  292.4  p98  319.7  own   86%  PG: Darius Garland | SG: Dennis Schroder | SF: Cooper Flagg | PF: Aday Mara | C: Isaiah Hartenstein | G: AJ Green | F: Grayson Allen | UTIL: Zach Edey
+#18  $50000  mean  250.9  p90  293.7  p98  330.4  own   75%  PG: Darius Garland | SG: Dennis Schroder | SF: Aaron Nesmith | PF: Julius Randle | C: Ivica Zubac | G: Davion Mitchell | F: Pascal Siakam | UTIL: Zach Edey
+#19  $50000  mean  251.3  p90  291.9  p98  319.5  own   74%  PG: Darius Garland | SG: Dennis Schroder | SF: Aaron Nesmith | PF: Julius Randle | C: Naz Reid | G: Davion Mitchell | F: Grayson Allen | UTIL: Isaiah Hartenstein
+#20  $50000  mean  249.4  p90  288.9  p98  315.1  own   72%  PG: Darius Garland | SG: Dennis Schroder | SF: Brandon Miller | PF: LeBron James | C: Isaiah Hartenstein | G: AJ Green | F: Julius Randle | UTIL: Tristan da Silva
+
+--- stderr ---
+GUARD (build): ok - 0 block, 0 quarantined, 1 flags
+  FLAG [unprojected] Quentin Grimes ($6300, LAL) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-29/builds/20261229T200128Z_DKSalaries_NBA_2026-12-29 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-29/builds/20261229T200128Z_DKSalaries_NBA_2026-12-29)
+82 DK players without a projection (treated as 0): Jalen Johnson, Franz Wagner, Paolo Banchero, Tyrese Haliburton, Kyrie Irving, Ty Jerome, Ryan Rollins, Coby White, Kon Knueppel, Quentin Grimes, De'Aaron Fox, Jalen Smith ...
+game lines: 316 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-29/lines.csv
+NBA live: 80 candidates from 80 solves (pool 100)
+NBA live: 20 lineups (13 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-29/lineups.csv
