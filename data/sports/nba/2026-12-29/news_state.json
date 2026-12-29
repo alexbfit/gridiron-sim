@@ -239,7 +239,7 @@
 "45529658": {
 "name": "Naz Reid",
 "team": "CHA",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529634": {
@@ -707,7 +707,7 @@
 "45529924": {
 "name": "Baba Miller",
 "team": "LAC",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529928": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T17:51:07.146954-05:00",
+"checked": "2026-12-29T18:01:02.139717-05:00",
 "source": "dk"
 }
