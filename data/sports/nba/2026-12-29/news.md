@@ -48,3 +48,39 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+- 06:41 PM Dyson Daniels (ATL) starting: '' -> 'Starter'
+- 06:41 PM Nickeil Alexander-Walker (ATL) starting: '' -> 'Starter'
+- 06:41 PM Pascal Siakam (IND) starting: '' -> 'Starter'
+- 06:41 PM Josh Giddey (CHI) starting: '' -> 'Starter'
+- 06:41 PM Jalen Suggs (ORL) starting: '' -> 'Starter'
+- 06:41 PM Brandon Miller (CHA) starting: '' -> 'Starter'
+- 06:41 PM Brandon Ingram (LAC) starting: '' -> 'Starter'
+- 06:41 PM Desmond Bane (ORL) starting: '' -> 'Starter'
+- 06:41 PM Naz Reid (CHA) starting: '' -> 'Starter'
+- 06:41 PM Ivica Zubac (IND) starting: '' -> 'Starter'
+- 06:41 PM Andrew Nembhard (IND) starting: '' -> 'Starter'
+- 06:41 PM Onyeka Okongwu (ATL) starting: '' -> 'Starter'
+- 06:41 PM Norman Powell (CHI) starting: '' -> 'Starter'
+- 06:41 PM Matas Buzelis (CHI) starting: '' -> 'Starter'
+- 06:41 PM Wendell Carter Jr. (ORL) starting: '' -> 'Starter'
+- 06:41 PM Kingston Flemings (ATL) starting: '' -> 'Starter'
+- 06:41 PM Aaron Gordon (LAC) starting: '' -> 'Starter'
+- 06:41 PM Moussa Diabate (CHA) starting: '' -> 'Starter'
+- 06:41 PM Kelly Oubre Jr. (IND) starting: '' -> 'Starter'
+- 06:41 PM Aaron Nesmith (IND) starting: '' -> 'Starter'
+- 06:41 PM Nikola Vucevic (ORL) starting: '' -> 'Starter'
+- 06:41 PM Brook Lopez (LAC) starting: '' -> 'Starter'
+- 06:41 PM Keaton Wagler (LAC) starting: '' -> 'Starter'
+- 06:41 PM Grayson Allen (CHA) starting: '' -> 'Starter'
+- 06:41 PM Tristan da Silva (ORL) starting: '' -> 'Starter'
+- 06:41 PM Luguentz Dort (ATL) starting: '' -> 'Starter'
+- 06:41 PM Nic Claxton (CHI) starting: '' -> 'Starter'
+- 06:41 PM Dennis Schroder (CHA) starting: '' -> 'Starter'
+- 06:41 PM Kobe Sanders (LAC) starting: '' -> 'Starter'
+- 06:41 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
+  - lineups holding an Out player: 5 of 20
+    - lineup 15 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 17 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
