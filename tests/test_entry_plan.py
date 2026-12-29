@@ -8,7 +8,7 @@ import entry_plan as ep
 
 @pytest.mark.parametrize("key,name,n", [
     ("DK-2026-16-main", "t3x4+8", 11), ("DK-2026-16-early", "t3x4+8", 11), ("DK-2026-15-sunmon", "t3x4+8", 11),
-    ("DK-2026-16-sunmon", "distinct", 20), ("DK-2026-17-sunmon", "t3x4+8", 11), ("", "t3x4+8", 11)])
+    ("DK-2026-16-sunmon", "distinct", 20), ("DK-2026-17-sunmon", "distinct", 20), ("DK-2026-18-sunmon", "t3x4+8", 11), ("", "t3x4+8", 11)])
 def test_plan_by_slate(key, name, n):
     assert ep.plan_name(key) == name
     assert ep.entered_n(key) == n
