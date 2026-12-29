@@ -611,7 +611,7 @@
 "45529870": {
 "name": "CJ McCollum",
 "team": "ATL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529874": {
@@ -743,7 +743,7 @@
 "45529948": {
 "name": "Corey Kispert",
 "team": "ATL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529953": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T17:01:11.725533-05:00",
+"checked": "2026-12-29T17:11:07.867200-05:00",
 "source": "dk"
 }
