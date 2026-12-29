@@ -208,3 +208,27 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 17 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
     - lineup 18 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
     - lineup 20 F: Will Richard -> Luke Kennard ($3100, proj 10.8)
+- 11:33 PM Stephen Curry (GSW) status: 'OUT' -> ''
+- 11:33 PM Dillon Brooks (PHX) status: 'OUT' -> ''
+- 11:33 PM Jimmy Butler (GSW) status: 'OUT' -> ''
+- 11:33 PM De'Anthony Melton (GSW) status: 'OUT' -> ''
+- 11:33 PM Draymond Green (GSW) status: 'OUT' -> ''
+- 11:33 PM Al Horford (GSW) status: 'OUT' -> ''
+- 11:33 PM Koa Peat (PHX) status: 'OUT' -> ''
+- 11:33 PM Mark Williams (PHX) status: 'OUT' -> ''
+- 11:33 PM Kristaps Porzingis (GSW) status: 'OUT' -> ''
+- 11:33 PM Moses Moody (GSW) status: 'OUT' -> ''
+  - lineups holding an Out player: 12 of 20
+    - lineup 4 G: Will Richard -> Craig Porter Jr. ($3400, proj 14.8)
+    - lineup 6 F: Will Richard -> Luke Kennard ($3100, proj 10.8)
+    - lineup 10 SF: Will Richard -> Luke Kennard ($3100, proj 10.8)
+    - lineup 11 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 12 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 13 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
+    - lineup 14 SF: Will Richard -> Luke Kennard ($3100, proj 10.8)
+    - lineup 15 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 16 SF: Will Richard -> Luke Kennard ($3100, proj 10.8)
+    - lineup 16 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 17 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 18 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
+    - lineup 20 F: Will Richard -> Luke Kennard ($3100, proj 10.8)

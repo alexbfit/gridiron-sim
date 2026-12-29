@@ -53,7 +53,7 @@
 "45511544": {
 "name": "Stephen Curry",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511547": {
@@ -185,7 +185,7 @@
 "45511618": {
 "name": "Dillon Brooks",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511622": {
@@ -203,7 +203,7 @@
 "45511628": {
 "name": "Jimmy Butler",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511631": {
@@ -239,7 +239,7 @@
 "45511648": {
 "name": "De'Anthony Melton",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511652": {
@@ -275,7 +275,7 @@
 "45511672": {
 "name": "Draymond Green",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511676": {
@@ -395,7 +395,7 @@
 "45511744": {
 "name": "Al Horford",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511748": {
@@ -659,7 +659,7 @@
 "45511892": {
 "name": "Koa Peat",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511896": {
@@ -815,19 +815,19 @@
 "45511969": {
 "name": "Mark Williams",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511971": {
 "name": "Kristaps Porzingis",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511973": {
 "name": "Moses Moody",
 "team": "GSW",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511976": {
@@ -837,6 +837,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-28T23:21:06.278572-05:00",
+"checked": "2026-12-28T23:33:57.494111-05:00",
 "source": "dk"
 }
