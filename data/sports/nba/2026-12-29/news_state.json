@@ -179,7 +179,7 @@
 "45529615": {
 "name": "Jaylen Brown",
 "team": "PHI",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45529612": {
@@ -377,7 +377,7 @@
 "45529729": {
 "name": "Damian Lillard",
 "team": "POR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529736": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T16:01:21.306140-05:00",
+"checked": "2026-12-29T16:11:20.887885-05:00",
 "source": "dk"
 }
