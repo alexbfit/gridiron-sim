@@ -140,3 +140,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-29T00:11Z,nba_lineups,0022600459,BOS,Chris Cenac Jr.,1643416,Confirmed,Active,0,2026-12-28T19:08:00
 2026-12-29T00:11Z,nba_lineups,0022600459,BOS,Devin Carter,1642269,Confirmed,Inactive,0,2026-12-28T19:08:00
 2026-12-29T00:11Z,nba_lineups,0022600459,BOS,Amari Williams,1642873,Confirmed,Inactive,0,2026-12-28T19:08:00
+2026-12-29T00:22Z,nba_lineups,0022600459,CLE,Donovan Mitchell,1628378,Expected,Active,1,2026-12-28T19:19:50
+2026-12-29T00:22Z,nba_lineups,0022600459,CLE,Sam Merrill,1630241,Expected,Active,1,2026-12-28T19:19:50
+2026-12-29T00:22Z,nba_lineups,0022600459,CLE,James Harden,201935,Expected,Active,1,2026-12-28T19:19:50
+2026-12-29T00:22Z,nba_lineups,0022600459,CLE,Evan Mobley,1630596,Expected,Active,1,2026-12-28T19:19:50
+2026-12-29T00:22Z,nba_lineups,0022600459,CLE,Jarrett Allen,1628386,Expected,Active,1,2026-12-28T19:19:50
+2026-12-29T00:22Z,nba_lineups,0022600459,BOS,Jordan Walsh,1641775,Expected,Active,1,2026-12-28T19:19:50
+2026-12-29T00:22Z,nba_lineups,0022600459,BOS,Jayson Tatum,1628369,Expected,Active,1,2026-12-28T19:19:50
+2026-12-29T00:22Z,nba_lineups,0022600459,BOS,Derrick White,1628401,Expected,Active,1,2026-12-28T19:19:50
+2026-12-29T00:22Z,nba_lineups,0022600459,BOS,Paul George,202331,Expected,Active,1,2026-12-28T19:19:50
+2026-12-29T00:22Z,nba_lineups,0022600459,BOS,Neemias Queta,1629674,Expected,Active,1,2026-12-28T19:19:50

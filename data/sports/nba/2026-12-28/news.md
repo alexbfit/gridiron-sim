@@ -23,3 +23,13 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 06:22 PM **NEAR-LOCK REBUILD** ready: 20 of 20 lineups changed -> lock/lineups.csv (top moves: Julian Strawther +7, Rui Hachimura -7, Khaman Maluach -6, Ja'Kobe Walter +5, Oso Ighodaro +5)
 - 06:31 PM Jamison Battle (TOR) status: 'Q' -> ''
 - 06:31 PM Nate Bittle (TOR) status: 'Q' -> ''
+- 07:22 PM RJ Barrett (TOR) starting: '' -> 'Starter'
+- 07:22 PM Immanuel Quickley (TOR) starting: '' -> 'Starter'
+- 07:22 PM Zion Williamson (NOP) starting: '' -> 'Starter'
+- 07:22 PM Collin Murray-Boyles (TOR) starting: '' -> 'Starter'
+- 07:22 PM Michael Porter Jr. (NOP) starting: '' -> 'Starter'
+- 07:22 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
+- 07:22 PM Jalen Green (NOP) starting: '' -> 'Starter'
+- 07:22 PM Jakob Poeltl (TOR) starting: '' -> 'Starter'
+- 07:22 PM Ja'Kobe Walter (TOR) starting: '' -> 'Starter'
+- 07:22 PM DeAndre Jordan (NOP) starting: '' -> 'Starter'
