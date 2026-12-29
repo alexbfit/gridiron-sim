@@ -575,7 +575,7 @@
 "45511848": {
 "name": "Jaylon Tyson",
 "team": "CLE",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45511851": {
@@ -833,10 +833,10 @@
 "45511976": {
 "name": "Nae'Qwan Tomlin",
 "team": "CLE",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-28T22:31:29.133466-05:00",
+"checked": "2026-12-28T22:41:20.228596-05:00",
 "source": "dk"
 }

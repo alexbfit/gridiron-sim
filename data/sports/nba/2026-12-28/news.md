@@ -147,3 +147,13 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 16 F: Rui Hachimura -> game already locked
     - lineup 17 F: Rui Hachimura -> game already locked
     - lineup 18 PF: Rui Hachimura -> game already locked
+- 10:41 PM Jaylon Tyson (CLE) status: 'OUT' -> ''
+- 10:41 PM Nae'Qwan Tomlin (CLE) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 11 F: Rui Hachimura -> game already locked
+    - lineup 12 F: Rui Hachimura -> game already locked
+    - lineup 13 PF: Rui Hachimura -> game already locked
+    - lineup 15 F: Rui Hachimura -> game already locked
+    - lineup 16 F: Rui Hachimura -> game already locked
+    - lineup 17 F: Rui Hachimura -> game already locked
+    - lineup 18 PF: Rui Hachimura -> game already locked
