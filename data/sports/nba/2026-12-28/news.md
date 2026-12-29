@@ -33,3 +33,4 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 07:22 PM Jakob Poeltl (TOR) starting: '' -> 'Starter'
 - 07:22 PM Ja'Kobe Walter (TOR) starting: '' -> 'Starter'
 - 07:22 PM DeAndre Jordan (NOP) starting: '' -> 'Starter'
+- 07:51 PM DeMar DeRozan (DEN) status: 'OUT' -> '' [ESPN]
