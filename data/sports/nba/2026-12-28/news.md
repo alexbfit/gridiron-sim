@@ -232,3 +232,14 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 17 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
     - lineup 18 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
     - lineup 20 F: Will Richard -> Luke Kennard ($3100, proj 10.8)
+- 05:06 AM Anthony Edwards (MIN) status: 'OUT' -> ''
+- 05:06 AM Bones Hyland (MIN) status: 'OUT' -> ''
+- 05:06 AM Jonathan Kuminga (MIN) status: 'OUT' -> ''
+- 05:06 AM Terrence Shannon Jr. (MIN) status: 'OUT' -> ''
+- 05:06 AM Rui Hachimura (DEN) status: 'OUT' -> ''
+- 05:06 AM Joan Beringer (MIN) status: 'OUT' -> ''
+- 05:06 AM DeMar DeRozan (DEN) status: 'OUT' -> ''
+- 05:06 AM Trevon Brazile (DEN) status: 'OUT' -> ''
+- 05:06 AM Jaylen Clark (MIN) status: 'OUT' -> ''
+- 05:06 AM Will Richard (GSW) status: 'OUT' -> ''
+- 05:06 AM Spencer Jones (DEN) status: 'OUT' -> ''
