@@ -110,3 +110,24 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 16 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
     - lineup 17 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
     - lineup 18 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
+- 10:11 PM Nikola Jokic (DEN) starting: '' -> 'Starter'
+- 10:11 PM Scottie Barnes (TOR) status: 'OUT' -> ''
+- 10:11 PM LaMelo Ball (MIN) starting: '' -> 'Starter'
+- 10:11 PM Jamal Murray (DEN) starting: '' -> 'Starter'
+- 10:11 PM Kawhi Leonard (TOR) status: 'OUT' -> ''
+- 10:11 PM Jaden McDaniels (MIN) starting: '' -> 'Starter'
+- 10:11 PM Ayo Dosunmu (MIN) starting: '' -> 'Starter'
+- 10:11 PM Rudy Gobert (MIN) starting: '' -> 'Starter'
+- 10:11 PM Christian Braun (DEN) starting: '' -> 'Starter'
+- 10:11 PM Cameron Johnson (DEN) starting: '' -> 'Starter'
+- 10:11 PM Derrick Jones Jr. (DEN) starting: '' -> 'Starter'
+- 10:11 PM Cody Williams (MIN) starting: '' -> 'Starter'
+- 10:11 PM Trayce Jackson-Davis (TOR) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 11 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 12 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 13 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
+    - lineup 15 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 16 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 17 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 18 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
