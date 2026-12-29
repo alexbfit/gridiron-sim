@@ -1373,7 +1373,7 @@
 "45530307": {
 "name": "Jordan McLaughlin",
 "team": "SAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45530310": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T18:41:00.838461-05:00",
+"checked": "2026-12-29T18:51:17.052281-05:00",
 "source": "dk"
 }
