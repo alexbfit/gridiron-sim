@@ -157,3 +157,11 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 16 F: Rui Hachimura -> game already locked
     - lineup 17 F: Rui Hachimura -> game already locked
     - lineup 18 PF: Rui Hachimura -> game already locked
+  - lineups holding an Out player: 7 of 20
+    - lineup 11 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 12 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 13 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
+    - lineup 15 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 16 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 17 F: Rui Hachimura -> Gui Santos ($4600, proj 23.7)
+    - lineup 18 PF: Rui Hachimura -> Derik Queen ($5000, proj 21.9)
