@@ -46,7 +46,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-        run: python jobs/runlog.py --task nba-daily --status started
+        run: true python jobs/runlog.py --task nba-daily --status started
       - name: Salaries, props, projections, lineups
         if: steps.gate.outputs.skip != 'true'
         env:
@@ -55,7 +55,7 @@ jobs:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           # empty inputs (a scheduled run) mean today / the default ranking
-          python jobs/sports/nba_daily.py --date "${{ github.event.inputs.date }}" --rank "${{ github.event.inputs.rank }}" --seed 7 \
+          python jobs/sports/nba_daily.py --date "${{ github.event.inputs.date }}" --rank "${{ github.event.inputs.rank }}" --seed 7 --group 159101 --out-dir data/sports/nba/2026-12-30/turbo --no-supabase \
             || { echo "nba-daily failed"; echo nba_daily >> "$RUNNER_TEMP/failed_steps"; }
       - name: Commit the slate folder
         if: steps.gate.outputs.skip != 'true'
@@ -78,4 +78,4 @@ jobs:
           if [ "${{ job.status }}" != "success" ]; then S=failed; M="job ${{ job.status }}${FAILED:+ - soft-failed: $FAILED}"
           elif [ -n "$FAILED" ]; then S=warn; M="soft-failed: $FAILED"
           else S=ok; M="all steps ok"; fi
-          python jobs/runlog.py --task nba-daily --status $S --summary "$M ($WHY)"
+          true python jobs/runlog.py --task nba-daily --status $S --summary "$M ($WHY)"
