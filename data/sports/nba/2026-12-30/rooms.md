@@ -1,4 +1,4 @@
-# NBA few-entry rooms 2026-12-30 (pulled 12:01 PM ET)
+# NBA few-entry rooms 2026-12-30 (pulled 05:40 PM ET)
 
 Rooms with <= 5 max entries on Classic slates of <= 4 games, plus every Showdown game. Info only.
 
@@ -10,8 +10,9 @@ Backtest (ledger-nba N45/N48, leak-free hold-out + fresh 2026-27): our NBA top-e
 |---|---|---|---|---|---|---|---|---|
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA Showdown $2 20-Player (NOP @ DET) | 199326262 |
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA Showdown $2 20-Player (NOP @ DET) | 199326263 |
-| $3 | SE | 39 | 8 | $100 | $25 | 14% | NBA Showdown $100 Sharpshooter (NOP @ DET) | 199326024 |
-| $5 | SE | 35 | 17 | $150 | $52 | 14% | NBA Showdown $150 High Five [Single Entry] (NOP @ DET) | 199326029 |
+| $3 | SE | 39 | 17 | $100 | $25 | 14% | NBA Showdown $100 Sharpshooter (NOP @ DET) | 199326024 |
+| $5 | SE | 35 | 1 | $150 | $52 | 14% | NBA Showdown $150 Zone [Single Entry] (NOP @ DET) | 199358155 |
+| $5 | SE | 35 | 33 | $150 | $52 | 14% | NBA Showdown $150 High Five [Single Entry] (NOP @ DET) | 199326029 |
 
 ## Classic, 2 games (Turbo) - group 159101 - starts 07:30 PM ET
 
@@ -19,17 +20,17 @@ Backtest (ledger-nba N45/N48, leak-free hold-out + fresh 2026-27): our NBA top-e
 |---|---|---|---|---|---|---|---|---|
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA $2 20-Player (Turbo) | 199326524 |
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA $2 20-Player (Turbo) | 199326525 |
-| $3 | SE | 59 | 11 | $150 | $30 | 15% | NBA $150 Sharpshooter (Turbo) | 199325999 |
-| $5 | SE | 95 | 28 | $400 | $75 | 16% | NBA $400 High Five [Single Entry] (Turbo) | 199326005 |
+| $3 | SE | 59 | 19 | $150 | $30 | 15% | NBA $150 Sharpshooter (Turbo) | 199325999 |
+| $5 | SE | 95 | 57 | $400 | $75 | 16% | NBA $400 High Five [Single Entry] (Turbo) | 199326005 |
 
 ## Showdown (BOS @ CHI) - group 159105 - starts 08:00 PM ET
 
 | fee | max | size | entered | pool | 1st | rake | room | id |
 |---|---|---|---|---|---|---|---|---|
+| $1 | SE | 35 | 8 | $30 | $8 | 14% | NBA Showdown $30 And-One (BOS @ CHI) | 199357221 |
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA Showdown $2 20-Player (BOS @ CHI) | 199326655 |
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA Showdown $2 20-Player (BOS @ CHI) | 199326656 |
-| $3 | SE | 39 | 9 | $100 | $25 | 14% | NBA Showdown $100 Sharpshooter (BOS @ CHI) | 199326032 |
-| $5 | SE | 47 | 23 | $200 | $50 | 15% | NBA Showdown $200 High Five [Single Entry] (BOS @ CHI) | 199326037 |
+| $3 | SE | 39 | 25 | $100 | $25 | 14% | NBA Showdown $100 Sharpshooter (BOS @ CHI) | 199326032 |
 
 ## Classic, 3 games (Night) - group 159102 - starts 09:00 PM ET
 
@@ -37,10 +38,9 @@ Backtest (ledger-nba N45/N48, leak-free hold-out + fresh 2026-27): our NBA top-e
 |---|---|---|---|---|---|---|---|---|
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA $2 20-Player (Night) | 199327426 |
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA $2 20-Player (Night) | 199327427 |
-| $5 | SE | 356 | 91 | $1,500 | $200 | 16% | NBA $1.5K High Five [Single Entry] (Night) | 199326019 |
-| $12 | SE | 29 | 16 | $300 | $100 | 14% | NBA $300 Pick and Roll [Single Entry] (Night) | 199326018 |
-| $33 | SE | 26 | 9 | $750 | $225 | 13% | NBA $750 Triple Threat [Single Entry] (Night) | 199326010 |
-| $180 | 2 | 67 | 13 | $10,900 | $3,000 | 10% | NBA $10.9K Windmill [$3K to 1st] (Night) | 199326008 |
+| $5 | SE | 356 | 191 | $1,500 | $200 | 16% | NBA $1.5K High Five [Single Entry] (Night) | 199326019 |
+| $33 | SE | 26 | 19 | $750 | $225 | 13% | NBA $750 Triple Threat [Single Entry] (Night) | 199326010 |
+| $180 | 2 | 67 | 24 | $10,900 | $3,000 | 10% | NBA $10.9K Windmill [$3K to 1st] (Night) | 199326008 |
 
 ## Showdown (HOU @ GSW) - group 159106 - starts 10:00 PM ET
 
@@ -48,6 +48,6 @@ Backtest (ledger-nba N45/N48, leak-free hold-out + fresh 2026-27): our NBA top-e
 |---|---|---|---|---|---|---|---|---|
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA Showdown $2 20-Player (HOU @ GSW) | 199327557 |
 | $2 | SE | 20 | 0 | $36 | $14 | 10% | NBA Showdown $2 20-Player (HOU @ GSW) | 199327558 |
-| $3 | 3 | 118 | 20 | $300 | $35 | 15% | NBA Showdown $300 Sharpshooter (HOU @ GSW) | 199326045 |
-| $5 | SE | 118 | 30 | $500 | $80 | 15% | NBA Showdown $500 High Five [Single Entry] (HOU @ GSW) | 199326051 |
-| $12 | SE | 29 | 6 | $300 | $100 | 14% | NBA Showdown $300 Pick and Roll [Single Entry] (HOU @ GSW) | 199326050 |
+| $3 | 3 | 118 | 53 | $300 | $35 | 15% | NBA Showdown $300 Sharpshooter (HOU @ GSW) | 199326045 |
+| $5 | SE | 118 | 64 | $500 | $80 | 15% | NBA Showdown $500 High Five [Single Entry] (HOU @ GSW) | 199326051 |
+| $12 | SE | 29 | 17 | $300 | $100 | 14% | NBA Showdown $300 Pick and Roll [Single Entry] (HOU @ GSW) | 199326050 |
