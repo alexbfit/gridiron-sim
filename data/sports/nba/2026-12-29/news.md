@@ -313,3 +313,5 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:51 PM Dereck Lively II (DAL) status: 'OUT' -> ''
 - 10:51 PM Tobi Lawal (DAL) status: 'OUT' -> ''
 - 10:51 PM Jett Howard (DAL) status: 'OUT' -> ''
+- 11:01 PM Ryan Rollins (MIL) status: 'Q' -> ''
+- 11:01 PM Kyle Kuzma (MIL) status: 'Q' -> ''

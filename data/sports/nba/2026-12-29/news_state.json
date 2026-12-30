@@ -287,7 +287,7 @@
 "45529675": {
 "name": "Ryan Rollins",
 "team": "MIL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529678": {
@@ -623,7 +623,7 @@
 "45529878": {
 "name": "Kyle Kuzma",
 "team": "MIL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529881": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T22:51:11.383242-05:00",
+"checked": "2026-12-29T23:01:13.768423-05:00",
 "source": "dk"
 }
