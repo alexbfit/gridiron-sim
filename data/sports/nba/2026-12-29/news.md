@@ -97,3 +97,10 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 PG: Darius Garland -> game already locked
     - lineup 19 PG: Darius Garland -> game already locked
     - lineup 20 PG: Darius Garland -> game already locked
+- 07:11 PM Victor Wembanyama (SAS) status: 'Q' -> ''
+  - lineups holding an Out player: 5 of 20
+    - lineup 15 PG: Darius Garland -> game already locked
+    - lineup 17 PG: Darius Garland -> game already locked
+    - lineup 18 PG: Darius Garland -> game already locked
+    - lineup 19 PG: Darius Garland -> game already locked
+    - lineup 20 PG: Darius Garland -> game already locked
