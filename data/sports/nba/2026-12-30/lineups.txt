@@ -1,0 +1,29 @@
+#1   $50000  mean  267.9  p90  309.8  p98  344.8  own  217%  PG: Jalen Brunson | SG: Cam Thomas | SF: LeBron James | PF: Zion Williamson | C: Alexandre Sarr | G: Keyonte George | F: Duncan Robinson | UTIL: Paul Reed
+#2   $49900  mean  267.5  p90  309.7  p98  339.6  own  205%  PG: Tyrese Maxey | SG: Tre Johnson | SF: LeBron James | PF: Zion Williamson | C: Alexandre Sarr | G: Keyonte George | F: Duncan Robinson | UTIL: Jakob Poeltl
+#3   $49900  mean  266.5  p90  310.5  p98  342.3  own  201%  PG: Keyonte George | SG: Duncan Robinson | SF: LeBron James | PF: Zion Williamson | C: Jakob Poeltl | G: Dejounte Murray | F: Lauri Markkanen | UTIL: Paul Reed
+#4   $49800  mean  266.4  p90  309.2  p98  340.5  own  208%  PG: Keyonte George | SG: Cam Thomas | SF: LeBron James | PF: Zion Williamson | C: Joel Embiid | G: Tre Johnson | F: Lauri Markkanen | UTIL: Jakob Poeltl
+#5   $50000  mean  266.2  p90  308.7  p98  340.6  own  194%  PG: Tyrese Maxey | SG: Jamal Shead | SF: LeBron James | PF: Zion Williamson | C: Alexandre Sarr | G: Duncan Robinson | F: Lauri Markkanen | UTIL: Paul Reed
+#6   $50000  mean  266.1  p90  309.9  p98  341.4  own  198%  PG: Keyonte George | SG: Duncan Robinson | SF: Lauri Markkanen | PF: Collin Murray-Boyles | C: Joel Embiid | G: Cam Thomas | F: Zion Williamson | UTIL: Paul Reed
+#7   $50000  mean  266.1  p90  310.4  p98  341.2  own  194%  PG: Keyonte George | SG: Isaiah Joe | SF: Duncan Robinson | PF: LeBron James | C: Joel Embiid | G: Jamal Shead | F: Zion Williamson | UTIL: Paul Reed
+#8   $50000  mean  265.1  p90  308.5  p98  338.1  own  193%  PG: Tyrese Maxey | SG: Payton Pritchard | SF: Lauri Markkanen | PF: LeBron James | C: Alexandre Sarr | G: Keyonte George | F: Duncan Robinson | UTIL: Cam Thomas
+#9   $50000  mean  261.1  p90  303.2  p98  334.4  own  158%  PG: Tyrese Maxey | SG: Jamal Shead | SF: Lauri Markkanen | PF: Collin Murray-Boyles | C: Joel Embiid | G: Cam Thomas | F: Isaiah Joe | UTIL: Alexandre Sarr
+#10  $50000  mean  261.5  p90  304.2  p98  337.8  own  177%  PG: Jalen Brunson | SG: Cam Thomas | SF: Lauri Markkanen | PF: OG Anunoby | C: Alexandre Sarr | G: Tyrese Maxey | F: Isaiah Joe | UTIL: Paul Reed
+#11  $50000  mean  259.6  p90  300.3  p98  328.3  own  166%  PG: Jalen Brunson | SG: Cam Thomas | SF: Josh Hart | PF: Collin Murray-Boyles | C: Jakob Poeltl | G: Tyrese Maxey | F: Isaiah Joe | UTIL: Paul Reed
+#12  $50000  mean  258.5  p90  304.8  p98  351.7  own  142%  PG: Tyrese Maxey | SG: Jamal Shead | SF: RJ Barrett | PF: Collin Murray-Boyles | C: Alexandre Sarr | G: Tre Johnson | F: Paul George | UTIL: Jakob Poeltl
+#13  $49900  mean  258.2  p90  298.4  p98  327.9  own  142%  PG: Jalen Brunson | SG: Jamal Shead | SF: Paul George | PF: Collin Murray-Boyles | C: Joel Embiid | G: Tre Johnson | F: Isaiah Joe | UTIL: Jakob Poeltl
+#14  $50000  mean  256.9  p90  301.9  p98  337.9  own  130%  PG: Dejounte Murray | SG: Jamal Shead | SF: RJ Barrett | PF: Ausar Thompson | C: Joel Embiid | G: Tre Johnson | F: Collin Murray-Boyles | UTIL: Jakob Poeltl
+#15  $50000  mean  255.3  p90  298.1  p98  326.0  own  121%  PG: Dejounte Murray | SG: Payton Pritchard | SF: Ausar Thompson | PF: Collin Murray-Boyles | C: Joel Embiid | G: Tre Johnson | F: Paul George | UTIL: Neemias Queta
+#16  $49800  mean  253.6  p90  294.9  p98  324.7  own  130%  PG: Jalen Brunson | SG: Payton Pritchard | SF: Jayson Tatum | PF: OG Anunoby | C: Neemias Queta | G: Jamal Shead | F: Isaiah Joe | UTIL: Tre Johnson
+#17  $50000  mean  252.5  p90  293.6  p98  321.0  own  113%  PG: Jalen Brunson | SG: Daniss Jenkins | SF: Paul George | PF: OG Anunoby | C: Neemias Queta | G: Dejounte Murray | F: Isaiah Joe | UTIL: Payton Pritchard
+#18  $50000  mean  251.5  p90  291.6  p98  316.3  own  106%  PG: Jalen Brunson | SG: Payton Pritchard | SF: RJ Barrett | PF: Paul George | C: Neemias Queta | G: Dejounte Murray | F: Jaren Jackson Jr. | UTIL: Kevin Huerter
+#19  $50000  mean  251.2  p90  293.5  p98  327.3  own  105%  PG: Dejounte Murray | SG: Payton Pritchard | SF: Jayson Tatum | PF: Ausar Thompson | C: Neemias Queta | G: Kevin Huerter | F: Paul George | UTIL: Deandre Ayton
+#20  $50000  mean  250.3  p90  291.7  p98  322.5  own   99%  PG: Dejounte Murray | SG: Payton Pritchard | SF: Paul George | PF: OG Anunoby | C: Karl-Anthony Towns | G: Kevin Huerter | F: Josh Hart | UTIL: Neemias Queta
+
+--- stderr ---
+GUARD (build): ok - 0 block, 0 quarantined, 0 flags
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-30/builds/20261230T200124Z_DKSalaries_NBA_2026-12-30 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-30/builds/20261230T200124Z_DKSalaries_NBA_2026-12-30)
+42 DK players without a projection (treated as 0): Scottie Barnes, Cade Cunningham, Kawhi Leonard, Kyshawn George, Darryn Peterson, Jalen Smith, Dillon Brooks, Jusuf Nurkic, John Collins, Draymond Green, Miles McBride, Tristan Vukcevic ...
+game lines: 176 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-30/lines.csv
+NBA live: 80 candidates from 80 solves (pool 98)
+NBA live: 20 lineups (12 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-30/lineups.csv

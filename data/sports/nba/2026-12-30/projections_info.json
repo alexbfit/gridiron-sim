@@ -1,0 +1,33 @@
+{
+ "date": "2026-12-30",
+ "games": 5,
+ "sources": [
+  "odds api 5 games / 30 credits (71 players)",
+  "kalshi (66 players)"
+ ],
+ "odds_api": {
+  "events": 5,
+  "credits": 30,
+  "remaining": "2905",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (356 players available)",
+ "players": 134,
+ "full": 0,
+ "partial": 72,
+ "fallback": 62,
+ "dk_rows": 176,
+ "unmatched_props": 1,
+ "no_props_dropped": [],
+ "with_minutes": 133,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 1
+ },
+ "dd_check": {
+  "n": 55,
+  "mean_abs_diff": 0.018
+ }
+}

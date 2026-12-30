@@ -1,0 +1,18 @@
+{
+ "kind": "props",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "loose_match",
+   "msg": "Alexandre Sarr <- props name 'alex sarr' (not exact; team checked by kalshi)"
+  }
+ ],
+ "info": [
+  {
+   "code": "book_unmatched",
+   "msg": "sportsbook line for 'carlton carrington' (WAS@TOR) matched no DK player"
+  }
+ ]
+}
