@@ -215,3 +215,9 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+  - lineups holding an Out player: 5 of 20
+    - lineup 15 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 17 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
