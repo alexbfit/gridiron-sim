@@ -209,7 +209,7 @@
 "45529631": {
 "name": "Ty Jerome",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529646": {
@@ -287,7 +287,7 @@
 "45529675": {
 "name": "Ryan Rollins",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529678": {
@@ -347,7 +347,7 @@
 "45529723": {
 "name": "De'Aaron Fox",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529711": {
@@ -431,7 +431,7 @@
 "45529759": {
 "name": "Chet Holmgren",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529762": {
@@ -533,7 +533,7 @@
 "45529815": {
 "name": "Jaime Jaquez Jr.",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529831": {
@@ -623,7 +623,7 @@
 "45529878": {
 "name": "Kyle Kuzma",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529881": {
@@ -653,7 +653,7 @@
 "45529892": {
 "name": "Myles Turner",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529894": {
@@ -731,7 +731,7 @@
 "45529940": {
 "name": "Jaylin Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529944": {
@@ -815,7 +815,7 @@
 "45529995": {
 "name": "Keldon Johnson",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530000": {
@@ -1145,7 +1145,7 @@
 "45530185": {
 "name": "Kris Murray",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530188": {
@@ -1367,7 +1367,7 @@
 "45530304": {
 "name": "Ajay Mitchell",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530307": {
@@ -1493,7 +1493,7 @@
 "45530374": {
 "name": "Quinten Post",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530376": {
@@ -1547,7 +1547,7 @@
 "45530405": {
 "name": "Gregory Jackson",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530408": {
@@ -1655,7 +1655,7 @@
 "45530458": {
 "name": "Karim Lopez",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530461": {
@@ -1721,19 +1721,19 @@
 "45530494": {
 "name": "Maliq Brown",
 "team": "SAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45530497": {
 "name": "Jalen Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530500": {
 "name": "Cason Wallace",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530503": {
@@ -1829,13 +1829,13 @@
 "45530549": {
 "name": "Richie Saunders",
 "team": "MEM",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530552": {
 "name": "Thomas Sorber",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530554": {
@@ -1895,10 +1895,10 @@
 "45530576": {
 "name": "Jayden Quaintance",
 "team": "SAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-29T22:21:05.991285-05:00",
+"checked": "2026-12-29T22:31:19.481382-05:00",
 "source": "dk"
 }
