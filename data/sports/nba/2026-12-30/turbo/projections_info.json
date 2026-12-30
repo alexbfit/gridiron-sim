@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-30",
+ "games": 2,
+ "sources": [
+  "odds api 2 games / 12 credits (31 players)",
+  "kalshi (30 players)"
+ ],
+ "odds_api": {
+  "events": 2,
+  "credits": 12,
+  "remaining": "2890",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (350 players available)",
+ "players": 55,
+ "full": 0,
+ "partial": 32,
+ "fallback": 23,
+ "dk_rows": 71,
+ "unmatched_props": 1,
+ "no_props_dropped": [
+  "Immanuel Quickley"
+ ],
+ "with_minutes": 54,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 3
+ },
+ "dd_check": {
+  "n": 28,
+  "mean_abs_diff": 0.02
+ }
+}

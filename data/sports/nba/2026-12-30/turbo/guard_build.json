@@ -1,0 +1,13 @@
+{
+ "kind": "build",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "value_high",
+   "msg": "Jamal Shead $4500 projected 32.6 = 7.2x salary (props_partial)"
+  }
+ ],
+ "info": []
+}

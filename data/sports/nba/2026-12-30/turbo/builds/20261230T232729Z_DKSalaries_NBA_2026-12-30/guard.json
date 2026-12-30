@@ -1,0 +1,26 @@
+{
+ "kind": "props",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "loose_match",
+   "msg": "Alexandre Sarr <- props name 'alex sarr' (not exact; team checked by kalshi)"
+  },
+  {
+   "code": "value_high",
+   "msg": "Jamal Shead $4500 projected 32.6 = 7.2x salary (props_partial)"
+  },
+  {
+   "code": "vs_last10",
+   "msg": "Jamal Shead projected 32.6 vs last-10 DK avg 17.1 (props_partial)"
+  }
+ ],
+ "info": [
+  {
+   "code": "book_unmatched",
+   "msg": "sportsbook line for 'carlton carrington' (WAS@TOR) matched no DK player"
+  }
+ ]
+}
