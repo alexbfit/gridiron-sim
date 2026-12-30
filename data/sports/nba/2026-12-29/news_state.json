@@ -179,7 +179,7 @@
 "45529615": {
 "name": "Jaylen Brown",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529612": {
@@ -551,7 +551,7 @@
 "45529823": {
 "name": "Tari Eason",
 "team": "HOU",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529827": {
@@ -581,7 +581,7 @@
 "45529866": {
 "name": "Keegan Murray",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529849": {
@@ -713,7 +713,7 @@
 "45529928": {
 "name": "Nolan Traore",
 "team": "BKN",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529932": {
@@ -1385,7 +1385,7 @@
 "45530312": {
 "name": "Leaky Black",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530316": {
@@ -1565,7 +1565,7 @@
 "45530415": {
 "name": "Cameron Carr",
 "team": "LAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530418": {
@@ -1661,7 +1661,7 @@
 "45530461": {
 "name": "Vit Krejci",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530464": {
@@ -1817,7 +1817,7 @@
 "45530543": {
 "name": "Ben Simmons",
 "team": "SAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530546": {
@@ -1841,7 +1841,7 @@
 "45530554": {
 "name": "Shaedon Sharpe",
 "team": "POR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530557": {
@@ -1889,7 +1889,7 @@
 "45530574": {
 "name": "Ariel Hukporti",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530576": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T23:21:01.827858-05:00",
+"checked": "2026-12-30T03:01:00.650877-05:00",
 "source": "dk"
 }
