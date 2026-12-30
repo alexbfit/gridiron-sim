@@ -42,7 +42,7 @@
 "name": "Deni Avdija",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529543": {
 "name": "Austin Reaves",
@@ -54,7 +54,7 @@
 "name": "Darius Acuff Jr.",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529551": {
 "name": "Jalen Johnson",
@@ -84,13 +84,13 @@
 "name": "Tyrese Maxey",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529567": {
 "name": "Domantas Sabonis",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529569": {
 "name": "Tyrese Haliburton",
@@ -102,7 +102,7 @@
 "name": "Joel Embiid",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529574": {
 "name": "Dyson Daniels",
@@ -120,7 +120,7 @@
 "name": "LeBron James",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529603": {
 "name": "Dylan Harper",
@@ -132,7 +132,7 @@
 "name": "Julius Randle",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529596": {
 "name": "Nickeil Alexander-Walker",
@@ -192,7 +192,7 @@
 "name": "Ja Morant",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529623": {
 "name": "Brandon Miller",
@@ -306,7 +306,7 @@
 "name": "Donovan Clingan",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529687": {
 "name": "Coby White",
@@ -324,7 +324,7 @@
 "name": "VJ Edgecombe",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529694": {
 "name": "Aday Mara",
@@ -378,19 +378,19 @@
 "name": "Damian Lillard",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529736": {
 "name": "Day'Ron Sharpe",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529742": {
 "name": "Zach LaVine",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529732": {
 "name": "Jared McCain",
@@ -426,7 +426,7 @@
 "name": "Trey Murphy III",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529759": {
 "name": "Chet Holmgren",
@@ -438,7 +438,7 @@
 "name": "Toumani Camara",
 "team": "POR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529765": {
 "name": "Devin Vassell",
@@ -474,13 +474,13 @@
 "name": "Mikel Brown Jr.",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529788": {
 "name": "Precious Achiuwa",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529795": {
 "name": "Moussa Diabate",
@@ -540,7 +540,7 @@
 "name": "De'Andre Hunter",
 "team": "SAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529818": {
 "name": "Julian Champagnie",
@@ -605,7 +605,7 @@
 "45529862": {
 "name": "Alex Caruso",
 "team": "OKC",
-"status": "",
+"status": "Q",
 "starting": "Starter"
 },
 "45529870": {
@@ -720,7 +720,7 @@
 "name": "Danny Wolf",
 "team": "BKN",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529936": {
 "name": "Naji Marshall",
@@ -1110,7 +1110,7 @@
 "name": "Dominick Barlow",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45530168": {
 "name": "Nikola Topic",
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T21:41:07.536605-05:00",
+"checked": "2026-12-29T21:50:56.006545-05:00",
 "source": "dk"
 }
