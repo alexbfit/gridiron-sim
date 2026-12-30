@@ -6,7 +6,7 @@
 "name": "Victor Wembanyama",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529521": {
 "name": "Luka Doncic",
@@ -18,7 +18,7 @@
 "name": "Cooper Flagg",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529529": {
 "name": "Giannis Antetokounmpo",
@@ -78,7 +78,7 @@
 "name": "Stephon Castle",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529564": {
 "name": "Tyrese Maxey",
@@ -126,7 +126,7 @@
 "name": "Dylan Harper",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529579": {
 "name": "Julius Randle",
@@ -282,7 +282,7 @@
 "name": "Daniel Gafford",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529675": {
 "name": "Ryan Rollins",
@@ -444,7 +444,7 @@
 "name": "Devin Vassell",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529769": {
 "name": "Aaron Gordon",
@@ -546,7 +546,7 @@
 "name": "Julian Champagnie",
 "team": "SAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529823": {
 "name": "Tari Eason",
@@ -576,7 +576,7 @@
 "name": "Zaccharie Risacher",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529866": {
 "name": "Keegan Murray",
@@ -588,7 +588,7 @@
 "name": "Morez Johnson",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529853": {
 "name": "Tristan da Silva",
@@ -648,7 +648,7 @@
 "name": "Caleb Martin",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529892": {
 "name": "Myles Turner",
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T19:40:57.170355-05:00",
+"checked": "2026-12-29T19:51:17.471074-05:00",
 "source": "dk"
 }

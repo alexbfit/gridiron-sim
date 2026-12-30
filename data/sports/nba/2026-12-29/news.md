@@ -143,3 +143,19 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+- 07:51 PM Victor Wembanyama (SAS) starting: '' -> 'Starter'
+- 07:51 PM Cooper Flagg (DAL) starting: '' -> 'Starter'
+- 07:51 PM Stephon Castle (SAS) starting: '' -> 'Starter'
+- 07:51 PM Dylan Harper (SAS) starting: '' -> 'Starter'
+- 07:51 PM Daniel Gafford (DAL) starting: '' -> 'Starter'
+- 07:51 PM Devin Vassell (SAS) starting: '' -> 'Starter'
+- 07:51 PM Julian Champagnie (SAS) starting: '' -> 'Starter'
+- 07:51 PM Zaccharie Risacher (DAL) starting: '' -> 'Starter'
+- 07:51 PM Morez Johnson (DAL) starting: '' -> 'Starter'
+- 07:51 PM Caleb Martin (DAL) starting: '' -> 'Starter'
+  - lineups holding an Out player: 5 of 20
+    - lineup 15 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 17 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
