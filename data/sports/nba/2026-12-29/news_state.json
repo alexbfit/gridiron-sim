@@ -11,7 +11,7 @@
 "45529521": {
 "name": "Luka Doncic",
 "team": "LAL",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529524": {
@@ -59,7 +59,7 @@
 "45529551": {
 "name": "Jalen Johnson",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529554": {
@@ -95,13 +95,13 @@
 "45529569": {
 "name": "Tyrese Haliburton",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529572": {
 "name": "Joel Embiid",
 "team": "PHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529574": {
@@ -257,7 +257,7 @@
 "45529662": {
 "name": "Darius Garland",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529667": {
@@ -407,7 +407,7 @@
 "45529752": {
 "name": "Jalen Smith",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529745": {
@@ -455,7 +455,7 @@
 "45529772": {
 "name": "Aaron Wiggins",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529776": {
@@ -1067,7 +1067,7 @@
 "45530140": {
 "name": "Bradley Beal",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530143": {
@@ -1415,7 +1415,7 @@
 "45530333": {
 "name": "Quenton Jackson",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530336": {
@@ -1685,7 +1685,7 @@
 "45530475": {
 "name": "Asa Newell",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530477": {
@@ -1763,7 +1763,7 @@
 "45530514": {
 "name": "Ben Sheppard",
 "team": "IND",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530518": {
@@ -1847,19 +1847,19 @@
 "45530557": {
 "name": "Mouhamed Gueye",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530559": {
 "name": "Henri Veesaar",
 "team": "ATL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530561": {
 "name": "Jordan Miller",
 "team": "LAC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530564": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T21:31:05.321718-05:00",
+"checked": "2026-12-29T21:41:07.536605-05:00",
 "source": "dk"
 }

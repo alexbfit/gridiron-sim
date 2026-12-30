@@ -236,3 +236,17 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+- 09:41 PM Luka Doncic (LAL) status: 'Q' -> ''
+- 09:41 PM Jalen Johnson (ATL) status: 'OUT' -> ''
+- 09:41 PM Tyrese Haliburton (IND) status: 'OUT' -> ''
+- 09:41 PM Joel Embiid (PHI) status: 'Q' -> ''
+- 09:41 PM Darius Garland (LAC) status: 'OUT' -> ''
+- 09:41 PM Jalen Smith (CHI) status: 'OUT' -> ''
+- 09:41 PM Aaron Wiggins (ATL) status: 'OUT' -> ''
+- 09:41 PM Bradley Beal (LAC) status: 'OUT' -> ''
+- 09:41 PM Quenton Jackson (IND) status: 'OUT' -> ''
+- 09:41 PM Asa Newell (ATL) status: 'OUT' -> ''
+- 09:41 PM Ben Sheppard (IND) status: 'OUT' -> ''
+- 09:41 PM Mouhamed Gueye (ATL) status: 'OUT' -> ''
+- 09:41 PM Henri Veesaar (ATL) status: 'OUT' -> ''
+- 09:41 PM Jordan Miller (LAC) status: 'OUT' -> ''
