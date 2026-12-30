@@ -257,7 +257,7 @@
 "45529662": {
 "name": "Darius Garland",
 "team": "LAC",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45529667": {
@@ -605,7 +605,7 @@
 "45529862": {
 "name": "Alex Caruso",
 "team": "OKC",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45529870": {
@@ -1067,7 +1067,7 @@
 "45530140": {
 "name": "Bradley Beal",
 "team": "LAC",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45530143": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T21:50:56.006545-05:00",
+"checked": "2026-12-29T22:01:19.436509-05:00",
 "source": "dk"
 }

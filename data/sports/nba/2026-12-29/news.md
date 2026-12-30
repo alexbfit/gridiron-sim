@@ -271,3 +271,6 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 09:50 PM Alex Caruso (OKC) status: '' -> 'Q' (P(play) ~0.80)
 - 09:50 PM Danny Wolf (BKN) starting: '' -> 'Starter'
 - 09:50 PM Dominick Barlow (PHI) starting: '' -> 'Starter'
+- 10:01 PM Darius Garland (LAC) status: '' -> 'Q' (P(play) ~0.80)
+- 10:01 PM Alex Caruso (OKC) status: 'Q' -> ''
+- 10:01 PM Bradley Beal (LAC) status: '' -> 'Q' (P(play) ~0.80)
