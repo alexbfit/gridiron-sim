@@ -24,13 +24,13 @@
 "name": "Giannis Antetokounmpo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529532": {
 "name": "Shai Gilgeous-Alexander",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529535": {
 "name": "Alperen Sengun",
@@ -114,7 +114,7 @@
 "name": "Cameron Boozer",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529582": {
 "name": "LeBron James",
@@ -144,13 +144,13 @@
 "name": "Cedric Coward",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529591": {
 "name": "Bam Adebayo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529593": {
 "name": "Kevin Durant",
@@ -222,7 +222,7 @@
 "name": "Tyler Herro",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529638": {
 "name": "Desmond Bane",
@@ -234,7 +234,7 @@
 "name": "Cam Spencer",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529658": {
 "name": "Naz Reid",
@@ -252,7 +252,7 @@
 "name": "Kel'el Ware",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529662": {
 "name": "Darius Garland",
@@ -294,7 +294,7 @@
 "name": "Isaiah Hartenstein",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529680": {
 "name": "Norman Powell",
@@ -354,7 +354,7 @@
 "name": "Brayden Burries",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529715": {
 "name": "Matas Buzelis",
@@ -372,7 +372,7 @@
 "name": "Davion Mitchell",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529729": {
 "name": "Damian Lillard",
@@ -396,7 +396,7 @@
 "name": "Jared McCain",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529738": {
 "name": "Jabari Smith Jr.",
@@ -606,7 +606,7 @@
 "name": "Alex Caruso",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529870": {
 "name": "CJ McCollum",
@@ -660,7 +660,7 @@
 "name": "Kenrich Williams",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529898": {
 "name": "Dennis Schroder",
@@ -678,7 +678,7 @@
 "name": "Klay Thompson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529910": {
 "name": "Kobe Sanders",
@@ -702,7 +702,7 @@
 "name": "Zach Edey",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529924": {
 "name": "Baba Miller",
@@ -756,7 +756,7 @@
 "name": "Pelle Larsson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529962": {
 "name": "Ousmane Dieng",
@@ -852,7 +852,7 @@
 "name": "Nate Ament",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45530017": {
 "name": "Jerami Grant",
@@ -894,7 +894,7 @@
 "name": "AJ Green",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45530038": {
 "name": "Noah Clowney",
@@ -996,7 +996,7 @@
 "name": "Jaylen Wells",
 "team": "MEM",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45530101": {
 "name": "Bobby Portis",
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T19:30:56.459750-05:00",
+"checked": "2026-12-29T19:40:57.170355-05:00",
 "source": "dk"
 }

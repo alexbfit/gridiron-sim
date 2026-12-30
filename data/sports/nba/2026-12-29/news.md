@@ -117,3 +117,29 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+- 07:40 PM Giannis Antetokounmpo (MIA) starting: '' -> 'Starter'
+- 07:40 PM Shai Gilgeous-Alexander (OKC) starting: '' -> 'Starter'
+- 07:40 PM Cameron Boozer (MEM) starting: '' -> 'Starter'
+- 07:40 PM Cedric Coward (MEM) starting: '' -> 'Starter'
+- 07:40 PM Bam Adebayo (MIA) starting: '' -> 'Starter'
+- 07:40 PM Tyler Herro (MIL) starting: '' -> 'Starter'
+- 07:40 PM Cam Spencer (MEM) starting: '' -> 'Starter'
+- 07:40 PM Kel'el Ware (MIL) starting: '' -> 'Starter'
+- 07:40 PM Isaiah Hartenstein (OKC) starting: '' -> 'Starter'
+- 07:40 PM Brayden Burries (MIL) starting: '' -> 'Starter'
+- 07:40 PM Davion Mitchell (MIA) starting: '' -> 'Starter'
+- 07:40 PM Jared McCain (OKC) starting: '' -> 'Starter'
+- 07:40 PM Alex Caruso (OKC) starting: '' -> 'Starter'
+- 07:40 PM Kenrich Williams (OKC) starting: '' -> 'Starter'
+- 07:40 PM Klay Thompson (MIA) starting: '' -> 'Starter'
+- 07:40 PM Zach Edey (MEM) starting: '' -> 'Starter'
+- 07:40 PM Pelle Larsson (MIA) starting: '' -> 'Starter'
+- 07:40 PM Nate Ament (MIL) starting: '' -> 'Starter'
+- 07:40 PM AJ Green (MIL) starting: '' -> 'Starter'
+- 07:40 PM Jaylen Wells (MEM) starting: '' -> 'Starter'
+  - lineups holding an Out player: 5 of 20
+    - lineup 15 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 17 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
