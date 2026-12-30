@@ -221,3 +221,18 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
     - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+- 09:31 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 09:31 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 09:31 PM LeBron James (PHI) status: 'Q' -> ''
+- 09:31 PM Coby White (CHA) status: 'OUT' -> ''
+- 09:31 PM Kon Knueppel (CHA) status: 'OUT' -> ''
+- 09:31 PM Goga Bitadze (ORL) status: 'OUT' -> ''
+- 09:31 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 09:31 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 09:31 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+  - lineups holding an Out player: 5 of 20
+    - lineup 15 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 17 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 18 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 19 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)
+    - lineup 20 PG: Darius Garland -> Brayden Burries ($6200, proj 33.8)

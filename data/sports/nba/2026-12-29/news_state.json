@@ -65,13 +65,13 @@
 "45529554": {
 "name": "Franz Wagner",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529558": {
 "name": "Paolo Banchero",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529561": {
@@ -119,7 +119,7 @@
 "45529582": {
 "name": "LeBron James",
 "team": "PHI",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529603": {
@@ -311,13 +311,13 @@
 "45529687": {
 "name": "Coby White",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529703": {
 "name": "Kon Knueppel",
 "team": "CHA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529690": {
@@ -1379,7 +1379,7 @@
 "45530310": {
 "name": "Goga Bitadze",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530312": {
@@ -1871,19 +1871,19 @@
 "45530566": {
 "name": "Noah Penda",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530569": {
 "name": "Izaiyah Nelson",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530571": {
 "name": "Jonathan Isaac",
 "team": "ORL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530574": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T21:21:03.876378-05:00",
+"checked": "2026-12-29T21:31:05.321718-05:00",
 "source": "dk"
 }
