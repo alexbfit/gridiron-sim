@@ -274,3 +274,15 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:01 PM Darius Garland (LAC) status: '' -> 'Q' (P(play) ~0.80)
 - 10:01 PM Alex Caruso (OKC) status: 'Q' -> ''
 - 10:01 PM Bradley Beal (LAC) status: '' -> 'Q' (P(play) ~0.80)
+- 10:11 PM Luka Doncic (LAL) starting: '' -> 'Starter'
+- 10:11 PM Alperen Sengun (HOU) starting: '' -> 'Starter'
+- 10:11 PM Austin Reaves (LAL) starting: '' -> 'Starter'
+- 10:11 PM Kevin Durant (HOU) starting: '' -> 'Starter'
+- 10:11 PM Walker Kessler (LAL) starting: '' -> 'Starter'
+- 10:11 PM Amen Thompson (HOU) starting: '' -> 'Starter'
+- 10:11 PM Darius Garland (LAC) status: 'Q' -> ''
+- 10:11 PM Jabari Smith Jr. (HOU) starting: '' -> 'Starter'
+- 10:11 PM Fred VanVleet (HOU) starting: '' -> 'Starter'
+- 10:11 PM Jake LaRavia (LAL) starting: '' -> 'Starter'
+- 10:11 PM Matisse Thybulle (LAL) starting: '' -> 'Starter'
+- 10:11 PM Bradley Beal (LAC) status: 'Q' -> ''

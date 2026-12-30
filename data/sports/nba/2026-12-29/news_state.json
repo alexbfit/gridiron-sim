@@ -12,7 +12,7 @@
 "name": "Luka Doncic",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529524": {
 "name": "Cooper Flagg",
@@ -36,7 +36,7 @@
 "name": "Alperen Sengun",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529539": {
 "name": "Deni Avdija",
@@ -48,7 +48,7 @@
 "name": "Austin Reaves",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529547": {
 "name": "Darius Acuff Jr.",
@@ -156,7 +156,7 @@
 "name": "Kevin Durant",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529600": {
 "name": "Pascal Siakam",
@@ -168,7 +168,7 @@
 "name": "Walker Kessler",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529609": {
 "name": "Josh Giddey",
@@ -246,7 +246,7 @@
 "name": "Amen Thompson",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529654": {
 "name": "Kel'el Ware",
@@ -257,7 +257,7 @@
 "45529662": {
 "name": "Darius Garland",
 "team": "LAC",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45529667": {
@@ -402,7 +402,7 @@
 "name": "Jabari Smith Jr.",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529752": {
 "name": "Jalen Smith",
@@ -498,7 +498,7 @@
 "name": "Fred VanVleet",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529797": {
 "name": "Aaron Nesmith",
@@ -696,7 +696,7 @@
 "name": "Jake LaRavia",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45529922": {
 "name": "Zach Edey",
@@ -840,7 +840,7 @@
 "name": "Matisse Thybulle",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45530011": {
 "name": "Luke Kornet",
@@ -1067,7 +1067,7 @@
 "45530140": {
 "name": "Bradley Beal",
 "team": "LAC",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45530143": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T22:01:19.436509-05:00",
+"checked": "2026-12-29T22:11:18.373417-05:00",
 "source": "dk"
 }
