@@ -203,7 +203,7 @@
 "45529628": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529631": {
@@ -287,7 +287,7 @@
 "45529675": {
 "name": "Ryan Rollins",
 "team": "MIL",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45529678": {
@@ -461,7 +461,7 @@
 "45529776": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45529778": {
@@ -623,7 +623,7 @@
 "45529878": {
 "name": "Kyle Kuzma",
 "team": "MIL",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45529881": {
@@ -827,7 +827,7 @@
 "45530003": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530005": {
@@ -1631,13 +1631,13 @@
 "45530447": {
 "name": "Tobi Lawal",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530450": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45530453": {
@@ -1899,6 +1899,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-29T22:41:06.044788-05:00",
+"checked": "2026-12-29T22:51:11.383242-05:00",
 "source": "dk"
 }

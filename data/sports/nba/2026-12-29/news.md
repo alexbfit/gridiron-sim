@@ -306,3 +306,10 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
 - 10:31 PM Richie Saunders (MEM) status: 'OUT' -> ''
 - 10:31 PM Thomas Sorber (OKC) status: 'OUT' -> ''
 - 10:31 PM Jayden Quaintance (SAS) status: 'OUT' -> ''
+- 10:51 PM Kyrie Irving (DAL) status: 'OUT' -> ''
+- 10:51 PM Ryan Rollins (MIL) status: '' -> 'Q' (P(play) ~0.80)
+- 10:51 PM PJ Washington (DAL) status: 'OUT' -> ''
+- 10:51 PM Kyle Kuzma (MIL) status: '' -> 'Q' (P(play) ~0.80)
+- 10:51 PM Dereck Lively II (DAL) status: 'OUT' -> ''
+- 10:51 PM Tobi Lawal (DAL) status: 'OUT' -> ''
+- 10:51 PM Jett Howard (DAL) status: 'OUT' -> ''
