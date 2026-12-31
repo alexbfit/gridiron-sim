@@ -23,7 +23,7 @@
 "45563259": {
 "name": "Cade Cunningham",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563262": {
@@ -293,7 +293,7 @@
 "45563411": {
 "name": "John Collins",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563415": {
@@ -311,7 +311,7 @@
 "45563421": {
 "name": "Saddiq Bey",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563426": {
@@ -965,7 +965,7 @@
 "45563790": {
 "name": "Taurean Prince",
 "team": "DET",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563793": {
@@ -1059,6 +1059,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-30T21:41:20.594673-05:00",
+"checked": "2026-12-30T21:51:04.750356-05:00",
 "source": "dk"
 }
