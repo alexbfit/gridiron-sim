@@ -149,7 +149,7 @@
 "45563334": {
 "name": "Michael Porter Jr.",
 "team": "NOP",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563337": {
@@ -1031,7 +1031,7 @@
 "45563819": {
 "name": "Ugonna Onyenso",
 "team": "DET",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45563821": {
@@ -1059,6 +1059,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-30T21:31:12.159404-05:00",
+"checked": "2026-12-30T21:41:20.594673-05:00",
 "source": "dk"
 }
