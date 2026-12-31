@@ -48,7 +48,7 @@
 "name": "Trae Young",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563274": {
 "name": "RJ Barrett",
@@ -66,7 +66,7 @@
 "name": "AJ Dybantsa",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563285": {
 "name": "Kawhi Leonard",
@@ -222,7 +222,7 @@
 "name": "Alexandre Sarr",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563377": {
 "name": "Mikal Bridges",
@@ -384,7 +384,7 @@
 "name": "Bilal Coulibaly",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563467": {
 "name": "Duncan Robinson",
@@ -588,7 +588,7 @@
 "name": "Tre Johnson",
 "team": "WAS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563590": {
 "name": "Ronald Holland II",
@@ -1059,6 +1059,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-30T19:01:30.123391-05:00",
+"checked": "2026-12-30T19:10:58.072504-05:00",
 "source": "dk"
 }

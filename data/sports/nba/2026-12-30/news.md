@@ -368,3 +368,23 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
     - lineup 14 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
     - lineup 15 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+- 07:10 PM Trae Young (WAS) starting: '' -> 'Starter'
+- 07:10 PM AJ Dybantsa (WAS) starting: '' -> 'Starter'
+- 07:10 PM Alexandre Sarr (WAS) starting: '' -> 'Starter'
+- 07:10 PM Bilal Coulibaly (WAS) starting: '' -> 'Starter'
+- 07:10 PM Tre Johnson (WAS) starting: '' -> 'Starter'
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: LeBron James -> Jaylen Brown ($7600, proj 35.8)
+    - lineup 2 SF: LeBron James -> Jaylen Brown ($7600, proj 35.8)
+    - lineup 3 SF: LeBron James -> Jaylen Brown ($7600, proj 35.8)
+    - lineup 4 SF: LeBron James -> Jaylen Brown ($7600, proj 35.8)
+    - lineup 4 C: Joel Embiid -> Collin Murray-Boyles ($7200, proj 35.8)
+    - lineup 5 SF: LeBron James -> Jaylen Brown ($7600, proj 35.8)
+    - lineup 6 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+    - lineup 7 PF: LeBron James -> Lauri Markkanen ($6900, proj 35.8)
+    - lineup 7 C: Joel Embiid -> Collin Murray-Boyles ($7200, proj 35.8)
+    - lineup 8 PF: LeBron James -> Collin Murray-Boyles ($7200, proj 35.8)
+    - lineup 9 C: Joel Embiid -> Jakob Poeltl ($5400, proj 29.9)
+    - lineup 13 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+    - lineup 14 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+    - lineup 15 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
