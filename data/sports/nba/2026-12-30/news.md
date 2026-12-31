@@ -589,3 +589,18 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
     - lineup 14 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
     - lineup 15 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: LeBron James -> game already locked
+    - lineup 2 SF: LeBron James -> game already locked
+    - lineup 3 SF: LeBron James -> game already locked
+    - lineup 4 SF: LeBron James -> game already locked
+    - lineup 4 C: Joel Embiid -> game already locked
+    - lineup 5 SF: LeBron James -> game already locked
+    - lineup 6 C: Joel Embiid -> game already locked
+    - lineup 7 PF: LeBron James -> game already locked
+    - lineup 7 C: Joel Embiid -> game already locked
+    - lineup 8 PF: LeBron James -> game already locked
+    - lineup 9 C: Joel Embiid -> game already locked
+    - lineup 13 C: Joel Embiid -> game already locked
+    - lineup 14 C: Joel Embiid -> game already locked
+    - lineup 15 C: Joel Embiid -> game already locked
