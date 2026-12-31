@@ -289,3 +289,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-31T22:10Z,nba_lineups,0022600482,SAC,Gabe Vincent,1629216,Confirmed,Inactive,0,2026-12-31T17:02:00
 2026-12-31T22:10Z,nba_lineups,0022600482,SAC,De'Andre Hunter,1629631,Confirmed,Inactive,0,2026-12-31T17:02:00
 2026-12-31T22:10Z,nba_lineups,0022600482,SAC,Leaky Black,1641778,Confirmed,Inactive,0,2026-12-31T17:02:00
+2026-12-31T22:21Z,nba_lineups,0022600482,BKN,Trey Murphy III,1630530,Expected,Active,1,2026-12-31T17:14:51
+2026-12-31T22:21Z,nba_lineups,0022600482,BKN,Danny Wolf,1642874,Expected,Active,1,2026-12-31T17:14:51
+2026-12-31T22:21Z,nba_lineups,0022600482,BKN,Mikel Brown Jr.,1643414,Expected,Active,1,2026-12-31T17:14:51
+2026-12-31T22:21Z,nba_lineups,0022600482,BKN,Julius Randle,203944,Expected,Active,1,2026-12-31T17:14:51
+2026-12-31T22:21Z,nba_lineups,0022600482,BKN,Day'Ron Sharpe,1630549,Expected,Active,1,2026-12-31T17:14:51
+2026-12-31T22:21Z,nba_lineups,0022600482,SAC,Zach LaVine,203897,Expected,Active,1,2026-12-31T17:14:51
+2026-12-31T22:21Z,nba_lineups,0022600482,SAC,Keegan Murray,1631099,Expected,Active,1,2026-12-31T17:14:51
+2026-12-31T22:21Z,nba_lineups,0022600482,SAC,Darius Acuff Jr.,1643411,Expected,Active,1,2026-12-31T17:14:51
+2026-12-31T22:21Z,nba_lineups,0022600482,SAC,Precious Achiuwa,1630173,Expected,Active,1,2026-12-31T17:14:51
+2026-12-31T22:21Z,nba_lineups,0022600482,SAC,Domantas Sabonis,1627734,Expected,Active,1,2026-12-31T17:14:51
