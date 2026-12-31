@@ -15,16 +15,21 @@ jobs:
           import json, urllib.request
           g=lambda u: json.load(urllib.request.urlopen(u,timeout=30))
           B="https://site.api.espn.com/apis/site/v2/sports/football/nfl/"
-          for e in g(B+"scoreboard?dates=20261231")["events"]:
-              print("ZZ", e["id"], e["name"], e["status"]["type"]["name"])
-              s=g(B+"summary?event="+e["id"])
-              for t in s.get("injuries",[]):
-                  for i in t.get("injuries",[]):
-                      a=i["athlete"]; print("ZZ INJ", t["team"].get("abbreviation"), a.get("displayName"), (a.get("position") or {}).get("abbreviation"), i.get("status"), i.get("date"))
-              for c in e["competitions"][0]["competitors"]:
-                  tid=c["team"]["id"]
-                  try:
-                      r=g(f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{e['id']}/competitions/{e['id']}/competitors/{tid}/roster")
-                      for x in r["entries"]: print("ZZ ROS", c["team"]["abbreviation"], x.get("displayName") or x.get("playerId"), "active", x.get("active"), "valid", x.get("valid"), "dnp", x.get("didNotPlay"), x.get("reason"))
-                  except Exception as ex: print("ZZ roster", tid, ex)
+          R="https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{e}/competitions/{e}/competitors/{t}/roster"
+          def dnp(e,t):
+              r=g(R.format(e=e,t=t))
+              return {x["playerId"]:x.get("displayName") for x in r["entries"] if x.get("didNotPlay")}, r
+          E="401873156"
+          for t in ("4","33"):
+              cur,r=dnp(E,t)
+              sch=g(B+f"teams/{t}/schedule")["events"]
+              done=[x for x in sch if x["competitions"][0]["status"]["type"].get("completed")][-1]
+              old,_=dnp(done["id"],t)
+              print("ZZ prev",t,done["date"],done["name"])
+              for x in r["entries"]:
+                  if x.get("didNotPlay"):
+                      try: a=g(x["athlete"]["$ref"].replace("http:","https:")); n=a["fullName"]+" "+a["position"]["abbreviation"]
+                      except Exception: n=x.get("displayName")
+                      print("ZZ OUT",t,n,"| also DNP last game:", x["playerId"] in old)
+              print("ZZ last-game DNP not on tonight's list:",t,[v for k,v in old.items() if k not in cur])
           P
