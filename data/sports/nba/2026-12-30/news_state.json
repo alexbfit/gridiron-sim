@@ -54,7 +54,7 @@
 "name": "RJ Barrett",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563279": {
 "name": "Joel Embiid",
@@ -120,7 +120,7 @@
 "name": "Collin Murray-Boyles",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563319": {
 "name": "Zion Williamson",
@@ -282,7 +282,7 @@
 "name": "Jakob Poeltl",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563409": {
 "name": "Jusuf Nurkic",
@@ -360,7 +360,7 @@
 "name": "Ja'Kobe Walter",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563454": {
 "name": "Jaxson Hayes",
@@ -372,7 +372,7 @@
 "name": "Jamal Shead",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563460": {
 "name": "Khaman Maluach",
@@ -1059,6 +1059,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-30T19:10:58.072504-05:00",
+"checked": "2026-12-30T19:21:16.203388-05:00",
 "source": "dk"
 }

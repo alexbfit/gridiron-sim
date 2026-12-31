@@ -243,3 +243,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-31T00:10Z,nba_lineups,0022600473,CHI,Matas Buzelis,1641824,Expected,Active,1,2026-12-30T19:08:09
 2026-12-31T00:10Z,nba_lineups,0022600473,CHI,Nic Claxton,1629651,Expected,Active,1,2026-12-30T19:08:09
 2026-12-31T00:10Z,nba_lineups,0022600473,CHI,Jordan Hawkins,1641722,Confirmed,Inactive,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,BOS,Paul George,202331,Confirmed,Active,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,BOS,Jayson Tatum,1628369,Confirmed,Active,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,BOS,Derrick White,1628401,Confirmed,Active,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,BOS,Neemias Queta,1629674,Confirmed,Active,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,BOS,Jordan Walsh,1641775,Confirmed,Active,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,CHI,Norman Powell,1626181,Confirmed,Active,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,CHI,Nic Claxton,1629651,Confirmed,Active,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,CHI,Isaac Okoro,1630171,Confirmed,Active,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,CHI,Josh Giddey,1630581,Confirmed,Active,0,2026-12-30T19:02:00
+2026-12-31T00:21Z,nba_lineups,0022600473,CHI,Matas Buzelis,1641824,Confirmed,Active,0,2026-12-30T19:02:00
