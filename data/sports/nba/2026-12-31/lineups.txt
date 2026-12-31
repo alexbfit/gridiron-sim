@@ -1,0 +1,29 @@
+#1   $49900  mean  254.1  p90  299.6  p98  352.7  own  291%  PG: Luka Doncic | SG: Jalen Green | SF: Michael Porter Jr. | PF: Derik Queen | C: Bam Adebayo | G: Jeremiah Fears | F: Matisse Thybulle | UTIL: Sandro Mamukelashvili
+#2   $50000  mean  251.7  p90  297.8  p98  350.2  own  241%  PG: Jeremiah Fears | SG: Jared McCain | SF: Mikal Bridges | PF: Aday Mara | C: Bam Adebayo | G: Davion Mitchell | F: Alex Caruso | UTIL: Isaiah Hartenstein
+#3   $50000  mean  260.0  p90  306.5  p98  348.2  own  311%  PG: Luka Doncic | SG: Jalen Green | SF: Mikal Bridges | PF: OG Anunoby | C: Isaiah Hartenstein | G: Jeremiah Fears | F: Derik Queen | UTIL: Sandro Mamukelashvili
+#4   $50000  mean  252.9  p90  299.0  p98  344.5  own  227%  PG: Davion Mitchell | SG: Jalen Green | SF: Pelle Larsson | PF: Giannis Antetokounmpo | C: Bam Adebayo | G: Landry Shamet | F: Derik Queen | UTIL: Isaiah Hartenstein
+#5   $50000  mean  253.0  p90  298.1  p98  344.3  own  253%  PG: Luka Doncic | SG: Jalen Green | SF: Mikal Bridges | PF: Alex Caruso | C: Walker Kessler | G: Jeremiah Fears | F: Derik Queen | UTIL: Landry Shamet
+#6   $49900  mean  253.2  p90  297.6  p98  343.0  own  274%  PG: Luka Doncic | SG: Jalen Green | SF: Landry Shamet | PF: Giannis Antetokounmpo | C: Derik Queen | G: Jeremiah Fears | F: Bennedict Mathurin | UTIL: Sandro Mamukelashvili
+#7   $49900  mean  254.5  p90  299.2  p98  341.8  own  275%  PG: Luka Doncic | SG: Jalen Green | SF: Alex Caruso | PF: Miles Bridges | C: Aday Mara | G: Jeremiah Fears | F: Derik Queen | UTIL: Sandro Mamukelashvili
+#8   $50000  mean  252.6  p90  297.9  p98  340.0  own  255%  PG: Shai Gilgeous-Alexander | SG: Jared McCain | SF: Alex Caruso | PF: Aday Mara | C: Bam Adebayo | G: Jeremiah Fears | F: Derik Queen | UTIL: Sandro Mamukelashvili
+#9   $50000  mean  253.9  p90  299.0  p98  332.7  own  240%  PG: Luka Doncic | SG: Jalen Green | SF: Pelle Larsson | PF: Aday Mara | C: Isaiah Hartenstein | G: Davion Mitchell | F: OG Anunoby | UTIL: Sandro Mamukelashvili
+#10  $49900  mean  253.1  p90  295.3  p98  327.0  own  239%  PG: Luka Doncic | SG: Landry Shamet | SF: Mikal Bridges | PF: Miles Bridges | C: Bam Adebayo | G: Davion Mitchell | F: Alex Caruso | UTIL: Sandro Mamukelashvili
+#11  $50000  mean  250.2  p90  295.5  p98  332.7  own  196%  PG: Davion Mitchell | SG: Josh Hart | SF: Mikal Bridges | PF: OG Anunoby | C: Karl-Anthony Towns | G: Landry Shamet | F: Alex Caruso | UTIL: Bam Adebayo
+#12  $49900  mean  249.3  p90  294.6  p98  327.6  own  205%  PG: Jalen Brunson | SG: Josh Hart | SF: Mikal Bridges | PF: OG Anunoby | C: Bam Adebayo | G: Davion Mitchell | F: Bobby Portis | UTIL: Isaiah Hartenstein
+#13  $50000  mean  248.3  p90  293.3  p98  329.4  own  179%  PG: Jalen Brunson | SG: Landry Shamet | SF: Alex Caruso | PF: OG Anunoby | C: Karl-Anthony Towns | G: Davion Mitchell | F: Pelle Larsson | UTIL: Isaiah Hartenstein
+#14  $49900  mean  246.4  p90  291.5  p98  343.4  own  180%  PG: Jalen Brunson | SG: Landry Shamet | SF: Mikal Bridges | PF: Miles Bridges | C: Karl-Anthony Towns | G: Bennedict Mathurin | F: OG Anunoby | UTIL: Isaiah Hartenstein
+#15  $50000  mean  240.8  p90  284.9  p98  323.2  own  138%  PG: Jalen Brunson | SG: Josh Hart | SF: Pelle Larsson | PF: Aday Mara | C: Karl-Anthony Towns | G: Klay Thompson | F: OG Anunoby | UTIL: Khaman Maluach
+#16  $50000  mean  239.4  p90  281.5  p98  317.2  own  130%  PG: Jalen Brunson | SG: Josh Hart | SF: Pelle Larsson | PF: Miles Bridges | C: Karl-Anthony Towns | G: Klay Thompson | F: Bobby Portis | UTIL: Walker Kessler
+#17  $50000  mean  239.5  p90  281.8  p98  312.8  own  132%  PG: Jalen Brunson | SG: Josh Hart | SF: Pelle Larsson | PF: Giannis Antetokounmpo | C: Karl-Anthony Towns | G: Bennedict Mathurin | F: Bobby Portis | UTIL: Khaman Maluach
+#18  $49900  mean  238.2  p90  280.9  p98  313.1  own  125%  PG: Jalen Brunson | SG: Jared McCain | SF: Pelle Larsson | PF: Miles Bridges | C: Karl-Anthony Towns | G: Collin Sexton | F: Aday Mara | UTIL: Khaman Maluach
+#19  $49900  mean  235.8  p90  276.7  p98  307.3  own  120%  PG: Shai Gilgeous-Alexander | SG: Jared McCain | SF: Jake LaRavia | PF: Miles Bridges | C: Walker Kessler | G: Josh Hart | F: Aday Mara | UTIL: Bobby Portis
+#20  $50000  mean  235.1  p90  274.8  p98  303.2  own  120%  PG: Jared McCain | SG: Klay Thompson | SF: Josh Hart | PF: Giannis Antetokounmpo | C: Walker Kessler | G: Collin Sexton | F: Miles Bridges | UTIL: Khaman Maluach
+
+--- stderr ---
+GUARD (build): ok - 0 block, 0 quarantined, 0 flags
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-31/builds/20261231T200109Z_DKSalaries_NBA_2026-12-31 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-31/builds/20261231T200109Z_DKSalaries_NBA_2026-12-31)
+28 DK players without a projection (treated as 0): Zion Williamson, Chet Holmgren, Dillon Brooks, Miles McBride, Jaylin Williams, Andre Drummond, Ajay Mitchell, Mohamed Diawara, Koa Peat, Duop Reath, Pat Spencer, Kevon Looney ...
+game lines: 105 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-31/lines.csv
+NBA live: 80 candidates from 80 solves (pool 76)
+NBA live: 20 lineups (11 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2026-12-31/lineups.csv

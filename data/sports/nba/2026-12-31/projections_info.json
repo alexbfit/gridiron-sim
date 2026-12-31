@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-31",
+ "games": 3,
+ "sources": [
+  "odds api 3 games / 18 credits (35 players)",
+  "kalshi (40 players)"
+ ],
+ "odds_api": {
+  "events": 3,
+  "credits": 18,
+  "remaining": "2798",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (337 players available)",
+ "players": 77,
+ "full": 0,
+ "partial": 42,
+ "fallback": 35,
+ "dk_rows": 105,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Zion Williamson"
+ ],
+ "with_minutes": 77,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 0
+ },
+ "dd_check": {
+  "n": 26,
+  "mean_abs_diff": 0.023
+ }
+}
