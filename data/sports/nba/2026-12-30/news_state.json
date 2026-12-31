@@ -30,7 +30,7 @@
 "name": "Devin Booker",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563265": {
 "name": "Jalen Brunson",
@@ -42,7 +42,7 @@
 "name": "Tyrese Maxey",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563271": {
 "name": "Trae Young",
@@ -90,7 +90,7 @@
 "name": "Jaylen Brown",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563300": {
 "name": "Keyonte George",
@@ -144,7 +144,7 @@
 "name": "VJ Edgecombe",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563334": {
 "name": "Michael Porter Jr.",
@@ -168,7 +168,7 @@
 "name": "Miles Bridges",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563348": {
 "name": "Darryn Peterson",
@@ -240,7 +240,7 @@
 "name": "Dejounte Murray",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563387": {
 "name": "Payton Pritchard",
@@ -378,7 +378,7 @@
 "name": "Khaman Maluach",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563462": {
 "name": "Bilal Coulibaly",
@@ -450,7 +450,7 @@
 "name": "Adem Bona",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563513": {
 "name": "Bub Carrington",
@@ -474,7 +474,7 @@
 "name": "Dominick Barlow",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563526": {
 "name": "Deandre Ayton",
@@ -498,7 +498,7 @@
 "name": "Ryan Dunn",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563540": {
 "name": "Oso Ighodaro",
@@ -1059,6 +1059,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-30T20:31:32.281058-05:00",
+"checked": "2026-12-30T20:41:07.741237-05:00",
 "source": "dk"
 }
