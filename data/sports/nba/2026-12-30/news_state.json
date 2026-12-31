@@ -209,7 +209,7 @@
 "45563369": {
 "name": "Jalen Smith",
 "team": "CHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563371": {
@@ -959,7 +959,7 @@
 "45563787": {
 "name": "Devin Carter",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563790": {
@@ -1059,6 +1059,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-30T22:21:02.146048-05:00",
+"checked": "2026-12-30T22:31:04.345067-05:00",
 "source": "dk"
 }
