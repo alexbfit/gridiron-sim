@@ -244,3 +244,13 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-31T20:30Z,nba_lineups,0022600481,MIN,Jaden McDaniels,1630183,Confirmed,Active,0,2026-12-31T15:07:00
 2026-12-31T20:30Z,nba_lineups,0022600481,MIN,Ayo Dosunmu,1630245,Confirmed,Active,0,2026-12-31T15:07:00
 2026-12-31T20:30Z,nba_lineups,0022600481,MIN,Cody Williams,1642262,Confirmed,Active,0,2026-12-31T15:07:00
+2026-12-31T20:40Z,nba_lineups,0022600481,DEN,Kris Dunn,1627739,Confirmed,Active,1,2026-12-31T15:32:00
+2026-12-31T20:40Z,nba_lineups,0022600481,DEN,Christian Braun,1631128,Confirmed,Active,1,2026-12-31T15:32:00
+2026-12-31T20:40Z,nba_lineups,0022600481,DEN,Jamal Murray,1627750,Confirmed,Active,1,2026-12-31T15:32:00
+2026-12-31T20:40Z,nba_lineups,0022600481,DEN,Cameron Johnson,1629661,Confirmed,Active,1,2026-12-31T15:32:00
+2026-12-31T20:40Z,nba_lineups,0022600481,DEN,Nikola Jokić,203999,Confirmed,Active,1,2026-12-31T15:32:00
+2026-12-31T20:40Z,nba_lineups,0022600481,MIN,Ayo Dosunmu,1630245,Confirmed,Active,1,2026-12-31T15:32:00
+2026-12-31T20:40Z,nba_lineups,0022600481,MIN,Jaden McDaniels,1630183,Confirmed,Active,1,2026-12-31T15:32:00
+2026-12-31T20:40Z,nba_lineups,0022600481,MIN,LaMelo Ball,1630163,Confirmed,Active,1,2026-12-31T15:32:00
+2026-12-31T20:40Z,nba_lineups,0022600481,MIN,Cody Williams,1642262,Confirmed,Active,1,2026-12-31T15:32:00
+2026-12-31T20:40Z,nba_lineups,0022600481,MIN,Rudy Gobert,203497,Confirmed,Active,1,2026-12-31T15:32:00
