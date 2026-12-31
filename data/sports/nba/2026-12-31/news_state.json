@@ -41,7 +41,7 @@
 "45569422": {
 "name": "Jalen Brunson",
 "team": "NYK",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45569425": {
@@ -119,7 +119,7 @@
 "45569464": {
 "name": "OG Anunoby",
 "team": "NYK",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45569467": {
@@ -239,7 +239,7 @@
 "45569538": {
 "name": "Landry Shamet",
 "team": "NYK",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45569543": {
@@ -633,6 +633,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-31T15:01:17.590074-05:00",
+"checked": "2026-12-31T15:11:18.615544-05:00",
 "source": "dk"
 }
