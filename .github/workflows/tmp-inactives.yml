@@ -1,0 +1,30 @@
+name: tmp-inactives
+# Branch-only: print ESPN's game-day roster for one game (public feed jobs/inactives.py already uses). Not for merge.
+on:
+  push:
+    branches: [claude/project-thread-ry5pnx]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          python3 - <<'P'
+          import json, urllib.request
+          g=lambda u: json.load(urllib.request.urlopen(u,timeout=30))
+          B="https://site.api.espn.com/apis/site/v2/sports/football/nfl/"
+          for e in g(B+"scoreboard?dates=20261231")["events"]:
+              print("ZZ", e["id"], e["name"], e["status"]["type"]["name"])
+              s=g(B+"summary?event="+e["id"])
+              for t in s.get("injuries",[]):
+                  for i in t.get("injuries",[]):
+                      a=i["athlete"]; print("ZZ INJ", t["team"].get("abbreviation"), a.get("displayName"), (a.get("position") or {}).get("abbreviation"), i.get("status"), i.get("date"))
+              for c in e["competitions"][0]["competitors"]:
+                  tid=c["team"]["id"]
+                  try:
+                      r=g(f"https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{e['id']}/competitions/{e['id']}/competitors/{tid}/roster")
+                      for x in r["entries"]: print("ZZ ROS", c["team"]["abbreviation"], x.get("displayName") or x.get("playerId"), "active", x.get("active"), "valid", x.get("valid"), "dnp", x.get("didNotPlay"), x.get("reason"))
+                  except Exception as ex: print("ZZ roster", tid, ex)
+          P
