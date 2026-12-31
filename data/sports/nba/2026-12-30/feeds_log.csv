@@ -342,3 +342,25 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-31T01:11Z,nba_lineups,0022600475,UTA,Chucky Hepburn,1642935,Confirmed,Inactive,0,2026-12-30T20:04:00
 2026-12-31T01:11Z,nba_lineups,0022600475,UTA,Jonas Aidoo,1643265,Confirmed,Inactive,0,2026-12-30T20:04:00
 2026-12-31T01:11Z,nba_lineups,0022600475,UTA,Darryn Peterson,1643408,Confirmed,Inactive,0,2026-12-30T20:04:00
+2026-12-31T01:21Z,nba_lineups,0022600474,PHI,VJ Edgecombe,1642845,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHI,Jaylen Brown,1627759,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHI,Tyrese Maxey,1630178,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHI,Dominick Barlow,1631230,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHI,Adem Bona,1641737,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHI,Rayan Rupert,1641712,Confirmed,Inactive,0,2026-12-30T20:13:00
+2026-12-31T01:21Z,nba_lineups,0022600474,PHX,Devin Booker,1626164,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHX,Ryan Dunn,1642346,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHX,Dejounte Murray,1627749,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHX,Miles Bridges,1628970,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHX,Khaman Maluach,1642863,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600474,PHX,Duop Reath,1641871,Confirmed,Inactive,0,2026-12-30T20:13:00
+2026-12-31T01:21Z,nba_lineups,0022600475,NYK,Josh Hart,1628404,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600475,NYK,Mikal Bridges,1628969,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600475,NYK,Jalen Brunson,1628973,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600475,NYK,OG Anunoby,1628384,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600475,NYK,Karl-Anthony Towns,1626157,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600475,UTA,Svi Mykhailiuk,1629004,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600475,UTA,Ace Bailey,1642846,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600475,UTA,Keyonte George,1641718,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600475,UTA,Lauri Markkanen,1628374,Expected,Active,1,2026-12-30T20:18:13
+2026-12-31T01:21Z,nba_lineups,0022600475,UTA,Jaren Jackson Jr.,1628991,Expected,Active,1,2026-12-30T20:18:13
