@@ -11,7 +11,7 @@
 "45563253": {
 "name": "Scottie Barnes",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563257": {
@@ -71,13 +71,13 @@
 "45563285": {
 "name": "Kawhi Leonard",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563288": {
 "name": "Immanuel Quickley",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563291": {
@@ -113,7 +113,7 @@
 "45563310": {
 "name": "Kyshawn George",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563315": {
@@ -323,7 +323,7 @@
 "45563429": {
 "name": "Draymond Green",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563433": {
@@ -527,7 +527,7 @@
 "45563554": {
 "name": "Will Riley",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563558": {
@@ -545,7 +545,7 @@
 "45563563": {
 "name": "Tristan Vukcevic",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563565": {
@@ -833,7 +833,7 @@
 "45563722": {
 "name": "Trayce Jackson-Davis",
 "team": "TOR",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563724": {
@@ -941,7 +941,7 @@
 "45563779": {
 "name": "Felix Okpara",
 "team": "WAS",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45563781": {
@@ -953,7 +953,7 @@
 "45563784": {
 "name": "Justin Champagnie",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563787": {
@@ -1037,19 +1037,19 @@
 "45563821": {
 "name": "Jamir Watkins",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563824": {
 "name": "Kristaps Porzingis",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563826": {
 "name": "Moses Moody",
 "team": "WAS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563829": {
@@ -1059,6 +1059,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-30T22:11:01.518069-05:00",
+"checked": "2026-12-30T22:21:02.146048-05:00",
 "source": "dk"
 }
