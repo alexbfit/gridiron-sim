@@ -837,3 +837,16 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
     - lineup 14 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
     - lineup 15 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+- 02:44 AM Joel Embiid (PHI) status: 'OUT' -> ''
+- 02:44 AM LeBron James (PHI) status: 'OUT' -> ''
+- 02:44 AM Darryn Peterson (UTA) status: 'OUT' -> ''
+- 02:44 AM Dillon Brooks (PHX) status: 'OUT' -> ''
+- 02:44 AM Jusuf Nurkic (UTA) status: 'OUT' -> ''
+- 02:44 AM Jaxson Hayes (UTA) status: 'OUT' -> ''
+- 02:44 AM Miles McBride (NYK) status: 'OUT' -> ''
+- 02:44 AM Josh Green (UTA) status: 'OUT' -> ''
+- 02:44 AM Mohamed Diawara (NYK) status: 'OUT' -> ''
+- 02:44 AM Koa Peat (PHX) status: 'OUT' -> ''
+- 02:44 AM Tyler Nickel (NYK) status: 'Q' -> ''
+- 02:44 AM Mark Williams (PHX) status: 'OUT' -> ''
+- 02:44 AM Ariel Hukporti (PHI) status: 'OUT' -> ''

@@ -59,7 +59,7 @@
 "45563279": {
 "name": "Joel Embiid",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563281": {
@@ -83,7 +83,7 @@
 "45563291": {
 "name": "LeBron James",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563295": {
@@ -173,7 +173,7 @@
 "45563348": {
 "name": "Darryn Peterson",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563351": {
@@ -233,7 +233,7 @@
 "45563380": {
 "name": "Dillon Brooks",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563384": {
@@ -287,7 +287,7 @@
 "45563409": {
 "name": "Jusuf Nurkic",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563411": {
@@ -365,7 +365,7 @@
 "45563454": {
 "name": "Jaxson Hayes",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563456": {
@@ -407,7 +407,7 @@
 "45563480": {
 "name": "Miles McBride",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563484": {
@@ -785,7 +785,7 @@
 "45563694": {
 "name": "Josh Green",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563699": {
@@ -821,7 +821,7 @@
 "45563715": {
 "name": "Mohamed Diawara",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563718": {
@@ -839,7 +839,7 @@
 "45563724": {
 "name": "Koa Peat",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563728": {
@@ -947,7 +947,7 @@
 "45563781": {
 "name": "Tyler Nickel",
 "team": "NYK",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45563784": {
@@ -1025,7 +1025,7 @@
 "45563817": {
 "name": "Mark Williams",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45563819": {
@@ -1055,10 +1055,10 @@
 "45563829": {
 "name": "Ariel Hukporti",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 }
 },
-"checked": "2026-12-30T23:21:34.096137-05:00",
+"checked": "2026-12-31T02:44:16.691762-05:00",
 "source": "dk"
 }
