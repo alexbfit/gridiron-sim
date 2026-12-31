@@ -564,3 +564,28 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
     - lineup 14 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
     - lineup 15 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+- 08:51 PM Karl-Anthony Towns (NYK) starting: '' -> 'Starter'
+- 08:51 PM Jalen Brunson (NYK) starting: '' -> 'Starter'
+- 08:51 PM Keyonte George (UTA) starting: '' -> 'Starter'
+- 08:51 PM Lauri Markkanen (UTA) starting: '' -> 'Starter'
+- 08:51 PM Josh Hart (NYK) starting: '' -> 'Starter'
+- 08:51 PM OG Anunoby (NYK) starting: '' -> 'Starter'
+- 08:51 PM Mikal Bridges (NYK) starting: '' -> 'Starter'
+- 08:51 PM Ace Bailey (UTA) starting: '' -> 'Starter'
+- 08:51 PM Jaren Jackson Jr. (UTA) starting: '' -> 'Starter'
+- 08:51 PM Svi Mykhailiuk (UTA) starting: '' -> 'Starter'
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 2 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 3 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 4 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 4 C: Joel Embiid -> Collin Murray-Boyles ($7200, proj 35.8)
+    - lineup 5 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 6 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+    - lineup 7 PF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 7 C: Joel Embiid -> Collin Murray-Boyles ($7200, proj 35.8)
+    - lineup 8 PF: LeBron James -> Zion Williamson ($7100, proj 38.1)
+    - lineup 9 C: Joel Embiid -> Jakob Poeltl ($5400, proj 29.9)
+    - lineup 13 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+    - lineup 14 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
+    - lineup 15 C: Joel Embiid -> Alexandre Sarr ($5800, proj 31.6)
