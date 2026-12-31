@@ -405,3 +405,38 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2026-12-31T01:41Z,nba_lineups,0022600475,UTA,Lauri Markkanen,1628374,Confirmed,Active,1,2026-12-30T20:34:00
 2026-12-31T01:41Z,nba_lineups,0022600475,UTA,Jaren Jackson Jr.,1628991,Confirmed,Active,1,2026-12-30T20:34:00
 2026-12-31T01:51Z,nba_lineups,0022600476,HOU,Reed Sheppard,1642263,Expected,Active,1,2026-12-30T20:48:15
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Steven Adams,203500,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Marcus Smart,203935,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Clint Capela,203991,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Bogdan Bogdanović,203992,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Jae'Sean Tate,1630256,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Alperen Sengun,1630578,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Jabari Smith Jr.,1631095,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Tari Eason,1631106,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Oscar Tshiebwe,1631131,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Amen Thompson,1641708,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Reed Sheppard,1642263,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Isaiah Crawford,1642384,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Bruce Thornton,1643570,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Quadir Copeland,1643595,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Kevin Durant,201142,Confirmed,Inactive,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Fred VanVleet,1627832,Confirmed,Inactive,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,HOU,Julian Phillips,1641763,Confirmed,Inactive,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Al Horford,201143,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Georges Niang,1627777,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Gary Payton II,1627780,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Charles Bassey,1629646,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Brandon Williams,1630314,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Gui Santos,1630611,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Brandin Podziemski,1641764,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Malevy Leons,1642502,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Yaxel Lendeborg,1642865,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Will Richard,1642954,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,LJ Cryer,1643018,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Graham Ike,1643633,Confirmed,Active,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Stephen Curry,201939,Confirmed,Inactive,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Jimmy Butler III,202710,Confirmed,Inactive,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Draymond Green,203110,Confirmed,Inactive,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Kristaps Porziņģis,204001,Confirmed,Inactive,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,De'Anthony Melton,1629001,Confirmed,Inactive,0,2026-12-30T21:08:00
+2026-12-31T02:11Z,nba_lineups,0022600476,GSW,Moses Moody,1630541,Confirmed,Inactive,0,2026-12-30T21:08:00
