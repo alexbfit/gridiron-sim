@@ -423,3 +423,28 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 13 C: Joel Embiid -> Paul Reed ($5100, proj 28.6)
     - lineup 14 C: Joel Embiid -> Paul Reed ($5100, proj 28.6)
     - lineup 15 C: Joel Embiid -> Paul Reed ($5100, proj 28.6)
+- 07:41 PM Jayson Tatum (BOS) starting: '' -> 'Starter'
+- 07:41 PM Josh Giddey (CHI) starting: '' -> 'Starter'
+- 07:41 PM Paul George (BOS) starting: '' -> 'Starter'
+- 07:41 PM Norman Powell (CHI) starting: '' -> 'Starter'
+- 07:41 PM Derrick White (BOS) starting: '' -> 'Starter'
+- 07:41 PM Matas Buzelis (CHI) starting: '' -> 'Starter'
+- 07:41 PM Neemias Queta (BOS) starting: '' -> 'Starter'
+- 07:41 PM Nic Claxton (CHI) starting: '' -> 'Starter'
+- 07:41 PM Isaac Okoro (CHI) starting: '' -> 'Starter'
+- 07:41 PM Jordan Walsh (BOS) starting: '' -> 'Starter'
+  - lineups holding an Out player: 12 of 20
+    - lineup 1 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 2 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 3 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 4 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 4 C: Joel Embiid -> Paul Reed ($5100, proj 28.6)
+    - lineup 5 SF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 6 C: Joel Embiid -> Neemias Queta ($5500, proj 28.2)
+    - lineup 7 PF: LeBron James -> Ausar Thompson ($7400, proj 36.6)
+    - lineup 7 C: Joel Embiid -> Neemias Queta ($5500, proj 28.2)
+    - lineup 8 PF: LeBron James -> Zion Williamson ($7100, proj 38.1)
+    - lineup 9 C: Joel Embiid -> Paul Reed ($5100, proj 28.6)
+    - lineup 13 C: Joel Embiid -> Paul Reed ($5100, proj 28.6)
+    - lineup 14 C: Joel Embiid -> Paul Reed ($5100, proj 28.6)
+    - lineup 15 C: Joel Embiid -> Paul Reed ($5100, proj 28.6)

@@ -6,7 +6,7 @@
 "name": "Jayson Tatum",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563253": {
 "name": "Scottie Barnes",
@@ -108,7 +108,7 @@
 "name": "Josh Giddey",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563310": {
 "name": "Kyshawn George",
@@ -132,7 +132,7 @@
 "name": "Paul George",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563326": {
 "name": "Lauri Markkanen",
@@ -162,7 +162,7 @@
 "name": "Norman Powell",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563345": {
 "name": "Miles Bridges",
@@ -180,13 +180,13 @@
 "name": "Derrick White",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563354": {
 "name": "Matas Buzelis",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563357": {
 "name": "Josh Hart",
@@ -270,7 +270,7 @@
 "name": "Neemias Queta",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563402": {
 "name": "Isaiah Joe",
@@ -330,7 +330,7 @@
 "name": "Nic Claxton",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563435": {
 "name": "Buddy Hield",
@@ -420,7 +420,7 @@
 "name": "Isaac Okoro",
 "team": "CHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563493": {
 "name": "Andre Drummond",
@@ -564,7 +564,7 @@
 "name": "Jordan Walsh",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45563575": {
 "name": "James Wiseman",
@@ -1059,6 +1059,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-30T19:31:23.297113-05:00",
+"checked": "2026-12-30T19:41:02.482447-05:00",
 "source": "dk"
 }
