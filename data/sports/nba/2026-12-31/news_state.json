@@ -12,13 +12,13 @@
 "name": "Giannis Antetokounmpo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569410": {
 "name": "Shai Gilgeous-Alexander",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569413": {
 "name": "Karl-Anthony Towns",
@@ -48,7 +48,7 @@
 "name": "Bam Adebayo",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569427": {
 "name": "Zion Williamson",
@@ -78,7 +78,7 @@
 "name": "Isaiah Hartenstein",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569440": {
 "name": "Jeremiah Fears",
@@ -90,19 +90,19 @@
 "name": "Aday Mara",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569447": {
 "name": "Davion Mitchell",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569450": {
 "name": "Jared McCain",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569459": {
 "name": "Josh Hart",
@@ -168,7 +168,7 @@
 "name": "Alex Caruso",
 "team": "OKC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569497": {
 "name": "Derik Queen",
@@ -180,7 +180,7 @@
 "name": "Klay Thompson",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569506": {
 "name": "Kenrich Williams",
@@ -264,7 +264,7 @@
 "name": "Myron Gardner",
 "team": "MIA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569556": {
 "name": "Ryan Dunn",
@@ -633,6 +633,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-31T19:31:20.477411-05:00",
+"checked": "2026-12-31T19:41:11.686151-05:00",
 "source": "dk"
 }
