@@ -1,0 +1,22 @@
+{
+ "kind": "props",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "vs_last10",
+   "msg": "Naji Marshall projected 30.5 vs last-10 DK avg 17.1 (props_partial)"
+  }
+ ],
+ "info": [
+  {
+   "code": "no_props_out",
+   "msg": "Cooper Flagg ($12000, DAL) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  },
+  {
+   "code": "no_props_out",
+   "msg": "Daniel Gafford ($6500, DAL) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0"
+  }
+ ]
+}

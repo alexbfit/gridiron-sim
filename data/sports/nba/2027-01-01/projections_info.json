@@ -1,0 +1,40 @@
+{
+ "date": "2027-01-01",
+ "games": 5,
+ "sources": [
+  "odds api 5 games / 30 credits (62 players)",
+  "kalshi (57 players)"
+ ],
+ "odds_api": {
+  "events": 5,
+  "credits": 30,
+  "remaining": "17981",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (345 players available)",
+ "players": 122,
+ "full": 0,
+ "partial": 64,
+ "fallback": 58,
+ "dk_rows": 174,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Cooper Flagg",
+  "Jayson Tatum",
+  "Darius Garland",
+  "Daniel Gafford",
+  "Ace Bailey",
+  "Max Strus"
+ ],
+ "with_minutes": 122,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 1
+ },
+ "dd_check": {
+  "n": 48,
+  "mean_abs_diff": 0.023
+ }
+}
