@@ -205,3 +205,23 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2027-01-01T23:41Z,nba_lineups,0022600488,TOR,Trayce Jackson-Davis,1631218,Confirmed,Inactive,0,2027-01-01T18:32:00
 2027-01-01T23:41Z,nba_lineups,0022600488,TOR,Tyreke Key,1642615,Confirmed,Inactive,0,2027-01-01T18:32:00
 2027-01-01T23:41Z,nba_lineups,0022600489,PHI,Dominick Barlow,1631230,Expected,Active,1,2027-01-01T18:36:36
+2027-01-01T23:50Z,nba_lineups,0022600487,ORL,Desmond Bane,1630217,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600487,ORL,Tristan da Silva,1641783,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600487,ORL,Jalen Suggs,1630591,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600487,ORL,Wendell Carter Jr.,1628976,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600487,ORL,Nikola Vučević,202696,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600487,DET,Isaiah Joe,1630198,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600487,DET,Duncan Robinson,1629130,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600487,DET,Daniss Jenkins,1642450,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600487,DET,Ausar Thompson,1641709,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600487,DET,Jalen Duren,1631105,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,LAC,Brandon Ingram,1627742,Confirmed,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,LAC,Aaron Gordon,203932,Confirmed,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,LAC,Keaton Wagler,1643413,Confirmed,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,LAC,Isaiah Jackson,1630543,Confirmed,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,LAC,Brook Lopez,201572,Confirmed,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,TOR,Ja'Kobe Walter,1642266,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,TOR,RJ Barrett,1629628,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,TOR,Immanuel Quickley,1630193,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,TOR,Allen Graves,1643512,Expected,Active,1,2027-01-01T18:46:36
+2027-01-01T23:50Z,nba_lineups,0022600488,TOR,Collin Murray-Boyles,1642867,Expected,Active,1,2027-01-01T18:46:36
