@@ -502,3 +502,23 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 16 UTIL: Walker Kessler -> Jeremiah Fears ($6500, proj 34.8)
     - lineup 19 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
     - lineup 20 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
+  - lineups holding an Out player: 15 of 20
+    - lineup 1 SF: Michael Porter Jr. -> game already locked
+    - lineup 3 PF: OG Anunoby -> Ryan Dunn ($3700, proj 15.0)
+    - lineup 4 G: Landry Shamet -> Jose Alvarado ($3800, proj 14.5)
+    - lineup 5 C: Walker Kessler -> game already locked
+    - lineup 5 UTIL: Landry Shamet -> Ryan Dunn ($3700, proj 15.0)
+    - lineup 6 SF: Landry Shamet -> Ryan Dunn ($3700, proj 15.0)
+    - lineup 9 F: OG Anunoby -> Mikal Bridges ($5500, proj 27.6)
+    - lineup 10 SG: Landry Shamet -> Luke Kennard ($3300, proj 9.9)
+    - lineup 11 PF: OG Anunoby -> Ryan Dunn ($3700, proj 15.0)
+    - lineup 11 G: Landry Shamet -> Jose Alvarado ($3800, proj 14.5)
+    - lineup 12 PF: OG Anunoby -> Ryan Dunn ($3700, proj 15.0)
+    - lineup 13 SG: Landry Shamet -> Luke Kennard ($3300, proj 9.9)
+    - lineup 13 PF: OG Anunoby -> Ryan Dunn ($3700, proj 15.0)
+    - lineup 14 SG: Landry Shamet -> Luke Kennard ($3300, proj 9.9)
+    - lineup 14 F: OG Anunoby -> Josh Hart ($6100, proj 28.8)
+    - lineup 15 F: OG Anunoby -> Mikal Bridges ($5500, proj 27.6)
+    - lineup 16 UTIL: Walker Kessler -> game already locked
+    - lineup 19 C: Walker Kessler -> game already locked
+    - lineup 20 C: Walker Kessler -> game already locked

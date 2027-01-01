@@ -1,20 +1,20 @@
 lineup,slot,out,into,into_id,salary,proj,note
-1,SF,Michael Porter Jr.,Josh Hart,45569459,6100,28.8,
-3,PF,OG Anunoby,Alex Caruso,45569493,4900,23.7,
-4,G,Landry Shamet,Collin Sexton,45569531,4000,17.0,
-5,C,Walker Kessler,Isaiah Hartenstein,45569438,6600,34.3,
-5,UTIL,Landry Shamet,Sandro Mamukelashvili,45569591,3400,19.4,
-6,SF,Landry Shamet,Pelle Larsson,45569535,4100,19.3,
+1,SF,Michael Porter Jr.,,,,,game already locked
+3,PF,OG Anunoby,Ryan Dunn,45569556,3700,15.0,
+4,G,Landry Shamet,Jose Alvarado,45569550,3800,14.5,
+5,C,Walker Kessler,,,,,game already locked
+5,UTIL,Landry Shamet,Ryan Dunn,45569556,3700,15.0,
+6,SF,Landry Shamet,Ryan Dunn,45569556,3700,15.0,
 9,F,OG Anunoby,Mikal Bridges,45569478,5500,27.6,
-10,SG,Landry Shamet,Collin Sexton,45569531,4000,17.0,
-11,PF,OG Anunoby,Derik Queen,45569497,4800,25.3,
-11,G,Landry Shamet,Collin Sexton,45569531,4000,17.0,
-12,PF,OG Anunoby,Derik Queen,45569497,4800,25.3,
-13,SG,Landry Shamet,Collin Sexton,45569531,4000,17.0,
-13,PF,OG Anunoby,Derik Queen,45569497,4800,25.3,
-14,SG,Landry Shamet,Collin Sexton,45569531,4000,17.0,
+10,SG,Landry Shamet,Luke Kennard,45569616,3300,9.9,
+11,PF,OG Anunoby,Ryan Dunn,45569556,3700,15.0,
+11,G,Landry Shamet,Jose Alvarado,45569550,3800,14.5,
+12,PF,OG Anunoby,Ryan Dunn,45569556,3700,15.0,
+13,SG,Landry Shamet,Luke Kennard,45569616,3300,9.9,
+13,PF,OG Anunoby,Ryan Dunn,45569556,3700,15.0,
+14,SG,Landry Shamet,Luke Kennard,45569616,3300,9.9,
 14,F,OG Anunoby,Josh Hart,45569459,6100,28.8,
 15,F,OG Anunoby,Mikal Bridges,45569478,5500,27.6,
-16,UTIL,Walker Kessler,Jeremiah Fears,45569440,6500,34.8,
-19,C,Walker Kessler,Isaiah Hartenstein,45569438,6600,34.3,
-20,C,Walker Kessler,Isaiah Hartenstein,45569438,6600,34.3,
+16,UTIL,Walker Kessler,,,,,game already locked
+19,C,Walker Kessler,,,,,game already locked
+20,C,Walker Kessler,,,,,game already locked
