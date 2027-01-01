@@ -131,7 +131,7 @@
 "45569481": {
 "name": "Dejounte Murray",
 "team": "PHX",
-"status": "",
+"status": "Q",
 "starting": ""
 },
 "45569470": {
@@ -287,7 +287,7 @@
 "45569565": {
 "name": "Herbert Jones",
 "team": "NOP",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45569568": {
@@ -633,6 +633,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-31T19:20:58.305435-05:00",
+"checked": "2026-12-31T19:31:20.477411-05:00",
 "source": "dk"
 }
