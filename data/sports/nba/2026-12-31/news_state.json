@@ -36,7 +36,7 @@
 "name": "Devin Booker",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569422": {
 "name": "Jalen Brunson",
@@ -72,7 +72,7 @@
 "name": "Miles Bridges",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569438": {
 "name": "Isaiah Hartenstein",
@@ -162,7 +162,7 @@
 "name": "Collin Gillespie",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569493": {
 "name": "Alex Caruso",
@@ -204,7 +204,7 @@
 "name": "Khaman Maluach",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569525": {
 "name": "Miles McBride",
@@ -270,7 +270,7 @@
 "name": "Ryan Dunn",
 "team": "PHX",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569560": {
 "name": "Matisse Thybulle",
@@ -633,6 +633,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-31T20:31:27.748407-05:00",
+"checked": "2026-12-31T20:41:06.020893-05:00",
 "source": "dk"
 }
