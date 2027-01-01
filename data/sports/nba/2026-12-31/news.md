@@ -940,3 +940,13 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 14 SG: Landry Shamet -> Collin Sexton ($4000, proj 17.0)
     - lineup 14 F: OG Anunoby -> Josh Hart ($6100, proj 28.8)
     - lineup 15 F: OG Anunoby -> Mikal Bridges ($5500, proj 27.6)
+- 03:33 AM OG Anunoby (NYK) status: 'OUT' -> ''
+- 03:33 AM Dejounte Murray (PHX) status: 'OUT' -> ''
+- 03:33 AM Dillon Brooks (PHX) status: 'OUT' -> ''
+- 03:33 AM Miles McBride (NYK) status: 'OUT' -> ''
+- 03:33 AM Landry Shamet (NYK) status: 'OUT' -> ''
+- 03:33 AM Mohamed Diawara (NYK) status: 'OUT' -> ''
+- 03:33 AM Jordan Clarkson (NYK) status: 'OUT' -> ''
+- 03:33 AM Koa Peat (PHX) status: 'OUT' -> ''
+- 03:33 AM Tyler Nickel (NYK) status: 'Q' -> ''
+- 03:33 AM Mark Williams (PHX) status: 'OUT' -> ''

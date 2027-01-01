@@ -119,7 +119,7 @@
 "45569464": {
 "name": "OG Anunoby",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569467": {
@@ -131,13 +131,13 @@
 "45569481": {
 "name": "Dejounte Murray",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569470": {
 "name": "Dillon Brooks",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569474": {
@@ -209,7 +209,7 @@
 "45569525": {
 "name": "Miles McBride",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569529": {
@@ -239,7 +239,7 @@
 "45569538": {
 "name": "Landry Shamet",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569543": {
@@ -461,7 +461,7 @@
 "45569670": {
 "name": "Mohamed Diawara",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569673": {
@@ -479,7 +479,7 @@
 "45569680": {
 "name": "Jordan Clarkson",
 "team": "NYK",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569685": {
@@ -491,7 +491,7 @@
 "45569690": {
 "name": "Koa Peat",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569694": {
@@ -557,7 +557,7 @@
 "45569722": {
 "name": "Tyler Nickel",
 "team": "NYK",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45569725": {
@@ -611,7 +611,7 @@
 "45569747": {
 "name": "Mark Williams",
 "team": "PHX",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569749": {
@@ -633,6 +633,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-31T23:20:51.571842-05:00",
+"checked": "2027-01-01T03:33:09.103597-05:00",
 "source": "dk"
 }
