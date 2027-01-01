@@ -83,7 +83,7 @@
 "45579258": {
 "name": "Immanuel Quickley",
 "team": "TOR",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45579261": {
@@ -227,7 +227,7 @@
 "45579344": {
 "name": "Jakob Poeltl",
 "team": "TOR",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45579346": {
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T17:50:52.594971-05:00",
+"checked": "2027-01-01T18:01:05.852642-05:00",
 "source": "dk"
 }
