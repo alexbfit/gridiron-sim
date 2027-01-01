@@ -173,7 +173,7 @@
 "45579312": {
 "name": "VJ Edgecombe",
 "team": "PHI",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45579316": {
@@ -575,7 +575,7 @@
 "45579549": {
 "name": "Kentavious Caldwell-Pope",
 "team": "PHI",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45579554": {
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T18:31:09.847560-05:00",
+"checked": "2027-01-01T18:41:11.150783-05:00",
 "source": "dk"
 }
