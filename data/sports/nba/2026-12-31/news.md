@@ -653,3 +653,23 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 16 UTIL: Walker Kessler -> Jeremiah Fears ($6500, proj 34.8)
     - lineup 19 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
     - lineup 20 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
+  - lineups holding an Out player: 15 of 20
+    - lineup 1 SF: Michael Porter Jr. -> Alex Caruso ($4900, proj 23.7)
+    - lineup 3 PF: OG Anunoby -> game already locked
+    - lineup 4 G: Landry Shamet -> game already locked
+    - lineup 5 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
+    - lineup 5 UTIL: Landry Shamet -> game already locked
+    - lineup 6 SF: Landry Shamet -> game already locked
+    - lineup 9 F: OG Anunoby -> game already locked
+    - lineup 10 SG: Landry Shamet -> game already locked
+    - lineup 11 PF: OG Anunoby -> game already locked
+    - lineup 11 G: Landry Shamet -> game already locked
+    - lineup 12 PF: OG Anunoby -> game already locked
+    - lineup 13 SG: Landry Shamet -> game already locked
+    - lineup 13 PF: OG Anunoby -> game already locked
+    - lineup 14 SG: Landry Shamet -> game already locked
+    - lineup 14 F: OG Anunoby -> game already locked
+    - lineup 15 F: OG Anunoby -> game already locked
+    - lineup 16 UTIL: Walker Kessler -> Jeremiah Fears ($6500, proj 34.8)
+    - lineup 19 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
+    - lineup 20 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
