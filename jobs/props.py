@@ -381,6 +381,43 @@ def _canon(t) -> str:
     return norm_team_nfl(str(t or ""))
 
 
+# First names the sportsbooks and DraftKings spell differently for the same player (12/31: the books' "Matthew Hibner" was
+# DraftKings' "Matt Hibner", so his sportsbook lines were thrown away). Each set is one name.
+SAME_FIRST = [set(x.split()) for x in (
+    "matt matthew", "mike michael", "chris christopher", "josh joshua", "zach zachary zack zac", "cam cameron", "nick nicholas",
+    "will william", "rob robert bob bobby robbie", "ben benjamin", "dan daniel danny", "joe joseph joey", "tom thomas tommy",
+    "tony anthony", "alex alexander", "andy andrew drew", "greg gregory", "jeff jeffrey", "ken kenneth kenny", "jon jonathan",
+    "nate nathan nathaniel", "sam samuel", "tim timothy", "dave david", "jake jacob", "gabe gabriel", "pat patrick", "ty tyler",
+    "steve steven stephen", "ed eddie edward", "jim james jimmy", "rich richard ricky", "theo theodore", "mitch mitchell")]
+
+
+def same_player_name(a: str, b: str) -> bool:
+    """Two normalized names that differ only in how the first name is written ('matthew hibner', 'matt hibner')."""
+    x, y = a.split(), b.split()
+    return len(x) > 1 and len(y) > 1 and x[1:] == y[1:] and any(x[0] in g and y[0] in g for g in SAME_FIRST)
+
+
+def slate_names(names, idx: dict, teams: dict) -> dict:
+    """{props name: slate name} for names that are not on the slate as written. Used only when exactly one slate player
+    fits and the source's team (or the event's two teams) includes his, so a guess can never move a line to someone else."""
+    out = {}
+    for n in names:
+        t = teams.get(n)
+        if n in idx or not t:
+            continue
+        ok = {_canon(x) for x in ({t} if isinstance(t, str) else t)}
+        fits = [(k, c) for k, cs in idx.items() if same_player_name(n, k) for c in cs]
+        if len(fits) == 1 and _canon(fits[0][1]["team"]) in ok:
+            out[n] = fits[0][0]
+    taken = Counter(out.values())
+    return {n: k for n, k in out.items() if taken[k] == 1}
+
+
+def rename(d: dict, names: dict) -> dict:
+    """Keys of d renamed by names; a slate name that already has its own entry keeps it."""
+    return {**{names[n]: v for n, v in d.items() if n in names}, **{n: v for n, v in d.items() if n not in names}}
+
+
 def pick_candidate(name: str, cands: list[dict], book_teams=None, kal_team=None):
     """The one slate player a props line belongs to, or (None, reason).
 
@@ -458,6 +495,9 @@ def main():
     slate = slates[0]
     sal = fetch_all(client.table("slate_salaries").select("site_player_id,player_id,player_name,position,team,salary")
                     .eq("slate_id", slate["slate_id"]), order="site_player_id")
+    idx = defaultdict(list)
+    for s in sal:
+        idx[norm_name(s["player_name"])].append(s)
     slate_games = fetch_all(client.table("games").select("game_id,season,week,home_team,away_team,gameday,spread_line,total_line,roof,forecast_wind")
                             .in_("game_id", list(slate.get("game_ids") or [])), order="game_id")
     need = old_books = 0
@@ -534,12 +574,22 @@ def main():
                         break
                     print(f"  trying the sportsbook pull again in {wait}s")
                     time.sleep(wait)
+        book_teams = dict(getattr(from_api, "team_of", {}) or {})
+        alias = slate_names(props, idx, book_teams)          # before the Kalshi merge, so both sources meet under one name
+        if alias:
+            print("  matched by nickname: " + ", ".join(f"{n} -> {k}" for n, k in sorted(alias.items())))
+            props, book_teams = rename(props, alias), rename(book_teams, alias)
         odds_names = set(props)
         kal_names = set()
-        book_teams = dict(getattr(from_api, "team_of", {}) or {})
         if args.source in ("kalshi", "both"):
             props = merge_kalshi(props, games)
             kal_names = set(getattr(merge_kalshi, "last", set()))
+            kt = dict(getattr(merge_kalshi, "teams", {}) or {})
+            alias = slate_names(kal_names, idx, kt)           # a Kalshi-only spelling; if the books already filled the slate name, that one stays
+            if alias:
+                print("  matched by nickname (Kalshi): " + ", ".join(f"{n} -> {k}" for n, k in sorted(alias.items())))
+                kal_names = {alias.get(n, n) for n in kal_names if alias.get(n) not in props}
+                props, merge_kalshi.teams = rename(props, alias), rename(kt, alias)
         if not props:
             print("no props from any source")
             return 1 if args.ensure else 0
@@ -548,9 +598,6 @@ def main():
         odds_names, kal_names = set(props), set()
         book_teams = {}
 
-    idx = defaultdict(list)
-    for s in sal:
-        idx[norm_name(s["player_name"])].append(s)
     qb_ctx, qb_hist = {}, {}
     if not args.no_qb_gap:
         try:
