@@ -144,7 +144,7 @@
 "name": "Brandon Ingram",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579297": {
 "name": "Tyler Herro",
@@ -234,7 +234,7 @@
 "name": "Aaron Gordon",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579349": {
 "name": "Payton Pritchard",
@@ -294,7 +294,7 @@
 "name": "Keaton Wagler",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579385": {
 "name": "Tari Eason",
@@ -342,7 +342,7 @@
 "name": "Brook Lopez",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579408": {
 "name": "Zaccharie Risacher",
@@ -564,7 +564,7 @@
 "name": "Isaiah Jackson",
 "team": "LAC",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579545": {
 "name": "Dean Wade",
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T18:11:00.779594-05:00",
+"checked": "2027-01-01T18:20:55.555199-05:00",
 "source": "dk"
 }

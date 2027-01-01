@@ -162,3 +162,19 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
     - lineup 19 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
     - lineup 20 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
+- 06:20 PM Brandon Ingram (LAC) starting: '' -> 'Starter'
+- 06:20 PM Aaron Gordon (LAC) starting: '' -> 'Starter'
+- 06:20 PM Keaton Wagler (LAC) starting: '' -> 'Starter'
+- 06:20 PM Brook Lopez (LAC) starting: '' -> 'Starter'
+- 06:20 PM Isaiah Jackson (LAC) starting: '' -> 'Starter'
+  - lineups holding an Out player: 9 of 20
+    - lineup 5 UTIL: Mitchell Robinson -> Reed Sheppard ($4400, proj 21.3)
+    - lineup 11 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+    - lineup 14 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 15 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 16 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 17 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+    - lineup 19 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
+    - lineup 20 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
+- 06:21 PM **NEAR-LOCK REBUILD** ready: 14 of 20 lineups changed -> lock/lineups.csv (top moves: Mitchell Robinson -7, Baylor Scheierman +4, Isaiah Joe +3, Keaton Wagler -3, Sam Hauser +3)
