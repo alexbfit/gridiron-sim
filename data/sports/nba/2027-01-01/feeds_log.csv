@@ -129,3 +129,8 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2027-01-01T21:40Z,nba_lineups,0022600486,WAS,Alex Sarr,1642259,Confirmed,Active,1,2027-01-01T16:34:00
 2027-01-01T23:01Z,nba_lineups,0022600488,TOR,Allen Graves,1643512,Expected,Active,1,2027-01-01T17:56:34
 2027-01-01T23:11Z,nba_lineups,0022600489,MIL,Brayden Burries,1643415,Expected,Active,1,2027-01-01T18:06:34
+2027-01-01T23:31Z,nba_lineups,0022600488,LAC,Brandon Ingram,1627742,Confirmed,Active,1,2027-01-01T18:26:35
+2027-01-01T23:31Z,nba_lineups,0022600488,LAC,Aaron Gordon,203932,Confirmed,Active,1,2027-01-01T18:26:35
+2027-01-01T23:31Z,nba_lineups,0022600488,LAC,Keaton Wagler,1643413,Confirmed,Active,1,2027-01-01T18:26:35
+2027-01-01T23:31Z,nba_lineups,0022600488,LAC,Isaiah Jackson,1630543,Confirmed,Active,1,2027-01-01T18:26:35
+2027-01-01T23:31Z,nba_lineups,0022600488,LAC,Brook Lopez,201572,Confirmed,Active,1,2027-01-01T18:26:35
