@@ -549,3 +549,4 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2027-01-01T01:50Z,nba_lineups,0022600485,PHX,Collin Gillespie,1631221,Confirmed,Active,1,2026-12-31T20:41:00
 2027-01-01T01:50Z,nba_lineups,0022600485,PHX,Miles Bridges,1628970,Confirmed,Active,1,2026-12-31T20:41:00
 2027-01-01T01:50Z,nba_lineups,0022600485,PHX,Khaman Maluach,1642863,Confirmed,Active,1,2026-12-31T20:41:00
+2027-01-01T03:10Z,nba_lineups,0022600483,NOP,Michael Porter Jr.,1629008,Confirmed,Inactive,0,2026-12-31T22:01:00
