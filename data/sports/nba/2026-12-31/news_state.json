@@ -24,7 +24,7 @@
 "name": "Karl-Anthony Towns",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569415": {
 "name": "Austin Reaves",
@@ -42,7 +42,7 @@
 "name": "Jalen Brunson",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569425": {
 "name": "Bam Adebayo",
@@ -108,7 +108,7 @@
 "name": "Josh Hart",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569454": {
 "name": "Quentin Grimes",
@@ -150,7 +150,7 @@
 "name": "Mikal Bridges",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569484": {
 "name": "Saddiq Bey",
@@ -420,7 +420,7 @@
 "name": "Pacome Dadiet",
 "team": "NYK",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569650": {
 "name": "DeAndre Jordan",
@@ -633,6 +633,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-31T20:41:06.020893-05:00",
+"checked": "2026-12-31T20:50:53.462604-05:00",
 "source": "dk"
 }
