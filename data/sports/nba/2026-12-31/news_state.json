@@ -65,7 +65,7 @@
 "45569432": {
 "name": "Michael Porter Jr.",
 "team": "NOP",
-"status": "Q",
+"status": "OUT",
 "starting": ""
 },
 "45569435": {
@@ -633,6 +633,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-31T19:11:24.840402-05:00",
+"checked": "2026-12-31T19:20:58.305435-05:00",
 "source": "dk"
 }
