@@ -6,7 +6,7 @@
 "name": "Luka Doncic",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569407": {
 "name": "Giannis Antetokounmpo",
@@ -30,7 +30,7 @@
 "name": "Austin Reaves",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569419": {
 "name": "Devin Booker",
@@ -84,7 +84,7 @@
 "name": "Jeremiah Fears",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569443": {
 "name": "Aday Mara",
@@ -144,7 +144,7 @@
 "name": "Jalen Green",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569478": {
 "name": "Mikal Bridges",
@@ -155,7 +155,7 @@
 "45569484": {
 "name": "Saddiq Bey",
 "team": "NOP",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45569489": {
@@ -174,7 +174,7 @@
 "name": "Derik Queen",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569501": {
 "name": "Klay Thompson",
@@ -222,7 +222,7 @@
 "name": "Jake LaRavia",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569535": {
 "name": "Pelle Larsson",
@@ -276,7 +276,7 @@
 "name": "Matisse Thybulle",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569563": {
 "name": "Yves Missi",
@@ -378,7 +378,7 @@
 "name": "Trendon Watford",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569625": {
 "name": "Bobby Portis",
@@ -414,7 +414,7 @@
 "name": "Carson Cooper",
 "team": "LAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569647": {
 "name": "Pacome Dadiet",
@@ -444,7 +444,7 @@
 "name": "Bryce McGowens",
 "team": "NOP",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45569663": {
 "name": "Karlo Matkovic",
@@ -633,6 +633,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-31T19:41:11.686151-05:00",
+"checked": "2026-12-31T19:50:53.561036-05:00",
 "source": "dk"
 }

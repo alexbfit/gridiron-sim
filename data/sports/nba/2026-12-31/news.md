@@ -471,3 +471,34 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 16 UTIL: Walker Kessler -> Jeremiah Fears ($6500, proj 34.8)
     - lineup 19 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
     - lineup 20 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
+- 07:50 PM Luka Doncic (LAL) starting: '' -> 'Starter'
+- 07:50 PM Austin Reaves (LAL) starting: '' -> 'Starter'
+- 07:50 PM Jeremiah Fears (NOP) starting: '' -> 'Starter'
+- 07:50 PM Jalen Green (NOP) starting: '' -> 'Starter'
+- 07:50 PM Saddiq Bey (NOP) status: 'Q' -> ''
+- 07:50 PM Derik Queen (NOP) starting: '' -> 'Starter'
+- 07:50 PM Jake LaRavia (LAL) starting: '' -> 'Starter'
+- 07:50 PM Matisse Thybulle (LAL) starting: '' -> 'Starter'
+- 07:50 PM Trendon Watford (NOP) starting: '' -> 'Starter'
+- 07:50 PM Carson Cooper (LAL) starting: '' -> 'Starter'
+- 07:50 PM Bryce McGowens (NOP) starting: '' -> 'Starter'
+  - lineups holding an Out player: 15 of 20
+    - lineup 1 SF: Michael Porter Jr. -> Josh Hart ($6100, proj 28.8)
+    - lineup 3 PF: OG Anunoby -> Alex Caruso ($4900, proj 23.7)
+    - lineup 4 G: Landry Shamet -> Collin Sexton ($4000, proj 17.0)
+    - lineup 5 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
+    - lineup 5 UTIL: Landry Shamet -> Sandro Mamukelashvili ($3400, proj 19.4)
+    - lineup 6 SF: Landry Shamet -> Pelle Larsson ($4100, proj 19.3)
+    - lineup 9 F: OG Anunoby -> Mikal Bridges ($5500, proj 27.6)
+    - lineup 10 SG: Landry Shamet -> Collin Sexton ($4000, proj 17.0)
+    - lineup 11 PF: OG Anunoby -> Derik Queen ($4800, proj 25.3)
+    - lineup 11 G: Landry Shamet -> Collin Sexton ($4000, proj 17.0)
+    - lineup 12 PF: OG Anunoby -> Derik Queen ($4800, proj 25.3)
+    - lineup 13 SG: Landry Shamet -> Collin Sexton ($4000, proj 17.0)
+    - lineup 13 PF: OG Anunoby -> Derik Queen ($4800, proj 25.3)
+    - lineup 14 SG: Landry Shamet -> Collin Sexton ($4000, proj 17.0)
+    - lineup 14 F: OG Anunoby -> Josh Hart ($6100, proj 28.8)
+    - lineup 15 F: OG Anunoby -> Mikal Bridges ($5500, proj 27.6)
+    - lineup 16 UTIL: Walker Kessler -> Jeremiah Fears ($6500, proj 34.8)
+    - lineup 19 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
+    - lineup 20 C: Walker Kessler -> Isaiah Hartenstein ($6600, proj 34.3)
