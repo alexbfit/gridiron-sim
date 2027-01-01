@@ -125,7 +125,7 @@
 "45569467": {
 "name": "Chet Holmgren",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569481": {
@@ -323,7 +323,7 @@
 "45569586": {
 "name": "Tim Hardaway Jr.",
 "team": "MIA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569591": {
@@ -431,7 +431,7 @@
 "45569652": {
 "name": "Ajay Mitchell",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569655": {
@@ -479,7 +479,7 @@
 "45569680": {
 "name": "Jordan Clarkson",
 "team": "NYK",
-"status": "",
+"status": "OUT",
 "starting": ""
 },
 "45569685": {
@@ -569,13 +569,13 @@
 "45569728": {
 "name": "Jalen Williams",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569731": {
 "name": "Cason Wallace",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569734": {
@@ -617,7 +617,7 @@
 "45569749": {
 "name": "Thomas Sorber",
 "team": "OKC",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45569751": {
@@ -633,6 +633,6 @@
 "starting": ""
 }
 },
-"checked": "2026-12-31T22:41:07.249729-05:00",
+"checked": "2026-12-31T22:50:56.343495-05:00",
 "source": "dk"
 }
