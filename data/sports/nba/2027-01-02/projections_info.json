@@ -1,0 +1,36 @@
+{
+ "date": "2027-01-02",
+ "games": 6,
+ "sources": [
+  "odds api 6 games / 36 credits (77 players)",
+  "kalshi (72 players)"
+ ],
+ "odds_api": {
+  "events": 6,
+  "credits": 36,
+  "remaining": "17495",
+  "failed": []
+ },
+ "fallback_source": "espn box-score fallback model (351 players available)",
+ "players": 151,
+ "full": 0,
+ "partial": 78,
+ "fallback": 73,
+ "dk_rows": 211,
+ "unmatched_props": 0,
+ "no_props_dropped": [
+  "Pascal Siakam",
+  "Brandin Podziemski"
+ ],
+ "with_minutes": 151,
+ "guard": {
+  "blocked": false,
+  "block": 0,
+  "quarantined": 0,
+  "flags": 1
+ },
+ "dd_check": {
+  "n": 62,
+  "mean_abs_diff": 0.021
+ }
+}

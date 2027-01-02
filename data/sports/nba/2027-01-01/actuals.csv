@@ -1,0 +1,151 @@
+name,team,minutes,pts,reb,ast,fg3,stl,blk,tov,dk
+Carter Bryant,SA,23.0,10,5,4,1,1,1,1,26.25
+Victor Wembanyama,SA,28.0,24,10,1,1,2,2,3,46.5
+Devin Vassell,SA,28.0,19,1,1,3,1,0,0,25.25
+Dylan Harper,SA,32.0,21,9,12,2,1,0,2,53.75
+Ja'Kobi Gillespie,SA,31.0,10,4,2,2,1,0,0,21.0
+Tobias Harris,SA,18.0,18,2,2,2,1,0,1,26.0
+Harrison Barnes,SA,20.0,7,1,1,0,1,0,2,10.75
+David Jones Garcia,SA,16.0,5,4,2,0,2,0,0,17.0
+Maliq Brown,SA,5.0,0,0,0,0,0,0,0,0.0
+Luke Kornet,SA,13.0,0,2,2,0,0,2,0,9.5
+Tarris Reed Jr.,SA,7.0,2,4,0,0,0,0,0,7.0
+Jordan McLaughlin,SA,19.0,4,4,4,0,1,0,2,16.0
+AJ Dybantsa,WSH,36.0,23,8,4,0,1,0,4,39.0
+Alex Sarr,WSH,26.0,2,4,1,0,2,1,2,13.5
+Trae Young,WSH,33.0,14,3,8,1,2,0,4,32.25
+Bub Carrington,WSH,23.0,8,3,2,2,0,0,0,15.75
+Bilal Coulibaly,WSH,29.0,16,5,3,2,2,2,1,35.25
+Felix Okpara,WSH,2.0,2,0,0,0,0,0,0,2.0
+John Ukomadu,WSH,21.0,11,5,0,3,0,0,1,18.25
+Deandre Ayton,WSH,20.0,4,8,2,0,0,0,0,17.0
+Tre Mann,WSH,22.0,0,1,3,0,0,0,0,5.75
+Tre Johnson,WSH,29.0,21,2,2,4,0,0,1,28.0
+Khris Middleton,WSH,0.0,0,0,0,0,0,0,0,0.0
+Kyshawn George,WSH,0.0,0,0,0,0,0,0,0,0.0
+Tristan da Silva,ORL,34.0,7,3,2,1,1,1,1,17.75
+Nikola Vucevic,ORL,27.0,15,6,4,1,0,0,0,29.0
+Wendell Carter Jr.,ORL,35.0,20,6,3,4,0,2,1,37.5
+Desmond Bane,ORL,31.0,20,7,3,1,0,0,4,31.75
+Jalen Suggs,ORL,24.0,12,4,6,2,0,0,2,26.0
+Jamal Cain,ORL,13.0,4,1,1,0,0,0,1,6.25
+Colin Castleton,ORL,2.0,0,0,0,0,0,1,0,2.0
+Jevon Carter,ORL,8.0,0,1,0,0,0,0,0,1.25
+Kevin Porter Jr.,ORL,29.0,20,2,5,4,3,0,2,37.0
+Alex Morales,ORL,2.0,0,0,0,0,0,0,0,0.0
+Anthony Black,ORL,34.0,6,6,4,1,0,0,0,20.0
+Jase Richardson,ORL,2.0,0,0,0,0,0,0,0,0.0
+Duncan Robinson,DET,29.0,10,4,3,2,0,0,1,20.0
+Jalen Duren,DET,17.0,13,7,3,0,0,4,1,33.75
+Isaiah Joe,DET,28.0,14,6,6,1,1,0,1,32.5
+Ausar Thompson,DET,31.0,14,10,6,0,1,1,1,40.5
+Daniss Jenkins,DET,34.0,25,2,3,5,0,0,1,34.0
+Paul Reed,DET,6.0,2,1,1,0,0,1,0,6.75
+Tolu Smith,DET,23.0,5,8,0,0,1,0,0,17.0
+Ronald Holland II,DET,19.0,11,3,6,2,1,0,1,26.25
+Isaac Jones,DET,1.0,0,0,0,0,0,0,0,0.0
+Javonte Green,DET,7.0,3,2,0,1,0,0,0,6.0
+Kevin Huerter,DET,29.0,14,1,5,1,0,0,0,23.25
+Chaz Lanier,DET,2.0,0,0,0,0,0,0,0,0.0
+Ebuka Okorie,DET,15.0,8,0,1,0,1,0,1,11.0
+Aaron Gordon,LAC,20.0,9,9,2,0,0,0,2,22.25
+Brandon Ingram,LAC,21.0,8,2,0,0,1,0,3,11.0
+Isaiah Jackson,LAC,20.0,7,4,1,0,0,1,1,15.0
+Brook Lopez,LAC,20.0,0,1,5,0,0,0,2,7.75
+Keaton Wagler,LAC,30.0,27,4,2,6,0,0,4,36.0
+Zeke Nnaji,LAC,5.0,3,1,0,0,0,0,0,4.25
+Yanic Konan Niederhauser,LAC,18.0,9,7,0,0,0,1,2,18.75
+Max Strus,LAC,27.0,9,7,4,1,0,0,3,22.75
+Jalen Pickett,LAC,12.0,11,0,0,3,0,0,0,12.5
+Kobe Sanders,LAC,29.0,2,4,3,0,0,0,2,10.5
+Cam Christie,LAC,15.0,3,1,2,0,0,0,1,6.75
+Gradey Dick,LAC,23.0,7,2,3,1,2,1,0,20.5
+RJ Barrett,TOR,26.0,25,5,5,1,0,0,0,39.25
+Collin Murray-Boyles,TOR,29.0,28,5,2,2,9,0,0,56.25
+Allen Graves,TOR,31.0,8,14,4,1,1,0,0,34.0
+Immanuel Quickley,TOR,29.0,19,3,8,3,3,0,1,41.75
+Ja'Kobe Walter,TOR,32.0,18,4,0,5,0,0,1,25.0
+Kyle Anderson,TOR,4.0,0,0,0,0,0,0,1,-0.5
+Jamison Battle,TOR,24.0,9,6,1,1,0,0,2,17.5
+Nate Bittle,TOR,19.0,5,5,4,1,0,5,2,26.75
+Malachi Smith,TOR,4.0,5,1,0,1,0,0,0,6.75
+Jamal Shead,TOR,19.0,2,2,7,0,2,0,1,18.5
+Jaden Bradley,TOR,4.0,2,0,0,0,1,0,0,4.0
+Alijah Martin,TOR,20.0,9,3,3,2,0,1,0,20.25
+LeBron James,PHI,37.0,17,11,11,1,0,0,5,49.75
+Dean Wade,PHI,30.0,0,3,1,0,0,0,0,5.25
+Joel Embiid,PHI,34.0,26,8,1,0,0,0,0,37.5
+Jaylen Brown,PHI,39.0,30,4,3,4,1,0,2,42.5
+Tyrese Maxey,PHI,35.0,28,4,5,3,2,1,0,48.0
+Justin Edwards,PHI,9.0,2,2,1,0,0,0,1,5.5
+Dominick Barlow,PHI,19.0,10,0,0,0,1,0,0,12.0
+Adem Bona,PHI,12.0,0,4,1,0,0,0,1,6.0
+Anfernee Simons,PHI,23.0,0,0,2,0,1,0,0,5.0
+Rayan Rupert,PHI,3.0,0,0,0,0,0,0,0,0.0
+Jabari Walker,PHI,0.0,0,0,0,0,0,0,0,0.0
+Caleb Love,PHI,0.0,0,0,0,0,0,0,0,0.0
+Labaron Philon Jr.,PHI,0.0,0,0,0,0,0,0,0,0.0
+Nate Ament,MIL,28.0,11,3,1,0,0,0,1,15.75
+Kel'el Ware,MIL,29.0,17,11,1,1,1,1,0,38.25
+Tyler Herro,MIL,37.0,35,4,1,6,0,0,3,43.0
+AJ Green,MIL,36.0,12,2,4,3,1,0,1,23.5
+Brayden Burries,MIL,36.0,8,9,2,0,2,0,1,25.75
+Pete Nance,MIL,9.0,2,1,0,0,0,0,0,3.25
+Ousmane Dieng,MIL,24.0,7,4,3,1,0,1,2,18.0
+Jericho Sims,MIL,15.0,0,4,2,0,1,0,0,10.0
+Caris LeVert,MIL,7.0,0,2,1,0,0,0,1,3.5
+Kasparas Jakucionis,MIL,19.0,9,3,2,1,0,0,2,15.25
+Bogoljub Markovic,MIL,0.0,0,0,0,0,0,0,0,0.0
+Cormac Ryan,MIL,0.0,0,0,0,0,0,0,0,0.0
+Naji Marshall,DAL,27.0,14,3,2,0,0,0,3,19.25
+Morez Johnson Jr.,DAL,28.0,8,8,4,0,3,1,0,32.0
+Zaccharie Risacher,DAL,34.0,15,7,2,0,2,0,0,30.75
+Moussa Cisse,DAL,27.0,8,12,1,0,3,1,1,32.0
+Walter Clayton Jr.,DAL,23.0,9,2,8,2,1,0,2,25.5
+Santi Aldama,DAL,34.0,23,7,5,2,1,0,1,41.75
+Tarik Biberovic,DAL,3.0,0,1,0,0,0,0,0,1.25
+Sergio de Larrea,DAL,22.0,12,2,3,1,1,1,2,22.5
+Marcus Sasser,DAL,28.0,20,1,0,1,5,0,1,31.25
+Max Christie,DAL,14.0,5,2,0,1,0,0,1,7.5
+Caleb Martin,DAL,0.0,0,0,0,0,0,0,0,0.0
+Daniel Gafford,DAL,0.0,0,0,0,0,0,0,0,0.0
+Kevin Durant,HOU,35.0,18,4,6,3,0,1,7,32.0
+Jabari Smith Jr.,HOU,37.0,18,4,4,3,1,0,1,32.0
+Alperen Sengun,HOU,34.0,21,7,3,0,0,1,4,34.25
+Fred VanVleet,HOU,34.0,2,1,5,0,1,0,0,12.75
+Amen Thompson,HOU,39.0,16,8,7,0,1,1,3,39.0
+Tari Eason,HOU,27.0,15,6,2,3,0,0,1,26.5
+Steven Adams,HOU,10.0,4,6,0,0,1,0,0,13.5
+Bogdan Bogdanovic,HOU,11.0,5,1,1,1,1,0,0,10.25
+Reed Sheppard,HOU,12.0,5,0,1,1,0,1,2,8.0
+Jae'Sean Tate,HOU,0.0,0,0,0,0,0,0,0,0.0
+Isaiah Crawford,HOU,0.0,0,0,0,0,0,0,0,0.0
+Clint Capela,HOU,0.0,0,0,0,0,0,0,0,0.0
+Bruce Thornton,HOU,0.0,0,0,0,0,0,0,0,0.0
+Paul George,BOS,35.0,33,8,4,4,1,0,2,52.0
+Neemias Queta,BOS,19.0,4,5,1,0,1,2,1,17.25
+Derrick White,BOS,37.0,28,9,7,3,1,1,4,53.25
+Baylor Scheierman,BOS,31.0,4,5,3,0,0,0,2,13.75
+Jordan Walsh,BOS,17.0,12,3,0,2,0,0,0,16.75
+Sam Hauser,BOS,24.0,0,1,3,0,0,0,0,5.75
+Chris Cenac Jr.,BOS,15.0,7,4,2,1,2,1,0,21.5
+Luka Garza,BOS,14.0,11,4,2,2,0,0,0,20.0
+Payton Pritchard,BOS,31.0,10,4,6,2,0,1,2,26.0
+Ron Harper Jr.,BOS,5.0,5,0,0,1,0,0,0,5.5
+Hugo Gonzalez,BOS,12.0,7,3,0,1,0,0,1,10.75
+Amari Williams,BOS,0.0,0,0,0,0,0,0,0,0.0
+Dillon Mitchell,BOS,0.0,0,0,0,0,0,0,0,0.0
+Mike Conley,BOS,0.0,0,0,0,0,0,0,0,0.0
+Lauri Markkanen,UTAH,34.0,12,2,2,3,1,0,1,20.5
+Jaren Jackson Jr.,UTAH,20.0,10,1,2,0,1,1,1,17.75
+Svi Mykhailiuk,UTAH,29.0,14,4,4,4,1,0,2,28.0
+Josh Okogie,UTAH,21.0,8,4,3,2,2,0,1,22.0
+Keyonte George,UTAH,28.0,14,3,5,3,0,0,1,26.25
+Harrison Ingram,UTAH,2.0,0,0,0,0,0,0,0,0.0
+Kyle Filipowski,UTAH,10.0,5,3,0,1,0,0,1,8.75
+Brice Sensabaugh,UTAH,27.0,9,6,3,1,1,0,1,23.0
+Mo Bamba,UTAH,25.0,10,9,1,0,0,1,1,24.25
+Jonas Aidoo,UTAH,2.0,2,0,0,0,0,0,0,2.0
+Cam Thomas,UTAH,23.0,17,5,3,1,1,1,1,31.75
+Chucky Hepburn,UTAH,2.0,0,0,0,0,0,0,0,0.0
+Isaiah Collier,UTAH,18.0,6,1,6,1,2,0,1,20.25

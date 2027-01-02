@@ -1,0 +1,30 @@
+#1   $49900  mean  273.0  p90  317.9  p98  348.3  own  232%  PG: Josh Giddey | SG: Tre Jones | SF: Corey Kispert | PF: Giannis Antetokounmpo | C: Rudy Gobert | G: Myron Gardner | F: Derik Queen | UTIL: Ivica Zubac
+#2   $49900  mean  272.7  p90  317.7  p98  349.2  own  246%  PG: Davion Mitchell | SG: Tre Jones | SF: Corey Kispert | PF: Giannis Antetokounmpo | C: Ivica Zubac | G: Cam Thomas | F: Julius Randle | UTIL: Derik Queen
+#3   $49900  mean  272.4  p90  317.2  p98  347.6  own  238%  PG: Josh Giddey | SG: Tre Jones | SF: Corey Kispert | PF: Giannis Antetokounmpo | C: Derik Queen | G: CJ McCollum | F: Julius Randle | UTIL: Nic Claxton
+#4   $50000  mean  271.6  p90  315.6  p98  349.3  own  216%  PG: Josh Giddey | SG: Tre Jones | SF: Corey Kispert | PF: Giannis Antetokounmpo | C: Walker Kessler | G: CJ McCollum | F: Obi Toppin | UTIL: Ivica Zubac
+#5   $50000  mean  271.4  p90  316.6  p98  351.4  own  217%  PG: Luka Doncic | SG: Tre Jones | SF: Corey Kispert | PF: Derik Queen | C: Ivica Zubac | G: Josh Giddey | F: Morez Johnson | UTIL: Obi Toppin
+#6   $49900  mean  271.4  p90  314.4  p98  345.7  own  232%  PG: Luka Doncic | SG: Tre Jones | SF: Corey Kispert | PF: Julius Randle | C: Rudy Gobert | G: Cam Thomas | F: Derik Queen | UTIL: Nic Claxton
+#7   $49900  mean  271.1  p90  315.7  p98  348.7  own  241%  PG: Luka Doncic | SG: Tre Jones | SF: Corey Kispert | PF: Julius Randle | C: Ivica Zubac | G: Josh Giddey | F: Nikola Jovic | UTIL: Cam Thomas
+#8   $50000  mean  261.0  p90  304.0  p98  329.6  own  182%  PG: Josh Giddey | SG: Cam Thomas | SF: Pelle Larsson | PF: Giannis Antetokounmpo | C: Ivica Zubac | G: CJ McCollum | F: Julius Randle | UTIL: Derik Queen
+#9   $50000  mean  260.9  p90  304.1  p98  333.2  own  155%  PG: Josh Giddey | SG: Cam Thomas | SF: Zaccharie Risacher | PF: Giannis Antetokounmpo | C: Rudy Gobert | G: CJ McCollum | F: Obi Toppin | UTIL: Ivica Zubac
+#10  $49900  mean  258.4  p90  302.4  p98  335.8  own  160%  PG: Davion Mitchell | SG: Cam Thomas | SF: Danny Wolf | PF: Giannis Antetokounmpo | C: Rudy Gobert | G: CJ McCollum | F: Julius Randle | UTIL: Derik Queen
+#11  $49900  mean  256.7  p90  297.9  p98  329.1  own  150%  PG: Luka Doncic | SG: Cam Thomas | SF: Danny Wolf | PF: Julius Randle | C: Rudy Gobert | G: Mikel Brown Jr. | F: Obi Toppin | UTIL: Nic Claxton
+#12  $50000  mean  253.0  p90  295.6  p98  325.1  own  110%  PG: Luka Doncic | SG: Andrew Nembhard | SF: Svi Mykhailiuk | PF: Morez Johnson | C: Rudy Gobert | G: Davion Mitchell | F: Obi Toppin | UTIL: CJ McCollum
+#13  $49900  mean  252.8  p90  293.9  p98  319.9  own  111%  PG: Luka Doncic | SG: Trey Murphy III | SF: Zaccharie Risacher | PF: Morez Johnson | C: Rudy Gobert | G: CJ McCollum | F: Obi Toppin | UTIL: Nic Claxton
+#14  $50000  mean  251.1  p90  294.0  p98  325.6  own  100%  PG: Luka Doncic | SG: Andrew Nembhard | SF: Svi Mykhailiuk | PF: Morez Johnson | C: Walker Kessler | G: Kingston Flemings | F: Obi Toppin | UTIL: Nic Claxton
+#15  $50000  mean  247.9  p90  287.6  p98  312.9  own   85%  PG: Shai Gilgeous-Alexander | SG: Myron Gardner | SF: Zaccharie Risacher | PF: Morez Johnson | C: Bam Adebayo | G: Mikel Brown Jr. | F: Zuby Ejiofor | UTIL: Walker Kessler
+#16  $50000  mean  247.9  p90  290.0  p98  320.3  own   87%  PG: Shai Gilgeous-Alexander | SG: Zaccharie Risacher | SF: Svi Mykhailiuk | PF: Lauri Markkanen | C: Walker Kessler | G: Mikel Brown Jr. | F: Morez Johnson | UTIL: Nic Claxton
+#17  $50000  mean  247.2  p90  288.0  p98  314.4  own   84%  PG: LaMelo Ball | SG: Zaccharie Risacher | SF: Lauri Markkanen | PF: Morez Johnson | C: Bam Adebayo | G: Davion Mitchell | F: Zuby Ejiofor | UTIL: Nic Claxton
+#18  $50000  mean  245.5  p90  287.7  p98  318.6  own   78%  PG: Davion Mitchell | SG: Andrew Nembhard | SF: Svi Mykhailiuk | PF: Zion Williamson | C: Bam Adebayo | G: Kingston Flemings | F: Jaren Jackson Jr. | UTIL: Walker Kessler
+#19  $50000  mean  246.6  p90  288.5  p98  324.3  own   81%  PG: Keyonte George | SG: Myron Gardner | SF: Zaccharie Risacher | PF: Zion Williamson | C: Bam Adebayo | G: Davion Mitchell | F: Zuby Ejiofor | UTIL: Walker Kessler
+#20  $50000  mean  246.5  p90  287.0  p98  315.7  own   82%  PG: Shai Gilgeous-Alexander | SG: Zaccharie Risacher | SF: Svi Mykhailiuk | PF: Brice Sensabaugh | C: Bam Adebayo | G: Davion Mitchell | F: Zuby Ejiofor | UTIL: Walker Kessler
+
+--- stderr ---
+GUARD (build): ok - 0 block, 0 quarantined, 1 flags
+  FLAG [unprojected] Kyrie Irving ($7300, DAL) has no projection and DK doesn't list him Out: no props and no recent games? He is treated as 0
+build inputs saved to /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2027-01-02/builds/20270102T200126Z_DKSalaries_NBA_2027-01-02 (replay: python jobs/build_lineups_sport.py --replay /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2027-01-02/builds/20270102T200126Z_DKSalaries_NBA_2027-01-02)
+60 DK players without a projection (treated as 0): Jalen Johnson, Anthony Edwards, Tyrese Haliburton, Pascal Siakam, Kyrie Irving, Brandin Podziemski, Darryn Peterson, Bones Hyland, Jonathan Kuminga, Jalen Smith, Chet Holmgren, Aaron Wiggins ...
+game lines: 211 players matched from /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2027-01-02/lines.csv
+NBA live: 80 candidates from 80 solves (pool 95)
+NBA live: 20 lineups (13 from the fill pass)
+wrote /home/runner/work/gridiron-sim/gridiron-sim/data/sports/nba/2027-01-02/lineups.csv

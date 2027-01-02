@@ -1,0 +1,11 @@
+date,away_team,home_team,home_spread,total,home_ml,away_ml,source
+2027-01-02,CLE,CHA,5.5,213.5,295.0,-432.5,odds_api_median_8books
+2027-01-02,NYK,DEN,-3.5,226.25,-160.0,135.5,odds_api_median_12books
+2027-01-02,MIN,IND,4.0,226.0,145.0,-170.5,odds_api_median_12books
+2027-01-02,MIA,NOP,6.5,231.5,201.0,-245.0,odds_api_median_12books
+2027-01-02,DAL,ATL,-5.5,224.5,-188.0,159.5,odds_api_median_12books
+2027-01-02,LAL,CHI,8.0,230.75,255.0,-313.5,odds_api_median_12books
+2027-01-02,UTA,OKC,-11.5,227.5,-550.0,417.5,odds_api_median_12books
+2027-01-02,BKN,GSW,-6.5,227.5,-250,210,odds_api_median_11books
+2027-01-02,SAC,PHX,-13.0,225.5,-670.0,483.5,odds_api_median_12books
+2027-01-02,BOS,POR,1.0,223.0,-105,-115,odds_api_median_12books
