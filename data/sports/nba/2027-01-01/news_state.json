@@ -90,7 +90,7 @@
 "name": "Keyonte George",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579264": {
 "name": "LeBron James",
@@ -132,7 +132,7 @@
 "name": "Paul George",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579289": {
 "name": "Jalen Suggs",
@@ -156,7 +156,7 @@
 "name": "Lauri Markkanen",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579304": {
 "name": "Darius Garland",
@@ -216,7 +216,7 @@
 "name": "Derrick White",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579340": {
 "name": "Daniss Jenkins",
@@ -312,7 +312,7 @@
 "name": "Neemias Queta",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579393": {
 "name": "Morez Johnson",
@@ -354,7 +354,7 @@
 "name": "Jaren Jackson Jr.",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579417": {
 "name": "Jamal Shead",
@@ -450,7 +450,7 @@
 "name": "Baylor Scheierman",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579476": {
 "name": "Reed Sheppard",
@@ -486,7 +486,7 @@
 "name": "Svi Mykhailiuk",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579502": {
 "name": "Kasparas Jakucionis",
@@ -666,7 +666,7 @@
 "name": "Jordan Walsh",
 "team": "BOS",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579600": {
 "name": "Jabari Walker",
@@ -690,7 +690,7 @@
 "name": "Josh Okogie",
 "team": "UTA",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579613": {
 "name": "Alijah Martin",
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T21:10:55.547054-05:00",
+"checked": "2027-01-01T21:21:00.963698-05:00",
 "source": "dk"
 }
