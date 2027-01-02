@@ -1,0 +1,49 @@
+ts_utc,stage,name,team,salary,minutes,proj,source
+2027-01-02T00:36:57Z,3pm,Alperen Sengun,HOU,10200,34.3,47.91,props_partial
+2027-01-02T00:36:57Z,3pm,Paul George,BOS,7300,32.0,42.25,props_partial
+2027-01-02T00:36:57Z,3pm,Keyonte George,UTA,7800,34.4,37.85,props_partial
+2027-01-02T00:36:57Z,3pm,Derrick White,BOS,6000,32.0,35.92,props_partial
+2027-01-02T00:36:57Z,3pm,Kevin Durant,HOU,8200,33.2,34.73,props_partial
+2027-01-02T00:36:57Z,3pm,Lauri Markkanen,UTA,7000,32.5,34.61,props_partial
+2027-01-02T00:36:57Z,3pm,Payton Pritchard,BOS,5800,30.7,34.53,props_partial
+2027-01-02T00:36:57Z,3pm,Amen Thompson,HOU,7600,32.8,33.14,props_partial
+2027-01-02T00:36:57Z,3pm,Neemias Queta,BOS,5300,23.3,31.06,props_partial
+2027-01-02T00:36:57Z,3pm,Santi Aldama,DAL,4700,24.8,29.42,props_partial
+2027-01-02T00:36:57Z,3pm,Morez Johnson,DAL,5300,24.8,29.13,props_partial
+2027-01-02T00:36:57Z,3pm,Naji Marshall,DAL,4500,19.0,29.11,props_partial
+2027-01-02T00:36:57Z,3pm,Jabari Smith Jr.,HOU,6400,30.3,26.68,props_partial
+2027-01-02T00:36:57Z,3pm,Fred VanVleet,HOU,5700,28.9,25.16,props_partial
+2027-01-02T00:36:57Z,3pm,Zaccharie Risacher,DAL,5100,25.8,24.68,props_partial
+2027-01-02T00:36:57Z,3pm,Brice Sensabaugh,UTA,4900,21.8,23.27,props_partial
+2027-01-02T00:36:57Z,3pm,Jaren Jackson Jr.,UTA,5100,19.6,22.41,props_partial
+2027-01-02T00:36:57Z,3pm,Baylor Scheierman,BOS,4400,23.7,22.25,props_partial
+2027-01-02T00:36:57Z,3pm,Mitchell Robinson,BOS,4100,21.6,22.25,fallback
+2027-01-02T00:36:57Z,3pm,Tari Eason,HOU,5400,25.5,22.21,props_partial
+2027-01-02T00:36:57Z,3pm,Caleb Martin,DAL,5000,25.7,21.2,fallback
+2027-01-02T00:36:57Z,3pm,Cam Thomas,UTA,3900,16.3,20.49,props_partial
+2027-01-02T00:36:57Z,3pm,Max Christie,DAL,3800,16.5,20.39,props_partial
+2027-01-02T00:36:57Z,3pm,Marcus Smart,HOU,4100,23.2,19.68,fallback
+2027-01-02T00:36:57Z,3pm,Sam Hauser,BOS,3400,20.2,19.32,props_partial
+2027-01-02T00:36:57Z,3pm,Reed Sheppard,HOU,4400,19.9,18.59,props_partial
+2027-01-02T00:36:57Z,3pm,Mo Bamba,UTA,4000,17.2,17.52,props_partial
+2027-01-02T00:36:57Z,3pm,Svi Mykhailiuk,UTA,4200,23.0,17.33,props_partial
+2027-01-02T00:36:57Z,3pm,Jordan Walsh,BOS,3300,16.0,14.09,props_partial
+2027-01-02T00:36:57Z,3pm,Josh Okogie,UTA,3200,12.2,13.86,props_partial
+2027-01-02T00:36:57Z,3pm,Isaiah Collier,UTA,3300,13.4,10.21,fallback
+2027-01-02T00:36:57Z,3pm,Bogdan Bogdanovic,HOU,3500,11.0,9.44,fallback
+2027-01-02T00:36:57Z,3pm,Isaiah Crawford,HOU,3100,6.4,9.15,fallback
+2027-01-02T00:36:57Z,3pm,Clint Capela,HOU,3600,8.9,8.45,fallback
+2027-01-02T00:36:57Z,3pm,Jae'Sean Tate,HOU,3100,4.5,7.94,fallback
+2027-01-02T00:36:57Z,3pm,Walter Clayton Jr.,DAL,3400,11.7,7.58,fallback
+2027-01-02T00:36:57Z,3pm,Sergio de Larrea,DAL,3100,10.6,6.97,fallback
+2027-01-02T00:36:57Z,3pm,Hugo Gonzalez,BOS,3100,13.6,6.54,fallback
+2027-01-02T00:36:57Z,3pm,Luka Garza,BOS,3200,11.0,5.68,fallback
+2027-01-02T00:36:57Z,3pm,Steven Adams,HOU,3500,13.1,5.6,fallback
+2027-01-02T00:36:57Z,3pm,Mike Conley,BOS,3000,12.7,5.08,fallback
+2027-01-02T00:36:57Z,3pm,Ron Harper Jr.,BOS,3000,10.0,4.03,fallback
+2027-01-02T00:36:57Z,3pm,Chris Cenac Jr.,BOS,3000,8.2,3.72,fallback
+2027-01-02T00:36:57Z,3pm,Kyle Filipowski,UTA,3000,12.1,3.63,fallback
+2027-01-02T00:36:57Z,3pm,Dillon Mitchell,BOS,3000,5.0,3.52,fallback
+2027-01-02T00:36:57Z,3pm,Oscar Tshiebwe,HOU,3000,5.6,2.98,fallback
+2027-01-02T00:36:57Z,3pm,Moussa Cisse,DAL,3000,5.4,2.72,fallback
+2027-01-02T00:36:57Z,3pm,Marcus Sasser,DAL,3000,6.0,1.38,fallback

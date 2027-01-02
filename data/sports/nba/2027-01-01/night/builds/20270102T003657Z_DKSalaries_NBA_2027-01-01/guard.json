@@ -1,0 +1,13 @@
+{
+ "kind": "props",
+ "blocked": false,
+ "block": [],
+ "quarantine": [],
+ "flags": [
+  {
+   "code": "vs_last10",
+   "msg": "Naji Marshall projected 29.1 vs last-10 DK avg 17.1 (props_partial)"
+  }
+ ],
+ "info": []
+}

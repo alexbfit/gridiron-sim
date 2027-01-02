@@ -1,0 +1,6 @@
+date,away_team,home_team,home_spread,total,home_ml,away_ml,source
+2027-01-01,ORL,DET,-6.5,212.5,-255.0,210.0,odds_api_median_12books
+2027-01-01,LAC,TOR,-9.5,219.75,-387.5,310.0,odds_api_median_12books
+2027-01-01,PHI,MIL,11.5,229.5,403.5,-529.0,odds_api_median_12books
+2027-01-01,DAL,HOU,-13.5,219.5,-742.0,525.0,odds_api_median_12books
+2027-01-01,BOS,UTA,8.5,223.5,270.0,-335.0,odds_api_median_12books
