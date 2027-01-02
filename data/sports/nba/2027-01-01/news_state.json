@@ -42,7 +42,7 @@
 "name": "Tyrese Maxey",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579237": {
 "name": "Paolo Banchero",
@@ -60,7 +60,7 @@
 "name": "Joel Embiid",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579247": {
 "name": "Kevin Durant",
@@ -72,7 +72,7 @@
 "name": "Jaylen Brown",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579255": {
 "name": "Kawhi Leonard",
@@ -96,7 +96,7 @@
 "name": "LeBron James",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579268": {
 "name": "Amen Thompson",
@@ -126,7 +126,7 @@
 "name": "Kel'el Ware",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579285": {
 "name": "Paul George",
@@ -150,7 +150,7 @@
 "name": "Tyler Herro",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579300": {
 "name": "Lauri Markkanen",
@@ -186,7 +186,7 @@
 "name": "Brayden Burries",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579323": {
 "name": "Daniel Gafford",
@@ -468,7 +468,7 @@
 "name": "AJ Green",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579489": {
 "name": "Ousmane Dieng",
@@ -528,7 +528,7 @@
 "name": "Nate Ament",
 "team": "MIL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579526": {
 "name": "Mo Bamba",
@@ -570,7 +570,7 @@
 "name": "Dean Wade",
 "team": "PHI",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579549": {
 "name": "Kentavious Caldwell-Pope",
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T19:31:02.618412-05:00",
+"checked": "2027-01-01T19:41:27.933907-05:00",
 "source": "dk"
 }

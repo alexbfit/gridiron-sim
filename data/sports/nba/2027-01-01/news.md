@@ -270,3 +270,23 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
     - lineup 19 C: Jakob Poeltl -> game already locked
     - lineup 20 C: Jakob Poeltl -> game already locked
+- 07:41 PM Tyrese Maxey (PHI) starting: '' -> 'Starter'
+- 07:41 PM Joel Embiid (PHI) starting: '' -> 'Starter'
+- 07:41 PM Jaylen Brown (PHI) starting: '' -> 'Starter'
+- 07:41 PM LeBron James (PHI) starting: '' -> 'Starter'
+- 07:41 PM Kel'el Ware (MIL) starting: '' -> 'Starter'
+- 07:41 PM Tyler Herro (MIL) starting: '' -> 'Starter'
+- 07:41 PM Brayden Burries (MIL) starting: '' -> 'Starter'
+- 07:41 PM AJ Green (MIL) starting: '' -> 'Starter'
+- 07:41 PM Nate Ament (MIL) starting: '' -> 'Starter'
+- 07:41 PM Dean Wade (PHI) starting: '' -> 'Starter'
+  - lineups holding an Out player: 9 of 20
+    - lineup 5 UTIL: Mitchell Robinson -> Reed Sheppard ($4400, proj 21.3)
+    - lineup 11 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+    - lineup 14 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 15 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 16 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 17 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+    - lineup 19 C: Jakob Poeltl -> game already locked
+    - lineup 20 C: Jakob Poeltl -> game already locked
