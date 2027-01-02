@@ -173,13 +173,13 @@
 "45579312": {
 "name": "VJ Edgecombe",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579316": {
 "name": "Ryan Rollins",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579319": {
@@ -323,7 +323,7 @@
 "45579397": {
 "name": "Jaime Jaquez Jr.",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579400": {
@@ -395,13 +395,13 @@
 "45579440": {
 "name": "Kyle Kuzma",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579443": {
 "name": "Myles Turner",
 "team": "MIL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579445": {
@@ -575,7 +575,7 @@
 "45579549": {
 "name": "Kentavious Caldwell-Pope",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579554": {
@@ -1037,7 +1037,7 @@
 "45579794": {
 "name": "Ariel Hukporti",
 "team": "PHI",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579796": {
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T22:20:53.855169-05:00",
+"checked": "2027-01-01T22:30:57.404605-05:00",
 "source": "dk"
 }
