@@ -119,7 +119,7 @@
 "45579279": {
 "name": "Collin Murray-Boyles",
 "team": "TOR",
-"status": "Q",
+"status": "",
 "starting": "Starter"
 },
 "45579283": {
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T21:31:16.770293-05:00",
+"checked": "2027-01-01T21:40:59.498533-05:00",
 "source": "dk"
 }
