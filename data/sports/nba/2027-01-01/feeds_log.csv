@@ -245,3 +245,57 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2027-01-02T00:01Z,nba_lineups,0022600488,TOR,Ja'Kobe Walter,1642266,Confirmed,Active,0,2027-01-01T18:32:00
 2027-01-02T00:01Z,nba_lineups,0022600488,TOR,Collin Murray-Boyles,1642867,Confirmed,Active,0,2027-01-01T18:32:00
 2027-01-02T00:01Z,nba_lineups,0022600488,TOR,Allen Graves,1643512,Confirmed,Active,0,2027-01-01T18:32:00
+2027-01-02T00:11Z,nba_lineups,0022600487,ORL,Desmond Bane,1630217,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600487,ORL,Tristan da Silva,1641783,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600487,ORL,Jalen Suggs,1630591,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600487,ORL,Wendell Carter Jr.,1628976,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600487,ORL,Nikola Vučević,202696,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600487,DET,Isaiah Joe,1630198,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600487,DET,Duncan Robinson,1629130,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600487,DET,Daniss Jenkins,1642450,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600487,DET,Ausar Thompson,1641709,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600487,DET,Jalen Duren,1631105,Expected,Active,1,2027-01-01T19:06:37
+2027-01-02T00:11Z,nba_lineups,0022600488,LAC,Brandon Ingram,1627742,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600488,LAC,Aaron Gordon,203932,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600488,LAC,Keaton Wagler,1643413,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600488,LAC,Isaiah Jackson,1630543,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600488,LAC,Brook Lopez,201572,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600488,TOR,Ja'Kobe Walter,1642266,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600488,TOR,RJ Barrett,1629628,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600488,TOR,Immanuel Quickley,1630193,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600488,TOR,Allen Graves,1643512,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600488,TOR,Collin Murray-Boyles,1642867,Confirmed,Active,1,2027-01-01T19:03:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,LeBron James,2544,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Joel Embiid,203954,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Jaylen Brown,1627759,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Anfernee Simons,1629014,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Dean Wade,1629731,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Tyrese Maxey,1630178,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Caleb Love,1631126,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Jabari Walker,1631133,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Dominick Barlow,1631230,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Rayan Rupert,1641712,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Adem Bona,1641737,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Justin Edwards,1642348,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Labaron Philon Jr.,1642889,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Kentavious Caldwell-Pope,203484,Confirmed,Inactive,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Tacko Fall,1629605,Confirmed,Inactive,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,Ariel Hukporti,1630574,Confirmed,Inactive,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,PHI,VJ Edgecombe,1642845,Confirmed,Inactive,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Caris LeVert,1627747,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Tyler Herro,1629639,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Jericho Sims,1630579,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Ousmane Dieng,1631172,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Pete Nance,1631250,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,AJ Green,1631260,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Kel'el Ware,1642276,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Cormac Ryan,1642504,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Kasparas Jakučionis,1642857,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Bogoljub Marković,1642881,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Brayden Burries,1643415,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Nate Ament,1643417,Confirmed,Active,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Myles Turner,1626167,Confirmed,Inactive,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Kyle Kuzma,1628398,Confirmed,Inactive,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Ryan Rollins,1631157,Confirmed,Inactive,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Jaime Jaquez Jr.,1631170,Confirmed,Inactive,0,2027-01-01T19:06:00
+2027-01-02T00:11Z,nba_lineups,0022600489,MIL,Kam Jones,1642880,Confirmed,Inactive,0,2027-01-01T19:06:00
