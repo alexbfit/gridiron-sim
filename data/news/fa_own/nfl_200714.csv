@@ -1,0 +1,45 @@
+url,https://www.fantasyalarm.com/articles/nfl/dfs-ownership-breakdown/nfl-dfs-ownership-leverage-week-17-2026/200714
+fetched_utc,2027-01-02T16:00Z
+published,"Jan 02, 2027"
+
+table 1
+Player,Pos,Team,DK Salary,DK Own%,FD Salary,FD Own%
+Ashton Jeanty,RB,LV,"$6,900",49.5%,"$7,200",61.0%
+Kaelon Black,RB,SF,"$5,000",37.9%,"$5,200",50.1%
+Brock Bowers,TE,LV,"$7,000",29.0%,"$7,000",43.0%
+George Pickens,WR,DAL,"$8,100",25.7%,"$7,300",55.8%
+Khalil Shakir,WR,BUF,"$5,900",25.6%,"$6,900",25.0%
+Jameis Winston,QB,NYG,"$4,300",24.1%,"$6,400",17.6%
+Keon Coleman,WR,BUF,"$3,200",22.1%,"$5,400",6.7%
+Jaxon Smith-Njigba,WR,SEA,"$9,300",21.1%,"$9,900",31.9%
+Malik Nabers,WR,NYG,"$6,800",20.3%,"$7,000",27.9%
+D'Andre Swift,RB,CHI,"$7,000",19.7%,"$7,300",30.0%
+Ryan Flournoy,WR,DAL,"$4,600",18.1%,"$5,600",14.4%
+49ers DST,DST,SF,"$3,800",17.2%,"$5,000",20.3%
+Keenan Allen,WR,SF,"$5,300",16.1%,"$6,400",12.8%
+Drake London,WR,ATL,"$6,200",14.7%,"$7,400",9.9%
+Isaiah Likely,TE,NYG,"$5,800",13.8%,"$6,200",13.9%
+Colston Loveland,TE,CHI,"$4,800",12.2%,"$5,300",11.7%
+Bijan Robinson,RB,ATL,"$7,600",12.1%,"$8,400",13.3%
+Konata Mumpfield,WR,LAR,"$4,800",11.3%,"$6,100",7.0%
+Fernando Mendoza,QB,LV,"$5,500",11.3%,"$6,800",16.6%
+Javonte Williams,RB,DAL,"$6,300",11.2%,"$7,800",7.8%
+Justin Jefferson,WR,MIN,"$7,800",11.0%,"$8,500",12.4%
+
+table 2
+Player,Pos,Team,DK Salary,DK Own%,Pos Rank,FD Own%
+Jared Goff,QB,DET,"$6,300",1.4%,QB14,1.5%
+Sam Darnold,QB,SEA,"$5,700",2.0%,QB12,2.4%
+Tony Pollard,RB,TEN,"$7,500",6.0%,RB11,9.5%
+Chuba Hubbard,RB,CAR,"$8,300",4.8%,RB12,5.6%
+Tetairoa McMillan,WR,CAR,"$7,400",6.4%,WR15,8.6%
+Rome Odunze,WR,CHI,"$6,100",5.4%,WR18,7.9%
+Harold Fannin,TE,CLE,"$5,400",4.8%,TE8,3.2%
+Vikings DST,DST,MIN,"$3,500",6.1%,DST6,4.5%
+
+table 3
+Higher-Owned (A),Sal,Own%,Leverage Play (B),Sal,Own%
+"Ashton Jeanty (RB, DK)","$6,900",49.5%,Bijan Robinson,"$7,600",12.1%
+"Kaelon Black (RB, DK)","$5,000",37.9%,Jeremiyah Love,"$5,300",8.9%
+"George Pickens (WR, DK)","$8,100",25.7%,Tetairoa McMillan,"$7,400",6.4%
+"Khalil Shakir (WR, DK)","$5,900",25.6%,Rome Odunze,"$6,100",5.4%
