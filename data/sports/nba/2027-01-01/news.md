@@ -330,3 +330,23 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
     - lineup 19 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
     - lineup 20 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
+- 08:21 PM Alperen Sengun (HOU) starting: '' -> 'Starter'
+- 08:21 PM Kevin Durant (HOU) starting: '' -> 'Starter'
+- 08:21 PM Amen Thompson (HOU) starting: '' -> 'Starter'
+- 08:21 PM Jabari Smith Jr. (HOU) starting: '' -> 'Starter'
+- 08:21 PM Fred VanVleet (HOU) starting: '' -> 'Starter'
+- 08:21 PM Morez Johnson (DAL) starting: '' -> 'Starter'
+- 08:21 PM Zaccharie Risacher (DAL) starting: '' -> 'Starter'
+- 08:21 PM Naji Marshall (DAL) starting: '' -> 'Starter'
+- 08:21 PM Walter Clayton Jr. (DAL) starting: '' -> 'Starter'
+- 08:21 PM Moussa Cisse (DAL) starting: '' -> 'Starter'
+  - lineups holding an Out player: 9 of 20
+    - lineup 5 UTIL: Mitchell Robinson -> Reed Sheppard ($4400, proj 21.3)
+    - lineup 11 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+    - lineup 14 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 15 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 16 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 17 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+    - lineup 19 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
+    - lineup 20 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)

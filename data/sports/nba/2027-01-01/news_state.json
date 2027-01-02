@@ -18,7 +18,7 @@
 "name": "Alperen Sengun",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579223": {
 "name": "Scottie Barnes",
@@ -66,7 +66,7 @@
 "name": "Kevin Durant",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579250": {
 "name": "Jaylen Brown",
@@ -102,7 +102,7 @@
 "name": "Amen Thompson",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579272": {
 "name": "Ausar Thompson",
@@ -198,7 +198,7 @@
 "name": "Jabari Smith Jr.",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579329": {
 "name": "Darryn Peterson",
@@ -258,7 +258,7 @@
 "name": "Fred VanVleet",
 "team": "HOU",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579363": {
 "name": "PJ Washington",
@@ -318,7 +318,7 @@
 "name": "Morez Johnson",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579397": {
 "name": "Jaime Jaquez Jr.",
@@ -348,7 +348,7 @@
 "name": "Zaccharie Risacher",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579413": {
 "name": "Jaren Jackson Jr.",
@@ -444,7 +444,7 @@
 "name": "Naji Marshall",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579471": {
 "name": "Baylor Scheierman",
@@ -648,7 +648,7 @@
 "name": "Walter Clayton Jr.",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579590": {
 "name": "Cam Christie",
@@ -822,7 +822,7 @@
 "name": "Moussa Cisse",
 "team": "DAL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579686": {
 "name": "Kyle Anderson",
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T20:11:31.445161-05:00",
+"checked": "2027-01-01T20:21:18.608614-05:00",
 "source": "dk"
 }
