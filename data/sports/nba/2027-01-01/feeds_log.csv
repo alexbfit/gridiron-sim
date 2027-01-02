@@ -404,3 +404,38 @@ at,source,game,team,player,person_id,lineup_status,roster_status,starter,src_ts
 2027-01-02T01:06Z,nba_lineups,0022600490,HOU,Fred VanVleet,1627832,Confirmed,Active,1,2027-01-01T20:02:00
 2027-01-02T01:06Z,nba_lineups,0022600490,HOU,Jabari Smith Jr.,1631095,Confirmed,Active,1,2027-01-01T20:02:00
 2027-01-02T01:06Z,nba_lineups,0022600490,HOU,Alperen Sengun,1630578,Confirmed,Active,1,2027-01-01T20:02:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Mike Conley,201144,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Paul George,202331,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Derrick White,1628401,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Neemias Queta,1629674,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Payton Pritchard,1630202,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Luka Garza,1630568,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Sam Hauser,1630573,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Ron Harper Jr.,1631199,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Baylor Scheierman,1631248,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Dillon Mitchell,1641759,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Jordan Walsh,1641775,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Hugo González,1642864,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Amari Williams,1642873,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Chris Cenac Jr.,1643416,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Jayson Tatum,1628369,Confirmed,Inactive,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Mitchell Robinson,1629011,Confirmed,Inactive,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,BOS,Devin Carter,1642269,Confirmed,Inactive,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Lauri Markkanen,1628374,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Mo Bamba,1628964,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Jaren Jackson Jr.,1628991,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Svi Mykhailiuk,1629004,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Josh Okogie,1629006,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Cam Thomas,1630560,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Harrison Ingram,1631127,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Keyonte George,1641718,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Brice Sensabaugh,1641729,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Isaiah Collier,1642268,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Kyle Filipowski,1642271,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Chucky Hepburn,1642935,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Jonas Aidoo,1643265,Confirmed,Active,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Jusuf Nurkić,203994,Confirmed,Inactive,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Jaxson Hayes,1629637,Confirmed,Inactive,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Josh Green,1630182,Confirmed,Inactive,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Ace Bailey,1642846,Confirmed,Inactive,0,2027-01-01T20:38:00
+2027-01-02T01:40Z,nba_lineups,0022600491,UTA,Darryn Peterson,1643408,Confirmed,Inactive,0,2027-01-01T20:38:00
