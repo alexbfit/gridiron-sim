@@ -531,3 +531,21 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 16 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
     - lineup 17 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
     - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+- 11:01 PM Cooper Flagg (DAL) status: 'OUT' -> ''
+- 11:01 PM Kyrie Irving (DAL) status: 'OUT' -> ''
+- 11:01 PM Daniel Gafford (DAL) status: 'OUT' -> ''
+- 11:01 PM PJ Washington (DAL) status: 'OUT' -> ''
+- 11:01 PM Caleb Martin (DAL) status: 'OUT' -> ''
+- 11:01 PM Dereck Lively II (DAL) status: 'OUT' -> ''
+- 11:01 PM Marcus Smart (HOU) status: 'OUT' -> ''
+- 11:01 PM Tobi Lawal (DAL) status: 'OUT' -> ''
+- 11:01 PM Jett Howard (DAL) status: 'OUT' -> ''
+- 11:01 PM Julian Phillips (HOU) status: 'Q' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 5 UTIL: Mitchell Robinson -> Reed Sheppard ($4400, proj 21.3)
+    - lineup 11 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+    - lineup 14 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 15 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 16 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 17 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)

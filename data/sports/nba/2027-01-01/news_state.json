@@ -5,7 +5,7 @@
 "45579210": {
 "name": "Cooper Flagg",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579215": {
@@ -113,7 +113,7 @@
 "45579276": {
 "name": "Kyrie Irving",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579279": {
@@ -191,7 +191,7 @@
 "45579323": {
 "name": "Daniel Gafford",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579325": {
@@ -263,7 +263,7 @@
 "45579363": {
 "name": "PJ Washington",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579367": {
@@ -371,7 +371,7 @@
 "45579425": {
 "name": "Caleb Martin",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579428": {
@@ -497,13 +497,13 @@
 "45579506": {
 "name": "Dereck Lively II",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579508": {
 "name": "Marcus Smart",
 "team": "HOU",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579512": {
@@ -911,13 +911,13 @@
 "45579730": {
 "name": "Tobi Lawal",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579733": {
 "name": "Jett Howard",
 "team": "DAL",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579736": {
@@ -971,7 +971,7 @@
 "45579763": {
 "name": "Julian Phillips",
 "team": "HOU",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45579767": {
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T22:51:02.889150-05:00",
+"checked": "2027-01-01T23:01:12.505344-05:00",
 "source": "dk"
 }
