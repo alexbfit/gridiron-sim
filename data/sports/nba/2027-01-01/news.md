@@ -421,3 +421,15 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
     - lineup 19 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
     - lineup 20 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
+- 09:31 PM Collin Murray-Boyles (TOR) status: '' -> 'Q' (P(play) ~0.80)
+- 09:31 PM Jalen Pickett (LAC) status: '' -> 'Q' (P(play) ~0.80)
+  - lineups holding an Out player: 9 of 20
+    - lineup 5 UTIL: Mitchell Robinson -> game already locked
+    - lineup 11 UTIL: Mitchell Robinson -> game already locked
+    - lineup 14 UTIL: Mitchell Robinson -> game already locked
+    - lineup 15 UTIL: Mitchell Robinson -> game already locked
+    - lineup 16 UTIL: Mitchell Robinson -> game already locked
+    - lineup 17 UTIL: Mitchell Robinson -> game already locked
+    - lineup 18 UTIL: Mitchell Robinson -> game already locked
+    - lineup 19 C: Jakob Poeltl -> Santi Aldama ($4700, proj 29.6)
+    - lineup 20 C: Jakob Poeltl -> Santi Aldama ($4700, proj 29.6)
