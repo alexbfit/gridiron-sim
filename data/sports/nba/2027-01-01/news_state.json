@@ -11,7 +11,7 @@
 "45579215": {
 "name": "Jayson Tatum",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579219": {
@@ -203,7 +203,7 @@
 "45579329": {
 "name": "Darryn Peterson",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579332": {
@@ -251,7 +251,7 @@
 "45579357": {
 "name": "Ace Bailey",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579360": {
@@ -335,7 +335,7 @@
 "45579404": {
 "name": "Jusuf Nurkic",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579406": {
@@ -419,7 +419,7 @@
 "45579454": {
 "name": "Jaxson Hayes",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579456": {
@@ -509,7 +509,7 @@
 "45579512": {
 "name": "Mitchell Robinson",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579514": {
@@ -797,7 +797,7 @@
 "45579667": {
 "name": "Josh Green",
 "team": "UTA",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579672": {
@@ -941,7 +941,7 @@
 "45579747": {
 "name": "Devin Carter",
 "team": "BOS",
-"status": "OUT",
+"status": "",
 "starting": ""
 },
 "45579750": {
@@ -989,7 +989,7 @@
 "45579773": {
 "name": "Harrison Ingram",
 "team": "UTA",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45579776": {
@@ -1007,7 +1007,7 @@
 "45579780": {
 "name": "Chucky Hepburn",
 "team": "UTA",
-"status": "Q",
+"status": "",
 "starting": ""
 },
 "45579783": {
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T23:20:55.577539-05:00",
+"checked": "2027-01-02T02:41:50.324095-05:00",
 "source": "dk"
 }

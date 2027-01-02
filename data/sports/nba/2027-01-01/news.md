@@ -565,3 +565,13 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 16 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
     - lineup 17 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
     - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+- 02:41 AM Jayson Tatum (BOS) status: 'OUT' -> ''
+- 02:41 AM Darryn Peterson (UTA) status: 'OUT' -> ''
+- 02:41 AM Ace Bailey (UTA) status: 'OUT' -> ''
+- 02:41 AM Jusuf Nurkic (UTA) status: 'OUT' -> ''
+- 02:41 AM Jaxson Hayes (UTA) status: 'OUT' -> ''
+- 02:41 AM Mitchell Robinson (BOS) status: 'OUT' -> ''
+- 02:41 AM Josh Green (UTA) status: 'OUT' -> ''
+- 02:41 AM Devin Carter (BOS) status: 'OUT' -> ''
+- 02:41 AM Harrison Ingram (UTA) status: 'Q' -> ''
+- 02:41 AM Chucky Hepburn (UTA) status: 'Q' -> ''
