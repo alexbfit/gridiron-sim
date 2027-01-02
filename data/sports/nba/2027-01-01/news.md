@@ -464,3 +464,31 @@ DK status changes for our slate (info-only; swaps are suggestions, untested).
     - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
     - lineup 19 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
     - lineup 20 C: Jakob Poeltl -> Neemias Queta ($5300, proj 31.1)
+- 10:10 PM Scottie Barnes (TOR) status: 'OUT' -> ''
+- 10:10 PM Cade Cunningham (DET) status: 'OUT' -> ''
+- 10:10 PM Franz Wagner (ORL) status: 'OUT' -> ''
+- 10:10 PM Paolo Banchero (ORL) status: 'OUT' -> ''
+- 10:10 PM Kawhi Leonard (TOR) status: 'OUT' -> ''
+- 10:10 PM Darius Garland (LAC) status: 'OUT' -> ''
+- 10:10 PM Jakob Poeltl (TOR) status: 'OUT' -> ''
+- 10:10 PM Paul Reed (DET) status: 'Q' -> ''
+- 10:10 PM John Collins (DET) status: 'OUT' -> ''
+- 10:10 PM Baba Miller (LAC) status: 'OUT' -> ''
+- 10:10 PM Jalen Pickett (LAC) status: 'Q' -> ''
+- 10:10 PM Bradley Beal (LAC) status: 'OUT' -> ''
+- 10:10 PM Goga Bitadze (ORL) status: 'OUT' -> ''
+- 10:10 PM Trayce Jackson-Davis (TOR) status: 'OUT' -> ''
+- 10:10 PM Taurean Prince (DET) status: 'OUT' -> ''
+- 10:10 PM Ugonna Onyenso (DET) status: 'Q' -> ''
+- 10:10 PM Noah Penda (ORL) status: 'OUT' -> ''
+- 10:10 PM Izaiyah Nelson (ORL) status: 'OUT' -> ''
+- 10:10 PM Jonathan Isaac (ORL) status: 'OUT' -> ''
+- 10:10 PM Jordan Miller (LAC) status: 'OUT' -> ''
+  - lineups holding an Out player: 7 of 20
+    - lineup 5 UTIL: Mitchell Robinson -> Reed Sheppard ($4400, proj 21.3)
+    - lineup 11 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
+    - lineup 14 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 15 UTIL: Mitchell Robinson -> Sam Hauser ($3400, proj 18.5)
+    - lineup 16 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 17 UTIL: Mitchell Robinson -> Cam Thomas ($3900, proj 21.2)
+    - lineup 18 UTIL: Mitchell Robinson -> Max Christie ($3800, proj 20.7)
