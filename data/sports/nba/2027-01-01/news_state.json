@@ -54,7 +54,7 @@
 "name": "RJ Barrett",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579245": {
 "name": "Joel Embiid",
@@ -84,7 +84,7 @@
 "name": "Immanuel Quickley",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579261": {
 "name": "Keyonte George",
@@ -108,7 +108,7 @@
 "name": "Ausar Thompson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579276": {
 "name": "Kyrie Irving",
@@ -120,7 +120,7 @@
 "name": "Collin Murray-Boyles",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579283": {
 "name": "Kel'el Ware",
@@ -138,7 +138,7 @@
 "name": "Jalen Suggs",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579292": {
 "name": "Brandon Ingram",
@@ -168,7 +168,7 @@
 "name": "Desmond Bane",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579312": {
 "name": "VJ Edgecombe",
@@ -222,7 +222,7 @@
 "name": "Daniss Jenkins",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579344": {
 "name": "Jakob Poeltl",
@@ -246,7 +246,7 @@
 "name": "Wendell Carter Jr.",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579357": {
 "name": "Ace Bailey",
@@ -270,7 +270,7 @@
 "name": "Isaiah Joe",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579372": {
 "name": "Max Strus",
@@ -282,13 +282,13 @@
 "name": "Nikola Vucevic",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579379": {
 "name": "Jalen Duren",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579381": {
 "name": "Keaton Wagler",
@@ -366,7 +366,7 @@
 "name": "Tristan da Silva",
 "team": "ORL",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579425": {
 "name": "Caleb Martin",
@@ -384,7 +384,7 @@
 "name": "Ja'Kobe Walter",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579435": {
 "name": "Kobe Sanders",
@@ -408,7 +408,7 @@
 "name": "Duncan Robinson",
 "team": "DET",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579450": {
 "name": "Santi Aldama",
@@ -480,7 +480,7 @@
 "name": "Allen Graves",
 "team": "TOR",
 "status": "",
-"starting": ""
+"starting": "Starter"
 },
 "45579497": {
 "name": "Svi Mykhailiuk",
@@ -1047,6 +1047,6 @@
 "starting": ""
 }
 },
-"checked": "2027-01-01T19:20:55.061386-05:00",
+"checked": "2027-01-01T19:31:02.618412-05:00",
 "source": "dk"
 }
